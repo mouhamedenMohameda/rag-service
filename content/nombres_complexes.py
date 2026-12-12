@@ -585,6 +585,8 @@ _K = {
 
 _TAGS = {
     # Série C
+    "bac-c-2014-sn-math-ex1": "E3 CJ MO TE AG RG",
+    "bac-c-2014-sc-math-ex2": "E3 TR AG RG MO",
     "bac-c-2015-sc-math-ex2": "E3 E2 RG TR AG",
     "bac-c-2015-sn-math-ex1": "E3 E2 RG TR AG",
     "bac-c-2016-sc-math-ex1": "E3 E2 RG AG TR",
