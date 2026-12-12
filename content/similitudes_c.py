@@ -1449,3 +1449,191 @@ Le quotient de ces deux nombres vaut $\dfrac{1}{4}$, réel : $\left(\overrightar
     "close(arg((2 - (4 + 2*I)/5)/(1 + I - (4 + 2*I)/5)), -pi/2) and close(arg((2*I - (4 + 2*I)/5)/(0 - (4 + 2*I)/5)), -pi/2)",
     "close((4*1 + 2*I)/5, (4 + 2*I)/5) and close(((3 + I)/2 - (4 + 2*I)/5)/(2*I - (4 + 2*I)/5), -(1 + 3*I)/8) and close(((3 + I)/2 - I)/(2*I - I), -(1 + 3*I)/2)",
 ])
+
+
+# ═══════════════════════════════ 2011 — session complémentaire ════════════════
+# En base, la fin de cet exercice (questions 3 et 4) était tombée dans l'ex. 4.
+
+_add("bac-c-2011-sc-math-ex3", r"""
+**Exercice 3 (5,5 points)**
+
+Dans le plan orienté on considère un carré $ABCD$ de sens direct, de centre $O$. Les points $E$, $F$, $G$ et $H$ sont les milieux respectifs des segments $[AB]$, $[BC]$, $[CD]$ et $[DA]$.
+
+**1)** Faire une figure que l'on complétera au fur et à mesure (on prendra $(AB)$ horizontale).
+
+**2. a)** Montrer qu'il existe une unique rotation $r$ telle que $r(D) = H$ et $r(H) = O$.
+
+**b)** Déterminer le centre $I$ et un angle de la rotation $r$.
+
+**c)** Montrer que $r(A) = F$ puis construire les points $B'$ et $C'$ images respectives de $B$ et de $C$ par $r$.
+
+**3)** Soit $h$ l'homothétie de centre $D$ et de rapport $k = \dfrac{1}{2}$. On pose $s = r \circ h$.
+
+**a)** Justifier que $s$ est une similitude directe. Déterminer le rapport et l'angle de $s$.
+
+**b)** Déterminer l'image du carré $ABCD$ par la similitude $s$.
+
+**4)** Soit $\Omega$ le centre de la similitude $s$.
+
+**a)** Montrer que le point $\Omega$ appartient aux cercles de diamètres respectifs $[AO]$, $[BG]$, $[CD]$ et $[DH]$.
+
+**b)** On considère les cercles $\Gamma$ et $\Gamma'$ passant par $\Omega$ et de centres respectifs $A$ et $O$. Soit $T$ l'intersection de $\Gamma$ et $\Gamma'$ autre que $\Omega$. Démontrer que $s(\Gamma) = \Gamma'$. En déduire que les points $\Omega$, $A$, $O$ et $T$ sont cocycliques.
+
+**c)** Soit $M$ un point de $\Gamma$ distinct de $\Omega$ et de $T$. On pose $s(M) = M'$. Démontrer que les points $M$, $M'$ et $T$ sont alignés.
+
+**d)** Soit $A'$ et $O'$ les points diamétralement opposés à $\Omega$ respectivement sur les cercles $\Gamma$ et $\Gamma'$. $J$ et $K$ sont les milieux respectifs des segments $[MM']$ et $[OO']$. Déterminer la nature du triangle $\Omega JK$. En déduire le lieu géométrique du point $J$ lorsque $M$ décrit $\Gamma$ privé de $\Omega$ et de $T$.
+""", r"""
+On prend $\dfrac{AB}{2}$ comme unité, repère orthonormé direct $\left(A ; \overrightarrow{AE}, \overrightarrow{AH}\right)$ : $z_A = 0$, $z_B = 2$, $z_C = 2 + 2i$, $z_D = 2i$, $z_O = 1 + i$, $z_E = 1$, $z_F = 2 + i$, $z_G = 1 + 2i$, $z_H = i$.
+
+*Remarque : à la question 4. d), le sujet écrit « milieu de $[OO']$ » ; c'est une coquille pour $[A'O']$ (c'est ce milieu qui rend la question cohérente, et c'est la lecture du corrigé de référence). On traite $K$ milieu de $[A'O']$.*
+
+**1)** Figure : carré $ABCD$ ($[AB]$ horizontal), son centre $O$, les milieux $E$, $F$, $G$, $H$ des côtés.
+
+**2. a)** $DH = HO = \dfrac{AB}{2}$, $D \neq H$, et $\overrightarrow{DH} \neq \overrightarrow{HO}$ (ils ne sont pas colinéaires) : il existe une unique rotation $r$ telle que $r(D) = H$ et $r(H) = O$.
+
+**b)** Angle : $\left(\overrightarrow{DH}, \overrightarrow{HO}\right)$ ; $\dfrac{z_O - z_H}{z_H - z_D} = \dfrac{1}{-i} = i$, donc **l'angle est $\dfrac{\pi}{2}$**. $r(z) = iz + b$ avec $r(D) = H$ : $-2 + b = i$, $b = 2 + i$, soit $r(z) = iz + 2 + i$. Centre : $z_I = \dfrac{2 + i}{1 - i} = \dfrac{(2 + i)(1 + i)}{2} = \dfrac{1 + 3i}{2}$. **$I$ est le milieu de $[OD]$** (centre du carré $DHOG$ : $ID = IH = IO$ et $DHO$ est rectangle isocèle en $H$).
+
+**c)** $r(A) = 2 + i = z_F$ : **$r(A) = F$** (géométriquement : $H$ est le milieu de $[DA]$, donc $r(H) = O$ est le milieu de $[r(D)\,r(A)] = [H\,r(A)]$, d'où $r(A)$ est le symétrique de $H$ par rapport à $O$, c'est-à-dire $F$).
+
+$r$ transforme le carré direct $DABC$ en un carré direct dont deux sommets consécutifs sont $r(D) = H$ et $r(A) = F$ : $B' = r(B)$ et $C' = r(C)$ sont tels que $HFB'C'$ soit un carré direct. En complexes : $z_{B'} = 2i + 2 + i = 2 + 3i$ et $z_{C'} = i(2 + 2i) + 2 + i = 3i$. $F$ est le milieu de $[BB']$ et $D$ celui de $[HC']$.
+
+**3. a)** $s = r \circ h$ est la composée d'une homothétie et d'une rotation : **$s$ est une similitude directe, de rapport $\dfrac{1}{2} \times 1 = \dfrac{1}{2}$ et d'angle $0 + \dfrac{\pi}{2} = \dfrac{\pi}{2}$**. $h(z) = 2i + \dfrac{1}{2}(z - 2i) = \dfrac{1}{2}z + i$, d'où $s(z) = i\left(\dfrac{1}{2}z + i\right) + 2 + i = \dfrac{i}{2}z + 1 + i$.
+
+**b)** $s(A) = r(h(A)) = r(H) = O$ ; $h(B) = O$ et $r(O) = G$, donc $s(B) = G$ ; $h(C) = G$ et $r(G) = D$ (car $i(1 + 2i) + 2 + i = 2i$), donc $s(C) = D$ ; $s(D) = r(D) = H$. **L'image du carré $ABCD$ est le carré $OGDH$.**
+
+**4. a)** $z_\Omega = \dfrac{1 + i}{1 - \frac{i}{2}} = \dfrac{2(1 + i)(2 + i)}{5} = \dfrac{2 + 6i}{5}$.
+
+L'angle de $s$ est $\dfrac{\pi}{2}$ : pour tout point $M \neq \Omega$, $\left(\overrightarrow{\Omega M}, \overrightarrow{\Omega\,s(M)}\right) = \dfrac{\pi}{2}$, donc $\Omega$ est sur le cercle de diamètre $[M\,s(M)]$. Avec $s(A) = O$, $s(B) = G$, $s(C) = D$, $s(D) = H$ : **$\Omega$ appartient aux cercles de diamètres $[AO]$, $[BG]$, $[CD]$ et $[DH]$**.
+
+**b)** $\Gamma$ est le cercle de centre $A$ passant par $\Omega$ ; $s(\Omega) = \Omega$ et $s(A) = O$, donc $s(\Gamma)$ est le cercle de centre $O$ passant par $\Omega$ : **$s(\Gamma) = \Gamma'$**.
+
+$A\Omega = AT$ et $O\Omega = OT$ : $(AO)$ est la médiatrice de $[\Omega T]$, et la symétrie d'axe $(AO)$ échange $\Omega$ et $T$ en fixant $A$ et $O$. Comme $\left(\overrightarrow{\Omega A}, \overrightarrow{\Omega O}\right) = \dfrac{\pi}{2}$ ($s(A) = O$), on obtient $\left(\overrightarrow{TA}, \overrightarrow{TO}\right) = -\dfrac{\pi}{2}$ : $\Omega$ et $T$ sont tous deux sur le cercle de diamètre $[AO]$. **$\Omega$, $A$, $O$ et $T$ sont cocycliques.** (En complexes : $(AO)$ est la droite $y = x$ et $z_T = \dfrac{6 + 2i}{5}$.)
+
+**c)** $M' = s(M) \in \Gamma'$. Angles inscrits (modulo $\pi$) : dans $\Gamma$, $2\left(\overrightarrow{TM}, \overrightarrow{T\Omega}\right) = \left(\overrightarrow{AM}, \overrightarrow{A\Omega}\right)$ ; dans $\Gamma'$, $2\left(\overrightarrow{T\Omega}, \overrightarrow{TM'}\right) = \left(\overrightarrow{O\Omega}, \overrightarrow{OM'}\right)$. Or $s$ transforme $A$, $\Omega$, $M$ en $O$, $\Omega$, $M'$ et conserve les angles orientés : $\left(\overrightarrow{O\Omega}, \overrightarrow{OM'}\right) = \left(\overrightarrow{A\Omega}, \overrightarrow{AM}\right)$. En additionnant :
+$$2\left(\overrightarrow{TM}, \overrightarrow{TM'}\right) = \left(\overrightarrow{AM}, \overrightarrow{A\Omega}\right) + \left(\overrightarrow{A\Omega}, \overrightarrow{AM}\right) = 0 \pmod{2\pi},$$
+donc $\left(\overrightarrow{TM}, \overrightarrow{TM'}\right) = 0 \pmod \pi$ : **$M$, $M'$ et $T$ sont alignés**.
+
+**d)** $A'$ est le symétrique de $\Omega$ par rapport à $A$ et $s$ conserve les milieux : $s(A')$ est le symétrique de $\Omega$ par rapport à $O$, c'est-à-dire **$s(A') = O'$**.
+
+Soit $\sigma$ l'application qui à $M$ associe le milieu de $[M\,s(M)]$. Avec $z' - z_\Omega = \dfrac{i}{2}(z - z_\Omega)$ pour $s$, le milieu vérifie $z_J - z_\Omega = \dfrac{1}{2}\left(1 + \dfrac{i}{2}\right)(z - z_\Omega) = \dfrac{2 + i}{4}(z - z_\Omega)$ : $\sigma$ est la similitude directe de centre $\Omega$, de rapport $\dfrac{\sqrt{5}}{4}$. Elle envoie $M$ sur $J$ et $A'$ sur le milieu $K$ de $[A'O']$.
+
+Le triangle $\Omega JK$ est donc l'image par $\sigma$ du triangle $\Omega MA'$, qui est rectangle en $M$ ($[\Omega A']$ est un diamètre de $\Gamma$). **Le triangle $\Omega JK$ est rectangle en $J$.**
+
+$K$ est fixe : $J$ appartient au cercle de diamètre $[\Omega K]$. Réciproquement, $J = \sigma(M)$ décrit l'image par $\sigma$ de $\Gamma$ privé de $\Omega$ et $T$, c'est-à-dire le cercle de diamètre $[\Omega K]$ privé de $\sigma(\Omega) = \Omega$ et de $\sigma(T)$. Or $\sigma(T)$ a pour affixe $\dfrac{2 + 6i}{5} + \dfrac{2 + i}{4} \times \dfrac{4 - 4i}{5} = 1 + i$ : $\sigma(T) = O$. **Le lieu de $J$ est le cercle de diamètre $[\Omega K]$ privé de $\Omega$ et de $O$** (avec $z_K = \dfrac{3 - i}{5}$).
+""", checks=[
+    "close((1 + I - I)/(I - 2*I), I) and close(I*2*I + 2 + I, I) and close((2 + I)/(1 - I), (1 + 3*I)/2) and close(I*0 + 2 + I, 2 + I)",
+    "close(I*2 + 2 + I, 2 + 3*I) and close(I*(2 + 2*I) + 2 + I, 3*I)",
+    "close(I*(Rational(1, 2)*(2 + 3*I) + I) + 2 + I, I/2*(2 + 3*I) + 1 + I) and close(I/2*0 + 1 + I, 1 + I) and close(I/2*2 + 1 + I, 1 + 2*I) and close(I/2*(2 + 2*I) + 1 + I, 2*I) and close(I/2*2*I + 1 + I, I)",
+    "close((1 + I)/(1 - I/2), (2 + 6*I)/5) and close(Abs((2 + 6*I)/5 - (1 + I)/2), Abs(1 + I)/2) and close(Abs((2 + 6*I)/5 - (3 + 2*I)/2), Abs(1 - 2*I)/2) and close(Abs((2 + 6*I)/5 - (1 + 2*I)), 1) and close(Abs((2 + 6*I)/5 - 3*I/2), Rational(1, 2))",
+    "close(Abs((6 + 2*I)/5), Abs((2 + 6*I)/5)) and close(Abs((6 + 2*I)/5 - (1 + I)), Abs((2 + 6*I)/5 - (1 + I)))",
+    "all(close(im((I/2*M + 1 + I - (6 + 2*I)/5)/(M - (6 + 2*I)/5)), 0) for M in [Abs((2 + 6*I)/5)*exp(I*th) for th in (Rational(7, 10), 2, 3, 5)])",
+    "close((2 + 6*I)/5 + (2 + I)/4*((4 - 4*I)/5), 1 + I) and close((2 + 6*I)/5 + (2 + I)/4*(-(2 + 6*I)/5 - (2 + 6*I)/5), (3 - I)/5)",
+])
+
+
+# ═══════════════════════════════ 2011 — session normale ═══════════════════════
+
+_add("bac-c-2011-sn-math-ex4", r"""
+**Exercice 4 (7 points)**
+
+Dans le plan orienté, on considère un triangle $ABC$ équilatéral direct de centre $G$ et de côté $a$, $a > 0$. Soient $I$, $J$ et $K$ les milieux respectifs des segments $[BC]$, $[CA]$ et $[AB]$. L'objectif de cet exercice est l'étude de quelques propriétés de la configuration précédente.
+
+**1. a)** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure (on pourra prendre la droite $(AB)$ horizontale).
+
+**b)** Montrer qu'il existe une unique rotation $r_1$ qui transforme $I$ en $A$ et $B$ en $J$.
+
+**c)** Déterminer un angle de $r_1$ et préciser son centre.
+
+**2)** On considère la rotation $r_2$ de centre $I$ et d'angle $\dfrac{\pi}{3}$.
+
+**a)** Déterminer $r_2(C)$ et $r_2(J)$.
+
+**b)** En déduire l'image de la droite $(AC)$ par $r_2$ puis la construire.
+
+**3)** Soit $h$ l'homothétie de centre $G$ et de rapport $k = -\dfrac{1}{2}$. On pose $s = r_1 \circ h$.
+
+**a)** Quelle est l'image du triangle $ABC$ par $h$ ?
+
+**b)** Montrer que $s$ est une similitude directe et donner son rapport et son angle.
+
+**c)** Déterminer $s(A)$. Que peut-on conclure ?
+
+**d)** Donner la forme réduite de $s$.
+
+**4)** On pose $s_1 = s$ et, pour tout $n \in \mathbb{N}^*$, $s_{n+1} = s \circ s_n$.
+
+**a)** Caractériser $s_3$.
+
+**b)** Soit $p = 10^{2011}$. Montrer que $s_{p-1}$ est une homothétie de rapport négatif.
+
+**5)** Pour tout point $M$ du plan, on pose $M_1 = r_1(M)$, $M_2 = r_2(M)$ et $M' = s(M)$.
+
+**a)** Déterminer $M_1$ et $M_2$ dans chacune des positions suivantes de $M$ : $M$ est en $I$ ; en $K$ ; ou en $A$.
+
+**b)** Montrer que, pour tout $M$ distinct de $A$, le triangle $AMM'$ est rectangle.
+
+**c)** Déterminer l'ensemble $\Gamma$ des points $M$ du plan tels que $M$, $M_1$ et $M_2$ soient alignés. (On pourra considérer les triangles $IMM_2$, $KMM_1$ et l'angle $\left(\overrightarrow{MK}, \overrightarrow{MI}\right)$.)
+
+**6)** On suppose dans cette question que $M$ est situé sur le cercle de diamètre $[AC]$, $M$ distinct du point $A$. Montrer que :
+
+**a)** la droite $(M_1M_2)$ passe par un point fixe que l'on déterminera ;
+
+**b)** la droite $(MM')$ passe par un point fixe que l'on déterminera ;
+
+**c)** l'angle $\left(\overrightarrow{M_1M_2}, \overrightarrow{MM'}\right)$ a une mesure constante $\alpha$ modulo $\pi$ que l'on déterminera.
+""", r"""
+On prend $a$ comme unité et le repère orthonormé direct d'origine $A$ d'axe $(AB)$, $w = e^{i\frac{\pi}{3}}$ : $z_A = 0$, $z_B = 1$, $z_C = w = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$, $z_G = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{6}$, $z_I = \dfrac{3}{4} + i\dfrac{\sqrt{3}}{4}$, $z_J = \dfrac{1}{4} + i\dfrac{\sqrt{3}}{4}$, $z_K = \dfrac{1}{2}$.
+
+**1. a)** Figure : triangle équilatéral $ABC$ ($[AB]$ horizontal), son centre $G$ et les milieux $I$, $J$, $K$.
+
+**b)** $IB = \dfrac{a}{2} = AJ$ et $I \neq B$. $\overrightarrow{IB}$ et $\overrightarrow{AJ}$ ne sont pas égaux (ils ne sont pas colinéaires) : le déplacement qui envoie $I$ sur $A$ et $B$ sur $J$ n'est pas une translation, **c'est une unique rotation $r_1$**.
+
+**c)** $\dfrac{z_J - z_A}{z_B - z_I} = \dfrac{\frac{1}{4} + i\frac{\sqrt{3}}{4}}{\frac{1}{4} - i\frac{\sqrt{3}}{4}} = e^{i\frac{2\pi}{3}}$ : **angle $\dfrac{2\pi}{3}$**. $r_1(z) = e^{i\frac{2\pi}{3}}z + b$ avec $r_1(I) = A$ : $b = \dfrac{3}{4} - i\dfrac{\sqrt{3}}{4}$ ; centre $\dfrac{b}{1 - e^{i\frac{2\pi}{3}}} = \dfrac{1}{2} = z_K$. **$r_1$ est la rotation de centre $K$ et d'angle $\dfrac{2\pi}{3}$** (en effet $KI = KA$, $KB = KJ$ et $\left(\overrightarrow{KI}, \overrightarrow{KA}\right) = \dfrac{2\pi}{3}$).
+
+**2. a)** $IC = IJ = \dfrac{a}{2}$ et $CIJ$ est équilatéral direct ($\left(\overrightarrow{IC}, \overrightarrow{IJ}\right) = \dfrac{\pi}{3}$), donc **$r_2(C) = J$** ; de même $IJK$ est équilatéral direct, donc **$r_2(J) = K$**.
+
+**b)** $r_2$ transforme la droite $(CJ) = (AC)$ en la droite $(JK)$ : **$r_2\big((AC)\big) = (JK)$**, la droite des milieux parallèle à $(BC)$.
+
+**3. a)** $\overrightarrow{GI} = -\dfrac{1}{2}\overrightarrow{GA}$ ($G$ est aux deux tiers de la médiane $[AI]$), et de même pour $B$ et $C$ : $h(A) = I$, $h(B) = J$, $h(C) = K$. **L'image du triangle $ABC$ par $h$ est le triangle $IJK$.**
+
+**b)** $s = r_1 \circ h$ est la composée d'une homothétie et d'une rotation : **$s$ est une similitude directe, de rapport $\dfrac{1}{2} \times 1 = \dfrac{1}{2}$ et d'angle $\pi + \dfrac{2\pi}{3} = -\dfrac{\pi}{3} \pmod{2\pi}$**.
+
+**c)** $s(A) = r_1(h(A)) = r_1(I) = A$ : **$A$ est le centre de $s$**.
+
+**d)** $s$ est la composée commutative de l'homothétie de centre $A$ et de rapport $\dfrac{1}{2}$ et de la rotation de centre $A$ et d'angle $-\dfrac{\pi}{3}$ : **$s = h_{\left(A, \frac{1}{2}\right)} \circ r_{\left(A, -\frac{\pi}{3}\right)}$** ; en complexes, $s(z) = \dfrac{1}{2}e^{-i\frac{\pi}{3}}z$.
+
+**4. a)** $s_n = s^n$ a pour centre $A$, rapport $\left(\dfrac{1}{2}\right)^n$ et angle $-\dfrac{n\pi}{3}$. Pour $n = 3$ : angle $-\pi$, **$s_3$ est l'homothétie de centre $A$ et de rapport $-\dfrac{1}{8}$**.
+
+**b)** $p - 1 = 10^{2011} - 1$ s'écrit avec $2011$ chiffres $9$ : il est divisible par $3$ et impair. $p - 1 = 3m$ avec $m$ impair, donc $s_{p-1} = (s_3)^m$ est l'homothétie de centre $A$ et de rapport $\left(-\dfrac{1}{8}\right)^m < 0$ ($m$ impair). **$s_{p-1}$ est une homothétie de rapport négatif.**
+
+**5. a)** $M = I$ : $M_1 = r_1(I) = A$ et $M_2 = I$ (centre de $r_2$).
+
+$M = K$ : $M_1 = K$ (centre de $r_1$) et $M_2 = r_2(K) = B$ ($IKB$ est équilatéral direct).
+
+$M = A$ : $r_1(A) = e^{i\frac{2\pi}{3}} \cdot 0 + b = \dfrac{3}{4} - i\dfrac{\sqrt{3}}{4}$ et $r_2(A) = z_I + w(0 - z_I) = \dfrac{3}{4} - i\dfrac{\sqrt{3}}{4}$ : **$M_1 = M_2$**, symétrique de $I$ par rapport à $(AB)$.
+
+**b)** $z_{M'} = q z_M$ avec $q = \dfrac{1}{2}e^{-i\frac{\pi}{3}} = \dfrac{1}{4} - i\dfrac{\sqrt{3}}{4}$. Pour $M \neq A$ :
+$$\dfrac{z_A - z_{M'}}{z_M - z_{M'}} = \dfrac{-q}{1 - q} = \dfrac{-\frac{1}{4} + i\frac{\sqrt{3}}{4}}{\frac{3}{4} + i\frac{\sqrt{3}}{4}} = i\dfrac{\sqrt{3}}{3},$$
+imaginaire pur : **le triangle $AMM'$ est rectangle en $M'$**.
+
+**c)** Pour $M$ distinct de $K$ et de $I$ : le triangle $KMM_1$ est isocèle en $K$ d'angle $\dfrac{2\pi}{3}$ en $K$, donc $\left(\overrightarrow{MM_1}, \overrightarrow{MK}\right) = \dfrac{\pi}{6}$ ; le triangle $IMM_2$ est équilatéral, et $\left(\overrightarrow{MI}, \overrightarrow{MM_2}\right) = -\dfrac{\pi}{3}$. Par Chasles :
+$$\left(\overrightarrow{MM_1}, \overrightarrow{MM_2}\right) = \dfrac{\pi}{6} + \left(\overrightarrow{MK}, \overrightarrow{MI}\right) - \dfrac{\pi}{3} = \left(\overrightarrow{MK}, \overrightarrow{MI}\right) - \dfrac{\pi}{6}.$$
+$M$, $M_1$, $M_2$ sont alignés si et seulement si $\left(\overrightarrow{MK}, \overrightarrow{MI}\right) = \dfrac{\pi}{6} \pmod \pi$. Or $\left(\overrightarrow{AK}, \overrightarrow{AI}\right) = \dfrac{\pi}{6}$ : c'est l'ensemble des points du cercle circonscrit au triangle $AKI$, privé de $K$ et $I$. Pour $M = K$ ou $M = I$, deux des trois points sont confondus : ils sont alignés.
+
+$JA = JK = JI = \dfrac{1}{2}$ ($J$ milieu de $[AC]$, $JK$ et $JI$ droites des milieux) : **$\Gamma$ est le cercle de centre $J$ et de rayon $\dfrac{a}{2}$, c'est-à-dire le cercle de diamètre $[AC]$**.
+
+**6. a)** $M \in \Gamma$, donc $M$, $M_1$, $M_2$ sont alignés et $(M_1M_2) = (MM_1)$ (si $M_1 \neq M_2$, c'est-à-dire $M \neq A$). Angle inscrit dans $\Gamma$ : $\left(\overrightarrow{MK}, \overrightarrow{MA}\right) = \left(\overrightarrow{IK}, \overrightarrow{IA}\right) = -\dfrac{\pi}{6} \pmod \pi$ ; et $\left(\overrightarrow{MK}, \overrightarrow{MM_1}\right) = -\dfrac{\pi}{6}$. Donc $M$, $M_1$, $A$ sont alignés : **la droite $(M_1M_2)$ passe par le point fixe $A$**.
+
+**b)** $\left(\overrightarrow{MA}, \overrightarrow{MM'}\right) = \arg\dfrac{z_{M'} - z_M}{z_A - z_M} = \arg(1 - q) = \dfrac{\pi}{6}$, et l'angle inscrit donne $\left(\overrightarrow{MA}, \overrightarrow{MK}\right) = \dfrac{\pi}{6} \pmod \pi$. Donc $M$, $M'$, $K$ sont alignés : **la droite $(MM')$ passe par le point fixe $K$** (pour $M \neq K$ ; si $M = K$, $(MM')$ passe évidemment par $K$).
+
+**c)** $(M_1M_2) = (MA)$ et $(MM') = (MK)$, donc $\left(\overrightarrow{M_1M_2}, \overrightarrow{MM'}\right) = \left(\overrightarrow{MA}, \overrightarrow{MK}\right) = \dfrac{\pi}{6} \pmod \pi$ : **$\alpha = \dfrac{\pi}{6}$**.
+""", checks=[
+    "close((Rational(1, 4) + sqrt(3)*I/4)/(1 - (Rational(3, 4) + sqrt(3)*I/4)), exp(2*I*pi/3)) and close((Rational(3, 4) - sqrt(3)*I/4)/(1 - exp(2*I*pi/3)), Rational(1, 2))",
+    "close(Rational(3, 4) + sqrt(3)*I/4 + exp(I*pi/3)*(exp(I*pi/3) - (Rational(3, 4) + sqrt(3)*I/4)), Rational(1, 4) + sqrt(3)*I/4) and close(Rational(3, 4) + sqrt(3)*I/4 + exp(I*pi/3)*(Rational(1, 4) + sqrt(3)*I/4 - (Rational(3, 4) + sqrt(3)*I/4)), Rational(1, 2))",
+    "close(exp(2*I*pi/3)*(Rational(1, 2) + sqrt(3)*I/6 - (0 - (Rational(1, 2) + sqrt(3)*I/6))/2) + Rational(3, 4) - sqrt(3)*I/4, 0)",
+    "close((exp(-I*pi/3)/2)**3, -Rational(1, 8)) and close(Mod(10**2011 - 1, 6), 3)",
+    "close(Rational(3, 4) + sqrt(3)*I/4 + exp(I*pi/3)*(Rational(1, 2) - (Rational(3, 4) + sqrt(3)*I/4)), 1) and close(Rational(3, 4) + sqrt(3)*I/4 - exp(I*pi/3)*(Rational(3, 4) + sqrt(3)*I/4), Rational(3, 4) - sqrt(3)*I/4)",
+    "close(-(exp(-I*pi/3)/2)/(1 - exp(-I*pi/3)/2), sqrt(3)*I/3) and close(arg(1 - exp(-I*pi/3)/2), pi/6)",
+    "all(close(im((Rational(3, 4) + sqrt(3)*I/4 + exp(I*pi/3)*(M - Rational(3, 4) - sqrt(3)*I/4) - M)/(exp(2*I*pi/3)*M + Rational(3, 4) - sqrt(3)*I/4 - M)), 0) for M in [Rational(1, 4) + sqrt(3)*I/4 + exp(I*th)/2 for th in (Rational(3, 10), 1, 2, 4)])",
+    "all(close(im((exp(2*I*pi/3)*M + Rational(3, 4) - sqrt(3)*I/4)/M), 0) and close(im((exp(-I*pi/3)/2*M - Rational(1, 2))/(M - Rational(1, 2))), 0) for M in [Rational(1, 4) + sqrt(3)*I/4 + exp(I*th)/2 for th in (Rational(3, 10), 1, 2, 4)])",
+])
