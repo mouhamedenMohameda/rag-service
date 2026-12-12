@@ -401,9 +401,9 @@ Pour chacune des six questions suivantes, une et une seule des réponses propos�
 |---|---|---|---|---|
 | 1 | La valeur de $w_2$ est égale à | $-1$ | $0$ | $1$ |
 | 2 | La valeur de $x_2$ est égale à | $1 + 2\ln 3$ | $2\ln 3 - 1$ | $1 - 2\ln 3$ |
-| 3 | La suite $(S_n)$ est géométrique de raison | $\dfrac{1}{e}$ | $e$ | $e^2$ |
+| 3 | La suite $(w_n)$ est géométrique de raison | $\dfrac{1}{e}$ | $e$ | $e^2$ |
 | 4 | Le terme général de la suite $(x_n)$ est | $1 + n\ln 3$ | $n\ln 3 - 1$ | $1 - n\ln 3$ |
-| 5 | $S_{n+1}$ s'écrit sous la forme | $e^{-1-u_n}$ | $e^{-u_n}$ | $e^{-1+u_n}$ |
+| 5 | $w_{n+1}$ s'écrit sous la forme | $e^{-1-u_n}$ | $e^{-u_n}$ | $e^{-1+u_n}$ |
 | 6 | $\lim\limits_{n \to +\infty} S_n$ est égale à | $\dfrac{e}{e - 1}$ | $\dfrac{e^2}{e - 1}$ | $\dfrac{e^3}{e - 1}$ |
 
 Recopier sur la feuille de réponse et compléter le tableau ci-dessous en choisissant la bonne réponse. Aucune justification n'est demandée.
@@ -411,7 +411,7 @@ Recopier sur la feuille de réponse et compléter le tableau ci-dessous en chois
 | Question | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Réponse | | | | | | |
-""", note="Q3 et Q5 : énoncés mal formulés dans le recueil (S_n n'est pas une suite géométrique ; l'expression de S_{n+1} est ambiguë). À reprendre sur le PDF officiel avant de corriger.")
+""", note="Q3 et Q5 : le recueil imprime (S_n) et S_{n+1} mais son corrigé lit (w_n) et w_{n+1} (S_n n'est pas géométrique) ; énoncé rétabli ainsi, à confirmer sur le PDF officiel.")
 
 _add("bac-d-2025-sc-math-ex2", CPLX, r"""
 **Exercice 2 (5 points)**
