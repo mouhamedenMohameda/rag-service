@@ -41,14 +41,14 @@ Parmi les réponses proposées, pour chaque question, une seule réponse est cor
 | 3 | Forme de $v_{n+1}$ | $\dfrac{1}{2}v_n + 1$ | $\dfrac{1}{e}v_n - 1$ | $\dfrac{1}{2}v_n - 1$ |
 | 4 | Nature de $(w_n)$ | Géométrique | Arithmétique | Constante |
 | 5 | Terme général de $w_n$ | $\left(\dfrac{1}{2}\right)^n$ | $\left(\dfrac{1}{2}\right)^{n-1}$ | $\left(\dfrac{1}{2}\right)^{n-2}$ |
-| 6 | Expression de $u_n$ | $\dfrac{1}{e}$ | $\dfrac{2}{e}\left(\dfrac{1}{2}\right)^{n-1}$ | $\dfrac{e^2}{e}\left(\dfrac{1}{2}\right)^n$ |
+| 6 | Expression de $u_n$ | $\dfrac{1}{e^2}\,e^{\left(\frac{1}{2}\right)^{n-1}}$ | (illisible dans le recueil) | (illisible dans le recueil) |
 
 Recopier sur la feuille de réponse et compléter le tableau ci-dessous en choisissant la bonne réponse. Aucune justification n'est demandée.
 
 | Question | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Réponse | | | | | | |
-""", note="Q6 : le texte du recueil est partiellement illisible (réponses B et C) ; à reprendre sur le PDF officiel avant de corriger.")
+""", note="Q6 : seule la réponse A (donnée par le corrigé du recueil) est lisible ; les réponses B et C sont illisibles dans le recueil et à reprendre sur le PDF officiel.")
 
 _add("bac-d-2023-sc-math-ex2", PROBA, r"""
 **Exercice 2 (3 points)**
