@@ -9,7 +9,7 @@
 #    définit CORRECTIONS), toujours avec le contrôle qualité préalable ;
 #    un module déjà chargé est simplement « déjà à jour » (rien n'est réécrit) ;
 # 3. validation + publication automatiques du contenu vérifié (AUTO_PUBLISH,
-#    défaut « C:math ») ;
+#    défaut « C:math D:math ») ;
 # 4. redémarrage de rag-service et rapport d'avancement.
 # Les exercices validés par l'admin ne sont jamais modifiés.
 set -uo pipefail
@@ -111,8 +111,8 @@ for m in "${CHAPS[@]}"; do
 done
 
 # Validation + publication automatiques du contenu vérifié (décision admin
-# 12/12/2026 : Maths C). Ajouter d'autres « série:matière » dans AUTO_PUBLISH.
-for scope in ${AUTO_PUBLISH:-C:math}; do
+# 12/12/2026 : Maths C puis Maths D). Ajouter d'autres « série:matière » dans AUTO_PUBLISH.
+for scope in ${AUTO_PUBLISH:-C:math D:math}; do
   f=${scope%%:*}; m=${scope##*:}
   out=$("$PY" scripts/validate_and_publish.py --filiere "$f" --matiere "$m" --apply 2>&1) \
     && echo "  publication $f × $m : $(tail -1 <<<"$out")" \
