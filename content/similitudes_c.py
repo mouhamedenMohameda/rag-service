@@ -953,3 +953,499 @@ $$\mathcal{A} = \dfrac{1}{2}\,AB \times AM_{2019} = \dfrac{a^2}{2}\left(\dfrac{\
     "close(sqrt(3)/2*exp(I*pi/6), Rational(3, 4) + sqrt(3)*I/4) and close(sqrt(3)/2*exp(I*pi/6)*(Rational(3, 4) + sqrt(3)*I/4), Rational(3, 8) + 3*sqrt(3)*I/8)",
     "close(1 - 1/(sqrt(3)/2*exp(I*pi/6)), I/sqrt(3)) and close(arg(exp(I*2019*pi/6)), pi/2)",
 ])
+
+
+# ═══════════════════════════════ 2021 — session normale ═══════════════════════
+
+_add("bac-c-2021-sn-math-ex2", r"""
+**Exercice 2 (4 points)**
+
+$ABCD$ est un rectangle de centre $O$ tel que $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \dfrac{\pi}{3} \, [2\pi]$. Soient $E$ le symétrique de $B$ par rapport à $(AC)$, $F$ celui de $O$ par rapport à $A$, $I$ le milieu de $[OA]$ et $J$ celui de $[OD]$.
+
+**1)** Faire une figure soignée.
+
+**2)** Justifier que le triangle $BEF$ est équilatéral direct.
+
+**3)** Montrer que les points $O$, $E$, $F$ et $B$ appartiennent à un même cercle. Préciser son centre.
+
+**4. a)** Montrer qu'il existe un unique antidéplacement $f$ transformant $F$ en $O$ et $A$ en $D$.
+
+**b)** Justifier que $f$ est une symétrie glissante et donner sa forme réduite.
+
+**5. a)** Montrer qu'il existe une unique similitude directe $S$ transformant $E$ en $O$ et $B$ en $C$.
+
+**b)** Déterminer le rapport de $S$ et une mesure de son angle.
+
+**c)** Montrer que le centre de $S$ appartient aux cercles de diamètres respectifs $[OE]$ et $[BC]$. Préciser le centre de $S$.
+
+**d)** Déterminer l'image de $C$ par $S$ et construire le point $K = S(D)$.
+
+**e)** Soit $(M_n)$ la suite des points du plan tels que $M_0 = B$ et, pour tout $n \in \mathbb{N}$, $M_{n+1} = S(M_n)$. Vérifier que $M_{2021} \in [JC]$.
+""", r"""
+On prend $AB$ comme unité et le repère orthonormé direct d'origine $A$ d'axe $(AB)$. Comme $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \dfrac{\pi}{3}$ et que $ABC$ est rectangle en $B$ : $AC = \dfrac{AB}{\cos\frac{\pi}{3}} = 2$, $BC = \sqrt{3}$. Donc $z_A = 0$, $z_B = 1$, $z_C = 1 + i\sqrt{3}$, $z_D = i\sqrt{3}$, $z_O = \dfrac{1 + i\sqrt{3}}{2}$, et $OA = OB = OC = OD = 1$.
+
+$E$ : la symétrie d'axe $(AC)$ s'écrit $z \mapsto e^{i\frac{2\pi}{3}}\bar z$, donc $z_E = e^{i\frac{2\pi}{3}} = -\dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$. $z_F = -z_O = -\dfrac{1}{2} - i\dfrac{\sqrt{3}}{2}$, $z_I = \dfrac{z_O}{2}$, $z_J = \dfrac{z_O + z_D}{2} = \dfrac{1}{4} + \dfrac{3\sqrt{3}}{4}i$.
+
+**1)** Figure : rectangle $ABCD$ avec $AB = 1$, $BC = \sqrt{3}$ ; $E$ au-dessus de $A$ à gauche, $F$ sous $A$ à gauche, $I$ et $J$ milieux de $[OA]$ et $[OD]$.
+
+**2)** $AE = AB = 1$ (symétrie) et $\left(\overrightarrow{AB}, \overrightarrow{AE}\right) = 2\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \dfrac{2\pi}{3}$ ; $AF = AO = 1$ et $F$ a pour argument $-\dfrac{2\pi}{3}$. Les points $B$, $E$, $F$ sont donc sur le cercle de centre $A$ de rayon $1$, aux arguments $0$, $\dfrac{2\pi}{3}$, $\dfrac{4\pi}{3}$ : le triangle $BEF$ est équilatéral. En complexes : $\dfrac{z_F - z_B}{z_E - z_B} = e^{i\frac{\pi}{3}}$, donc $BF = BE$ et $\left(\overrightarrow{BE}, \overrightarrow{BF}\right) = \dfrac{\pi}{3}$ : **$BEF$ est équilatéral direct**.
+
+**3)** $AB = AE = AF = AO = 1$ : **$O$, $E$, $F$, $B$ sont sur le cercle de centre $A$ et de rayon $AB$**.
+
+**4. a)** $FA = AO = 1$ et $OD = 1$ : $FA = OD$ et $F \neq A$. Il existe donc un unique antidéplacement $f$ tel que $f(F) = O$ et $f(A) = D$.
+
+**b)** Écriture $z' = \alpha\bar z + \beta$ : $f(A) = D$ donne $\beta = i\sqrt{3}$ ; $f(F) = O$ donne $\alpha\left(-\dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}\right) + i\sqrt{3} = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$, soit $\alpha\left(-\dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}\right) = \dfrac{1}{2} - i\dfrac{\sqrt{3}}{2}$, donc $\alpha = -1$ :
+$$f(z) = -\bar z + i\sqrt{3}.$$
+$f \circ f(z) = -\overline{\left(-\bar z + i\sqrt{3}\right)} + i\sqrt{3} = z + 2i\sqrt{3}$ : $f \circ f$ est une translation de vecteur non nul, donc $f$ n'est pas une symétrie orthogonale : **$f$ est une symétrie glissante**.
+
+$z \mapsto -\bar z$ est la symétrie d'axe la droite des imaginaires purs, c'est-à-dire $(AD)$, et $i\sqrt{3}$ est l'affixe de $\overrightarrow{AD}$, qui dirige cet axe. **Forme réduite : $f = t_{\overrightarrow{AD}} \circ s_{(AD)}$.**
+
+**5. a)** $E \neq B$ et $O \neq C$ : il existe une unique similitude directe $S$ telle que $S(E) = O$ et $S(B) = C$.
+
+**b)** $\dfrac{z_C - z_O}{z_B - z_E} = \dfrac{\frac{1}{2} + i\frac{\sqrt{3}}{2}}{\frac{3}{2} - i\frac{\sqrt{3}}{2}} = \dfrac{(1 + i\sqrt{3})(3 + i\sqrt{3})}{12} = \dfrac{4i\sqrt{3}}{12} = \dfrac{\sqrt{3}}{3}i$. **Rapport $\dfrac{\sqrt{3}}{3}$, angle $\dfrac{\pi}{2}$.** Ainsi $S(z) = \dfrac{\sqrt{3}}{3}iz + 1 + \dfrac{2\sqrt{3}}{3}i$.
+
+**c)** Soit $\Omega$ le centre de $S$. $S(E) = O$ donne $\left(\overrightarrow{\Omega E}, \overrightarrow{\Omega O}\right) = \dfrac{\pi}{2}$ : **$\Omega$ est sur le cercle de diamètre $[OE]$** ; $S(B) = C$ donne $\left(\overrightarrow{\Omega B}, \overrightarrow{\Omega C}\right) = \dfrac{\pi}{2}$ : **$\Omega$ est sur le cercle de diamètre $[BC]$**.
+
+Le point $J$ convient : $OD = DE = OE = 1$, le triangle $ODE$ est équilatéral et sa médiane $(EJ)$ est perpendiculaire à $(OD)$ ; de même $OCD$ est équilatéral et $(CJ) \perp (OD)$. Plus précisément,
+$$\dfrac{z_O - z_J}{z_E - z_J} = \dfrac{\frac{1}{4} - i\frac{\sqrt{3}}{4}}{-\frac{3}{4} - i\frac{\sqrt{3}}{4}} = \dfrac{\sqrt{3}}{3}i,$$
+donc $JO = \dfrac{\sqrt{3}}{3}JE$ et $\left(\overrightarrow{JE}, \overrightarrow{JO}\right) = \dfrac{\pi}{2}$ : $J$ est le point fixe de la similitude de rapport $\dfrac{\sqrt{3}}{3}$, d'angle $\dfrac{\pi}{2}$ qui envoie $E$ sur $O$. **Le centre de $S$ est $J$.** (Les deux cercles se coupent en $I$ et $J$ ; $I$ ne convient pas car $\left(\overrightarrow{IE}, \overrightarrow{IO}\right) = -\dfrac{\pi}{2}$.)
+
+**d)** $S(C) = \dfrac{\sqrt{3}}{3}i(1 + i\sqrt{3}) + 1 + \dfrac{2\sqrt{3}}{3}i = i\sqrt{3}$ : **$S(C) = D$**.
+
+$K = S(D)$ : $S(z_D) = \dfrac{\sqrt{3}}{3}i \cdot i\sqrt{3} + 1 + \dfrac{2\sqrt{3}}{3}i = \dfrac{2\sqrt{3}}{3}i$. **$K$ est le point de $[AD]$ tel que $AK = \dfrac{2}{3}AD$** ; on le construit comme l'intersection de $(AD)$ avec la perpendiculaire à $(BD)$ en $J$ (car $\left(\overrightarrow{JD}, \overrightarrow{JK}\right) = \dfrac{\pi}{2}$).
+
+**e)** $M_1 = S(B) = C$ et, $J$ étant le centre de $S$, $z_{M_n} - z_J = \left(\dfrac{\sqrt{3}}{3}i\right)^{n - 1}(z_C - z_J)$ pour $n \geq 1$. Pour $n = 2021$ : $\left(\dfrac{\sqrt{3}}{3}i\right)^{2020} = \dfrac{i^{2020}}{3^{1010}} = \dfrac{1}{3^{1010}}$ car $i^{2020} = (i^4)^{505} = 1$. Donc
+$$\overrightarrow{JM_{2021}} = \dfrac{1}{3^{1010}}\,\overrightarrow{JC}, \quad 0 < \dfrac{1}{3^{1010}} < 1,$$
+**$M_{2021} \in [JC]$**.
+""", checks=[
+    "close(exp(2*I*pi/3)*conjugate(1), -Rational(1, 2) + sqrt(3)*I/2) and close((-Rational(1, 2) - sqrt(3)*I/2 - 1)/(-Rational(1, 2) + sqrt(3)*I/2 - 1), exp(I*pi/3))",
+    "close(-conjugate(-Rational(1, 2) - sqrt(3)*I/2) + sqrt(3)*I, Rational(1, 2) + sqrt(3)*I/2) and close(-conjugate(0) + sqrt(3)*I, sqrt(3)*I)",
+    "close((1 + sqrt(3)*I - (Rational(1, 2) + sqrt(3)*I/2))/(1 - (-Rational(1, 2) + sqrt(3)*I/2)), sqrt(3)*I/3)",
+    "close((Rational(1, 2) + sqrt(3)*I/2 - (Rational(1, 4) + 3*sqrt(3)*I/4))/(-Rational(1, 2) + sqrt(3)*I/2 - (Rational(1, 4) + 3*sqrt(3)*I/4)), sqrt(3)*I/3)",
+    "close((1 + 2*sqrt(3)*I/3)/(1 - sqrt(3)*I/3), Rational(1, 4) + 3*sqrt(3)*I/4)",
+    "close(sqrt(3)*I/3*(1 + sqrt(3)*I) + 1 + 2*sqrt(3)*I/3, sqrt(3)*I) and close(sqrt(3)*I/3*sqrt(3)*I + 1 + 2*sqrt(3)*I/3, 2*sqrt(3)*I/3)",
+    "close(I**2020, 1)",
+])
+
+
+# ═══════════════════════════════ 2022 — session complémentaire ════════════════
+
+_add("bac-c-2022-sc-math-ex3", r"""
+**Exercice 3 (4 points)**
+
+$ABCD$ est un losange tel que $\left(\overrightarrow{AB}, \overrightarrow{AD}\right) = \dfrac{\pi}{3} \, [2\pi]$ ; $E$ et $F$ sont les symétriques de $A$, respectivement, par rapport à $B$ et $D$.
+
+**1. a)** Faire une figure illustrant les données de l'exercice.
+
+**b)** Montrer que le triangle $AEF$ est équilatéral direct.
+
+**2)** Soit $f$ une isométrie qui transforme $D$ en $B$ et $F$ en $E$.
+
+**a)** On suppose que $f$ est un antidéplacement. Déterminer sa nature et le caractériser.
+
+**b)** On suppose que $f$ est un déplacement. Montrer que $f$ est une rotation (qu'on notera par la suite $r$) et préciser ses éléments caractéristiques.
+
+**3. a)** Montrer qu'il existe une unique similitude directe $s$ qui transforme $A$ en $E$ et $F$ en $C$.
+
+**b)** Déterminer le rapport et une mesure de l'angle de $s$.
+
+**c)** Montrer que le centre $I$ de $s$ appartient au cercle circonscrit au triangle $AEF$.
+
+**d)** Montrer que $I$ appartient à la droite $(AC)$. Placer le point $I$.
+
+**4)** Soit $h = s \circ r$ où $r$ est la rotation définie dans la question 2. b).
+
+**a)** Montrer que $h$ est une homothétie et déterminer son rapport.
+
+**b)** Déduire que le centre $\Omega$ de $h$ est le barycentre du système $\{(A, 1) ; (E, -2)\}$. Placer $\Omega$.
+""", r"""
+On prend $AB$ comme unité, repère orthonormé direct d'origine $A$ d'axe $(AB)$, et on note $w = e^{i\frac{\pi}{3}}$ : $z_A = 0$, $z_B = 1$, $z_D = w$, $z_C = 1 + w$, $z_E = 2$, $z_F = 2w$. Les triangles $ABD$ et $BCD$ sont équilatéraux.
+
+**1. a)** Figure : losange $ABCD$ d'angle $60°$ en $A$, $E$ sur $(AB)$ avec $B$ milieu de $[AE]$, $F$ sur $(AD)$ avec $D$ milieu de $[AF]$.
+
+**b)** $AE = 2AB = 2AD = AF$ et $\left(\overrightarrow{AE}, \overrightarrow{AF}\right) = \left(\overrightarrow{AB}, \overrightarrow{AD}\right) = \dfrac{\pi}{3}$ : **le triangle $AEF$ est équilatéral direct**. De plus le milieu de $[EF]$ a pour affixe $1 + w = z_C$ : **$C$ est le milieu de $[EF]$** (théorème des milieux : $\overrightarrow{BC} = \overrightarrow{AD} = \dfrac{1}{2}\overrightarrow{AF}$).
+
+**2. a)** $DF = BE = 1$ et $D \neq F$, donc un tel antidéplacement existe et est unique. $f(z) = \alpha\bar z + \beta$ : $\alpha\bar w + \beta = 1$ et $2\alpha\bar w + \beta = 2$, d'où $\alpha\bar w = 1$, $\alpha = w$ et $\beta = 0$ : $f(z) = w\bar z$. $f(A) = A$ : $f$ a un point fixe, **$f$ est une symétrie orthogonale** ; son axe passe par $A$ et par le milieu $C$ de $[EF]$ ($f$ échange $E$ et $F$ puisque $f(F) = E$). **$f = s_{(AC)}$.**
+
+**b)** $f$ est un déplacement. $\overrightarrow{DF} = \overrightarrow{AD}$ et $\overrightarrow{BE} = \overrightarrow{AB}$ ne sont pas égaux, donc $f$ n'est pas une translation : **$f$ est une rotation $r$**, d'angle $\left(\overrightarrow{DF}, \overrightarrow{BE}\right) = \left(\overrightarrow{AD}, \overrightarrow{AB}\right) = -\dfrac{\pi}{3}$. $r(z) = \bar w z + b$ et $r(D) = B$ donne $\bar w w + b = 1$, donc $b = 0$ : **$r$ est la rotation de centre $A$ et d'angle $-\dfrac{\pi}{3}$**.
+
+**3. a)** $A \neq F$ et $E \neq C$ : il existe une unique similitude directe $s$ telle que $s(A) = E$ et $s(F) = C$.
+
+**b)** $\dfrac{z_C - z_E}{z_F - z_A} = \dfrac{w - 1}{2w} = \dfrac{e^{i\frac{2\pi}{3}}}{2e^{i\frac{\pi}{3}}} = \dfrac{1}{2}e^{i\frac{\pi}{3}}$ (car $w - 1 = w^2$). **Rapport $\dfrac{1}{2}$, angle $\dfrac{\pi}{3}$** ; $s(z) = \dfrac{w}{2}z + 2$.
+
+**c)** $s(A) = E$ donne $\left(\overrightarrow{IA}, \overrightarrow{IE}\right) = \dfrac{\pi}{3}$ et, dans le triangle équilatéral, $\left(\overrightarrow{FA}, \overrightarrow{FE}\right) = \dfrac{\pi}{3}$. Ces angles sont égaux, donc **$I$, $A$, $E$, $F$ sont cocycliques : $I$ est sur le cercle circonscrit à $AEF$**.
+
+**d)** Dans le triangle $IAE$ : $IE = \dfrac{1}{2}IA$ et $\widehat{AIE} = \dfrac{\pi}{3}$, donc $AE^2 = IA^2 + \dfrac{IA^2}{4} - IA^2 \cdot \dfrac{1}{2} = \dfrac{3}{4}IA^2 = IA^2 - IE^2$ : le triangle $IAE$ est rectangle en $E$. $[AI]$ est donc un diamètre du cercle circonscrit à $AEF$, qui passe par son centre ; ce centre est sur la médiane $(AC)$ du triangle équilatéral. **$I \in (AC)$.**
+
+En complexes : $z_I = \dfrac{2}{1 - \frac{w}{2}} = 2 + \dfrac{2\sqrt{3}}{3}i = \dfrac{4}{3}z_C$ : $I$ est sur $(AC)$ au-delà de $C$, avec $AI = \dfrac{4}{3}AC$ (point diamétralement opposé à $A$).
+
+**4. a)** $h = s \circ r$ est une similitude directe de rapport $\dfrac{1}{2} \times 1 = \dfrac{1}{2}$ et d'angle $\dfrac{\pi}{3} - \dfrac{\pi}{3} = 0$ : **$h$ est une homothétie de rapport $\dfrac{1}{2}$**. En complexes : $h(z) = \dfrac{w}{2}\bar w z + 2 = \dfrac{1}{2}z + 2$.
+
+**b)** $h(A) = s(r(A)) = s(A) = E$, donc $\overrightarrow{\Omega E} = \dfrac{1}{2}\overrightarrow{\Omega A}$, soit $\overrightarrow{\Omega A} - 2\overrightarrow{\Omega E} = \vec 0$ : **$\Omega = \text{bar}\{(A, 1) ; (E, -2)\}$**. $z_\Omega = \dfrac{0 - 2 \times 2}{1 - 2} = 4$ : $\Omega$ est sur $(AB)$, avec $E$ milieu de $[A\Omega]$.
+""", checks=[
+    "close(exp(I*pi/3)*conjugate(exp(I*pi/3)), 1) and close(exp(I*pi/3)*conjugate(2*exp(I*pi/3)), 2) and close((2 + 2*exp(I*pi/3))/2, 1 + exp(I*pi/3))",
+    "close(exp(-I*pi/3)*exp(I*pi/3), 1) and close(exp(-I*pi/3)*2*exp(I*pi/3), 2)",
+    "close((1 + exp(I*pi/3) - 2)/(2*exp(I*pi/3)), exp(I*pi/3)/2)",
+    "close(2/(1 - exp(I*pi/3)/2), 2 + 2*sqrt(3)*I/3) and close(Abs(2 + 2*sqrt(3)*I/3 - (2 + 2*exp(I*pi/3))/3), Abs((2 + 2*exp(I*pi/3))/3))",
+    "close((2 + 2*sqrt(3)*I/3)/(1 + exp(I*pi/3)), Rational(4, 3))",
+    "close(exp(I*pi/3)/2*exp(-I*pi/3), Rational(1, 2)) and close((0 - 2*2)/(1 - 2), 4) and close(Rational(1, 2)*4 + 2, 4)",
+])
+
+
+# ═══════════════════════════════ 2022 — session normale ═══════════════════════
+
+_add("bac-c-2022-sn-math-ex3", r"""
+**Exercice 3 (4 points)**
+
+Soit $ABC$ un triangle équilatéral direct de centre $O$ et $D$ le symétrique de $O$ par rapport à $(AC)$. On note $I$, $J$ et $K$ les milieux respectifs des segments $[AB]$, $[BC]$ et $[CA]$.
+
+**1)** Faire une figure soignée illustrant les données précédentes.
+
+**2. a)** Montrer qu'il existe un unique déplacement $f$ qui transforme $B$ en $C$ et $O$ en $D$.
+
+**b)** Justifier que $f$ est une rotation et préciser ses éléments caractéristiques.
+
+**c)** En utilisant une décomposition convenable, déterminer la nature et les éléments caractéristiques de la transformation $t_{\overrightarrow{AB}} \circ f$.
+
+**3. a)** Montrer qu'il existe un unique antidéplacement $g$ qui transforme $A$ en $C$ et $K$ en $J$.
+
+**b)** Prouver que $g$ est une symétrie glissante et donner sa forme réduite.
+
+**4)** On considère la transformation $S = h \circ f$ où $h$ est l'homothétie de centre $B$ et de rapport $\dfrac{1}{2}$ et $f$ la transformation définie dans la question 2.
+
+**a)** Déterminer $S(O)$ puis caractériser $S$.
+
+**b)** On considère la suite des points $(M_n)$ définie par $M_0 = A$ et, pour tout $n \in \mathbb{N}$, $M_{n+1} = S(M_n)$. Montrer que pour tout $n \in \mathbb{N}$, $\left(\overrightarrow{OM_n}, \overrightarrow{OM_{n+3}}\right) = \pi$, puis en déduire que $M_{2022} \in [OA]$.
+""", r"""
+On prend $AB$ comme unité, repère orthonormé direct d'origine $A$ d'axe $(AB)$, $w = e^{i\frac{\pi}{3}}$ : $z_A = 0$, $z_B = 1$, $z_C = w = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$, $z_O = \dfrac{1 + w}{3} = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{6}$.
+
+La symétrie d'axe $(AC)$ s'écrit $z \mapsto w^2\bar z$, donc $z_D = w^2\bar z_O = \dfrac{\sqrt{3}}{3}i$. $z_I = \dfrac{1}{2}$, $z_J = \dfrac{3}{4} + i\dfrac{\sqrt{3}}{4}$, $z_K = \dfrac{1}{4} + i\dfrac{\sqrt{3}}{4}$.
+
+**1)** Figure : triangle équilatéral $ABC$ ($[AB]$ horizontal), son centre $O$, $D$ symétrique de $O$ par rapport à $(AC)$ (à l'extérieur du triangle, du côté de $(AC)$ opposé à $B$), et les milieux $I$, $J$, $K$.
+
+**2. a)** $BO = CO$ ($O$ centre du triangle) et $CO = CD$ (symétrie d'axe $(AC)$, $C$ sur l'axe) : $BO = CD$, avec $B \neq O$. Il existe donc un unique déplacement $f$ tel que $f(B) = C$ et $f(O) = D$.
+
+**b)** $\dfrac{z_D - z_C}{z_O - z_B} = \dfrac{-\frac{1}{2} - i\frac{\sqrt{3}}{6}}{-\frac{1}{2} + i\frac{\sqrt{3}}{6}} = w$ : $\overrightarrow{BO} \neq \overrightarrow{CD}$, donc $f$ n'est pas une translation : **$f$ est une rotation d'angle $\dfrac{\pi}{3}$**. $f(z) = wz + b$ et $f(B) = C$ donne $w + b = w$, $b = 0$ : **$f$ est la rotation de centre $A$ et d'angle $\dfrac{\pi}{3}$** (en effet $AB = AC$ et $(\overrightarrow{AB}, \overrightarrow{AC}) = \dfrac{\pi}{3}$).
+
+**c)** Soit $d$ la perpendiculaire à $(AB)$ en $A$. L'angle de $(AC)$ à $d$ vaut $\dfrac{\pi}{2} - \dfrac{\pi}{3} = \dfrac{\pi}{6}$, donc $f = s_d \circ s_{(AC)}$ (rotation de centre $A$ d'angle $2 \times \dfrac{\pi}{6}$). La translation de vecteur $\overrightarrow{AB}$ s'écrit $t_{\overrightarrow{AB}} = s_{d'} \circ s_d$, où $d'$ est l'image de $d$ par la translation de vecteur $\dfrac{1}{2}\overrightarrow{AB}$ : c'est la médiatrice de $[AB]$, c'est-à-dire $(CI)$. Donc
+$$t_{\overrightarrow{AB}} \circ f = s_{(CI)} \circ s_d \circ s_d \circ s_{(AC)} = s_{(CI)} \circ s_{(AC)}.$$
+$(AC)$ et $(CI)$ se coupent en $C$ et l'angle de $(CA)$ à $(CI)$ vaut $\dfrac{\pi}{6}$ : **$t_{\overrightarrow{AB}} \circ f$ est la rotation de centre $C$ et d'angle $\dfrac{\pi}{3}$**. (Vérification : $z \mapsto wz + 1$ fixe $\dfrac{1}{1 - w} = w = z_C$.)
+
+**3. a)** $AK = \dfrac{1}{2} = CJ$ et $A \neq K$ : il existe un unique antidéplacement $g$ tel que $g(A) = C$ et $g(K) = J$.
+
+**b)** $g(z) = \alpha\bar z + \beta$ : $\beta = w$ et $\alpha\bar z_K + w = z_J$, soit $\alpha\left(\dfrac{1}{4} - i\dfrac{\sqrt{3}}{4}\right) = \dfrac{1}{4} - i\dfrac{\sqrt{3}}{4}$, $\alpha = 1$ : $g(z) = \bar z + \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$.
+
+$g \circ g(z) = z + 1$ : $g \circ g$ est la translation de vecteur $\overrightarrow{AB} \neq \vec 0$, donc $g$ n'est pas une symétrie orthogonale : **$g$ est une symétrie glissante**, de vecteur $\vec u = \dfrac{1}{2}\overrightarrow{AB} = \overrightarrow{AI}$. Son axe contient les milieux de $[A\,g(A)] = [AC]$ et de $[K\,g(K)] = [KJ]$ : $K$ et le milieu de $[KJ]$, c'est-à-dire la droite $(KJ)$ (d'équation $y = \dfrac{\sqrt{3}}{4}$). **Forme réduite : $g = t_{\overrightarrow{AI}} \circ s_{(KJ)}$.**
+
+**4. a)** $S(O) = h(f(O)) = h(D)$ : c'est le milieu de $[BD]$, d'affixe $\dfrac{1}{2}\left(1 + \dfrac{\sqrt{3}}{3}i\right) = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{6} = z_O$. **$S(O) = O$.**
+
+$S = h \circ f$ est une similitude directe de rapport $\dfrac{1}{2}$ et d'angle $\dfrac{\pi}{3}$, qui fixe $O$ : **$S$ est la similitude directe de centre $O$, de rapport $\dfrac{1}{2}$ et d'angle $\dfrac{\pi}{3}$**.
+
+**b)** $S \circ S \circ S$ est la similitude de centre $O$, de rapport $\dfrac{1}{8}$ et d'angle $\pi$, c'est-à-dire l'homothétie de centre $O$ et de rapport $-\dfrac{1}{8}$. Donc $\overrightarrow{OM_{n+3}} = -\dfrac{1}{8}\overrightarrow{OM_n}$ et **$\left(\overrightarrow{OM_n}, \overrightarrow{OM_{n+3}}\right) = \pi$** (les $M_n$ sont distincts de $O$ puisque $M_0 = A \neq O$).
+
+Par récurrence, $\overrightarrow{OM_{3k}} = \left(-\dfrac{1}{8}\right)^k\overrightarrow{OA}$. $2022 = 3 \times 674$, donc
+$$\overrightarrow{OM_{2022}} = \left(-\dfrac{1}{8}\right)^{674}\overrightarrow{OA} = \dfrac{1}{8^{674}}\,\overrightarrow{OA}, \quad 0 < \dfrac{1}{8^{674}} < 1 :$$
+**$M_{2022} \in [OA]$**.
+""", checks=[
+    "close(exp(2*I*pi/3)*conjugate(Rational(1, 2) + sqrt(3)*I/6), sqrt(3)*I/3)",
+    "close((sqrt(3)*I/3 - exp(I*pi/3))/(Rational(1, 2) + sqrt(3)*I/6 - 1), exp(I*pi/3)) and close(exp(I*pi/3)*1, exp(I*pi/3))",
+    "close(1/(1 - exp(I*pi/3)), exp(I*pi/3))",
+    "close(conjugate(Rational(1, 4) + sqrt(3)*I/4) + exp(I*pi/3), Rational(3, 4) + sqrt(3)*I/4) and close(conjugate(conjugate(2 + 3*I) + exp(I*pi/3)) + exp(I*pi/3), 3 + 3*I)",
+    "close((1 + sqrt(3)*I/3)/2, Rational(1, 2) + sqrt(3)*I/6) and close(1 + (exp(I*pi/3)*(Rational(1, 2) + sqrt(3)*I/6) - 1)/2, Rational(1, 2) + sqrt(3)*I/6)",
+    "close((exp(I*pi/3)/2)**3, -Rational(1, 8)) and close((-Rational(1, 8))**674, Rational(1, 8)**674)",
+])
+
+
+# ═══════════════════════════════ 2023 — session complémentaire ════════════════
+
+_add("bac-c-2023-sc-math-ex2", r"""
+**Exercice 2 (4 points)**
+
+Soit $ABC$ un triangle rectangle isocèle direct en $A$ ; on construit les carrés directs $ACDE$ et $AFGB$. On note $O$ et $O'$ leurs centres respectifs, $I$ le milieu de $[BC]$ et $J$ le symétrique de $A$ par rapport à $I$.
+
+**1)** Déterminer les images des points $D$ et $E$ par la translation $T$ de vecteur $\overrightarrow{CB}$.
+
+**2)** Soit $R$ la rotation de centre $A$ et d'angle $\dfrac{\pi}{2}$ et $f = R \circ T$.
+
+**a)** Montrer que $f$ est une rotation et préciser son angle.
+
+**b)** À l'aide d'une décomposition convenable de $R$ et de $T$, déterminer le centre de $f$.
+
+**3)** Soit $h$ l'homothétie de centre $J$ et de rapport $\dfrac{1}{2}$ et $S = h \circ f$.
+
+**a)** Démontrer que $S$ est une similitude directe.
+
+**b)** Préciser son rapport et une mesure de son angle puis construire son centre $K$.
+
+**4)** Soit $S'$ la similitude directe de centre $E$ transformant $F$ en $O$.
+
+**a)** Caractériser $S'$ et vérifier que $S \circ S'(B) = I$.
+
+**b)** Montrer que $S \circ S'$ est une homothétie dont on donnera le rapport.
+
+**c)** Écrire le centre $\Omega$ de $S \circ S'$ comme barycentre de $B$ et $I$. Placer $\Omega$.
+""", r"""
+On prend $AB$ comme unité, repère orthonormé direct $\left(A ; \overrightarrow{AB}, \overrightarrow{AC}\right)$ : $z_A = 0$, $z_B = 1$, $z_C = i$.
+
+$ACDE$ direct : $z_E - z_A = i(z_C - z_A)$, donc $z_E = -1$ et $z_D = z_C + z_E = -1 + i$. $AFGB$ direct : $z_B = i z_F$, donc $z_F = -i$ et $z_G = 1 - i$. $z_O = \dfrac{-1 + i}{2}$, $z_{O'} = \dfrac{1 - i}{2}$, $z_I = \dfrac{1 + i}{2}$, $z_J = 1 + i$.
+
+**1)** $\overrightarrow{CB}$ a pour affixe $1 - i$. $T(D) = -1 + i + 1 - i = 0$ et $T(E) = -1 + 1 - i = -i$ : **$T(D) = A$ et $T(E) = F$** (en effet $\overrightarrow{DA} = \overrightarrow{CB}$ et $\overrightarrow{EF} = \overrightarrow{CB}$).
+
+**2. a)** $f = R \circ T$ est un déplacement d'angle $\dfrac{\pi}{2} + 0 = \dfrac{\pi}{2} \neq 0$ : **$f$ est une rotation d'angle $\dfrac{\pi}{2}$**.
+
+**b)** $(AI)$ est perpendiculaire à $(BC)$ ($ABC$ est isocèle en $A$). La parallèle à $(AI)$ passant par $C$ est la droite $(CE)$, car $\overrightarrow{CE} = -1 - i = -2\,\overrightarrow{AI}$. $I$ est le projeté orthogonal de $C$ sur $(AI)$ et $\overrightarrow{CB} = 2\,\overrightarrow{CI}$ ; la composée des symétries d'axes parallèles $(CE)$ puis $(AI)$ est la translation de vecteur $2\,\overrightarrow{CI} = \overrightarrow{CB}$ :
+$$T = s_{(AI)} \circ s_{(CE)}.$$
+$R$ est de centre $A$ et d'angle $\dfrac{\pi}{2}$ ; l'angle de $(AI)$ à $(AC)$ vaut $\dfrac{\pi}{4}$, donc $R = s_{(AC)} \circ s_{(AI)}$. Alors
+$$f = R \circ T = s_{(AC)} \circ s_{(AI)} \circ s_{(AI)} \circ s_{(CE)} = s_{(AC)} \circ s_{(CE)}.$$
+$(AC)$ et $(CE)$ se coupent en $C$ : **$f$ est la rotation de centre $C$ et d'angle $\dfrac{\pi}{2}$**. (Vérification : $f(z) = i(z + 1 - i) = iz + 1 + i$ et $f(i) = -1 + 1 + i = i$.)
+
+**3. a)** $S$ est la composée de la rotation $f$ et de l'homothétie $h$, qui sont des similitudes directes : **$S$ est une similitude directe**.
+
+**b)** **Rapport $1 \times \dfrac{1}{2} = \dfrac{1}{2}$, angle $\dfrac{\pi}{2}$.** $h(z) = \dfrac{1}{2}z + \dfrac{1 + i}{2}$, donc $S(z) = \dfrac{i}{2}z + 1 + i$. Centre : $z_K = \dfrac{1 + i}{1 - \frac{i}{2}} = \dfrac{2(1 + i)(2 + i)}{5} = \dfrac{2 + 6i}{5}$.
+
+Construction : $T(A) = G$ (car $\overrightarrow{AG} = \overrightarrow{CB}$) et $R(G) = J$ (car $i(1 - i) = 1 + i$), donc $f(A) = J$ et $S(A) = h(J) = J$ ; et $S(C) = h(C)$ est le milieu $M$ de $[JC]$. Comme l'angle de $S$ est $\dfrac{\pi}{2}$, $\left(\overrightarrow{KA}, \overrightarrow{KJ}\right) = \dfrac{\pi}{2}$ et $\left(\overrightarrow{KC}, \overrightarrow{KM}\right) = \dfrac{\pi}{2}$ : $K$ est sur le cercle de diamètre $[AJ]$ (qui passe par $B$ et $C$) et sur le cercle de diamètre $[CM]$. Ces deux cercles se coupent en $C$ et en $K$ : **$K$ est leur second point commun**, $K\left(\dfrac{2}{5} ; \dfrac{6}{5}\right)$.
+
+**4. a)** $\dfrac{z_O - z_E}{z_F - z_E} = \dfrac{\frac{1 + i}{2}}{1 - i} = \dfrac{(1 + i)^2}{4} = \dfrac{i}{2}$ : **$S'$ est la similitude directe de centre $E$, de rapport $\dfrac{1}{2}$ et d'angle $\dfrac{\pi}{2}$**, $S'(z) = -1 + \dfrac{i}{2}(z + 1)$.
+
+$S'(B) = -1 + i = z_D$, puis $S(D) = \dfrac{i}{2}(-1 + i) + 1 + i = \dfrac{1 + i}{2} = z_I$ : **$S \circ S'(B) = I$**.
+
+**b)** $S \circ S'$ est une similitude directe de rapport $\dfrac{1}{2} \times \dfrac{1}{2} = \dfrac{1}{4}$ et d'angle $\dfrac{\pi}{2} + \dfrac{\pi}{2} = \pi$ : **c'est une homothétie de rapport $-\dfrac{1}{4}$**. En complexes : $S \circ S'(z) = -\dfrac{1}{4}z + \dfrac{3}{4} + \dfrac{i}{2}$.
+
+**c)** $S \circ S'(B) = I$ donne $\overrightarrow{\Omega I} = -\dfrac{1}{4}\overrightarrow{\Omega B}$, soit $\overrightarrow{\Omega B} + 4\,\overrightarrow{\Omega I} = \vec 0$ : **$\Omega = \text{bar}\{(B, 1) ; (I, 4)\}$**, $z_\Omega = \dfrac{1 + 2(1 + i)}{5} = \dfrac{3 + 2i}{5}$ : $\Omega$ est sur $[BI]$ avec $I\Omega = \dfrac{1}{5}IB$.
+""", checks=[
+    "close(-1 + I + 1 - I, 0) and close(-1 + 1 - I, -I)",
+    "close(I*(I + 1 - I), I) and close(I*(0 + 1 - I) + 0, 1 + I)",
+    "close((1 + I)/(1 - I/2), (2 + 6*I)/5)",
+    "close(((-1 + I)/2 + 1)/(-I + 1), I/2) and close(-1 + I/2*(1 + 1), -1 + I) and close(I/2*(-1 + I) + 1 + I, (1 + I)/2)",
+    "close(I/2*(-1 + I/2*(2 + 3*I + 1)) + 1 + I, -(2 + 3*I)/4 + Rational(3, 4) + I/2)",
+    "close((1 + 4*(1 + I)/2)/5, (3 + 2*I)/5) and close(-(3 + 2*I)/5/4 + Rational(3, 4) + I/2, (3 + 2*I)/5)",
+])
+
+
+# ═══════════════════════════════ 2023 — session normale ═══════════════════════
+
+_add("bac-c-2023-sn-math-ex2", r"""
+**Exercice 2 (4 points)**
+
+Soit $ABD$ un triangle rectangle en $B$ tel que $\left(\overrightarrow{AB}, \overrightarrow{AD}\right) = \dfrac{\pi}{3} \, [2\pi]$.
+
+On définit les points : $O$ le milieu de $[AD]$, $C$ le symétrique de $O$ par rapport à $(BD)$, $E$ et $F$ les symétriques par rapport à $O$ des points $B$ et $C$ respectivement. On note également $G$, $H$, $I$, $J$ et $K$ les milieux respectifs des segments $[OB]$, $[OC]$, $[OD]$, $[OE]$ et $[OF]$.
+
+**1)** Faire une figure soignée.
+
+**2)** Caractériser l'homothétie $h$ définie par $h(A) = I$ et $h(B) = J$.
+
+**3)** Montrer qu'il existe une seule rotation $r$ qui transforme $A$ en $B$ et $G$ en $H$, et la caractériser.
+
+**4. a)** Montrer qu'il existe un unique antidéplacement $f$ qui transforme $A$ en $F$ et $O$ en $E$.
+
+**b)** Montrer que $f$ est une symétrie glissante et donner sa forme réduite.
+
+**5. a)** Montrer que $S = h \circ r$ est une similitude directe d'angle $-\dfrac{2\pi}{3}$. Préciser son centre et son rapport.
+
+**b)** On note $S^2 = S \circ S$, $S^3 = S \circ S \circ S$ et $S^{n+1} = S \circ S^n$ pour tout entier $n \geq 2$. Caractériser $S^3$ et montrer que $S^{20062023}$ est une homothétie de rapport positif.
+""", r"""
+On prend $AB$ comme unité, repère orthonormé direct d'origine $A$ d'axe $(AB)$. $ABD$ est rectangle en $B$ avec un angle de $\dfrac{\pi}{3}$ en $A$, donc $AD = 2$ et $BD = \sqrt{3}$ : $z_A = 0$, $z_B = 1$, $z_D = 1 + i\sqrt{3}$, $z_O = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$.
+
+$(BD)$ est la droite $x = 1$ ; la symétrie d'axe $(BD)$ s'écrit $z \mapsto 2 - \bar z$, d'où $z_C = \dfrac{3}{2} + i\dfrac{\sqrt{3}}{2}$. $z_E = 2z_O - z_B = i\sqrt{3}$, $z_F = 2z_O - z_C = -\dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$.
+
+$OA = OB = OC = OD = OE = OF = 1$ : les six points sont sur le cercle de centre $O$ de rayon $1$, et $ABCDEF$ est un hexagone régulier (triangles équilatéraux $OAB$, $OBC$, …). $z_G = \dfrac{3}{4} + i\dfrac{\sqrt{3}}{4}$, $z_H = 1 + i\dfrac{\sqrt{3}}{2}$, $z_I = \dfrac{3}{4} + i\dfrac{3\sqrt{3}}{4}$, $z_J = \dfrac{1}{4} + i\dfrac{3\sqrt{3}}{4}$, $z_K = i\dfrac{\sqrt{3}}{2}$.
+
+**1)** Figure : l'hexagone régulier $ABCDEF$ de centre $O$ et les milieux $G$, $H$, $I$, $J$, $K$ des rayons $[OB]$, $[OC]$, $[OD]$, $[OE]$, $[OF]$.
+
+**2)** $\overrightarrow{IJ} = \dfrac{1}{2}\overrightarrow{DE}$ (droite des milieux dans $ODE$) et $\overrightarrow{DE} = \overrightarrow{BA}$ ($E$ et $D$ symétriques de $B$ et $A$ par rapport à $O$). Donc $\overrightarrow{IJ} = -\dfrac{1}{2}\overrightarrow{AB}$ : **le rapport de $h$ est $-\dfrac{1}{2}$**. $O$, $A$, $I$ sont alignés avec $\overrightarrow{OI} = -\dfrac{1}{2}\overrightarrow{OA}$ et de même $\overrightarrow{OJ} = -\dfrac{1}{2}\overrightarrow{OB}$ : **$h$ est l'homothétie de centre $O$ et de rapport $-\dfrac{1}{2}$**.
+
+**3)** $AG = BH = \dfrac{\sqrt{3}}{2}$ (médianes des triangles équilatéraux $OAB$ et $OBC$ de côté $1$) et $\dfrac{z_H - z_B}{z_G - z_A} = \dfrac{i\frac{\sqrt{3}}{2}}{\frac{3}{4} + i\frac{\sqrt{3}}{4}} = e^{i\frac{\pi}{3}} \neq 1$. Il existe donc une seule rotation $r$ telle que $r(A) = B$ et $r(G) = H$, d'**angle $\dfrac{\pi}{3}$**. $OA = OB$ et $\left(\overrightarrow{OA}, \overrightarrow{OB}\right) = \dfrac{\pi}{3}$ ; de même $OG = OH$ et $\left(\overrightarrow{OG}, \overrightarrow{OH}\right) = \dfrac{\pi}{3}$ : **$r$ est la rotation de centre $O$ et d'angle $\dfrac{\pi}{3}$**.
+
+**4. a)** $AO = 1 = FE$ (côté de l'hexagone) et $A \neq O$ : il existe un unique antidéplacement $f$ tel que $f(A) = F$ et $f(O) = E$.
+
+**b)** $f(z) = \alpha\bar z + \beta$ : $\beta = z_F$ et $\alpha\bar z_O = z_E - z_F = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$, donc $\alpha = \dfrac{z_O}{\bar z_O} = e^{i\frac{2\pi}{3}}$. $f \circ f(z) = \alpha\overline{\alpha\bar z + \beta} + \beta = z + \alpha\bar\beta + \beta = z + \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$ : $f \circ f$ est la translation de vecteur $\overrightarrow{AO} \neq \vec 0$, donc **$f$ est une symétrie glissante**, de vecteur $\vec u = \dfrac{1}{2}\overrightarrow{AO}$.
+
+Son axe passe par le milieu de $[A\,f(A)] = [AF]$ et par le milieu $J$ de $[O\,f(O)] = [OE]$, et il est dirigé par $\vec u$ : c'est la parallèle à $(AD)$ passant par $J$, qui contient aussi $K$ ($\overrightarrow{KJ} = \dfrac{1}{4} + i\dfrac{\sqrt{3}}{4} = \dfrac{1}{2}\overrightarrow{AO}$). **Forme réduite : $f = t_{\overrightarrow{KJ}} \circ s_{(KJ)}$.**
+
+**5. a)** $S = h \circ r$ est la composée de deux similitudes directes de même centre $O$ : c'est la similitude directe de centre $O$, de rapport $\dfrac{1}{2} \times 1 = \dfrac{1}{2}$ et d'angle $\pi + \dfrac{\pi}{3} = \dfrac{4\pi}{3} = -\dfrac{2\pi}{3} \pmod{2\pi}$. **$S$ : centre $O$, rapport $\dfrac{1}{2}$, angle $-\dfrac{2\pi}{3}$.**
+
+**b)** $S^3$ a pour centre $O$, pour rapport $\left(\dfrac{1}{2}\right)^3 = \dfrac{1}{8}$ et pour angle $3 \times \left(-\dfrac{2\pi}{3}\right) = -2\pi \equiv 0$ : **$S^3$ est l'homothétie de centre $O$ et de rapport $\dfrac{1}{8}$**.
+
+$20062023$ a pour somme des chiffres $15$, il est divisible par $3$ : $20062023 = 3 \times 6687341$. Donc $S^{20062023} = \left(S^3\right)^{6687341}$ est **l'homothétie de centre $O$ et de rapport $\left(\dfrac{1}{8}\right)^{6687341} > 0$**.
+""", checks=[
+    "close(2 - conjugate(Rational(1, 2) + sqrt(3)*I/2), Rational(3, 2) + sqrt(3)*I/2) and close(2*(Rational(1, 2) + sqrt(3)*I/2) - (Rational(3, 2) + sqrt(3)*I/2), -Rational(1, 2) + sqrt(3)*I/2)",
+    "close((Rational(1, 4) + 3*sqrt(3)*I/4 - (Rational(3, 4) + 3*sqrt(3)*I/4))/(1 - 0), -Rational(1, 2)) and close(Rational(1, 2) + sqrt(3)*I/2 - Rational(1, 2)*(0 - (Rational(1, 2) + sqrt(3)*I/2)), Rational(3, 4) + 3*sqrt(3)*I/4)",
+    "close((sqrt(3)*I/2)/(Rational(3, 4) + sqrt(3)*I/4), exp(I*pi/3)) and close(Abs(Rational(3, 4) + sqrt(3)*I/4), sqrt(3)/2)",
+    "close(exp(2*I*pi/3)*conjugate(Rational(1, 2) + sqrt(3)*I/2) + (-Rational(1, 2) + sqrt(3)*I/2), sqrt(3)*I) and close(exp(2*I*pi/3)*conjugate(-Rational(1, 2) + sqrt(3)*I/2) + (-Rational(1, 2) + sqrt(3)*I/2), Rational(1, 2) + sqrt(3)*I/2)",
+    "close((-Rational(1, 2))*exp(I*pi/3), Rational(1, 2)*exp(-2*I*pi/3)) and close((Rational(1, 2)*exp(-2*I*pi/3))**3, Rational(1, 8))",
+    "close(Mod(20062023, 3), 0) and close(20062023/3, 6687341)",
+])
+
+
+# ═══════════════════════════════ 2024 — session complémentaire ════════════════
+
+_add("bac-c-2024-sc-math-ex3", r"""
+**Exercice 3 (5 points)**
+
+$ABC$ est un triangle rectangle isocèle en $A$, direct, et soient $I$, $J$ et $K$ les milieux respectifs de $[BC]$, $[CA]$ et $[AB]$. Soit $r$ la rotation de centre $I$ transformant $J$ en $K$.
+
+**1)** Faire une figure illustrant les données de l'exercice.
+
+**2. a)** Déterminer une mesure de l'angle de $r$ et montrer que $r(A) = B$.
+
+**b)** On pose $f = r \circ t_{\overrightarrow{KJ}}$. Déterminer $f(K)$ puis déterminer et caractériser $f$.
+
+**3)** Soit $S = h \circ r$ où $h$ est l'homothétie de centre $B$ et de rapport $2$.
+
+**a)** Montrer que $S$ est une similitude directe, puis déterminer son rapport et une mesure de son angle.
+
+**b)** Déterminer $S(A)$, $S(I)$ et $S(J)$.
+
+**c)** Exprimer le centre $\Omega$ de $S$ comme barycentre de $A$, $B$ et $C$. Placer $\Omega$ sur la figure.
+""", r"""
+On prend $AK$ comme unité, repère orthonormé direct $\left(A ; \overrightarrow{AK}, \overrightarrow{AJ}\right)$ : $z_A = 0$, $z_B = 2$, $z_C = 2i$, $z_I = 1 + i$, $z_J = i$, $z_K = 1$. $AKIJ$ est un carré de centre le milieu de $[AI]$.
+
+**1)** Figure : triangle $ABC$ rectangle isocèle en $A$ ($[AB]$ horizontal, $C$ au-dessus de $A$), les milieux $I$, $J$, $K$ ; $AKIJ$ est un carré.
+
+**2. a)** $\dfrac{z_K - z_I}{z_J - z_I} = \dfrac{-i}{-1} = i$ : **l'angle de $r$ est $\dfrac{\pi}{2}$** et $r(z) = i(z - 1 - i) + 1 + i = iz + 2$. $r(A) = 2 = z_B$ : **$r(A) = B$** (en effet $IA = IB$ et $(IA) \perp (IB)$).
+
+**b)** $t_{\overrightarrow{KJ}}(K) = J$, donc $f(K) = r(J) = K$. $f$ est la composée d'une translation et d'une rotation d'angle $\dfrac{\pi}{2}$ : c'est un déplacement d'angle $\dfrac{\pi}{2}$, donc une rotation, qui fixe $K$. **$f$ est la rotation de centre $K$ et d'angle $\dfrac{\pi}{2}$.** (En complexes : $f(z) = i(z - 1 + i) + 2 = iz + 1 - i$, et $f(1) = 1$.)
+
+**3. a)** $S$ est la composée de la rotation $r$ et de l'homothétie $h$, qui sont des similitudes directes : **$S$ est une similitude directe, de rapport $1 \times 2 = 2$ et d'angle $\dfrac{\pi}{2} + 0 = \dfrac{\pi}{2}$**.
+
+**b)** $h(z) = 2 + 2(z - 2) = 2z - 2$, donc $S(z) = 2(iz + 2) - 2 = 2iz + 2$.
+
+$S(A) = h(B) = B$ ; $S(I) = 2i(1 + i) + 2 = 2i = z_C$ ; $S(J) = 2i \cdot i + 2 = 0$. **$S(A) = B$, $S(I) = C$, $S(J) = A$.**
+
+**c)** $z_\Omega = \dfrac{2}{1 - 2i} = \dfrac{2(1 + 2i)}{5} = \dfrac{2}{5} + \dfrac{4}{5}i$. On cherche $\Omega = \text{bar}\{(A, a) ; (B, b) ; (C, c)\}$ avec $a + b + c = 5$ : $z_\Omega = \dfrac{2b + 2ic}{5}$, d'où $b = 1$, $c = 2$ et $a = 2$. **$\Omega = \text{bar}\{(A, 2) ; (B, 1) ; (C, 2)\}$.**
+
+Placement : $\Omega\left(\dfrac{2}{5} ; \dfrac{4}{5}\right)$ dans le repère. On peut aussi le construire : $S(J) = A$ et $S(A) = B$ donnent $\left(\overrightarrow{\Omega J}, \overrightarrow{\Omega A}\right) = \left(\overrightarrow{\Omega A}, \overrightarrow{\Omega B}\right) = \dfrac{\pi}{2}$ : $\Omega$ est l'intersection des cercles de diamètres $[AJ]$ et $[AB]$ autre que $A$.
+""", checks=[
+    "close((1 - (1 + I))/(I - (1 + I)), I) and close(I*(0 - 1 - I) + 1 + I, 2)",
+    "close(I*(1 + (I - 1)) + 2, 1) and close(I*(Rational(3, 7) - 1 + I) + 2, I*Rational(3, 7) + 1 - I)",
+    "close(2*(I*0 + 2) - 2, 2) and close(2*I*(1 + I) + 2, 2*I) and close(2*I*I + 2, 0)",
+    "close(2/(1 - 2*I), Rational(2, 5) + 4*I/5) and close((2*0 + 1*2 + 2*2*I)/5, Rational(2, 5) + 4*I/5)",
+    "close(Abs(Rational(2, 5) + 4*I/5 - I/2), Rational(1, 2)) and close(Abs(Rational(2, 5) + 4*I/5 - 1), 1)",
+])
+
+
+# ═══════════════════════════════ 2024 — session normale ═══════════════════════
+
+_add("bac-c-2024-sn-math-ex5", r"""
+**Exercice 5 (5 points)**
+
+$ABC$ est un triangle isocèle en $A$ tel que $\left(\overrightarrow{AB}, \overrightarrow{AC}\right) = \dfrac{2\pi}{3} \, [2\pi]$, $I$ est le milieu de $[BC]$ et $D = S_I(A)$. Soient $J$, $K$, $L$ les milieux respectifs de $[DC]$, $[CA]$, $[DJ]$ et soit $\Gamma$ le cercle circonscrit au triangle $ADC$.
+
+**1)** Faire une figure.
+
+**2. a)** Montrer qu'il existe un unique déplacement $r$ tel que $r(C) = D$ et $r(K) = I$.
+
+**b)** Vérifier que $r$ est une rotation puis déterminer son angle et son centre.
+
+**3)** Soit $f$ l'isométrie plane telle que $f(C) = A$, $f(A) = D$ et $f(D) = B$.
+
+**a)** Montrer que $f$ est un antidéplacement.
+
+**b)** Justifier que $f$ est une symétrie glissante puis donner sa forme réduite.
+
+**4)** Soit $s$ la similitude directe qui transforme $A$ en $D$ et $C$ en $J$.
+
+**a)** Déterminer le rapport et un angle de $s$.
+
+**b)** Montrer que le centre $\Omega$ de $s$ appartient à $\Gamma$.
+
+**c)** Déterminer $s(K)$ puis en déduire que $\Omega$, $C$, $K$ et $L$ sont cocycliques.
+
+**d)** Soit $M$ un point de $\Gamma$ différent de $\Omega$, et $M' = s(M)$. Montrer que la droite $(MM')$ passe par un point fixe à préciser.
+""", r"""
+On prend $AB$ comme unité, repère orthonormé direct d'origine $A$ dont l'axe des abscisses est $(AI)$ : $z_A = 0$, $z_B = e^{-i\frac{\pi}{3}}$, $z_C = e^{i\frac{\pi}{3}} = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$, $z_I = \dfrac{1}{2}$, $z_D = 1$. $ABDC$ est un losange et les triangles $ACD$ et $ABD$ sont équilatéraux de côté $1$.
+
+$z_J = \dfrac{3}{4} + i\dfrac{\sqrt{3}}{4}$, $z_K = \dfrac{1}{4} + i\dfrac{\sqrt{3}}{4}$, $z_L = \dfrac{7}{8} + i\dfrac{\sqrt{3}}{8}$.
+
+**1)** Figure : triangle $ABC$ d'angle $120°$ en $A$, $I$ milieu de $[BC]$, $D$ symétrique de $A$ par rapport à $I$ (losange $ABDC$), les milieux $J$, $K$, $L$ et le cercle $\Gamma$ circonscrit au triangle équilatéral $ADC$.
+
+**2. a)** $CK = \dfrac{1}{2} = DI$ et $C \neq K$ : il existe un unique déplacement $r$ tel que $r(C) = D$ et $r(K) = I$.
+
+**b)** $\dfrac{z_I - z_D}{z_K - z_C} = \dfrac{-\frac{1}{2}}{-\frac{1}{4} - i\frac{\sqrt{3}}{4}} = \dfrac{1}{2} - i\dfrac{\sqrt{3}}{2} = e^{-i\frac{\pi}{3}} \neq 1$ : $r$ n'est pas une translation, **c'est une rotation d'angle $-\dfrac{\pi}{3}$**. $r(z) = e^{-i\frac{\pi}{3}}z + b$ et $r(C) = D$ donne $1 + b = 1$, $b = 0$ : **$r$ est la rotation de centre $A$ et d'angle $-\dfrac{\pi}{3}$** (en effet $AC = AD$, $AK = AI$ et $\left(\overrightarrow{AC}, \overrightarrow{AD}\right) = -\dfrac{\pi}{3}$).
+
+**3. a)** Les triangles $CAD$ et $ADB$ sont équilatéraux de côté $1$ : $CA = AD$, $AD = DB$, $CD = AB$, donc une telle isométrie existe (et elle est unique, $C$, $A$, $D$ n'étant pas alignés). Le triangle $CAD$ est indirect : $\left(\overrightarrow{AC}, \overrightarrow{AD}\right) = -\dfrac{\pi}{3}$, alors que son image $ADB$ vérifie $\left(\overrightarrow{DA}, \overrightarrow{DB}\right) = \dfrac{\pi}{3}$. $f$ change l'orientation des angles : **$f$ est un antidéplacement**.
+
+**b)** $f(z) = \alpha\bar z + \beta$ : $f(A) = D$ donne $\beta = 1$ ; $f(C) = A$ donne $\alpha e^{-i\frac{\pi}{3}} + 1 = 0$, $\alpha = -e^{i\frac{\pi}{3}} = e^{-i\frac{2\pi}{3}}$. Vérification : $f(D) = e^{-i\frac{2\pi}{3}} + 1 = \dfrac{1}{2} - i\dfrac{\sqrt{3}}{2} = z_B$.
+
+$f \circ f(z) = z + \alpha\bar\beta + \beta = z + e^{-i\frac{2\pi}{3}} + 1 = z + e^{-i\frac{\pi}{3}}$ : $f \circ f$ est la translation de vecteur $\overrightarrow{AB} \neq \vec 0$, donc $f$ n'est pas une symétrie orthogonale : **$f$ est une symétrie glissante**, de vecteur $\vec u = \dfrac{1}{2}\overrightarrow{AB} = \overrightarrow{KI}$ (car $z_I - z_K = \dfrac{1}{4} - i\dfrac{\sqrt{3}}{4} = \dfrac{1}{2}z_B$).
+
+Son axe contient les milieux de $[A\,f(A)] = [AD]$, c'est-à-dire $I$, et de $[C\,f(C)] = [CA]$, c'est-à-dire $K$. **Forme réduite : $f = t_{\overrightarrow{KI}} \circ s_{(KI)}$.**
+
+**4. a)** $\dfrac{z_J - z_D}{z_C - z_A} = \dfrac{-\frac{1}{4} + i\frac{\sqrt{3}}{4}}{\frac{1}{2} + i\frac{\sqrt{3}}{2}} = \dfrac{1}{2}e^{i\frac{\pi}{3}}$ : **rapport $\dfrac{1}{2}$, angle $\dfrac{\pi}{3}$**, et $s(z) = \dfrac{1}{2}e^{i\frac{\pi}{3}}z + 1$.
+
+**b)** $s(A) = D$ donne $\left(\overrightarrow{\Omega A}, \overrightarrow{\Omega D}\right) = \dfrac{\pi}{3}$. Dans le triangle équilatéral direct $ADC$, $\left(\overrightarrow{CA}, \overrightarrow{CD}\right) = \dfrac{\pi}{3}$. Les deux angles sont égaux, donc **$\Omega$, $A$, $D$, $C$ sont cocycliques : $\Omega \in \Gamma$**. En complexes, $z_\Omega = \dfrac{1}{1 - \frac{1}{2}e^{i\frac{\pi}{3}}} = 1 + i\dfrac{\sqrt{3}}{3}$, c'est le point de $\Gamma$ diamétralement opposé à $A$.
+
+**c)** $K$ est le milieu de $[CA]$, donc $s(K)$ est le milieu de $[s(C)\,s(A)] = [JD]$ : **$s(K) = L$**.
+
+$K \in [CA]$ et $L \in [CD]$ (car $J \in [CD]$), donc $\left(\overrightarrow{CK}, \overrightarrow{CL}\right) = \left(\overrightarrow{CA}, \overrightarrow{CD}\right) = \dfrac{\pi}{3}$ ; et $s(K) = L$ donne $\left(\overrightarrow{\Omega K}, \overrightarrow{\Omega L}\right) = \dfrac{\pi}{3}$. Ces angles sont égaux : **$\Omega$, $C$, $K$ et $L$ sont cocycliques**.
+
+**d)** Le triangle $\Omega MM'$ est semblable à $\Omega AD$ : l'angle $\left(\overrightarrow{M\Omega}, \overrightarrow{MM'}\right)$ ne dépend pas de $M$ et vaut $\left(\overrightarrow{A\Omega}, \overrightarrow{AD}\right)$. Pour $M \in \Gamma$, $M \neq \Omega$, l'angle inscrit donne $\left(\overrightarrow{M\Omega}, \overrightarrow{MD}\right) = \left(\overrightarrow{A\Omega}, \overrightarrow{AD}\right) \pmod \pi$ (si $M \neq D$). Donc $\left(\overrightarrow{MM'}, \overrightarrow{MD}\right) = 0 \pmod \pi$ : **la droite $(MM')$ passe par le point fixe $D$** (pour $M = D$, c'est immédiat).
+""", checks=[
+    "close((Rational(1, 2) - 1)/(Rational(1, 4) + sqrt(3)*I/4 - exp(I*pi/3)), exp(-I*pi/3)) and close(exp(-I*pi/3)*exp(I*pi/3), 1)",
+    "close(exp(-2*I*pi/3)*conjugate(exp(I*pi/3)) + 1, 0) and close(exp(-2*I*pi/3)*1 + 1, exp(-I*pi/3)) and close(exp(-2*I*pi/3) + 1, exp(-I*pi/3))",
+    "close(Rational(1, 2) - (Rational(1, 4) + sqrt(3)*I/4), exp(-I*pi/3)/2)",
+    "close((Rational(3, 4) + sqrt(3)*I/4 - 1)/exp(I*pi/3), exp(I*pi/3)/2) and close(1/(1 - exp(I*pi/3)/2), 1 + sqrt(3)*I/3)",
+    "close(Abs(1 + sqrt(3)*I/3 - (1 + exp(I*pi/3))/3), Abs((1 + exp(I*pi/3))/3)) and close(exp(I*pi/3)/2*(Rational(1, 4) + sqrt(3)*I/4) + 1, Rational(7, 8) + sqrt(3)*I/8)",
+    "all(close(im((exp(I*pi/3)/2*M + 1 - M)/(1 - M)), 0) for M in [(1 + exp(I*pi/3))/3 + exp(I*th)/sqrt(3) for th in (Rational(1, 3), 1, 2, 4)])",
+])
+
+
+# ═══════════════════════════════ 2025 — session normale ═══════════════════════
+
+_add("bac-c-2025-sn-math-ex3", r"""
+**Exercice 3 (4 points)**
+
+$ABC$ est un triangle rectangle isocèle direct en $A$ et soient $I$, $J$, $K$, $L$ et $M$ les milieux respectifs des segments $[BC]$, $[AI]$, $[AB]$, $[BI]$ et $[AC]$.
+
+**1)** Faire une figure soignée.
+
+**2)** Montrer qu'il existe une rotation $R$ transformant $A$ en $I$ et $I$ en $B$. Caractériser $R$.
+
+**3. a)** Soit $g$ l'antidéplacement qui transforme $A$ en $I$ et $I$ en $B$. Montrer que $g$ est une symétrie glissante et donner sa forme réduite.
+
+**b)** Déterminer la droite $\Delta$ telle que $g = S_\Delta \circ R$.
+
+**4)** Soit $S$ la similitude directe qui transforme $A$ en $B$ et $I$ en $A$.
+
+**a)** Déterminer le rapport et une mesure de l'angle de $S$.
+
+**b)** Prouver que le centre $\Omega$ de $S$ appartient aux cercles de diamètres $[AC]$ et $[IB]$.
+
+**c)** Justifier que $\Omega \in [CK]$ et que les points $C$, $M$, $L$ et $\Omega$ sont cocycliques.
+""", r"""
+On prend $AK$ comme unité, repère orthonormé direct $\left(A ; \overrightarrow{AK}, \overrightarrow{AM}\right)$ : $z_A = 0$, $z_B = 2$, $z_C = 2i$, $z_I = 1 + i$, $z_J = \dfrac{1 + i}{2}$, $z_K = 1$, $z_L = \dfrac{3 + i}{2}$, $z_M = i$.
+
+**1)** Figure : triangle $ABC$ rectangle isocèle en $A$ ($[AB]$ horizontal), $I$ milieu de l'hypoténuse, et les milieux $J$, $K$, $L$, $M$.
+
+**2)** $AI = IB = \sqrt{2}$ et $\overrightarrow{AI} \neq \overrightarrow{IB}$ : il existe une unique rotation $R$ telle que $R(A) = I$ et $R(I) = B$. $\dfrac{z_B - z_I}{z_I - z_A} = \dfrac{1 - i}{1 + i} = -i$ : angle $-\dfrac{\pi}{2}$, $R(z) = -iz + 1 + i$, centre $\dfrac{1 + i}{1 + i} = 1 = z_K$. **$R$ est la rotation de centre $K$ et d'angle $-\dfrac{\pi}{2}$** (en effet $KA = KI = KB$ et $(KI) \perp (AB)$).
+
+**3. a)** $g(z) = \alpha\bar z + \beta$ : $g(A) = I$ donne $\beta = 1 + i$ ; $g(I) = B$ donne $\alpha(1 - i) + 1 + i = 2$, $\alpha = 1$ : $g(z) = \bar z + 1 + i$.
+
+$g \circ g(z) = z + 2$ : $g \circ g$ est la translation de vecteur $\overrightarrow{AB} \neq \vec 0$, donc **$g$ est une symétrie glissante**, de vecteur $\vec u = \dfrac{1}{2}\overrightarrow{AB} = \overrightarrow{AK}$. Son axe contient les milieux $J$ de $[AI]$ et $L$ de $[IB]$ (droite $y = \dfrac{1}{2}$). **Forme réduite : $g = t_{\overrightarrow{AK}} \circ s_{(JL)}$.**
+
+**b)** $g = S_\Delta \circ R$ équivaut à $S_\Delta = g \circ R^{-1}$. $R^{-1}(z) = i(z - 1) + 1 = iz + 1 - i$, donc
+$$g \circ R^{-1}(z) = \overline{iz + 1 - i} + 1 + i = -i\bar z + 2 + 2i.$$
+Ses points fixes $z = x + iy$ vérifient $x + iy = -y + 2 + i(2 - x)$, soit $x + y = 2$ : c'est une droite de points fixes, et $g \circ R^{-1}$ est un antidéplacement, c'est donc la symétrie d'axe la droite $x + y = 2$, qui passe par $B(2 ; 0)$ et $C(0 ; 2)$. **$\Delta = (BC)$.**
+
+**4. a)** $\dfrac{z_A - z_B}{z_I - z_A} = \dfrac{-2}{1 + i} = -1 + i = \sqrt{2}\,e^{i\frac{3\pi}{4}}$ : **rapport $\sqrt{2}$, angle $\dfrac{3\pi}{4}$** ; $S(z) = (-1 + i)z + 2$.
+
+**b)** Centre : $z_\Omega = \dfrac{2}{1 - (-1 + i)} = \dfrac{2}{2 - i} = \dfrac{4 + 2i}{5}$.
+
+$S(A) = B$ et $S(I) = A$ donnent $\left(\overrightarrow{\Omega A}, \overrightarrow{\Omega B}\right) = \left(\overrightarrow{\Omega I}, \overrightarrow{\Omega A}\right) = \dfrac{3\pi}{4}$, donc $\left(\overrightarrow{\Omega I}, \overrightarrow{\Omega B}\right) = \dfrac{3\pi}{4} + \dfrac{3\pi}{4} \equiv -\dfrac{\pi}{2} \pmod{2\pi}$ : **$\Omega$ est sur le cercle de diamètre $[IB]$**.
+
+$S(B) = (-1 + i) \times 2 + 2 = 2i$ : $S(B) = C$, donc $\left(\overrightarrow{\Omega B}, \overrightarrow{\Omega C}\right) = \dfrac{3\pi}{4}$ et $\left(\overrightarrow{\Omega A}, \overrightarrow{\Omega C}\right) = \dfrac{3\pi}{4} + \dfrac{3\pi}{4} \equiv -\dfrac{\pi}{2} \pmod{2\pi}$ : **$\Omega$ est sur le cercle de diamètre $[AC]$**.
+
+**c)** $\dfrac{4z_K + z_C}{5} = \dfrac{4 + 2i}{5} = z_\Omega$ : $\Omega = \text{bar}\{(K, 4) ; (C, 1)\}$, coefficients positifs, donc **$\Omega \in [CK]$**.
+
+$L$ est le milieu de $[BI]$ et $M$ celui de $[CA]$ ; comme $S(B) = C$ et $S(I) = A$, **$S(L) = M$**. Pour la cocyclicité, on compare deux angles :
+$$\dfrac{z_L - z_\Omega}{z_C - z_\Omega} = \dfrac{\frac{7 + i}{10}}{\frac{-4 + 8i}{5}} = -\dfrac{1 + 3i}{8} \quad\text{et}\quad \dfrac{z_L - z_M}{z_C - z_M} = \dfrac{\frac{3 - i}{2}}{i} = -\dfrac{1 + 3i}{2}.$$
+Le quotient de ces deux nombres vaut $\dfrac{1}{4}$, réel : $\left(\overrightarrow{\Omega C}, \overrightarrow{\Omega L}\right) = \left(\overrightarrow{MC}, \overrightarrow{ML}\right) \pmod \pi$, et les points $C$, $L$, $M$ ne sont pas alignés. **$C$, $M$, $L$ et $\Omega$ sont cocycliques.**
+""", checks=[
+    "close((2 - (1 + I))/(1 + I), -I) and close(-I*0 + 1 + I, 1 + I) and close(-I*(1 + I) + 1 + I, 2) and close((1 + I)/(1 + I), 1)",
+    "close(conjugate(1 + I) + 1 + I, 2) and close(conjugate(conjugate(2 + 3*I) + 1 + I) + 1 + I, 4 + 3*I)",
+    "close(conjugate(I*(Rational(1, 3) + 2*I) + 1 - I) + 1 + I, -I*conjugate(Rational(1, 3) + 2*I) + 2 + 2*I) and close(-I*conjugate(Rational(1, 2) + Rational(3, 2)*I) + 2 + 2*I, Rational(1, 2) + Rational(3, 2)*I)",
+    "close((0 - 2)/(1 + I), -1 + I) and close(2/(2 - I), (4 + 2*I)/5) and close((-1 + I)*2 + 2, 2*I)",
+    "close(arg((2 - (4 + 2*I)/5)/(1 + I - (4 + 2*I)/5)), -pi/2) and close(arg((2*I - (4 + 2*I)/5)/(0 - (4 + 2*I)/5)), -pi/2)",
+    "close((4*1 + 2*I)/5, (4 + 2*I)/5) and close(((3 + I)/2 - (4 + 2*I)/5)/(2*I - (4 + 2*I)/5), -(1 + 3*I)/8) and close(((3 + I)/2 - I)/(2*I - I), -(1 + 3*I)/2)",
+])

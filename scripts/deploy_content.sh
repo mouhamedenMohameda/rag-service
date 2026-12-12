@@ -82,6 +82,34 @@ for m in "${COR[@]}"; do
   fi
 done
 
+# Chapitres décrits par un module de content/ (NOTIONS + CHAPITRE) dont des
+# notions manquent encore au registre : notions, cours (brouillon), liste du
+# chapitre et notions vérifiées des exercices. Un module déjà chargé est sauté.
+read -r -a CHAPS <<<"$($PY - <<'PYEOF'
+import importlib, json, os, pathlib, sys
+sys.path[:0] = ["content", "."]
+try:
+    d = pathlib.Path(os.environ.get("RAG_JSON_BAC", "json_bac.json")).resolve().parent
+    reg = json.load(open(d / "notions_registry.json", encoding="utf-8"))
+except Exception:
+    reg = {}
+for p in sorted(pathlib.Path("content").glob("*.py")):
+    if p.stem.startswith("_"): continue
+    m = importlib.import_module(p.stem)
+    ns = getattr(m, "NOTIONS", None)
+    if ns and getattr(m, "CHAPITRE", None) and any(n["id"] not in reg for n in ns):
+        print(p.stem, end=" ")
+PYEOF
+)"
+for m in "${CHAPS[@]}"; do
+  out=$("$PY" scripts/load_chapter_content.py "$m" --tag --apply 2>&1); rc=$?
+  if [ $rc -ne 0 ] || grep -q "✗" <<<"$out"; then
+    echo "✗ chapitre $m :"; grep -E "✗|erreur" <<<"$out" | head -20; fail=1
+  else
+    echo "  chapitre   $m : notions + cours chargés"
+  fi
+done
+
 # Validation + publication automatiques du contenu vérifié (décision admin
 # 12/12/2026 : Maths C). Ajouter d'autres « série:matière » dans AUTO_PUBLISH.
 for scope in ${AUTO_PUBLISH:-C:math}; do
