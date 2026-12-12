@@ -1,0 +1,542 @@
+"""Similitudes planes directes — série C : énoncés retranscrits des PDF officiels
+(drive_archive/annals/Sujets corrigés math/bac c) + corrections vérifiées.
+
+Chaque correction a été refaite en coordonnées (nombres complexes) ; les résultats
+clés sont recalculés automatiquement (CHECKS en fin de fichier). Les coquilles ou
+ambiguïtés du sujet sont signalées dans les notes et dans la correction.
+
+Chargé par ``scripts/load_enonces.py similitudes_c --apply`` puis
+``scripts/load_corrections.py similitudes_c --apply`` (deploy_content.sh le fait).
+"""
+
+CH = "Similitudes planes directes"
+CO = "Coniques"
+NC = "Nombres complexes"
+
+ENONCES: dict[str, dict] = {}
+CORRECTIONS: dict[str, dict] = {}
+CHECKS: dict[str, list[str]] = {}
+
+
+def _add(eid: str, enonce: str, correction: str, chapitres=None, note: str = "", checks=None) -> None:
+    ENONCES[eid] = {"chapitre": CH, "chapitres": [CH] + [c for c in (chapitres or []) if c != CH],
+                    "enonce": enonce.strip() + "\n", "note": note, "replace_ocr": True}
+    CORRECTIONS[eid] = {"enonce": enonce.strip() + "\n", "correction": correction.strip() + "\n", "note": note}
+    if checks:
+        CHECKS[eid] = list(checks)
+
+
+# ═══════════════════════════════ 2015 — session normale ═══════════════════════
+
+_add("bac-c-2015-sn-math-ex2", r"""
+**Exercice 2 (5 points)**
+
+Dans le plan orienté on considère un rectangle direct $ABCD$ de longueur $AD$ tel que $AB = a$ et $AD = 2a$ $(a > 0)$. Soient $I$, $J$, $K$ et $L$ les milieux respectifs des segments $[AB]$, $[BC]$, $[CD]$ et $[DA]$. Soit $O$ le centre du rectangle $ABCD$.
+
+**1. a)** Faire une figure illustrant les données précédentes.
+
+**b)** Montrer qu'il existe une unique rotation $r$ qui transforme $B$ en $C$ et $J$ en $D$. Préciser le centre et un angle de $r$.
+
+**2. a)** Montrer qu'il existe un unique antidéplacement $g$ qui transforme $I$ en $C$ et $A$ en $K$.
+
+**b)** Montrer que $g$ est une symétrie glissante et vérifier que $g = t_{\overrightarrow{IC}} \circ s_{(AB)}$.
+
+**c)** Déterminer une droite $\Delta$ telle que $t_{\overrightarrow{BC}} = s_{\Delta} \circ s_{(AB)}$. En déduire la forme réduite de $g$ (on pourra remarquer que $t_{\overrightarrow{IC}} = t_{\overrightarrow{IB}} \circ t_{\overrightarrow{BC}}$).
+
+**3. a)** Montrer qu'il existe une unique similitude directe $s$ qui transforme $A$ en $C$ et $B$ en $L$. Déterminer l'angle et le rapport de $s$. Montrer que $s(J) = B$.
+
+**b)** Soient $\Gamma_1$ le cercle de centre $A$ passant par $B$, et $\Gamma_2$ le cercle de centre $C$ passant par $L$. Justifier que $s(\Gamma_1) = \Gamma_2$.
+
+**4)** On désigne par $P$ le centre de $s$.
+
+**a)** Montrer que $P$ est situé sur les cercles $\Gamma_1$ et $\Gamma_2$. Préciser $P$.
+
+**b)** Vérifier que $P$ est le symétrique de $L$ par rapport à $(AC)$.
+
+**c)** Soit $E$ le symétrique de $L$ par rapport à $D$. Vérifier que $P$ est situé sur la droite $(BE)$.
+
+**5. a)** Soit $R$ le symétrique de $L$ par rapport à $J$. Montrer que $s(L) = R$.
+
+**b)** Soit $M$ un point de $\Gamma_1$ distinct de $P$. On note $M' = s(M)$ et $M'' = s(M')$. Montrer que :
+
+i) La droite $(MM')$ passe par un point fixe que l'on précisera.
+
+ii) Le triangle $MM'M''$ est rectangle isocèle.
+
+**6)** Soit $\Gamma$ la parabole de foyer $L$ et de directrice $(BC)$.
+
+**a)** Montrer que $\Gamma$ passe par $A$, $O$ et $D$.
+
+**b)** Préciser la tangente à $\Gamma$ en $A$ et tracer $\Gamma$.
+
+**c)** Déterminer et construire le foyer et la directrice de $\Gamma' = s(\Gamma)$.
+""", r"""
+On travaille dans le repère orthonormé direct d'origine $A$ dont l'axe des abscisses est $(AB)$ et l'axe des ordonnées $(AD)$ (unité de longueur quelconque) : $A$ a pour affixe $0$, $B$ a pour affixe $a$ et $D$ a pour affixe $2ai$. Alors $C = a + 2ai$, $I = \dfrac{a}{2}$, $J = a + ai$, $K = \dfrac{a}{2} + 2ai$, $L = ai$ et $O = \dfrac{a}{2} + ai$.
+
+**1. a)** Figure : rectangle $ABCD$ (deux fois plus haut que large), les milieux $I, J, K, L$ et le centre $O$ ; $L, O, J$ sont alignés sur la médiane parallèle à $(AB)$.
+
+**b)** $BJ = a = CD$ et $B \neq J$ : il existe une unique rotation (déplacement direct d'angle non nul) qui envoie $B$ sur $C$ et $J$ sur $D$. Son angle est $\left(\overrightarrow{BJ}, \overrightarrow{CD}\right)$ : $\overrightarrow{BJ}$ a pour affixe $ai$ et $\overrightarrow{CD}$ a pour affixe $-a$ ; $\dfrac{-a}{ai} = i$, donc l'angle est $\dfrac{\pi}{2}$.
+
+Écriture complexe : $z' = i(z - \omega) + \omega$. Avec $B \mapsto C$ : $a + 2ai = i(a - \omega) + \omega$, d'où $\omega(1 - i) = a + ai$ et $\omega = \dfrac{a(1 + i)}{1 - i} = ai$. Le centre de $r$ est $L$ (on vérifie : $r(J) = i(a + ai - ai) + ai = 2ai = D$).
+
+**Réponse :** $r$ est la rotation de centre $L$ et d'angle $\dfrac{\pi}{2}$.
+
+**2. a)** $IA = \dfrac{a}{2} = CK$ et $I \neq A$ : il existe un unique antidéplacement $g$ tel que $g(I) = C$ et $g(A) = K$.
+
+**b)** Écriture complexe $z' = \alpha\bar z + \beta$ avec $|\alpha| = 1$. $g(A) = K$ donne $\beta = \dfrac{a}{2} + 2ai$ ; $g(I) = C$ donne $\alpha\dfrac{a}{2} + \dfrac{a}{2} + 2ai = a + 2ai$, donc $\alpha = 1$ :
+$$g(z) = \bar z + \dfrac{a}{2} + 2ai.$$
+$z \mapsto \bar z$ est la symétrie $s_{(AB)}$ (l'axe réel est $(AB)$) et $\dfrac{a}{2} + 2ai$ est l'affixe de $\overrightarrow{IC}$. Donc $g = t_{\overrightarrow{IC}} \circ s_{(AB)}$.
+
+$g$ n'a aucun point fixe : $z = \bar z + \dfrac{a}{2} + 2ai$ donne, en partie réelle, $0 = \dfrac{a}{2}$, impossible. Un antidéplacement sans point fixe est une symétrie glissante.
+
+**c)** $\overrightarrow{BC}$ est orthogonal à $(AB)$. On a $s_{\Delta} \circ s_{(AB)} = t_{2\vec u}$ lorsque $\Delta$ est parallèle à $(AB)$ et obtenue en translatant $(AB)$ de $\vec u$. Il faut $2\vec u = \overrightarrow{BC}$, donc $\vec u = \overrightarrow{BJ}$ : **$\Delta$ est la droite $(LJ)$** (parallèle à $(AB)$ passant par $O$).
+
+Alors $g = t_{\overrightarrow{IB}} \circ t_{\overrightarrow{BC}} \circ s_{(AB)} = t_{\overrightarrow{IB}} \circ s_{(LJ)} \circ s_{(AB)} \circ s_{(AB)} = t_{\overrightarrow{IB}} \circ s_{(LJ)}$.
+
+Comme $\overrightarrow{IB}$ est un vecteur directeur de $(LJ)$, c'est la **forme réduite** : $g$ est la symétrie glissante d'axe $(LJ)$ et de vecteur $\overrightarrow{IB} = \dfrac{1}{2}\overrightarrow{AB}$.
+
+**3. a)** $A \neq B$ et $C \neq L$ : il existe une unique similitude directe $s$ avec $s(A) = C$, $s(B) = L$. Écriture $z' = mz + p$ : $s(A) = C$ donne $p = a + 2ai$ ; $s(B) = L$ donne $ma + a + 2ai = ai$, d'où $m = -1 - i$.
+$$s(z) = (-1 - i)z + a + 2ai.$$
+$|m| = \sqrt 2$ et $-1 - i = \sqrt 2\, e^{-i\frac{3\pi}{4}}$ : **rapport $\sqrt 2$, angle $-\dfrac{3\pi}{4}$**.
+
+$s(J) = (-1 - i)(a + ai) + a + 2ai = -2ai + a + 2ai = a$ : $s(J) = B$.
+
+**b)** L'image du cercle de centre $A$ et de rayon $AB = a$ est le cercle de centre $s(A) = C$ et de rayon $\sqrt 2\,a$. Or $CL = |ai - a - 2ai| = |{-a - ai}| = a\sqrt 2$. Donc $s(\Gamma_1) = \Gamma_2$.
+
+**4. a)** Le centre a pour affixe $z_P = \dfrac{p}{1 - m} = \dfrac{a + 2ai}{2 + i} = \dfrac{a(1 + 2i)(2 - i)}{5} = a\,\dfrac{4 + 3i}{5}$.
+
+$AP = a\left|\dfrac{4 + 3i}{5}\right| = a$ : $P \in \Gamma_1$. $CP = \left|a\dfrac{4 + 3i}{5} - a - 2ai\right| = a\left|\dfrac{-1 - 7i}{5}\right| = a\dfrac{\sqrt{50}}{5} = a\sqrt 2$ : $P \in \Gamma_2$.
+
+Les deux cercles se coupent en $L$ (car $AL = a$ et $CL = a\sqrt 2$) et en $P$ : **$P$ est le second point d'intersection de $\Gamma_1$ et $\Gamma_2$**, de coordonnées $\left(\dfrac{4a}{5} ; \dfrac{3a}{5}\right)$.
+
+**b)** La symétrie d'axe $(AC)$ (droite passant par $A$, dirigée par $1 + 2i$) s'écrit $z' = \dfrac{(1 + 2i)^2}{5}\bar z = \dfrac{-3 + 4i}{5}\bar z$. Pour $L$ : $\dfrac{-3 + 4i}{5}(-ai) = a\dfrac{4 + 3i}{5} = z_P$. Donc $P$ est le symétrique de $L$ par rapport à $(AC)$.
+
+**c)** $z_E = 2z_D - z_L = 4ai - ai = 3ai$. $\dfrac{z_P - z_B}{z_E - z_B} = \dfrac{a\frac{-1 + 3i}{5}}{a(-1 + 3i)} = \dfrac{1}{5}$, réel : $P$, $B$, $E$ sont alignés, $P \in (BE)$.
+
+**5. a)** $z_R = 2z_J - z_L = 2a + 2ai - ai = 2a + ai$. Et $(-1 - i)(ai) = a - ai$, donc $s(L) = a - ai + a + 2ai = 2a + ai = z_R$ : $s(L) = R$.
+
+**b) i)** $M' = s(M) \in s(\Gamma_1) = \Gamma_2$. Le triangle $PMM'$ est toujours semblable à lui-même ($PM' = \sqrt 2\,PM$ et $(\overrightarrow{PM}, \overrightarrow{PM'}) = -\dfrac{3\pi}{4}$), donc l'angle $\theta_0 = (\overrightarrow{MP}, \overrightarrow{MM'})$ ne dépend pas de $M$.
+
+Pour $M = B$ (qui est sur $\Gamma_1$), $M' = s(B) = L$, donc $\theta_0 = (\overrightarrow{BP}, \overrightarrow{BL})$.
+
+$B$, $L$, $P$ et $M$ sont sur le cercle $\Gamma_1$ ; par le théorème de l'angle inscrit, $(\overrightarrow{MP}, \overrightarrow{ML}) = (\overrightarrow{BP}, \overrightarrow{BL}) = \theta_0 \pmod \pi$ (pour $M \neq L$).
+
+Donc $(\overrightarrow{MP}, \overrightarrow{ML}) = (\overrightarrow{MP}, \overrightarrow{MM'}) \pmod \pi$ : $M$, $L$ et $M'$ sont alignés. Si $M = L$, $M' = R$ et la droite $(LR)$ passe aussi par $L$.
+
+**La droite $(MM')$ passe par le point fixe $L$.**
+
+**ii)** $z_{M'} - z_P = m(z_M - z_P)$ et $z_{M''} - z_P = m^2(z_M - z_P)$ avec $m^2 = 2i$. Donc
+$$\dfrac{z_{M''} - z_M}{z_{M'} - z_M} = \dfrac{m^2 - 1}{m - 1} = m + 1 = -i.$$
+Donc $MM'' = MM'$ et $\left(\overrightarrow{MM'}, \overrightarrow{MM''}\right) = -\dfrac{\pi}{2}$ : **le triangle $MM'M''$ est rectangle isocèle en $M$** (vrai pour tout $M \neq P$).
+
+**6. a)** $(BC)$ est la droite $x = a$. Pour un point $N(x ; y)$ : $N \in \Gamma \iff NL = d(N, (BC)) \iff x^2 + (y - a)^2 = (x - a)^2$.
+- $A(0 ; 0)$ : $AL = a$ et $d(A, (BC)) = a$ ;
+- $O\left(\dfrac{a}{2} ; a\right)$ : $OL = \dfrac{a}{2}$ et $d(O, (BC)) = \dfrac{a}{2}$ ;
+- $D(0 ; 2a)$ : $DL = a$ et $d(D, (BC)) = a$.
+
+Donc $\Gamma$ passe par $A$, $O$ et $D$. Son équation est $(y - a)^2 = -2a\left(x - \dfrac{a}{2}\right)$ : **$O$ est le sommet** et l'axe focal est $(LJ)$.
+
+**b)** La tangente en $A$ est la médiatrice de $[LH]$ où $H$ est le projeté de $A$ sur la directrice, ici $H = B$. La médiatrice de $[LB]$ passe par $A$ (car $AL = AB = a$) et par $J$ (car $JL = JB = a$) : **la tangente en $A$ est la droite $(AJ)$**. Par symétrie d'axe $(LJ)$, la tangente en $D$ est $(DJ)$. Tracé : parabole de sommet $O$, tournée vers la gauche, passant par $A$ et $D$, tangente à $(AJ)$ et $(DJ)$.
+
+**c)** L'image d'une parabole par une similitude est une parabole : $\Gamma'$ a pour foyer $s(L) = R$ et pour directrice $s((BC)) = (s(B)s(C))$. $s(B) = L$ et $s(C) = (-1 - i)(a + 2ai) + a + 2ai = (a - 3ai) + a + 2ai = 2a - ai$.
+
+**Réponse :** $\Gamma'$ a pour **foyer $R(2a ; a)$** et pour **directrice la droite $(LB)$**, qui passe par $L(0 ; a)$, $B(a ; 0)$ et $s(C)(2a ; -a)$, d'équation $x + y = a$.
+""", checks=[
+    # r : rotation de centre L, angle pi/2 (a = 1)
+    "close(I*(1 - I) + I, 1 + 2*I) and close(I*((1 + I) - I) + I, 2*I)",
+    # g(z) = conj(z) + 1/2 + 2i : I -> C, A -> K ; forme réduite t_IB o s_(LJ)
+    "close(conjugate(Rational(1, 2)) + Rational(1, 2) + 2*I, 1 + 2*I) and close(conjugate(Rational(7, 3) + 5*I) + Rational(1, 2) + 2*I, (Rational(7, 3) + I*(2 - 5)) + Rational(1, 2))",
+    # s(z) = (-1-i)z + 1 + 2i : A->C, B->L, J->B, L->R ; centre P = (4+3i)/5
+    "close((-1 - I)*1 + 1 + 2*I, I) and close((-1 - I)*(1 + I) + 1 + 2*I, 1) and close((-1 - I)*I + 1 + 2*I, 2 + I)",
+    "close((1 + 2*I)/(1 - (-1 - I)), (4 + 3*I)/5) and close(Abs((4 + 3*I)/5), 1) and close(Abs((4 + 3*I)/5 - 1 - 2*I), sqrt(2))",
+    "close(arg(-1 - I), -3*pi/4) and close(Abs(-1 - I), sqrt(2))",
+    # P symétrique de L / (AC), P sur (BE)
+    "close((-3 + 4*I)/5*conjugate(I), (4 + 3*I)/5) and close(im(((4 + 3*I)/5 - 1)/(3*I - 1)), 0)",
+    # (MM') passe par L pour M sur Gamma1 ; MM'M'' rectangle isocèle en M
+    "all(close(im((I - exp(I*th))/(((-1 - I)*exp(I*th) + 1 + 2*I) - exp(I*th))), 0) for th in (Rational(1, 3), 1, 2, 4))",
+    "close(((-1 - I)**2 - 1)/((-1 - I) - 1), -I)",
+    # parabole : A, O, D ; s(C) et directrice x + y = 1
+    "close(0**2 + (0 - 1)**2, (0 - 1)**2) and close(Rational(1, 4) + 0, (Rational(1, 2) - 1)**2) and close(0 + (2 - 1)**2, (0 - 1)**2)",
+    "close((-1 - I)*(1 + 2*I) + 1 + 2*I, 2 - I) and close(re(2 - I) + im(2 - I), 1)",
+], note="Sujet : « On note s(M') = M'' » ; on lit M' = s(M) et M'' = s(M') (seule lecture cohérente avec ii).")
+
+
+# ═══════════════════════════════ 2015 — session complémentaire ════════════════
+
+_add("bac-c-2015-sc-math-ex3", r"""
+**Exercice 3 (4 points)**
+
+Dans le plan orienté on considère un triangle équilatéral direct $ABC$ de centre $O$ et de côté $a$ $(a > 0)$. Soient $I$, $J$ et $K$ les milieux respectifs des segments $[BC]$, $[CA]$ et $[AB]$.
+
+**1. a)** Faire une figure illustrant les données précédentes (on prendra $(AB)$ horizontale).
+
+**b)** Montrer qu'il existe une unique rotation $r_1$ qui transforme $B$ en $C$ et $J$ en $K$. Préciser le centre et un angle de $r_1$.
+
+**c)** Soit la rotation $r_2$ qui transforme $B$ en $C$ et $K$ en $J$. Préciser le centre et un angle de $r_2$.
+
+**2. a)** Soit $f = r_1 \circ r_2$ et $g = r_2 \circ r_1$. Caractériser $f$ et $g$.
+
+**b)** Montrer que $g \circ f = t_{\overrightarrow{BC}}$ où $t_{\overrightarrow{BC}}$ est la translation de vecteur $\overrightarrow{BC}$.
+
+**3. a)** Montrer qu'il existe une unique similitude directe $s$ qui transforme $B$ en $I$ et $C$ en $J$. Déterminer l'angle et le rapport de $s$.
+
+**b)** Déterminer $s(A)$ et $s(O)$.
+
+**c)** Caractériser la composée $h = r_1 \circ s$.
+
+**4)** Soit $\Gamma$ l'ellipse de foyers $I$ et $J$ passant par $C$.
+
+**a)** Montrer que $K \in \Gamma$.
+
+**b)** Construire les sommets de $\Gamma$. Justifier la construction.
+""", r"""
+Repère orthonormé direct d'origine $A$, d'axe des abscisses $(AB)$ : $z_A = 0$, $z_B = a$, $z_C = a\,e^{i\frac{\pi}{3}} = a\left(\dfrac{1}{2} + i\dfrac{\sqrt 3}{2}\right)$. Alors $z_O = a\left(\dfrac{1}{2} + i\dfrac{\sqrt 3}{6}\right)$, $z_I = a\left(\dfrac{3}{4} + i\dfrac{\sqrt 3}{4}\right)$, $z_J = a\left(\dfrac{1}{4} + i\dfrac{\sqrt 3}{4}\right)$, $z_K = \dfrac{a}{2}$.
+
+**1. a)** Figure : triangle équilatéral $ABC$ avec $[AB]$ horizontal et $C$ au-dessus ; $I, J, K$ milieux des côtés ; $O$ intersection des médianes $(AI)$, $(BJ)$, $(CK)$.
+
+**b)** $BJ$ et $CK$ sont deux médianes du triangle équilatéral : $BJ = CK = \dfrac{a\sqrt 3}{2}$ et $B \neq J$. Il existe donc une unique rotation $r_1$ telle que $r_1(B) = C$ et $r_1(J) = K$.
+
+La rotation de centre $O$ et d'angle $\dfrac{2\pi}{3}$ envoie $A$ sur $B$, $B$ sur $C$ et $C$ sur $A$ (triangle équilatéral direct de centre $O$) ; elle envoie donc le milieu $J$ de $[CA]$ sur le milieu de $[AB]$, c'est-à-dire $K$. Par unicité, **$r_1$ est la rotation de centre $O$ et d'angle $\dfrac{2\pi}{3}$**.
+
+**c)** La rotation de centre $A$ et d'angle $\dfrac{\pi}{3}$ envoie $B$ sur $C$ ($AB = AC$ et $(\overrightarrow{AB}, \overrightarrow{AC}) = \dfrac{\pi}{3}$), donc le milieu $K$ de $[AB]$ sur le milieu $J$ de $[AC]$. Comme $BK = CJ = \dfrac{a}{2}$, la rotation est unique : **$r_2$ est la rotation de centre $A$ et d'angle $\dfrac{\pi}{3}$**.
+
+**2. a)** $f = r_1 \circ r_2$ est un déplacement d'angle $\dfrac{2\pi}{3} + \dfrac{\pi}{3} = \pi$ : c'est une symétrie centrale. $f(K) = r_1(r_2(K)) = r_1(J) = K$ : **$f$ est la symétrie centrale de centre $K$**.
+
+De même $g = r_2 \circ r_1$ a pour angle $\pi$ et $g(J) = r_2(r_1(J)) = r_2(K) = J$ : **$g$ est la symétrie centrale de centre $J$**.
+
+**b)** $g \circ f = s_J \circ s_K$ est la translation de vecteur $2\overrightarrow{KJ}$. Par le théorème des milieux dans le triangle $ABC$, $\overrightarrow{KJ} = \dfrac{1}{2}\overrightarrow{BC}$. Donc $g \circ f = t_{\overrightarrow{BC}}$.
+
+**3. a)** $B \neq C$ et $I \neq J$ : il existe une unique similitude directe $s$ telle que $s(B) = I$ et $s(C) = J$.
+
+Rapport : $\dfrac{IJ}{BC} = \dfrac{1}{2}$ (théorème des milieux). Angle : $(\overrightarrow{BC}, \overrightarrow{IJ})$ ; $\overrightarrow{IJ} = \dfrac{1}{2}\overrightarrow{BA}$, donc $(\overrightarrow{BC}, \overrightarrow{IJ}) = (\overrightarrow{BC}, \overrightarrow{BA}) = \dfrac{\pi}{3}$ (le triangle est direct, donc $(\overrightarrow{BA}, \overrightarrow{BC}) = -\dfrac{\pi}{3}$).
+
+**Réponse :** $s$ a pour rapport $\dfrac{1}{2}$ et pour angle $\dfrac{\pi}{3}$. Écriture complexe : $s(z) = \dfrac{1 + i\sqrt 3}{4}\,z + \dfrac{a}{2}$.
+
+**b)** $s(A) = \dfrac{a}{2}$ : **$s(A) = K$**. Le triangle $ABC$ a pour image le triangle $KIJ$ ; le centre de gravité de $ABC$ a pour image celui de $KIJ$, qui est aussi $O$ : **$s(O) = O$**, donc $O$ est le centre de $s$.
+
+**c)** $h = r_1 \circ s$ est une similitude directe de rapport $1 \times \dfrac{1}{2} = \dfrac{1}{2}$ et d'angle $\dfrac{2\pi}{3} + \dfrac{\pi}{3} = \pi$, qui fixe $O$ (centre commun). **$h$ est l'homothétie de centre $O$ et de rapport $-\dfrac{1}{2}$**.
+
+**4. a)** $C \in \Gamma$ donne la constante : $CI + CJ = \dfrac{a}{2} + \dfrac{a}{2} = a$. Or $KI = \dfrac{a}{2}$ et $KJ = \dfrac{a}{2}$ (théorème des milieux), donc $KI + KJ = a$ : **$K \in \Gamma$**.
+
+**b)** Éléments de $\Gamma$ : grand axe $2a' = a$, donc $a' = \dfrac{a}{2}$ ; distance focale $IJ = \dfrac{a}{2} = 2c$, donc $c = \dfrac{a}{4}$ ; $b'^2 = a'^2 - c^2 = \dfrac{3a^2}{16}$, $b' = \dfrac{a\sqrt 3}{4}$. Le centre $\Omega$ est le milieu de $[IJ]$ et l'axe focal est $(IJ)$, parallèle à $(AB)$.
+
+- **Sommets secondaires :** ils sont sur la médiatrice de $[IJ]$, qui est la droite $(CK)$, à la distance $b' = \dfrac{a\sqrt 3}{4}$ de $\Omega$. Or $C$ et $K$ sont sur $\Gamma$ et sur cette médiatrice, avec $CK = \dfrac{a\sqrt 3}{2} = 2b'$ : **les sommets secondaires sont $C$ et $K$** ($\Omega$ est aussi le milieu de $[CK]$).
+- **Sommets principaux :** ce sont les points $V$ et $V'$ de $(IJ)$ tels que $\Omega V = \Omega V' = a' = \dfrac{a}{2}$. On les construit avec le cercle de centre $\Omega$ et de rayon $CI = \dfrac{a}{2}$, qui coupe $(IJ)$ en $V\left(a ; \dfrac{a\sqrt 3}{4}\right)$ et $V'\left(0 ; \dfrac{a\sqrt 3}{4}\right)$.
+""", checks=[
+    # a = 1 ; r1 : centre O, angle 2pi/3 ; r2 : centre A, angle pi/3
+    "close(exp(2*I*pi/3)*(1 - (Rational(1, 2) + I*sqrt(3)/6)) + Rational(1, 2) + I*sqrt(3)/6, Rational(1, 2) + I*sqrt(3)/2)",
+    "close(exp(2*I*pi/3)*((Rational(1, 4) + I*sqrt(3)/4) - (Rational(1, 2) + I*sqrt(3)/6)) + Rational(1, 2) + I*sqrt(3)/6, Rational(1, 2))",
+    "close(exp(I*pi/3)*Rational(1, 2), Rational(1, 4) + I*sqrt(3)/4)",
+    # s(z) = (1 + i sqrt3)/4 z + 1/2 : B -> I, C -> J, A -> K, O -> O
+    "close((1 + I*sqrt(3))/4 + Rational(1, 2), Rational(3, 4) + I*sqrt(3)/4) and close((1 + I*sqrt(3))/4*(Rational(1, 2) + I*sqrt(3)/2) + Rational(1, 2), Rational(1, 4) + I*sqrt(3)/4)",
+    "close((1 + I*sqrt(3))/4*(Rational(1, 2) + I*sqrt(3)/6) + Rational(1, 2), Rational(1, 2) + I*sqrt(3)/6) and close(arg((1 + I*sqrt(3))/4), pi/3)",
+    # h = r1 o s : homothétie de centre O, rapport -1/2
+    "close(exp(2*I*pi/3)*(1 + I*sqrt(3))/4, -Rational(1, 2))",
+    # ellipse : CI + CJ = KI + KJ = 1 ; sommets V(1, sqrt3/4), V'(0, sqrt3/4)
+    "close(Abs(Rational(1, 2) + I*sqrt(3)/2 - Rational(3, 4) - I*sqrt(3)/4) + Abs(Rational(1, 2) + I*sqrt(3)/2 - Rational(1, 4) - I*sqrt(3)/4), 1)",
+    "close(Abs(Rational(1, 2) - Rational(3, 4) - I*sqrt(3)/4) + Abs(Rational(1, 2) - Rational(1, 4) - I*sqrt(3)/4), 1)",
+    "close(Abs(1 + I*sqrt(3)/4 - Rational(3, 4) - I*sqrt(3)/4) + Abs(1 + I*sqrt(3)/4 - Rational(1, 4) - I*sqrt(3)/4), 1)",
+])
+
+
+# ═══════════════════════════════ 2016 — session normale ═══════════════════════
+
+_add("bac-c-2016-sn-math-ex5", r"""
+**Exercice 5 (5 points)**
+
+Dans le plan orienté, on considère le carré direct $ABCD$ de centre $O$ et de côté $a$ $(a > 0)$. $I$, $J$, $K$ et $L$ sont les milieux respectifs des côtés $[AB]$, $[BC]$, $[CD]$ et $[DA]$. Les points $E$ et $F$ sont tels que $LDEF$ soit un carré direct.
+
+**1. a)** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure.
+
+**b)** Montrer qu'il existe une unique rotation $r$ qui transforme $A$ en $D$ et $L$ en $E$.
+
+**c)** Déterminer un angle et le centre de cette rotation.
+
+**2. a)** Montrer qu'il existe une unique similitude directe $s_1$ qui transforme $J$ en $O$ et $C$ en $D$.
+
+**b)** Déterminer l'angle et le rapport de $s_1$.
+
+**c)** Déterminer $s_1(B)$. Que peut-on en déduire à propos du centre de $s_1$ ?
+
+**d)** Déterminer $s_1(O)$ puis construire l'image du carré $ABCD$ par $s_1$. Justifier la construction.
+
+**3)** Soit $s_2$ la similitude directe de centre $A$, de rapport $\dfrac{1}{\sqrt 2}$ et d'angle $\dfrac{\pi}{4}$. Déterminer $s_2(O)$ et $s_2(C)$.
+
+**4)** On pose $f = s_2 \circ s_1^{-1}$ et pour tout point $M$ du plan, on note $M_1 = s_1(M)$, $M_2 = s_2(M)$.
+
+**a)** Déterminer $f(D)$ et caractériser $f$.
+
+**b)** Montrer que si $M_1 \neq M_2$ alors la droite $(M_1M_2)$ passe par un point fixe que l'on déterminera.
+
+**c)** Déterminer l'ensemble $\Gamma_1$ des points $M$ du plan pour lesquels les points $M$, $M_1$ et $M_2$ sont alignés. (On pourra utiliser l'angle $(\overrightarrow{MA}, \overrightarrow{MB})$.)
+
+**5. a)** Vérifier que $O$ est le barycentre du système $\{(A, 1) ; (D, 3) ; (E, -2)\}$.
+
+**b)** Déterminer les ensembles $\Gamma_2$ et $\Gamma_3$ des points $M$ du plan tels que :
+
+$M \in \Gamma_2 \iff 2MA^2 + 6MD^2 - 4ME^2 = a^2$ ;
+
+$M \in \Gamma_3 \iff \left(\overrightarrow{MA} + \overrightarrow{MK} - \overrightarrow{ME}\right) \cdot \left(2\overrightarrow{ML} + 2\overrightarrow{MK} - \overrightarrow{MB}\right) = 0$. Que peut-on remarquer ?
+""", r"""
+Repère orthonormé direct d'origine $A$, d'axes $(AB)$ et $(AD)$ : $z_A = 0$, $z_B = a$, $z_C = a + ai$, $z_D = ai$, $z_O = \dfrac{a + ai}{2}$, $z_I = \dfrac{a}{2}$, $z_J = a + \dfrac{ai}{2}$, $z_K = \dfrac{a}{2} + ai$, $z_L = \dfrac{ai}{2}$.
+
+$LDEF$ est un carré direct : $z_E - z_D = i(z_D - z_L) = i \cdot \dfrac{ai}{2} = -\dfrac{a}{2}$, donc $z_E = -\dfrac{a}{2} + ai$ et $z_F = z_L + z_E - z_D = -\dfrac{a}{2} + \dfrac{ai}{2}$ ($E$ et $F$ sont à gauche de $(AD)$).
+
+**1. a)** Figure : carré $ABCD$, les milieux $I, J, K, L$, le centre $O$ et le petit carré $LDEF$ (de côté $\dfrac{a}{2}$) construit à l'extérieur, contre $[LD]$.
+
+**b)** $AL = \dfrac{a}{2} = DE$ et $A \neq L$ : il existe une unique rotation $r$ (déplacement d'angle non nul, car $\overrightarrow{AL} \neq \overrightarrow{DE}$) telle que $r(A) = D$ et $r(L) = E$.
+
+**c)** Angle : $(\overrightarrow{AL}, \overrightarrow{DE})$, avec $\dfrac{z_E - z_D}{z_L - z_A} = \dfrac{-a/2}{ai/2} = i$ : **angle $\dfrac{\pi}{2}$**. Écriture $z' = iz + b$ ; $r(A) = D$ donne $b = ai$. Centre : $\omega = \dfrac{ai}{1 - i} = \dfrac{ai(1 + i)}{2} = -\dfrac{a}{2} + \dfrac{ai}{2} = z_F$. **Le centre de $r$ est $F$.**
+
+**2. a)** $J \neq C$ et $O \neq D$ : il existe une unique similitude directe $s_1$ telle que $s_1(J) = O$ et $s_1(C) = D$.
+
+**b)** Rapport : $\dfrac{OD}{JC} = \dfrac{a\sqrt 2/2}{a/2} = \sqrt 2$. Angle : $\dfrac{z_D - z_O}{z_C - z_J} = \dfrac{\frac{-a + ai}{2}}{\frac{ai}{2}} = \dfrac{-1 + i}{i} = 1 + i$, d'argument $\dfrac{\pi}{4}$. **Rapport $\sqrt 2$, angle $\dfrac{\pi}{4}$** ; $s_1(z) = (1 + i)z - ai$.
+
+**c)** $s_1(B) = (1 + i)a - ai = a$ : $s_1(B) = B$. Une similitude directe qui n'est pas une translation a un seul point fixe, son centre : **$B$ est le centre de $s_1$**.
+
+**d)** $s_1(O) = (1 + i)\dfrac{a + ai}{2} - ai = ai - ai = 0$ : **$s_1(O) = A$**.
+
+Image du carré : $s_1(A) = -ai$ (symétrique $D'$ de $D$ par rapport à $A$), $s_1(B) = B$, $s_1(C) = ai = D$, $s_1(D) = (1 + i)ai - ai = -a$ (symétrique $B'$ de $B$ par rapport à $A$).
+
+L'image de $ABCD$ est le carré direct $D'BDB'$ de centre $s_1(O) = A$ et de côté $a\sqrt 2$ : une similitude conserve la forme (image d'un carré = carré), son centre est l'image de $O$, et l'un de ses sommets est $B$ (point fixe). On le construit donc comme le carré de centre $A$ ayant $B$ et $D$ pour sommets consécutifs.
+
+**3)** $s_2(z) = \dfrac{1}{\sqrt 2}e^{i\frac{\pi}{4}}z = \dfrac{1 + i}{2}z$.
+- $s_2(O) = \dfrac{(1 + i)^2}{4}a = \dfrac{ai}{2}$ : **$s_2(O) = L$** ;
+- $s_2(C) = \dfrac{(1 + i)^2}{2}a = ai$ : **$s_2(C) = D$**.
+
+**4. a)** $s_1^{-1}(D) = C$, donc $f(D) = s_2(C) = D$. $f$ est une similitude directe de rapport $\dfrac{1}{\sqrt 2} \times \dfrac{1}{\sqrt 2} = \dfrac{1}{2}$ et d'angle $\dfrac{\pi}{4} - \dfrac{\pi}{4} = 0$, qui fixe $D$ : **$f$ est l'homothétie de centre $D$ et de rapport $\dfrac{1}{2}$**.
+
+**b)** $M_2 = s_2(M) = s_2 \circ s_1^{-1}(M_1) = f(M_1)$. Comme $f$ est une homothétie de centre $D$, les points $D$, $M_1$ et $f(M_1) = M_2$ sont alignés. Si $M_1 \neq M_2$, **la droite $(M_1M_2)$ passe par le point fixe $D$**.
+
+**c)** On a $z_{M_1} - z_M = (1 + i)z - ai - z = i(z - a)$, soit $\overrightarrow{MM_1} = $ image de $\overrightarrow{BM}$ par la rotation d'angle $\dfrac{\pi}{2}$ : le triangle $BMM_1$ est rectangle isocèle en $M$ et $(\overrightarrow{MB}, \overrightarrow{MM_1}) = -\dfrac{\pi}{2}$ pour $M \neq B$.
+
+- Si $M = B$ : $M_1 = B = M$, les trois points sont alignés.
+- Si $M = C$ : $M_1 = M_2 = D$, alignés.
+- Sinon, $M_1 \neq M$ et $M_1 \neq M_2$ ; $M_2 \in (DM_1)$, donc $M$, $M_1$, $M_2$ alignés $\iff M \in (DM_1) \iff M = D$ ou $(\overrightarrow{MM_1}, \overrightarrow{MD}) = 0 \pmod \pi$ $\iff M = D$ ou $(\overrightarrow{MB}, \overrightarrow{MD}) = (\overrightarrow{MB}, \overrightarrow{MM_1}) = \dfrac{\pi}{2} \pmod \pi$, c'est-à-dire $M$ sur le cercle de diamètre $[BD]$.
+
+**Réponse :** $\Gamma_1$ est le cercle de diamètre $[BD]$, c'est-à-dire **le cercle circonscrit au carré $ABCD$** (centre $O$, rayon $\dfrac{a\sqrt 2}{2}$).
+
+**5. a)** $\dfrac{z_A + 3z_D - 2z_E}{1 + 3 - 2} = \dfrac{0 + 3ai + a - 2ai}{2} = \dfrac{a + ai}{2} = z_O$ : $O$ est bien le barycentre de $\{(A, 1) ; (D, 3) ; (E, -2)\}$, donc aussi de $\{(A, 2) ; (D, 6) ; (E, -4)\}$.
+
+**b)** Par la relation (formule de réduction des sommes pondérées) (somme des coefficients $4$) : $2MA^2 + 6MD^2 - 4ME^2 = 4MO^2 + 2OA^2 + 6OD^2 - 4OE^2$. Or $OA^2 = OD^2 = \dfrac{a^2}{2}$ et $OE^2 = \left|-a + \dfrac{ai}{2}\right|^2 = \dfrac{5a^2}{4}$, d'où $2OA^2 + 6OD^2 - 4OE^2 = a^2 + 3a^2 - 5a^2 = -a^2$.
+
+$M \in \Gamma_2 \iff 4MO^2 - a^2 = a^2 \iff MO = \dfrac{a\sqrt 2}{2}$ : **$\Gamma_2$ est le cercle de centre $O$ et de rayon $\dfrac{a\sqrt 2}{2}$**, le cercle circonscrit au carré.
+
+Pour $\Gamma_3$ : $\overrightarrow{MA} + \overrightarrow{MK} - \overrightarrow{ME} = \overrightarrow{MG}$ où $G$ est le barycentre de $\{(A, 1) ; (K, 1) ; (E, -1)\}$ : $z_G = 0 + \dfrac{a}{2} + ai + \dfrac{a}{2} - ai = a$, donc $G = B$. Et $2\overrightarrow{ML} + 2\overrightarrow{MK} - \overrightarrow{MB} = 3\overrightarrow{MH}$ avec $z_H = \dfrac{ai + a + 2ai - a}{3} = ai$, donc $H = D$.
+
+$M \in \Gamma_3 \iff \overrightarrow{MB} \cdot 3\overrightarrow{MD} = 0 \iff \overrightarrow{MB} \cdot \overrightarrow{MD} = 0$ : **$\Gamma_3$ est le cercle de diamètre $[BD]$**.
+
+**Remarque :** $\Gamma_1 = \Gamma_2 = \Gamma_3$ : c'est le cercle circonscrit au carré $ABCD$.
+""", checks=[
+    # a = 1 ; E, F ; r : centre F, angle pi/2
+    "close(I*(0 - (-Rational(1, 2) + I/2)) + (-Rational(1, 2) + I/2), I) and close(I*(I/2 - (-Rational(1, 2) + I/2)) + (-Rational(1, 2) + I/2), -Rational(1, 2) + I)",
+    # s1(z) = (1+i)z - i : J -> O, C -> D, B -> B, O -> A
+    "close((1 + I)*(1 + I/2) - I, (1 + I)/2) and close((1 + I)*(1 + I) - I, I) and close((1 + I)*1 - I, 1) and close((1 + I)*(1 + I)/2 - I, 0)",
+    # s2 : O -> L, C -> D ; f homothétie de centre D, rapport 1/2
+    "close((1 + I)/2*(1 + I)/2, I/2) and close((1 + I)/2*(1 + I), I) and close(((1 + I)/2)/(1 + I), Rational(1, 2))",
+    # Gamma1 : alignement pour M sur le cercle circonscrit
+    "all(close(im((((1 + I)*(Rational(1, 2) + I/2 + sqrt(2)/2*exp(I*th)) - I) - (Rational(1, 2) + I/2 + sqrt(2)/2*exp(I*th)))/(((1 + I)/2*(Rational(1, 2) + I/2 + sqrt(2)/2*exp(I*th))) - (Rational(1, 2) + I/2 + sqrt(2)/2*exp(I*th)))), 0) for th in (Rational(3, 10), 1, 2, 4))",
+    # barycentre et constante de Leibniz
+    "close((0 + 3*I - 2*(-Rational(1, 2) + I))/2, (1 + I)/2) and close(2*Rational(1, 2) + 6*Rational(1, 2) - 4*Abs(-Rational(1, 2) + I - (1 + I)/2)**2, -1)",
+])
+
+
+# ═══════════════════════════════ 2017 — session complémentaire ════════════════
+
+_add("bac-c-2017-sc-math-ex3", r"""
+**Exercice 3 (5 points)**
+
+$ABCD$ est un rectangle direct tel que $CB = 2CD$ et soient $E$, $F$ et $O$ les milieux respectifs des segments $[CB]$, $[AD]$ et $[AE]$. On pose $I = s_B(A)$.
+
+**1. a)** Faire une figure illustrant les données qu'on complétera au fur et à mesure. On prendra $(AB)$ horizontale.
+
+**b)** Montrer qu'il existe une unique rotation $r$ qui transforme $A$ vers $E$ et $E$ vers $D$. Préciser le centre et un angle de $r$.
+
+**c)** On pose $f = s_{(DE)} \circ s_{(BF)} \circ s_{(AE)}$ ; déterminer $f(A)$ et $f(B)$ puis montrer que $f$ est une symétrie glissante dont on précisera la forme réduite.
+
+**2. a)** Montrer qu'il existe une unique similitude directe $s$ qui transforme $O$ vers $E$ et $E$ vers $B$ ; déterminer le rapport et un angle de $s$.
+
+**b)** Soit $\Omega$ le centre de $s$ ; montrer que $\Omega$ appartient aux cercles $\Gamma_1$ et $\Gamma_2$ de diamètres respectifs $[EF]$ et $[EI]$ ; construire $\Omega$.
+
+**3)** Soit $M$ un point de $\Gamma_1$ différent de $\Omega$ et $M' = s(M)$.
+
+**a)** Soient $J$ et $K$ les milieux respectifs des segments $[EF]$ et $[EI]$. Montrer que $s(J) = K$. En déduire que $s(\Gamma_1) = \Gamma_2$.
+
+**b)** Montrer alors que la droite $(MM')$ passe par un point fixe à préciser.
+
+**c)** En déduire une construction de $M'$ à partir d'une position donnée de $M$.
+
+**4)** Soit $(P)$ la parabole de directrice $(AD)$ et de foyer $E$.
+
+**a)** Déterminer le sommet de $(P)$.
+
+**b)** Montrer que $(P)$ passe par $B$ et $C$.
+
+**c)** Déterminer les tangentes à $(P)$ aux points $B$ et $C$.
+
+**d)** Montrer que $(P)$ est la seule parabole de directrice $(AD)$ passant par $C$ et $B$.
+""", r"""
+On note $a = AB$ ; alors $BC = 2a$. Repère orthonormé direct d'origine $A$, d'axes $(AB)$ et $(AD)$ : $z_A = 0$, $z_B = a$, $z_C = a + 2ai$, $z_D = 2ai$, $z_E = a + ai$, $z_F = ai$, $z_O = \dfrac{a + ai}{2}$, $z_I = 2a$.
+
+**1. a)** Figure : rectangle $ABCD$ deux fois plus haut que large ; $E$ et $F$ milieux de $[BC]$ et $[AD]$ ($ABEF$ et $FECD$ sont des carrés de côté $a$) ; $O$ centre du carré $ABEF$ ; $I$ symétrique de $A$ par rapport à $B$.
+
+**b)** $AE = a\sqrt 2 = ED$ et $A \neq E$ : il existe une unique rotation $r$ telle que $r(A) = E$ et $r(E) = D$ (l'angle est non nul car $\overrightarrow{AE} \neq \overrightarrow{ED}$).
+
+Angle : $\dfrac{z_D - z_E}{z_E - z_A} = \dfrac{-a + ai}{a + ai} = \dfrac{(-1 + i)(1 - i)}{2} = i$, donc **angle $\dfrac{\pi}{2}$**. $r(z) = iz + b$ avec $r(A) = E$ : $b = a + ai$. Centre : $\dfrac{a + ai}{1 - i} = \dfrac{(a + ai)(1 + i)}{2} = ai = z_F$. **Le centre de $r$ est $F$** (en effet $FA = FE = FD = a$ et $(\overrightarrow{FA}, \overrightarrow{FE}) = \dfrac{\pi}{2}$).
+
+**c)** $(AE)$ est la droite $y = x$, $(BF)$ la droite $x + y = a$ et $(DE)$ la droite $x + y = 2a$.
+- $f(A)$ : $s_{(AE)}(A) = A$, $s_{(BF)}(A) = E$ (symétrique de $(0 ; 0)$ par rapport à $x + y = a$), $s_{(DE)}(E) = E$ car $E \in (DE)$. **$f(A) = E$.**
+- $f(B)$ : $s_{(AE)}(B) = F$, $s_{(BF)}(F) = F$, $s_{(DE)}(F) = C$ (symétrique de $(0 ; a)$ par rapport à $x + y = 2a$ : $(a ; 2a)$). **$f(B) = C$.**
+
+$f$ est la composée de trois symétries orthogonales : c'est un antidéplacement, d'écriture $z' = \alpha\bar z + \beta$. $f(A) = E$ donne $\beta = a + ai$ ; $f(B) = C$ donne $\alpha a + a + ai = a + 2ai$, donc $\alpha = i$ :
+$$f(z) = i\bar z + a + ai.$$
+Points fixes : avec $z = x + iy$, $x + iy = y + ix + a + ai$ donne $x = y + a$ et $y = x + a$, impossible. Un antidéplacement sans point fixe est une **symétrie glissante**.
+
+Forme réduite : $f \circ f(z) = i\,\overline{i\bar z + a + ai} + a + ai = z + 2a + 2ai$, donc le vecteur est $\vec u = a + ai = \overrightarrow{AE}$. Et $t_{-\vec u} \circ f(z) = i\bar z$, qui est la symétrie d'axe la droite $y = x$, c'est-à-dire $(AE)$. **$f = t_{\overrightarrow{AE}} \circ s_{(AE)}$** : symétrie glissante d'axe $(AE)$ et de vecteur $\overrightarrow{AE}$.
+
+**2. a)** $O \neq E$ et $E \neq B$ : il existe une unique similitude directe $s$ telle que $s(O) = E$ et $s(E) = B$.
+
+$\dfrac{z_B - z_E}{z_E - z_O} = \dfrac{-ai}{\frac{a + ai}{2}} = \dfrac{-2i}{1 + i} = -1 - i$. **Rapport $|-1 - i| = \sqrt 2$, angle $-\dfrac{3\pi}{4}$.** Écriture : $s(z) = (-1 - i)z + a + 2ai$ (car $s(O) = (-1 - i)\dfrac{a + ai}{2} + a + 2ai = -ai + a + 2ai = z_E$).
+
+**b)** $z_\Omega = \dfrac{a + 2ai}{1 - (-1 - i)} = \dfrac{a(1 + 2i)}{2 + i} = a\,\dfrac{4 + 3i}{5}$.
+
+$\Gamma_1$ a pour centre $J$, milieu de $[EF]$ ($z_J = \dfrac{a}{2} + ai$) et pour rayon $\dfrac{a}{2}$ : $\Omega J = a\left|\dfrac{4 + 3i}{5} - \dfrac{1}{2} - i\right| = a\dfrac{|3 - 4i|}{10} = \dfrac{a}{2}$, donc $\Omega \in \Gamma_1$.
+
+$\Gamma_2$ a pour centre $K$, milieu de $[EI]$ ($z_K = \dfrac{3a}{2} + \dfrac{ai}{2}$) et pour rayon $\dfrac{EI}{2} = \dfrac{a\sqrt 2}{2}$ : $\Omega K = a\left|\dfrac{4 + 3i}{5} - \dfrac{3}{2} - \dfrac{i}{2}\right| = a\dfrac{|-7 + i|}{10} = \dfrac{a\sqrt{50}}{10} = \dfrac{a\sqrt 2}{2}$, donc $\Omega \in \Gamma_2$.
+
+Construction : $\Gamma_1$ et $\Gamma_2$ passent tous deux par $E$ ; **$\Omega$ est le second point d'intersection de $\Gamma_1$ et $\Gamma_2$**.
+
+**3. a)** $s(J) = (-1 - i)\left(\dfrac{a}{2} + ai\right) + a + 2ai = \dfrac{a}{2} - \dfrac{3ai}{2} + a + 2ai = \dfrac{3a}{2} + \dfrac{ai}{2} = z_K$ : $s(J) = K$.
+
+$s(\Gamma_1)$ est le cercle de centre $s(J) = K$ et de rayon $\sqrt 2 \times \dfrac{a}{2} = \dfrac{a\sqrt 2}{2}$ : c'est $\Gamma_2$.
+
+**b)** $M' = s(M) \in \Gamma_2$. Le triangle $\Omega MM'$ est semblable à lui-même pour tout $M$ ($\Omega M' = \sqrt 2\,\Omega M$, $(\overrightarrow{\Omega M}, \overrightarrow{\Omega M'}) = -\dfrac{3\pi}{4}$), donc l'angle $\theta_0 = (\overrightarrow{M\Omega}, \overrightarrow{MM'})$ ne dépend pas de $M$.
+
+$O$ est sur $\Gamma_1$ ($JO = \dfrac{a}{2}$) et $s(O) = E$, donc $\theta_0 = (\overrightarrow{O\Omega}, \overrightarrow{OE})$. Pour $M \in \Gamma_1$, $M \neq E$, le théorème de l'angle inscrit dans $\Gamma_1$ (qui contient $O$, $\Omega$, $E$, $M$) donne $(\overrightarrow{M\Omega}, \overrightarrow{ME}) = (\overrightarrow{O\Omega}, \overrightarrow{OE}) = \theta_0 \pmod \pi$. Donc $M$, $E$, $M'$ sont alignés. Si $M = E$, $M' = s(E) = B$ et la droite $(EB)$ passe par $E$.
+
+**La droite $(MM')$ passe par le point fixe $E$.**
+
+**c)** Construction de $M'$ : pour $M \in \Gamma_1$ distinct de $E$ et de $\Omega$, on trace la droite $(ME)$ ; $M'$ est sur cette droite et sur $\Gamma_2$. **$M'$ est donc le second point d'intersection de $(ME)$ avec $\Gamma_2$** (si $(ME)$ est tangente à $\Gamma_2$ en $E$, ce qui arrive pour $M = O$, alors $M' = E$). Pour $M = E$, $M' = s(E) = B$.
+
+**4. a)** Le sommet est le milieu du foyer $E$ et de son projeté $F$ sur la directrice $(AD)$ : **le sommet de $(P)$ est $J$**, milieu de $[EF]$. L'axe focal est $(EF)$.
+
+**b)** $BE = a$ et $d(B, (AD)) = AB = a$ ; $CE = a$ et $d(C, (AD)) = CD = a$. Donc $B \in (P)$ et $C \in (P)$.
+
+**c)** La tangente en un point $N$ de $(P)$ est la médiatrice de $[EH]$, où $H$ est le projeté de $N$ sur la directrice.
+- En $B$ : $H = A$ ; la médiatrice de $[AE]$ passe par $B$ et par $F$ ($FA = FE = a$) : **tangente $(BF)$**.
+- En $C$ : $H = D$ ; la médiatrice de $[DE]$ passe par $C$ et par $F$ ($FD = FE = a$) : **tangente $(CF)$**.
+
+**d)** Si une parabole de directrice $(AD)$ et de foyer $\Phi$ passe par $B$ et $C$, alors $\Phi B = d(B, (AD)) = a$ et $\Phi C = d(C, (AD)) = a$. Comme $BC = 2a$, les cercles de centres $B$ et $C$ et de rayon $a$ sont tangents en $E$, milieu de $[BC]$ : $\Phi = E$. La directrice et le foyer étant fixés, la parabole est unique : c'est $(P)$.
+""", checks=[
+    # a = 1 ; r : centre F, angle pi/2
+    "close(I*(0 - I) + I, 1 + I) and close(I*((1 + I) - I) + I, 2*I)",
+    # f(z) = i conj(z) + 1 + i : A -> E, B -> C, f o f = translation 2 + 2i
+    "close(I*conjugate(1) + 1 + I, 1 + 2*I) and close(I*conjugate(I*conjugate(Rational(3, 7) + 2*I) + 1 + I) + 1 + I, Rational(3, 7) + 2*I + 2 + 2*I)",
+    # composée des trois symétries en B (vérification directe)
+    "close(I*conjugate(1), I) and close(1 + I - I*conjugate(0), 1 + I) and close(2 + 2*I - I*conjugate(I), 1 + 2*I)",
+    # s(z) = (-1-i)z + 1 + 2i ; centre (4+3i)/5 sur Gamma1 et Gamma2 ; s(J) = K
+    "close((-1 - I)*(1 + I)/2 + 1 + 2*I, 1 + I) and close((-1 - I)*(1 + I) + 1 + 2*I, 1)",
+    "close(Abs((4 + 3*I)/5 - Rational(1, 2) - I), Rational(1, 2)) and close(Abs((4 + 3*I)/5 - Rational(3, 2) - I/2), sqrt(2)/2)",
+    "close((-1 - I)*(Rational(1, 2) + I) + 1 + 2*I, Rational(3, 2) + I/2)",
+    # (MM') passe par E pour M sur Gamma1
+    "all(close(im(((1 + I) - (Rational(1, 2) + I + exp(I*th)/2))/(((-1 - I)*(Rational(1, 2) + I + exp(I*th)/2) + 1 + 2*I) - (Rational(1, 2) + I + exp(I*th)/2))), 0) for th in (Rational(1, 3), 1, 2, 4))",
+])
+
+
+# ═══════════════════════════════ 2017 — session normale ═══════════════════════
+
+_add("bac-c-2017-sn-math-ex2", r"""
+**Exercice 2 (6 points)**
+
+$ABC$ est un triangle équilatéral direct de côté $4$ cm, et de cercle circonscrit $\Gamma$ ; les points $I$, $J$ et $K$ sont les milieux respectifs des segments $[BC]$, $[CA]$ et $[AB]$. On pose $A' = s_B(A)$.
+
+**1) a)** Faire une figure illustrant les données que l'on complétera au fur et à mesure. On prendra $(AB)$ horizontale.
+
+**b)** Montrer qu'il existe un unique antidéplacement $g$ vérifiant $g(B) = A$ et $g(A') = B$. Vérifier que $g$ est une symétrie glissante et donner sa forme réduite.
+
+**c)** Soit $r$ la rotation qui transforme $C$ en $B$ et $J$ en $K$. Déterminer un angle et le centre de $r$.
+
+**2)** Soit $s$ la similitude directe qui transforme $A$ en $B$ et $C$ en $I$, et on pose $h = s \circ r$.
+
+**a)** Déterminer le rapport et une mesure de l'angle de $s$.
+
+**b)** Soit $\Omega$ le centre de $s$. Montrer que $\Omega \in \Gamma$ et que les points $\Omega$, $A$ et $I$ sont alignés. Placer alors $\Omega$.
+
+**c)** Déterminer la nature et les éléments caractéristiques de $h$.
+
+**3)** Soit $M$ un point de $\Gamma$ distinct de $\Omega$ ; on pose $M' = s(M)$ et $M_1 = r(M)$.
+
+**a)** Montrer que le triangle $\Omega MM'$ est rectangle.
+
+**b)** Montrer que la droite $(MM')$ passe par un point fixe que l'on déterminera.
+
+**c)** Montrer que les points $M_1$, $M$ et $M'$ sont alignés.
+
+**4)** On pose $M_0 = A$ et pour tout $n \in \mathbb{N}$, $M_{n+1} = s(M_n)$.
+
+**a)** Déterminer $M_1$ et construire $M_2$.
+
+**b)** Vérifier que $M_{2017} \in (\Omega B)$.
+
+**c)** Pour tout entier naturel $n$, on pose $L_n = M_nM_{n+1}$ et $S_n = \displaystyle\sum_{k=0}^{n} L_k$. Exprimer $S_n$ en fonction de $n$, puis déterminer $\lim\limits_{n \to +\infty} S_n$.
+""", r"""
+Repère orthonormé direct d'origine $A$, d'axe des abscisses $(AB)$, unité le cm : $z_A = 0$, $z_B = 4$, $z_C = 2 + 2i\sqrt 3$, $z_I = 3 + i\sqrt 3$, $z_J = 1 + i\sqrt 3$, $z_K = 2$, $z_{A'} = 8$. Le centre de $\Gamma$ est le centre de gravité $G$ : $z_G = 2 + \dfrac{2\sqrt 3}{3}i$, rayon $R = \dfrac{4\sqrt 3}{3}$.
+
+**1) a)** Figure : triangle équilatéral $ABC$ ($[AB]$ horizontal, $C$ au-dessus), son cercle circonscrit $\Gamma$, les milieux $I, J, K$, et $A'$ sur la demi-droite $[AB)$ avec $AA' = 8$.
+
+**b)** $BA' = 4 = AB$ et $B \neq A'$ : il existe un unique antidéplacement $g$ tel que $g(B) = A$ et $g(A') = B$. Écriture $z' = \alpha\bar z + \beta$ : $4\alpha + \beta = 0$ et $8\alpha + \beta = 4$, d'où $\alpha = 1$, $\beta = -4$ :
+$$g(z) = \bar z - 4.$$
+Points fixes : $x + iy = x - iy - 4$ donnerait, en partie réelle, $x = x - 4$ : c'est impossible, donc $g$ n'a aucun point fixe. Donc **$g$ est une symétrie glissante**. $z \mapsto \bar z$ est $s_{(AB)}$ et $-4$ est l'affixe de $\overrightarrow{BA}$, vecteur directeur de $(AB)$ : **forme réduite $g = t_{\overrightarrow{BA}} \circ s_{(AB)}$** (axe $(AB)$, vecteur $\overrightarrow{BA}$).
+
+**c)** $CJ = 2 = BK$. Angle : $\dfrac{z_K - z_B}{z_J - z_C} = \dfrac{-2}{-1 - i\sqrt 3} = \dfrac{2}{1 + i\sqrt 3} = \dfrac{1 - i\sqrt 3}{2} = e^{-i\frac{\pi}{3}}$ : **angle $-\dfrac{\pi}{3}$**. La rotation de centre $A$ et d'angle $-\dfrac{\pi}{3}$ envoie $C$ sur $B$ (car $AC = AB$ et $(\overrightarrow{AC}, \overrightarrow{AB}) = -\dfrac{\pi}{3}$) et donc le milieu $J$ de $[AC]$ sur le milieu $K$ de $[AB]$ : **le centre de $r$ est $A$**.
+
+**2) a)** $\dfrac{z_I - z_B}{z_C - z_A} = \dfrac{-1 + i\sqrt 3}{2 + 2i\sqrt 3} = \dfrac{1 + i\sqrt 3}{4} = \dfrac{1}{2}e^{i\frac{\pi}{3}}$. **Rapport $\dfrac{1}{2}$, angle $\dfrac{\pi}{3}$** ; $s(z) = \dfrac{1 + i\sqrt 3}{4}z + 4$.
+
+**b)** $z_\Omega = \dfrac{4}{1 - \frac{1 + i\sqrt 3}{4}} = \dfrac{16}{3 - i\sqrt 3} = \dfrac{16(3 + i\sqrt 3)}{12} = 4 + \dfrac{4\sqrt 3}{3}i$.
+
+$z_\Omega - z_G = 2 + \dfrac{2\sqrt 3}{3}i = z_G - z_A$ : $G$ est le milieu de $[A\Omega]$, donc **$\Omega$ est le point de $\Gamma$ diamétralement opposé à $A$** ; en particulier $\Omega \in \Gamma$.
+
+$z_\Omega = \dfrac{4}{3}(3 + i\sqrt 3) = \dfrac{4}{3}z_I$ : $\Omega$, $A$, $I$ sont alignés. On place $\Omega$ à l'intersection de la droite $(AI)$ (médiane) avec $\Gamma$, autre que $A$.
+
+**c)** $h = s \circ r$ est une similitude directe de rapport $\dfrac{1}{2}$ et d'angle $\dfrac{\pi}{3} - \dfrac{\pi}{3} = 0$ : c'est une homothétie de rapport $\dfrac{1}{2}$. $h(z) = \dfrac{1 + i\sqrt 3}{4} \cdot \dfrac{1 - i\sqrt 3}{2}z + 4 = \dfrac{1}{2}z + 4$, de point fixe $8$. **$h$ est l'homothétie de centre $A'$ et de rapport $\dfrac{1}{2}$.**
+
+**3) a)** On pose $m = \dfrac{1 + i\sqrt 3}{4}$ : $z_{M'} - z_\Omega = m(z_M - z_\Omega)$. Alors
+$$\dfrac{z_M - z_{M'}}{z_\Omega - z_{M'}} = \dfrac{(1 - m)(z_M - z_\Omega)}{-m(z_M - z_\Omega)} = 1 - \dfrac{1}{m} = 1 - (1 - i\sqrt 3) = i\sqrt 3,$$
+imaginaire pur : **le triangle $\Omega MM'$ est rectangle en $M'$**.
+
+**b)** $\dfrac{z_{M'} - z_M}{z_\Omega - z_M} = 1 - m = \dfrac{3 - i\sqrt 3}{4}$, d'argument $-\dfrac{\pi}{6}$ : l'angle $(\overrightarrow{M\Omega}, \overrightarrow{MM'}) = -\dfrac{\pi}{6}$ ne dépend pas de $M$.
+
+Pour $M = A$ : $M' = s(A) = B$, donc $(\overrightarrow{A\Omega}, \overrightarrow{AB}) = -\dfrac{\pi}{6}$. Pour $M \in \Gamma$, $M \neq B$, le théorème de l'angle inscrit dans $\Gamma$ donne $(\overrightarrow{M\Omega}, \overrightarrow{MB}) = (\overrightarrow{A\Omega}, \overrightarrow{AB}) = -\dfrac{\pi}{6} = (\overrightarrow{M\Omega}, \overrightarrow{MM'}) \pmod \pi$, donc $M$, $B$, $M'$ sont alignés. Si $M = B$, la droite $(BM')$ passe par $B$.
+
+**La droite $(MM')$ passe par le point fixe $B$.**
+
+**c)** $z_{M_1} - z_M = \left(e^{-i\frac{\pi}{3}} - 1\right)z_M = e^{-i\frac{2\pi}{3}}z_M$, donc $(\overrightarrow{MA}, \overrightarrow{MM_1}) = \arg\left(-e^{-i\frac{2\pi}{3}}\right) = \dfrac{\pi}{3}$ (pour $M \neq A$ ; le triangle $AMM_1$ est équilatéral).
+
+Par l'angle inscrit, pour $M \in \Gamma$ distinct de $A$ et $B$ : $(\overrightarrow{MA}, \overrightarrow{MB}) = (\overrightarrow{CA}, \overrightarrow{CB}) = \dfrac{\pi}{3} \pmod \pi$. Donc $(\overrightarrow{MA}, \overrightarrow{MM_1}) = (\overrightarrow{MA}, \overrightarrow{MB}) \pmod \pi$ : $M_1 \in (MB)$. Comme $M' \in (MB)$ d'après **b)**, **$M_1$, $M$ et $M'$ sont alignés** (sur la droite $(MB)$).
+
+Cas particuliers : si $M = A$, $M_1 = A = M$ ; si $M = B$, $z_{M_1} = 2 - 2i\sqrt 3$ et $z_{M'} = 5 + i\sqrt 3$, et $\dfrac{z_{M_1} - 4}{z_{M'} - 4} = \dfrac{-2 - 2i\sqrt 3}{1 + i\sqrt 3} = -2$ est réel : alignés aussi.
+
+**4) a)** $M_1 = s(A) = B$. $M_2 = s(B)$ : $z_{M_2} = \dfrac{1 + i\sqrt 3}{4} \times 4 + 4 = 5 + i\sqrt 3$.
+
+Construction : $r^{-1}(B) = C$, donc $M_2 = s(B) = s \circ r(C) = h(C)$. Comme $h$ est l'homothétie de centre $A'$ et de rapport $\dfrac{1}{2}$, **$M_2$ est le milieu de $[A'C]$** (on vérifie : $\dfrac{z_{A'} + z_C}{2} = \dfrac{8 + 2 + 2i\sqrt 3}{2} = 5 + i\sqrt 3$).
+
+**b)** $z_{M_n} - z_\Omega = m^n(z_A - z_\Omega)$ et $z_B - z_\Omega = m(z_A - z_\Omega)$, donc $\dfrac{z_{M_n} - z_\Omega}{z_B - z_\Omega} = m^{n-1} = \dfrac{1}{2^{n-1}}e^{i\frac{(n - 1)\pi}{3}}$. $M_n \in (\Omega B)$ si et seulement si $\dfrac{(n - 1)\pi}{3}$ est un multiple de $\pi$, c'est-à-dire $n \equiv 1 \pmod 3$. Or $2017 = 3 \times 672 + 1$ : **$M_{2017} \in (\Omega B)$**.
+
+**c)** $L_n = M_nM_{n+1} = s^n(M_0)s^n(M_1) = \left(\dfrac{1}{2}\right)^n M_0M_1 = \left(\dfrac{1}{2}\right)^n AB = \dfrac{4}{2^n}$.
+
+$S_n = \displaystyle\sum_{k=0}^{n}\dfrac{4}{2^k} = 4 \times \dfrac{1 - \left(\frac{1}{2}\right)^{n+1}}{1 - \frac{1}{2}} = 8\left(1 - \dfrac{1}{2^{n+1}}\right)$, et **$\lim\limits_{n \to +\infty} S_n = 8$**.
+""", checks=[
+    # g(z) = conj(z) - 4 ; r : centre A, angle -pi/3
+    "close(conjugate(4) - 4, 0) and close(conjugate(8) - 4, 4) and close(exp(-I*pi/3)*(2 + 2*sqrt(3)*I), 4) and close(exp(-I*pi/3)*(1 + sqrt(3)*I), 2)",
+    # s(z) = (1 + i sqrt3)/4 z + 4 : A -> B, C -> I ; centre 4 + 4sqrt3/3 i sur Gamma
+    "close((1 + I*sqrt(3))/4*(2 + 2*I*sqrt(3)) + 4, 3 + I*sqrt(3)) and close(4/(1 - (1 + I*sqrt(3))/4), 4 + 4*sqrt(3)/3*I)",
+    "close(Abs(4 + 4*sqrt(3)/3*I - 2 - 2*sqrt(3)/3*I), 4*sqrt(3)/3) and close(im((4 + 4*sqrt(3)/3*I)/(3 + I*sqrt(3))), 0)",
+    # h = s o r : z/2 + 4
+    "close((1 + I*sqrt(3))/4*exp(-I*pi/3), Rational(1, 2))",
+    # triangle rectangle en M' ; angle -pi/6 ; alignements
+    "close(1 - 4/(1 + I*sqrt(3)), I*sqrt(3)) and close(arg(1 - (1 + I*sqrt(3))/4), -pi/6)",
+    "all(close(im((((1 + I*sqrt(3))/4*(2 + 2*sqrt(3)/3*I + 4*sqrt(3)/3*exp(I*th)) + 4) - (2 + 2*sqrt(3)/3*I + 4*sqrt(3)/3*exp(I*th)))/(4 - (2 + 2*sqrt(3)/3*I + 4*sqrt(3)/3*exp(I*th)))), 0) for th in (Rational(2, 5), 1, 2, 4))",
+    "all(close(im((exp(-I*pi/3)*(2 + 2*sqrt(3)/3*I + 4*sqrt(3)/3*exp(I*th)) - (2 + 2*sqrt(3)/3*I + 4*sqrt(3)/3*exp(I*th)))/(4 - (2 + 2*sqrt(3)/3*I + 4*sqrt(3)/3*exp(I*th)))), 0) for th in (Rational(2, 5), 1, 2, 4))",
+    # suite M_n : M2, M_2017 sur (Omega B), S_n -> 8
+    "close((1 + I*sqrt(3))/4*4 + 4, 5 + I*sqrt(3)) and close(im(((1 + I*sqrt(3))/4)**2016), 0) and close(Sum(4/2**n, (n, 0, oo)).doit(), 8)",
+])
