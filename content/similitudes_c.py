@@ -1955,3 +1955,176 @@ $g$ transforme le carré direct $ABCD$ de centre $O$ en un carré direct de cent
     "close(atan(Rational(1, 2)) + atan(2), pi/2) and close(((-2 + I)/(2*I)), Rational(1, 2) + I)",
     "close(2 + (Rational(1, 2) + I)*((1 + I) - 2), (1 - I)/2) and close((2 + I)/5*((1 - I)/2 - 2) + 1, (1 - I)/2)",
 ])
+
+
+# ═══════════════════════════════ 2014 — session complémentaire ════════════════
+
+_add("bac-c-2014-sc-math-ex4", r"""
+**Exercice 4 (5 points)**
+
+Dans le plan orienté, on considère un triangle $ABC$ équilatéral direct de centre $O$ et de côté $a$ ($a > 0$). Soient $I$, $J$ et $K$ les milieux respectifs des segments $[BC]$, $[CA]$ et $[AB]$. L'objectif de cet exercice est l'étude de quelques propriétés de la configuration précédente.
+
+**1. a)** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure (on pourra prendre la droite $(AB)$ horizontale).
+
+**b)** Montrer qu'il existe une unique rotation $r_1$ qui transforme $A$ en $B$ et $C$ en $A$.
+
+**c)** Déterminer un angle de $r_1$ et préciser son centre.
+
+**d)** On considère la rotation $r_2$ de centre $A$ et d'angle $\dfrac{\pi}{3}$. Déterminer $r_1 \circ r_2(B)$ et caractériser $r_1 \circ r_2$.
+
+**2)** On considère les points $D$ et $E$ symétriques respectifs de $I$ et $J$ par rapport à $K$.
+
+**a)** Montrer qu'il existe un unique antidéplacement $g$ qui transforme $A$ en $K$ et $J$ en $E$.
+
+**b)** Justifier que $g$ est une symétrie glissante. Déterminer $g(D)$ et donner la forme réduite de $g$.
+
+**4. a)** Montrer qu'il existe une unique similitude directe $s_1$ qui transforme $B$ en $I$ et $C$ en $J$.
+
+**b)** Déterminer le rapport et un angle de $s_1$. Justifier que $O$ est le centre de $s_1$.
+
+**5)** On considère les points $M \in [BC]$, $N \in [CA]$, $P \in [AB]$ tels que $BM = CN = AP = x$, $x \in [0, a]$.
+
+**a)** Montrer que le triangle $MNP$ est équilatéral et de centre $O$.
+
+**b)** Soit $H$ le milieu de $[MN]$. Déterminer le lieu géométrique de $H$ lorsque $M$ décrit $[BC]$.
+
+**c)** À partir d'une position donnée de $M$ sur $[BC]$, montrer qu'il existe une unique similitude directe $s_2$ qui transforme $(A, B, C)$ en $(P, M, N)$. Préciser son centre.
+
+**d)** Préciser la position de $M$ sur $[BC]$ pour laquelle le quotient $\lambda = \dfrac{OM}{OB}$ est minimal. En déduire la position de $M$ sur $[BC]$ pour laquelle l'aire du triangle $MNP$ est minimale.
+""", r"""
+*Le sujet numérote ses parties 1, 2, 4 et 5 (aucune partie numérotée 3) ; on garde sa numérotation.*
+
+On prend $a$ comme unité, repère orthonormé direct d'origine $A$ d'axe $(AB)$, $w = e^{i\frac{\pi}{3}}$ : $z_A = 0$, $z_B = 1$, $z_C = w$, $z_O = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{6}$, $z_I = \dfrac{3}{4} + i\dfrac{\sqrt{3}}{4}$, $z_J = \dfrac{1}{4} + i\dfrac{\sqrt{3}}{4}$, $z_K = \dfrac{1}{2}$, $z_D = 2z_K - z_I = \dfrac{1}{4} - i\dfrac{\sqrt{3}}{4}$, $z_E = 2z_K - z_J = \dfrac{3}{4} - i\dfrac{\sqrt{3}}{4}$ ($D$ et $E$ sont les symétriques de $J$ et $I$ par rapport à $(AB)$).
+
+**1. a)** Figure : triangle équilatéral $ABC$, son centre $O$, les milieux $I$, $J$, $K$, et sous $(AB)$ les points $D$ et $E$.
+
+**b)** $AC = BA$ et $A \neq C$ ; $\overrightarrow{CA}$ et $\overrightarrow{AB}$ ne sont pas égaux : il existe une unique rotation $r_1$ telle que $r_1(A) = B$ et $r_1(C) = A$.
+
+**c)** $\dfrac{z_A - z_B}{z_C - z_A} = -\dfrac{1}{w} = e^{i\frac{2\pi}{3}}$ : **angle $\dfrac{2\pi}{3}$**. $OA = OB = OC$ et $\left(\overrightarrow{OA}, \overrightarrow{OB}\right) = \dfrac{2\pi}{3}$ : **le centre de $r_1$ est $O$**.
+
+**d)** $r_2(B) = C$ ($ABC$ équilatéral direct), donc $r_1 \circ r_2(B) = r_1(C) = A$. $r_1 \circ r_2$ est un déplacement d'angle $\dfrac{2\pi}{3} + \dfrac{\pi}{3} = \pi$ : c'est une symétrie centrale, qui échange $B$ et $A$. **$r_1 \circ r_2$ est la symétrie de centre $K$.**
+
+**2. a)** $AJ = \dfrac{a}{2}$ et $KE = KJ = \dfrac{a}{2}$ : $AJ = KE$, avec $A \neq J$. Il existe un unique antidéplacement $g$ tel que $g(A) = K$ et $g(J) = E$.
+
+**b)** $g(z) = \alpha\bar z + \beta$ : $g(A) = K$ donne $\beta = \dfrac{1}{2}$ ; $g(J) = E$ donne $\alpha\left(\dfrac{1}{4} - i\dfrac{\sqrt{3}}{4}\right) + \dfrac{1}{2} = \dfrac{3}{4} - i\dfrac{\sqrt{3}}{4}$, donc $\alpha = 1$ : $g(z) = \bar z + \dfrac{1}{2}$.
+
+Points fixes : $x - iy + \dfrac{1}{2} = x + iy$ donne, en parties réelles, $x + \dfrac{1}{2} = x$ : impossible. $g$ est un antidéplacement sans point fixe : **$g$ est une symétrie glissante**.
+
+$g(D) = \dfrac{1}{4} + i\dfrac{\sqrt{3}}{4} + \dfrac{1}{2} = z_I$ : **$g(D) = I$**. $z \mapsto \bar z$ est la symétrie d'axe $(AB)$ et $\dfrac{1}{2}$ est l'affixe de $\overrightarrow{AK}$, qui dirige $(AB)$. **Forme réduite : $g = t_{\overrightarrow{AK}} \circ s_{(AB)}$.**
+
+**4. a)** $B \neq C$ et $I \neq J$ : il existe une unique similitude directe $s_1$ telle que $s_1(B) = I$ et $s_1(C) = J$.
+
+**b)** $\dfrac{z_J - z_I}{z_C - z_B} = \dfrac{-\frac{1}{2}}{-\frac{1}{2} + i\frac{\sqrt{3}}{2}} = \dfrac{1}{4} + i\dfrac{\sqrt{3}}{4} = \dfrac{1}{2}e^{i\frac{\pi}{3}}$ : **rapport $\dfrac{1}{2}$, angle $\dfrac{\pi}{3}$** ; $s_1(z) = \dfrac{w}{2}(z - 1) + z_I$.
+
+$s_1(A) = -\dfrac{w}{2} + z_I = \dfrac{1}{2} = z_K$ : $s_1$ transforme le triangle équilatéral $ABC$ en le triangle $KIJ$. Une similitude conserve les centres de gravité : $s_1(O)$ est le centre de $KIJ$, qui est $O$ (le triangle des milieux a le même centre de gravité). **$s_1(O) = O$ : $O$ est le centre de $s_1$.**
+
+**5. a)** $r_1$ (centre $O$, angle $\dfrac{2\pi}{3}$) transforme $A$, $B$, $C$ en $B$, $C$, $A$, donc le segment $[AB]$ en $[BC]$, $[BC]$ en $[CA]$ et $[CA]$ en $[AB]$, en conservant les longueurs. $P \in [AB]$ avec $AP = x$ a pour image le point de $[BC]$ tel que $B\,r_1(P) = x$, c'est-à-dire $M$ ; de même $r_1(M) = N$ et $r_1(N) = P$. Donc $OP = OM = ON$ et $\left(\overrightarrow{OP}, \overrightarrow{OM}\right) = \left(\overrightarrow{OM}, \overrightarrow{ON}\right) = \dfrac{2\pi}{3}$ : **$MNP$ est équilatéral de centre $O$** (pour $x \in [0, a]$).
+
+**b)** Dans le triangle équilatéral $MNP$ de centre $O$, le milieu $H$ de $[MN]$ vérifie $\overrightarrow{OH} = -\dfrac{1}{2}\overrightarrow{OP}$ : $H$ est l'image de $P$ par l'homothétie $h$ de centre $O$ et de rapport $-\dfrac{1}{2}$. Quand $M$ décrit $[BC]$, $x$ décrit $[0, a]$ et $P$ décrit $[AB]$ ; or $h(A) = I$ et $h(B) = J$. **Le lieu de $H$ est le segment $[IJ]$.**
+
+**c)** $A \neq B$ et $P \neq M$ (pour tout $x$, $PM > 0$) : il existe une unique similitude directe $s_2$ telle que $s_2(A) = P$ et $s_2(B) = M$. Elle transforme le triangle équilatéral direct $ABC$ en un triangle équilatéral direct construit sur $[PM]$, c'est-à-dire $PMN$ ($MNP$ a la même orientation, puisque $M = r_1(P)$ et $N = r_1(M)$) : $s_2(C) = N$. **$s_2$ transforme $(A, B, C)$ en $(P, M, N)$.**
+
+$s_2$ envoie le centre $O$ de $ABC$ sur le centre de $PMN$, qui est $O$ : **$O$ est le centre de $s_2$** (pour $x = 0$, $s_2$ est l'identité et tout point est fixe).
+
+**d)** $s_2$ a pour centre $O$ et envoie $B$ sur $M$ : son rapport est $\lambda = \dfrac{OM}{OB}$. $OB$ est fixe et $M$ décrit $[BC]$ : $OM$ est minimal quand $M$ est le projeté orthogonal de $O$ sur $(BC)$, c'est-à-dire **$M = I$** ($x = \dfrac{a}{2}$), et alors $\lambda = \dfrac{OI}{OB} = \dfrac{1}{2}$.
+
+L'aire de $MNP$ vaut $\lambda^2$ fois l'aire de $ABC$ : elle est minimale pour **$M = I$**, le triangle $MNP$ étant alors $IJK$, d'aire $\dfrac{1}{4}$ de celle de $ABC$, soit $\dfrac{\sqrt{3}}{16}a^2$.
+""", checks=[
+    "close((0 - 1)/(exp(I*pi/3) - 0), exp(2*I*pi/3)) and close((1 - exp(2*I*pi/3)*0)/(1 - exp(2*I*pi/3)), Rational(1, 2) + sqrt(3)*I/6)",
+    "close(exp(I*pi/3)*exp(I*pi/3), exp(2*I*pi/3)) and close(exp(2*I*pi/3)*(exp(I*pi/3) - (Rational(1, 2) + sqrt(3)*I/6)) + Rational(1, 2) + sqrt(3)*I/6, 0)",
+    "close(conjugate(Rational(1, 4) + sqrt(3)*I/4) + Rational(1, 2), Rational(3, 4) - sqrt(3)*I/4) and close(conjugate(Rational(1, 4) - sqrt(3)*I/4) + Rational(1, 2), Rational(3, 4) + sqrt(3)*I/4)",
+    "close((Rational(1, 4) + sqrt(3)*I/4 - (Rational(3, 4) + sqrt(3)*I/4))/(exp(I*pi/3) - 1), exp(I*pi/3)/2) and close(exp(I*pi/3)/2*(-1) + Rational(3, 4) + sqrt(3)*I/4, Rational(1, 2)) and close(exp(I*pi/3)/2*(Rational(1, 2) + sqrt(3)*I/6 - 1) + Rational(3, 4) + sqrt(3)*I/4, Rational(1, 2) + sqrt(3)*I/6)",
+    "close(Rational(1, 2) + sqrt(3)*I/6 + exp(2*I*pi/3)*(Rational(3, 10) - Rational(1, 2) - sqrt(3)*I/6), 1 + Rational(3, 10)*(exp(I*pi/3) - 1)) and close((1 + Rational(3, 10)*(exp(I*pi/3) - 1) + exp(I*pi/3)*Rational(7, 10))/2, Rational(1, 2) + sqrt(3)*I/6 - (Rational(3, 10) - Rational(1, 2) - sqrt(3)*I/6)/2)",
+    "close(Abs(Rational(3, 4) + sqrt(3)*I/4 - (Rational(1, 2) + sqrt(3)*I/6))/Abs(1 - (Rational(1, 2) + sqrt(3)*I/6)), Rational(1, 2)) and close(sqrt(3)/4/4, sqrt(3)/16)",
+])
+
+
+# ═══════════════════════════════ 2014 — session normale ═══════════════════════
+
+_add("bac-c-2014-sn-math-ex4", r"""
+**Exercice 4 (6 points)** (Les deux parties de l'exercice peuvent être traitées indépendamment.)
+
+**Partie A**
+
+Dans le plan orienté, on considère un carré direct $ABCD$ de centre $O$ et de côté $a$ ($a > 0$). Soient $K$ et $L$ les milieux respectifs des segments $[CD]$ et $[DA]$.
+
+**1)** Faire une figure illustrant les données précédentes.
+
+**2)** Montrer qu'il existe une unique rotation $r$ qui transforme $A$ en $B$ et $K$ en $L$. Préciser le centre et un angle de $r$.
+
+**3. a)** Prouver qu'il existe une unique similitude directe $f_1$ qui transforme $D$ en $L$ et $B$ en $O$. Déterminer le rapport et un angle de $f_1$.
+
+**b)** Soit $P$ le centre de la similitude $f_1$. Vérifier que le point $P$ est commun aux cercles de diamètres $[AB]$ et $[OD]$, puis le préciser. Vérifier que $P$ est aussi le point d'intersection des deux droites $(BL)$ et $(AK)$.
+
+**4. a)** Soit $f_2$ la similitude directe qui transforme $B$ en $D$ et $O$ en $L$. Préciser son angle et son rapport.
+
+**b)** Montrer que le centre de la similitude $f_2$ est le point $P$, même centre que $f_1$.
+
+**5. a)** Soit $h = f_1 \circ f_2$. Montrer que $h$ est une homothétie dont on précisera le centre et le rapport. En déduire deux réels $\beta$ et $\gamma$ tels que $P = \mathrm{bar}\{(B, \beta) ; (L, \gamma)\}$.
+
+**b)** Déterminer deux réels $\alpha$ et $\lambda$ tels que $P = \mathrm{bar}\{(A, \alpha) ; (K, \lambda)\}$.
+
+**Partie B**
+
+On se place maintenant dans l'espace et on construit sur le carré précédent un cube $ABCDEFGH$ (les arêtes verticales sont $[AE]$, $[BF]$, $[CG]$ et $[DH]$). On note $s_1$ la réflexion de plan $(ABCD)$, $s_2$ la réflexion de plan $(AEHD)$, $s_3$ la réflexion de plan $(ABFE)$ et $s_4$ la réflexion de plan $(DCGH)$. Soit $f = s_1 \circ s_2 \circ s_3 \circ s_4$, $r = s_1 \circ s_2$ et $t = s_3 \circ s_4$. On ne demande pas de reproduire la figure.
+
+**1)** Montrer que $r$ est un demi-tour dont on précisera l'axe.
+
+**2)** Montrer que $t$ est une translation dont on précisera le vecteur.
+
+**3)** Reconnaître et caractériser $f$.
+""", r"""
+**Partie A**
+
+On utilise le repère orthonormé direct d'origine $A$ tel que $z_B = a$ et $z_D = ia$ : $z_C = a + ia$, $z_O = \dfrac{a}{2}(1 + i)$, $z_K = \dfrac{a}{2} + ia$, $z_L = \dfrac{ia}{2}$.
+
+**1)** Figure : le carré $ABCD$, son centre $O$, les milieux $K$ de $[CD]$ et $L$ de $[DA]$, puis le point $P$ et les droites $(BL)$ et $(AK)$.
+
+**2)** $AK = BL = \dfrac{a\sqrt{5}}{2}$ (triangles rectangles $ADK$ et $BAL$ de côtés $a$ et $\dfrac{a}{2}$) et $A \neq K$ : il existe un unique déplacement $r$ tel que $r(A) = B$ et $r(K) = L$. Son écriture est $z' = qz + b$ avec
+$$q = \dfrac{z_L - z_B}{z_K - z_A} = \dfrac{\frac{i}{2} - 1}{\frac{1}{2} + i} = \dfrac{i - 2}{1 + 2i} = \dfrac{(i - 2)(1 - 2i)}{5} = i.$$
+$q = i \neq 1$ : ce déplacement est une rotation, d'angle $\dfrac{\pi}{2}$. De $r(A) = B$ on tire $b = a$ : $z' = iz + a$. Son centre vérifie $z = iz + a$, soit $z = \dfrac{a}{1 - i} = \dfrac{a}{2}(1 + i) = z_O$. **$r$ est la rotation de centre $O$ et d'angle $\dfrac{\pi}{2}$.**
+
+**3. a)** $D \neq B$ et $L \neq O$ : il existe une unique similitude directe $f_1$ telle que $f_1(D) = L$ et $f_1(B) = O$. Son écriture est $z' = q_1 z + b_1$ avec
+$$q_1 = \dfrac{z_O - z_L}{z_B - z_D} = \dfrac{\frac{a}{2}}{a(1 - i)} = \dfrac{1}{2(1 - i)} = \dfrac{1 + i}{4} = \dfrac{\sqrt{2}}{4}e^{i\frac{\pi}{4}}.$$
+**Rapport $\dfrac{\sqrt{2}}{4}$, angle $\dfrac{\pi}{4}$.** De $f_1(B) = O$ : $b_1 = z_O - q_1 a = \dfrac{a}{4}(1 + i)$, donc $f_1(z) = \dfrac{1 + i}{4}z + \dfrac{a}{4}(1 + i)$.
+
+**b)** Le centre $P$ vérifie $z = \dfrac{1 + i}{4}z + \dfrac{a(1 + i)}{4}$, soit $z\,\dfrac{3 - i}{4} = \dfrac{a(1 + i)}{4}$ :
+$$z_P = \dfrac{a(1 + i)}{3 - i} = \dfrac{a(1 + i)(3 + i)}{10} = \dfrac{a(1 + 2i)}{5}.$$
+
+*Cercle de diamètre $[AB]$* : centre d'affixe $\dfrac{a}{2}$, rayon $\dfrac{a}{2}$. $z_P - \dfrac{a}{2} = \dfrac{a(-3 + 4i)}{10}$, de module $\dfrac{5a}{10} = \dfrac{a}{2}$ : $P$ est sur ce cercle.
+
+*Cercle de diamètre $[OD]$* : centre d'affixe $\dfrac{z_O + z_D}{2} = \dfrac{a}{4} + \dfrac{3ia}{4}$, rayon $\dfrac{OD}{2} = \dfrac{a\sqrt{2}}{4}$. $z_P - \dfrac{a}{4} - \dfrac{3ia}{4} = \dfrac{a(-1 - 7i)}{20}$, de module $\dfrac{a\sqrt{50}}{20} = \dfrac{a\sqrt{2}}{4}$ : $P$ est sur ce cercle.
+
+**Le centre de $f_1$ est le point $P$ d'affixe $\dfrac{a}{5}(1 + 2i)$.** Les deux cercles passent aussi par $O$ (car $OA \perp OB$) : ils se coupent en $O$ et en $P$, et $P$ est leur point commun autre que $O$.
+
+*Droites $(BL)$ et $(AK)$* : $z_B + \dfrac{4}{5}(z_L - z_B) = \dfrac{a}{5} + \dfrac{2ia}{5} = z_P$, donc $P \in (BL)$ ; $\dfrac{2}{5}z_K = \dfrac{a}{5} + \dfrac{2ia}{5} = z_P$, donc $P \in (AK)$. Les droites $(BL)$ et $(AK)$ ne sont pas parallèles ($r$ les fait se correspondre avec un angle $\dfrac{\pi}{2}$ : elles sont même perpendiculaires), **$P$ est leur point d'intersection**.
+
+**4. a)** $f_2(z) = q_2 z + b_2$ avec
+$$q_2 = \dfrac{z_L - z_D}{z_O - z_B} = \dfrac{-\frac{ia}{2}}{\frac{a}{2}(-1 + i)} = \dfrac{-i}{-1 + i} = \dfrac{-i(-1 - i)}{2} = \dfrac{-1 + i}{2} = \dfrac{\sqrt{2}}{2}e^{i\frac{3\pi}{4}}.$$
+**Rapport $\dfrac{\sqrt{2}}{2}$, angle $\dfrac{3\pi}{4}$.** De $f_2(B) = D$ : $b_2 = ia - \dfrac{-1 + i}{2}a = \dfrac{a}{2}(1 + i)$.
+
+**b)** $f_2(z_P) = \dfrac{-1 + i}{2} \cdot \dfrac{a(1 + 2i)}{5} + \dfrac{a(1 + i)}{2} = \dfrac{a(-3 - i)}{10} + \dfrac{a(5 + 5i)}{10} = \dfrac{a(2 + 4i)}{10} = z_P$. $f_2$ n'est pas une translation ($q_2 \neq 1$), elle a un seul point fixe : **le centre de $f_2$ est $P$**, comme celui de $f_1$.
+
+**5. a)** $h = f_1 \circ f_2$ est une similitude directe de rapport $\dfrac{\sqrt{2}}{4} \times \dfrac{\sqrt{2}}{2} = \dfrac{1}{4}$ et d'angle $\dfrac{\pi}{4} + \dfrac{3\pi}{4} = \pi$ ; $q_1 q_2 = \dfrac{(1 + i)(-1 + i)}{8} = -\dfrac{1}{4}$. Elle fixe $P$ ($f_2(P) = P$ puis $f_1(P) = P$). **$h$ est l'homothétie de centre $P$ et de rapport $-\dfrac{1}{4}$.**
+
+$h(B) = f_1(f_2(B)) = f_1(D) = L$, donc $\overrightarrow{PL} = -\dfrac{1}{4}\overrightarrow{PB}$, c'est-à-dire $\overrightarrow{PB} + 4\overrightarrow{PL} = \vec{0}$ : **$P = \mathrm{bar}\{(B, 1) ; (L, 4)\}$**, soit $\beta = 1$ et $\gamma = 4$ (ou tout couple proportionnel, de somme non nulle).
+
+**b)** D'après 3. b), $z_P = \dfrac{2}{5}z_K$, c'est-à-dire $\overrightarrow{AP} = \dfrac{2}{5}\overrightarrow{AK}$. Alors $3\overrightarrow{PA} + 2\overrightarrow{PK} = -3\overrightarrow{AP} + 2\left(\overrightarrow{AK} - \overrightarrow{AP}\right) = 2\overrightarrow{AK} - 5\overrightarrow{AP} = \vec{0}$ : **$P = \mathrm{bar}\{(A, 3) ; (K, 2)\}$**, soit $\alpha = 3$ et $\lambda = 2$ (ou tout couple proportionnel).
+
+**Partie B**
+
+Repère orthonormé $\left(A ; \dfrac{1}{a}\overrightarrow{AB}, \dfrac{1}{a}\overrightarrow{AD}, \dfrac{1}{a}\overrightarrow{AE}\right)$ : $(ABCD)$ a pour équation $z = 0$, $(AEHD)$ : $x = 0$, $(ABFE)$ : $y = 0$, $(DCGH)$ : $y = a$.
+
+**1)** Les plans $(ABCD)$ et $(AEHD)$ sont perpendiculaires et se coupent suivant la droite $(AD)$. La composée de deux réflexions de plans perpendiculaires est le demi-tour d'axe leur droite d'intersection. En coordonnées : $s_2 : (x, y, z) \mapsto (-x, y, z)$ et $s_1 : (x, y, z) \mapsto (x, y, -z)$, donc $r : (x, y, z) \mapsto (-x, y, -z)$, qui fixe exactement les points de l'axe $(Oy) = (AD)$. **$r$ est le demi-tour d'axe $(AD)$.**
+
+**2)** Les plans $(DCGH)$ et $(ABFE)$ sont parallèles, à la distance $a$ l'un de l'autre. $s_4 : (x, y, z) \mapsto (x, 2a - y, z)$ et $s_3 : (x, y, z) \mapsto (x, -y, z)$, donc $t = s_3 \circ s_4 : (x, y, z) \mapsto (x, y - 2a, z)$. **$t$ est la translation de vecteur $2\overrightarrow{DA}$** (car $\overrightarrow{DA}$ a pour coordonnées $(0, -a, 0)$).
+
+**3)** $f = (s_1 \circ s_2) \circ (s_3 \circ s_4) = r \circ t : (x, y, z) \mapsto (-x, y - 2a, -z)$. Le vecteur $2\overrightarrow{DA}$ de la translation dirige l'axe $(AD)$ du demi-tour : $f$ est la composée d'une rotation d'axe $(AD)$, d'angle $\pi$, et d'une translation de vecteur non nul parallèle à cet axe (et $r \circ t = t \circ r$). $f$ n'a aucun point fixe ($y - 2a = y$ est impossible). **$f$ est le vissage d'axe $(AD)$, d'angle $\pi$ et de vecteur $2\overrightarrow{DA}$.**
+""", checks=[
+    "close((I/2 - 1)/(Rational(1, 2) + I), I) and close(1/(1 - I), (1 + I)/2) and close(Abs(Rational(1, 2) + I), Abs(I/2 - 1))",
+    "close((Rational(1, 2) + I/2 - I/2)/(1 - I), (1 + I)/4) and close(Abs((1 + I)/4), sqrt(2)/4) and close(arg((1 + I)/4), pi/4) and close((1 + I)/4*1 + (1 + I)/4, (1 + I)/2) and close((1 + I)/4*I + (1 + I)/4, I/2)",
+    "close((1 + I)/(3 - I), (1 + 2*I)/5) and close(Abs((1 + 2*I)/5 - Rational(1, 2)), Rational(1, 2)) and close(Abs((1 + 2*I)/5 - Rational(1, 4) - 3*I/4), sqrt(2)/4)",
+    "close(1 + Rational(4, 5)*(I/2 - 1), (1 + 2*I)/5) and close(Rational(2, 5)*(Rational(1, 2) + I), (1 + 2*I)/5)",
+    "close((-I/2)/((-1 + I)/2), (-1 + I)/2) and close(Abs((-1 + I)/2), sqrt(2)/2) and close(arg((-1 + I)/2), 3*pi/4) and close((-1 + I)/2*1 + (1 + I)/2, I) and close((-1 + I)/2*(1 + I)/2 + (1 + I)/2, I/2) and close((-1 + I)/2*(1 + 2*I)/5 + (1 + I)/2, (1 + 2*I)/5)",
+    "close((1 + I)/4*(-1 + I)/2, -Rational(1, 4)) and close(I/2 - (1 + 2*I)/5, -Rational(1, 4)*(1 - (1 + 2*I)/5)) and close(3*(0 - (1 + 2*I)/5) + 2*(Rational(1, 2) + I - (1 + 2*I)/5), 0)",
+])
