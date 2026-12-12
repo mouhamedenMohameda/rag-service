@@ -8,7 +8,9 @@
 #    load_enonces.py (s'il définit ENONCES) puis load_corrections.py (s'il
 #    définit CORRECTIONS), toujours avec le contrôle qualité préalable ;
 #    un module déjà chargé est simplement « déjà à jour » (rien n'est réécrit) ;
-# 3. redémarrage de rag-service et rapport d'avancement.
+# 3. validation + publication automatiques du contenu vérifié (AUTO_PUBLISH,
+#    défaut « C:math ») ;
+# 4. redémarrage de rag-service et rapport d'avancement.
 # Les exercices validés par l'admin ne sont jamais modifiés.
 set -uo pipefail
 
@@ -78,6 +80,15 @@ for m in "${COR[@]}"; do
   else
     echo "  corrections $m : $new nouvelle(s)"
   fi
+done
+
+# Validation + publication automatiques du contenu vérifié (décision admin
+# 12/12/2026 : Maths C). Ajouter d'autres « série:matière » dans AUTO_PUBLISH.
+for scope in ${AUTO_PUBLISH:-C:math}; do
+  f=${scope%%:*}; m=${scope##*:}
+  out=$("$PY" scripts/validate_and_publish.py --filiere "$f" --matiere "$m" --apply 2>&1) \
+    && echo "  publication $f × $m : $(tail -1 <<<"$out")" \
+    || { echo "✗ publication $f × $m :"; tail -5 <<<"$out"; fail=1; }
 done
 
 systemctl restart rag-service && echo "  ✓ rag-service redémarré" || { echo "✗ redémarrage rag-service impossible"; fail=1; }
