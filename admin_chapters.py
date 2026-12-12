@@ -29,6 +29,7 @@ Routes admin (``X-Api-Key`` S2S) :
 Routes catalogue (S2S, appelées par Next.js pour les élèves) :
   - GET  /catalog/chapters                    chapitres publiés d'une série
   - GET  /catalog/chapter                     vue élève d'un chapitre publié
+  - POST /catalog/search                     question écrite → exercices cités (V1)
   - POST /catalog/analyze                     texte d'une photo → exercice du bac
                                               reconnu, chapitre, notions, annales
 """
@@ -48,6 +49,7 @@ from typing import Any, Optional
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 
+import catalog_search
 import scan_match
 
 log = logging.getLogger("rag-admin-chapters")
@@ -231,6 +233,13 @@ class AnalyzeBody(BaseModel):
     text: str = Field(min_length=10, max_length=20000)
 
 
+class SearchBody(BaseModel):
+    query: str = Field(..., min_length=2, max_length=500)
+    filiere: Optional[str] = None  # série du profil, si connue
+    limit: int = Field(default=10, ge=1, le=30)
+    user: Optional[str] = Field(default=None, max_length=80)  # id opaque, pour le suivi V3
+
+
 class RegistryNotionCreate(BaseModel):
     matiere_id: str
     label: str
@@ -341,6 +350,7 @@ def build_chapters_routers(
     publications: PublicationsStore,
     registry_store: RegistryStore,
     api_key: str,
+    search_log: Optional["catalog_search.SearchLog"] = None,
 ) -> tuple[APIRouter, APIRouter]:
     admin = APIRouter(prefix="/admin/chapters", tags=["admin-chapters"])
     catalog = APIRouter(prefix="/catalog", tags=["catalog"])
@@ -663,5 +673,33 @@ def build_chapters_routers(
                 for n in allowed if n not in detected
             ],
         }
+
+    @catalog.post("/search", dependencies=[Depends(require_key)])
+    def student_search(body: SearchBody) -> dict[str, Any]:
+        """Question écrite → exercices du bac cités avec leur source.
+
+        Seuls les exercices validés des chapitres publiés sont cités ; les
+        autres sont seulement comptés (« en cours de vérification »)."""
+        f = (body.filiere or "").strip().upper() or None
+        if f and f not in FILIERES:
+            raise HTTPException(400, "filiere invalide.")
+        pubs = publications.load()
+
+        def is_published(fil: str, m: str, c: str) -> bool:
+            p = pubs.get(chapter_key(fil, m, c))
+            return bool(p and p.get("status") == "published")
+
+        out = catalog_search.search(
+            json_bac_store.load(), scan_match.get_index(json_bac_store), body.query,
+            default_filiere=f, is_published=is_published, chapters_of=_chapters_of,
+            canon_matiere=_canon_matiere, registry=registry_store.load(), limit=body.limit,
+        )
+        if search_log is not None:
+            search_log.add({
+                "kind": "text_search", "user": body.user, "query": body.query,
+                "filters": out["filters"], "chapters": out["chapters_detected"],
+                "results": [r["id"] for r in out["results"]], "pending": out["pending_total"],
+            })
+        return out
 
     return admin, catalog

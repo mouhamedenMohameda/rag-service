@@ -61,3 +61,6 @@ test_pdf_dir/
 
 # cache des réponses IA des indices
 hint_cache/
+
+# Journal des recherches élèves (données VPS)
+search_log.jsonl

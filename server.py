@@ -25,6 +25,7 @@ from admin_api import AdminStore, build_admin_router
 from admin_courses import CoursesStore, build_courses_router
 from hint_cache import HintCacheStore, build_hint_cache_router
 from admin_chapters import PublicationsStore, RegistryStore, build_chapters_routers
+from catalog_search import SearchLog
 from common import SUBJECTS, get_env
 from retrieval import BM25Index, rrf_fuse
 
@@ -144,6 +145,7 @@ async def lifespan(_app: FastAPI):
         publications=publications,
         registry_store=registry_store,
         api_key=state.api_key,
+        search_log=SearchLog(json_path.parent / "search_log.jsonl"),
     )
     _app.include_router(chapters_admin)
     _app.include_router(catalog_router)
