@@ -1637,3 +1637,321 @@ $JA = JK = JI = \dfrac{1}{2}$ ($J$ milieu de $[AC]$, $JK$ et $JI$ droites des mi
     "all(close(im((Rational(3, 4) + sqrt(3)*I/4 + exp(I*pi/3)*(M - Rational(3, 4) - sqrt(3)*I/4) - M)/(exp(2*I*pi/3)*M + Rational(3, 4) - sqrt(3)*I/4 - M)), 0) for M in [Rational(1, 4) + sqrt(3)*I/4 + exp(I*th)/2 for th in (Rational(3, 10), 1, 2, 4)])",
     "all(close(im((exp(2*I*pi/3)*M + Rational(3, 4) - sqrt(3)*I/4)/M), 0) and close(im((exp(-I*pi/3)/2*M - Rational(1, 2))/(M - Rational(1, 2))), 0) for M in [Rational(1, 4) + sqrt(3)*I/4 + exp(I*th)/2 for th in (Rational(3, 10), 1, 2, 4)])",
 ])
+
+
+# ═══════════════════════════════ 2012 — session complémentaire ════════════════
+
+_add("bac-c-2012-sc-math-ex4", r"""
+**Exercice 4 (6 points)**
+
+Dans le plan orienté on considère un carré direct $ABCD$ de côté $a$ ($a > 0$). Soient $E$ et $F$ les symétriques respectifs des points $C$ et $B$ par rapport à $(AD)$. Soit $G$ le point tel que le triangle $DBG$ soit équilatéral direct. Soient $I$ et $J$ les milieux respectifs des segments $[DB]$ et $[DF]$.
+
+**1. a)** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure.
+
+**b)** Montrer qu'il existe une unique rotation $r_1$ qui transforme $D$ en $G$ et $F$ en $B$. Préciser l'angle et le centre de $r_1$.
+
+**c)** Soit la rotation $r_2$ qui transforme $G$ en $E$ et $B$ en $A$. Préciser l'angle et le centre de $r_2$.
+
+**d)** On pose $r = r_2 \circ r_1$. Déterminer $r(D)$ et $r(F)$. Caractériser $r$.
+
+**2)** On considère l'homothétie $h$ de centre $B$ et de rapport $k = \dfrac{1}{2}$. On note $s = h \circ r$.
+
+**a)** Montrer que $s$ est une similitude directe. Préciser le rapport et un angle de $s$.
+
+**b)** Soit $\Omega$ le centre de $s$. Montrer que $\Omega$ appartient à deux cercles $\Gamma_1$ et $\Gamma_2$ que l'on déterminera.
+
+**c)** Déterminer deux réels $\alpha$ et $\beta$ tels que $\Omega$ soit le barycentre du système $\{(E, \alpha) ; (I, \beta)\}$. Placer $\Omega$ sur la figure.
+
+**3)** On considère l'ensemble $\Gamma$ des points $M$ du plan tels que $MA + ME = 2a$, où $a$ est la longueur du côté du carré $ABCD$.
+
+**a)** Montrer que $\Gamma$ est une ellipse passant par $D$.
+
+**b)** Préciser les sommets, les longueurs des axes de $\Gamma$ et calculer son excentricité $e$.
+
+**c)** Déterminer $\Gamma' = s(\Gamma)$ puis construire $\Gamma$ et $\Gamma'$.
+""", r"""
+On prend $a$ comme unité, repère orthonormé direct $\left(A ; \overrightarrow{AB}, \overrightarrow{AD}\right)$ : $z_A = 0$, $z_B = 1$, $z_C = 1 + i$, $z_D = i$. La symétrie d'axe $(AD)$ s'écrit $z \mapsto -\bar z$ : $z_E = -1 + i$, $z_F = -1$. $z_G = z_D + e^{i\frac{\pi}{3}}(z_B - z_D) = \dfrac{1 + \sqrt{3}}{2}(1 + i)$, $z_I = \dfrac{1 + i}{2}$, $z_J = \dfrac{-1 + i}{2}$. $ADEF$ est un carré direct de centre $J$.
+
+**1. a)** Figure : les carrés $ABCD$ et $FADE$ accolés le long de $[AD]$, le triangle équilatéral $DBG$ construit sur la diagonale $[DB]$ du côté de $C$, et les centres $I$ et $J$.
+
+**b)** $DF = DB = \sqrt{2}\,a$ et $GB = DB$ (triangle équilatéral) : $DF = GB$, avec $D \neq F$. $\dfrac{z_B - z_G}{z_F - z_D} = e^{i\frac{\pi}{6}} \neq 1$ : il existe une unique rotation $r_1$ telle que $r_1(D) = G$ et $r_1(F) = B$, **d'angle $\dfrac{\pi}{6}$**. $r_1(z) = e^{i\frac{\pi}{6}}z + b_1$ et son centre a pour affixe $i(2 + \sqrt{3})$ : **c'est le point $\Omega_1$ de la demi-droite $[AD)$ tel que $A\Omega_1 = (2 + \sqrt{3})a$**.
+
+**c)** $\dfrac{z_A - z_E}{z_B - z_G} = e^{i\frac{\pi}{3}}$ : **angle $\dfrac{\pi}{3}$**. Son centre $\omega_2$ vérifie $\omega_2 B = \omega_2 A$ et $\left(\overrightarrow{\omega_2 B}, \overrightarrow{\omega_2 A}\right) = \dfrac{\pi}{3}$ : le triangle $\omega_2 BA$ est équilatéral direct. **Le centre de $r_2$ est le point $\omega_2$ tel que $AB\omega_2$ soit équilatéral, situé sous $(AB)$**, d'affixe $\dfrac{1}{2} - i\dfrac{\sqrt{3}}{2}$.
+
+**d)** $r(D) = r_2(r_1(D)) = r_2(G) = E$ et $r(F) = r_2(B) = A$. $r$ est un déplacement d'angle $\dfrac{\pi}{6} + \dfrac{\pi}{3} = \dfrac{\pi}{2}$, donc une rotation ; elle envoie $D$ sur $E$ et $F$ sur $A$ : son centre est le centre $J$ du carré direct $FADE$ ($JD = JE$, $JF = JA$ et ces angles valent $\dfrac{\pi}{2}$). **$r$ est la rotation de centre $J$ et d'angle $\dfrac{\pi}{2}$** ; $r(z) = i(z + 1)$.
+
+**2. a)** $s = h \circ r$ est la composée d'une rotation et d'une homothétie : **$s$ est une similitude directe de rapport $\dfrac{1}{2}$ et d'angle $\dfrac{\pi}{2}$**. $h(z) = \dfrac{1}{2}z + \dfrac{1}{2}$, donc $s(z) = \dfrac{i}{2}z + \dfrac{1 + i}{2}$.
+
+**b)** $r(E) = F$ ($E$ et $F$ sont deux sommets consécutifs du carré direct $FADE$ de centre $J$) et $h(F) = A$ ($A$ est le milieu de $[BF]$), donc **$s(E) = A$** ; $r(A) = D$ et $h(D) = I$ (milieu de $[BD]$), donc **$s(A) = I$**.
+
+L'angle de $s$ vaut $\dfrac{\pi}{2}$ : $\left(\overrightarrow{\Omega E}, \overrightarrow{\Omega A}\right) = \dfrac{\pi}{2}$ et $\left(\overrightarrow{\Omega A}, \overrightarrow{\Omega I}\right) = \dfrac{\pi}{2}$. **$\Omega$ appartient au cercle $\Gamma_1$ de diamètre $[AE]$ et au cercle $\Gamma_2$ de diamètre $[AI]$.**
+
+**c)** $s \circ s$ a pour centre $\Omega$, rapport $\dfrac{1}{4}$ et angle $\pi$ : c'est l'homothétie de centre $\Omega$ et de rapport $-\dfrac{1}{4}$, et $s \circ s(E) = s(A) = I$. Donc $\overrightarrow{\Omega I} = -\dfrac{1}{4}\overrightarrow{\Omega E}$, soit $\overrightarrow{\Omega E} + 4\,\overrightarrow{\Omega I} = \vec 0$ : **$\Omega = \text{bar}\{(E, 1) ; (I, 4)\}$** ($\alpha = 1$, $\beta = 4$). $z_\Omega = \dfrac{-1 + i + 2 + 2i}{5} = \dfrac{1 + 3i}{5}$ : $\Omega$ est sur $[EI]$, avec $I\Omega = \dfrac{1}{5}IE$.
+
+**3. a)** $AE = \sqrt{2}\,a < 2a$ : l'ensemble des points $M$ tels que $MA + ME = 2a$ est **l'ellipse de foyers $A$ et $E$ et de grand axe $2a$**. $DA + DE = a + a = 2a$ : **$D \in \Gamma$**.
+
+**b)** Centre : le milieu $J$ de $[AE]$. Demi-grand axe $a$, demi-distance focale $c = \dfrac{AE}{2} = \dfrac{\sqrt{2}}{2}a$, demi-petit axe $b = \sqrt{a^2 - c^2} = \dfrac{\sqrt{2}}{2}a$.
+
+**Longueurs des axes : $2a$ (grand axe, porté par $(AE)$) et $\sqrt{2}\,a$ (petit axe, porté par $(DF)$).** Sommets du petit axe : $D$ et $F$ ($JD = JF = \dfrac{\sqrt{2}}{2}a$). Sommets du grand axe : les deux points de $(AE)$ à la distance $a$ de $J$, d'affixes $\dfrac{-1 + i}{2}\left(1 \pm \sqrt{2}\right)$. **Excentricité : $e = \dfrac{c}{a} = \dfrac{\sqrt{2}}{2}$.**
+
+**c)** Une similitude de rapport $\dfrac{1}{2}$ transforme l'ellipse de foyers $A$, $E$ et de grand axe $2a$ en l'ellipse de foyers $s(A) = I$, $s(E) = A$ et de grand axe $a$ : **$\Gamma'$ est l'ensemble des points $M$ tels que $MA + MI = a$**. Son centre est $s(J)$, milieu de $[AI]$, son excentricité est encore $\dfrac{\sqrt{2}}{2}$ et ses sommets du petit axe sont $s(D)$ et $s(F)$, milieux respectifs de $[AD]$ et $[AB]$.
+""", checks=[
+    "close(I + exp(I*pi/3)*(1 - I), (1 + sqrt(3))/2*(1 + I)) and close((1 - (1 + sqrt(3))/2*(1 + I))/(-1 - I), exp(I*pi/6))",
+    "close(((1 + sqrt(3))/2*(1 + I) - exp(I*pi/6)*I)/(1 - exp(I*pi/6)), I*(2 + sqrt(3)))",
+    "close((0 - (-1 + I))/(1 - (1 + sqrt(3))/2*(1 + I)), exp(I*pi/3)) and close((0 - exp(I*pi/3)*1)/(1 - exp(I*pi/3)), Rational(1, 2) - sqrt(3)*I/2)",
+    "close(I*(I + 1), -1 + I) and close(I*(-1 + 1), 0) and close(I/(1 - I), (-1 + I)/2)",
+    "close((I/2*(-1 + I) + (1 + I)/2), 0) and close((1 + I)/2/(1 - I/2), (1 + 3*I)/5) and close((-1 + I + 4*(1 + I)/2)/5, (1 + 3*I)/5)",
+    "close(Abs((1 + 3*I)/5 - (-1 + I)/2), Abs(-1 + I)/2) and close(Abs((1 + 3*I)/5 - (1 + I)/4), Abs(1 + I)/4)",
+    "close(Abs(I) + Abs(I - (-1 + I)), 2) and close(Abs(-1) + Abs(-1 - (-1 + I)), 2) and close(sqrt(1 - Rational(1, 2)), sqrt(2)/2) and close(Abs((-1 + I)/2*(1 + sqrt(2))) + Abs((-1 + I)/2*(1 + sqrt(2)) - (-1 + I)), 2)",
+])
+
+
+# ═══════════════════════════════ 2012 — session normale ═══════════════════════
+# Texte relu sur le PDF officiel : l'OCR en base avait plusieurs erreurs
+# (f = s_JC∘s_JE∘s_KE, s(E) = I, M_1960).
+
+_add("bac-c-2012-sn-math-ex5", r"""
+**Exercice 5 (6 points)**
+
+Dans le plan orienté on considère un triangle équilatéral direct $ABC$ de côté $a$ ($a > 0$), de centre $G$. Soient $I$, $J$ et $K$ les milieux respectifs des segments $[BC]$, $[CA]$ et $[AB]$. Le point $E$ est le symétrique de $K$ par rapport à $I$.
+
+**1)** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure.
+
+**2. a)** Montrer qu'il existe une unique rotation $r_1$ qui transforme $B$ en $I$ et $J$ en $A$.
+
+**b)** Déterminer les éléments caractéristiques de $r_1$.
+
+**3)** Soit $t$ la translation de vecteur $\overrightarrow{AJ}$. On pose $r_2 = t \circ r_1$ et $f = s_{(JC)} \circ s_{(JE)} \circ s_{(KE)}$.
+
+**a)** Déterminer $r_2(J)$ et caractériser $r_2$.
+
+**b)** Déterminer deux droites $\Delta_1$ et $\Delta_2$ telles que $r_1 = s_{(KC)} \circ s_{\Delta_1}$ et $r_2 = s_{(JC)} \circ s_{\Delta_2}$. En déduire que $f = t_{\overrightarrow{AJ}} \circ s_{(KC)}$.
+
+**c)** Déterminer l'image du triangle $BIK$ par $f$. Justifier que $f$ est une symétrie glissante et donner sa forme réduite.
+
+**4. a)** Montrer qu'il existe une unique similitude directe $s$ qui transforme $E$ en $I$ et $C$ en $G$.
+
+**b)** Déterminer un angle et le rapport de $s$.
+
+**c)** Montrer que le centre de $s$ est situé sur les cercles circonscrits aux triangles $BCG$ et $BEI$. Préciser ce centre.
+
+**5)** Dans cette question, $M$ est un point variable du cercle $\Gamma$ de diamètre $[BC]$. On note $s(M) = M'$.
+
+**a)** Déterminer le lieu géométrique $\Gamma'$ du point $M'$ lorsque $M$ décrit $\Gamma$.
+
+**b)** Montrer que pour tout point $M$ de $\Gamma$ distinct de $B$, la droite $(MM')$ passe par le point $K$.
+
+**c)** En déduire un programme de construction de $M'$ à partir d'une position de $M$ sur $\Gamma$. Placer $M$ et $M'$ en supposant que les points $B$, $M$ et $C$ se succèdent dans le sens trigonométrique sur $\Gamma$.
+
+**6)** Pour tout entier naturel $n \geq 2$, on pose $s^2 = s \circ s$ et $s^n = s \circ s^{n-1}$. On définit une suite de points $(M_n)$ par $M_0 = E$, $M_1 = s(M_0)$ et $M_n = s^n(M_0)$.
+
+**a)** Sur une nouvelle figure, placer les points $B$, $M_0$, $M_1$, $M_2$, $M_3$ (pour la construction, on pourra prendre la droite $(BE)$ verticale avec $BE = 6$ cm).
+
+**b)** Calculer en fonction de $n$ et $a$ la somme $S_n = M_0M_1 + M_1M_2 + \cdots + M_nM_{n+1}$.
+
+**c)** Calculer la limite $\displaystyle\lim_{n \to +\infty} S_n$ et l'interpréter.
+
+**d)** Justifier que $M_{1960} \in (BM_4)$ et $M_{2012} \in (BG)$.
+""", r"""
+On prend $a$ comme unité et le repère orthonormé direct d'origine $A$ d'axe $(AB)$, $w = e^{i\frac{\pi}{3}}$ : $z_A = 0$, $z_B = 1$, $z_C = w$, $z_G = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{6}$, $z_I = \dfrac{3}{4} + i\dfrac{\sqrt{3}}{4}$, $z_J = \dfrac{1}{4} + i\dfrac{\sqrt{3}}{4}$, $z_K = \dfrac{1}{2}$, $z_E = 2z_I - z_K = 1 + i\dfrac{\sqrt{3}}{2}$. $\overrightarrow{BE}$ a pour affixe $i\dfrac{\sqrt{3}}{2}$ : $(BE)$ est perpendiculaire à $(AB)$ et $BE = \dfrac{\sqrt{3}}{2}a$.
+
+**1)** Figure : triangle équilatéral $ABC$, son centre $G$, les milieux $I$, $J$, $K$ et le point $E$ (au-dessus de $B$ : $I$ est le milieu de $[KE]$ et de $[BC]$, donc $KBEC$ est un parallélogramme).
+
+**2. a)** $BJ = IA$ (médianes du triangle équilatéral) et $B \neq J$. $\dfrac{z_A - z_I}{z_J - z_B} = \dfrac{-\frac{3}{4} - i\frac{\sqrt{3}}{4}}{-\frac{3}{4} + i\frac{\sqrt{3}}{4}} = e^{i\frac{\pi}{3}} \neq 1$ : **il existe une unique rotation $r_1$, d'angle $\dfrac{\pi}{3}$**, telle que $r_1(B) = I$ et $r_1(J) = A$.
+
+**b)** $KB = KI$ et $KJ = KA$ (les triangles $KBI$ et $KJA$ sont équilatéraux de côté $\dfrac{a}{2}$), avec $\left(\overrightarrow{KB}, \overrightarrow{KI}\right) = \dfrac{\pi}{3}$ : **$r_1$ est la rotation de centre $K$ et d'angle $\dfrac{\pi}{3}$**. $r_1(z) = w\left(z - \dfrac{1}{2}\right) + \dfrac{1}{2}$.
+
+**3. a)** $r_2(J) = t(r_1(J)) = t(A) = J$. $r_2$ est un déplacement d'angle $\dfrac{\pi}{3}$ qui fixe $J$ : **$r_2$ est la rotation de centre $J$ et d'angle $\dfrac{\pi}{3}$**.
+
+**b)** $r_1 = s_{(KC)} \circ s_{\Delta_1}$ avec $\Delta_1$ passant par $K$ et l'angle de $\Delta_1$ à $(KC)$ égal à $\dfrac{\pi}{6}$ : $(KC) \perp (AB)$, donc $\Delta_1$ fait un angle $\dfrac{\pi}{3}$ avec $(AB)$, elle est parallèle à $(AC)$ : **$\Delta_1 = (KI)$** (droite des milieux).
+
+$r_2 = s_{(JC)} \circ s_{\Delta_2}$ avec $\Delta_2$ passant par $J$ et l'angle de $\Delta_2$ à $(JC) = (AC)$ égal à $\dfrac{\pi}{6}$ : $\Delta_2$ fait l'angle $\dfrac{\pi}{6}$ avec $(AB)$. $\overrightarrow{JE}$ a pour affixe $\dfrac{3}{4} + i\dfrac{\sqrt{3}}{4} = \dfrac{\sqrt{3}}{2}e^{i\frac{\pi}{6}}$ : **$\Delta_2 = (JE)$**.
+
+Alors $f = s_{(JC)} \circ s_{(JE)} \circ s_{(KE)} = r_2 \circ s_{(KE)} = t \circ r_1 \circ s_{(KE)} = t \circ s_{(KC)} \circ s_{(KI)} \circ s_{(KE)}$. Or $K$, $I$, $E$ sont alignés, donc $(KI) = (KE)$ et $s_{(KI)} \circ s_{(KE)} = \text{Id}$ : **$f = t_{\overrightarrow{AJ}} \circ s_{(KC)}$**.
+
+**c)** $s_{(KC)}$ échange $A$ et $B$, $I$ et $J$, et fixe $K$ et $C$ ; puis $t_{\overrightarrow{AJ}}$ : $f(B) = t(A) = J$, $f(I) = t(J) = C$ ($\overrightarrow{AJ} = \overrightarrow{JC}$), $f(K) = t(K) = I$ ($\overrightarrow{AJ} = \overrightarrow{KI}$). **$f(BIK) = JCI$.**
+
+$f$ est un antidéplacement ; $f \circ f$ est la translation de vecteur $\overrightarrow{KC}$ (en complexes $f(z) = -\bar z + \dfrac{5}{4} + i\dfrac{\sqrt{3}}{4}$ et $f \circ f(z) = z + i\dfrac{\sqrt{3}}{2}$), qui n'est pas l'identité : **$f$ est une symétrie glissante**, de vecteur $\vec u = \dfrac{1}{2}\overrightarrow{KC}$. Son axe passe par le milieu $L$ de $[K\,f(K)] = [KI]$ (qui est aussi le milieu de $[B\,f(B)] = [BJ]$) et il est parallèle à $\vec u$. **Forme réduite : $f = t_{\frac{1}{2}\overrightarrow{KC}} \circ s_D$, où $D$ est la perpendiculaire à $(AB)$ passant par le milieu $L$ de $[KI]$.**
+
+**4. a)** $E \neq C$ et $I \neq G$ : il existe une unique similitude directe $s$ telle que $s(E) = I$ et $s(C) = G$.
+
+**b)** $\dfrac{z_G - z_I}{z_C - z_E} = \dfrac{-\frac{1}{4} - i\frac{\sqrt{3}}{12}}{-\frac{1}{2}} = \dfrac{1}{2} + i\dfrac{\sqrt{3}}{6} = \dfrac{\sqrt{3}}{3}e^{i\frac{\pi}{6}}$ : **angle $\dfrac{\pi}{6}$, rapport $\dfrac{\sqrt{3}}{3}$**.
+
+**c)** Soit $\Omega$ le centre de $s$ : $\left(\overrightarrow{\Omega C}, \overrightarrow{\Omega G}\right) = \dfrac{\pi}{6}$ et $\left(\overrightarrow{\Omega E}, \overrightarrow{\Omega I}\right) = \dfrac{\pi}{6}$. Or $\left(\overrightarrow{BC}, \overrightarrow{BG}\right) = \dfrac{\pi}{6}$ ($(BG)$ est la bissectrice de l'angle $\widehat{ABC}$) et $\left(\overrightarrow{BE}, \overrightarrow{BI}\right) = \dfrac{\pi}{6}$ ($\overrightarrow{BE}$ est perpendiculaire à $(AB)$ et $\left(\overrightarrow{BA}, \overrightarrow{BC}\right) = -\dfrac{\pi}{3}$). Par le théorème de l'angle inscrit, **$\Omega$ est sur les cercles circonscrits aux triangles $BCG$ et $BEI$**.
+
+Ces deux cercles passent par $B$ ; vérifions que $B$ est le centre : $\dfrac{BI}{BE} = \dfrac{1/2}{\sqrt{3}/2} = \dfrac{\sqrt{3}}{3}$ et $\left(\overrightarrow{BE}, \overrightarrow{BI}\right) = \dfrac{\pi}{6}$, donc la similitude de centre $B$, de rapport $\dfrac{\sqrt{3}}{3}$ et d'angle $\dfrac{\pi}{6}$ envoie $E$ sur $I$ : c'est $s$. **Le centre de $s$ est $B$.**
+
+**5. a)** $\Gamma$ est le cercle de diamètre $[BC]$ ; $s(B) = B$ et $s(C) = G$ : **$\Gamma'$ est le cercle de diamètre $[BG]$**.
+
+**b)** $\widehat{BKC}$ est droit ($(CK)$ est une hauteur), donc $K \in \Gamma$. La similitude $s$ de centre $B$ envoie $C$ sur $G$ et $M$ sur $M'$ : les triangles $BCG$ et $BMM'$ sont directement semblables, d'où $\left(\overrightarrow{MB}, \overrightarrow{MM'}\right) = \left(\overrightarrow{CB}, \overrightarrow{CG}\right)$. Comme $G \in (CK)$, $\left(\overrightarrow{CB}, \overrightarrow{CG}\right) = \left(\overrightarrow{CB}, \overrightarrow{CK}\right)$, et par l'angle inscrit dans $\Gamma$, $\left(\overrightarrow{CB}, \overrightarrow{CK}\right) = \left(\overrightarrow{MB}, \overrightarrow{MK}\right) \pmod \pi$. Donc $\left(\overrightarrow{MB}, \overrightarrow{MM'}\right) = \left(\overrightarrow{MB}, \overrightarrow{MK}\right) \pmod \pi$ : **$M$, $M'$ et $K$ sont alignés**.
+
+**c)** Le triangle $BCG$ est isocèle en $G$ ($GB = GC$), donc $BMM'$ est isocèle en $M'$ : $M'B = M'M$. **Programme : tracer la droite $(MK)$ et la médiatrice de $[BM]$ ; $M'$ est leur point d'intersection** (il est aussi sur le cercle $\Gamma'$ de diamètre $[BG]$).
+
+**6. a)** Figure : $M_0 = E$, $M_1 = s(E) = I$, puis chaque point s'obtient en tournant de $\dfrac{\pi}{6}$ autour de $B$ et en multipliant la distance à $B$ par $\dfrac{\sqrt{3}}{3}$ ; la ligne $M_0M_1M_2M_3$ s'enroule vers $B$.
+
+**b)** $M_{k+1}M_{k+2} = s(M_k)s(M_{k+1}) = \dfrac{\sqrt{3}}{3}M_kM_{k+1}$ : suite géométrique de raison $q = \dfrac{\sqrt{3}}{3}$ et de premier terme $M_0M_1 = EI = \dfrac{a}{2}$. Donc
+$$S_n = \dfrac{a}{2} \cdot \dfrac{1 - q^{n+1}}{1 - q} = \dfrac{a}{2} \cdot \dfrac{1 - \left(\frac{\sqrt{3}}{3}\right)^{n+1}}{1 - \frac{\sqrt{3}}{3}}.$$
+
+**c)** $0 < q < 1$, donc $q^{n+1} \to 0$ et $\displaystyle\lim_{n \to +\infty} S_n = \dfrac{a}{2} \cdot \dfrac{1}{1 - \frac{\sqrt{3}}{3}} = \dfrac{a\sqrt{3}}{2(\sqrt{3} - 1)} = \dfrac{(3 + \sqrt{3})a}{4}$. **La longueur de la ligne brisée $M_0M_1 \ldots M_n$, qui s'enroule autour de $B$, reste finie : elle tend vers $\dfrac{(3 + \sqrt{3})a}{4}$.**
+
+**d)** $s^{1956}$ a pour centre $B$ et pour angle $\dfrac{1956\pi}{6} = 326\pi \equiv 0$ : c'est une homothétie de centre $B$ (de rapport positif), et $M_{1960} = s^{1956}(M_4)$. Donc **$M_{1960} \in (BM_4)$**.
+
+$\left(\overrightarrow{BE}, \overrightarrow{BM_{2012}}\right) = \dfrac{2012\pi}{6} = 335\pi + \dfrac{\pi}{3} \equiv \dfrac{4\pi}{3} \pmod{2\pi}$. $\overrightarrow{BE}$ a pour argument $\dfrac{\pi}{2}$, donc $\overrightarrow{BM_{2012}}$ a pour argument $\dfrac{\pi}{2} + \dfrac{4\pi}{3} \equiv -\dfrac{\pi}{6}$. Or $\overrightarrow{BG}$ a pour affixe $-\dfrac{1}{2} + i\dfrac{\sqrt{3}}{6}$, d'argument $\dfrac{5\pi}{6} = -\dfrac{\pi}{6} + \pi$ : $\overrightarrow{BM_{2012}}$ et $\overrightarrow{BG}$ sont colinéaires, **$M_{2012} \in (BG)$**.
+""", checks=[
+    "close((0 - (Rational(3, 4) + sqrt(3)*I/4))/(Rational(1, 4) + sqrt(3)*I/4 - 1), exp(I*pi/3)) and close(exp(I*pi/3)*(1 - Rational(1, 2)) + Rational(1, 2), Rational(3, 4) + sqrt(3)*I/4)",
+    "close(exp(I*pi/3)*(Rational(1, 4) + sqrt(3)*I/4 - Rational(1, 2)) + Rational(1, 2) + Rational(1, 4) + sqrt(3)*I/4, Rational(1, 4) + sqrt(3)*I/4) and close(1 + sqrt(3)*I/2 - (Rational(1, 4) + sqrt(3)*I/4), sqrt(3)/2*exp(I*pi/6))",
+    "close(-conjugate(1) + Rational(5, 4) + sqrt(3)*I/4, Rational(1, 4) + sqrt(3)*I/4) and close(-conjugate(Rational(3, 4) + sqrt(3)*I/4) + Rational(5, 4) + sqrt(3)*I/4, exp(I*pi/3)) and close(-conjugate(Rational(1, 2)) + Rational(5, 4) + sqrt(3)*I/4, Rational(3, 4) + sqrt(3)*I/4)",
+    "close(-conjugate(-conjugate(2 + I) + Rational(5, 4) + sqrt(3)*I/4) + Rational(5, 4) + sqrt(3)*I/4, 2 + I + sqrt(3)*I/2)",
+    "close((Rational(1, 2) + sqrt(3)*I/6 - (Rational(3, 4) + sqrt(3)*I/4))/(exp(I*pi/3) - 1 - sqrt(3)*I/2), sqrt(3)/3*exp(I*pi/6)) and close(1 + sqrt(3)/3*exp(I*pi/6)*(1 + sqrt(3)*I/2 - 1), Rational(3, 4) + sqrt(3)*I/4)",
+    "close(Abs(1 + sqrt(3)/3*exp(I*pi/6)*(exp(I*pi/3) - 1) - (Rational(1, 2) + sqrt(3)*I/6)), 0) and close(Abs(Rational(1, 2) - (1 + exp(I*pi/3))/2), Rational(1, 2))",
+    "all(close(im((1 + sqrt(3)/3*exp(I*pi/6)*(M - 1) - M)/(Rational(1, 2) - M)), 0) for M in [(1 + exp(I*pi/3))/2 + exp(I*th)/2 for th in (Rational(3, 10), 1, 2, 5)])",
+    "close(Rational(1, 2)/(1 - sqrt(3)/3), (3 + sqrt(3))/4) and close(Mod(1956, 12), 0) and close(cos(pi/2 + 2012*pi/6), cos(-pi/6)) and close(sin(pi/2 + 2012*pi/6), sin(-pi/6))",
+])
+
+
+# ═══════════════════════════════ 2013 — session complémentaire ════════════════
+
+_add("bac-c-2013-sc-math-ex4", r"""
+**Exercice 4 (5 points)**
+
+Dans le plan orienté, on considère un losange direct $ABCD$ de centre $O$ et de côté $a$ ($a > 0$), tel que $\left(\overrightarrow{BC}, \overrightarrow{BA}\right) = \dfrac{\pi}{4} \, [2\pi]$. On considère les deux points $E$ et $F$ tels que $OEFD$ soit un carré direct.
+
+**1)** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure (on pourra prendre $(AC)$ horizontale).
+
+**2. a)** Montrer qu'il existe une unique rotation $r$ qui transforme $A$ en $B$ et $D$ en $A$.
+
+**b)** Préciser un angle et le centre de cette rotation.
+
+**3. a)** Montrer qu'il existe une unique similitude directe $s$ qui transforme $B$ en $D$ et $D$ en $F$.
+
+**b)** Déterminer le rapport et un angle de $s$.
+
+**c)** Soit $H$ le projeté orthogonal de $D$ sur $(BF)$. Déterminer les images des droites $(BH)$ et $(DH)$ par $s$. En déduire que $H$ est le centre de $s$.
+
+**d)** Préciser et placer sur la figure les images des sommets du carré $OEFD$ par la similitude $s$.
+
+**4)** On munit le plan d'un repère orthonormé direct $\left(O ; \overrightarrow{OE}, \overrightarrow{OD}\right)$.
+
+**a)** Déterminer les coordonnées des points $E$, $D$, $B$ et $F$ dans ce repère.
+
+**b)** Donner l'expression complexe de la similitude $s$.
+
+**c)** En utilisant 3. a), retrouver le rapport et l'angle de $s$, et calculer les coordonnées de $H$ dans le repère précédent.
+""", r"""
+On utilise dès maintenant le repère orthonormé direct $\left(O ; \overrightarrow{OE}, \overrightarrow{OD}\right)$ de la question 4 (son unité est $OD$). $OEFD$ est un carré direct : $z_E = 1$, $z_D = i$, $z_F = 1 + i$ ; $O$ est le milieu de $[BD]$ : $z_B = -i$. Les diagonales d'un losange sont perpendiculaires : $A$ et $C$ sont sur l'axe des abscisses. $(BO)$ est la bissectrice de l'angle $\widehat{ABC} = \dfrac{\pi}{4}$, donc $OA = OC = OB\tan\dfrac{\pi}{8} = \sqrt{2} - 1$ ; $ABCD$ étant direct, $z_A = 1 - \sqrt{2}$ et $z_C = \sqrt{2} - 1$.
+
+**1)** Figure : losange $ABCD$ très allongé (diagonale $[BD]$ verticale, $[AC]$ horizontale), et le carré $OEFD$ construit sur $[OD]$, à droite de $(BD)$.
+
+**2. a)** $AB = DA$ (côtés du losange) et $A \neq D$ : il existe un unique déplacement envoyant $A$ sur $B$ et $D$ sur $A$. $\overrightarrow{DA} \neq \overrightarrow{AB}$ (ils ne sont pas colinéaires), ce n'est pas une translation : **c'est une unique rotation $r$**.
+
+**b)** Le coefficient de $r$ est $\dfrac{z_{r(A)} - z_{r(D)}}{z_A - z_D} = \dfrac{z_B - z_A}{z_A - z_D} = \dfrac{-(1 - \sqrt{2}) - i}{(1 - \sqrt{2}) - i} = e^{i\frac{\pi}{4}}$ : **angle $\dfrac{\pi}{4}$**.
+
+Le centre est équidistant de $A$, $B$ et $D$ : c'est le centre du cercle circonscrit au triangle $ABD$. Or $EA = 1 + (\sqrt{2} - 1) = \sqrt{2}$, $EB = |1 + i| = \sqrt{2}$ et $ED = |1 - i| = \sqrt{2}$ : **le centre de $r$ est $E$**.
+
+**3. a)** $B \neq D$ et $D \neq F$ : il existe une unique similitude directe $s$ telle que $s(B) = D$ et $s(D) = F$.
+
+**b)** $\dfrac{DF}{BD} = \dfrac{OD}{2\,OD} = \dfrac{1}{2}$ et $\left(\overrightarrow{BD}, \overrightarrow{DF}\right) = -\dfrac{\pi}{2}$ ($\overrightarrow{DF} = \overrightarrow{OE}$ et $(\overrightarrow{OD}, \overrightarrow{OE}) = -\dfrac{\pi}{2}$). **Rapport $\dfrac{1}{2}$, angle $-\dfrac{\pi}{2}$.**
+
+**c)** $s(B) = D$ et l'angle de $s$ est $-\dfrac{\pi}{2}$ : l'image de la droite $(BH) = (BF)$ est la droite passant par $D$ et perpendiculaire à $(BF)$, c'est-à-dire **$s\big((BH)\big) = (DH)$**. L'image de $(DH)$ est la droite passant par $s(D) = F$ et perpendiculaire à $(DH)$, donc parallèle à $(BF)$ : c'est $(BF)$, **$s\big((DH)\big) = (BH)$**.
+
+$H$ est l'intersection de $(BH)$ et $(DH)$, donc $s(H)$ est l'intersection de $(DH)$ et $(BH)$ : $s(H) = H$. **$H$ est le centre de $s$.**
+
+**d)** $s(z) = -\dfrac{i}{2}z + \dfrac{1}{2} + i$ (voir 4. b) : $s(O)$ a pour affixe $\dfrac{1}{2} + i$, milieu de $[DF]$ ; $s(E) = \dfrac{1}{2} + \dfrac{i}{2}$, centre du carré $OEFD$ ; $s(F) = 1 + \dfrac{i}{2}$, milieu de $[EF]$ ; $s(D) = F$. **L'image du carré $OEFD$ est le carré de sommets le milieu de $[DF]$, le centre de $OEFD$, le milieu de $[EF]$ et $F$** (carré de côté $\dfrac{OD}{2}$).
+
+**4. a)** **$E(1 ; 0)$, $D(0 ; 1)$, $B(0 ; -1)$, $F(1 ; 1)$.**
+
+**b)** $s(z) = mz + p$ : $s(B) = D$ donne $-im + p = i$ ; $s(D) = F$ donne $im + p = 1 + i$. Donc $2im = 1$, $m = -\dfrac{i}{2}$, et $p = i + im = \dfrac{1}{2} + i$ : **$s(z) = -\dfrac{i}{2}z + \dfrac{1}{2} + i$**.
+
+**c)** $m = -\dfrac{i}{2} = \dfrac{1}{2}e^{-i\frac{\pi}{2}}$ : rapport $\dfrac{1}{2}$ et angle $-\dfrac{\pi}{2}$, comme en 3. b). Centre : $z_H = \dfrac{p}{1 - m} = \dfrac{\frac{1}{2} + i}{1 + \frac{i}{2}} = \dfrac{1 + 2i}{2 + i} = \dfrac{(1 + 2i)(2 - i)}{5} = \dfrac{4 + 3i}{5}$ : **$H\left(\dfrac{4}{5} ; \dfrac{3}{5}\right)$** (on vérifie que $\overrightarrow{BH} = \dfrac{4}{5}\overrightarrow{BF}$).
+""", checks=[
+    "close(atan(1/(sqrt(2) - 1)), 3*pi/8) and close(tan(pi/8), sqrt(2) - 1)",
+    "close((-I - (1 - sqrt(2)))/((1 - sqrt(2)) - I), exp(I*pi/4))",
+    "close(Abs(1 - (1 - sqrt(2))), sqrt(2)) and close(Abs(1 + I), sqrt(2)) and close(Abs(1 - I), sqrt(2)) and close(exp(I*pi/4)*(1 - sqrt(2) - 1) + 1, -I) and close(exp(I*pi/4)*(I - 1) + 1, 1 - sqrt(2))",
+    "close(-I/2*(-I) + Rational(1, 2) + I, I) and close(-I/2*I + Rational(1, 2) + I, 1 + I)",
+    "close(-I/2*0 + Rational(1, 2) + I, Rational(1, 2) + I) and close(-I/2*1 + Rational(1, 2) + I, (1 + I)/2) and close(-I/2*(1 + I) + Rational(1, 2) + I, 1 + I/2)",
+    "close((Rational(1, 2) + I)/(1 + I/2), (4 + 3*I)/5) and close((4 + 3*I)/5 + I, Rational(4, 5)*(1 + 2*I))",
+])
+
+
+# ═══════════════════════════════ 2013 — session normale ═══════════════════════
+
+_add("bac-c-2013-sn-math-ex5", r"""
+**Exercice 5 (5 points)**
+
+Dans le plan orienté, on considère le carré direct $ABCD$ de centre $O$ et de côté $a$ ($a > 0$). $I$, $J$, $K$ et $L$ sont les milieux respectifs des côtés $[AB]$, $[BC]$, $[CD]$ et $[DA]$.
+
+**1. a)** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure.
+
+**b)** Montrer qu'il existe une unique rotation $r$ qui transforme $C$ en $O$ et $K$ en $I$.
+
+**c)** Déterminer un angle et le centre de cette rotation.
+
+**2)** Soit $f = S_{(IJ)} \circ S_{(JO)} \circ S_{(OK)}$.
+
+**a)** Vérifier que $f = r \circ S_{(OK)}$ et déterminer $f(D)$, $f(K)$ et $f(O)$.
+
+**b)** Préciser la nature et les éléments caractéristiques de la transformation $f$ et donner sa forme réduite.
+
+**3. a)** Montrer qu'il existe une unique similitude directe $s_1$ qui transforme $B$ en $I$ et $L$ en $A$, puis déterminer le rapport $\lambda_1$ de $s_1$.
+
+**b)** Soit $\alpha$ une mesure de l'angle de $s_1$. Montrer que $\cos\alpha = \dfrac{2\sqrt{5}}{5}$.
+
+**c)** Soit $P$ le centre de $s_1$ et $E$ le symétrique de $C$ par rapport à $B$. Montrer que le point $P$ est situé sur les cercles circonscrits aux triangles $BEI$ et $BAL$. Préciser $P$ et le placer sur la figure.
+
+**d)** Montrer que $\left(\overrightarrow{PI}, \overrightarrow{PA}\right) = \dfrac{\pi}{2} \, [2\pi]$. En déduire que les points $A$, $P$ et $E$ sont alignés.
+
+**4)** Soit $s_2$ la similitude directe de centre $B$ qui transforme $C$ en $L$. On note $\beta$ une mesure de son angle. Soit $g = s_1 \circ s_2$.
+
+**a)** Justifier que $g$ est une similitude directe et déterminer $g(B)$ et $g(C)$.
+
+**b)** Montrer que $\alpha + \beta = \dfrac{\pi}{2} \, [2\pi]$. En déduire que le centre $Q$ de $g$ est situé sur deux cercles que l'on déterminera. Placer $Q$ sur la figure.
+
+**c)** Justifier que $g(O) = P$. En déduire la construction de l'image du carré $ABCD$ par $g$.
+""", r"""
+On prend $\dfrac{a}{2}$ comme unité, repère orthonormé direct $\left(A ; \overrightarrow{AI}, \overrightarrow{AL}\right)$ : $z_A = 0$, $z_B = 2$, $z_C = 2 + 2i$, $z_D = 2i$, $z_O = 1 + i$, $z_I = 1$, $z_J = 2 + i$, $z_K = 1 + 2i$, $z_L = i$, et $z_E = 2z_B - z_C = 2 - 2i$.
+
+**1. a)** Figure : carré $ABCD$, son centre $O$, les milieux $I$, $J$, $K$, $L$ ; $E$ est sous $B$, avec $B$ milieu de $[CE]$.
+
+**b)** $CK = OI = \dfrac{a}{2}$ et $C \neq K$ ; $\overrightarrow{CK}$ et $\overrightarrow{OI}$ ne sont pas égaux : il existe une unique rotation $r$ telle que $r(C) = O$ et $r(K) = I$.
+
+**c)** $\dfrac{z_I - z_O}{z_K - z_C} = \dfrac{-i}{-1} = i$ : **angle $\dfrac{\pi}{2}$**. En complexes, $r(z) = iz + b$ et $r(C) = O$ donne $-2 + 2i + b = 1 + i$, soit $b = 3 - i$ ; le centre a pour affixe $\dfrac{3 - i}{1 - i} = 2 + i = z_J$. (Vérification : $JC = JO = \dfrac{a}{2}$, $JK = JI$ et $\left(\overrightarrow{JC}, \overrightarrow{JO}\right) = \dfrac{\pi}{2}$.) **$r$ est la rotation de centre $J$ et d'angle $\dfrac{\pi}{2}$.**
+
+**2. a)** $(JO)$ et $(IJ)$ passent par $J$ et l'angle de $(JO)$ à $(JI)$ vaut $\dfrac{\pi}{4}$ ($\overrightarrow{JO}$ et $\overrightarrow{JI}$ ont pour affixes $-1$ et $-1 - i$) : $S_{(IJ)} \circ S_{(JO)}$ est la rotation de centre $J$ et d'angle $2 \times \dfrac{\pi}{4} = \dfrac{\pi}{2}$, c'est-à-dire $r$. **$f = r \circ S_{(OK)}$.**
+
+$(OK)$ est la médiatrice de $[AB]$ et de $[DC]$ : $S_{(OK)}(D) = C$, $S_{(OK)}(K) = K$, $S_{(OK)}(O) = O$. Donc **$f(D) = r(C) = O$, $f(K) = r(K) = I$, $f(O) = r(O) = B$** ($r(O) = B$ car $JO = JB$ et $\left(\overrightarrow{JO}, \overrightarrow{JB}\right) = \dfrac{\pi}{2}$).
+
+**b)** $f$ est la composée de trois symétries orthogonales : c'est un antidéplacement. En complexes, $f(z) = -i\bar z + 3 + i$ et $f \circ f(z) = z + 2 - 2i$ : $f \circ f$ est la translation de vecteur $\overrightarrow{DB}$, qui n'est pas l'identité, donc **$f$ est une symétrie glissante**, de vecteur $\vec u = \dfrac{1}{2}\overrightarrow{DB} = \overrightarrow{DO}$.
+
+L'axe contient les milieux de $[D\,f(D)] = [DO]$, de $[K\,f(K)] = [KI]$ (c'est $O$) et de $[O\,f(O)] = [OB]$ : c'est la droite $(BD)$. **Forme réduite : $f = t_{\overrightarrow{DO}} \circ S_{(BD)}$.**
+
+**3. a)** $B \neq L$ et $I \neq A$ : il existe une unique similitude directe $s_1$ telle que $s_1(B) = I$ et $s_1(L) = A$. $\lambda_1 = \dfrac{IA}{BL} = \dfrac{1}{\sqrt{2^2 + 1^2}} = \dfrac{1}{\sqrt{5}}$ : **$\lambda_1 = \dfrac{\sqrt{5}}{5}$**.
+
+**b)** $\dfrac{z_A - z_I}{z_L - z_B} = \dfrac{-1}{-2 + i} = \dfrac{2 + i}{5} = \dfrac{\sqrt{5}}{5}\left(\dfrac{2}{\sqrt{5}} + \dfrac{i}{\sqrt{5}}\right)$, donc $\cos\alpha = \dfrac{2}{\sqrt{5}}$ : **$\cos\alpha = \dfrac{2\sqrt{5}}{5}$** (et $\sin\alpha = \dfrac{\sqrt{5}}{5}$, $\tan\alpha = \dfrac{1}{2}$).
+
+**c)** $s_1(B) = I$ donne $\left(\overrightarrow{PB}, \overrightarrow{PI}\right) = \alpha$. Dans le triangle $BEI$ : $\dfrac{z_I - z_E}{z_B - z_E} = \dfrac{-1 + 2i}{2i} = 1 + \dfrac{i}{2}$, d'argument $\alpha$ (car $\tan\alpha = \dfrac{1}{2}$, $\cos\alpha > 0$) : $\left(\overrightarrow{EB}, \overrightarrow{EI}\right) = \alpha$. Donc **$P$ est sur le cercle circonscrit à $BEI$**.
+
+$s_1(L) = A$ donne $\left(\overrightarrow{PL}, \overrightarrow{PA}\right) = \alpha$ ; et $\dfrac{z_A - z_B}{z_L - z_B} = \dfrac{-2}{-2 + i} = \dfrac{2(2 + i)}{5}$, d'argument $\alpha$ : $\left(\overrightarrow{BL}, \overrightarrow{BA}\right) = \alpha$. Donc **$P$ est sur le cercle circonscrit à $BAL$** (le cercle de diamètre $[BL]$).
+
+Ces deux cercles passent par $B$, et $P \neq B$ (car $s_1(B) = I \neq B$) : **$P$ est leur second point commun**. En complexes, $s_1(z) = \dfrac{2 + i}{5}(z - 2) + 1$ et $z_P = \dfrac{1 - i}{2}$ : $P$ est le centre du carré construit sur $[AI]$ à l'extérieur de $ABCD$.
+
+**d)** $\dfrac{z_A - z_P}{z_I - z_P} = \dfrac{-\frac{1}{2} + \frac{i}{2}}{\frac{1}{2} + \frac{i}{2}} = i$ : **$\left(\overrightarrow{PI}, \overrightarrow{PA}\right) = \dfrac{\pi}{2}$**. Par ailleurs $P$ est sur le cercle circonscrit à $BEI$, donc $\left(\overrightarrow{PI}, \overrightarrow{PE}\right) = \left(\overrightarrow{BI}, \overrightarrow{BE}\right) = \dfrac{\pi}{2} \pmod \pi$ ($\overrightarrow{BI}$ et $\overrightarrow{BE}$ ont pour affixes $-1$ et $-2i$). Ainsi $\left(\overrightarrow{PA}, \overrightarrow{PE}\right) = 0 \pmod \pi$ : **$A$, $P$ et $E$ sont alignés**.
+
+**4. a)** $g = s_1 \circ s_2$ est la composée de deux similitudes directes : **c'est une similitude directe**. $g(B) = s_1(B) = I$ et $g(C) = s_1(L) = A$ : **$g(B) = I$, $g(C) = A$**.
+
+**b)** $\beta$ est un argument de $\dfrac{z_L - z_B}{z_C - z_B} = \dfrac{-2 + i}{2i} = \dfrac{1}{2} + i$ : $\cos\beta = \dfrac{1}{\sqrt{5}}$, $\sin\beta = \dfrac{2}{\sqrt{5}}$. Alors $\cos(\alpha + \beta) = \dfrac{2}{\sqrt{5}} \cdot \dfrac{1}{\sqrt{5}} - \dfrac{1}{\sqrt{5}} \cdot \dfrac{2}{\sqrt{5}} = 0$ et $\sin(\alpha + \beta) = \dfrac{1}{\sqrt{5}} \cdot \dfrac{1}{\sqrt{5}} + \dfrac{2}{\sqrt{5}} \cdot \dfrac{2}{\sqrt{5}} = 1$ : **$\alpha + \beta = \dfrac{\pi}{2} \, [2\pi]$**.
+
+L'angle de $g$ est $\alpha + \beta = \dfrac{\pi}{2}$ : $\left(\overrightarrow{QB}, \overrightarrow{QI}\right) = \dfrac{\pi}{2}$ et $\left(\overrightarrow{QC}, \overrightarrow{QA}\right) = \dfrac{\pi}{2}$. **$Q$ est sur le cercle de diamètre $[BI]$ et sur le cercle de diamètre $[AC]$** (en complexes, $z_Q = \dfrac{6 - 2i}{5}$).
+
+**c)** $s_2(O)$ : $BP = \left|\dfrac{3}{2} + \dfrac{i}{2}\right| = \dfrac{\sqrt{10}}{2} = \dfrac{\sqrt{5}}{2}BO$ et $\dfrac{z_P - z_B}{z_O - z_B} = \dfrac{-\frac{3}{2} - \frac{i}{2}}{-1 + i} = \dfrac{1}{2} + i = \dfrac{z_L - z_B}{z_C - z_B}$ : $s_2(O) = P$. Puis $s_1(P) = P$ (centre de $s_1$) : **$g(O) = P$**.
+
+$g$ transforme le carré direct $ABCD$ de centre $O$ en un carré direct de centre $g(O) = P$, dont deux sommets sont $g(B) = I$ et $g(C) = A$ : **l'image de $ABCD$ est le carré de centre $P$ construit sur $[AI]$ à l'extérieur de $ABCD$**, avec $g(A)$ symétrique de $A$ par rapport à $P$ et $g(D)$ symétrique de $I$ par rapport à $P$.
+""", checks=[
+    "close((1 - (1 + I))/((1 + 2*I) - (2 + 2*I)), I) and close((3 - I)/(1 - I), 2 + I)",
+    "close(-I*conjugate(2*I) + 3 + I, 1 + I) and close(-I*conjugate(1 + 2*I) + 3 + I, 1) and close(-I*conjugate(1 + I) + 3 + I, 2)",
+    "close(-I*conjugate(-I*conjugate(2 + I/3) + 3 + I) + 3 + I, 2 + I/3 + 2 - 2*I)",
+    "close(-1/(I - 2), (2 + I)/5) and close(cos(atan(Rational(1, 2))), 2*sqrt(5)/5) and close(((2 + I)/5)*(0 - 2) + 1, 1 - Rational(2, 5)*(2 + I) + 0*I) and close((1 - (2 + I)/5*2)/(1 - (2 + I)/5), (1 - I)/2)",
+    "close(arg((-1 + 2*I)/(2*I)), atan(Rational(1, 2))) and close(arg(-2/(-2 + I)), atan(Rational(1, 2)))",
+    "close((0 - (1 - I)/2)/(1 - (1 - I)/2), I) and close(im((2 - 2*I)/((1 - I)/2)), 0)",
+    "close(atan(Rational(1, 2)) + atan(2), pi/2) and close(((-2 + I)/(2*I)), Rational(1, 2) + I)",
+    "close(2 + (Rational(1, 2) + I)*((1 + I) - 2), (1 - I)/2) and close((2 + I)/5*((1 - I)/2 - 2) + 1, (1 - I)/2)",
+])
