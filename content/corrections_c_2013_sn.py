@@ -97,3 +97,52 @@ _add("bac-c-2013-sn-math-ex3", r"""
     "all(close(integrate((3 - x)**(k + 1)*exp(x), (x, 0, 3)), -3**(k + 1) + (k + 1)*integrate((3 - x)**k*exp(x), (x, 0, 3))) for k in range(1, 5))",
     "all(close(sum(Rational(3**j, factorial(j)) for j in range(0, k + 1)) + integrate((3 - x)**k*exp(x), (x, 0, 3))/factorial(k), exp(3)) for k in range(1, 7))",
 ])
+
+_add("bac-c-2013-sn-math-ex4", r"""
+**1. a)** $x^3\ln x \to 0$ quand $x \to 0^+$ (croissances comparées), donc $g(x) \to 1 = g(0)$ : $g$ est continue à droite de $0$. En $+\infty$, $g(x) = 1 + x^3(1 - 3\ln x) \to -\infty$ car $x^3 \to +\infty$ et $1 - 3\ln x \to -\infty$.
+
+**b)** Pour $x > 0$ : $g'(x) = 3x^2 - 9x^2\ln x - 3x^3 \cdot \dfrac{1}{x} = -9x^2\ln x$. Donc $g' > 0$ sur $]0 ; 1[$ et $g' < 0$ sur $]1 ; +\infty[$, avec $g(1) = 2$.
+
+| $x$ | $0$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $g'(x)$ | | $+$ | $0$ | $-$ | |
+| $g(x)$ | $1$ | $\nearrow$ | $2$ | $\searrow$ | $-\infty$ |
+
+**c)** Sur $[0 ; 1]$, $g(x) \geq 1 > 0$ : pas de solution. Sur $[1 ; +\infty[$, $g$ est continue et strictement décroissante de $2$ à $-\infty$ : elle s'annule une seule fois, en $\alpha$. $g(2) = 9 - 24\ln 2 \approx -7{,}6 < 0$ et $g(1) = 2 > 0$, donc $1 < \alpha < 2$. Signe : $g(x) > 0$ sur $[0 ; \alpha[$, $g(\alpha) = 0$, $g(x) < 0$ sur $]\alpha ; +\infty[$.
+
+**2. a)** Quand $x \to 0^+$, $\ln x \to -\infty$ et $1 + x^3 \to 1$ : $\lim\limits_{x \to 0^+} f(x) = -\infty$. En $+\infty$, $f(x) = \dfrac{\ln x}{x^3}\cdot\dfrac{1}{1 + \frac{1}{x^3}} \to 0$ (croissances comparées).
+
+**b)** $f'(x) = \dfrac{\frac{1}{x}(1 + x^3) - 3x^2\ln x}{(1 + x^3)^2} = \dfrac{1 + x^3 - 3x^3\ln x}{x(1 + x^3)^2} = \dfrac{g(x)}{x(1 + x^3)^2}$. $f'$ a le signe de $g$ :
+
+| $x$ | $0$ | | $\alpha$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f'(x)$ | | $+$ | $0$ | $-$ | |
+| $f(x)$ | $-\infty$ | $\nearrow$ | $f(\alpha)$ | $\searrow$ | $0$ |
+
+**3. a)** $f$ est continue sur $[1 ; +\infty[$ : $F$, primitive de $f$ s'annulant en $1$, y est dérivable et $F'(x) = f(x) = \dfrac{\ln x}{1 + x^3} \geq 0$ pour $x \geq 1$. **$F$ est croissante** sur $[1 ; +\infty[$.
+
+**b)** Pour $t \geq 1$ : $\ln t \geq 0$ et $t^3 \leq 1 + t^3 \leq (1 + t)^3$ (car $(1 + t)^3 = 1 + 3t + 3t^2 + t^3$). Donc $\dfrac{\ln t}{(1 + t)^3} \leq \dfrac{\ln t}{1 + t^3} \leq \dfrac{\ln t}{t^3}$.
+
+**c)** Par parties avec $u = \ln t$ et $v' = t^{-3}$ ($v = -\dfrac{1}{2t^2}$) : $\displaystyle\int_1^x \dfrac{\ln t}{t^3}\,dt = \Big[-\dfrac{\ln t}{2t^2}\Big]_1^x + \dfrac{1}{2}\int_1^x t^{-3}\,dt = -\dfrac{\ln x}{2x^2} + \dfrac{1}{2}\left(-\dfrac{1}{2x^2} + \dfrac{1}{2}\right) = \dfrac{1}{4} - \dfrac{1}{4x^2} - \dfrac{\ln x}{2x^2}$.
+
+**d)** On trouve $\dfrac{1}{t(1 + t)^2} = \dfrac{1}{t} - \dfrac{1}{1 + t} - \dfrac{1}{(1 + t)^2}$, soit $a = 1$, $b = -1$, $c = -1$. (Vérification : réduire au même dénominateur donne $(1 + t)^2 - t(1 + t) - t = 1$.)
+
+**4. a)** *Majoration* : en intégrant $f(t) \leq \dfrac{\ln t}{t^3}$ sur $[1 ; x]$, $F(x) \leq \dfrac{1}{4} - \dfrac{1}{4x^2} - \dfrac{\ln x}{2x^2}$ d'après 3.c.
+
+*Minoration* : $F(x) \geq \displaystyle\int_1^x \dfrac{\ln t}{(1 + t)^3}\,dt$. Par parties avec $u = \ln t$ et $v' = (1 + t)^{-3}$ ($v = -\dfrac{1}{2(1 + t)^2}$) : $\displaystyle\int_1^x \dfrac{\ln t}{(1 + t)^3}\,dt = -\dfrac{\ln x}{2(1 + x)^2} + \dfrac{1}{2}\int_1^x \dfrac{dt}{t(1 + t)^2}$. D'après 3.d), $\displaystyle\int_1^x \dfrac{dt}{t(1 + t)^2} = \Big[\ln t - \ln(1 + t) + \dfrac{1}{1 + t}\Big]_1^x = \ln\dfrac{x}{x + 1} + \dfrac{1}{x + 1} + \ln 2 - \dfrac{1}{2}$. Donc cette intégrale vaut
+$$-\dfrac{\ln x}{2(1 + x)^2} - \dfrac{1}{2}\ln\dfrac{x + 1}{x} + \dfrac{1}{2(x + 1)} + \dfrac{\ln 2}{2} - \dfrac{1}{4},$$
+et $\dfrac{\ln 2}{2} - \dfrac{1}{4} = -\dfrac{1 - 2\ln 2}{4}$, ce qui donne l'encadrement demandé.
+
+**b)** Quand $x \to +\infty$, dans la minoration $\dfrac{\ln x}{(1 + x)^2} \to 0$, $\ln\dfrac{x + 1}{x} \to 0$, $\dfrac{1}{2(x + 1)} \to 0$ : le minorant tend vers $-\dfrac{1}{4} + \dfrac{1}{2}\ln 2$. Dans la majoration, $\dfrac{1}{4x^2} \to 0$ et $\dfrac{\ln x}{2x^2} \to 0$ : le majorant tend vers $\dfrac{1}{4}$. Par passage à la limite, $-\dfrac{1}{4} + \dfrac{1}{2}\ln 2 \leq \ell \leq \dfrac{1}{4}$ (soit environ $0{,}097 \leq \ell \leq 0{,}25$).
+
+**c)** $F(1) = 0$, $F$ est croissante sur $[1 ; +\infty[$ avec $F'(1) = f(1) = 0$ (tangente horizontale en $x = 1$), puis la courbe monte et se rapproche de la droite horizontale $y = \ell$ (asymptote) sans la dépasser.
+""", checks=[
+    "all(close(diff(1 + x**3 - 3*x**3*log(x), x).subs(x, v), -9*v**2*log(v)) for v in [0.5, 1, 2])",
+    "close(1 + 8 - 24*log(2), 9 - 24*log(2)) and close(floor(1 + 8 - 24*log(2)), -8)",
+    "all(close(diff(log(x)/(1 + x**3), x).subs(x, v), (1 + v**3 - 3*v**3*log(v))/(v*(1 + v**3)**2)) for v in [0.5, 2, 3])",
+    "all(close(integrate(log(t)/t**3, (t, 1, v)), Rational(1, 4) - 1/(4*v**2) - log(v)/(2*v**2)) for v in [2, 3, 5])",
+    "all(close(1/(v*(1 + v)**2), 1/v - 1/(1 + v) - 1/(1 + v)**2) for v in [Rational(1, 2), 1, 3])",
+    "all(close(integrate(log(t)/(1 + t)**3, (t, 1, v)), -log(v)/(2*(1 + v)**2) - log((v + 1)/v)/2 + 1/(2*(v + 1)) - (1 - 2*log(2))/4) for v in [2, 3, 7])",
+    "all(close(floor(1000*(Integral(log(t)/(1 + t**3), (t, 1, v)).evalf(20) - (-log(v)/(2*(1 + v)**2) - log((v + 1)/v)/2 + 1/(2*(v + 1)) - (1 - 2*log(2))/4))) - Abs(floor(1000*(Integral(log(t)/(1 + t**3), (t, 1, v)).evalf(20) - (-log(v)/(2*(1 + v)**2) - log((v + 1)/v)/2 + 1/(2*(v + 1)) - (1 - 2*log(2))/4)))), 0) for v in [2, 5, 20])",
+    "close(floor(1000*(Rational(1, 4) - 1/(4*5**2) - log(5)/(2*5**2) - Integral(log(t)/(1 + t**3), (t, 1, 5)).evalf(20))) - Abs(floor(1000*(Rational(1, 4) - 1/(4*5**2) - log(5)/(2*5**2) - Integral(log(t)/(1 + t**3), (t, 1, 5)).evalf(20)))), 0)",
+])

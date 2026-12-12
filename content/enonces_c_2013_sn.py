@@ -85,3 +85,38 @@ Soit la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = (3 - x)e^x$. Soit $(C
 
 **d)** Démontrer par récurrence que pour tout entier naturel $n \geq 1$, $e^3 = 1 + 3 + \dfrac{3^2}{2!} + \dfrac{3^3}{3!} + \cdots + \dfrac{3^n}{n!} + I_n$. En déduire que $\displaystyle\lim_{n \to +\infty} S_n = e^3$.
 """, chapitres=[IN, "Suites numériques", "Équations différentielles"])
+
+_add("bac-c-2013-sn-math-ex4", FN, r"""
+**Exercice 4 (4,5 points)**
+
+**1.** On considère la fonction $g$ définie sur $[0 ; +\infty[$ par $g(x) = 1 + x^3 - 3x^3\ln x$ si $x > 0$ et $g(0) = 1$.
+
+**a)** Montrer que $g$ est continue en $0^+$ et que $\displaystyle\lim_{x \to +\infty} g(x) = -\infty$.
+
+**b)** Dresser le tableau de variation de $g$.
+
+**c)** Montrer que l'équation $g(x) = 0$ admet dans $]0 ; +\infty[$ une unique solution $\alpha$ et que $1 < \alpha < 2$. En déduire le signe de $g(x)$ sur $[0 ; +\infty[$.
+
+**2.** On considère la fonction $f$ définie sur $]0 ; +\infty[$ par $f(x) = \dfrac{\ln x}{1 + x^3}$.
+
+**a)** Calculer $\displaystyle\lim_{x \to 0^+} f(x)$ et $\displaystyle\lim_{x \to +\infty} f(x)$.
+
+**b)** Vérifier que pour tout $x \in ]0 ; +\infty[$, $f'(x) = \dfrac{g(x)}{x(1 + x^3)^2}$. En déduire le tableau de variation de $f$.
+
+**3.** Pour tout $x \in ]1 ; +\infty[$, on pose $F(x) = \displaystyle\int_1^x f(t)\,dt$.
+
+**a)** Montrer que $F$ est dérivable sur $[1 ; +\infty[$. Calculer $F'(x)$ et déterminer le sens de variation de $F$.
+
+**b)** Vérifier que pour tout $t$ de $[1 ; +\infty[$, on a : $\dfrac{\ln t}{(1 + t)^3} \leq f(t) \leq \dfrac{\ln t}{t^3}$.
+
+**c)** En utilisant une intégration par parties, calculer $\displaystyle\int_1^x \dfrac{\ln t}{t^3}\,dt$.
+
+**d)** Déterminer les réels $a$, $b$ et $c$ tels que pour tout $t > 0$ : $\dfrac{1}{t(1 + t)^2} = \dfrac{a}{t} + \dfrac{b}{1 + t} + \dfrac{c}{(1 + t)^2}$.
+
+**4. a)** En utilisant les résultats précédents, déduire que pour tout $x \in ]1 ; +\infty[$ :
+$$-\dfrac{\ln x}{2(1 + x)^2} - \dfrac{1}{2}\ln\left(\dfrac{x + 1}{x}\right) + \dfrac{1}{2(x + 1)} - \dfrac{1 - 2\ln 2}{4} \leq F(x) \leq \dfrac{1}{4} - \dfrac{1}{4x^2} - \dfrac{\ln x}{2x^2}.$$
+
+**b)** On admet que $\displaystyle\lim_{x \to +\infty} F(x) = \ell$. Montrer que : $-\dfrac{1}{4} + \dfrac{1}{2}\ln 2 \leq \ell \leq \dfrac{1}{4}$.
+
+**c)** Tracer l'allure générale de la courbe de $F$.
+""", chapitres=[IN])
