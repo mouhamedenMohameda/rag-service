@@ -63,6 +63,11 @@ for p in sorted(pathlib.Path("content").glob("*.py")):
 PYEOF
 )"
 
+# Crée les squelettes manquants (sessions récentes) pour que load_enonces trouve les exercices.
+# seed_skeletons ne touche jamais une entrée existante.
+"$PY" scripts/seed_skeletons.py --from-year 2023 --to-year 2026 --only filiere=D,matiere=math >/dev/null 2>&1 \
+  && echo "  squelettes D 2023-2026 : ok" || echo "  (squelettes : échec, voir seed_skeletons.py)"
+
 for m in "${ENO[@]}"; do
   out=$("$PY" scripts/load_enonces.py "$m" --apply 2>&1); rc=$?
   new=$(grep -c "^  + " <<<"$out")
