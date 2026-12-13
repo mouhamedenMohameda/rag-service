@@ -35,6 +35,8 @@ Routes catalogue (S2S, appelées par Next.js pour les élèves) :
 """
 from __future__ import annotations
 
+from figures import with_figures
+
 import json
 import logging
 import re
@@ -349,8 +351,8 @@ def build_student_view(
                     "session": e.get("session"),
                     "exercice_numero": e.get("exercice_numero"),
                     "chapitre": e.get("chapitre"),
-                    "enonce": e.get("ennonce_complet") or "",
-                    "correction": (e.get("correction") or None) if _has_correction(e) else None,
+                    "enonce": with_figures(e.get("ennonce_complet") or "", e.get("figures_enonce")),
+                    "correction": with_figures(e.get("correction") or "", e.get("figures_correction")) if _has_correction(e) else None,
                     "correction_officielle": e.get("correction_officielle") is not False,
                 }
                 for e in visible
@@ -675,8 +677,8 @@ def build_chapters_routers(
                 exercise = {
                     "id": e.get("id"), "annee": e.get("annee"), "session": e.get("session"),
                     "exercice_numero": e.get("exercice_numero"), "score": round(score, 3),
-                    "enonce": e.get("ennonce_complet") or "",
-                    "correction": (e.get("correction") or None) if _has_correction(e) else None,
+                    "enonce": with_figures(e.get("ennonce_complet") or "", e.get("figures_enonce")),
+                    "correction": with_figures(e.get("correction") or "", e.get("figures_correction")) if _has_correction(e) else None,
                     "correction_officielle": e.get("correction_officielle") is not False,
                 }
         else:

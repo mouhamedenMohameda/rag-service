@@ -119,6 +119,8 @@ async def lifespan(_app: FastAPI):
     admin_router = build_admin_router(store, api_key=state.api_key)
     _app.include_router(admin_router)
     log.info("Admin API mountée sur /admin (JSON: %s)", json_path)
+    from figures import build_figures_router
+    _app.include_router(build_figures_router(json_path.parent, api_key=state.api_key))
 
     # Admin Courses API — génération et édition de cours par notion
     cours_path = json_path.parent / "cours.json"

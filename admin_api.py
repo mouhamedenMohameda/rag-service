@@ -143,6 +143,9 @@ class ExerciceUpdate(BaseModel):
     # Faux = correction rédigée sans corrigé officiel de référence (affichée
     # « non vérifié » côté élève). Absent = vrai (comportement historique).
     correction_officielle: Optional[bool] = None
+    # Figures (dessins) : [{id, url, legende, legende_ar, alt}], voir figures.py
+    figures_enonce: Optional[list[dict]] = None
+    figures_correction: Optional[list[dict]] = None
 
 
 class ExerciceCreate(BaseModel):

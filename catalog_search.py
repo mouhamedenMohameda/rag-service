@@ -16,6 +16,8 @@ chapitres sont demandés, quelles recherches ne trouvent rien).
 """
 from __future__ import annotations
 
+from figures import with_figures
+
 import json
 import re
 import threading
@@ -223,8 +225,8 @@ def search(
                     "source": f"Bac {e.get('filiere_id')} {e.get('annee')} · session "
                               f"{(e.get('session') or '').lower()} · Exercice {e.get('exercice_numero')}",
                     "fichier": e.get("fichier"),
-                    "enonce": e.get("ennonce_complet") or "",
-                    "correction": (e.get("correction") or None)
+                    "enonce": with_figures(e.get("ennonce_complet") or "", e.get("figures_enonce")),
+                    "correction": with_figures(e.get("correction") or "", e.get("figures_correction"))
                     if (e.get("correction") or "").strip() else None,
                     "correction_officielle": e.get("correction_officielle") is not False,
                 })
