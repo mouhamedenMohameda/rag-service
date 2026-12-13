@@ -236,6 +236,18 @@ def build_courses_router(
         with_course = sum(1 for nid in courses if nid in registry
                           and (not matiere or registry[nid].get("matiere_id") == matiere))
 
+        # Notions retenues dans les chapitres (publications.json) : le vrai
+        # périmètre des cours, contrairement au registre complet.
+        curated: set[str] = set()
+        try:
+            pubs = json.loads((root / "publications.json").read_text(encoding="utf-8"))
+            for pub in (pubs.values() if isinstance(pubs, dict) else []):
+                if not matiere or pub.get("matiere_id") == matiere:
+                    curated.update(pub.get("notion_ids") or [])
+        except (OSError, ValueError):
+            pass
+        curated_with_course = sum(1 for nid in curated if nid in courses)
+
         return {
             "items": items,
             "total": total,
@@ -245,6 +257,8 @@ def build_courses_router(
                 "total_notions": all_total,
                 "with_course": with_course,
                 "without_course": all_total - with_course,
+                "chapter_notions": len(curated),
+                "chapter_notions_with_course": curated_with_course,
             },
         }
 

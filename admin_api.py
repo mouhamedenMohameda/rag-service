@@ -156,6 +156,11 @@ class ExerciceCreate(BaseModel):
     exercice_numero: int
 
 
+def _canon_m(m: Optional[str]) -> str:
+    m = (m or "").lower()
+    return "pc" if m in ("physique", "chimie") else m
+
+
 # ─── Router ─────────────────────────────────────────────────────────────────
 
 
@@ -168,8 +173,15 @@ def build_admin_router(store: AdminStore, api_key: str) -> APIRouter:
 
     # ── Stats ───────────────────────────────────────────────────────────────
     @router.get("/stats", dependencies=[Depends(require_admin)])
-    def stats() -> dict[str, Any]:
-        data = store.load()
+    def stats(
+        matiere: str = Query("math", description="math (défaut) | pc | svt | all"),
+    ) -> dict[str, Any]:
+        everything = store.load()
+        # Les chiffres globaux ne portent que sur la matière demandée (maths par
+        # défaut) ; by_matiere reste calculé sur tout, pour les pastilles de filtre.
+        data = everything if matiere == "all" else [
+            e for e in everything if _canon_m(e.get("matiere_id")) == matiere
+        ]
         validated = sum(1 for e in data if e.get("validated_by_admin"))
         skeletons = sum(1 for e in data if e.get("is_skeleton"))
         return {
@@ -179,7 +191,9 @@ def build_admin_router(store: AdminStore, api_key: str) -> APIRouter:
             "validated_pct": round(validated / max(1, len(data)) * 100, 1),
             "skeletons": skeletons,
             "filled": len(data) - skeletons,
-            "by_matiere": dict(Counter(e.get("matiere_id", "?") for e in data)),
+            "scope": matiere,
+            "with_correction": sum(1 for e in data if (e.get("correction") or "").strip()),
+            "by_matiere": dict(Counter(e.get("matiere_id", "?") for e in everything)),
             "by_filiere": dict(Counter(e.get("filiere_id", "?") for e in data)),
             "by_year": dict(sorted(Counter(e.get("annee") for e in data).items())),
             "top_chapitres": dict(
