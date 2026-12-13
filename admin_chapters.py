@@ -351,6 +351,7 @@ def build_student_view(
                     "chapitre": e.get("chapitre"),
                     "enonce": e.get("ennonce_complet") or "",
                     "correction": (e.get("correction") or None) if _has_correction(e) else None,
+                    "correction_officielle": e.get("correction_officielle") is not False,
                 }
                 for e in visible
             ],
@@ -676,6 +677,7 @@ def build_chapters_routers(
                     "exercice_numero": e.get("exercice_numero"), "score": round(score, 3),
                     "enonce": e.get("ennonce_complet") or "",
                     "correction": (e.get("correction") or None) if _has_correction(e) else None,
+                    "correction_officielle": e.get("correction_officielle") is not False,
                 }
         else:
             ranked = _rank_with_lexicon(

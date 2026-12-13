@@ -226,6 +226,7 @@ def search(
                     "enonce": e.get("ennonce_complet") or "",
                     "correction": (e.get("correction") or None)
                     if (e.get("correction") or "").strip() else None,
+                    "correction_officielle": e.get("correction_officielle") is not False,
                 })
         else:
             pending[(e.get("filiere_id"), m, chs[0] if chs else None)] += 1

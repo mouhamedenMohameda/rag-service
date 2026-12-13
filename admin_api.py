@@ -140,6 +140,9 @@ class ExerciceUpdate(BaseModel):
     chapitre: Optional[str] = None
     fichier: Optional[str] = None
     validated_by_admin: Optional[bool] = None
+    # Faux = correction rédigée sans corrigé officiel de référence (affichée
+    # « non vérifié » côté élève). Absent = vrai (comportement historique).
+    correction_officielle: Optional[bool] = None
 
 
 class ExerciceCreate(BaseModel):
