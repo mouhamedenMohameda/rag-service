@@ -545,6 +545,8 @@ _TAGS: dict[str, str] = {
     "bac-c-2011-sc-math-ex2": "XS XL XV CC",
     "bac-c-2010-sn-math-ex1": "XE LL LD",
     "bac-c-2010-sn-math-ex3": "LS LL LV LP",
+    "bac-c-2010-sc-math-ex1": "XL XV XE",
+    "bac-c-2010-sc-math-ex4": "LS LL LV LP",
     "bac-c-2013-sc-math-ex5": "XS XL XV XE",
     "bac-c-2014-sn-math-ex3": "LS LL LV LP CC",
     "bac-c-2014-sc-math-ex3": "LS LL LV",
