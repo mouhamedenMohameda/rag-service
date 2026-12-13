@@ -25,6 +25,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+import chapter_lexicon
 import scan_match
 
 _STOP = set("""
@@ -129,6 +130,11 @@ def search(
 ) -> dict[str, Any]:
     p = parse_query(query)
     filiere = p["filiere"] or default_filiere
+    # Vocabulaire de maths (pgcd, urne, y'', produit scalaire…) : la question parle
+    # de maths, on ne cherche pas dans la PC ni la SVT (« produit » ≠ « Produit ionique »).
+    lex = chapter_lexicon.score_math(query)
+    if lex and not p["matiere"]:
+        p["matiere"] = "math"
     qwords = p["words"]
 
     def in_scope(e: dict) -> bool:
@@ -161,6 +167,11 @@ def search(
         if hits:
             chap_score[c] = hits / len(qwords)
 
+    tot = sum(lex.values())
+    for c, v in lex.items():
+        if c is not None and c in chap_names:
+            chap_score[c] = max(chap_score.get(c, 0.0), v / tot)
+
     # 2. Notions reconnues (label + alias du registre)
     def notion_hit(e: dict) -> float:
         best = 0.0
@@ -181,12 +192,22 @@ def search(
         no_topic = not qwords  # « bac D 2019 » : uniquement des filtres
         if s >= 0.25 or (no_topic and (p["annees"] or p["matiere"])):
             scored.append((s, e))
+    # Chapitre clairement demandé (« équation différentielle ») : on ne cite que ses
+    # exercices, pas des exercices d'autres chapitres qui partagent quelques mots.
+    top = max(chap_score.values(), default=0.0)
+    if top >= 0.5:
+        wanted = {c for c, v in chap_score.items() if v >= top - 1e-9}
+        inside = [(s, e) for s, e in scored if chapters_of(e) & wanted]
+        if inside:
+            scored = inside
     scored.sort(key=lambda x: (-x[0], -int(x[1].get("annee") or 0)))
 
     results, pending = [], defaultdict(int)
     for s, e in scored:
         m = canon_matiere(e.get("matiere_id") or "")
         chs = sorted(chapters_of(e))
+        # le chapitre demandé d'abord : un exo « Intégration + Suites » cherché pour ses suites
+        chs.sort(key=lambda c: -chap_score.get(c, 0.0))
         pub_ch = next((c for c in chs if is_published(e.get("filiere_id") or "", m, c)), None)
         if e.get("validated_by_admin") and pub_ch:
             if len(results) < limit:

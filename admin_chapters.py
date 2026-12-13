@@ -50,6 +50,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 
 import catalog_search
+import chapter_lexicon
 import scan_match
 
 log = logging.getLogger("rag-admin-chapters")
@@ -96,6 +97,31 @@ def _chapters_of(e: dict) -> set[str]:
         if isinstance(c2, str) and c2.strip():
             out.add(c2.strip())
     return out
+
+
+def _rank_with_lexicon(
+    ranked: list[tuple[str, str, float]], text: str, best_score: float,
+) -> list[tuple[str, str, float]]:
+    """Vote des voisins + mots-clés des chapitres de maths.
+
+    Les voisins seuls reconnaissent mal un exercice absent des annales ; les
+    mots-clés (pgcd, urne, y'', nuage de points…) le classent. Si le texte parle
+    surtout de maths sans chapitre au catalogue (espace), on ne propose rien."""
+    lex = chapter_lexicon.best_math_chapter(text)
+    if lex and lex[0][0] is None:
+        return []
+    strong = bool(ranked) and ranked[0][2] >= 0.45 and best_score >= 0.2
+    if not strong:
+        ranked = []  # voisins peu fiables : seuls les mots-clés décident
+    wn, wl = (0.5, 0.5) if (ranked and lex) else (1.0, 1.0)
+    votes: dict[tuple[str, str], float] = {}
+    for m, c, v in ranked:
+        votes[(m, c)] = votes.get((m, c), 0.0) + wn * v
+    for c, v in lex:
+        if c is not None:
+            votes[("math", c)] = votes.get(("math", c), 0.0) + wl * v
+    out = sorted(((m, c, v) for (m, c), v in votes.items()), key=lambda x: -x[2])
+    return [x for x in out if x[2] >= 0.3][:5]
 
 
 def _in_chapter(e: dict, filiere: str, matiere: str, chapitre: str) -> bool:
@@ -620,6 +646,8 @@ def build_chapters_routers(
 
         base: dict[str, Any] = {"filiere_id": f, "best_score": round(neighbors[0][0], 3) if neighbors else 0.0}
         match = scan_match.pick_match(neighbors)
+        if match and not _chapters_of(match[1]):
+            match = None  # exercice reconnu mais sans chapitre : on détecte le chapitre autrement
         exercise = None
         if match:
             score, e = match
@@ -640,8 +668,9 @@ def build_chapters_routers(
                     "correction": (e.get("correction") or None) if _has_correction(e) else None,
                 }
         else:
-            ranked = scan_match.rank_chapters(neighbors, _chapters_of)
-            if not ranked or ranked[0][2] < 0.45 or base["best_score"] < 0.2:
+            ranked = _rank_with_lexicon(
+                scan_match.rank_chapters(neighbors, _chapters_of), body.text, base["best_score"])
+            if not ranked:
                 return {**base, "status": "unknown"}
             m, chapitre, conf = ranked[0]
             m = _canon_matiere(m)
