@@ -590,6 +590,7 @@ _TAGS = {
     "bac-c-2013-sc-math-ex2": "E3 AG RG",
     "bac-c-2012-sn-math-ex3": "E2 CJ RG TR AG",
     "bac-c-2012-sc-math-ex1": "E3 AG RG MO",
+    "bac-c-2011-sn-math-ex1": "E3 TE CJ RG AG",
     "bac-c-2014-sc-math-ex2": "E3 TR AG RG MO",
     "bac-c-2015-sc-math-ex2": "E3 E2 RG TR AG",
     "bac-c-2015-sn-math-ex1": "E3 E2 RG TR AG",
