@@ -113,7 +113,11 @@ def _rank_with_lexicon(
     strong = bool(ranked) and ranked[0][2] >= 0.45 and best_score >= 0.2
     if not strong:
         ranked = []  # voisins peu fiables : seuls les mots-clés décident
-    wn, wl = (0.5, 0.5) if (ranked and lex) else (1.0, 1.0)
+    if ranked and lex:
+        # mots-clés nets (urne, ellipse…) : ils pèsent plus que les voisins
+        wn, wl = (0.3, 0.7) if lex[0][1] >= 0.6 else (0.5, 0.5)
+    else:
+        wn, wl = 1.0, 1.0
     votes: dict[tuple[str, str], float] = {}
     for m, c, v in ranked:
         votes[(m, c)] = votes.get((m, c), 0.0) + wn * v
@@ -648,6 +652,12 @@ def build_chapters_routers(
         match = scan_match.pick_match(neighbors)
         if match and not _chapters_of(match[1]):
             match = None  # exercice reconnu mais sans chapitre : on détecte le chapitre autrement
+        if match and match[0] < 0.6:
+            # Ressemblance moyenne : si les mots-clés du texte désignent nettement un
+            # autre chapitre (hyperbole ≠ exercice de complexes), ce n'est pas cet exercice.
+            lex = chapter_lexicon.best_math_chapter(body.text)
+            if lex and lex[0][0] and lex[0][1] >= 0.6 and lex[0][0] not in _chapters_of(match[1]):
+                match = None
         exercise = None
         if match:
             score, e = match
