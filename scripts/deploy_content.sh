@@ -67,6 +67,9 @@ PYEOF
 # seed_skeletons ne touche jamais une entrée existante.
 "$PY" scripts/seed_skeletons.py --from-year 2023 --to-year 2026 --only filiere=D,matiere=math >/dev/null 2>&1 \
   && echo "  squelettes D 2023-2026 : ok" || echo "  (squelettes : échec, voir seed_skeletons.py)"
+# C 2020 complémentaire : 4 exercices seulement (le sujet n'a pas d'exercice 5).
+"$PY" scripts/seed_skeletons.py --from-year 2020 --to-year 2020 --exos 4 --only filiere=C,matiere=math >/dev/null 2>&1 \
+  && echo "  squelettes C 2020 : ok" || echo "  (squelettes C 2020 : échec)"
 
 for m in "${ENO[@]}"; do
   out=$("$PY" scripts/load_enonces.py "$m" --apply 2>&1); rc=$?

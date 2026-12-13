@@ -606,6 +606,7 @@ _TAGS = {
     "bac-c-2019-sc-math-ex1": "E3 E2 RG TR AG",
     "bac-c-2019-sn-math-ex2": "E3 E2 RG AG",
     "bac-c-2020-sn-math-ex2": "E3 E2 MO RG AG TR E1",
+    "bac-c-2020-sc-math-ex3": "E3 E2 MO RG AG TR",
     "bac-c-2021-sn-math-ex3": "RC E2 TR AG RG",
     "bac-c-2022-sn-math-ex2": "E3 E2 MO RG",
     "bac-c-2023-sc-math-ex4": "E3 E2 TE E1 FA RG AG TR",

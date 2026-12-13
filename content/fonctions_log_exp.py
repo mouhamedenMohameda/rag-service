@@ -570,6 +570,8 @@ _TAGS: dict[str, str] = {
     "bac-c-2019-sn-math-ex5": "XS XL XV LP",
     "bac-c-2020-sn-math-ex4": "LS LL LV LD LP CC",
     "bac-c-2020-sn-math-ex5": "XS XL XV CC",
+    "bac-c-2020-sc-math-ex2": "XS XL XV XD",
+    "bac-c-2020-sc-math-ex4": "LS LL LV LP CC",
     "bac-c-2021-sn-math-ex4": "LS LL LV CC",
     "bac-c-2022-sc-math-ex4": "XS XL XV CC",
     "bac-c-2022-sc-math-ex5": "LS LL LV LP",
