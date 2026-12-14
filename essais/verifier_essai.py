@@ -10,7 +10,7 @@ actuels (content/) :
      formules encadrées, réponses de QCM en gras) ;
   4. longueur par question, avant et après.
 
-Usage : KATEX_JS=/chemin/katex.js python essais/verifier_essai.py
+Usage : KATEX_JS=/chemin/katex.js python essais/verifier_essai.py [id …]
 Code de sortie 1 si une vérification échoue.
 """
 from __future__ import annotations
@@ -94,7 +94,10 @@ def main() -> int:
     echecs = 0
     items: list[tuple[str, str, bool]] = []
     ratios: list[float] = []
+    choix = set(sys.argv[1:])
     for eid, new in REDACTION.items():
+        if choix and eid not in choix:
+            continue
         print(f"\n== {eid}")
         if eid not in old:
             print("  ÉCHEC : corrigé actuel introuvable dans content/")
