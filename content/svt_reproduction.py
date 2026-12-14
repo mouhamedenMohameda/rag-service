@@ -224,7 +224,7 @@ a) Qu'apporte ce résultat ?
 
 b) À votre avis, comment la stérilité de cette femme peut-elle être remédiée ?
 
-**B.** Chez deux femmes $F_3$ et $F_4$ stériles, le taux plasmatique maximal d'œstradiol ne dépasse jamais $190\ \text{{pg·mL}}^{{-1}}$, alors qu'il est de $480\ \text{{pg·mL}}^{{-1}}$ au $12^{{\text{{e}}}}$ jour du cycle chez une femme normale.
+**B.** Chez deux femmes $F_3$ et $F_4$ stériles, le taux plasmatique maximal d'œstradiol ne dépasse jamais $190\ \text{{pg}}\cdot\text{{mL}}^{{-1}}$, alors qu'il est de $480\ \text{{pg}}\cdot\text{{mL}}^{{-1}}$ au $12^{{\text{{e}}}}$ jour du cycle chez une femme normale.
 
 **1.** Proposez la ou les cause(s) probable(s) du taux faible d'œstradiol chez $F_3$ et $F_4$.
 
