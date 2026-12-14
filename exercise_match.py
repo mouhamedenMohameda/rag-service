@@ -28,13 +28,13 @@ Journal ``match_log.jsonl`` : décisions et scores, sans texte (sauf si
 MATCH_LOG_TEXT=1, pour relire les correspondances pendant l'essai).
 
 Routes (``X-Api-Key`` S2S) :
-  POST   /exercises/resolve   {text, register}  → {eligible, reason, id, matched, score, created}
+  POST   /exercises/resolve   {text, register}  → {id, matched, score, created, questions}
   POST   /exercises/events    {event, id, ...}  → journal (« aurait servi »…)
   DELETE /exercises/{id}                        → oublie un exercice (sa correction n'est plus réutilisée)
   GET    /exercises-stats                       → {entries, ...}
 """
-from __future__ import annotations
-
+# Pas de « from __future__ import annotations » : FastAPI doit lire les
+# annotations des routes définies dans build_exercise_match_router.
 import hashlib
 import json
 import os
