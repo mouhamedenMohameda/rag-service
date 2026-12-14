@@ -44,7 +44,9 @@ $$z_G = \dfrac{3 \times 0 - 4(1 + i) + (-2i) + 2(3 - i)}{2} = \dfrac{-4 - 4i - 2
 
 *Vérification.* Pour le système $\{(O, 5) ; (B, -5) ; (G, 2)\}$, la somme des coefficients vaut $5 - 5 + 2 = 2$, et
 
-$$\dfrac{5 \times 0 - 5(-2i) + 2(1 - 4i)}{2} = \dfrac{10i + 2 - 8i}{2} = \dfrac{2 + 2i}{2} = 1 + i = z_A \text{ ✓}.$$
+$$\dfrac{5 \times 0 - 5(-2i) + 2(1 - 4i)}{2} = \dfrac{10i + 2 - 8i}{2} = \dfrac{2 + 2i}{2} = 1 + i = z_A.$$
+
+On retrouve bien le point $A$.
 
 Conclusion : $z_G = 1 - 4i$, et $A$ est bien le barycentre de $\{(O, 5) ; (B, -5) ; (G, 2)\}$.
 
