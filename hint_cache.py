@@ -9,7 +9,8 @@ Stockage : un fichier JSON par clé dans ``<dossier des données>/hint_cache/``
 réponse IA, le modèle et la date.
 
 Routes (``X-Api-Key`` S2S) :
-  GET  /cache/hints/{key}   → 200 {content, model, created_at, hits} | 404
+  GET  /cache/hints/{key}   → 200 {content, model, usage_total, created_at, hits} | 404
+                            (?peek=1 : lecture sans compter de réutilisation)
   PUT  /cache/hints/{key}   body {content, model, usage_total} → 200
   GET  /cache/hints-stats   → {entries, hits}
 """
@@ -41,7 +42,7 @@ class HintCacheStore:
     def _file(self, key: str) -> Path:
         return self.root / key[:2] / f"{key}.json"
 
-    def get(self, key: str) -> Optional[dict]:
+    def get(self, key: str, count: bool = True) -> Optional[dict]:
         f = self._file(key)
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
@@ -50,6 +51,8 @@ class HintCacheStore:
         created = data.get("created_ts", 0)
         if not data.get("content") or time.time() - created > TTL_SECONDS:
             return None
+        if not count:
+            return data
         # Compteur de réutilisations (best-effort, sert aux stats).
         with self._lock:
             data["hits"] = int(data.get("hits", 0)) + 1
@@ -114,12 +117,14 @@ def build_hint_cache_router(store: HintCacheStore, api_key: str) -> APIRouter:
             raise HTTPException(status_code=400, detail="Clé de cache invalide")
 
     @router.get("/cache/hints/{key}")
-    def get_hint(key: str) -> dict:
+    def get_hint(key: str, peek: bool = False) -> dict:
         check(key)
-        data = store.get(key)
+        data = store.get(key, count=not peek)
         if data is None:
             raise HTTPException(status_code=404, detail="absent")
-        return {k: data[k] for k in ("content", "model", "created_at", "hits")}
+        out = {k: data[k] for k in ("content", "model", "created_at", "hits")}
+        out["usage_total"] = int(data.get("usage_total", 0) or 0)
+        return out
 
     @router.put("/cache/hints/{key}")
     def put_hint(key: str, body: HintCachePut) -> dict:
