@@ -41,7 +41,7 @@ $$\lim_{x \to 0^+} f(x) = -\infty.$$
 
 En $+\infty$ : la forme est indéterminée ($\frac{\infty}{\infty}$). On factorise le dénominateur par $x^3$ :
 $$f(x) = \dfrac{\ln x}{x^3} \times \dfrac{1}{1 + \frac{1}{x^3}}.$$
-Par croissances comparées, $\dfrac{\ln x}{x^3} \to 0$, et $\dfrac{1}{1 + \frac{1}{x^3}} \to 1$. Donc $f(x) \to 0$.
+Par croissances comparées, $\dfrac{\ln x}{x^3} \to 0$, et $\dfrac{1}{1 + \frac{1}{x^3}} \to 1$. Donc $\dfrac{\ln x}{x^3}\cdot\dfrac{1}{1 + \frac{1}{x^3}} \to 0$.
 
 Conclusion : $\displaystyle\lim_{x \to 0^+} f(x) = -\infty$ et $\displaystyle\lim_{x \to +\infty} f(x) = 0$.
 
