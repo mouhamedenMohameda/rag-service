@@ -31,6 +31,8 @@ Routes catalogue (S2S, appelées par Next.js pour les élèves) :
   - GET  /catalog/chapter                     vue élève d'un chapitre publié
   - POST /catalog/search                     question écrite → exercices cités (V1)
   - POST /catalog/analyze                     texte d'une photo → exercice du bac
+  - GET  /catalog/annales                     parcourir : années d'une série (maths)
+  - GET  /catalog/annales?annee=2019          exercices d'une année, par session
                                               reconnu, chapitre, notions, annales
 """
 from __future__ import annotations
@@ -52,6 +54,7 @@ from typing import Any, Optional
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from pydantic import BaseModel, Field
 
+import catalog_browse
 import catalog_search
 import chapter_lexicon
 import exercise_match
@@ -751,6 +754,30 @@ def build_chapters_routers(
                 for n in allowed if n not in detected
             ],
         }
+
+    @catalog.get("/annales", dependencies=[Depends(require_key)])
+    def browse_annales(
+        filiere: str = Query(...),
+        annee: Optional[int] = Query(None),
+    ) -> dict[str, Any]:
+        """Parcourir les annales de maths d'une série (sans IA, gratuit).
+
+        Sans ``annee`` : les années et le nombre d'exercices par session.
+        Avec ``annee`` : les exercices, avec énoncé et correction pour ceux qui
+        sont validés dans un chapitre publié (les autres : ``available: false``)."""
+        f = filiere.strip().upper()
+        if f not in FILIERES:
+            raise HTTPException(400, "filiere invalide.")
+        pubs = publications.load()
+
+        def is_published(fil: str, m: str, c: str) -> bool:
+            p = pubs.get(chapter_key(fil, m, c))
+            return bool(p and p.get("status") == "published")
+
+        data = json_bac_store.load()
+        if annee is None:
+            return catalog_browse.index(data, f, chapters_of=_chapters_of, is_published=is_published)
+        return catalog_browse.year(data, f, annee, chapters_of=_chapters_of, is_published=is_published)
 
     @catalog.post("/search", dependencies=[Depends(require_key)])
     def student_search(body: SearchBody) -> dict[str, Any]:
