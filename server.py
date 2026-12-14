@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field
 from admin_api import AdminStore, build_admin_router
 from admin_courses import CoursesStore, build_courses_router
 from hint_cache import HintCacheStore, build_hint_cache_router
+from exercise_match import ExerciseIndexStore, build_exercise_match_router
 from admin_chapters import PublicationsStore, RegistryStore, build_chapters_routers
 from catalog_search import SearchLog
 from common import SUBJECTS, get_env
@@ -141,6 +142,8 @@ async def lifespan(_app: FastAPI):
     registry_store = RegistryStore(
         path=json_path.parent / "notions_registry.json", backup_dir=backup_dir,
     )
+    # Empreintes d'exercices (réutilisation des corrections, vérification des annales)
+    exercise_index = ExerciseIndexStore(json_path.parent / "exercise_index")
     chapters_admin, catalog_router = build_chapters_routers(
         json_bac_store=store,
         courses_store=courses_store,
@@ -148,6 +151,7 @@ async def lifespan(_app: FastAPI):
         registry_store=registry_store,
         api_key=state.api_key,
         search_log=SearchLog(json_path.parent / "search_log.jsonl"),
+        match_store=exercise_index,
     )
     _app.include_router(chapters_admin)
     _app.include_router(catalog_router)
@@ -157,6 +161,8 @@ async def lifespan(_app: FastAPI):
     hint_cache_dir = json_path.parent / "hint_cache"
     _app.include_router(build_hint_cache_router(HintCacheStore(hint_cache_dir), api_key=state.api_key))
     log.info("Cache des indices monté sur /cache/hints (dossier : %s)", hint_cache_dir)
+    _app.include_router(build_exercise_match_router(exercise_index, api_key=state.api_key))
+    log.info("Empreintes d'exercices montées sur /exercises (dossier : %s)", exercise_index.root)
     yield
 
 

@@ -39,6 +39,7 @@ from figures import with_figures
 
 import json
 import logging
+import os
 import re
 import shutil
 import threading
@@ -53,6 +54,7 @@ from pydantic import BaseModel, Field
 
 import catalog_search
 import chapter_lexicon
+import exercise_match
 import scan_match
 
 log = logging.getLogger("rag-admin-chapters")
@@ -263,6 +265,9 @@ class ChapterPublish(ChapterRef):
 class AnalyzeBody(BaseModel):
     filiere: str
     text: str = Field(min_length=10, max_length=20000)
+    # Énoncé seul (sans la copie de l'élève) : sert à la vérification stricte
+    # « c'est bien cet exercice » avant de servir un corrigé d'annale.
+    statement: Optional[str] = Field(default=None, max_length=20000)
 
 
 class SearchBody(BaseModel):
@@ -377,6 +382,20 @@ def build_student_view(
 # ─── Routers ────────────────────────────────────────────────────────────────
 
 
+_annale_fp_cache: dict[tuple[str, int], dict] = {}
+
+
+def _strict_verdict(text: str, e: dict) -> dict:
+    enonce = e.get("ennonce_complet") or ""
+    k = (str(e.get("id")), hash(enonce))
+    fp = _annale_fp_cache.get(k)
+    if fp is None:
+        if len(_annale_fp_cache) > 5000:
+            _annale_fp_cache.clear()
+        fp = _annale_fp_cache[k] = exercise_match.fingerprint(enonce)
+    return exercise_match.compare(exercise_match.fingerprint(text), fp)
+
+
 def build_chapters_routers(
     json_bac_store,  # AdminStore
     courses_store,  # CoursesStore
@@ -384,6 +403,7 @@ def build_chapters_routers(
     registry_store: RegistryStore,
     api_key: str,
     search_log: Optional["catalog_search.SearchLog"] = None,
+    match_store: Optional["exercise_match.ExerciseIndexStore"] = None,
 ) -> tuple[APIRouter, APIRouter]:
     admin = APIRouter(prefix="/admin/chapters", tags=["admin-chapters"])
     catalog = APIRouter(prefix="/catalog", tags=["catalog"])
@@ -660,6 +680,21 @@ def build_chapters_routers(
             # autre chapitre (hyperbole ≠ exercice de complexes), ce n'est pas cet exercice.
             lex = chapter_lexicon.best_math_chapter(body.text)
             if lex and lex[0][0] and lex[0][1] >= 0.6 and lex[0][0] not in _chapters_of(match[1]):
+                match = None
+        if match:
+            # Vérification stricte (mêmes formules, mêmes questions, texte ≥ 85 %) :
+            # la ressemblance TF-IDF seule prend des exercices voisins pour celui-ci.
+            # ANNALES_STRICT_MATCH=log (défaut) : on note seulement le verdict ;
+            # =on : un exercice qui échoue n'est plus reconnu.
+            strict = _strict_verdict(body.statement or body.text, match[1])
+            mode = os.environ.get("ANNALES_STRICT_MATCH", "log").strip().lower()
+            if match_store is not None:
+                match_store.log({
+                    "event": "annale", "decision": "ok" if strict["ok"] else "refus",
+                    "mode": mode, "annale": match[1].get("id"), "tfidf": round(match[0], 3),
+                    "score": strict["score"], "why": strict["why"],
+                }, body.statement or body.text)
+            if mode == "on" and not strict["ok"]:
                 match = None
         exercise = None
         if match:
