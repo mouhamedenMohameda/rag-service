@@ -106,3 +106,22 @@ journalctl -u debloquemoi -n 30 --no-pager
 - `systemctl restart rag-service` (recharge le compte de chunks)
 
 Pour repartir de zéro : `python ingest.py --reset`.
+
+## 6. Reconnaissance « même exercice » (réutilisation des corrections)
+
+Empreintes stockées dans `<dossier de json_bac.json>/exercise_index/` (aucun texte d'élève, seulement des hachés) ; journal des décisions dans `exercise_index/match_log.jsonl`.
+
+Variables d'environnement (`.env`) :
+- `ANNALES_STRICT_MATCH=log` (défaut) : la vérification stricte des annales note seulement son verdict. `on` : une photo qui n'a pas les mêmes formules, les mêmes questions et un texte à 85 % n'est plus reconnue comme l'annale.
+- `MATCH_LOG_TEXT=1` (facultatif, pendant l'essai seulement) : écrit aussi l'énoncé dans le journal pour pouvoir relire les correspondances. À retirer et à effacer après l'essai.
+
+Bilan pendant l'essai :
+```bash
+curl -s -H "X-Api-Key: $RAG_S2S_KEY" http://127.0.0.1:8001/exercises-stats
+```
+`resolve:match` = exercices reconnus ; `would_serve` = corrections qui auraient été réutilisées ; `annale:refus` = annales que la vérification stricte refuserait.
+
+Oublier un exercice (sa correction ne sera plus réutilisée) :
+```bash
+curl -s -X DELETE -H "X-Api-Key: $RAG_S2S_KEY" http://127.0.0.1:8001/exercises/<id>
+```
