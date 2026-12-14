@@ -15,3 +15,27 @@ jobs:
           python-version: "3.11"
       - name: Byte-compile (attrape les erreurs de syntaxe)
         run: python -m compileall -q .
+
+  contenu:
+    # Contrôle des annales (content_check.py : KaTeX, orthographe, numérotation,
+    # calculs sympy) et tests unitaires, à chaque modification.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dépendances
+        run: |
+          pip install -r requirements.txt pytest
+          npm install --no-save --prefix "$RUNNER_TEMP/katex" katex@0.16.11
+      - name: Contrôle des annales (bloque s'il reste une ERREUR)
+        run: python scripts/check_content.py --all --quiet
+        env:
+          KATEX_JS: ${{ runner.temp }}/katex/node_modules/katex/dist/katex.js
+      - name: Tests
+        run: python -m pytest -q tests

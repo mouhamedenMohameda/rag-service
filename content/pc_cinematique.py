@@ -773,7 +773,7 @@ _add("bac-d-2020-sc-pc-ex4", r"""
 
 Pour étudier le passage d'une comète au voisinage de notre planète, un satellite est mis en orbite autour de la Terre.
 
-Données : $G = 6{,}67 \times 10^{-11}\ \text{N·m}^2\text{·kg}^{-2}$ ; masse de la Terre $M = 6 \times 10^{24}\ \text{kg}$ ; rayon de la Terre $R = 6400\ \text{km}$.
+Données : $G = 6{,}67 \times 10^{-11}\ \text{N}\cdot\text{m}^2\cdot\text{kg}^{-2}$ ; masse de la Terre $M = 6 \times 10^{24}\ \text{kg}$ ; rayon de la Terre $R = 6400\ \text{km}$.
 
 **1. Étude du mouvement circulaire du satellite dans le référentiel géocentrique.**
 
