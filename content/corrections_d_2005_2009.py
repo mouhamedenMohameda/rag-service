@@ -1056,7 +1056,7 @@ $$F(x) = \frac{x^3}{3} - \frac{x^2}{4} + x + \left(\frac{x^2}{2} - 3x\right)\ln 
 
 Quand $n \to +\infty$ : $\dfrac{\ln n}{n} \to 0$ et $\dfrac{\ln n}{n^2} \to 0$, donc $F\left(\dfrac{1}{n}\right) \to 0$ et $\lim A_n = F(\alpha) \approx 1{,}43$.
 
-**d)** $F(\alpha)$ est l'aire, en unités d'aire, du domaine non borné limité par $(C)$, l'axe des abscisses, l'axe des ordonnées et la droite $x = \alpha$ (soit environ $4 \times 1{,}43 \approx 5{,}73$ cm²).
+**d)** $F(\alpha)$ est l'aire, en unités d'aire, du domaine non borné limité par $(C)$, l'axe des abscisses, l'axe des ordonnées et la droite $x = \alpha$ (soit environ $4 \times 1{,}432 \approx 5{,}73$ cm²).
 """)
 
 
@@ -1073,7 +1073,7 @@ _add("bac-d-2009-sc-math-ex1", r"""
 
 **3)** $|3 + 4i| = \sqrt{9 + 16} = 5$. **Réponse C.**
 
-**4)** $\Delta = 4 - 16 = -12 = (2i\sqrt{3})^2$, d'où $z = -1 \pm i\sqrt{3}$. **Réponse A.**
+**4)** $\Delta = 4 - 16 = -12 = (2i\sqrt{3})^2$, d'où $z_1 = -1 - i\sqrt{3}$ et $z_2 = -1 + i\sqrt{3}$. **Réponse A.**
 
 **5)** $|z - (1 - i)| = |z - (1 + i)| \iff MB = MA$ : médiatrice de $[AB]$. **Réponse C.**
 

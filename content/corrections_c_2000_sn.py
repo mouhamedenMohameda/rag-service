@@ -28,8 +28,8 @@ $$f(z) = (z + 1)\,Q(z) \quad\text{avec}\quad Q(z) = z^3 + 3z^2 + 3z + 3 - 2i.$$
 On remarque que $Q(z) = (z + 1)^3 + 2 - 2i$. Les solutions de $Q(z) = 0$ vérifient $(z + 1)^3 = -2 + 2i = 2\sqrt{2}\,e^{i\frac{3\pi}{4}}$, donc $z + 1 = \sqrt{2}\,e^{i\left(\frac{\pi}{4} + \frac{2k\pi}{3}\right)}$ avec $k \in \{0;1;2\}$ :
 
 - $k = 0$ : $z + 1 = \sqrt{2}\,e^{i\frac{\pi}{4}} = 1 + i$, d'où $z_1 = i$ (on retrouve la racine du début) ;
-- $k = 1$ : $z + 1 = \sqrt{2}\,e^{i\frac{11\pi}{12}}$, d'où $z_2 = -\dfrac{3 + \sqrt{3}}{2} + i\,\dfrac{\sqrt{3} - 1}{2}$ ;
-- $k = 2$ : $z + 1 = \sqrt{2}\,e^{-i\frac{5\pi}{12}}$, d'où $z_3 = \dfrac{\sqrt{3} - 3}{2} - i\,\dfrac{\sqrt{3} + 1}{2}$.
+- $k = 1$ : $z + 1 = \sqrt{2}\,e^{i\frac{11\pi}{12}}$, d'où $z_2 = -\dfrac{3 + \sqrt{3}}{2} + i\dfrac{\sqrt{3} - 1}{2}$ ;
+- $k = 2$ : $z + 1 = \sqrt{2}\,e^{-i\frac{5\pi}{12}}$, d'où $z_3 = \dfrac{\sqrt{3} - 3}{2} - i\dfrac{\sqrt{3} + 1}{2}$.
 
 (On a utilisé $\cos\frac{11\pi}{12} = -\frac{\sqrt{6} + \sqrt{2}}{4}$ et $\sin\frac{11\pi}{12} = \frac{\sqrt{6} - \sqrt{2}}{4}$.)
 
