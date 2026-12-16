@@ -70,6 +70,11 @@ PYEOF
 # C 2020 complémentaire : 4 exercices seulement (le sujet n'a pas d'exercice 5).
 "$PY" scripts/seed_skeletons.py --from-year 2020 --to-year 2020 --exos 4 --only filiere=C,matiere=math >/dev/null 2>&1 \
   && echo "  squelettes C 2020 : ok" || echo "  (squelettes C 2020 : échec)"
+# Annales anciennes : D 2005-2009 (3 ou 4 exercices selon l'année) et C 2000.
+"$PY" scripts/seed_skeletons.py --from-year 2005 --to-year 2009 --only filiere=D,matiere=math >/dev/null 2>&1 \
+  && echo "  squelettes D 2005-2009 : ok" || echo "  (squelettes D 2005-2009 : échec)"
+"$PY" scripts/seed_skeletons.py --from-year 2000 --to-year 2000 --only filiere=C,matiere=math >/dev/null 2>&1 \
+  && echo "  squelettes C 2000 : ok" || echo "  (squelettes C 2000 : échec)"
 
 for m in "${ENO[@]}"; do
   out=$("$PY" scripts/load_enonces.py "$m" --apply 2>&1); rc=$?
