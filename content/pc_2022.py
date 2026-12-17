@@ -364,9 +364,10 @@ $y_M = 2 \times 3 \times 10^{-2}\cos(3\pi)\cos(100\pi t + \pi - 4\pi) = -6 \time
 
 **4.2.** Amplitude maximale : $\left|\cos\dfrac{\pi(d_2 - d_1)}{\lambda}\right| = 1 \Leftrightarrow d_2 - d_1 = k\lambda$, $k$ entier.
 Entre $O_1$ et $O_2$ : $-O_1O_2 < d_2 - d_1 < O_1O_2 \Leftrightarrow -3 < k < 3$, soit $k \in \{-2\ ;\ -1\ ;\ 0\ ;\ 1\ ;\ 2\}$ : il y a **5 franges** d'amplitude maximale (la médiatrice $k = 0$ et deux de chaque côté).
+Si l'on compte aussi les sources $O_1$ et $O_2$ (cas $k = \pm 3$, inégalités larges), le segment $[O_1O_2]$ compte 7 points vibrant avec l'amplitude maximale.
 """, [OND], chapitre=OSC,
      note="3.1 et 3.2 : le corrigé officiel ne traite pas ces questions. "
-          "4.2 : le corrigé officiel prend les inégalités larges et compte 7 points (k = -3 à 3) ; les valeurs k = ±3 correspondent aux sources O1 et O2 elles-mêmes, qui ne sont pas des franges entre O1 et O2 : on retient 5 franges.")
+          "4.2 : le corrigé officiel prend les inégalités larges et compte 7 points (k = -3 à 3) ; les valeurs k = ±3 correspondent aux sources O1 et O2 elles-mêmes, qui ne sont pas des franges entre O1 et O2 : on retient 5 franges et on signale les 7 points.")
 
 _add("bac-c-2022-sn-pc-ex4", r"""
 **Exercice 4 (4,5 points)**
@@ -479,6 +480,181 @@ $C = \dfrac{1}{L\omega^2} = \dfrac{1}{(R + r)\,\omega\tan\varphi} = \dfrac{1}{52
           "Le corrigé officiel arrondit Z à 75 Ω et L à 0,082 H, d'où I = 1,33 A et C = 2,8.10^-5 F ; sans ces arrondis, Z ≈ 74,2 Ω, L ≈ 0,080 H, I ≈ 1,35 A et C ≈ 2,9.10^-5 F.")
 
 
+
+# ═══════════════════════════ D 2022 — session normale ══════════════════════════
+# Exercice 3 : même texte que l'exercice 3 de C 2022 (session normale), avec
+# d'autres points ; la correction est la même.
+
+_add("bac-d-2022-sn-pc-ex1", r"""
+**Exercice 1 (5 points)**
+
+En présence d'ions $H_3O^+$, on mélange dans un ballon la quantité $n_0 = 0{,}5\ \text{mol}$ d'acide propanoïque $CH_3-CH_2-COOH$ avec la même quantité $n_0 = 0{,}5\ \text{mol}$ de propan-2-ol $CH_3-CH(OH)-CH_3$, puis on chauffe le mélange réactionnel pendant une certaine durée.
+
+**1.** Quel est le nom de la réaction qui se produit entre l'acide propanoïque et le propan-2-ol ? Citer deux caractéristiques de cette réaction. (0,75 pt)
+
+**2.** Écrire, à l'aide des formules semi-développées, l'équation-bilan de la réaction et donner le nom du produit organique $E$ obtenu. (1 pt)
+
+**3.** La figure donne la représentation graphique de la quantité $n_E$ d'ester formé en fonction du temps.
+*D'après la figure :* $n_E$ en mol, $t$ en h ; la courbe part de l'origine et atteint un palier à $n_E = 0{,}3\ \text{mol}$ ; la tangente à la courbe à $t = 3{,}5\ \text{h}$ passe par les points $(0\ ;\ 0{,}175\ \text{mol})$ et $(6{,}5\ \text{h}\ ;\ 0{,}35\ \text{mol})$.
+
+**3.1.** Indiquer la composition du mélange réactionnel à l'état d'équilibre et calculer la constante d'équilibre $K$. (1,25 pt)
+
+**3.2.** Calculer le rendement de cette réaction. Conclure. (0,5 pt)
+
+**3.3.** Donner le nom et la formule semi-développée d'un autre composé organique dont la réaction totale avec le propan-2-ol donne le même composé $E$. (0,5 pt)
+
+**3.4.** Calculer la vitesse de la réaction à l'instant $t = 3{,}5\ \text{h}$. (0,5 pt)
+
+**3.5.** Quel est le rôle des ions $H_3O^+$ dans cette réaction ? Quel nom donne-t-on aux composés qui jouent le même rôle ? (0,5 pt)
+""", r"""
+**1.** La réaction entre un acide carboxylique et un alcool est une **estérification**. Elle est **lente**, **limitée** (elle conduit à un équilibre) et **athermique**.
+
+**2.**
+$$CH_3-CH_2-COOH + CH_3-CH(OH)-CH_3 \rightleftharpoons CH_3-CH_2-COO-CH(CH_3)-CH_3 + H_2O$$
+$E$ est le propanoate de 1-méthyléthyle (propanoate d'isopropyle).
+
+**3.1.** Au palier, $n_E = x_{eq} = 0{,}3\ \text{mol}$. Composition à l'équilibre :
+$n(E) = n(H_2O) = 0{,}3\ \text{mol}$ ; $n(\text{acide}) = n(\text{alcool}) = 0{,}5 - 0{,}3 = 0{,}2\ \text{mol}$.
+$$K = \frac{n(E)\,n(H_2O)}{n(\text{acide})\,n(\text{alcool})} = \frac{0{,}3^2}{0{,}2^2} = 2{,}25$$
+
+**3.2.** $\eta = \dfrac{n(E)_{eq}}{n_0} = \dfrac{0{,}3}{0{,}5} = 0{,}6 = 60\ \%$. Le rendement est inférieur à 100 % : la réaction est limitée (60 % est la valeur habituelle pour un alcool secondaire avec un mélange équimolaire).
+
+**3.3.** On remplace l'acide par un dérivé plus réactif, le chlorure de propanoyle $CH_3-CH_2-COCl$ :
+$$CH_3-CH_2-COCl + CH_3-CH(OH)-CH_3 \rightarrow CH_3-CH_2-COO-CH(CH_3)-CH_3 + HCl$$
+Cette réaction est rapide et totale. (L'anhydride propanoïque $(CH_3-CH_2-CO)_2O$ convient aussi.)
+
+**3.4.** La vitesse de la réaction est le coefficient directeur de la tangente à $t = 3{,}5\ \text{h}$ :
+$v = \dfrac{dn_E}{dt} = \dfrac{0{,}35 - 0{,}175}{6{,}5 - 0} \approx 2{,}7 \times 10^{-2}\ \text{mol/h}$.
+
+**3.5.** Les ions $H_3O^+$ accélèrent la réaction sans être consommés et sans modifier l'état d'équilibre : ce sont des **catalyseurs**. Les composés qui jouent ce rôle sont appelés des catalyseurs.
+""", [CIN], chapitre=ORG)
+
+_add("bac-d-2022-sn-pc-ex2", r"""
+**Exercice 2 (4 points)**
+
+L'ammoniac $NH_3$ est un gaz soluble dans l'eau qui donne une solution basique. Les solutions commerciales d'ammoniac très concentrées sont utilisées dans les produits de nettoyage après dilution.
+Cet exercice vise à étudier certaines caractéristiques de l'ammoniac et de l'hydroxylamine $NH_2OH$ dissous dans l'eau et à déterminer la concentration de l'ammoniac dans un produit commercial à l'aide de son dosage par une solution d'acide chlorhydrique de concentration connue.
+*Données : $\rho_{eau} = 1000\ \text{g/L}$ ; $H$ : 1 g/mol ; $Cl$ : 35,5 g/mol.*
+
+**1.** Préparation de la solution d'acide chlorhydrique.
+On prépare une solution $S_A$ d'acide chlorhydrique de concentration $C_A = 0{,}015\ \text{mol/L}$ en diluant une solution commerciale de cet acide de concentration $C_0$, de densité $d = 1{,}15$ et de pourcentage massique $37\ \%$. Montrer que $C_0 \approx 11{,}66\ \text{mol/L}$. (0,5 pt)
+
+**2.** Étude de quelques propriétés d'une base dissoute dans l'eau.
+
+**2.1.** On considère une solution de base $B$ faible de concentration $C$. On représente le taux d'avancement par $\tau$ et la constante d'acidité du couple $BH^+/B$ par $K_A$. En utilisant le tableau d'avancement, montrer que $\tau = \dfrac{[OH^-]}{C}$ et que $K_A = \dfrac{K_e(1 - \tau)}{C\,\tau^2}$. (1 pt)
+
+**2.2.** On mesure le $pH_1$ d'une solution $S_1$ d'ammoniac $NH_3$ et le $pH_2$ d'une solution $S_2$ d'hydroxylamine $NH_2OH$ de mêmes concentrations $C = 10^{-2}\ \text{mol/L}$ et on trouve $pH_1 = 10{,}6$ et $pH_2 = 9$. Calculer les valeurs $\tau_1$ et $\tau_2$ du taux d'avancement respectivement de la dissolution de $NH_3$ et de $NH_2OH$ dans l'eau. (0,5 pt)
+
+**2.3.** Calculer les valeurs des constantes $pK_{A1}$ et $pK_{A2}$ des couples $NH_4^+/NH_3$ et $NH_3OH^+/NH_2OH$. On donne $K_e = 10^{-14}$. (1 pt)
+
+**3.** Dosage de la solution diluée d'ammoniac.
+À partir d'une solution commerciale $S_B$ d'ammoniac de concentration $C_B$, on prépare par dilution une solution $S$ de concentration $C' = \dfrac{C_B}{1000}$. Pour déterminer la concentration $C_B$, on réalise un dosage pH-métrique d'un volume $V = 20\ \text{mL}$ de la solution $S$ par la solution $S_A$ d'acide chlorhydrique de concentration $C_A = 0{,}015\ \text{mol/L}$.
+
+**3.1.** Écrire l'équation de la réaction du dosage. (0,5 pt)
+
+**3.2.** Sachant que le volume versé à l'équivalence est $V_{AE} = 14{,}2\ \text{mL}$, calculer la valeur de $C'$ puis $C_B$. (0,5 pt)
+""", r"""
+**1.** Un litre de solution commerciale a une masse $m = d\,\rho_{eau} \times 1\ \text{L} = 1150\ \text{g}$, dont $37\ \%$ de $HCl$ ($M = 36{,}5\ \text{g/mol}$) :
+$$C_0 = \frac{d\,\rho_{eau}\,P}{M} = \frac{1{,}15 \times 1000 \times 0{,}37}{36{,}5} \approx 11{,}66\ \text{mol/L}$$
+
+**2.1.** $B + H_2O \rightleftharpoons BH^+ + OH^-$. Pour un volume $V$ : $n_0(B) = CV$, $x_{max} = CV$ et $x_f = n(OH^-) = [OH^-]\,V$ (on néglige les ions $OH^-$ dus à l'eau).
+
+| État | Avancement | $B$ | $H_2O$ | $BH^+$ | $OH^-$ |
+|---|---|---|---|---|---|
+| Initial | $0$ | $CV$ | excès | $0$ | $0$ |
+| Final | $x_f$ | $CV - x_f$ | excès | $x_f$ | $x_f$ |
+
+$\tau = \dfrac{x_f}{x_{max}} = \dfrac{[OH^-]\,V}{CV} = \dfrac{[OH^-]}{C}$.
+Alors $[BH^+] = [OH^-] = C\tau$, $[B] = C(1 - \tau)$ et $[H_3O^+] = \dfrac{K_e}{[OH^-]} = \dfrac{K_e}{C\tau}$, d'où
+$$K_A = \frac{[B][H_3O^+]}{[BH^+]} = \frac{C(1 - \tau)}{C\tau} \times \frac{K_e}{C\tau} = \frac{K_e(1 - \tau)}{C\,\tau^2}$$
+
+**2.2.** $[OH^-] = 10^{pH - 14}$.
+$\tau_1 = \dfrac{10^{10{,}6 - 14}}{10^{-2}} = 10^{-1{,}4} \approx 3{,}98 \times 10^{-2}$ (soit environ 4 %) ;
+$\tau_2 = \dfrac{10^{9 - 14}}{10^{-2}} = 10^{-3}$ (soit 0,1 %).
+
+**2.3.** $K_{A1} = \dfrac{10^{-14}(1 - 0{,}0398)}{10^{-2} \times 0{,}0398^2} \approx 6{,}1 \times 10^{-10}$, d'où $pK_{A1} \approx 9{,}2$.
+$K_{A2} = \dfrac{10^{-14}(1 - 10^{-3})}{10^{-2} \times 10^{-6}} \approx 1{,}0 \times 10^{-6}$, d'où $pK_{A2} \approx 6{,}0$.
+L'ammoniac ($\tau$ plus grand, $pK_A$ plus grand) est une base plus forte que l'hydroxylamine.
+
+**3.1.** $NH_3 + H_3O^+ \rightarrow NH_4^+ + H_2O$
+
+**3.2.** À l'équivalence : $C_AV_{AE} = C'V \Rightarrow C' = \dfrac{C_AV_{AE}}{V} = \dfrac{0{,}015 \times 14{,}2}{20} = 1{,}065 \times 10^{-2}\ \text{mol/L}$.
+$C_B = 1000\,C' = 10{,}65\ \text{mol/L}$, soit environ $10{,}7\ \text{mol/L}$.
+""", [], chapitre=AB,
+     note="3.2 : le corrigé officiel arrondit C' à 0,01 mol/L et donne C_B = 10 mol/L ; le calcul donne C' = 1,065.10^-2 mol/L et C_B = 10,65 mol/L.")
+
+_add("bac-d-2022-sn-pc-ex4", r"""
+**Exercice 4 (5 points)**
+
+Des ions chargés positivement de masse $m$ sont émis sans vitesse au trou $F_1$ par une source $S$. On applique dans l'espace situé entre deux plaques $P_1$ et $P_2$ parallèles distantes de $d$ une tension constante $U = V_{P_1} - V_{P_2}$ telle que $|U| = 10^3\ \text{V}$.
+*D'après la figure :* les ions traversent $P_1$ en $F_1$ et $P_2$ en $F_2$, puis l'espace entre $P_2$ et $P_3$ où règnent un champ électrique $\vec{E}_1$ (vers le haut) et un champ magnétique $\vec{B}_1$ (sortant), et sortent en $F_3$ ; au-delà de $F_3$, dans un champ magnétique $\vec{B}$, les ions $X_1$ et $X_3$ décrivent des demi-cercles vers le haut, les ions $X_2$ et $Ca^{2+}$ des demi-cercles vers le bas.
+
+**1.** Déterminer le signe de la tension $U$ pour que les ions atteignent la plaque $P_2$ avec une vitesse $V$. (0,5 pt)
+
+**2.** Trouver l'expression de la vitesse $V$ au point $F_2$ en fonction de $m$, $q$ et $U$. (0,75 pt)
+
+**3.** La source $S$ émet deux sortes d'ions $^{200}Hg^{2+}$ et $^{202}Hg^{2+}$. Calculer les vitesses d'arrivée de ces deux ions au point $F_2$.
+*On donne : $e = 1{,}6 \times 10^{-19}\ \text{C}$ ; masse du nucléon $m_N = m_p = 1{,}67 \times 10^{-27}\ \text{kg}$.* (1 pt)
+
+**4.** Après la traversée du trou $F_2$, les ions pénètrent dans l'espace délimité par les plaques $P_2$ et $P_3$ où règnent un champ électrique $\vec{E}_1$ et un champ magnétique $\vec{B}_1$.
+Montrer que seuls les ions dont la vitesse vérifie la relation $V = \dfrac{E_1}{B_1}$ atteignent le trou $F_3$. Est-ce que les valeurs des vitesses calculées à la question 3 vérifient cette relation ? On prendra $E_1 = 6 \times 10^{4}\ \text{V/m}$ et $B_1 = 1\ \text{T}$. (0,5 pt)
+
+**5.** La source $S$ émet à présent des ions $X_1$, $X_2$ et $X_3$ de masses respectives $m_1$, $m_2$ et $m_3$ et de même charge $q$ telle que $|q| = e$. Ces ions arrivent au trou $F_3$ avec la vitesse $V = \dfrac{E_1}{B_1}$ et sont déviés après $F_3$, comme l'indique la figure, par un autre champ magnétique $\vec{B}$ de même valeur que $\vec{B}_1$.
+
+**5.1.** Sachant que $\vec{B}$ fait dévier les ions $Ca^{2+}$ comme l'indique la figure, déterminer le sens de $\vec{B}$ et en déduire le signe de la charge de chacun des ions $X_1$, $X_2$ et $X_3$. (0,5 pt)
+
+**5.2.** Calculer les masses $m_1$, $m_2$ et $m_3$ sachant que les rayons des trajectoires circulaires sont $r_1 = 2{,}2\ \text{cm}$, $r_2 = 1{,}44\ \text{cm}$ et $r_3 = 1{,}2\ \text{cm}$. (1 pt)
+
+**5.3.** Identifier les ions $X_1$, $X_2$ et $X_3$ en utilisant le tableau : $^{19}F^-$ ; $^{35}Cl^-$ ; $^{23}Na^+$ ; $^{39}K^+$. (0,75 pt)
+""", r"""
+**1.** Les ions sont positifs : pour être accélérés de $P_1$ vers $P_2$, la force électrique $\vec{F} = q\vec{E}$ doit être dirigée de $P_1$ vers $P_2$, donc $\vec{E}$ aussi ; le champ va vers les potentiels décroissants : $V_{P_1} > V_{P_2}$, soit $U > 0$ ($U = 10^3\ \text{V}$).
+
+**2.** Théorème de l'énergie cinétique entre $F_1$ (vitesse nulle) et $F_2$ : $\dfrac{1}{2}mV^2 - 0 = qU$, d'où
+$$V = \sqrt{\frac{2qU}{m}}$$
+
+**3.** $q = 2e = 3{,}2 \times 10^{-19}\ \text{C}$.
+- $^{200}Hg^{2+}$ : $m = 200 \times 1{,}67 \times 10^{-27}\ \text{kg}$, $V = \sqrt{\dfrac{2 \times 3{,}2 \times 10^{-19} \times 10^3}{200 \times 1{,}67 \times 10^{-27}}} \approx 4{,}38 \times 10^{4}\ \text{m/s}$ ;
+- $^{202}Hg^{2+}$ : $m' = 202 \times 1{,}67 \times 10^{-27}\ \text{kg}$, $V' = \sqrt{\dfrac{2 \times 3{,}2 \times 10^{-19} \times 10^3}{202 \times 1{,}67 \times 10^{-27}}} \approx 4{,}36 \times 10^{4}\ \text{m/s}$.
+
+**4.** Entre $P_2$ et $P_3$, l'ion subit la force électrique $\vec{F}_e = q\vec{E}_1$ et la force magnétique $\vec{F}_m = q\vec{V} \wedge \vec{B}_1$, de même direction et de sens opposés (poids négligeable). L'ion n'est pas dévié et atteint $F_3$ si $\vec{F}_e + \vec{F}_m = \vec{0}$, soit $qE_1 = qVB_1$ :
+$$V = \frac{E_1}{B_1} = \frac{6 \times 10^4}{1} = 6 \times 10^{4}\ \text{m/s}$$
+Les vitesses $4{,}38 \times 10^4\ \text{m/s}$ et $4{,}36 \times 10^4\ \text{m/s}$ sont différentes de $6 \times 10^4\ \text{m/s}$ : ces ions sont déviés et ne traversent pas $F_3$.
+
+**5.1.** En $F_3$, $\vec{V}$ est horizontal vers la droite et l'ion $Ca^{2+}$ (positif) est dévié vers le bas : $\vec{F} = q\vec{V} \wedge \vec{B}$ est vers le bas. Par la règle de la main droite, $\vec{B}$ est **sortant** (perpendiculaire au plan, vers l'avant).
+$X_2$ est dévié dans le même sens que $Ca^{2+}$ : sa charge est **positive**. $X_1$ et $X_3$ sont déviés dans l'autre sens : leurs charges sont **négatives**.
+
+**5.2.** Dans $\vec{B}$, le mouvement est circulaire uniforme : $m\dfrac{V^2}{r} = |q|VB$, d'où $r = \dfrac{mV}{eB}$ et $m = \dfrac{eBr}{V}$.
+- $m_1 = \dfrac{1{,}6 \times 10^{-19} \times 1 \times 2{,}2 \times 10^{-2}}{6 \times 10^4} \approx 5{,}87 \times 10^{-26}\ \text{kg}$ ;
+- $m_2 = \dfrac{1{,}6 \times 10^{-19} \times 1 \times 1{,}44 \times 10^{-2}}{6 \times 10^4} = 3{,}84 \times 10^{-26}\ \text{kg}$ ;
+- $m_3 = \dfrac{1{,}6 \times 10^{-19} \times 1 \times 1{,}2 \times 10^{-2}}{6 \times 10^4} = 3{,}2 \times 10^{-26}\ \text{kg}$.
+
+**5.3.** Nombre de nucléons $A = \dfrac{m}{m_N}$ :
+- $X_1$ : $A_1 \approx \dfrac{5{,}87 \times 10^{-26}}{1{,}67 \times 10^{-27}} \approx 35$, charge négative : $X_1$ est $^{35}Cl^-$ ;
+- $X_2$ : $A_2 \approx \dfrac{3{,}84 \times 10^{-26}}{1{,}67 \times 10^{-27}} \approx 23$, charge positive : $X_2$ est $^{23}Na^+$ ;
+- $X_3$ : $A_3 \approx \dfrac{3{,}2 \times 10^{-26}}{1{,}67 \times 10^{-27}} \approx 19$, charge négative : $X_3$ est $^{19}F^-$.
+""", [], chapitre=MCU)
+
+
+def _d_sn_ex3_enonce() -> str:
+    """Énoncé de D 2022 SN ex3 : texte de C 2022 SN ex3 avec le barème de D."""
+    t = ENONCES["bac-c-2022-sn-pc-ex3"]["enonce"]
+    for old, new in (("(4,25 points)", "(6 points)"),
+                     ("nulle sur l'axe $Ox$. (0,5 pt)", "nulle sur l'axe $Ox$. (1 pt)"),
+                     ("plus haut. (1 pt)", "plus haut. (1 pt)"),
+                     ("position d'équilibre ; (0,5 pt)", "position d'équilibre ; (0,75 pt)"),
+                     ("la vitesse s'annule. (0,5 pt)", "la vitesse s'annule. (0,75 pt)"),
+                     ("$C = 2\\ \\text{m/s}$. (1,25 pt)", "$C = 2\\ \\text{m/s}$. (1,5 pt)"),
+                     ("$O_1O_2 = 12\\ \\text{cm}$. (0,5 pt)", "$O_1O_2 = 12\\ \\text{cm}$. (1 pt)")):
+        assert t.count(old) == 1, old
+        t = t.replace(old, new)
+    return t
+
+
+_add("bac-d-2022-sn-pc-ex3", _d_sn_ex3_enonce(), CORRECTIONS["bac-c-2022-sn-pc-ex3"]["correction"],
+     [OND], chapitre=OSC, note=ENONCES["bac-c-2022-sn-pc-ex3"]["note"].replace("Comparé au corrigé officiel, calculs vérifiés. ", "")
+     .replace("le corrigé officiel ne traite pas ces questions", "le corrigé officiel de la série C ne traite pas ces questions (celui de la série D les traite, mêmes résultats)"))
+
+
 CHECKS: dict[str, list[str]] = {
     "bac-c-2022-sc-pc-ex1": [
         "close(Rational(5, 10)*Rational(10, 1000), Rational(5, 1000))",
@@ -556,5 +732,34 @@ CHECKS: dict[str, list[str]] = {
         "abs(N(100/(Rational(105, 2)*sqrt(2))) - 1.35) < 0.005",
         # capacité en 10^-5 F
         "abs(N(10**5/(Rational(105, 2)*2*pi/(8*Rational(12, 10)*10**-3))) - 2.91) < 0.01",
+    ],
+    "bac-d-2022-sn-pc-ex1": [
+        "close(Rational(3, 10)**2/Rational(2, 10)**2, Rational(9, 4))",
+        "close(Rational(3, 10)/Rational(5, 10), Rational(6, 10))",
+        "abs(N((Rational(35, 100) - Rational(175, 1000))/Rational(65, 10)) - 0.027) < 0.0005",
+    ],
+    "bac-d-2022-sn-pc-ex2": [
+        "abs(N(Rational(115, 100)*1000*Rational(37, 100)/Rational(365, 10)) - 11.66) < 0.005",
+        "abs(N(10**(Rational(106, 10) - 14)/10**-2) - 0.0398) < 0.0001",
+        "close(10**(9 - 14)/Rational(1, 100), Rational(1, 1000))",
+        "abs(N(-log(10**-14*(1 - 10**Rational(-14, 10))/(10**-2*10**Rational(-28, 10)), 10)) - 9.2) < 0.05",
+        "abs(N(-log(10**-14*(1 - Rational(1, 1000))/(10**-2*10**-6), 10)) - 6.0) < 0.01",
+        "abs(N(Rational(15, 1000)*Rational(142, 10)/20*100) - 1.065) < 0.001",
+    ],
+    "bac-d-2022-sn-pc-ex3": [
+        "close(sqrt(Rational(3, 100)**2 + Rational(1, 10)/25), Rational(7, 100))",
+    ],
+    "bac-d-2022-sn-pc-ex4": [
+        # vitesses en 10^4 m/s
+        "abs(N(sqrt(2*Rational(32, 10)*10**-19*1000/(200*Rational(167, 100)*10**-27))/10**4) - 4.38) < 0.005",
+        "abs(N(sqrt(2*Rational(32, 10)*10**-19*1000/(202*Rational(167, 100)*10**-27))/10**4) - 4.36) < 0.005",
+        "close(6*10**4/1, 60000)",
+        # masses en 10^-26 kg
+        "abs(N(Rational(16, 10)*Rational(22, 10)/6*10) - 5.87) < 0.005",
+        "close(Rational(16, 10)*Rational(144, 100)/6*10, Rational(384, 100))",
+        "close(Rational(16, 10)*Rational(12, 10)/6*10, Rational(32, 10))",
+        "abs(N(Rational(5867, 1000)*10/Rational(167, 100)) - 35.1) < 0.05",
+        "abs(N(Rational(384, 100)*10/Rational(167, 100)) - 23.0) < 0.05",
+        "abs(N(Rational(32, 10)*10/Rational(167, 100)) - 19.2) < 0.05",
     ],
 }
