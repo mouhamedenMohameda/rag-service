@@ -21,6 +21,8 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_2024 --apply
 """
 
+import re
+
 from pc_chapitres import AB, CH, CIN, GRAV, IND, LAP, MCU, NUC, OND, OPT, ORG, OSC, PHOTO, RLC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
@@ -532,6 +534,141 @@ $I_S \approx \dfrac{10^{-2} \times 1{,}6 \times 10^{-19} \times 1{,}04 \times 10
      note="3 : incohérence du sujet, λ1 = 0,6 µm est supérieure au seuil λ0 ≈ 0,54 µm trouvé en 2.2 ; le calcul de Is est fait comme le corrigé officiel et l'incohérence est signalée à l'élève.")
 
 
+# ═════════════════════════════ D 2024 — session normale ═══════════════════════
+# L'exercice 1 et la plus grande partie de l'exercice 3 sont ceux de la série C
+# (même session) : on reprend leurs textes et on applique les différences du sujet D.
+
+_add("bac-d-2024-sn-pc-ex1", r"""
+**QCM (2,5 points)**
+
+Indiquer pour chaque numéro de question la ou les réponse(s) exacte(s).
+
+**1.** L'expression de la vitesse de formation $v(P)$ d'un produit $P$ est : (A) $v(P) = \dfrac{1}{V}\dfrac{dx}{dt}$ ; (B) $v(P) = \dfrac{dn(P)}{dt}$ ; (C) $v(P) = \dfrac{d[P]}{dt}$.
+
+**2.** La déshydratation intramoléculaire d'un alcool : (A) donne un étheroxyde ; (B) donne un alcène ; (C) donne un aldéhyde.
+
+**3.** La valeur du pH d'un acide faiblement ionisé de concentration $C$ est donnée en fonction du $pK_a$ par : (A) $pH = 2(pK_a + \log C)$ ; (B) $pH = \dfrac{1}{2}(pK_a - \log C)$ ; (C) $pH = \dfrac{1}{2}(pK_a + \log C)$.
+
+**4.** Un électron ne peut être arraché d'un métal par effet photoélectrique que si : (A) la fréquence $\nu$ du rayonnement incident est supérieure à la fréquence seuil $\nu_0$ ; (B) la longueur d'onde $\lambda$ du rayonnement incident est inférieure à la longueur d'onde seuil $\lambda_0$ ; (C) l'énergie $W$ du rayonnement incident est inférieure au travail $W_0$ d'extraction.
+
+**5.** La valeur de la constante de Rydberg est : (A) $R_H \approx 1{,}09 \times 10^{7}\ \text{m}^{-1}$ ; (B) $R_H \approx 13{,}6\ \text{eV}$ ; (C) $R_H \approx 1{,}6 \times 10^{-19}\ \text{J}$.
+""", r"""
+**1. Réponse B.** La vitesse de formation de $P$ est la dérivée de sa quantité de matière : $v(P) = \dfrac{dn(P)}{dt}$. La réponse C, $\dfrac{d[P]}{dt}$, est la vitesse *volumique* de formation ; la réponse A est la vitesse volumique de la réaction.
+
+**2. Réponse B.** La déshydratation intramoléculaire (une seule molécule d'alcool perd une molécule d'eau) donne un alcène. L'étheroxyde vient de la déshydratation intermoléculaire de deux molécules d'alcool ; un aldéhyde s'obtient par oxydation ménagée d'un alcool primaire.
+
+**3. Réponse B.** Pour un acide faiblement ionisé, $[A^-] \approx [H_3O^+]$ et $[AH] \approx C$, donc $K_a = \dfrac{[H_3O^+]^2}{C}$, d'où $pH = \dfrac{1}{2}(pK_a - \log C)$.
+
+**4. Réponses A et B.** L'extraction a lieu si l'énergie du photon dépasse le travail d'extraction : $h\nu > h\nu_0$, soit $\nu > \nu_0$, soit encore $\lambda = \dfrac{c}{\nu} < \lambda_0$. Si $W < W_0$ (réponse C), aucun électron n'est extrait.
+
+**5. Réponse A.** La constante de Rydberg de la formule $\dfrac{1}{\lambda} = R_H\left(\dfrac{1}{n^2} - \dfrac{1}{p^2}\right)$ vaut $R_H \approx 1{,}09 \times 10^{7}\ \text{m}^{-1}$. $13{,}6\ \text{eV}$ est l'énergie d'ionisation de l'atome d'hydrogène, et $1{,}6 \times 10^{-19}\ \text{J}$ vaut $1\ \text{eV}$.
+""", [ORG, AB, PHOTO, OPT], chapitre=CIN)
+
+
+def _points(texte: str, points: list[str]) -> str:
+    """Remplace dans l'ordre les barèmes « (… pt) » d'un énoncé par ceux du sujet D."""
+    morceaux = re.split(r"\((?:\d+(?:\{,\}\d+)?|\d+,\d+) pts?\)", texte)
+    assert len(morceaux) == len(points) + 1, (len(morceaux), len(points))
+    return "".join(m + (f"({points[i]})" if i < len(points) else "") for i, m in enumerate(morceaux))
+
+
+_ex1_c = ENONCES["bac-c-2024-sn-pc-ex2"]
+_add("bac-d-2024-sn-pc-ex2",
+     _points(_ex1_c["enonce"].replace("**Exercice 1 (3,5 points)**", "**Exercice 1 (4 points)**")
+             .replace(r"$M(O) = 16\ \text{g/mol}$ ;", r"$M(O) = 16\ \text{g/mol}$ ; $M(Na) = 23\ \text{g/mol}$ ;"),
+             ["0,25 pt", "0,75 pt", "0,5 pt", "0,5 pt", "0,5 pt", "0,5 pt", "0,5 pt", "0,5 pt"]),
+     CORRECTIONS["bac-c-2024-sn-pc-ex2"]["correction"], _ex1_c["chapitres"], chapitre=_ex1_c["chapitre"],
+     note="Même exercice que l'exercice 1 de la série C (session normale 2024) ; le sujet D donne en plus M(Na) = 23 g/mol.")
+
+_add("bac-d-2024-sn-pc-ex3", r"""
+**Exercice 2 (3,5 points)**
+
+**1.** On considère un système chimique constitué à l'instant initial d'un volume $V_1 = 40\ \text{mL}$ d'une solution aqueuse de peroxodisulfate de sodium $(2Na^+ + S_2O_8^{2-})$ et d'un volume $V_2 = 60\ \text{mL}$ d'une solution aqueuse d'iodure de potassium $(K^+ + I^-)$. Les deux solutions ont la même concentration molaire $C = 2 \times 10^{-1}\ \text{mol/L}$.
+
+**1.1.** Écrire l'équation de la réaction qui se déroule. On donne les couples : $S_2O_8^{2-}/SO_4^{2-}$ et $I_2/I^-$. (0,5 pt)
+
+**1.2.** Calculer les quantités de matière des réactifs initialement introduits. Préciser le réactif limitant. (1 pt)
+
+**1.3.** Dresser le tableau d'avancement molaire du système chimique. (0,5 pt)
+
+**2.** À diverses dates, on effectue des prélèvements que l'on refroidit rapidement dans de la glace fondante. On dose ensuite le diiode formé. On obtient les résultats rassemblés dans le tableau :
+
+| $t$ (s) | 20 | 30 | 40 | 50 | 70 | 90 | 100 | 130 | 155 |
+|---|---|---|---|---|---|---|---|---|---|
+| $[I_2]$ ($10^{-2}$ mol/L) | 2,25 | 3 | 3,75 | 4,3 | 4,8 | 5,4 | 5,5 | 5,65 | 5,93 |
+
+Les valeurs expérimentales du tableau ont permis de tracer la courbe $[I_2] = f(t)$.
+*D'après la figure :* la courbe croît en s'incurvant vers la valeur limite $6 \times 10^{-2}\ \text{mol/L}$ ; la tangente tracée au point d'abscisse $t = 45\ \text{s}$ passe par les points $(10\ \text{s} ; 2{,}25 \times 10^{-2}\ \text{mol/L})$ et $(50\ \text{s} ; 4{,}25 \times 10^{-2}\ \text{mol/L})$.
+
+**2.1.** Donner l'expression de la vitesse de la réaction en fonction de la concentration $[I_2]$ en diiode. (0,5 pt)
+
+**2.2.** En utilisant la courbe proposée, déterminer la vitesse de la réaction à la date $t = 45\ \text{s}$. (0,5 pt)
+
+**2.3.** Définir le temps de demi-réaction. Déterminer graphiquement sa valeur pour cette réaction. (0,5 pt)
+
+**3.** Indiquer quelle est l'influence de la température du système et de la concentration initiale des réactifs sur la vitesse de réaction, ainsi que sur le temps de demi-réaction. (0,5 pt)
+""", r"""
+**1.1.** Demi-équations : $S_2O_8^{2-} + 2e^- \rightarrow 2SO_4^{2-}$ et $2I^- \rightarrow I_2 + 2e^-$. Bilan :
+$$S_2O_8^{2-} + 2I^- \rightarrow 2SO_4^{2-} + I_2$$
+
+**1.2.** $n(S_2O_8^{2-})_0 = CV_1 = 0{,}2 \times 40 \times 10^{-3} = 8 \times 10^{-3}\ \text{mol}$ ;
+$n(I^-)_0 = CV_2 = 0{,}2 \times 60 \times 10^{-3} = 1{,}2 \times 10^{-2}\ \text{mol}$.
+On compare $\dfrac{n(S_2O_8^{2-})_0}{1} = 8 \times 10^{-3}\ \text{mol}$ et $\dfrac{n(I^-)_0}{2} = 6 \times 10^{-3}\ \text{mol}$ : le plus petit rapport est celui des ions iodure, **$I^-$ est le réactif limitant** et $x_{max} = 6 \times 10^{-3}\ \text{mol}$.
+
+**1.3.** Tableau d'avancement (quantités en mol) :
+
+| État | Avancement | $S_2O_8^{2-}$ | $2I^-$ | $2SO_4^{2-}$ | $I_2$ |
+|---|---|---|---|---|---|
+| Initial | $0$ | $8 \times 10^{-3}$ | $1{,}2 \times 10^{-2}$ | $0$ | $0$ |
+| Intermédiaire | $x$ | $8 \times 10^{-3} - x$ | $1{,}2 \times 10^{-2} - 2x$ | $2x$ | $x$ |
+| Final | $x_{max} = 6 \times 10^{-3}$ | $2 \times 10^{-3}$ | $0$ | $1{,}2 \times 10^{-2}$ | $6 \times 10^{-3}$ |
+
+**2.1.** La vitesse de la réaction est $V_R = \dfrac{dx}{dt}$. Or $x = n(I_2) = [I_2] \times V_S$ avec $V_S = V_1 + V_2 = 0{,}1\ \text{L}$, d'où
+$$V_R = V_S\,\frac{d[I_2]}{dt}$$
+
+**2.2.** À $t = 45\ \text{s}$, $\dfrac{d[I_2]}{dt}$ est le coefficient directeur de la tangente :
+$\dfrac{d[I_2]}{dt} = \dfrac{(4{,}25 - 2{,}25) \times 10^{-2}}{50 - 10} = 5 \times 10^{-4}\ \text{mol·L}^{-1}\text{·s}^{-1}$, donc
+$V_R = 0{,}1 \times 5 \times 10^{-4} = 5 \times 10^{-5}\ \text{mol/s}$.
+
+**2.3.** Le temps de demi-réaction $t_{1/2}$ est la durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale : $x(t_{1/2}) = \dfrac{x_f}{2}$.
+Ici $x_f = x_{max}$, donc $[I_2](t_{1/2}) = \dfrac{1}{2} \times \dfrac{6 \times 10^{-3}}{0{,}1} = 3 \times 10^{-2}\ \text{mol/L}$, valeur atteinte à $t_{1/2} = 30\ \text{s}$ (tableau et courbe).
+
+**3.** Une élévation de la température et une augmentation de la concentration initiale des réactifs sont des facteurs cinétiques : elles augmentent la vitesse de la réaction et diminuent le temps de demi-réaction.
+""", [], chapitre=CIN,
+     note="2.2 : les deux points de la tangente sont lus avec le corrigé officiel ; l'abscisse 10 s du premier point, masquée sur le scan du corrigé, est déduite de la pente 5.10^-4 mol/L/s cohérente avec le tableau. "
+          "2.3 : le corrigé officiel écrit t1/2 = 30 min au lieu de 30 s (les dates du tableau sont en secondes).")
+
+_ex3_c = ENONCES["bac-c-2024-sn-pc-ex4"]
+_enonce_d_ex3 = (
+    _ex3_c["enonce"]
+    .replace("**Exercice 3 (4,5 points)**", "**Exercice 3 (6 points)**")
+    .replace("comme l'indique la figure 3 :", "comme l'indique la figure 4 :")
+    .replace("**2.1.** Montrer que le mouvement", "**2.1.** Calculer l'allongement du ressort à l'équilibre puis montrer que le mouvement")
+    .replace("**2.** Le ressort précédent", r"""**1.3.** On remplace le générateur par un fil conducteur de résistance $R = 2\ \Omega$ et on supprime le ressort (figure 3). De la gauche vers la droite, on déplace la tige de résistance $r = 1\ \Omega$ à la vitesse constante $V = 6\ \text{m/s}$. Calculer la force électromotrice (f.é.m) induite $e$ et l'intensité du courant induit. Préciser le sens de ce courant. (1 pt)
+*D'après la figure 3 :* le circuit (rails, fil et tige) est orienté par une flèche $\oplus$ ; ce sens positif traverse la tige de $M$ vers $N$.
+
+**2.** Le ressort précédent""", 1)
+)
+_enonce_d_ex3 = _points(_enonce_d_ex3, ["1 pt", "0,5 pt", "1 pt", "1 pt", "0,5 pt", "1 pt", "0,5 pt", "0,5 pt"])
+_corr_d_ex3 = (
+    CORRECTIONS["bac-c-2024-sn-pc-ex4"]["correction"]
+    .replace("**2.1.** Axe $x'x$", r"""**1.3.** La tige se déplace vers la droite : la surface du circuit balayée par le champ varie de $\ell V$ par seconde, donc le flux $\Phi = BS$ varie et un courant induit apparaît. La valeur de la f.é.m induite est
+$|e| = \left|\dfrac{d\Phi}{dt}\right| = B\ell V = 0{,}8 \times 0{,}1 \times 6 = 0{,}48\ \text{V}$.
+Avec l'orientation de la figure 3, comme le corrigé officiel, $e = +0{,}48\ \text{V}$ et
+$i = \dfrac{e}{R + r} = \dfrac{0{,}48}{2 + 1} = 0{,}16\ \text{A}$.
+$e > 0$ : le courant circule dans le sens positif choisi, c'est-à-dire dans la tige de $M$ vers $N$.
+
+**2.1.** Axe $x'x$""", 1)
+    .replace("À l'équilibre, $\\vec{P} + \\vec{T_0} = \\vec{0}$ : $mg = K\\Delta\\ell$.",
+             "À l'équilibre, $\\vec{P} + \\vec{T_0} = \\vec{0}$ : $mg = K\\Delta\\ell$, d'où l'allongement $\\Delta\\ell = \\dfrac{mg}{K} = \\dfrac{0{,}025 \\times 10}{40} = 6{,}25 \\times 10^{-3}\\ \\text{m}$.", 1)
+)
+assert "**1.3.**" in _corr_d_ex3 and "6{,}25 \\times 10^{-3}\\ \\text{m}$." in _corr_d_ex3.split("**2.2.**")[0]
+_add("bac-d-2024-sn-pc-ex4", _enonce_d_ex3, _corr_d_ex3, _ex3_c["chapitres"] + [IND], chapitre=_ex3_c["chapitre"],
+     note="Reprend l'exercice 3 de la série C (session normale 2024) avec la question 1.3 en plus. "
+          "1.3 : sens positif de la figure 3 décrit d'après le corrigé officiel (courant de M vers N). "
+          "Comme pour la série C : induction négligée en 1.1, g = 10 N/kg ajouté, Em ≈ 50,8 mJ (corrigé : 50,845 mJ).")
+
+
 CHECKS: dict[str, list[str]] = {
     "bac-c-2024-sn-pc-ex2": [
         "close(4*12 + 8 + 2*16, 88)",
@@ -590,5 +727,22 @@ CHECKS: dict[str, list[str]] = {
         "abs(N(Rational(23, 10)/(Rational(185, 100)*10**6)*Rational(16, 10)*10**-19/(3*10**8)) - 6.63e-34) < 0.005e-34",
         "abs(N(Rational(663, 100)*10**-34*3*10**8/(Rational(16, 10)*10**-19*Rational(23, 10))) - 0.54e-6) < 0.005e-6",
         "abs(N(10**-2*Rational(16, 10)*10**-19*Rational(104, 100)*10**-3*Rational(6, 10)*10**-6/(Rational(663, 100)*10**-34*3*10**8)) - 5e-6) < 0.05e-6",
+    ],
+    "bac-d-2024-sn-pc-ex3": [
+        # quantités initiales en mmol, avancement maximal, [I2]max en 10^-2 mol/L
+        "close(Rational(2, 10)*40, 8)",
+        "close(Rational(2, 10)*60, 12)",
+        "Rational(12, 2) < 8",
+        "close(Rational(6, 1000)/Rational(1, 10)*100, 6)",
+        # pente en 10^-4 mol/L/s, vitesse en 10^-5 mol/s
+        "close((Rational(425, 100) - Rational(225, 100))*10**-2/(50 - 10)*10**4, 5)",
+        "close(Rational(1, 10)*5*10**-4*10**5, 5)",
+        "close(Rational(6, 2), 3)",
+    ],
+    "bac-d-2024-sn-pc-ex4": [
+        "close(Rational(8, 10)*Rational(1, 10)*6, Rational(48, 100))",
+        "close(Rational(48, 100)/(2 + 1), Rational(16, 100))",
+        # allongement en mm
+        "close(Rational(25, 1000)*10/40*1000, Rational(625, 100))",
     ],
 }
