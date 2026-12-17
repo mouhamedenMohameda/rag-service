@@ -13,6 +13,10 @@ Règles :
   - un énoncé déjà présent n'est pas remplacé (sauf --force), sauf si l'exercice
     est encore marqué « squelette » ou que l'entrée porte ``replace_ocr: True``
     (texte OCR jamais vérifié) ; l'ancien texte est gardé dans ``ennonce_ocr`` ;
+  - il est aussi remplacé s'il est EXACTEMENT une version antérieure de cet
+    énoncé vérifié, listée dans ``anciens`` (retouche de forme faite dans
+    content/ après un premier chargement) : une retouche de l'admin, elle, n'est
+    jamais écrasée ;
   - tout reste en brouillon (validated_by_admin = False) ;
   - le chapitre doit déjà exister pour la même matière ;
   - sauvegarde automatique dans json_backups/ avant écriture.
@@ -88,9 +92,11 @@ def main() -> int:
         # replace_ocr : une seule fois (tant que le texte OCR n'a pas été mis de côté),
         # pour ne jamais écraser une correction faite ensuite par l'admin.
         ocr_once = item.get("replace_ocr") and not e.get("ennonce_ocr")
-        if has_text and not e.get("is_skeleton") and not (args.force or ocr_once):
+        # Version antérieure de ce même énoncé vérifié, encore telle quelle en base.
+        ancien = bool(cur) and cur in {a.strip() for a in item.get("anciens", [])}
+        if has_text and not e.get("is_skeleton") and not (args.force or ocr_once or ancien):
             print(f"  · {eid} : énoncé déjà présent (--force pour remplacer)"); continue
-        if has_text and not e.get("ennonce_ocr"):
+        if has_text and not ancien and not e.get("ennonce_ocr"):
             e["ennonce_ocr"] = e["ennonce_complet"]
         e["ennonce_complet"] = item["enonce"].strip() + "\n"
         e["chapitre"] = item["chapitre"]
@@ -103,7 +109,8 @@ def main() -> int:
         e["updated_at"] = now
         changes += 1
         extra = f" (+ {', '.join(item['chapitres'])})" if item.get("chapitres") else ""
-        print(f"  + {eid} : {item['chapitre']}{extra}" + (" ⚠ note" if item.get("note") else ""))
+        print(f"  + {eid} : {item['chapitre']}{extra}" + (" ⚠ note" if item.get("note") else "")
+              + (" (remplace une version antérieure)" if ancien else ""))
 
     if errors:
         print(f"\n{errors} erreur(s) : rien n'a été écrit.")

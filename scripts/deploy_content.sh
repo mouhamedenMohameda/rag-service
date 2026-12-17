@@ -18,10 +18,12 @@ RS="${RS_DIR:-/opt/rag-service}"
 APP="${APP_DIR:-/opt/debloquemoi}"
 APP_SERVICE="${APP_SERVICE:-debloquemoi}"
 PY="$RS/.venv/bin/python"
-fail=0
+fail=${DEPLOY_FAIL:-0}
 
 echo "══ Site ($APP)"
-if [ -d "$APP/.git" ]; then
+if [ -n "${DEPLOY_RELANCE:-}" ]; then
+  echo "  (déjà traité avant la relance)"
+elif [ -d "$APP/.git" ]; then
   cd "$APP"
   before=$(git rev-parse HEAD)
   git pull --ff-only -q || { echo "✗ git pull du site impossible"; fail=1; }
@@ -42,7 +44,15 @@ fi
 
 echo "══ Contenu ($RS)"
 cd "$RS"
+avant=$(git rev-parse HEAD)
 git pull --ff-only -q || { echo "✗ git pull de rag-service impossible"; exit 1; }
+# Bash continue d'exécuter la version du script qu'il a ouverte AVANT ce git pull.
+# Si le pull a changé ce script, on le relance une fois dans sa nouvelle version
+# (sinon ses nouvelles étapes, par exemple des squelettes à créer, sont sautées).
+if [ -z "${DEPLOY_RELANCE:-}" ] && ! git diff --quiet "$avant" HEAD -- scripts/deploy_content.sh; then
+  echo "  script de déploiement mis à jour → relance avec la nouvelle version"
+  DEPLOY_RELANCE=1 DEPLOY_FAIL=$fail exec bash "$RS/scripts/deploy_content.sh" "$@"
+fi
 
 read -r -a ENO <<<"$($PY - <<'PYEOF'
 import importlib, pathlib, sys
@@ -76,11 +86,21 @@ PYEOF
 "$PY" scripts/seed_skeletons.py --from-year 2000 --to-year 2000 --only filiere=C,matiere=math >/dev/null 2>&1 \
   && echo "  squelettes C 2000 : ok" || echo "  (squelettes C 2000 : échec)"
 
+# Affiche les lignes d'erreur d'un chargement (30 au plus, et combien il en reste).
+liste_erreurs() {
+  local lignes n
+  lignes=$(grep -E "✗|Arrêt|erreur" <<<"$1")
+  n=$(grep -c . <<<"$lignes")
+  head -30 <<<"$lignes"
+  [ "$n" -gt 30 ] && echo "  … et $((n - 30)) ligne(s) de plus (relance le script de chargement à la main pour tout voir)"
+  return 0
+}
+
 for m in "${ENO[@]}"; do
   out=$("$PY" scripts/load_enonces.py "$m" --apply 2>&1); rc=$?
   new=$(grep -c "^  + " <<<"$out")
   if [ $rc -ne 0 ] || grep -q "✗\|Arrêt" <<<"$out"; then
-    echo "✗ énoncés $m :"; grep -E "✗|Arrêt|erreur" <<<"$out" | head -20; fail=1
+    echo "✗ énoncés $m :"; liste_erreurs "$out"; fail=1
   else
     echo "  énoncés    $m : $new nouveau(x)"
   fi
@@ -89,7 +109,7 @@ for m in "${COR[@]}"; do
   out=$("$PY" scripts/load_corrections.py "$m" --apply 2>&1); rc=$?
   new=$(grep -c "^  + " <<<"$out")
   if [ $rc -ne 0 ] || grep -q "✗\|Arrêt" <<<"$out"; then
-    echo "✗ corrections $m :"; grep -E "✗|Arrêt|erreur" <<<"$out" | head -20; fail=1
+    echo "✗ corrections $m :"; liste_erreurs "$out"; fail=1
   else
     echo "  corrections $m : $new nouvelle(s)"
   fi

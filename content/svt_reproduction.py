@@ -28,6 +28,15 @@ def _add(eid: str, enonce: str, correction: str, chapitres=None, note: str = "")
     CORRECTIONS[eid] = {"enonce": enonce.strip() + "\n", "correction": correction.strip() + "\n", "note": note}
 
 
+def _version_anterieure(eid: str, actuel: str, avant: str) -> None:
+    """Retouche de forme faite après un premier chargement : le texte chargé avant
+    (``avant`` à la place de ``actuel``) est remplacé par load_enonces.py s'il est
+    encore tel quel en base. Une retouche de l'admin n'est jamais écrasée."""
+    texte = ENONCES[eid]["enonce"]
+    assert actuel in texte, eid
+    ENONCES[eid].setdefault("anciens", []).append(texte.replace(actuel, avant))
+
+
 # ═══════════════════════════════ D 2015 — session normale ═════════════════════
 
 E = "bac-d-2015-sn-svt-ex1"
@@ -279,6 +288,8 @@ $S$ stimule la croissance des follicules et leur sécrétion d'œstradiol quand 
 - $F_3$ : traitement hormonal par injections de FSH (puis LH ou HCG pour déclencher l'ovulation).
 - $F_4$ : aucun traitement hormonal n'est efficace ; seule une procréation médicalement assistée avec don d'ovocytes est envisageable.
 """, note="Correction conforme au corrigé officiel (1 = corps jaune, 2 = follicule mûr, 3 = endomètre ; H1 = HCG ; H3 = œstradiol ; F3 : manque de FSH, F4 : absence de récepteurs). Le corrigé appelle 2 « follicule mûr » ; sur le schéma c'est un follicule contenant son ovocyte, la correction écrit « follicule ».")
+# Chargé le 10/11 avec « · » dans \text (KaTeX le refuse), retouché le 14/12.
+_version_anterieure(E, r"\text{pg}\cdot\text{mL}", r"\text{pg·mL}")
 
 # ═══════════════════════════════ D 2018 — session normale ═════════════════════
 

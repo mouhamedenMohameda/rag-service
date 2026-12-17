@@ -2,7 +2,9 @@
 
 Rédigées d'après le corrigé du recueil d'annales C, puis contrôlées par calcul formel.
 """
-from enonces_c_2012_sn import ENONCES as _E
+from enonces_c_2012_sn import EN_ATTENTE as _ATTENTE, ENONCES as _CHARGES
+
+_E = {**_CHARGES, **_ATTENTE}
 
 CORRECTIONS: dict[str, dict] = {}
 CHECKS: dict[str, list[str]] = {}
@@ -125,3 +127,7 @@ _add("bac-c-2012-sn-math-ex4", r"""
     "all(close(sum((Rational(k, n) - log(Rational(k, n)))/n for k in range(1, n + 1)), Rational(n**2 + n, 2*n**2) - log(factorial(n)**(Rational(1, n))/n)) for n in [2, 5, 9])",
     "close(log(factorial(2000)**(Rational(1, 2000))/2000), -1, 5e-3)",
 ])
+
+# Exercice 2 : son énoncé n'est pas chargé (voir EN_ATTENTE dans enonces_c_2012_sn),
+# sa correction vérifiée attend donc avec lui. Ses CHECKS restent contrôlés.
+EN_ATTENTE: dict[str, dict] = {eid: CORRECTIONS.pop(eid) for eid in _ATTENTE}
