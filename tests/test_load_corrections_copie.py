@@ -23,11 +23,18 @@ ENONCE = "Résoudre dans R l'équation x + 1 = 3."
 ANCIENNE = "x = 2."
 NOUVELLE = "**Résolution.** On retranche 1 aux deux membres : x = 3 - 1.\n\nConclusion : x = 2."
 
+import hashlib  # noqa: E402
+
+INCONNU = "Ancien brouillon venu d'ailleurs."
+SHA = hashlib.sha256(INCONNU.encode()).hexdigest()[:12]
+
 MODULE = f'''
 CORRECTIONS = {{
     eid: {{"enonce": {ENONCE!r}, "correction": {NOUVELLE!r}, "note": "", "anciens": [{ANCIENNE!r}]}}
     for eid in ("auto", "brouillon", "retouche", "retouche_valide", "manuel", "vide")
 }}
+for eid in ("empreinte", "empreinte_changee"):
+    CORRECTIONS[eid] = {{"enonce": {ENONCE!r}, "correction": {NOUVELLE!r}, "note": "", "anciens_sha": [{SHA!r}]}}
 '''
 
 
@@ -46,6 +53,8 @@ def test_charge_corriges_rediges(tmp_path):
         _exo("retouche_valide", ANCIENNE + " Retouche.", validated_by_admin=True),
         _exo("manuel", ANCIENNE, validated_by_admin=True),
         _exo("vide", ""),
+        _exo("empreinte", INCONNU),
+        _exo("empreinte_changee", INCONNU + " Modifié depuis."),
     ], ensure_ascii=False), encoding="utf-8")
     env = {**os.environ, "RAG_JSON_BAC": str(base),
            "PYTHONPATH": os.pathsep.join([str(tmp_path), os.environ.get("PYTHONPATH", "")])}
@@ -72,7 +81,11 @@ def test_charge_corriges_rediges(tmp_path):
     assert out["retouche_valide"]["validated_by_admin"] is True
     # Pas encore de correction : écrite comme avant.
     assert out["vide"]["correction"].strip() == NOUVELLE
-    assert r.stdout.count("\n  + ") == 4
+    # Brouillon repéré par l'empreinte du texte relevé en base : remplacé ;
+    # texte modifié depuis le relevé : pas touché.
+    assert out["empreinte"]["correction"].strip() == NOUVELLE
+    assert out["empreinte_changee"]["correction"] == INCONNU + " Modifié depuis."
+    assert r.stdout.count("\n  + ") == 5
 
 
 def test_appliquer_garde_l_ancienne(tmp_path, monkeypatch):
