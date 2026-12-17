@@ -2,6 +2,8 @@
 n'a été trouvé (chaînes Telegram « Bac C » et « Bac D sujets », drive_archive) :
 
 - Bac C session complémentaire 2013, 2014 (exercices 1 à 3) et 2015 ;
+- Bac C session normale 2023 (le site ne sert que le sujet, suivi d'une « proposition
+  de corrigé » non officielle et incomplète, qui sert seulement de point de comparaison) ;
 - Bac D sessions normale et complémentaire 2026.
 
 Chaque exercice : énoncé retranscrit depuis le sujet (texte du PDF pour D 2026,
@@ -11,7 +13,8 @@ lue sur une figure est écrite comme telle dans l'énoncé (« D'après la figur
 et toute incohérence du sujet est signalée dans ``note``, jamais corrigée en silence.
 
 Numérotation : comme dans pc_cinematique, le QCM des sujets D compte comme
-exercice 1 (l'« Exercice 1 » du sujet D 2026 est donc ``-ex2``).
+exercice 1 (l'« Exercice 1 » du sujet D 2026 est donc ``-ex2``) ; de même pour
+le QCM de C 2023 session normale (« Exercice 5 » = ``-ex6``).
 
 Non traités faute d'énoncé complet : C 2014 sc exercices 4 et 5 (le fichier
 disponible s'arrête à l'exercice 4, question 2, et la barre n'y est jamais chiffrée).
@@ -21,7 +24,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_bacup --apply
 """
 
-from pc_chapitres import AB, CH, CIN, GRAV, IND, LAP, MCU, NUC, OND, OPT, ORG, OSC, PHOTO  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, GRAV, IND, LAP, MCU, NUC, OND, OPT, ORG, OSC, PHOTO, RLC  # noqa: E402,F401
 
 BACUP = "*Corrigé BacUp (non officiel).*"
 
@@ -667,6 +670,320 @@ $$E_{C\alpha} = E\,\dfrac{m_{Rn}}{m_{Rn} + m_\alpha} \approx 4{,}94 \times \dfra
 $$v_\alpha = 3 \cdot 10^8\sqrt{\dfrac{2 \times 4{,}85}{4{,}0015 \times 931{,}5}} \approx 1{,}53 \cdot 10^7\ \text{m/s} ; \qquad v_{Rn} = \dfrac{m_\alpha v_\alpha}{m_{Rn}} \approx 2{,}76 \cdot 10^5\ \text{m/s}.$$
 """, [], chapitre=NUC, note="Énoncé retranscrit depuis le scan.")
 
+# ═══════════════════════════════ C 2023 — session normale ═════════════════════
+# Aucun corrigé officiel. Le PDF du sujet se termine par une « proposition de corrigé »
+# non officielle (QCM, exercices 1 et 2, exercice 3 jusqu'à 1.3.2, exercice 5) : chaque
+# réponse ci-dessous a été rédigée puis comparée à cette proposition quand elle existe.
+
+_add("bac-c-2023-sn-pc-ex1", r"""
+**QCM (4 points)**
+
+Choisir la réponse exacte.
+
+**1.** La constante d'acidité $K_a$ de la réaction $NH_4^+ + H_2O \rightleftharpoons NH_3 + H_3O^+$ s'écrit : (A) $K_a = \dfrac{[H_3O^+][NH_4^+]}{[NH_3][H_2O]}$ ; (B) $K_a = \dfrac{[H_3O^+][NH_4^+]}{[NH_3]}$ ; (C) $K_a = \dfrac{[H_3O^+][NH_3]}{[NH_4^+]}$.
+
+**2.** L'hydratation du but-2-ène ne donne qu'un seul alcool. Cet alcool est : (A) tertiaire ; (B) secondaire ; (C) primaire.
+
+**3.** La radioactivité $\alpha$ est l'émission : (A) d'un électron ; (B) d'un positon ; (C) d'un noyau d'hélium.
+
+**4.** L'interfrange $i$ s'écrit : (A) $\dfrac{\lambda D}{a}$ ; (B) $\dfrac{aD}{\lambda}$ ; (C) $\dfrac{ax}{D}$.
+""", r"""
+**1. Réponse C.** $K_a = \dfrac{[H_3O^+][NH_3]}{[NH_4^+]}$ : les concentrations des produits au numérateur, celles des réactifs au dénominateur, et l'eau (le solvant) n'y figure pas.
+
+**2. Réponse B.** $CH_3-CH=CH-CH_3 + H_2O \longrightarrow CH_3-CH(OH)-CH_2-CH_3$. La molécule est symétrique : le groupe $OH$ se fixe sur l'un ou l'autre carbone de la double liaison et donne le même alcool, le butan-2-ol, qui est secondaire.
+
+**3. Réponse C.** Une particule $\alpha$ est un noyau d'hélium ${}^4_2He$.
+
+**4. Réponse A.** $i = \dfrac{\lambda D}{a}$. La réponse C est la différence de marche $\delta = \dfrac{ax}{D}$, et la réponse B n'est pas homogène à une longueur.
+""", [ORG, NUC, OPT], chapitre=AB,
+     note="QCM numéroté exercice 1 dans la base, comme pour C 2023 session complémentaire. "
+          "Réponses identiques à la proposition de corrigé jointe au PDF du sujet (C, B, C, A).")
+
+_add("bac-c-2023-sn-pc-ex2", r"""
+**Exercice 1 (3 points)**
+
+On étudie l'oxydation des ions iodure $I^-$ par les ions peroxodisulfate $S_2O_8^{2-}$. Les couples mis en jeu sont $S_2O_8^{2-}/SO_4^{2-}$ et $I_2/I^-$.
+
+**1.** Écrire l'équation-bilan de la réaction. (0,25 pt)
+
+**2.** À la date $t = 0$, on prépare un mélange de volume $V = 40\ \text{mL}$ en versant un volume $V_1$ d'une solution de peroxodisulfate d'ammonium $(NH_4)_2S_2O_8$ de concentration $C_1$ dans un volume $V_2 = V_1$ d'une solution d'iodure de potassium $KI$ de concentration $C_2 = 3C_1$, avec quelques gouttes d'empois d'amidon.
+
+**2.1.** Exprimer les concentrations initiales $[S_2O_8^{2-}]_0$ et $[I^-]_0$ dans le mélange en fonction de $C_1$, puis préciser le réactif limitant. (0,75 pt)
+
+**2.2.** Dresser le tableau d'avancement volumique de la réaction. (0,25 pt)
+
+**3.** À différentes dates, on prélève un volume $V_0$ du mélange, qu'on verse dans de l'eau glacée, et on dose le diiode formé par une solution de thiosulfate de sodium $Na_2S_2O_3$. On obtient la courbe $y = f(t)$, où $y$ est l'avancement volumique en $\text{mmol/L}$.
+
+*D'après la figure :* $y$ croît depuis l'origine et tend vers un palier $y_f = 20\ \text{mmol/L}$ ; la tangente à la courbe à la date $t = 20\ \text{min}$ passe par les points $(0\ ;\ 5\ \text{mmol/L})$ et $(40\ \text{min}\ ;\ 20\ \text{mmol/L})$.
+
+**3.1.** Comment reconnaît-on l'équivalence lors de chaque dosage ? (0,25 pt)
+
+**3.2.** Déterminer graphiquement $[S_2O_8^{2-}]_0$. En déduire $C_1$ et $C_2$. (0,75 pt)
+
+**3.3.** Définir la vitesse volumique de la réaction. Calculer sa valeur à $t = 20\ \text{min}$, puis en déduire la vitesse instantanée de la réaction et la vitesse de disparition des ions $I^-$ à cette date. (0,75 pt)
+""", r"""
+**1.** Demi-équations :
+$$S_2O_8^{2-} + 2e^- \longrightarrow 2SO_4^{2-} \qquad 2I^- \longrightarrow I_2 + 2e^-$$
+Équation-bilan :
+$$S_2O_8^{2-} + 2I^- \longrightarrow 2SO_4^{2-} + I_2.$$
+
+**2.1.** Le volume total est $V = V_1 + V_2 = 2V_1$ (soit $V_1 = V_2 = 20\ \text{mL}$) :
+$$[S_2O_8^{2-}]_0 = \dfrac{C_1V_1}{2V_1} = \dfrac{C_1}{2} \qquad [I^-]_0 = \dfrac{C_2V_2}{2V_1} = \dfrac{3C_1}{2}.$$
+On compare les rapports aux coefficients : $\dfrac{[S_2O_8^{2-}]_0}{1} = \dfrac{C_1}{2}$ et $\dfrac{[I^-]_0}{2} = \dfrac{3C_1}{4}$. Comme $\dfrac{C_1}{2} < \dfrac{3C_1}{4}$, le réactif limitant est $S_2O_8^{2-}$.
+
+**2.2.** Tableau d'avancement volumique (concentrations) :
+
+| | $S_2O_8^{2-}$ | $2I^-$ | $2SO_4^{2-}$ | $I_2$ |
+|---|---|---|---|---|
+| état initial ($y = 0$) | $\dfrac{C_1}{2}$ | $\dfrac{3C_1}{2}$ | 0 | 0 |
+| date $t$ ($y$) | $\dfrac{C_1}{2} - y$ | $\dfrac{3C_1}{2} - 2y$ | $2y$ | $y$ |
+| état final ($y_f$) | $\dfrac{C_1}{2} - y_f$ | $\dfrac{3C_1}{2} - 2y_f$ | $2y_f$ | $y_f$ |
+
+**3.1.** Le diiode colore l'empois d'amidon en bleu. Le thiosulfate le réduit ($I_2 + 2S_2O_3^{2-} \longrightarrow 2I^- + S_4O_6^{2-}$) : l'équivalence est atteinte quand la teinte bleue disparaît.
+
+**3.2.** La réaction est totale et $S_2O_8^{2-}$ est limitant : en fin de réaction $\dfrac{C_1}{2} - y_f = 0$, donc
+$$[S_2O_8^{2-}]_0 = y_f = 20\ \text{mmol/L} = 2 \cdot 10^{-2}\ \text{mol/L}.$$
+$$C_1 = 2[S_2O_8^{2-}]_0 = 4 \cdot 10^{-2}\ \text{mol/L} \qquad C_2 = 3C_1 = 1{,}2 \cdot 10^{-1}\ \text{mol/L}.$$
+
+**3.3.** La vitesse volumique est la dérivée de l'avancement volumique par rapport au temps : $v_v = \dfrac{dy}{dt}$. À une date donnée, c'est le coefficient directeur de la tangente à la courbe $y = f(t)$.
+
+À $t = 20\ \text{min}$ :
+$$v_v = \dfrac{20 - 5}{40 - 0} = 0{,}375\ \text{mmol/L/min} = 3{,}75 \cdot 10^{-4}\ \text{mol/L/min}.$$
+Vitesse instantanée de la réaction (en quantité de matière, $V = 40\ \text{mL}$) :
+$$v = v_v \times V = 3{,}75 \cdot 10^{-4} \times 40 \cdot 10^{-3} = 1{,}5 \cdot 10^{-5}\ \text{mol/min}.$$
+D'après l'équation, deux ions $I^-$ disparaissent par réaction : $v(I^-) = 2v = 3 \cdot 10^{-5}\ \text{mol/min}$ (soit, en volumique, $2v_v = 7{,}5 \cdot 10^{-4}\ \text{mol/L/min}$).
+""", [], chapitre=CIN,
+     note="Valeurs identiques à la proposition de corrigé jointe au PDF du sujet. Le volume d'empois "
+          "d'amidon est négligé (V = V1 + V2). La vitesse en mol/min suppose que la question attend la "
+          "vitesse de la réaction dans tout le mélange ; la valeur volumique est donnée aussi.")
+
+_add("bac-c-2023-sn-pc-ex3", r"""
+**Exercice 2 (2 points)**
+
+Une solution commerciale $S_0$ d'acide méthanoïque $HCOOH$ a une masse volumique $\rho = 1{,}22\ \text{g/cm}^3$ et contient $98\ \%$ en masse d'acide pur.
+
+**1.** Calculer la concentration molaire théorique $C_0$ de $S_0$. (0,25 pt)
+
+**2.** À partir d'un volume $V_0 = 5\ \text{mL}$ de $S_0$, on prépare un volume $V$ d'une solution $S$ de concentration $C = \dfrac{C_0}{100}$.
+
+**2.1.** Préciser le matériel utilisé et le mode opératoire. (0,75 pt)
+
+**2.2.** On dose un volume $V_a = 10\ \text{mL}$ de $S$ par une solution d'hydroxyde de sodium de concentration $C_B = 10^{-1}\ \text{mol/L}$ en présence de phénolphtaléine. Le virage se produit pour $V_B = 25{,}4\ \text{mL}$.
+
+**2.2.1.** Écrire l'équation de la réaction du dosage. (0,25 pt)
+
+**2.2.2.** Calculer $C$, en déduire la valeur réelle de $C_0$ et la comparer à la valeur théorique. (0,75 pt)
+
+On donne : $M(HCOOH) = 46\ \text{g/mol}$.
+""", r"""
+**1.** Un litre de $S_0$ a une masse $1220\ \text{g}$ ($\rho = 1{,}22\ \text{g/cm}^3 = 1220\ \text{g/L}$), dont $98\ \%$ d'acide :
+$$C_0 = \dfrac{\rho \times \dfrac{98}{100}}{M} = \dfrac{1220 \times 0{,}98}{46} = \dfrac{1195{,}6}{46} \approx 26\ \text{mol/L}.$$
+
+**2.1.** On dilue 100 fois, donc $V = 100\,V_0 = 500\ \text{mL}$.
+- Matériel : une pipette jaugée de $5\ \text{mL}$ (avec une poire), une fiole jaugée de $500\ \text{mL}$, de l'eau distillée.
+- Mode opératoire : on prélève $5\ \text{mL}$ de $S_0$ à la pipette jaugée et on les verse dans la fiole jaugée, qui contient déjà un peu d'eau distillée ; on complète avec de l'eau distillée jusqu'au trait de jauge, puis on bouche et on agite pour homogénéiser.
+
+**2.2.1.** $HCOOH + OH^- \longrightarrow HCOO^- + H_2O$.
+
+**2.2.2.** À l'équivalence, $C\,V_a = C_B\,V_B$ :
+$$C = \dfrac{C_B V_B}{V_a} = \dfrac{0{,}1 \times 25{,}4}{10} = 0{,}254\ \text{mol/L}.$$
+D'où la concentration réelle de $S_0$ : $C_0 = 100\,C = 25{,}4\ \text{mol/L}$.
+
+Elle est un peu inférieure à la valeur théorique ($25{,}4 < 26\ \text{mol/L}$, écart d'environ $2\ \%$) : la solution commerciale est légèrement moins concentrée que ne l'indique l'étiquette.
+""", [], chapitre=AB,
+     note="Valeurs identiques à la proposition de corrigé jointe au PDF du sujet (C0 = 26 mol/L, "
+          "V = 500 mL, C = 25,4·10⁻² mol/L, C0 réelle = 25,4 mol/L). Une explication possible de l'écart "
+          "(pureté ou dégradation de la solution) n'est pas demandée par le sujet.")
+
+_add("bac-c-2023-sn-pc-ex4", r"""
+**Exercice 3 (3,5 points)**
+
+Les parties 1 et 2 sont indépendantes.
+
+**1.** Deux plaques verticales $P$ et $P'$ (grilles), distantes de $d = 4\ \text{cm}$, créent entre elles un champ électrique uniforme $\vec{E}$ horizontal, dirigé de $P'$ vers $P$. Une particule de charge $q = -1{,}6 \cdot 10^{-19}\ \text{C}$ et de masse $m = 9{,}1 \cdot 10^{-31}\ \text{kg}$ traverse la plaque $P$ au point $O$ à la date $t = 0$, avec une vitesse $\vec{V}_0$ qui fait l'angle $\alpha$ avec l'axe vertical $Oy$.
+
+*D'après la figure :* l'axe $Ox$ est horizontal, perpendiculaire aux plaques et orienté de $P$ vers $P'$ ; l'axe $Oy$ est vertical, le long de la plaque $P$ ; $\vec{V}_0$ est dirigé entre $Ox$ et $Oy$.
+
+**1.1.** Représenter la force électrique $\vec{F}$ qui s'exerce sur la particule. (0,25 pt)
+
+**1.2.** Quelle condition doit vérifier $E$ pour que le poids $P$ de la particule soit négligeable devant $F$, c'est-à-dire $P < \dfrac{F}{100}$ ? (0,25 pt)
+
+**1.3.** On prend $E = 2 \cdot 10^4\ \text{V/m}$, $V_0 = 10^7\ \text{m/s}$ et $\alpha = 45°$.
+
+**1.3.1.** Établir l'équation de la trajectoire de la particule entre les plaques. (0,75 pt)
+
+**1.3.2.** Exprimer la composante $V_x$ de la vitesse en fonction de l'abscisse $x$. (0,5 pt)
+
+**1.3.3.** Calculer la vitesse $V$ de la particule quand elle atteint $P'$ et l'angle $\beta$ que fait alors son vecteur vitesse avec la verticale. (0,5 pt)
+
+**2.** On éclaire la photocathode d'une cellule photoélectrique, dont le travail d'extraction est $W_0 = 2{,}26\ \text{eV}$, par une radiation de longueur d'onde $\lambda = 0{,}4\ \mu\text{m}$.
+
+**2.1.** Calculer la longueur d'onde seuil $\lambda_0$ de la photocathode. (0,25 pt)
+
+**2.2.** Y a-t-il effet photoélectrique ? Justifier. (0,5 pt)
+
+**2.3.** Calculer le potentiel d'arrêt $U_0$. (0,5 pt)
+
+On donne : $h = 6{,}62 \cdot 10^{-34}\ \text{J.s}$ ; $c = 3 \cdot 10^8\ \text{m/s}$ ; $1\ \text{eV} = 1{,}6 \cdot 10^{-19}\ \text{J}$.
+""", r"""
+**1.1.** $\vec{F} = q\vec{E}$ avec $q < 0$ : $\vec{F}$ est opposée à $\vec{E}$. Elle est horizontale, dirigée de $P$ vers $P'$ (sens de $Ox$).
+
+**1.2.** $P < \dfrac{F}{100} \iff mg < \dfrac{|q|E}{100} \iff E > \dfrac{100\,mg}{|q|}$. Avec $g \approx 10\ \text{m/s}^2$ :
+$$E > \dfrac{100 \times 9{,}1 \cdot 10^{-31} \times 10}{1{,}6 \cdot 10^{-19}} \approx 5{,}7 \cdot 10^{-9}\ \text{V/m}.$$
+Cette condition est largement remplie dans la suite ($E = 2 \cdot 10^4\ \text{V/m}$) : on néglige le poids.
+
+**1.3.1.** Système : la particule, dans un référentiel terrestre supposé galiléen. Seule $\vec{F}$ compte : $\vec{a} = \dfrac{q\vec{E}}{m}$, soit $a_x = \dfrac{|q|E}{m}$ et $a_y = 0$.
+
+Conditions initiales : $x_0 = 0$, $y_0 = 0$ ; $V_{0x} = V_0\sin\alpha$, $V_{0y} = V_0\cos\alpha$ ($\alpha$ est mesuré par rapport à $Oy$).
+$$V_x = \dfrac{|q|E}{m}t + V_0\sin\alpha \qquad V_y = V_0\cos\alpha$$
+$$x = \dfrac{|q|E}{2m}t^2 + (V_0\sin\alpha)\,t \qquad y = (V_0\cos\alpha)\,t$$
+On élimine $t = \dfrac{y}{V_0\cos\alpha}$ :
+$$x = \dfrac{|q|E}{2mV_0^2\cos^2\alpha}\,y^2 + y\tan\alpha.$$
+Application numérique ($\alpha = 45°$, $\tan\alpha = 1$, $\cos^2\alpha = \dfrac{1}{2}$) :
+$$\dfrac{|q|E}{2mV_0^2\cos^2\alpha} = \dfrac{1{,}6 \cdot 10^{-19} \times 2 \cdot 10^4}{2 \times 9{,}1 \cdot 10^{-31} \times 10^{14} \times 0{,}5} \approx 35{,}2\ \text{m}^{-1},$$
+d'où $x \approx 35{,}2\,y^2 + y$ (en mètres) : la trajectoire est un arc de parabole.
+
+**1.3.2.** Théorème de l'énergie cinétique entre $O$ et un point d'abscisse $x$ : seule $\vec{F}$ travaille, $W(\vec{F}) = |q|E\,x$. La composante $V_y$ ne change pas, donc
+$$\dfrac{1}{2}mV_x^2 - \dfrac{1}{2}m(V_0\sin\alpha)^2 = |q|E\,x \iff V_x = \sqrt{V_0^2\sin^2\alpha + \dfrac{2|q|E}{m}x}.$$
+(On obtient la même expression en éliminant $t$ entre $V_x(t)$ et $x(t)$.)
+
+**1.3.3.** En $P'$, $x = d$ :
+$$V = \sqrt{V_0^2 + \dfrac{2|q|Ed}{m}} = \sqrt{10^{14} + \dfrac{2 \times 1{,}6 \cdot 10^{-19} \times 2 \cdot 10^4 \times 0{,}04}{9{,}1 \cdot 10^{-31}}} \approx 1{,}95 \cdot 10^7\ \text{m/s}.$$
+La composante verticale est restée $V_y = V_0\cos\alpha \approx 7{,}07 \cdot 10^6\ \text{m/s}$ :
+$$\cos\beta = \dfrac{V_0\cos\alpha}{V} \approx 0{,}362 \qquad \beta \approx 68{,}8°.$$
+
+**2.1.** $W_0 = \dfrac{hc}{\lambda_0}$, donc
+$$\lambda_0 = \dfrac{hc}{W_0} = \dfrac{6{,}62 \cdot 10^{-34} \times 3 \cdot 10^8}{2{,}26 \times 1{,}6 \cdot 10^{-19}} \approx 5{,}49 \cdot 10^{-7}\ \text{m} \approx 0{,}55\ \mu\text{m}.$$
+
+**2.2.** $\lambda = 0{,}4\ \mu\text{m} < \lambda_0 \approx 0{,}55\ \mu\text{m}$ : l'énergie d'un photon, $\dfrac{hc}{\lambda}$, est supérieure au travail d'extraction. Il y a effet photoélectrique.
+
+**2.3.** Énergie d'un photon :
+$$\dfrac{hc}{\lambda} = \dfrac{6{,}62 \cdot 10^{-34} \times 3 \cdot 10^8}{0{,}4 \cdot 10^{-6}} \approx 4{,}97 \cdot 10^{-19}\ \text{J}, \text{ soit } \dfrac{4{,}965 \cdot 10^{-19}}{1{,}6 \cdot 10^{-19}} \approx 3{,}10\ \text{eV}.$$
+Énergie cinétique maximale des électrons émis : $E_{C\,max} = 3{,}10 - 2{,}26 = 0{,}84\ \text{eV}$.
+
+Le potentiel d'arrêt annule le courant : $e|U_0| = E_{C\,max}$, donc $|U_0| \approx 0{,}84\ \text{V}$, soit $U_0 = U_{AC} \approx -0{,}84\ \text{V}$ (l'anode est au-dessous de la cathode).
+""", [PHOTO], chapitre=MCU,
+     note="Partie 1 jusqu'à 1.3.2 comparée à la proposition de corrigé jointe au PDF du sujet ; "
+          "1.3.3 et la partie 2 n'y figurent pas. Cette proposition écrit la trajectoire avec sin²α et "
+          "cotan α tout en prenant V0y = V0 cos α : c'est incohérent en général, sans effet ici car "
+          "α = 45°. g ≈ 10 m/s² est une hypothèse (non donné dans la partie lue du sujet).")
+
+_add("bac-c-2023-sn-pc-ex5", r"""
+**Exercice 4 (4 points)**
+
+Les parties 1 et 2 sont indépendantes.
+
+**1.** Une bobine longue comporte $N = 1000$ spires de section $S = 20\ \text{cm}^2$ ; sa longueur est $l = 50\ \text{cm}$. On prend $\mu_0 = 4\pi \cdot 10^{-7}\ \text{SI}$.
+
+**1.1.** La bobine est parcourue par un courant continu d'intensité $I = 0{,}8\ \text{A}$. Exprimer le flux propre $\Phi$ à travers la bobine et en déduire l'expression et la valeur de son inductance $L$. (0,75 pt)
+
+**1.2.** La bobine est maintenant parcourue par un courant variable $i(t)$.
+
+*D'après la figure :* entre $t = 0$ et $t = 15\ \text{s}$, $i$ varie par segments de droite : il vaut $4\ \text{A}$ à $t = 0$, décroît jusqu'à $-2\ \text{A}$ à $t = 6\ \text{s}$, remonte jusqu'à $4\ \text{A}$ à $t = 9\ \text{s}$, puis redescend jusqu'à $-2\ \text{A}$ à $t = 15\ \text{s}$.
+
+**1.2.1.** Quel phénomène se produit dans la bobine ? Justifier. (0,25 pt)
+
+**1.2.2.** Calculer la force électromotrice d'auto-induction $e$ sur chacun des intervalles $[0\ ;\ 6\ \text{s}]$, $[6\ ;\ 9\ \text{s}]$ et $[9\ ;\ 15\ \text{s}]$. (1,25 pt)
+
+**1.2.3.** Représenter $e$ en fonction du temps. (0,5 pt)
+
+**2.** L'extrémité $O$ d'une corde verticale est reliée à un vibreur de fréquence $N = 100\ \text{Hz}$ ; l'autre extrémité porte un solide immergé dans l'eau, qui empêche toute réflexion. L'amplitude est $a = 2\ \text{mm}$ et la célérité $C = 40\ \text{m/s}$. À $t = 0$, $O$ passe par sa position d'équilibre dans le sens positif.
+
+**2.1.** Écrire l'équation horaire du mouvement de $O$. (0,25 pt)
+
+**2.2.** Écrire l'équation horaire du mouvement d'un point $M$ situé à $x_M = 30\ \text{cm}$ de $O$, puis calculer sa vitesse maximale. (0,5 pt)
+
+**2.3.** Comparer les mouvements de $M$ et d'un point $N$ situé à $x_N = 50\ \text{cm}$ de $O$. (0,5 pt)
+""", r"""
+**1.1.** Le champ à l'intérieur de la bobine longue est $B = \mu_0\dfrac{N}{l}I$, et chacune des $N$ spires est traversée par $BS$ :
+$$\Phi = N B S = \dfrac{\mu_0N^2S}{l}\,I = L\,I \qquad \text{avec} \qquad L = \dfrac{\mu_0N^2S}{l}.$$
+$$L = \dfrac{4\pi \cdot 10^{-7} \times 1000^2 \times 20 \cdot 10^{-4}}{0{,}5} \approx 5{,}03 \cdot 10^{-3}\ \text{H} \approx 5 \cdot 10^{-3}\ \text{H}.$$
+Pour $I = 0{,}8\ \text{A}$ : $\Phi = L I \approx 4{,}0 \cdot 10^{-3}\ \text{Wb}$.
+
+**1.2.1.** Le courant varie, donc le flux propre $\Phi = L i$ varie : il apparaît dans la bobine une force électromotrice d'auto-induction. C'est le phénomène d'auto-induction.
+
+**1.2.2.** $e = -L\dfrac{di}{dt}$, et $\dfrac{di}{dt}$ est constant sur chaque segment (on prend $L \approx 5 \cdot 10^{-3}\ \text{H}$) :
+- sur $[0\ ;\ 6\ \text{s}]$ : $\dfrac{di}{dt} = \dfrac{-2 - 4}{6} = -1\ \text{A/s}$, donc $e_1 = 5 \cdot 10^{-3}\ \text{V}$ ;
+- sur $[6\ ;\ 9\ \text{s}]$ : $\dfrac{di}{dt} = \dfrac{4 + 2}{3} = 2\ \text{A/s}$, donc $e_2 = -10^{-2}\ \text{V}$ ;
+- sur $[9\ ;\ 15\ \text{s}]$ : $\dfrac{di}{dt} = \dfrac{-2 - 4}{6} = -1\ \text{A/s}$, donc $e_3 = 5 \cdot 10^{-3}\ \text{V}$.
+
+(Expressions du courant : $i_1 = -t + 4$, $i_2 = 2t - 14$, $i_3 = -t + 13$, en ampères, $t$ en secondes.)
+
+**1.2.3.** $e(t)$ est une fonction en créneaux : palier à $+5\ \text{mV}$ de $0$ à $6\ \text{s}$, palier à $-10\ \text{mV}$ de $6$ à $9\ \text{s}$, palier à $+5\ \text{mV}$ de $9$ à $15\ \text{s}$.
+
+**2.1.** $\omega = 2\pi N = 200\pi\ \text{rad/s}$. On écrit $y_O = a\cos(\omega t + \varphi)$. À $t = 0$, $y_O = 0$ et la vitesse est positive : $\cos\varphi = 0$ et $\sin\varphi < 0$, donc $\varphi = -\dfrac{\pi}{2}$.
+$$y_O(t) = 2 \cdot 10^{-3}\cos\left(200\pi t - \dfrac{\pi}{2}\right)\ \text{(m)}.$$
+
+**2.2.** $\lambda = \dfrac{C}{N} = \dfrac{40}{100} = 0{,}4\ \text{m}$. $M$ reproduit le mouvement de $O$ avec le retard $\theta = \dfrac{x_M}{C} = \dfrac{0{,}3}{40} = 7{,}5 \cdot 10^{-3}\ \text{s}$ ; le déphasage est $\dfrac{2\pi x_M}{\lambda} = \dfrac{3\pi}{2}$.
+
+Pour $t \geq 7{,}5\ \text{ms}$ :
+$$y_M(t) = 2 \cdot 10^{-3}\cos\left(200\pi t - \dfrac{\pi}{2} - \dfrac{3\pi}{2}\right) = 2 \cdot 10^{-3}\cos(200\pi t)\ \text{(m)},$$
+et $y_M = 0$ avant.
+
+Vitesse maximale : $V_{max} = a\omega = 2 \cdot 10^{-3} \times 200\pi = 0{,}4\pi \approx 1{,}26\ \text{m/s}$.
+
+**2.3.** $x_N - x_M = 0{,}2\ \text{m} = \dfrac{\lambda}{2}$ : $M$ et $N$ vibrent en opposition de phase (quand $M$ est en haut, $N$ est en bas).
+""", [OND], chapitre=IND,
+     note="La proposition de corrigé jointe au PDF du sujet ne traite pas cet exercice. Lecture de la "
+          "figure de 1.2 : une graduation horizontale vaut 3 s et une graduation verticale principale 2 A ; "
+          "l'énoncé de 2.3 est retranscrit comme comparaison des mouvements de M et N.")
+
+_add("bac-c-2023-sn-pc-ex6", r"""
+**Exercice 5 (3,5 points)**
+
+Le circuit comprend un générateur idéal de tension $E$, un conducteur ohmique de résistance $R$ réglable, un condensateur de capacité $C$, une bobine d'inductance $L$ et de résistance négligeable, et un interrupteur $K$ à deux positions.
+
+**1.** À $t = 0$, on bascule $K$ en position (1) : le condensateur, initialement déchargé, se charge à travers $R$. On enregistre $u_C(t)$ pour $R_1 = 10\ \Omega$ (courbe 1) et pour une valeur inconnue $R_2$ (courbe 2).
+
+*D'après la figure 2 :* les deux courbes partent de $0$ et tendent vers le même palier $u_C = 3\ \text{V}$ ; la tangente à l'origine coupe ce palier à $t \approx 1\ \text{ms}$ pour la courbe 1 et à $t \approx 3\ \text{ms}$ pour la courbe 2.
+
+**1.1.** Comment brancher l'oscilloscope pour visualiser $u_C$ ? (0,25 pt)
+
+**1.2.** Établir l'équation différentielle vérifiée par $u_C$. (0,5 pt)
+
+**1.3.** La solution s'écrit $u_C = A\left(1 - e^{-\frac{t}{\tau}}\right)$. Exprimer les constantes $A$ et $\tau$. (0,5 pt)
+
+**1.4.** Déterminer $E$, $C$ et $R_2$. Quelle est l'influence de $R$ sur la charge ? (1,25 pt)
+
+**2.** Le condensateur de capacité $C = 100\ \mu\text{F}$ étant chargé, on bascule $K$ en position (2) : il se décharge dans la bobine.
+
+*D'après la figure 3 :* la charge $q(t)$ est sinusoïdale, d'amplitude $Q_m = 3 \cdot 10^{-4}\ \text{C}$ et de période $T_0 = 20\ \text{ms}$ ; $q = Q_m$ à $t = 0$.
+
+**2.1.** Établir l'équation différentielle vérifiée par $q$. (0,25 pt)
+
+**2.2.** En déduire l'expression de la période propre $T_0$. (0,5 pt)
+
+**2.3.** Calculer l'inductance $L$. (0,25 pt)
+""", r"""
+**1.1.** On branche la voie de l'oscilloscope aux bornes du condensateur, la masse étant reliée à l'armature reliée au générateur (borne négative), de façon à mesurer $u_C$.
+
+**1.2.** Loi d'additivité des tensions : $u_R + u_C = E$, avec $u_R = Ri$ et $i = \dfrac{dq}{dt} = C\dfrac{du_C}{dt}$ :
+$$RC\dfrac{du_C}{dt} + u_C = E.$$
+
+**1.3.** Avec $u_C = A\left(1 - e^{-\frac{t}{\tau}}\right)$, $\dfrac{du_C}{dt} = \dfrac{A}{\tau}e^{-\frac{t}{\tau}}$. En reportant :
+$$A e^{-\frac{t}{\tau}}\left(\dfrac{RC}{\tau} - 1\right) + A - E = 0 \quad \text{pour tout } t,$$
+donc $A = E$ et $\tau = RC$.
+
+**1.4.**
+- Quand $t$ devient grand, $u_C$ tend vers $A = E$ : d'après le palier, $E = 3\ \text{V}$.
+- Courbe 1 : $\tau_1 = R_1C \approx 1\ \text{ms}$, donc $C = \dfrac{\tau_1}{R_1} = \dfrac{10^{-3}}{10} = 10^{-4}\ \text{F} = 100\ \mu\text{F}$.
+- Courbe 2 : $\tau_2 = R_2C \approx 3\ \text{ms}$, donc $R_2 = \dfrac{\tau_2}{C} = \dfrac{3 \cdot 10^{-3}}{10^{-4}} = 30\ \Omega$.
+
+Plus $R$ est grande, plus $\tau$ est grande : la charge est plus lente (la valeur finale $E$ ne change pas).
+
+**2.1.** Le circuit $LC$ ne contient pas de résistance. $u_C + u_L = 0$ avec $u_C = \dfrac{q}{C}$ et $u_L = L\dfrac{di}{dt} = L\dfrac{d^2q}{dt^2}$ :
+$$\dfrac{d^2q}{dt^2} + \dfrac{1}{LC}\,q = 0.$$
+
+**2.2.** $q = Q_m\cos(\omega_0 t + \varphi)$ est solution si $-\omega_0^2 + \dfrac{1}{LC} = 0$, soit $\omega_0 = \dfrac{1}{\sqrt{LC}}$. La période propre est
+$$T_0 = \dfrac{2\pi}{\omega_0} = 2\pi\sqrt{LC}.$$
+(Comme $q = Q_m$ à $t = 0$, $\varphi = 0$. On vérifie que $Q_m = CE = 10^{-4} \times 3 = 3 \cdot 10^{-4}\ \text{C}$, en accord avec la figure.)
+
+**2.3.**
+$$L = \dfrac{T_0^2}{4\pi^2C} = \dfrac{(20 \cdot 10^{-3})^2}{4\pi^2 \times 10^{-4}} \approx 0{,}101\ \text{H} \approx 0{,}1\ \text{H}.$$
+""", [OSC], chapitre=RLC,
+     note="Valeurs identiques à la proposition de corrigé jointe au PDF du sujet (E = 3 V, "
+          "C = 10⁻⁴ F, R2 = 30 Ω, L ≈ 0,1 H).")
+
 # ═══════════════════════════════ D 2026 — session normale ══════════════════════
 
 _add("bac-d-2026-sn-pc-ex1", r"""
@@ -1226,6 +1543,12 @@ SPELLING_OK = [
     "étheroxyde",
     "éthoxyéthane",
     "éthyle",
+    "empois",
+    "phénolphtaléine",
+    "photocathode",
+    "positon",
+    "vibreur",
+    "homogénéiser",
 ]
 
 
@@ -1314,6 +1637,44 @@ CHECKS: dict[str, list[str]] = {
         "abs(N(Rational(53, 10000)*Rational(9315, 10)*Rational(40015, 10000)/Rational(2259718, 10000)) - 0.087) < 0.0005",
         "abs(N(3*10**8*sqrt(2*Rational(485, 100)/(Rational(40015, 10000)*Rational(9315, 10)))) - 1.53e7) < 0.005e7",
         "abs(N(Rational(40015, 10000)*Rational(153, 10)*10**6/Rational(2219703, 10000)) - 2.76e5) < 0.005e5",
+    ],
+    "bac-c-2023-sn-pc-ex2": [
+        "close(Rational(1, 2)*Rational(1, 2), Rational(1, 4)) and Rational(1, 2) < Rational(3, 4)",
+        "close(2*Rational(20, 1000), Rational(4, 100)) and close(3*Rational(4, 100), Rational(12, 100))",
+        "close(Rational(20 - 5, 40 - 0), Rational(375, 1000)) and close(Rational(375, 1000)*10**-3, Rational(375, 1000000))",
+        "close(Rational(375, 1000000)*Rational(40, 1000)*10**5, Rational(15, 10)) and close(2*Rational(15, 10), 3)",
+        "close(2*Rational(375, 1000000)*10**4, Rational(75, 10))",
+    ],
+    "bac-c-2023-sn-pc-ex3": [
+        "close(1220*Rational(98, 100), Rational(11956, 10)) and abs(N(Rational(11956, 10)/46) - 26) < 0.05",
+        "close(Rational(1, 10)*Rational(254, 10)/10, Rational(254, 1000)) and close(100*Rational(254, 1000), Rational(254, 10))",
+        "close(100*5, 500) and abs(N((26 - Rational(254, 10))/26*100) - 2.3) < 0.05",
+    ],
+    "bac-c-2023-sn-pc-ex4": [
+        "abs(N(100*Rational(91, 10)*10**-31*10/(Rational(16, 10)*10**-19)*10**9) - 5.7) < 0.05",
+        "abs(N(Rational(16, 10)*2*10**4/(2*Rational(91, 10)*10**14*Rational(1, 2))*10**12) - 35.2) < 0.05",
+        "abs(N(sqrt(10**14 + 2*Rational(16, 10)*2*10**4*Rational(4, 100)/Rational(91, 10)*10**12)/10**7) - 1.95) < 0.005",
+        "abs(N(10**7*cos(pi/4)/10**6) - 7.07) < 0.005",
+        "abs(N(10**7*cos(pi/4)/sqrt(10**14 + 2*Rational(16, 10)*2*10**4*Rational(4, 100)/Rational(91, 10)*10**12)) - 0.362) < 0.0005",
+        "abs(N(acos(10**7*cos(pi/4)/sqrt(10**14 + 2*Rational(16, 10)*2*10**4*Rational(4, 100)/Rational(91, 10)*10**12))*180/pi) - 68.8) < 0.05",
+        "abs(N(Rational(662, 100)*10**-34*3*10**8/(Rational(226, 100)*Rational(16, 10)*10**-19)*10**7) - 5.49) < 0.005",
+        "abs(N(Rational(662, 100)*3/(Rational(4, 10))) - 49.65) < 1e-9 and abs(N(Rational(4965, 1000)/Rational(16, 10)) - 3.10) < 0.005",
+        "close(Rational(310, 100) - Rational(226, 100), Rational(84, 100)) and abs(N(Rational(4965, 1000)/Rational(16, 10) - Rational(226, 100)) - 0.84) < 0.005",
+    ],
+    "bac-c-2023-sn-pc-ex5": [
+        "abs(N(4*pi*10**-7*1000**2*20*10**-4/Rational(5, 10)*10**3) - 5.03) < 0.005",
+        "abs(N(4*pi*10**-7*1000**2*20*10**-4/Rational(5, 10)*Rational(8, 10)*10**3) - 4.0) < 0.05",
+        "close(Rational(-2 - 4, 6), -1) and close(Rational(4 + 2, 3), 2) and close(-5*10**-3*(-1)*1000, 5) and close(-5*10**-3*2*100, -1)",
+        "close(-6 + 4, -2) and close(2*6 - 14, -2) and close(2*9 - 14, 4) and close(-9 + 13, 4) and close(-15 + 13, -2)",
+        "close(Rational(40, 100), Rational(4, 10)) and close(Rational(3, 10)/40*1000, Rational(75, 10))",
+        "close(2*pi*Rational(3, 10)/Rational(4, 10), 3*pi/2) and close(-pi/2 - 3*pi/2, -2*pi)",
+        "close(2*10**-3*200*pi, Rational(4, 10)*pi) and abs(N(Rational(4, 10)*pi) - 1.26) < 0.005",
+        "close(Rational(5, 10) - Rational(3, 10), Rational(4, 10)/2)",
+    ],
+    "bac-c-2023-sn-pc-ex6": [
+        "close(10**-3/10, 10**-4) and close(3*10**-3/10**-4, 30)",
+        "close(10**-4*3, 3*10**-4)",
+        "abs(N((20*10**-3)**2/(4*pi**2*10**-4)) - 0.101) < 0.0005",
     ],
     "bac-d-2026-sn-pc-ex1": [
         "close(Rational(5, 10)*cos(0), Rational(1, 2))",
