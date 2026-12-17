@@ -23,6 +23,7 @@ from pydantic import BaseModel, Field
 
 from admin_api import AdminStore, build_admin_router
 from admin_courses import CoursesStore, build_courses_router
+from annales_pc import build_annales_pc_router, default_root as annales_pc_root
 from hint_cache import HintCacheStore, build_hint_cache_router
 from exercise_match import ExerciseIndexStore, build_exercise_match_router
 from admin_chapters import PublicationsStore, RegistryStore, build_chapters_routers
@@ -156,6 +157,11 @@ async def lifespan(_app: FastAPI):
     _app.include_router(chapters_admin)
     _app.include_router(catalog_router)
     log.info("Admin Chapters API mountée sur /admin/chapters + /catalog")
+
+    # Annales de physique-chimie en PDF (sujets et corrigés rangés par scripts/ranger_annales_pc.py)
+    pc_root = annales_pc_root()
+    _app.include_router(build_annales_pc_router(pc_root, api_key=state.api_key))
+    log.info("Annales PC (PDF) montées sur /catalog/annales-pc (dossier : %s)", pc_root)
 
     # Cache des réponses IA des indices (partagé web + mobile)
     hint_cache_dir = json_path.parent / "hint_cache"
