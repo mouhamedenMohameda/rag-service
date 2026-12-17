@@ -450,7 +450,7 @@ Le coefficient de $I^-$ est 2 : $v_{dis}(I^-) = 2v = 10^{-3}\ \text{mol}\cdot\te
 _add("bac-d-2025-sc-pc-ex4", r"""
 **Exercice 3 (5 points)**
 
-Les deux questions sont indépendantes et on prendra $g = 10\ \text{m/s}^2$ et $\pi^2 = 10$.
+Les deux questions sont indépendantes et on prendra $g = 10\ \text{m/s}^2$ et $\pi^2 \approx 10$.
 
 Un pendule élastique est constitué d'un solide S de masse $m$ et d'un ressort élastique à spires non jointives de longueur à vide $l_0$ et de constante de raideur $K = 50\ \text{N/m}$, suspendu verticalement.
 
@@ -678,7 +678,7 @@ Remarque : la valeur tabulée pour l'acide éthanoïque est $K_A \approx 1{,}8 \
 _add("bac-c-2025-sn-pc-ex4", r"""
 **Exercice 3 (3,25 points)**
 
-**1.** Soit un solénoïde de longueur $l = 40\ \text{cm}$, de diamètre $10\ \text{cm}$ et comportant $N = 2000$ spires. Donner l'expression de l'inductance $L$ du solénoïde en fonction de la surface $S$ d'une spire, de la longueur $l$ et de la perméabilité du vide $\mu_0$. Faire l'application numérique. On prendra $\pi^2 = 10$ et $\mu_0 = 4\pi \times 10^{-7}$ S.I. (1 pt)
+**1.** Soit un solénoïde de longueur $l = 40\ \text{cm}$, de diamètre $10\ \text{cm}$ et comportant $N = 2000$ spires. Donner l'expression de l'inductance $L$ du solénoïde en fonction de la surface $S$ d'une spire, de la longueur $l$ et de la perméabilité du vide $\mu_0$. Faire l'application numérique. On prendra $\pi^2 \approx 10$ et $\mu_0 = 4\pi \times 10^{-7}$ S.I. (1 pt)
 
 **2.** Le solénoïde est parcouru par un courant dont l'intensité $i$ varie comme l'indique la courbe. D'après la courbe : $i$ croît linéairement de $-5\ \text{A}$ à $t = 0$ jusqu'à $5\ \text{A}$ à $t = 8\ \text{s}$, reste égale à $5\ \text{A}$ jusqu'à $t = 12\ \text{s}$, puis décroît linéairement jusqu'à $-5\ \text{A}$ à $t = 20\ \text{s}$ (elle s'annule à $t = 16\ \text{s}$).
 
@@ -690,7 +690,7 @@ _add("bac-c-2025-sn-pc-ex4", r"""
 """, r"""
 **1.** Le champ dans un solénoïde long est $B = \mu_0\dfrac{N}{l}i$ ; le flux propre à travers ses $N$ spires est $\Phi = NBS = \mu_0\dfrac{N^2S}{l}\,i = Li$, d'où
 $$L = \dfrac{\mu_0N^2S}{l}, \quad S = \pi\dfrac{d^2}{4} = \pi \times 2{,}5 \times 10^{-3}\ \text{m}^2.$$
-$L = \dfrac{4\pi \times 10^{-7} \times (2000)^2 \times \pi \times 2{,}5 \times 10^{-3}}{0{,}4} = \dfrac{4\pi^2 \times 10^{-3}}{0{,}4} = 0{,}1\ \text{H}$ (avec $\pi^2 = 10$).
+$L = \dfrac{4\pi \times 10^{-7} \times (2000)^2 \times \pi \times 2{,}5 \times 10^{-3}}{0{,}4} = \dfrac{4\pi^2 \times 10^{-3}}{0{,}4} \approx 0{,}1\ \text{H}$ (avec $\pi^2 \approx 10$).
 
 **2.1.** C'est le phénomène d'**auto-induction** : l'intensité $i$ varie, donc le flux propre $\Phi = Li$ varie, ce qui fait apparaître une f.é.m. induite dans le solénoïde lui-même.
 
