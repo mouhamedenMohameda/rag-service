@@ -125,3 +125,28 @@ Oublier un exercice (sa correction ne sera plus réutilisée) :
 ```bash
 curl -s -X DELETE -H "X-Api-Key: $RAG_S2S_KEY" http://127.0.0.1:8001/exercises/<id>
 ```
+
+## 7. Annales de physique-chimie en PDF (sujets et corrigés)
+
+Le site les montre dans « Mes annales » (`/bac`), série par série, année par
+année, session par session. Le rag-service lit le dossier
+`$RAG_PDF_ROOT/annales_pc/<C|D>/` (ou `RAG_ANNALES_PC_DIR`) à chaque requête :
+un PDF ajouté apparaît tout de suite, sans redémarrage ni réindexation. Ce
+dossier n'est pas indexé par `ingest.py` (les mêmes PDF sont déjà indexés sous
+leurs noms d'origine).
+
+Sur le Mac, depuis le dossier rag-service :
+
+```bash
+# 1. voir ce qui serait rangé (lit ~/Downloads et drive_archive/annals)
+python3 scripts/ranger_annales_pc.py
+# 2. copier pour de vrai dans drive_archive/annales_pc (rien n'est effacé ni écrasé)
+python3 scripts/ranger_annales_pc.py --copier
+# 3. envoyer sur le serveur
+rsync -avh '/Users/mohameda/Documents/Bac/drive_archive/annales_pc/' \
+  root@5.189.153.144:/opt/rag-service/pdfs/annales_pc/
+```
+
+Noms rangés : `PC_C_2019_sn_sujet.pdf`, `PC_C_2019_sc_corrige.pdf`,
+`PC_C_2019_sc_corrige_2.pdf` (second corrigé), `PC_D_recueil_2005-2014_corrige.pdf`.
+Un fichier mal reconnu se renomme à la main dans `annales_pc/` en suivant ce modèle.

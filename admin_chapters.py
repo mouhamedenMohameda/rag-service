@@ -33,6 +33,7 @@ Routes catalogue (S2S, appelées par Next.js pour les élèves) :
   - POST /catalog/analyze                     texte d'une photo → exercice du bac
   - GET  /catalog/annales                     parcourir : années d'une série (maths)
   - GET  /catalog/annales?annee=2019          exercices d'une année, par session
+  - GET  /catalog/annales-pc                  annales de physique-chimie en PDF (annales_pc.py)
                                               reconnu, chapitre, notions, annales
 """
 from __future__ import annotations
