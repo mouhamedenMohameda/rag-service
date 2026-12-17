@@ -660,7 +660,7 @@ _add("bac-c-2015-sc-pc-ex5", r"""
 
 **3.2.** Calculer les vitesses des deux particules ($c = 3 \cdot 10^8\ \text{m/s}$).
 """, r"""
-**1.** $^{238}_{92}U \longrightarrow\ ^{226}_{88}Ra + x\,^4_2He + y\,^{\ 0}_{-1}e$.
+**1.** $^{238}_{92}U \longrightarrow\ ^{226}_{88}Ra + x\,{}^4_2He + y\,{}^{\ 0}_{-1}e$.
 
 Conservation du nombre de masse : $238 = 226 + 4x$, donc $x = 3$.
 
