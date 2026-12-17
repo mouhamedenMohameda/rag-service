@@ -655,6 +655,91 @@ _add("bac-d-2022-sn-pc-ex3", _d_sn_ex3_enonce(), CORRECTIONS["bac-c-2022-sn-pc-e
      .replace("le corrigé officiel ne traite pas ces questions", "le corrigé officiel de la série C ne traite pas ces questions (celui de la série D les traite, mêmes résultats)"))
 
 
+
+# ═══════════════════════════ D 2022 — session complémentaire ══════════════════
+# Exercice 1 = exercice 1 de C 2022 SC et exercice 4 = exercice 5 de C 2022 SC
+# (mêmes textes, autres points) ; l'exercice 3 (plan incliné) est dans
+# pc_cinematique (bac-d-2022-sc-pc-ex3).
+
+
+def _bareme(eid: str, remplacements) -> str:
+    """Énoncé d'un exercice de la série C avec le barème de la série D."""
+    t = ENONCES[eid]["enonce"]
+    for old, new in remplacements:
+        assert t.count(old) == 1, old
+        t = t.replace(old, new)
+    return t
+
+
+_add("bac-d-2022-sc-pc-ex1",
+     _bareme("bac-c-2022-sc-pc-ex1", (("(3,75 points)", "(4 points)"),
+                                     ("$t = 10\\ \\text{min}$. (0,5 pt)", "$t = 10\\ \\text{min}$. (0,75 pt)"))),
+     CORRECTIONS["bac-c-2022-sc-pc-ex1"]["correction"], [], chapitre=CIN,
+     note="Même exercice qu'en série C (session complémentaire 2022). Le corrigé officiel de la série D lit la tangente "
+          "par (0 ; 15.10^-6 mol) et (50 min ; 80.10^-6 mol) et trouve v ≈ 1,3.10^-6 mol/min ; la lecture retenue ici (1,36.10^-6) "
+          "est celle du corrigé de la série C, l'écart vient seulement de la lecture graphique.")
+
+_add("bac-d-2022-sc-pc-ex2", r"""
+**Exercice 2 (5 points)**
+
+Un composé organique noté $B$ a pour formule brute $C_3H_6O$. Pour reconnaître la fonction et la formule semi-développée de ce composé, on réalise les expériences suivantes.
+
+**1.** On ajoute à ce composé $B$ quelques gouttes de 2,4-DNPH. Le test se révèle positif. Quelle est la couleur du précipité obtenu ? Déduire de ce test les formules semi-développées possibles pour $B$ en indiquant les noms des composés correspondants. (1,25 pt)
+
+**2.** On fait réagir $B$ avec le réactif de Schiff : on obtient une coloration rose. En déduire la fonction du composé $B$. (0,5 pt)
+
+**3.** Le composé $B$ étudié a été oxydé par une solution aqueuse de dichromate de potassium acidifiée pour donner un acide $C$. Écrire l'équation-bilan de la réaction d'oxydation de $B$. On donne le couple redox $Cr_2O_7^{2-}/Cr^{3+}$. (0,5 pt)
+
+**4.** Le composé $B$ a été obtenu par oxydation d'un alcool $A$.
+
+**4.1.** En déduire la classe, la formule semi-développée et le nom de l'alcool $A$. (0,75 pt)
+
+**4.2.** L'alcool $A$ a été préparé par hydratation d'un alcène. Établir l'équation-bilan de cette réaction en utilisant les formules brutes. Écrire les formules semi-développées des alcools obtenus. L'alcool $A$ est-il majoritaire ou minoritaire ? (0,5 pt)
+
+**5.** On prépare une solution de l'acide $C$ de concentration $C_A = 0{,}01\ \text{mol/L}$. La mesure du pH de cette solution donne $pH = 3{,}45$.
+
+**5.1.** Cet acide est-il fort ou faible ? Justifier la réponse. (0,25 pt)
+
+**5.2.** Calculer le $pK_a$ du couple acide-base associé à $C$. (0,75 pt)
+
+**5.3.** Pour préparer une solution tampon, on mélange un volume $V_A$ de la solution d'acide $C$ avec un volume $V_B$ d'une solution de soude de concentration $C_B = 0{,}01\ \text{mol/L}$. Calculer $V_A$ et $V_B$ nécessaires pour obtenir un volume $V = 30\ \text{mL}$ de la solution tampon. (0,5 pt)
+""", r"""
+**1.** Le précipité obtenu avec la 2,4-DNPH est **jaune-orangé** : $B$ est un composé carbonylé. Avec la formule $C_3H_6O$, deux possibilités :
+- l'aldéhyde $CH_3-CH_2-CHO$ : le propanal ;
+- la cétone $CH_3-CO-CH_3$ : la propanone.
+
+**2.** Le réactif de Schiff rosit : $B$ est un **aldéhyde**, c'est le propanal $CH_3-CH_2-CHO$.
+
+**3.** Demi-équations : $CH_3-CH_2-CHO + H_2O \rightarrow CH_3-CH_2-COOH + 2H^+ + 2e^-$ (×3) et $Cr_2O_7^{2-} + 14H^+ + 6e^- \rightarrow 2Cr^{3+} + 7H_2O$.
+$$3\,CH_3-CH_2-CHO + Cr_2O_7^{2-} + 8H^+ \rightarrow 3\,CH_3-CH_2-COOH + 2Cr^{3+} + 4H_2O$$
+$C$ est l'acide propanoïque.
+
+**4.1.** L'oxydation ménagée d'un alcool primaire donne un aldéhyde : $A$ est un **alcool primaire**, le propan-1-ol $CH_3-CH_2-CH_2OH$.
+
+**4.2.** $C_3H_6 + H_2O \rightarrow C_3H_8O$ : l'hydratation du propène donne deux alcools, le propan-1-ol $CH_3-CH_2-CH_2OH$ et le propan-2-ol $CH_3-CH(OH)-CH_3$.
+D'après la règle de Markovnikov, le groupe $OH$ se fixe de préférence sur le carbone le plus substitué : le propan-2-ol est majoritaire, l'alcool $A$ (propan-1-ol) est **minoritaire**.
+
+**5.1.** Pour un acide fort, on aurait $pH = -\log C_A = 2$. Ici $pH = 3{,}45 > 2$ : l'acide $C$ est **faible**.
+
+**5.2.** $C_2H_5COOH + H_2O \rightleftharpoons C_2H_5COO^- + H_3O^+$.
+$[H_3O^+] = 10^{-3{,}45} \approx 3{,}55 \times 10^{-4}\ \text{mol/L}$ ; $[OH^-]$ est négligeable.
+Électroneutralité : $[C_2H_5COO^-] = [H_3O^+] \approx 3{,}55 \times 10^{-4}\ \text{mol/L}$.
+Conservation de la matière : $[C_2H_5COOH] = C_A - [C_2H_5COO^-] \approx 10^{-2} - 3{,}55 \times 10^{-4} = 9{,}645 \times 10^{-3}\ \text{mol/L}$.
+$$pK_a = pH - \log\frac{[C_2H_5COO^-]}{[C_2H_5COOH]} = 3{,}45 + \log\frac{9{,}645 \times 10^{-3}}{3{,}55 \times 10^{-4}} \approx 4{,}88$$
+
+**5.3.** La solution tampon a $pH = pK_a$ : $[C_2H_5COO^-] = [C_2H_5COOH]$, donc la soude ajoutée transforme la moitié de l'acide : $C_BV_B = \dfrac{C_AV_A}{2}$. Comme $C_A = C_B$, $V_A = 2V_B$.
+Avec $V_A + V_B = 30\ \text{mL}$ : $V_B = 10\ \text{mL}$ et $V_A = 20\ \text{mL}$.
+""", [AB], chapitre=ORG,
+     note="Le corrigé officiel arrondit pKa à 4,9.")
+
+_add("bac-d-2022-sc-pc-ex4",
+     _bareme("bac-c-2022-sc-pc-ex5", (("**Exercice 5 (5 points)**", "**Exercice 4 (5,5 points)**"),
+                                     ("et le compléter. (1,25 pt)", "et le compléter. (1,5 pt)"),
+                                     ("au niveau $n = 3$. (0,5 pt)", "au niveau $n = 3$. (0,75 pt)"))),
+     CORRECTIONS["bac-c-2022-sc-pc-ex5"]["correction"], [OPT], chapitre=PHOTO,
+     note="Même exercice qu'en série C (session complémentaire 2022).")
+
+
 CHECKS: dict[str, list[str]] = {
     "bac-c-2022-sc-pc-ex1": [
         "close(Rational(5, 10)*Rational(10, 1000), Rational(5, 1000))",
@@ -761,5 +846,16 @@ CHECKS: dict[str, list[str]] = {
         "abs(N(Rational(5867, 1000)*10/Rational(167, 100)) - 35.1) < 0.05",
         "abs(N(Rational(384, 100)*10/Rational(167, 100)) - 23.0) < 0.05",
         "abs(N(Rational(32, 10)*10/Rational(167, 100)) - 19.2) < 0.05",
+    ],
+    "bac-d-2022-sc-pc-ex1": [
+        "abs(N((60 - 15)/Rational(33)) - 1.36) < 0.005",
+    ],
+    "bac-d-2022-sc-pc-ex2": [
+        "abs(N(10**Rational(-345, 100)*10**4) - 3.55) < 0.005",
+        "abs(N(Rational(345, 100) + log((Rational(1, 100) - 10**Rational(-345, 100))/10**Rational(-345, 100), 10)) - 4.88) < 0.005",
+        "close(30/Rational(3), 10)",
+    ],
+    "bac-d-2022-sc-pc-ex4": [
+        "abs(N(Rational(136, 10) - Rational(136, 90)) - 12.09) < 0.005",
     ],
 }
