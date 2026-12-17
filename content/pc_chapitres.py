@@ -41,6 +41,7 @@ OPT = "Ondes et Lumière"
 PHOTO = "Effet photoélectrique (Dualité onde-corpuscule)"
 OSC = "Oscillations mécaniques"
 LAP = "Champ magnétique"
+RLC = "Circuits RLC (Régime transitoire et sinusoïdal)"
 
 
 
@@ -127,6 +128,18 @@ CHAPITRES: dict[str, list[dict]] = {
            ["laplace", "i\\vec{\\ell}", "i \\vec{\\ell}"]),
         _n("laplace", "equilibre", "Équilibre et mouvement d'un conducteur dans un champ magnétique",
            ["équilibre", "rails", "tige", "barre", "cadre"]),
+    ],
+    RLC: [
+        _n("rlc", "condensateur", "Condensateur : charge, capacité et courant",
+           ["condensateur", "capacité", "q_a", "courant constant"]),
+        _n("rlc", "transitoire", "Dipôles RC et RL en régime transitoire",
+           ["constante de temps", "\\tau", "régime transitoire", "dipôle rc", "dipôle rl"]),
+        _n("rlc", "sinusoidal", "Circuit RLC en régime sinusoïdal forcé : impédance et Fresnel",
+           ["impédance", "fresnel", "gbf", "déphasage", "sinusoïdal", "intensité efficace"]),
+        _n("rlc", "resonance", "Résonance d'intensité",
+           ["résonance"]),
+        _n("rlc", "oscillations", "Oscillations électriques libres (LC, RLC)",
+           ["oscillations électriques", "circuit lc", "pseudo-période"]),
     ],
     OSC: [
         _n("oscillateurs", "equation", "Équation différentielle et solution sinusoïdale",
