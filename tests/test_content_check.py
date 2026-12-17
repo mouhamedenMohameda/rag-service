@@ -116,3 +116,13 @@ def test_numerotation_decimale():
     assert not [w for w in rep.warnings if "sans réponse" in w]
     rep, _ = _run(CORRECTIONS={"t": {"enonce": "**1.1.** a\n\n**1.2.** b", "correction": "**1.1.** r"}})
     assert any("sans réponse" in w and "1 .2)" in w for w in rep.warnings)
+
+
+def test_equilibre_chimique_pas_pris_pour_left_right():
+    """\\rightleftharpoons (équilibre) n'est pas un \\right orphelin ; un vrai \\left seul l'est."""
+    ok = "**1.** Écrire l'équation.\n\n$HCOOH + H_2O \\rightleftharpoons HCOO^- + H_3O^+$\n"
+    rep, _ = _run(ENONCES={"x": {"enonce": ok}})
+    assert not [e for e in rep.errors if "left" in str(e)]
+    ko = "**1.** Calculer $\\left(\\dfrac{1}{2}$.\n"
+    rep, _ = _run(ENONCES={"x": {"enonce": ko}})
+    assert [e for e in rep.errors if "left" in str(e)]
