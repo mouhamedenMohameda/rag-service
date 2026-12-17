@@ -151,7 +151,7 @@ L'expression de la tension $u$ aux bornes du dipôle $AB$ est : $u = (R + r)i + 
 """, r"""
 **1.1.** $u = E$ est constante : $L\dfrac{di}{dt} = E - (R + r)i$. Pendant le régime transitoire, $i$ croît (figure 2), donc $L\dfrac{di}{dt}$ **décroît** (de $E$ jusqu'à $0$).
 
-**1.2.** À $t = 0$, $i = 0$, donc $E = L\left(\dfrac{di}{dt}\right)_0$, soit $\left(\dfrac{di}{dt}\right)_0 = \dfrac{E}{L}$.
+**1.2.** À $t = 0$, l'intensité du courant est nulle, donc $E = L\left(\dfrac{di}{dt}\right)_0$, soit $\left(\dfrac{di}{dt}\right)_0 = \dfrac{E}{L}$.
 Cette valeur est le coefficient directeur $a$ de la tangente à l'origine : $L = \dfrac{E}{a} = \dfrac{6}{100} = 6 \times 10^{-2}\ \text{H}$.
 
 **1.3.** Pour $t > 5\ \text{ms}$, le régime permanent est atteint : $i = I = 100\ \text{mA}$ constante, donc $\dfrac{di}{dt} = 0$.
@@ -322,7 +322,7 @@ _add("bac-c-2022-sn-pc-ex3", r"""
 
 On dispose d'un ressort à spires non jointives, de masse négligeable et de raideur $K$. À l'une des extrémités du ressort, on accroche un solide $S$ cylindrique creux de masse $m$ et on fixe l'autre extrémité. L'ensemble (ressort-solide) peut glisser sans frottement sur une tige horizontale (figure 1).
 On étudie le mouvement du centre d'inertie $G$ du solide $S$ dans le repère $(O\ ;\ \vec{i})$, $O$ étant la position de $G$ à l'équilibre. À l'instant $t_0$ choisi comme origine des temps, l'abscisse de $G$ est $x_0$ et sa vitesse $V_0$.
-*On donne : $m = 0{,}2\ \text{kg}$ ; $K = 5\ \text{N/m}$ ; $x_0 = 3\ \text{cm}$ et $V_0 = -\dfrac{\pi}{10}\ \text{m/s}$. On prendra $\pi^2 = 10$.*
+*On donne : $m = 0{,}2\ \text{kg}$ ; $K = 5\ \text{N/m}$ ; $x_0 = 3\ \text{cm}$ et $V_0 = -\dfrac{\pi}{10}\ \text{m/s}$. On prendra $\pi^2 \approx 10$.*
 
 **1.** Calculer l'énergie mécanique de l'oscillateur à l'instant $t_0$. On considérera que l'énergie potentielle de pesanteur du solide est nulle sur l'axe $Ox$. (0,5 pt)
 
