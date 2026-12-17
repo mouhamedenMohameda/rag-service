@@ -163,7 +163,7 @@ $C' = \dfrac{2CV}{V'} = \dfrac{2 \times 1{,}5 \times 10^{-2} \times 400}{500} = 
 **3.2.1.** La vitesse instantanée de la réaction est la dérivée de l'avancement par rapport au temps : $V_R = \dfrac{dx}{dt}$. Ici $x = n(I_2) = [I_2] \times V_S$ avec $V_S = V + V'$, d'où la vitesse volumique $V_v = \dfrac{d[I_2]}{dt}$.
 
 **3.2.2.** La vitesse volumique à $t = 15\ \text{min}$ est le coefficient directeur de la tangente :
-$V_v = \dfrac{6 - 1{,}5}{45 - 0} = 0{,}1\ \text{mmol·L}^{-1}\text{·min}^{-1} = 10^{-4}\ \text{mol·L}^{-1}\text{·min}^{-1}$.
+$V_v = \dfrac{6 - 1{,}5}{45 - 0} = 0{,}1\ \text{mmol}\cdot\text{L}^{-1}\cdot\text{min}^{-1} = 10^{-4}\ \text{mol}\cdot\text{L}^{-1}\cdot\text{min}^{-1}$.
 Avec $V_S = 0{,}9\ \text{L}$ : $V_R = V_v \times V_S = 10^{-4} \times 0{,}9 = 9 \times 10^{-5}\ \text{mol/min}$.
 
 **4.** D'après l'équation-bilan, à chaque instant :
@@ -477,7 +477,7 @@ $$i = \frac{\lambda D}{a}$$
 | Couleur du filtre | bleu | vert | orange | rouge |
 
 **3.** Les franges brillantes sont aux abscisses $x_k = k\dfrac{\lambda D}{a}$ ; la frange centrale correspond à $k = 0$, la 2ᵉ frange brillante à $k = 2$ :
-$x_2 = 2i = \dfrac{2 \times 0{,}52 \times 10^{-6} \times 1}{10^{-3}} = 1{,}04 \times 10^{-3}\ \text{m} = 1{,}04\ \text{mm}$.
+$x_2 = \dfrac{2\lambda_2 D}{a} = \dfrac{2 \times 0{,}52 \times 10^{-6} \times 1}{10^{-3}} = 1{,}04 \times 10^{-3}\ \text{m} = 1{,}04\ \text{mm}$.
 
 **4.1.** On observe une frange centrale brillante blanche, entourée de quelques franges irisées (colorées) ; plus loin, les franges des différentes couleurs se superposent et l'écran paraît uniformément blanchâtre : c'est le « blanc d'ordre supérieur ».
 
@@ -520,9 +520,9 @@ Le courant s'annule quand les électrons les plus rapides arrivent à l'anode av
 $$U_0 = -\frac{W - W_0}{e} = -\frac{hC}{e}\left(\frac{1}{\lambda}\right) + \frac{hC}{e\lambda_0}$$
 
 **2.2.** La courbe est une droite $U_0 = a\left(\dfrac{1}{\lambda}\right) + b$ avec
-$a = \dfrac{0 - 2{,}3}{1{,}85 \times 10^{6} - 0} \approx -1{,}243 \times 10^{-6}\ \text{V·m}$ et $b = 2{,}3\ \text{V}$.
+$a = \dfrac{0 - 2{,}3}{1{,}85 \times 10^{6} - 0} \approx -1{,}243 \times 10^{-6}\ \text{V}\cdot\text{m}$ et $b = 2{,}3\ \text{V}$.
 Par identification, $-\dfrac{hC}{e} = a$, d'où
-$h = \dfrac{|a|\,e}{C} \approx \dfrac{1{,}243 \times 10^{-6} \times 1{,}6 \times 10^{-19}}{3 \times 10^{8}} \approx 6{,}63 \times 10^{-34}\ \text{J·s}$.
+$h = \dfrac{|a|\,e}{C} \approx \dfrac{1{,}243 \times 10^{-6} \times 1{,}6 \times 10^{-19}}{3 \times 10^{8}} \approx 6{,}63 \times 10^{-34}\ \text{J}\cdot\text{s}$.
 Et $b = \dfrac{hC}{e\lambda_0}$ : le seuil correspond à $U_0 = 0$, c'est-à-dire à $\dfrac{1}{\lambda_0} = 1{,}85 \times 10^{6}\ \text{m}^{-1}$, d'où
 $\lambda_0 = \dfrac{hC}{eb} \approx \dfrac{6{,}63 \times 10^{-34} \times 3 \times 10^{8}}{1{,}6 \times 10^{-19} \times 2{,}3} \approx 0{,}54 \times 10^{-6}\ \text{m} = 0{,}54\ \text{µm}$.
 
@@ -629,7 +629,7 @@ On compare $\dfrac{n(S_2O_8^{2-})_0}{1} = 8 \times 10^{-3}\ \text{mol}$ et $\dfr
 $$V_R = V_S\,\frac{d[I_2]}{dt}$$
 
 **2.2.** À $t = 45\ \text{s}$, $\dfrac{d[I_2]}{dt}$ est le coefficient directeur de la tangente :
-$\dfrac{d[I_2]}{dt} = \dfrac{(4{,}25 - 2{,}25) \times 10^{-2}}{50 - 10} = 5 \times 10^{-4}\ \text{mol·L}^{-1}\text{·s}^{-1}$, donc
+$\dfrac{d[I_2]}{dt} = \dfrac{(4{,}25 - 2{,}25) \times 10^{-2}}{50 - 10} = 5 \times 10^{-4}\ \text{mol}\cdot\text{L}^{-1}\cdot\text{s}^{-1}$, donc
 $V_R = 0{,}1 \times 5 \times 10^{-4} = 5 \times 10^{-5}\ \text{mol/s}$.
 
 **2.3.** Le temps de demi-réaction $t_{1/2}$ est la durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale : $x(t_{1/2}) = \dfrac{x_f}{2}$.
