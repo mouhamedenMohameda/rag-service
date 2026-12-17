@@ -9,7 +9,9 @@ Règles :
     s'il trouve une erreur ;
   - la correction n'est écrite que si l'énoncé en base est EXACTEMENT l'énoncé
     vérifié du module (sinon la correction pourrait ne pas lui correspondre) :
-    charger d'abord les énoncés (scripts/load_enonces.py) ;
+    charger d'abord les énoncés (scripts/load_enonces.py). Si l'énoncé vérifié
+    a déjà été chargé puis retouché dans l'admin, l'exercice est seulement
+    signalé (« à revoir à la main ») : ni erreur, ni écrasement ;
   - un exercice validé par l'admin n'est jamais modifié ;
   - une correction déjà présente est gardée, sauf --force-corrections ;
   - exception, sans --force-corrections : si le module donne ``anciens`` (les
@@ -79,6 +81,12 @@ def main() -> int:
         if e.get("validated_by_admin") and not (ancienne and auto):
             print(f"  · {eid} : validé par l'admin, non modifié"); continue
         if (e.get("ennonce_complet") or "").strip() != item["enonce"].strip():
+            if (e.get("enonce_source") or e.get("ennonce_ocr")) and not e.get("is_skeleton"):
+                # L'énoncé vérifié a déjà été chargé (le texte OCR est mis de côté)
+                # puis retouché dans l'admin : on garde sa version, sans correction
+                # automatique qui pourrait ne plus lui correspondre.
+                print(f"  · {eid} : énoncé retouché dans l'admin, correction non chargée (à revoir à la main)")
+                continue
             print(f"  ✗ {eid} : l'énoncé en base n'est pas l'énoncé vérifié — charge d'abord les énoncés")
             problems += 1
             continue

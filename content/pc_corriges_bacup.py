@@ -21,19 +21,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_bacup --apply
 """
 
-CIN = "Cinétique chimique"
-AB = "Acides et bases"
-ORG = "Chimie organique"
-CH = "Cinématique et lois de Newton"
-MCU = "Mouvements dans des champs uniformes"
-GRAV = "Gravitation et Satellites"
-NUC = "Radioactivité et réactions nucléaires"
-IND = "Induction électromagnétique"
-OND = "Ondes mécaniques"
-OPT = "Interférences lumineuses"
-PHOTO = "Effet photoélectrique"
-OSC = "Oscillateurs mécaniques"
-LAP = "Force de Laplace"
+from pc_chapitres import AB, CH, CIN, GRAV, IND, LAP, MCU, NUC, OND, OPT, ORG, OSC, PHOTO  # noqa: E402,F401
 
 BACUP = "*Corrigé BacUp (non officiel).*"
 

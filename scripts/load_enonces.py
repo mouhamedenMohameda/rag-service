@@ -18,7 +18,8 @@ Règles :
     content/ après un premier chargement) : une retouche de l'admin, elle, n'est
     jamais écrasée ;
   - tout reste en brouillon (validated_by_admin = False) ;
-  - le chapitre doit déjà exister pour la même matière ;
+  - le chapitre doit déjà exister pour la même matière, ou faire partie du
+    catalogue relu d'une matière sans cours (content/pc_chapitres.py) ;
   - sauvegarde automatique dans json_backups/ avant écriture.
 """
 from __future__ import annotations
@@ -35,6 +36,18 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "content"))
 
 from admin_api import AdminStore  # noqa: E402
+
+
+def catalogue_chapitres() -> dict[str, set]:
+    """{matière: chapitres} des modules de content/ qui définissent MATIERE + CHAPITRES."""
+    out: dict[str, set] = {}
+    for p in sorted((ROOT / "content").glob("*.py")):
+        if p.stem.startswith("_"):
+            continue
+        m = importlib.import_module(p.stem)
+        if isinstance(getattr(m, "CHAPITRES", None), dict) and getattr(m, "MATIERE", None):
+            out.setdefault(m.MATIERE, set()).update(m.CHAPITRES)
+    return out
 
 
 def main() -> int:
@@ -70,6 +83,12 @@ def main() -> int:
     for e in data:
         if e.get("chapitre"):
             known.setdefault(e.get("matiere_id"), set()).add(e["chapitre"])
+    in_base = {m: set(v) for m, v in known.items()}
+    # Chapitres du catalogue d'une matière sans cours (content/pc_chapitres.py :
+    # MATIERE + CHAPITRES) : liste fermée et relue, acceptée même si aucun
+    # exercice de la base ne porte encore ce chapitre.
+    for m, chs in catalogue_chapitres().items():
+        known.setdefault(m, set()).update(chs)
 
     print(f"== {args.content} — {len(enonces)} énoncé(s) — "
           f"{'ÉCRITURE' if args.apply else 'SIMULATION (ajoute --apply pour écrire)'}\n")
@@ -83,6 +102,7 @@ def main() -> int:
         bad = [c for c in [item["chapitre"], *item.get("chapitres", [])] if c not in known.get(mat, set())]
         if bad:
             print(f"  ✗ {eid} : chapitre inconnu {bad}"); errors += 1; continue
+        nouveaux = [c for c in [item["chapitre"], *item.get("chapitres", [])] if c not in in_base.get(mat, set())]
         if e.get("validated_by_admin"):
             print(f"  · {eid} : validé par l'admin, non modifié"); continue
         cur = (e.get("ennonce_complet") or "").strip()
@@ -91,7 +111,12 @@ def main() -> int:
         has_text = len(cur) >= 40
         # replace_ocr : une seule fois (tant que le texte OCR n'a pas été mis de côté),
         # pour ne jamais écraser une correction faite ensuite par l'admin.
-        ocr_once = item.get("replace_ocr") and not e.get("ennonce_ocr")
+        # Déjà chargé une fois depuis content/ (repère posé à l'écriture ; pour les
+        # chargements plus anciens, la note du module recopiée dans note_admin) :
+        # un texte différent est alors une retouche de l'admin, à garder.
+        deja_charge = bool(e.get("enonce_source")) or (
+            bool(item.get("note")) and (e.get("note_admin") or "").startswith(item["note"]))
+        ocr_once = item.get("replace_ocr") and not e.get("ennonce_ocr") and not deja_charge
         # Version antérieure de ce même énoncé vérifié, encore telle quelle en base.
         ancien = bool(cur) and cur in {a.strip() for a in item.get("anciens", [])}
         if has_text and not e.get("is_skeleton") and not (args.force or ocr_once or ancien):
@@ -104,13 +129,16 @@ def main() -> int:
         e["chapitres"] = list(dict.fromkeys([item["chapitre"], *item.get("chapitres", [])]))
         e["is_skeleton"] = False
         e["validated_by_admin"] = False
+        e["enonce_source"] = args.content  # repère : énoncé vérifié chargé depuis content/
         if item.get("note"):
             e["note_admin"] = item["note"]
         e["updated_at"] = now
         changes += 1
         extra = f" (+ {', '.join(item['chapitres'])})" if item.get("chapitres") else ""
         print(f"  + {eid} : {item['chapitre']}{extra}" + (" ⚠ note" if item.get("note") else "")
-              + (" (remplace une version antérieure)" if ancien else ""))
+              + (" (remplace une version antérieure)" if ancien else "")
+              + (f" (nouveau chapitre dans la base : {', '.join(nouveaux)})" if nouveaux else ""))
+        in_base.setdefault(mat, set()).update(nouveaux)
 
     if errors:
         print(f"\n{errors} erreur(s) : rien n'a été écrit.")
