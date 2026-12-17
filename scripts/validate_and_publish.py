@@ -74,6 +74,12 @@ def main() -> int:
         if ch and notions and _canon_matiere(getattr(m, "MATIERE", "")) == a.matiere:
             ids = [n["id"] for n in notions if a.filiere in n.get("series", [a.filiere])]
             chap_notions.setdefault(ch.strip(), []).extend(i for i in ids if i not in chap_notions.get(ch.strip(), []))
+        # Chapitres sans cours (physique-chimie, content/pc_chapitres.py) : notions par chapitre.
+        chs = getattr(m, "CHAPITRES", None)
+        if isinstance(chs, dict) and _canon_matiere(getattr(m, "MATIERE", "")) == a.matiere:
+            for c, ns in chs.items():
+                ids = [n["id"] for n in ns if a.filiere in n.get("series", [a.filiere])]
+                chap_notions.setdefault(c.strip(), []).extend(i for i in ids if i not in chap_notions.get(c.strip(), []))
 
     data = bac.load()
     stamp = datetime.now().isoformat(timespec="seconds")
