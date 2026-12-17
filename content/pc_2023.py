@@ -291,7 +291,7 @@ $|\Delta\varphi| = 2\pi\dfrac{\Delta t}{T'} = 2\pi \times \dfrac{1{,}25}{10} = \
 $u_A$ est en retard sur $u_B$ : le déphasage de $u_A$ par rapport à $u_B$ est négatif, $\varphi \approx -\dfrac{\pi}{4}\ \text{rad}$ (effet capacitif).
 
 **3.3.** $N' = \dfrac{1}{T'} = 500\ \text{Hz}$ et $\omega' = 1000\pi\ \text{rad/s}$.
-$\tan\varphi = \dfrac{L\omega' - \dfrac{1}{C\omega'}}{R + r} = \dfrac{5{,}9 \times 10^{-2} \times 1000\pi - \dfrac{1}{1{,}1 \times 10^{-6} \times 1000\pi}}{108} \approx \dfrac{185 - 289}{108} \approx -0{,}97$,
+$\tan\varphi = \dfrac{L\omega' - \dfrac{1}{C\omega'}}{R + r} = \dfrac{5{,}9 \times 10^{-2} \times 1000\pi - \dfrac{1}{1{,}1 \times 10^{-6} \times 1000\pi}}{108} \approx \dfrac{185 - 289}{108} \approx -0{,}96$,
 d'où $\varphi \approx -0{,}77\ \text{rad} \approx -0{,}24\pi$, en accord avec la lecture $-\dfrac{\pi}{4}$.
 """, [OSC], chapitre=RLC,
      note="2.3 : le corrigé officiel donne L = 5,82.10^-2 H en prenant π² ≈ 10 ; sans arrondi, L ≈ 5,9.10^-2 H. "
