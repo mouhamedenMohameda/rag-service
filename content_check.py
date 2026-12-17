@@ -121,7 +121,8 @@ def check_latex_structure(where: str, text: str, rep: Report) -> None:
                 break
         if depth != 0:
             rep.err(where, f"accolades déséquilibrées dans ${src[:60]}$")
-        if src.count("\\left") != src.count("\\right"):
+        # \left( … \right), mais pas \rightleftharpoons (équilibre chimique)
+        if len(re.findall(r"\\left(?![a-zA-Z])", src)) != len(re.findall(r"\\right(?![a-zA-Z])", src)):
             rep.err(where, f"\\left/\\right non appariés dans ${src[:60]}$")
         begins = re.findall(r"\\begin\{(\w+\*?)\}", src)
         ends = re.findall(r"\\end\{(\w+\*?)\}", src)
