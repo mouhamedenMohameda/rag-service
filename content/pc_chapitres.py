@@ -22,6 +22,27 @@ from __future__ import annotations
 
 MATIERE = "pc"
 
+# Intitulés des chapitres, EXACTEMENT tels qu'ils sont écrits dans la base du
+# serveur (relevé du 17/12/2026). Les modules pc_*.py de content/ les importent
+# d'ici : un renommage se fait à un seul endroit. La base a aussi des doublons
+# (« Acides et Bases », « Mécanique de Newton », « Physique Nucléaire »…) :
+# on range le contenu vérifié sous l'intitulé du référentiel officiel.
+# Force de Laplace → « Champ magnétique », interférences → « Ondes et Lumière ».
+CIN = "Cinétique chimique"
+AB = "Équilibres chimiques et pH des solutions aqueuses"
+ORG = "Chimie Organique"
+CH = "Cinématique et lois de Newton"
+MCU = "Mouvements dans des champs uniformes"
+GRAV = "Gravitation et Satellites"
+NUC = "Radioactivité et réactions nucléaires"
+IND = "Induction et auto-induction électromagnétique"
+OND = "Ondes mécaniques"
+OPT = "Ondes et Lumière"
+PHOTO = "Effet photoélectrique (Dualité onde-corpuscule)"
+OSC = "Oscillations mécaniques"
+LAP = "Champ magnétique"
+
+
 
 def _n(chap: str, slug: str, label: str, keywords: list[str], series=("C", "D")) -> dict:
     return {"id": f"pc.{chap}.{slug}", "label": label, "series": list(series), "keywords": keywords}
@@ -29,7 +50,7 @@ def _n(chap: str, slug: str, label: str, keywords: list[str], series=("C", "D"))
 
 CHAPITRES: dict[str, list[dict]] = {
     # ─── Physique ────────────────────────────────────────────────────────
-    "Cinématique et lois de Newton": [
+    CH: [
         _n("newton", "cinematique", "Vitesse, accélération et équations horaires",
            ["équation horaire", "équations horaires", "rectiligne uniforme", "uniformément",
             "chronophotograph", "vitesse instantanée", "nature du mouvement"]),
@@ -51,7 +72,7 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("newton", "ressort", "Ressort : tension et allongement",
            ["ressort", "raideur", "allongement"]),
     ],
-    "Mouvements dans des champs uniformes": [
+    MCU: [
         _n("champs", "pesanteur", "Projectile dans le champ de pesanteur uniforme",
            ["parabol", "portée", "flèche", "champ de pesanteur"]),
         _n("champs", "champ-electrique", "Particule chargée dans un champ électrique uniforme",
@@ -64,7 +85,7 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("champs", "energie", "Énergie cinétique d'une particule accélérée",
            ["énergie cinétique", "e_c"]),
     ],
-    "Gravitation et Satellites": [
+    GRAV: [
         _n("gravitation", "loi", "Loi de la gravitation universelle et champ de gravitation",
            ["gravitation universelle", "gravitation", "attraction", "champ de gravitation",
             "6{,}67"]),
@@ -77,7 +98,7 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("gravitation", "energie", "Énergie d'un satellite",
            ["énergie potentielle", "énergie mécanique", "énergie cinétique"]),
     ],
-    "Radioactivité et réactions nucléaires": [
+    NUC: [
         _n("nucleaire", "noyau", "Composition du noyau et isotopes",
            ["noyau", "nucléon", "isotope", "protons", "neutrons"]),
         _n("nucleaire", "desintegrations", "Désintégrations α, β, γ et lois de conservation",
@@ -90,7 +111,7 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("nucleaire", "datation", "Datation par radioactivité",
            ["datation", "carbone 14", "âge"]),
     ],
-    "Induction électromagnétique": [
+    IND: [
         _n("induction", "flux", "Flux magnétique",
            ["flux"]),
         _n("induction", "fem", "Force électromotrice induite (loi de Lenz-Faraday)",
@@ -101,13 +122,13 @@ CHAPITRES: dict[str, list[dict]] = {
            ["énergie magnétique", "\\frac{1}{2}li", "\\dfrac{1}{2}li", "\\frac{1}{2} l i",
             "\\dfrac{1}{2} l i"]),
     ],
-    "Force de Laplace": [
+    LAP: [
         _n("laplace", "force", "Force de Laplace sur un conducteur parcouru par un courant",
            ["laplace", "i\\vec{\\ell}", "i \\vec{\\ell}"]),
         _n("laplace", "equilibre", "Équilibre et mouvement d'un conducteur dans un champ magnétique",
            ["équilibre", "rails", "tige", "barre", "cadre"]),
     ],
-    "Oscillateurs mécaniques": [
+    OSC: [
         _n("oscillateurs", "equation", "Équation différentielle et solution sinusoïdale",
            ["équation différentielle", "\\ddot", "sinusoïdal", "pulsation", "amplitude"]),
         _n("oscillateurs", "periode", "Période propre de l'oscillateur",
@@ -117,7 +138,7 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("oscillateurs", "pendule", "Pendule pesant et pendule simple",
            ["pendule"]),
     ],
-    "Ondes mécaniques": [
+    OND: [
         _n("ondes", "propagation", "Propagation : célérité, période et longueur d'onde",
            ["célérité", "longueur d'onde", "propagation", "corde"]),
         _n("ondes", "elongation", "Élongation d'un point et comparaison des phases",
@@ -127,13 +148,13 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("ondes", "interferences", "Interférences mécaniques",
            ["interférence", "nappe", "immobiles"]),
     ],
-    "Interférences lumineuses": [
+    OPT: [
         _n("optique", "difference-de-marche", "Différence de marche, franges et interfrange",
            ["différence de marche", "interfrange", "frange", "fentes"]),
         _n("optique", "longueur-onde", "Longueur d'onde et lumière blanche",
            ["longueur d'onde", "lumière blanche", "radiation", "monochromatique"]),
     ],
-    "Effet photoélectrique": [
+    PHOTO: [
         _n("photo", "photon", "Photon, seuil et travail d'extraction",
            ["photon", "seuil", "travail d'extraction", "photoélectrique", "cellule"]),
         _n("photo", "energie-cinetique", "Énergie cinétique des électrons et potentiel d'arrêt",
@@ -142,7 +163,7 @@ CHAPITRES: dict[str, list[dict]] = {
            ["niveau d'énergie", "niveaux d'énergie", "état fondamental", "ionisation"]),
     ],
     # ─── Chimie ──────────────────────────────────────────────────────────
-    "Cinétique chimique": [
+    CIN: [
         _n("cinetique", "vitesse", "Vitesse de formation ou de disparition",
            ["vitesse"]),
         _n("cinetique", "avancement", "Avancement, tableau d'évolution et quantités de matière",
@@ -154,7 +175,7 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("cinetique", "suivi", "Suivi d'une réaction par dosage ou par mesure",
            ["dosage", "trempe", "glacée", "thiosulfate", "spectrophotom"]),
     ],
-    "Acides et bases": [
+    AB: [
         _n("acide-base", "ph", "pH, acide fort et base forte",
            ["ph", "acide fort", "base forte"]),
         _n("acide-base", "pka", "Acide faible, base faible : Ka et pKa",
@@ -168,7 +189,7 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("acide-base", "dilution", "Préparation et dilution d'une solution",
            ["dilu", "fiole"]),
     ],
-    "Chimie organique": [
+    ORG: [
         _n("organique", "nomenclature", "Formules, nomenclature et isomérie",
            ["isomère", "nomenclature", "semi-développée", "formule brute", "nommer"]),
         _n("organique", "alcools", "Alcools et oxydation ménagée (aldéhydes, cétones)",

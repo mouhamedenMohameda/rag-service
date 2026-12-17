@@ -10,10 +10,7 @@ Les figures ne sont pas reproduites : quand une donnée n'est lisible que sur la
 elle est écrite dans l'énoncé (« D'après la figure : … »).
 """
 
-CH = "Cinématique et lois de Newton"
-MCU = "Mouvements dans des champs uniformes"
-GRAV = "Gravitation et Satellites"
-NUC = "Radioactivité et réactions nucléaires"
+from pc_chapitres import CH, GRAV, MCU, NUC  # noqa: E402
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}

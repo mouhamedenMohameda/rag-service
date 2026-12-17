@@ -86,6 +86,15 @@ PYEOF
 "$PY" scripts/seed_skeletons.py --from-year 2000 --to-year 2000 --only filiere=C,matiere=math >/dev/null 2>&1 \
   && echo "  squelettes C 2000 : ok" || echo "  (squelettes C 2000 : échec)"
 
+# Cases manquantes de tous les exercices de content/ (physique-chimie comprise),
+# avec l'id exact du module : sans elles, load_enonces dit « exercice introuvable ».
+out=$("$PY" scripts/seed_content_skeletons.py --apply 2>&1); rc=$?
+if [ $rc -ne 0 ]; then
+  echo "✗ squelettes du contenu :"; grep -E "✗|rror" <<<"$out" | head -20; fail=1
+else
+  echo "  squelettes du contenu : $(grep -c '^  + ' <<<"$out") créé(s)"
+fi
+
 # Affiche les lignes d'erreur d'un chargement (30 au plus, et combien il en reste).
 liste_erreurs() {
   local lignes n

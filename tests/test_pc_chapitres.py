@@ -54,16 +54,16 @@ def test_chaque_exercice_verifie_est_range_sous_une_notion_de_son_chapitre():
 
 
 def test_ph_mot_entier():
-    n = pc.notions_of("Acides et bases")
+    n = pc.notions_of(pc.AB)
     assert "pc.acide-base.ph" in pc.detect("Le pH vaut 3.", n)
     assert "pc.acide-base.ph" not in pc.detect("Le photon et le graphe.", n)
 
 
 def _fake():
     data = [
-        {"id": "bac-c-2015-sc-pc-ex2", "filiere_id": "C", "matiere_id": "pc", "chapitre": "Acides et bases",
-         "chapitres": ["Acides et bases"], "notion_ids": ["pc.vieux-tag"]},
-        {"id": "pc-non-verifie", "filiere_id": "D", "matiere_id": "pc", "chapitre": "Acides et bases",
+        {"id": "bac-c-2015-sc-pc-ex2", "filiere_id": "C", "matiere_id": "pc", "chapitre": pc.AB,
+         "chapitres": [pc.AB], "notion_ids": ["pc.vieux-tag"]},
+        {"id": "pc-non-verifie", "filiere_id": "D", "matiere_id": "pc", "chapitre": pc.AB,
          "notion_ids": ["x"]},
         {"id": "bac-c-2015-sc-pc-ex4", "filiere_id": "C", "matiere_id": "pc", "chapitre": "Ondes mécaniques"},
     ]
@@ -77,8 +77,8 @@ def test_plan_registre_listes_et_notions():
     p = loader.plan(data, registry, pubs, [pc], loader.verified_texts())
     assert len(p["reg_new"]) == sum(len(v) for v in pc.CHAPITRES.values())
     lists = {(f, ch) for f, m, ch, ids in p["lists"]}
-    # Acides et bases : C et D ont des exercices ; Ondes (C) : liste de l'admin gardée.
-    assert ("C", "Acides et bases") in lists and ("D", "Acides et bases") in lists
+    # Acides et bases (pc.AB) : C et D ont des exercices ; Ondes (C) : liste de l'admin gardée.
+    assert ("C", pc.AB) in lists and ("D", pc.AB) in lists
     assert ("C", "Ondes mécaniques") not in lists
     e = data[0]
     assert e["notion_ids"][0] == "pc.vieux-tag" and "pc.acide-base.pka" in e["notion_ids"]
@@ -94,7 +94,7 @@ def test_chargement_puis_publication_de_bout_en_bout(tmp_path):
     texts_mod = importlib.import_module("pc_corriges_bacup")
     eid = "bac-c-2015-sc-pc-ex2"
     e = {"id": eid, "filiere_id": "C", "matiere_id": "pc", "annee": 2015, "session": "SC",
-         "exercice_numero": 2, "chapitre": "Acides et bases", "chapitres": ["Acides et bases"],
+         "exercice_numero": 2, "chapitre": pc.AB, "chapitres": [pc.AB],
          "ennonce_complet": texts_mod.ENONCES[eid]["enonce"],
          "correction": texts_mod.CORRECTIONS[eid]["correction"], "validated_by_admin": False}
     (tmp_path / "json_bac.json").write_text(json.dumps([e]), encoding="utf-8")
@@ -111,5 +111,5 @@ def test_chargement_puis_publication_de_bout_en_bout(tmp_path):
     assert data[0]["validated_by_admin"] is True
     assert "pc.acide-base.pka" in data[0]["notion_ids"]
     pubs = json.loads((tmp_path / "publications.json").read_text(encoding="utf-8"))
-    pub = next(v for v in pubs.values() if v["chapitre"] == "Acides et bases")
+    pub = next(v for v in pubs.values() if v["chapitre"] == pc.AB)
     assert pub["status"] == "published" and "pc.acide-base.ph" in pub["notion_ids"]
