@@ -107,3 +107,10 @@ On se propose dans cet exercice de calculer la limite de la suite numérique de 
 
 **c)** Déduire de ce qui précède $\displaystyle\lim_{n \to +\infty} U_n$.
 """, chapitres=[IN, "Suites numériques"], note="Le terme général $U_n$ est lu $\\sqrt[n]{n!}/n$ (le recueil a perdu le signe racine n-ième) ; il est cohérent avec la question 4.b), qui donne $\\ln U_n = \\frac{1}{n}\\ln\\frac{n!}{n^n}$.")
+
+# Exercice 2 (géométrie dans l'espace) : la base n'a pas encore de chapitre de maths
+# « Géométrie dans l'espace » et load_enonces.py refuse un chapitre inconnu (il
+# bloquait tout le fichier, et donc les corrections des exercices 1, 3 et 4).
+# L'énoncé vérifié reste ici, intact, mais n'est pas chargé tant que ce chapitre
+# n'existe pas : le remettre dans ENONCES à ce moment-là.
+EN_ATTENTE: dict[str, dict] = {"bac-c-2012-sn-math-ex2": ENONCES.pop("bac-c-2012-sn-math-ex2")}

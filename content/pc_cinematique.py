@@ -25,6 +25,15 @@ def _add(eid: str, enonce: str, correction: str, chapitres=None, note: str = "",
     CORRECTIONS[eid] = {"enonce": enonce.strip() + "\n", "correction": correction.strip() + "\n", "note": note}
 
 
+def _version_anterieure(eid: str, actuel: str, avant: str) -> None:
+    """Retouche de forme faite après un premier chargement : le texte chargé avant
+    (``avant`` à la place de ``actuel``) est remplacé par load_enonces.py s'il est
+    encore tel quel en base. Une retouche de l'admin n'est jamais écrasée."""
+    texte = ENONCES[eid]["enonce"]
+    assert actuel in texte, eid
+    ENONCES[eid].setdefault("anciens", []).append(texte.replace(actuel, avant))
+
+
 # ═══════════════════════════════ D 2015 — session complémentaire ══════════════
 
 _add("bac-d-2015-sc-pc-ex3", r"""
@@ -810,6 +819,8 @@ $$E_{m0} = E_{c0} + E_{p0} = -\dfrac{GMm}{2r_0}.$$
 **2.3.** L'énergie fournie par les moteurs est la variation de l'énergie mécanique :
 $$W = E_m(r) - E_{m0} = -\dfrac{GMm}{2r} + \dfrac{GMm}{2r_0} = \dfrac{GMm}{2}\left(\dfrac{1}{r_0} - \dfrac{1}{r}\right) > 0 \quad (r > r_0).$$
 """, [CH], chapitre=GRAV, note="Exercice classé à tort dans « Mouvements dans des champs uniformes » : il porte sur les satellites (gravitation).")
+# Chargé le 10/11 avec « · » dans \text (KaTeX le refuse), retouché le 14/12.
+_version_anterieure("bac-d-2020-sc-pc-ex4", r"\text{N}\cdot\text{m}^2\cdot\text{kg}^{-2}", r"\text{N·m}^2\text{·kg}^{-2}")
 
 # ═══════════════════════════════ D 2023 — session normale ═════════════════════
 
