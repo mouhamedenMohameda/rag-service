@@ -26,7 +26,7 @@ NOUVELLE = "**Résolution.** On retranche 1 aux deux membres : x = 3 - 1.\n\nCon
 MODULE = f'''
 CORRECTIONS = {{
     eid: {{"enonce": {ENONCE!r}, "correction": {NOUVELLE!r}, "note": "", "anciens": [{ANCIENNE!r}]}}
-    for eid in ("auto", "brouillon", "retouche", "manuel", "vide")
+    for eid in ("auto", "brouillon", "retouche", "retouche_valide", "manuel", "vide")
 }}
 '''
 
@@ -43,6 +43,7 @@ def test_charge_corriges_rediges(tmp_path):
         _exo("auto", ANCIENNE, validated_by_admin=True, validated_auto="contenu vérifié (content/) — x"),
         _exo("brouillon", ANCIENNE),
         _exo("retouche", ANCIENNE + " Retouche de l'admin."),
+        _exo("retouche_valide", ANCIENNE + " Retouche.", validated_by_admin=True),
         _exo("manuel", ANCIENNE, validated_by_admin=True),
         _exo("vide", ""),
     ], ensure_ascii=False), encoding="utf-8")
@@ -61,13 +62,17 @@ def test_charge_corriges_rediges(tmp_path):
     # Brouillon avec l'ancienne version : remplacé, reste en brouillon.
     assert out["brouillon"]["correction"].strip() == NOUVELLE
     assert out["brouillon"]["validated_by_admin"] is False
-    # Retouché par l'admin, ou validé à la main : jamais touché.
-    assert out["retouche"]["correction"] == ANCIENNE + " Retouche de l'admin."
-    assert out["manuel"]["correction"] == ANCIENNE
+    # Validé à la main sur l'ancienne version exacte : remplacé, reste publié.
+    assert out["manuel"]["correction"].strip() == NOUVELLE
     assert out["manuel"]["validated_by_admin"] is True
+    assert "rédigée" in out["manuel"]["correction_remplacee"]
+    # Retouché par l'admin, validé ou non : jamais touché.
+    assert out["retouche"]["correction"] == ANCIENNE + " Retouche de l'admin."
+    assert out["retouche_valide"]["correction"] == ANCIENNE + " Retouche."
+    assert out["retouche_valide"]["validated_by_admin"] is True
     # Pas encore de correction : écrite comme avant.
     assert out["vide"]["correction"].strip() == NOUVELLE
-    assert r.stdout.count("\n  + ") == 3
+    assert r.stdout.count("\n  + ") == 4
 
 
 def test_appliquer_garde_l_ancienne(tmp_path, monkeypatch):

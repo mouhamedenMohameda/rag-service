@@ -15,9 +15,10 @@ Règles :
   - exception, sans --force-corrections : si le module donne ``anciens`` (les
     versions précédentes de la correction, voir content/_copie.py) et que la
     correction en base est EXACTEMENT l'une d'elles, elle est remplacée. Une
-    correction retouchée par l'admin n'est donc jamais écrasée. Si l'exercice
-    a été validé AUTOMATIQUEMENT (trace ``validated_auto``), il reste validé et
-    publié ; validé à la main (sans cette trace), il n'est pas modifié ;
+    correction retouchée par l'admin n'est donc jamais écrasée. Un exercice
+    validé (automatiquement ou à la main) reste validé et publié : sa
+    correction n'a pas été retouchée et la nouvelle sort du même contenu
+    vérifié (décision de l'admin du 17/12/2026) ;
   - tout le reste passe en brouillon ; sauvegarde automatique avant écriture.
 """
 from __future__ import annotations
@@ -75,8 +76,8 @@ def main() -> int:
             print(f"  ✗ {eid} : exercice introuvable"); problems += 1; continue
         cur = (e.get("correction") or "").strip()
         ancienne = bool(cur) and cur in {a.strip() for a in item.get("anciens", [])}
-        auto = bool(e.get("validated_by_admin")) and bool(e.get("validated_auto"))
-        if e.get("validated_by_admin") and not (ancienne and auto):
+        valide = bool(e.get("validated_by_admin"))
+        if valide and not ancienne:
             print(f"  · {eid} : validé par l'admin, non modifié"); continue
         if (e.get("ennonce_complet") or "").strip() != item["enonce"].strip():
             print(f"  ✗ {eid} : l'énoncé en base n'est pas l'énoncé vérifié — charge d'abord les énoncés")
@@ -91,10 +92,13 @@ def main() -> int:
         if item.get("note"):
             old = (e.get("note_admin") or "").strip()
             e["note_admin"] = (old + " | Correction : " + item["note"]).strip(" |") if old else "Correction : " + item["note"]
-        if ancienne and auto:
-            # Validé automatiquement sur l'ancienne version : la nouvelle sort
+        if ancienne and valide:
+            # Validé sur une ancienne version jamais retouchée : la nouvelle sort
             # du même contenu vérifié (content/), l'exercice reste publié.
-            e["validated_auto"] = f"contenu vérifié (content/), correction rédigée — {now}"
+            if e.get("validated_auto"):
+                e["validated_auto"] = f"contenu vérifié (content/), correction rédigée — {now}"
+            else:
+                e["correction_remplacee"] = f"ancienne version remplacée par la correction rédigée (content/) — {now}"
         else:
             e["validated_by_admin"] = False
         e["updated_at"] = now
