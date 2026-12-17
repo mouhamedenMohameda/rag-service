@@ -176,3 +176,8 @@ En multipliant par $e$ : $I_n=e-\dfrac1{2^n}-nI_{n+1}$, soit $I_n+nI_{n+1}=e-\df
     "close(Integral(E/(1 - log(x))**2, (x, exp(-1), 1)).evalf(20) + 2*Integral(E/(1 - log(x))**3, (x, exp(-1), 1)).evalf(20), E - Rational(1, 4))",
     "close(Integral(E/(1 - log(x)), (x, exp(-1), 1)).evalf(20) + Integral(E/(1 - log(x))**2, (x, exp(-1), 1)).evalf(20), E - Rational(1, 2))",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

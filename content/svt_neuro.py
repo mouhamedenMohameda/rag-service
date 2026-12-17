@@ -224,3 +224,8 @@ CHECKS: dict[str, list[str]] = {
         "-70 + 10 == -60 and -70 + 10 + 10 == -50 and -70 - 10 == -80 and -70 - 10 - 10 == -90",
     ],
 }
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

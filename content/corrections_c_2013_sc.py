@@ -144,3 +144,8 @@ Comme $I_n \to 0$ : $\lim\limits_{n \to +\infty} S_n(a) = \dfrac{1}{2}(\ln a + I
     "close(sum(Rational(1, k)*Rational(9, 11)**k for k in range(1, 400)), log(Rational(11, 2)), 1e-9)",
     "close(sum(Rational(1, k)*(Rational(2, 4))**k for k in range(1, 200)), log(2), 1e-9)",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

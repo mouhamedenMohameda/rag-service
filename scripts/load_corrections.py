@@ -12,7 +12,13 @@ Règles :
     charger d'abord les énoncés (scripts/load_enonces.py) ;
   - un exercice validé par l'admin n'est jamais modifié ;
   - une correction déjà présente est gardée, sauf --force-corrections ;
-  - tout reste en brouillon ; sauvegarde automatique avant écriture.
+  - exception, sans --force-corrections : si le module donne ``anciens`` (les
+    versions précédentes de la correction, voir content/_copie.py) et que la
+    correction en base est EXACTEMENT l'une d'elles, elle est remplacée. Une
+    correction retouchée par l'admin n'est donc jamais écrasée. Si l'exercice
+    a été validé AUTOMATIQUEMENT (trace ``validated_auto``), il reste validé et
+    publié ; validé à la main (sans cette trace), il n'est pas modifié ;
+  - tout le reste passe en brouillon ; sauvegarde automatique avant écriture.
 """
 from __future__ import annotations
 
@@ -67,26 +73,34 @@ def main() -> int:
         e = by_id.get(eid)
         if e is None:
             print(f"  ✗ {eid} : exercice introuvable"); problems += 1; continue
-        if e.get("validated_by_admin"):
+        cur = (e.get("correction") or "").strip()
+        ancienne = bool(cur) and cur in {a.strip() for a in item.get("anciens", [])}
+        auto = bool(e.get("validated_by_admin")) and bool(e.get("validated_auto"))
+        if e.get("validated_by_admin") and not (ancienne and auto):
             print(f"  · {eid} : validé par l'admin, non modifié"); continue
         if (e.get("ennonce_complet") or "").strip() != item["enonce"].strip():
             print(f"  ✗ {eid} : l'énoncé en base n'est pas l'énoncé vérifié — charge d'abord les énoncés")
             problems += 1
             continue
         new_corr = item["correction"].strip()
-        cur = (e.get("correction") or "").strip()
         if cur == new_corr:
             print(f"  = {eid} : déjà à jour"); continue
-        if cur and not args.force_corrections:
+        if cur and not ancienne and not args.force_corrections:
             print(f"  · {eid} : correction déjà présente (--force-corrections pour la remplacer)"); continue
         e["correction"] = new_corr + "\n"
         if item.get("note"):
             old = (e.get("note_admin") or "").strip()
             e["note_admin"] = (old + " | Correction : " + item["note"]).strip(" |") if old else "Correction : " + item["note"]
-        e["validated_by_admin"] = False
+        if ancienne and auto:
+            # Validé automatiquement sur l'ancienne version : la nouvelle sort
+            # du même contenu vérifié (content/), l'exercice reste publié.
+            e["validated_auto"] = f"contenu vérifié (content/), correction rédigée — {now}"
+        else:
+            e["validated_by_admin"] = False
         e["updated_at"] = now
         changes += 1
-        print(f"  + {eid} : correction" + (" ⚠ note" if item.get("note") else ""))
+        quoi = "correction rédigée (remplace l'ancienne)" if ancienne else "correction"
+        print(f"  + {eid} : {quoi}" + (" ⚠ note" if item.get("note") else ""))
 
     if not args.apply:
         print(f"\nSimulation : {changes} correction(s) à écrire, {problems} problème(s). Rien n'a été écrit.")

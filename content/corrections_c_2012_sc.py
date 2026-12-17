@@ -105,3 +105,8 @@ _add("bac-c-2012-sc-math-ex3", r"""
     "all(close(integrate(x**(k + 1)*exp(-x), (x, 0, 1)), -exp(-1) + (k + 1)*integrate(x**k*exp(-x), (x, 0, 1))) for k in range(0, 5))",
     "integ((2*x**3 - 3*x**2 + 1)*exp(-x), 0, 1, 7 - 18*exp(-1))",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

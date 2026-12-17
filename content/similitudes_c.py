@@ -2128,3 +2128,8 @@ Repère orthonormé $\left(A ; \dfrac{1}{a}\overrightarrow{AB}, \dfrac{1}{a}\ove
     "close((-I/2)/((-1 + I)/2), (-1 + I)/2) and close(Abs((-1 + I)/2), sqrt(2)/2) and close(arg((-1 + I)/2), 3*pi/4) and close((-1 + I)/2*1 + (1 + I)/2, I) and close((-1 + I)/2*(1 + I)/2 + (1 + I)/2, I/2) and close((-1 + I)/2*(1 + 2*I)/5 + (1 + I)/2, (1 + 2*I)/5)",
     "close((1 + I)/4*(-1 + I)/2, -Rational(1, 4)) and close(I/2 - (1 + 2*I)/5, -Rational(1, 4)*(1 - (1 + 2*I)/5)) and close(3*(0 - (1 + 2*I)/5) + 2*(Rational(1, 2) + I - (1 + 2*I)/5), 0)",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

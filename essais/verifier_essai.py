@@ -40,9 +40,14 @@ def anciens() -> dict[str, str]:
         except Exception as e:  # noqa: BLE001
             print(f"  (import impossible : {f.name} : {e})")
             continue
-        for eid, v in (getattr(mod, "CORRECTIONS", None) or {}).items():
-            if isinstance(v, dict) and isinstance(v.get("correction"), str):
-                out[eid] = v["correction"]
+        # Corrigé d'origine : ``anciens[0]`` quand content/_copie.py a déjà
+        # mis la version rédigée à la place (EN_ATTENTE : exercices mis de côté).
+        for d in ("CORRECTIONS", "EN_ATTENTE"):
+            for eid, v in (getattr(mod, d, None) or {}).items():
+                if isinstance(v, dict) and v.get("anciens"):
+                    out[eid] = v["anciens"][0]
+                elif isinstance(v, dict) and isinstance(v.get("correction"), str):
+                    out[eid] = v["correction"]
     return out
 
 

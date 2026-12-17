@@ -131,3 +131,9 @@ _add("bac-c-2012-sn-math-ex4", r"""
 # Exercice 2 : son énoncé n'est pas chargé (voir EN_ATTENTE dans enonces_c_2012_sn),
 # sa correction vérifiée attend donc avec lui. Ses CHECKS restent contrôlés.
 EN_ATTENTE: dict[str, dict] = {eid: CORRECTIONS.pop(eid) for eid in _ATTENTE}
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)
+_copie(EN_ATTENTE)

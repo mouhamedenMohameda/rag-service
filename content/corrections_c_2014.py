@@ -118,3 +118,8 @@ $$J_{n+1} = \dfrac{\ln 2}{n+2} - \dfrac{1}{(n+2)^2} + \dfrac{\ln 2}{n+2} - \dfra
     "all(close(integrate(x**k*log(x), (x, a, 1)), -a**(k + 1)*log(a)/(k + 1) - (1 - a**(k + 1))/(k + 1)**2) for k in range(1, 4) for a in [Rational(1, 3), Rational(1, 2)])",
     "lim(x**4*log(x), 0, 0, '+')",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

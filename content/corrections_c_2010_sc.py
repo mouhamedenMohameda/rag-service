@@ -118,3 +118,8 @@ $$\mathcal{A} = -\dfrac{4}{3}\alpha^3 - 3\alpha^2 - 4\alpha + \dfrac{4}{3}\beta^
     "close(integrate(2*x**2 + 2 + 2*log(x + 1), (x, -0.808723069506834, -0.528003736265586)) + 0.528003736265586**2, 0.45729697447186561, 1e-6)",
     "close(-Rational(4, 3)*(-0.528003736265586)**3 - 3*(-0.528003736265586)**2 - 4*(-0.528003736265586) + Rational(4, 3)*(-0.808723069506834)**3 + 2*(-0.808723069506834)**2 + 2*(-0.808723069506834), 0.45729697447186561, 1e-6)",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

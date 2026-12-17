@@ -108,3 +108,8 @@ Avec $f(\beta) = 0$, on a $\ln\beta = \dfrac{2}{\beta} - \dfrac{3}{2}$ et donc $
     "close(nsolve(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, x, 1.5), 1.19299, 1e-4)",
     "close(integrate(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, (x, 0, nsolve(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, x, 1.5))), nsolve(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, x, 1.5)**2/6 + nsolve(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, x, 1.5)**3/18, 1e-6)",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

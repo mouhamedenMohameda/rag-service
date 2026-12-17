@@ -970,3 +970,8 @@ Comme $f(z) = \dfrac{z - z_A}{z - z_C}$ : $BA = BC$ et $(\overrightarrow{BC}, \o
 """,
     },
 }
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

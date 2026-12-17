@@ -2331,3 +2331,8 @@ CHECKS: dict[str, list[str]] = {
         "close(log(8/Integer(3))/2 - log(Rational(3, 2)), log(Rational(4, 3)*sqrt(Rational(2, 3))))",
     ],
 }
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

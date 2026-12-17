@@ -1763,3 +1763,8 @@ CHECKS: dict[str, list[str]] = {
         "integ(-(x - 2 - log(x)), 1, E, 2*E - E**2/2 - Rational(1, 2))",
     ],
 }
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

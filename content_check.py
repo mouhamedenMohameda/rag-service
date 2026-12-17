@@ -465,9 +465,15 @@ def _numeric(s: str):
     import sympy as sp
     from sympy.parsing.latex import parse_latex
     s = s.strip()
+    if s.endswith(".") and not s.endswith(".."):
+        s = s[:-1].rstrip()  # point final de la phrase (« … = 16. »), pas une décimale
     for a, b in (("\\dfrac", "\\frac"), ("\\tfrac", "\\frac"), ("\\,", ""), ("\\!", ""), ("\\left", ""),
                  ("\\right", ""), ("\\Big", ""), ("\\big", "")):
         s = s.replace(a, b)
+    # Arguments d'un seul caractère sans accolades (« \\sqrt 3 », « \\frac12 », « \\frac i2 ») :
+    # le lecteur LaTeX de sympy les lit mal, on remet les accolades.
+    s = re.sub(r"\\sqrt\s*([0-9a-zA-Z])", r"\\sqrt{\1}", s)
+    s = re.sub(r"\\frac\s*([0-9a-zA-Z])\s*([0-9a-zA-Z])", r"\\frac{\1}{\2}", s)
     if not s or not re.search(r"\d|(?<![a-zA-Z\\])i(?![a-zA-Z])", s):
         return None
     if s.count("(") != s.count(")") or s.count("{") != s.count("}"):

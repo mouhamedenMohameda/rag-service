@@ -1079,3 +1079,8 @@ CHECKS: dict[str, list[str]] = {
         "close(Rational(1, 2)*Rational(1, 2)*Rational(1, 2), Rational(1, 8))",
     ],
 }
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

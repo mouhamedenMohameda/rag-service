@@ -1054,3 +1054,8 @@ $$\iff t \ge \dfrac{\ln 20}{0{,}4} = 2{,}5\ln 20 \approx 7{,}49.$$
     "close(diff(2*exp(-Rational(2, 5)*t), t) + Rational(2, 5)*2*exp(-Rational(2, 5)*t), 0)",
     "abs(N(2*exp(-2)) - 0.27) < 0.005 and close(2*exp(-Rational(2, 5)*Rational(5, 2)*log(20)), Rational(1, 10)) and abs(N(Rational(5, 2)*log(20)) - 7.49) < 0.005",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

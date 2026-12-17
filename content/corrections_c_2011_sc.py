@@ -73,3 +73,8 @@ _add("bac-c-2011-sc-math-ex2", r"""
     "close(floor(log((1 - exp(-1))/10**-5)), 11)",
     "close(floor(((1 - exp(-1))*exp(-12))*10**5), 0) and close(floor(((1 - exp(-1))*exp(-11))*10**5), 1)",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

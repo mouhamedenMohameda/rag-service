@@ -139,3 +139,8 @@ On trace $\Gamma$ avec ses deux asymptotes horizontales $y = 0$ (en $-\infty$) e
     "close(floor(2*(1 - exp(-1))), 1)",
     "close(floor(Rational(2, 199 + 2)*100), 0) and close(floor(Rational(2, 197 + 2)*100), 1)",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)
