@@ -13,7 +13,8 @@ Règles :
   - un exercice validé par l'admin n'est jamais modifié ;
   - une correction déjà présente est gardée, sauf --force-corrections ;
   - exception, sans --force-corrections : si le module donne ``anciens`` (les
-    versions précédentes de la correction, voir content/_copie.py) et que la
+    versions précédentes de la correction, voir content/_copie.py) ou
+    ``anciens_sha`` (empreintes sha256 de textes relevés en base) et que la
     correction en base est EXACTEMENT l'une d'elles, elle est remplacée. Une
     correction retouchée par l'admin n'est donc jamais écrasée. Un exercice
     validé (automatiquement ou à la main) reste validé et publié : sa
@@ -24,6 +25,7 @@ Règles :
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import os
 import sys
@@ -75,7 +77,9 @@ def main() -> int:
         if e is None:
             print(f"  ✗ {eid} : exercice introuvable"); problems += 1; continue
         cur = (e.get("correction") or "").strip()
-        ancienne = bool(cur) and cur in {a.strip() for a in item.get("anciens", [])}
+        ancienne = bool(cur) and (
+            cur in {a.strip() for a in item.get("anciens", [])}
+            or hashlib.sha256(cur.encode()).hexdigest()[:12] in item.get("anciens_sha", []))
         valide = bool(e.get("validated_by_admin"))
         if valide and not ancienne:
             print(f"  · {eid} : validé par l'admin, non modifié"); continue
