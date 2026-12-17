@@ -804,3 +804,8 @@ $$\mathcal{A} = \int_0^1 f(x)\,dx = \int_0^1 x\,dx + I = \dfrac{1}{2} + 1 - \dfr
     "close((1 - 2)*exp(-2) + 1, 1 - exp(-2)) and close(integrate(x*exp(-x), (x, 0, 1)), 1 - 2/E) and close(integrate(x + x*exp(-x), (x, 0, 1)), Rational(3, 2) - 2/E)",
     "close(diff((1 - x)*exp(-x), x).subs(x, 2), 0)",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

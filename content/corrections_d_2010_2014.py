@@ -1710,3 +1710,8 @@ CHECKS: dict[str, list[str]] = {
         "integ(exp(x)/(exp(x) - 1), Rational(1, 3), 1, log(E - 1) - log(exp(Rational(1, 3)) - 1))",
     ],
 }
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

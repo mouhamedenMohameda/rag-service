@@ -1107,3 +1107,8 @@ CHECKS: dict[str, list[str]] = {
         "abs(N(max(solve(Rational(5, 12)*x**2 + sqrt(3)/3*x - 2, x))) - 1.61) < 0.005",
     ],
 }
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

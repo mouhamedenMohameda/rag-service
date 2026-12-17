@@ -106,3 +106,8 @@ _add("bac-c-2011-sn-math-ex3", r"""
     "all(close(integrate(((exp(x) - exp(-x))/(exp(x) + exp(-x)))**(k + 2), (x, 0, log(3))) - integrate(((exp(x) - exp(-x))/(exp(x) + exp(-x)))**k, (x, 0, log(3))), -Rational(1, k + 1)*Rational(4, 5)**(k + 1)) for k in [1, 2, 3])",
     "close(sum(Rational(1, p)*Rational(4, 5)**p for p in range(1, 400)), log(5), 1e-9)",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

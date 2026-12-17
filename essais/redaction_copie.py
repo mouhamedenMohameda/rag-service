@@ -15,8 +15,8 @@ Vérification : python essais/verifier_essai.py
 
 from pathlib import Path
 
-# Un fichier par exercice : essais/corriges/<id>.md
+# Un fichier par exercice : content/corriges_copie/<id>.md
 REDACTION: dict[str, str] = {
     f.stem: f.read_text(encoding="utf-8").strip() + "\n"
-    for f in sorted((Path(__file__).parent / "corriges").glob("*.md"))
+    for f in sorted((Path(__file__).resolve().parent.parent / "content" / "corriges_copie").glob("*.md"))
 }

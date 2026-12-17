@@ -146,3 +146,8 @@ et $\dfrac{\ln 2}{2} - \dfrac{1}{4} = -\dfrac{1 - 2\ln 2}{4}$, ce qui donne l'en
     "all(close(floor(1000*(Integral(log(t)/(1 + t**3), (t, 1, v)).evalf(20) - (-log(v)/(2*(1 + v)**2) - log((v + 1)/v)/2 + 1/(2*(v + 1)) - (1 - 2*log(2))/4))) - Abs(floor(1000*(Integral(log(t)/(1 + t**3), (t, 1, v)).evalf(20) - (-log(v)/(2*(1 + v)**2) - log((v + 1)/v)/2 + 1/(2*(v + 1)) - (1 - 2*log(2))/4)))), 0) for v in [2, 5, 20])",
     "close(floor(1000*(Rational(1, 4) - 1/(4*5**2) - log(5)/(2*5**2) - Integral(log(t)/(1 + t**3), (t, 1, 5)).evalf(20))) - Abs(floor(1000*(Rational(1, 4) - 1/(4*5**2) - log(5)/(2*5**2) - Integral(log(t)/(1 + t**3), (t, 1, 5)).evalf(20)))), 0)",
 ])
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

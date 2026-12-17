@@ -1067,3 +1067,8 @@ ACCEPTED: dict[str, list[str]] = {
     # 4 c) est traitée avant 4 b) : le tracé de P et P' utilise leurs équations (dit dans la correction).
     "bac-c-2016-sc-math-ex1": ["sous-questions ['a', 'c', 'b']"],
 }
+
+# Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).
+from _copie import appliquer as _copie  # noqa: E402
+
+_copie(CORRECTIONS)

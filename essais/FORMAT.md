@@ -1,4 +1,4 @@
-# Rédaction « copie de bac » des corrigés (essais/corriges/<id>.md)
+# Rédaction « copie de bac » des corrigés (content/corriges_copie/<id>.md)
 
 Règles suivies pour chaque corrigé réécrit :
 
