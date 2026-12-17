@@ -12,7 +12,9 @@ Méthode (la même pour chaque sujet) :
   sujet est écrit dans ``note``, jamais corrigé en silence.
 
 Numérotation : le QCM compte comme exercice 1 (l'« Exercice 1 » du sujet est
-donc ``-ex2``), comme dans pc_2025. Les exercices déjà rédigés ailleurs
+donc ``-ex2``), comme dans pc_2025. Exception : en série D, session
+complémentaire, la base numérote déjà les exercices 1 à 4 sans le QCM
+(ex3 = le motard) ; le QCM y est donc rangé en ``-ex5``. Les exercices déjà rédigés ailleurs
 (pc_cinematique : bac-c-2024-sn-pc-ex5, bac-d-2024-sn-pc-ex5,
 bac-d-2024-sc-pc-ex3) ne sont pas repris ici.
 
@@ -669,6 +671,146 @@ _add("bac-d-2024-sn-pc-ex4", _enonce_d_ex3, _corr_d_ex3, _ex3_c["chapitres"] + [
           "Comme pour la série C : induction négligée en 1.1, g = 10 N/kg ajouté, Em ≈ 50,8 mJ (corrigé : 50,845 mJ).")
 
 
+# ═════════════════════════ D 2024 — session complémentaire ════════════════════
+# Ici la base numérote les exercices sans le QCM : ex1 = exercice 1, …, ex4 = exercice 4
+# (ex3, le motard, est dans pc_cinematique). Le QCM, sans place dans la base, devient ex5.
+
+_add("bac-d-2024-sc-pc-ex1", r"""
+**Exercice 1 (4,25 points)**
+
+**1.1.** Donner les noms systématiques des composés de formules semi-développées suivantes : ① $CH_3-CH(OH)-CH_3$ ; ② $HCOOH$ ; ③ $CH_3-CO-CH_2-CH_3$. (0,75 pt)
+
+**1.2.** On fait réagir le composé ① avec le composé ②. Écrire l'équation de cette réaction et donner le nom du composé organique obtenu. (0,5 pt)
+
+**2.** L'hydrolyse d'un ester $E$ a fourni un acide carboxylique $A$ et un alcool $B$.
+
+**2.1.** Détermination de la formule de $A$ : sachant que la masse molaire moléculaire du composé $A$ est $M = 60\ \text{g/mol}$, déterminer sa formule brute, sa formule semi-développée et son nom. (0,75 pt)
+
+**2.2.** Détermination de la formule de l'alcool $B$. L'analyse élémentaire a permis la détermination de la formule brute de $B$ : $C_4H_{10}O$.
+
+**2.2.1.** L'oxydation ménagée de $B$ par une solution de permanganate de potassium $(K^+ + MnO_4^-)$ en milieu acide donne un composé $B'$. Ce composé $B'$ réagit avec une solution de DNPH et avec le réactif de Schiff. Préciser la classe de $B$. Donner les formules semi-développées de $B$ et de $B'$ sachant qu'elles sont ramifiées ainsi que leurs noms. (1,25 pt)
+
+**2.2.2.** Donner les formules semi-développées d'un isomère de position et d'un isomère de chaîne de $B$. (0,5 pt)
+
+**2.3.** En déduire la formule semi-développée et le nom de l'ester $E$. (0,5 pt)
+
+*On donne : $H = 1\ \text{g/mol}$ ; $C = 12\ \text{g/mol}$ ; $O = 16\ \text{g/mol}$.*
+""", r"""
+**1.1.** ① $CH_3-CH(OH)-CH_3$ : **propan-2-ol** ; ② $HCOOH$ : **acide méthanoïque** ; ③ $CH_3-CO-CH_2-CH_3$ : **butanone** (butan-2-one).
+
+**1.2.** C'est une estérification (lente, limitée, athermique) :
+$$HCOOH + CH_3-CH(OH)-CH_3 \rightleftharpoons HCOO-CH(CH_3)-CH_3 + H_2O$$
+L'ester obtenu est le **méthanoate de 1-méthyléthyle** (méthanoate d'isopropyle).
+
+**2.1.** Un acide carboxylique saturé a pour formule $C_nH_{2n}O_2$, donc $M = 12n + 2n + 32 = 14n + 32$.
+$14n + 32 = 60 \Rightarrow n = \dfrac{60 - 32}{14} = 2$.
+Formule brute $C_2H_4O_2$ ; formule semi-développée $CH_3-COOH$ : **acide éthanoïque**.
+
+**2.2.1.** $B'$ réagit avec la DNPH (c'est un composé carbonylé) et avec le réactif de Schiff (c'est un aldéhyde). Un alcool dont l'oxydation ménagée donne un aldéhyde est un **alcool primaire**.
+Parmi les alcools primaires de formule $C_4H_{10}O$, le seul ramifié est
+$B$ : $CH_3-CH(CH_3)-CH_2-OH$, **2-méthylpropan-1-ol** ;
+$B'$ : $CH_3-CH(CH_3)-CHO$, **2-méthylpropanal**.
+
+**2.2.2.** Isomère de position (même chaîne, groupe $-OH$ déplacé) : $CH_3-C(OH)(CH_3)-CH_3$, 2-méthylpropan-2-ol.
+Isomère de chaîne (chaîne carbonée différente, groupe $-OH$ toujours en bout de chaîne) : $CH_3-CH_2-CH_2-CH_2-OH$, butan-1-ol.
+
+**2.3.** L'ester $E$ provient de l'acide $A$ ($CH_3-COOH$) et de l'alcool $B$ :
+$E$ : $CH_3-COO-CH_2-CH(CH_3)-CH_3$, **éthanoate de 2-méthylpropyle**.
+""", [], chapitre=ORG,
+     note="2.2.2 : pour l'isomère de chaîne, le corrigé officiel donne le butan-2-ol, dont la chaîne et la position du groupe OH changent toutes les deux ; on donne le butan-1-ol, qui ne change que la chaîne.")
+
+_add("bac-d-2024-sc-pc-ex2", r"""
+**Exercice 2 (3,5 points)**
+
+On dispose de cinq béchers qui contiennent des solutions $A$, $B$, $C$, $D$ et $E$ de même concentration $C = 10^{-3}\ \text{mol/L}$ :
+$A$ : une solution de chlorure de sodium $NaCl$ ; $B$ : une solution d'hydroxyde de sodium $NaOH$ ; $C$ : une solution d'acide nitrique $HNO_3$ ; $D$ : une solution d'acide benzoïque $C_6H_5COOH$ et $E$ : une solution de méthylamine $CH_3-NH_2$.
+
+**1.** Pour identifier le contenu de chacun des béchers, on mesure le pH de chaque solution après avoir numéroté les béchers. Reproduire et compléter le tableau suivant : (1,25 pt)
+
+| N° du bécher | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| pH | 3 | 10,81 | 11 | 7 | 3,65 |
+| Solution | | | | | |
+
+**2.** Calculer les concentrations molaires volumiques des espèces chimiques présentes dans la solution $D$. En déduire le $pK_a$ du couple acide-base correspondant. (1 pt)
+
+**3.** Trouver la relation liant un volume $V_B$ de la solution $B$ et un volume $V_C$ de la solution $C$ pour obtenir un mélange de $pH = 7$. (0,25 pt)
+
+**4.** On mélange $10\ \text{mL}$ de la solution $C$ avec $10\ \text{mL}$ de la solution $A$. Calculer le pH du mélange obtenu. (0,5 pt)
+
+**5.** On veut préparer une solution tampon à partir des solutions $B$ et $D$. Quel volume de la solution $B$ faut-il ajouter à $10\ \text{cm}^3$ de la solution $D$ ? Quel sera le pH de cette solution ? (0,5 pt)
+""", r"""
+**1.** À la même concentration $C = 10^{-3}\ \text{mol/L}$ :
+- l'acide fort $HNO_3$ donne $pH = -\log C = 3$ ;
+- la base forte $NaOH$ donne $pH = 14 + \log C = 11$ ;
+- $NaCl$ est neutre : $pH = 7$ ;
+- l'acide faible (acide benzoïque) a un pH supérieur à 3 et la base faible (méthylamine) un pH inférieur à 11.
+
+| N° du bécher | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| pH | 3 | 10,81 | 11 | 7 | 3,65 |
+| Solution | $C$ | $E$ | $B$ | $A$ | $D$ |
+
+**2.** Espèces présentes dans $D$ : $H_3O^+$, $OH^-$, $C_6H_5COOH$, $C_6H_5COO^-$ (et l'eau).
+$[H_3O^+] = 10^{-pH} = 10^{-3{,}65} \approx 2{,}24 \times 10^{-4}\ \text{mol/L}$ ;
+$[OH^-] = 10^{pH - 14} = 10^{-10{,}35} \approx 4{,}47 \times 10^{-11}\ \text{mol/L}$.
+Électroneutralité ($[OH^-]$ négligeable) : $[C_6H_5COO^-] \approx [H_3O^+] \approx 2{,}24 \times 10^{-4}\ \text{mol/L}$.
+Conservation de la matière : $[C_6H_5COOH] = C - [C_6H_5COO^-] \approx 10^{-3} - 2{,}24 \times 10^{-4} \approx 7{,}76 \times 10^{-4}\ \text{mol/L}$.
+$pK_a = pH - \log\dfrac{[C_6H_5COO^-]}{[C_6H_5COOH]} \approx 3{,}65 - \log\dfrac{2{,}24 \times 10^{-4}}{7{,}76 \times 10^{-4}} \approx 4{,}19 \approx 4{,}2$.
+
+**3.** Le mélange d'un acide fort et d'une base forte a un $pH = 7$ à l'équivalence : $n(H_3O^+) = n(OH^-)$, soit $CV_C = CV_B$. Les deux solutions ayant la même concentration :
+$$V_B = V_C$$
+
+**4.** La solution $A$ ($NaCl$) est neutre : elle ne fait que diluer l'acide fort.
+$[H_3O^+] = \dfrac{CV_C}{V_A + V_C} = \dfrac{10^{-3} \times 10}{20} = 5 \times 10^{-4}\ \text{mol/L}$, d'où $pH = -\log(5 \times 10^{-4}) \approx 3{,}3$.
+
+**5.** La solution tampon s'obtient à la demi-neutralisation de l'acide benzoïque par la soude : $n_a = 2n_b$, soit $CV_D = 2CV_B$, d'où
+$V_B = \dfrac{V_D}{2} = \dfrac{10}{2} = 5\ \text{cm}^3$.
+On a alors $[C_6H_5COO^-] = [C_6H_5COOH]$ et $pH = pK_a \approx 4{,}2$.
+""", [], chapitre=AB,
+     note="Même exercice que l'exercice 2 de la série C (session complémentaire 2024), avec ici pH = 3,65 pour le bécher 5 et la question 3 en plus.")
+
+_opt_c = ENONCES["bac-c-2024-sc-pc-ex5"]
+_enonce_d_opt = _opt_c["enonce"].replace("**Exercice 4 (4 points)**", "**Exercice 4 (4,5 points)**", 1) \
+    .replace("Définir l'interfrange $i$ et donner son expression. (0,5 pt)", "Définir l'interfrange $i$ et donner son expression. (1 pt)", 1)
+assert _enonce_d_opt.count("(4,5 points)") == 1 and "son expression. (1 pt)" in _enonce_d_opt
+_add("bac-d-2024-sc-pc-ex4", _enonce_d_opt, CORRECTIONS["bac-c-2024-sc-pc-ex5"]["correction"],
+     _opt_c["chapitres"], chapitre=_opt_c["chapitre"],
+     note="Même exercice que l'exercice 4 de la série C (session complémentaire 2024) ; seul le barème diffère.")
+
+_add("bac-d-2024-sc-pc-ex5", r"""
+**QCM (2,75 points)**
+
+*Ce QCM ouvre le sujet de la session complémentaire 2024 (série D), avant l'exercice 1.*
+
+Indiquer pour chaque numéro de question la ou les réponse(s) exacte(s).
+
+**1.** L'estérification d'un dérivé d'acide carboxylique est une réaction : (A) totale ; (B) rapide ; (C) réversible. (0,5 pt)
+
+**2.** Une particule de masse $m$ et de charge $q$ positive se déplace à une vitesse $\vec{V}$ dans un champ magnétique $\vec{B}$ perpendiculaire à la vitesse $\vec{V}$ et décrit alors un cercle de rayon $r$. Si on double la valeur de la charge $q$ de la particule, alors la valeur du rayon $r$ est : (A) divisée par 4 ; (B) divisée par 2 ; (C) multipliée par 2. (0,5 pt)
+
+**3.** L'ester $CH_3-COO-CH(CH_3)-CH_3$ est obtenu à partir d'un alcool : (A) primaire ; (B) secondaire ; (C) tertiaire. (0,5 pt)
+
+**4.** L'oxydation ménagée d'un alcool primaire par un oxydant en excès donne : (A) un étheroxyde ; (B) une cétone ; (C) un acide carboxylique. (0,5 pt)
+
+**5.** Lorsqu'une diode photoémissive reçoit une lumière monochromatique de fréquence $\nu$, des électrons de masse $m$ et de charge $-e$ seront libérés par la cathode avec une vitesse $V_C$ et arrêtés à l'anode avec un potentiel d'arrêt $U_0$ si : (A) $\nu < \nu_0$, avec $\nu_0$ la fréquence seuil ; (B) $V_C = \sqrt{\dfrac{2h(\nu - \nu_0)}{m}}$ ; (C) $U_0 = -\dfrac{mV_C^2}{2e}$. (0,75 pt)
+""", r"""
+**1. Réponses A et B.** Avec un dérivé d'acide (chlorure d'acyle ou anhydride d'acide) à la place de l'acide, l'estérification est totale et rapide ; elle n'est donc pas réversible.
+
+**2. Réponse B.** Le rayon de la trajectoire est $r = \dfrac{mV}{|q|B}$ : il est inversement proportionnel à $|q|$. Si $q$ double, $r$ est divisé par 2.
+
+**3. Réponse B.** L'ester $CH_3-COO-CH(CH_3)-CH_3$ (éthanoate de 1-méthyléthyle) provient de l'acide éthanoïque et du propan-2-ol, $CH_3-CH(OH)-CH_3$ : le carbone qui porte le groupe $-OH$ est lié à deux atomes de carbone, c'est un alcool secondaire.
+
+**4. Réponse C.** Un alcool primaire s'oxyde d'abord en aldéhyde ; avec un oxydant en excès, l'aldéhyde s'oxyde à son tour en acide carboxylique.
+
+**5. Réponses B et C.** Il faut $\nu > \nu_0$ pour que des électrons soient extraits, donc A est fausse.
+L'énergie cinétique maximale des électrons extraits est $\dfrac{1}{2}mV_C^2 = h\nu - h\nu_0$, d'où $V_C = \sqrt{\dfrac{2h(\nu - \nu_0)}{m}}$.
+Entre la cathode $C$ et l'anode $A$, le travail de la force électrique sur un électron est $W = (-e)(V_C - V_A) = e\,U_{AC}$. Pour un électron qui s'arrête juste à l'anode, le théorème de l'énergie cinétique donne $0 - \dfrac{1}{2}mV_C^2 = e\,U_{AC}$. Avec $U_0 = U_{AC}$, la tension d'arrêt vaut donc $U_0 = -\dfrac{mV_C^2}{2e}$ : elle est négative, l'anode est à un potentiel plus bas que la cathode.
+""", [MCU, PHOTO], chapitre=ORG,
+     note="Le QCM n'a pas de place dans la base pour cette session (ex1 à ex4 y sont les exercices 1 à 4) : il est rangé en ex5. "
+          "5 C : le signe négatif suppose U0 = U_AC (tension anode-cathode), comme le corrigé officiel qui retient B et C.")
+
+
 CHECKS: dict[str, list[str]] = {
     "bac-c-2024-sn-pc-ex2": [
         "close(4*12 + 8 + 2*16, 88)",
@@ -744,5 +886,17 @@ CHECKS: dict[str, list[str]] = {
         "close(Rational(48, 100)/(2 + 1), Rational(16, 100))",
         # allongement en mm
         "close(Rational(25, 1000)*10/40*1000, Rational(625, 100))",
+    ],
+    "bac-d-2024-sc-pc-ex1": [
+        "close((60 - 32)/14, 2)",
+        "close(4*12 + 10 + 16, 74)",
+    ],
+    "bac-d-2024-sc-pc-ex2": [
+        "abs(N(10**(-Rational(365, 100))) - 2.24e-4) < 0.005e-4",
+        "abs(N(10**(Rational(365, 100) - 14)) - 4.47e-11) < 0.005e-11",
+        "abs(N(10**-3 - 10**(-Rational(365, 100))) - 7.76e-4) < 0.005e-4",
+        "abs(N(Rational(365, 100) - log(10**(-Rational(365, 100))/(10**-3 - 10**(-Rational(365, 100))), 10)) - 4.19) < 0.005",
+        "close(10**-3*10/20, 5*10**-4) and abs(N(-log(5*10**-4, 10)) - 3.3) < 0.01",
+        "close(Rational(10, 2), 5)",
     ],
 }
