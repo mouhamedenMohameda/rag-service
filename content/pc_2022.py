@@ -220,6 +220,265 @@ $V_A = \sqrt{\dfrac{2eU_{AC}}{m_e} + V_C^2} = \sqrt{\dfrac{2 \times 1{,}6 \times
 """, [OPT], chapitre=PHOTO)
 
 
+
+# ═══════════════════════════ C 2022 — session normale ══════════════════════════
+# Le corrigé officiel est une « proposition » : plusieurs questions n'y sont pas
+# traitées (voir les notes) ; ces réponses-là sont rédigées et vérifiées ici.
+
+_add("bac-c-2022-sn-pc-ex1", r"""
+**Exercice 1 (4 points)**
+
+En présence d'ions $H_3O^+$, on mélange dans un ballon la quantité $n_0 = 0{,}5\ \text{mol}$ d'acide propanoïque $CH_3-CH_2-COOH$ avec la même quantité $n_0 = 0{,}5\ \text{mol}$ de propan-2-ol $CH_3-CH(OH)-CH_3$, puis on chauffe le mélange réactionnel pendant une certaine durée.
+
+**1.** Quel est le nom de la réaction qui se produit entre l'acide propanoïque et le propan-2-ol ? Citer deux caractéristiques de cette réaction. (0,75 pt)
+
+**2.** Écrire, à l'aide des formules semi-développées, l'équation-bilan de la réaction et donner le nom du produit organique $E$ obtenu. (1 pt)
+
+**3.** La figure donne la représentation graphique de la quantité $n_E$ d'ester formé en fonction du temps.
+*D'après la figure :* $n_E$ en mol, $t$ en h ; la courbe part de l'origine et atteint un palier à $n_E = 0{,}30\ \text{mol}$ ; la tangente à la courbe à $t = 3{,}5\ \text{h}$ passe par les points $(0\ ;\ 0{,}175\ \text{mol})$ et $(6{,}5\ \text{h}\ ;\ 0{,}35\ \text{mol})$.
+
+**3.1.** Indiquer la composition du mélange réactionnel à l'état d'équilibre et calculer la constante d'équilibre $K$. (1,25 pt)
+
+**3.2.** Calculer la vitesse de la réaction à l'instant $t = 3{,}5\ \text{h}$. (0,5 pt)
+
+**3.3.** Quel est le rôle des ions $H_3O^+$ ? Quel nom donne-t-on aux composés qui jouent le même rôle ? (0,5 pt)
+""", r"""
+**1.** La réaction entre un acide carboxylique et un alcool est une **estérification**. Elle est **lente**, **limitée** (elle conduit à un équilibre) et **athermique**.
+
+**2.**
+$$CH_3-CH_2-COOH + CH_3-CH(OH)-CH_3 \rightleftharpoons CH_3-CH_2-COO-CH(CH_3)-CH_3 + H_2O$$
+$E$ est le propanoate de 1-méthyléthyle (propanoate d'isopropyle).
+
+**3.1.** Au palier, $n_E = x_{eq} = 0{,}30\ \text{mol}$. Composition à l'équilibre :
+$n(E) = n(H_2O) = 0{,}30\ \text{mol}$ ; $n(\text{acide}) = n(\text{alcool}) = 0{,}5 - 0{,}30 = 0{,}20\ \text{mol}$.
+$$K = \frac{n(E)\,n(H_2O)}{n(\text{acide})\,n(\text{alcool})} = \frac{0{,}30^2}{0{,}20^2} = 2{,}25$$
+(Le rendement est de 60 %, valeur habituelle pour un alcool secondaire.)
+
+**3.2.** La vitesse de formation de l'ester est le coefficient directeur de la tangente à $t = 3{,}5\ \text{h}$ :
+$v(E) = \dfrac{0{,}35 - 0{,}175}{6{,}5 - 0} \approx 2{,}7 \times 10^{-2}\ \text{mol/h}$.
+Le coefficient stœchiométrique de l'ester vaut 1, donc la vitesse de la réaction est $v = v(E) \approx 2{,}7 \times 10^{-2}\ \text{mol/h}$.
+
+**3.3.** Les ions $H_3O^+$ accélèrent la réaction sans modifier l'état d'équilibre et sans être consommés : ils jouent le rôle de **catalyseur**. Les composés qui jouent ce rôle sont appelés des catalyseurs.
+""", [CIN], chapitre=ORG,
+     note="3.1 : le corrigé officiel ne traite pas cette question ; le palier lu sur la figure vaut 0,30 mol (cohérent avec la tangente du corrigé). "
+          "3.2 : le corrigé officiel écrit 2,8.10^-2 mol/h, mais 0,175/6,5 ≈ 2,7.10^-2 mol/h.")
+
+_add("bac-c-2022-sn-pc-ex2", r"""
+**Exercice 2 (3 points)**
+
+On prépare une solution aqueuse $S_A$ d'un acide carboxylique $RCOOH$ en dissolvant une masse $m = 450\ \text{mg}$ de cet acide dans un volume d'eau $V_e = 500\ \text{mL}$. La dissolution de cette masse ne modifie pas le volume.
+On prélève un volume $V_A = 10\ \text{mL}$ de cette solution $S_A$ qu'on dose à l'aide d'une solution basique $S_B$ d'hydroxyde de sodium $(Na^+ + OH^-)$ de concentration molaire $C_B = 10^{-2}\ \text{mol/L}$. On obtient l'équivalence acido-basique si on ajoute un volume $V_B = 15\ \text{mL}$ de la solution $S_B$.
+*On donne : $C$ : 12 g/mol ; $H$ : 1 g/mol ; $O$ : 16 g/mol.*
+
+**1.** Détermination de la formule de l'acide carboxylique.
+
+**1.1.** Écrire l'équation de la réaction du dosage. (0,5 pt)
+
+**1.2.** Calculer la concentration molaire $C_A$ de l'acide et déterminer sa formule brute. (0,75 pt)
+
+**2.** Détermination de la valeur du $pK_a$ du couple $RCOOH/RCOO^-$.
+On prélève un volume $V$ de la solution $S_A$, on mesure son pH et on trouve $pH = 3{,}3$.
+
+**2.1.** En utilisant le tableau d'avancement du système, exprimer l'avancement $x_f$ de la réaction de l'acide avec l'eau en fonction de $V$ et du pH, puis trouver l'expression : $\dfrac{[RCOOH]}{[RCOO^-]} = C_A \cdot 10^{pH} - 1$. (0,5 pt)
+
+**2.2.** Déduire la valeur du $pK_a$ du couple $RCOOH/RCOO^-$. (0,5 pt)
+
+**2.3.** On prépare $84\ \text{mL}$ d'une solution dont le $pH = pK_a$, en mélangeant un volume $V_A$ de la solution $S_A$ et un volume $V_B$ de la solution basique $S_B$.
+
+**2.3.1.** Quel nom donne-t-on à ce mélange ? (0,25 pt)
+
+**2.3.2.** Calculer $V_A$ et $V_B$. (0,5 pt)
+""", r"""
+**1.1.** $RCOOH + OH^- \rightarrow RCOO^- + H_2O$
+
+**1.2.** À l'équivalence : $C_AV_A = C_BV_B \Rightarrow C_A = \dfrac{C_BV_B}{V_A} = \dfrac{10^{-2} \times 15}{10} = 1{,}5 \times 10^{-2}\ \text{mol/L}$.
+Masse molaire : $C_A = \dfrac{m}{M\,V_e} \Rightarrow M = \dfrac{m}{C_AV_e} = \dfrac{0{,}450}{1{,}5 \times 10^{-2} \times 0{,}5} = 60\ \text{g/mol}$.
+Pour un acide $C_nH_{2n+1}COOH$ (formule brute $C_{n+1}H_{2n+2}O_2$) : $M = 14n + 46 = 60 \Rightarrow n = 1$.
+L'acide est l'acide éthanoïque $CH_3-COOH$, de formule brute $C_2H_4O_2$.
+
+**2.1.** Tableau d'avancement (quantités de matière) :
+
+| État | Avancement | $RCOOH$ | $H_2O$ | $RCOO^-$ | $H_3O^+$ |
+|---|---|---|---|---|---|
+| Initial | $0$ | $C_AV$ | excès | $0$ | $0$ |
+| Final | $x_f$ | $C_AV - x_f$ | excès | $x_f$ | $x_f$ |
+
+$x_f = n(H_3O^+) = [H_3O^+]\,V = 10^{-pH}\,V$ (on néglige l'autoprotolyse de l'eau).
+Alors $[RCOO^-] = \dfrac{x_f}{V} = 10^{-pH}$ et $[RCOOH] = \dfrac{C_AV - x_f}{V} = C_A - 10^{-pH}$, d'où
+$$\frac{[RCOOH]}{[RCOO^-]} = \frac{C_A - 10^{-pH}}{10^{-pH}} = C_A \cdot 10^{pH} - 1$$
+
+**2.2.** $K_a = \dfrac{[RCOO^-][H_3O^+]}{[RCOOH]}$, donc $pK_a = pH + \log\dfrac{[RCOOH]}{[RCOO^-]} = pH + \log\left(C_A \cdot 10^{pH} - 1\right)$.
+$C_A \cdot 10^{pH} - 1 = 1{,}5 \times 10^{-2} \times 10^{3{,}3} - 1 \approx 28{,}9$, d'où $pK_a = 3{,}3 + \log 28{,}9 \approx 4{,}76$.
+
+**2.3.1.** Une solution de $pH = pK_a$ est une **solution tampon** : son pH varie peu par ajout modéré d'acide, de base ou par dilution.
+
+**2.3.2.** $pH = pK_a$ lorsque $[RCOOH] = [RCOO^-]$, c'est-à-dire quand la base ajoutée a transformé la moitié de l'acide : $C_BV_B = \dfrac{C_AV_A}{2}$, soit $V_B = \dfrac{1{,}5 \times 10^{-2}}{2 \times 10^{-2}}V_A = 0{,}75\,V_A$.
+Avec $V_A + V_B = 84\ \text{mL}$ : $1{,}75\,V_A = 84 \Rightarrow V_A = 48\ \text{mL}$ et $V_B = 36\ \text{mL}$.
+""", [], chapitre=AB,
+     note="2.3 : le corrigé officiel ne traite pas cette question.")
+
+_add("bac-c-2022-sn-pc-ex3", r"""
+**Exercice 3 (4,25 points)**
+
+On dispose d'un ressort à spires non jointives, de masse négligeable et de raideur $K$. À l'une des extrémités du ressort, on accroche un solide $S$ cylindrique creux de masse $m$ et on fixe l'autre extrémité. L'ensemble (ressort-solide) peut glisser sans frottement sur une tige horizontale (figure 1).
+On étudie le mouvement du centre d'inertie $G$ du solide $S$ dans le repère $(O\ ;\ \vec{i})$, $O$ étant la position de $G$ à l'équilibre. À l'instant $t_0$ choisi comme origine des temps, l'abscisse de $G$ est $x_0$ et sa vitesse $V_0$.
+*On donne : $m = 0{,}2\ \text{kg}$ ; $K = 5\ \text{N/m}$ ; $x_0 = 3\ \text{cm}$ et $V_0 = -\dfrac{\pi}{10}\ \text{m/s}$. On prendra $\pi^2 = 10$.*
+
+**1.** Calculer l'énergie mécanique de l'oscillateur à l'instant $t_0$. On considérera que l'énergie potentielle de pesanteur du solide est nulle sur l'axe $Ox$. (0,5 pt)
+
+**2.** Établir l'équation différentielle du mouvement de $G$. En déduire l'équation horaire de ce mouvement en considérant les conditions initiales précisées plus haut. (1 pt)
+
+**3.** En appliquant le principe de la conservation de l'énergie mécanique, déterminer :
+
+**3.1.** les vitesses de $G$ au passage par la position d'équilibre ; (0,5 pt)
+
+**3.2.** les positions de $G$ pour lesquelles la vitesse s'annule. (0,5 pt)
+
+**4.** Le ressort est maintenant suspendu verticalement. Son extrémité supérieure est fixée en $A$. L'autre extrémité est fixée à une fourche ayant deux pointes qui trempent légèrement en $O_1$ et $O_2$ à la surface d'une eau de faible profondeur (figure 2). La fourche impose aux points $O_1$ et $O_2$ un mouvement rectiligne sinusoïdal d'amplitude $a = 3\ \text{cm}$ et d'équation $y_{O_1} = y_{O_2} = a\cos(100\pi t + \pi)$.
+
+**4.1.** Établir l'équation horaire du mouvement d'un point $M$ de la surface de l'eau situé à la distance $d_1$ de $O_1$ et à la distance $d_2$ de $O_2$. Faire l'application numérique pour $d_1 = 2\ \text{cm}$, $d_2 = 14\ \text{cm}$ et une célérité des ondes $C = 2\ \text{m/s}$. (1,25 pt)
+
+**4.2.** Déterminer le nombre de franges d'amplitude maximale entre $O_1$ et $O_2$ si la distance $O_1O_2 = 12\ \text{cm}$. (0,5 pt)
+""", r"""
+**1.** Avec $V_0^2 = \dfrac{\pi^2}{100} = \dfrac{10}{100}\ \text{m}^2/\text{s}^2$ :
+$E_{m0} = \dfrac{1}{2}mV_0^2 + \dfrac{1}{2}Kx_0^2 = \dfrac{1}{2} \times 0{,}2 \times \dfrac{10}{100} + \dfrac{1}{2} \times 5 \times (0{,}03)^2 = 10^{-2} + 2{,}25 \times 10^{-3} = 1{,}225 \times 10^{-2}\ \text{J}$.
+
+**2.** Système : le solide $S$. Forces : le poids $\vec{P}$, la réaction $\vec{R}$ de la tige (perpendiculaire, pas de frottement) et la tension $\vec{T} = -Kx\,\vec{i}$ du ressort.
+Deuxième loi de Newton : $\vec{P} + \vec{R} + \vec{T} = m\vec{a}$. En projection sur $Ox$ : $-Kx = m\ddot{x}$, soit
+$$\ddot{x} + \frac{K}{m}x = 0$$
+La solution est de la forme $x = X_m\cos(\omega t + \varphi)$ avec $\omega = \sqrt{\dfrac{K}{m}} = \sqrt{\dfrac{5}{0{,}2}} = 5\ \text{rad/s}$.
+Amplitude : $X_m = \sqrt{x_0^2 + \dfrac{V_0^2}{\omega^2}} = \sqrt{9 \times 10^{-4} + \dfrac{0{,}1}{25}} = \sqrt{4{,}9 \times 10^{-3}} = 7 \times 10^{-2}\ \text{m}$.
+Phase : $\cos\varphi = \dfrac{x_0}{X_m} = \dfrac{3}{7}$ et $V_0 = -X_m\omega\sin\varphi < 0 \Rightarrow \sin\varphi > 0$, donc $\varphi \approx 1{,}128\ \text{rad}$.
+$$x(t) = 7 \times 10^{-2}\cos(5t + 1{,}128)\quad(\text{m})$$
+
+**3.1.** À l'équilibre $x = 0$ : $E_m = \dfrac{1}{2}mV^2 \Rightarrow V = \pm\sqrt{\dfrac{2E_m}{m}} = \pm\sqrt{\dfrac{2 \times 1{,}225 \times 10^{-2}}{0{,}2}} = \pm 0{,}35\ \text{m/s}$.
+
+**3.2.** $V = 0$ : $E_m = \dfrac{1}{2}Kx^2 \Rightarrow x = \pm\sqrt{\dfrac{2E_m}{K}} = \pm\sqrt{\dfrac{2 \times 1{,}225 \times 10^{-2}}{5}} = \pm 7 \times 10^{-2}\ \text{m}$ (les positions extrêmes $\pm X_m$).
+
+**4.1.** Période $T = \dfrac{2\pi}{100\pi} = 0{,}02\ \text{s}$ ; longueur d'onde $\lambda = CT = 2 \times 0{,}02 = 4 \times 10^{-2}\ \text{m}$.
+L'onde issue de $O_1$ arrive en $M$ avec le retard $\dfrac{d_1}{C}$ : $y_{1M} = a\cos\left(100\pi t + \pi - \dfrac{2\pi d_1}{\lambda}\right)$ ; de même $y_{2M} = a\cos\left(100\pi t + \pi - \dfrac{2\pi d_2}{\lambda}\right)$.
+Par superposition $y_M = y_{1M} + y_{2M}$ :
+$$y_M = 2a\cos\left[\frac{\pi(d_2 - d_1)}{\lambda}\right]\cos\left[100\pi t + \pi - \frac{\pi(d_1 + d_2)}{\lambda}\right]$$
+A.N. : $\dfrac{\pi(d_2 - d_1)}{\lambda} = \dfrac{12\pi}{4} = 3\pi$ et $\dfrac{\pi(d_1 + d_2)}{\lambda} = \dfrac{16\pi}{4} = 4\pi$, donc
+$y_M = 2 \times 3 \times 10^{-2}\cos(3\pi)\cos(100\pi t + \pi - 4\pi) = -6 \times 10^{-2}\cos(100\pi t + \pi)$, soit $y_M = 6 \times 10^{-2}\cos(100\pi t)\ \text{(m)}$ : $M$ vibre avec l'amplitude maximale $2a$.
+
+**4.2.** Amplitude maximale : $\left|\cos\dfrac{\pi(d_2 - d_1)}{\lambda}\right| = 1 \Leftrightarrow d_2 - d_1 = k\lambda$, $k$ entier.
+Entre $O_1$ et $O_2$ : $-O_1O_2 < d_2 - d_1 < O_1O_2 \Leftrightarrow -3 < k < 3$, soit $k \in \{-2\ ;\ -1\ ;\ 0\ ;\ 1\ ;\ 2\}$ : il y a **5 franges** d'amplitude maximale (la médiatrice $k = 0$ et deux de chaque côté).
+""", [OND], chapitre=OSC,
+     note="3.1 et 3.2 : le corrigé officiel ne traite pas ces questions. "
+          "4.2 : le corrigé officiel prend les inégalités larges et compte 7 points (k = -3 à 3) ; les valeurs k = ±3 correspondent aux sources O1 et O2 elles-mêmes, qui ne sont pas des franges entre O1 et O2 : on retient 5 franges.")
+
+_add("bac-c-2022-sn-pc-ex4", r"""
+**Exercice 4 (4,5 points)**
+
+Une spire ayant la forme d'un cadre vertical rectangulaire $ABCD$ de dimensions $8\ \text{cm}$ et $10\ \text{cm}$ et de masse $m = 50\ \text{g}$ est parcourue par un courant d'intensité $I = 3\ \text{A}$.
+Cette spire est plongée à moitié dans un champ magnétique uniforme $\vec{B}$ de valeur $B = 4 \times 10^{-1}\ \text{T}$. La spire est suspendue par un fil vertical de masse négligeable.
+*D'après la figure 1 :* le cadre est suspendu au fil par son côté supérieur $AB$ ; sa moitié inférieure, avec le côté horizontal $CD$ de longueur $10\ \text{cm}$, est dans la zone de champ, $\vec{B}$ étant perpendiculaire au plan du cadre.
+
+**1.** Déterminer les caractéristiques de la force électromagnétique qui s'exerce sur le côté $CD$ du cadre. (1 pt)
+
+**2.** Quelle est alors la valeur de la tension du fil à l'équilibre ? (0,5 pt)
+
+**3.** On coupe le courant qui traverse la spire et on l'immobilise alors qu'elle est complètement immergée dans un champ magnétique $\vec{B}$ d'intensité variable (figure 2). Les variations périodiques de l'intensité de ce champ magnétique sont représentées sur le graphe.
+*D'après le graphe :* $B$ (en mT) en fonction de $t$ (en ms), sur une période de $20\ \text{ms}$ : $B = -2\ \text{mT}$ constant de $0$ à $5\ \text{ms}$ ; $B$ croît linéairement de $-2\ \text{mT}$ à $4\ \text{mT}$ entre $5\ \text{ms}$ et $15\ \text{ms}$ ; $B$ décroît linéairement de $4\ \text{mT}$ à $-2\ \text{mT}$ entre $15\ \text{ms}$ et $20\ \text{ms}$.
+
+**3.1.** Établir les expressions de l'intensité $B$ en fonction du temps $t$ dans une période. (0,75 pt)
+
+**3.2.** Donner les expressions du flux magnétique à travers la spire en fonction de $t$ pendant cette période. (0,75 pt)
+
+**3.3.** En déduire les valeurs numériques de la f.é.m. induite dans la spire. (0,75 pt)
+
+**3.4.** Calculer les intensités du courant induit, si la résistance totale du cadre est $r = 2\ \Omega$. (0,75 pt)
+""", r"""
+**1.** Force de Laplace sur $CD$ : $\vec{F} = I\,\overrightarrow{CD} \wedge \vec{B}$.
+- point d'application : le milieu de $[CD]$ ;
+- direction : verticale (perpendiculaire à $CD$ et à $\vec{B}$) ;
+- sens : vers le bas, compte tenu du sens du courant et de $\vec{B}$ sur la figure ;
+- valeur : $F = I \cdot CD \cdot B = 3 \times 0{,}10 \times 0{,}4 = 0{,}12\ \text{N}$.
+
+Les forces sur les parties immergées des côtés verticaux sont opposées et se compensent.
+
+**2.** À l'équilibre : $\vec{P} + \vec{T} + \vec{F} = \vec{0}$. En projection sur la verticale descendante : $P + F - T = 0$, d'où
+$T = mg + F = 0{,}05 \times 10 + 0{,}12 = 0{,}62\ \text{N}$ (avec $g = 10\ \text{N/kg}$).
+
+**3.1.** ($B$ en T, $t$ en s)
+- Sur $[0\ ;\ 5\ \text{ms}]$ : $B_1 = -2 \times 10^{-3}\ \text{T}$.
+- Sur $[5\ ;\ 15\ \text{ms}]$ : $B_2 = at + b$ avec $a = \dfrac{\Delta B}{\Delta t} = \dfrac{(4 + 2) \times 10^{-3}}{10 \times 10^{-3}} = 0{,}6\ \text{T/s}$ ; $B_2(5\ \text{ms}) = -2 \times 10^{-3}$ donne $b = -5 \times 10^{-3}\ \text{T}$ : $B_2 = 0{,}6t - 5 \times 10^{-3}$.
+- Sur $[15\ ;\ 20\ \text{ms}]$ : $B_3 = a't + b'$ avec $a' = \dfrac{(-2 - 4) \times 10^{-3}}{5 \times 10^{-3}} = -1{,}2\ \text{T/s}$ ; $B_3(15\ \text{ms}) = 4 \times 10^{-3}$ donne $b' = 22 \times 10^{-3}\ \text{T}$ : $B_3 = -1{,}2t + 22 \times 10^{-3}$.
+
+**3.2.** La spire est entièrement dans le champ, perpendiculaire à $\vec{B}$ : $\Phi = BS$ avec $S = 0{,}08 \times 0{,}10 = 8 \times 10^{-3}\ \text{m}^2$.
+- $\Phi_1 = 8 \times 10^{-3} \times (-2 \times 10^{-3}) = -1{,}6 \times 10^{-5}\ \text{Wb}$ ;
+- $\Phi_2 = 8 \times 10^{-3}(0{,}6t - 5 \times 10^{-3}) = 4{,}8 \times 10^{-3}\,t - 4 \times 10^{-5}\ \text{(Wb)}$ ;
+- $\Phi_3 = 8 \times 10^{-3}(-1{,}2t + 22 \times 10^{-3}) = -9{,}6 \times 10^{-3}\,t + 1{,}76 \times 10^{-4}\ \text{(Wb)}$.
+
+**3.3.** $e = -\dfrac{d\Phi}{dt}$ :
+- $e_1 = 0$ ;
+- $e_2 = -4{,}8 \times 10^{-3}\ \text{V}$ ;
+- $e_3 = +9{,}6 \times 10^{-3}\ \text{V}$.
+
+**3.4.** $i = \dfrac{e}{r}$ :
+- $i_1 = 0$ ;
+- $i_2 = \dfrac{-4{,}8 \times 10^{-3}}{2} = -2{,}4 \times 10^{-3}\ \text{A}$ ;
+- $i_3 = \dfrac{9{,}6 \times 10^{-3}}{2} = 4{,}8 \times 10^{-3}\ \text{A}$.
+""", [IND], chapitre=LAP,
+     note="L'énoncé ne donne pas g ; le corrigé officiel prend g = 10 N/kg. "
+          "3.2 : le corrigé officiel écrit 1,72.10^-4 Wb pour la constante de Φ3 ; 8.10^-3 × 22.10^-3 = 1,76.10^-4 Wb. "
+          "3.3 : le corrigé officiel écrit e3 = −9,6.10^-3 V ; avec dΦ3/dt = −9,6.10^-3 Wb/s, e3 = −dΦ3/dt = +9,6.10^-3 V. "
+          "3.4 n'est pas traitée dans le corrigé officiel.")
+
+_add("bac-c-2022-sn-pc-ex5", r"""
+**Exercice 5 (4,25 points)**
+
+On se propose de déterminer la nature de deux dipôles $D_1$ et $D_2$ pouvant être chacun un condensateur, un conducteur ohmique ou une bobine. Pour cela, on effectue une série d'expériences dont les résultats suivent :
+- **Expérience 1 :** on applique une tension continue de valeur $20\ \text{V}$ à chaque dipôle ; on mesure $I_1 = 500\ \text{mA}$ dans $D_1$ et $I_2 = 1{,}6\ \text{A}$ dans $D_2$.
+- **Expérience 2 :** on applique une tension alternative de valeur efficace $20\ \text{V}$ à chaque dipôle ; on mesure $I'_1 = 500\ \text{mA}$ dans $D_1$ et $I'_2 < 1{,}6\ \text{A}$ dans $D_2$, quelle que soit la fréquence.
+- **Expérience 3 :** on applique une tension alternative de valeur efficace $100\ \text{V}$ à l'ensemble des deux dipôles montés en série entre $A$ et $C$ ($D_1$ entre $A$ et $B$, $D_2$ entre $B$ et $C$) ; la masse de l'oscilloscope est en $A$, la voie $Y_1$ en $B$ et la voie $Y_2$ en $C$.
+
+**1.** On considère les expériences 1 et 2.
+
+**1.1.** Préciser la nature des dipôles $D_1$ et $D_2$. Justifier votre réponse. (0,75 pt)
+
+**1.2.** Quelle(s) grandeur(s) caractéristique(s) des dipôles $D_1$ et $D_2$ peut-on déterminer ? La (ou les) calculer. (0,5 pt)
+
+**2.** On considère l'expérience 3.
+*D'après l'oscillogramme :* deux sinusoïdes $a$ (la plus grande amplitude) et $b$ ; une période occupe $8$ divisions et $b$ est en retard de $1$ division sur $a$ ; sensibilité horizontale : $1{,}2\ \text{ms/div}$.
+
+**2.1.** Qu'observe-t-on sur la voie $Y_1$ ? Qu'observe-t-on sur la voie $Y_2$ ? (0,5 pt)
+
+**2.2.** Des deux courbes $a$ et $b$ de l'oscillogramme, laquelle traduit les variations de l'intensité du courant ? Pourquoi ? (0,5 pt)
+
+**2.3.** Calculer la pulsation du courant et la phase de la tension par rapport à l'intensité. (0,5 pt)
+
+**2.4.** Quelle grandeur caractéristique du dipôle $D_2$ peut-on calculer à partir de cette expérience ? La calculer. (0,5 pt)
+
+**2.5.** Calculer l'impédance $Z$ de l'ensemble $(D_1 + D_2)$ ainsi que l'intensité efficace du courant. (0,5 pt)
+
+**3.** Quelle est la nature d'un dipôle $D_3$ à mettre en série avec $D_1$ et $D_2$ pour obtenir la résonance d'intensité dans les conditions de l'expérience 3 ? Calculer la grandeur caractéristique de ce dipôle. (0,5 pt)
+""", r"""
+**1.1.** $D_1$ laisse passer le courant continu (ce n'est pas un condensateur) et l'intensité est la même en continu et en alternatif, quelle que soit la fréquence : $D_1$ est un **conducteur ohmique**.
+$D_2$ laisse passer le courant continu, mais en alternatif l'intensité efficace est plus faible : il s'oppose aux variations du courant, c'est une **bobine** (inductance $L$, résistance $r$).
+
+**1.2.** On peut calculer la résistance $R$ de $D_1$ et la résistance $r$ de la bobine (en continu, la bobine se comporte comme un conducteur ohmique) :
+$R = \dfrac{U}{I_1} = \dfrac{20}{0{,}5} = 40\ \Omega$ et $r = \dfrac{U}{I_2} = \dfrac{20}{1{,}6} = 12{,}5\ \Omega$.
+
+**2.1.** La masse étant en $A$, la voie $Y_1$ montre la tension aux bornes du conducteur ohmique $D_1$, proportionnelle à l'intensité ($u = Ri$) ; la voie $Y_2$ montre la tension aux bornes de l'ensemble $(D_1 + D_2)$, c'est-à-dire la tension totale appliquée.
+
+**2.2.** La courbe $b$ représente l'intensité : elle a la plus faible amplitude (la tension aux bornes de $D_1$ seul est plus petite que la tension totale) et elle est en retard sur $a$, car le circuit est inductif et la tension totale est en avance sur l'intensité.
+
+**2.3.** $T = 8 \times 1{,}2 = 9{,}6\ \text{ms}$, d'où $\omega = \dfrac{2\pi}{T} = \dfrac{2\pi}{9{,}6 \times 10^{-3}} \approx 654\ \text{rad/s}$ (soit environ $208\pi\ \text{rad/s}$).
+Déphasage : $\varphi = 2\pi\dfrac{\Delta t}{T} = 2\pi \times \dfrac{1}{8} = \dfrac{\pi}{4}\ \text{rad}$, la tension étant en avance sur l'intensité.
+
+**2.4.** On peut calculer l'inductance $L$ de la bobine : $\tan\varphi = \dfrac{L\omega}{R + r} \Rightarrow L = \dfrac{(R + r)\tan\varphi}{\omega} = \dfrac{52{,}5 \times 1}{654{,}5} \approx 8{,}0 \times 10^{-2}\ \text{H}$.
+
+**2.5.** $Z = \dfrac{R + r}{\cos\varphi} = 52{,}5\sqrt{2} \approx 74{,}2\ \Omega$ et $I = \dfrac{U}{Z} = \dfrac{100}{74{,}2} \approx 1{,}35\ \text{A}$.
+
+**3.** Pour obtenir la résonance d'intensité, il faut annuler l'effet inductif : $D_3$ est un **condensateur** de capacité $C$ telle que $L\omega - \dfrac{1}{C\omega} = 0$, soit
+$C = \dfrac{1}{L\omega^2} = \dfrac{1}{(R + r)\,\omega\tan\varphi} = \dfrac{1}{52{,}5 \times 654{,}5} \approx 2{,}9 \times 10^{-5}\ \text{F}$.
+""", [], chapitre=RLC,
+     note="Le texte de l'énoncé indique 20 V pour les expériences 1 et 2, les schémas portent 40 V ; le corrigé officiel calcule avec 20 V (R = 40 Ω), valeur retenue ici. "
+          "Le corrigé officiel arrondit Z à 75 Ω et L à 0,082 H, d'où I = 1,33 A et C = 2,8.10^-5 F ; sans ces arrondis, Z ≈ 74,2 Ω, L ≈ 0,080 H, I ≈ 1,35 A et C ≈ 2,9.10^-5 F.")
+
+
 CHECKS: dict[str, list[str]] = {
     "bac-c-2022-sc-pc-ex1": [
         "close(Rational(5, 10)*Rational(10, 1000), Rational(5, 1000))",
@@ -251,5 +510,51 @@ CHECKS: dict[str, list[str]] = {
         "abs(N(Rational(136, 10) - Rational(136, 90)) - 12.09) < 0.005",
         # longueur d'onde en nm
         "abs(N(Rational(662, 100)*10**-34*3*10**8/(Rational(1209, 100)*Rational(16, 10)*10**-19)*10**9) - 102.7) < 0.1",
+    ],
+    "bac-c-2022-sn-pc-ex1": [
+        "close(Rational(3, 10)**2/Rational(2, 10)**2, Rational(9, 4))",
+        "abs(N((Rational(35, 100) - Rational(175, 1000))/Rational(65, 10)) - 0.027) < 0.0005",
+    ],
+    "bac-c-2022-sn-pc-ex2": [
+        "close(Rational(1, 100)*15/10, Rational(15, 1000))",
+        "close(Rational(45, 100)/(Rational(15, 1000)*Rational(5, 10)), 60)",
+        "close((60 - 46)/Rational(14), 1)",
+        "abs(N(Rational(15, 1000)*10**Rational(33, 10) - 1) - 28.9) < 0.05",
+        "abs(N(Rational(33, 10) + log(Rational(15, 1000)*10**Rational(33, 10) - 1, 10)) - 4.76) < 0.005",
+        "close(84/(1 + Rational(3, 4)), 48)",
+        "close(84 - 48, 36)",
+    ],
+    "bac-c-2022-sn-pc-ex3": [
+        # énergie en 10^-3 J, avec pi^2 = 10
+        "close((Rational(1, 2)*Rational(2, 10)*10/100 + Rational(1, 2)*5*Rational(3, 100)**2)*1000, Rational(1225, 100))",
+        "close(sqrt(5/Rational(2, 10)), 5)",
+        "close(sqrt(Rational(3, 100)**2 + Rational(1, 10)/25), Rational(7, 100))",
+        "abs(N(acos(Rational(3, 7))) - 1.128) < 0.001",
+        "close(sqrt(2*Rational(1225, 100000)/Rational(2, 10)), Rational(35, 100))",
+        "close(sqrt(2*Rational(1225, 100000)/5), Rational(7, 100))",
+        "close(2*(2*pi/(100*pi))*100, 4)",
+        "close(cos(pi*12/4), -1)",
+        "close(cos(100*pi*Rational(1, 7) + pi - 4*pi) + cos(100*pi*Rational(1, 7)), 0)",
+    ],
+    "bac-c-2022-sn-pc-ex4": [
+        "close(3*Rational(1, 10)*Rational(4, 10), Rational(12, 100))",
+        "close(Rational(5, 100)*10 + Rational(12, 100), Rational(62, 100))",
+        "close((4 + 2)/Rational(10), Rational(6, 10))",
+        "close(-2 - Rational(6, 10)*5, -5)",
+        "close(4 + Rational(12, 10)*15, 22)",
+        # flux en 10^-5 Wb, f.é.m. et courants en 10^-3
+        "close(8*Rational(22, 10), Rational(176, 10))",
+        "close(8*Rational(6, 10), Rational(48, 10))",
+        "close(Rational(96, 10)/2, Rational(48, 10))",
+    ],
+    "bac-c-2022-sn-pc-ex5": [
+        "close(20/Rational(5, 10), 40)",
+        "close(20/Rational(16, 10), Rational(25, 2))",
+        "abs(N(2*pi/(8*Rational(12, 10)*10**-3)) - 654.5) < 0.1",
+        "abs(N(Rational(105, 2)/(2*pi/(8*Rational(12, 10)*10**-3))) - 0.0802) < 0.0005",
+        "abs(N(Rational(105, 2)*sqrt(2)) - 74.2) < 0.05",
+        "abs(N(100/(Rational(105, 2)*sqrt(2))) - 1.35) < 0.005",
+        # capacité en 10^-5 F
+        "abs(N(10**5/(Rational(105, 2)*2*pi/(8*Rational(12, 10)*10**-3))) - 2.91) < 0.01",
     ],
 }
