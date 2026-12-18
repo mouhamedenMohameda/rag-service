@@ -50,7 +50,7 @@ TYPES: dict[str, str] = {
 # Clé : (type, mot du chapitre sans accents) ; valeur : (forme, exemple de corrigé).
 PAIRES: dict[tuple[str, str], tuple[str, str]] = {
     ("calculer", "cinetique"): (
-        "Calculer en cinétique : lecture graphique nommée (palier, tangente) ou tableau d'avancement, puis la valeur avec unité ; vitesse = pente de la tangente divisée par V.",
+        "Calculer en cinétique : lecture graphique nommée (palier, tangente) ou tableau d'avancement, puis la valeur avec unité ; vitesse = coefficient directeur de la tangente (v = dx/dt, en mol/min, comme dans les corrigés).",
         "« Le palier de la courbe donne x_f = 5 × 10⁻⁵ mol. » (bac-d-2022-sc-pc-ex1, 2.1)",
     ),
     ("deduire", "cinetique"): (
@@ -58,7 +58,7 @@ PAIRES: dict[tuple[str, str], tuple[str, str]] = {
         "« n(I⁻) = n₀(I⁻) − 2x, donc v_I⁻ = 2v ≈ 2,73 × 10⁻⁶ mol/min. » (bac-d-2022-sc-pc-ex1, 3.2)",
     ),
     ("definir", "cinetique"): (
-        "Définir en cinétique (vitesse, temps de demi-réaction, facteur cinétique) : la phrase du cours, puis la formule (v = (1/V)·dx/dt).",
+        "Définir en cinétique (vitesse, temps de demi-réaction, facteur cinétique) : la phrase du cours, puis la formule (v = dx/dt).",
         "",
     ),
     ("montrer", "suites"): (

@@ -369,3 +369,21 @@ def test_route(tmp_path, exos):
     out = cl.post("/catalog/questions", json={"filiere": "C", "text": _plain(unvalidated["ennonce_complet"])},
                   headers=H).json()
     assert not any(q["match"] for q in out["questions"])
+
+
+def test_donnee_changee_reponse_chiffree_jamais_servie(exos, bank):
+    """Donnée de l'élève ≠ annale : aucune réponse chiffrée de l'annale n'est servie
+    (elle porterait les anciens chiffres)."""
+    e = _ex(exos, "bac-c-2024-sn-pc-ex2")
+    out = qb.match_questions(_plain(e["ennonce_complet"]).replace("330", "340"), "C", bank=bank)
+    for q in out["questions"]:
+        m = q["match"]
+        if m and not m["donnees_identiques"]:
+            assert not qb._numeric_answer(m["answer"]), (q["key"], m["answer"][:80])
+
+
+def test_reponse_chiffree():
+    assert qb._numeric_answer("$T_0 = 20$ ms")
+    assert qb._numeric_answer("$n = 3{,}75$ mol")
+    assert not qb._numeric_answer("Chaîne de 4 atomes de carbone : **acide butanoïque**.")
+    assert not qb._numeric_answer("$CH_3COOH + H_2O$")

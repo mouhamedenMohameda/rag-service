@@ -768,7 +768,8 @@ class _ExoFit:
     extra_words: int = 0
     tainted: frozenset = frozenset()   # clés refusées (dépendent d'une donnée changée)
     changes: int = 0
-    by_seg: dict = field(default_factory=dict)  # segment de l'élève → [suites propres, dont avec donnée]
+    by_seg: dict = field(default_factory=dict)
+    old_values: frozenset = frozenset()  # valeurs de l'annale remplacées par l'élève  # segment de l'élève → [suites propres, dont avec donnée]
 
 
 def _evidence(bank: QuestionBank, be: BankExercise, st: _Student, gone=None) -> dict:
@@ -852,7 +853,11 @@ def _fit_exercise(bank: QuestionBank, be: BankExercise, st: _Student, gone=None)
         # changée ou préambule de l'annale absent, la figure de l'annale
         # n'est pas forcément celle de l'élève.
         tainted |= {it.key for it in be.questions if it.qtype == "tracer"}
-    return _ExoFit(True, total, extra_words, frozenset(tainted), len(changes), ev)
+    old_values = frozenset(
+        re.sub(r"\{,\}", ",", t) for _r, _p, gap in changes for t in (gap or [])
+        if any(ch.isdigit() for ch in t)
+    )
+    return _ExoFit(True, total, extra_words, frozenset(tainted), len(changes), ev, old_values)
 
 
 def _preamble_cover(be: BankExercise, blocks) -> tuple[int, int]:
@@ -1071,6 +1076,32 @@ def detect_chapter(text: str, matiere: Optional[str]) -> str:
 
 # ─── Entrée principale ──────────────────────────────────────────────────────
 
+_FORMULA_DIGITS = re.compile(r"(?<=[A-Za-z)\]])[0-9]+|[_^]\{?[0-9+\-]+\}?")
+_ANSWER_VALUE = re.compile(
+    r"[0-9]\s*(?:[.,]|\{,\})\s*[0-9]|[0-9]{2,}|[=<>×*/+]\s*-?\s*[0-9]|[0-9]\s*(?:[×*/+]|\\times|\\cdot)|\\d?frac\s*\{\s*-?[0-9]|\}\s*\{\s*[0-9]"
+)
+
+
+def _numeric_answer(answer: str) -> bool:
+    """La réponse contient-elle une valeur chiffrée (hors indices de formules
+    chimiques comme H2O, CO_2, x^2) ? Une telle réponse dépend des données."""
+    a = re.sub(r"\\ce\{[^}]*\}", " ", answer or "")
+    a = _FORMULA_DIGITS.sub(" ", a)
+    # Une valeur : nombre à virgule, à 2 chiffres ou plus, ou pris dans un calcul
+    # (=, ×, /, puissance de 10). « 4 atomes de carbone » n'en est pas une.
+    return bool(_ANSWER_VALUE.search(a))
+
+
+def _mentions(answer: str, values) -> bool:
+    """Une valeur de l'annale changée par l'élève figure-t-elle dans la réponse ?"""
+    a = re.sub(r"\{,\}", ",", answer or "")
+    for v in values:
+        for num in re.findall(r"[0-9]+(?:[.,][0-9]+)?", v):
+            if re.search(r"(?<![0-9.,])" + re.escape(num) + r"(?![0-9])", a):
+                return True
+    return False
+
+
 def match_questions(
     text: str,
     filiere: str,
@@ -1124,6 +1155,14 @@ def match_questions(
                     continue
                 cands.append(Candidate(it, round(score, 3), fit))
             best = _pick(cands, b, sq.key)
+            if best is not None and best.fit.changes and (
+                _numeric_answer(best.item.answer)
+                or _mentions(best.item.answer, best.fit.old_values)
+            ):
+                # Donnée de l'élève différente de l'annale : une réponse chiffrée
+                # de l'annale serait fausse pour lui. On ne la sert pas ; l'IA
+                # rédige au style du correcteur avec ses données.
+                best = None
             if best is not None:
                 e = best.item.exo
                 chapters[b.exercise_of(best.item).chapitre] += 1

@@ -105,9 +105,9 @@ base (id de l'exercice, question).
 
 | Couple (type × chapitre) | Nombre | Forme attendue | Exemple de corrigé |
 |---|---|---|---|
-| Calculer en cinétique (`calculer` × cinetique) | 15 | lecture graphique nommée (palier, tangente) ou tableau d'avancement, puis la valeur avec unité ; vitesse = pente de la tangente divisée par V. | « Le palier de la courbe donne x_f = 5 × 10⁻⁵ mol. » (bac-d-2022-sc-pc-ex1, 2.1) |
+| Calculer en cinétique (`calculer` × cinetique) | 15 | lecture graphique nommée (palier, tangente) ou tableau d'avancement, puis la valeur avec unité ; vitesse = coefficient directeur de la tangente (v = dx/dt, en mol/min, comme dans les corrigés). | « Le palier de la courbe donne x_f = 5 × 10⁻⁵ mol. » (bac-d-2022-sc-pc-ex1, 2.1) |
 | En déduire en cinétique (`deduire` × cinetique) | 11 | relation stœchiométrique avec le résultat précédent (v_dis(I⁻) = 2v), une ligne. | « n(I⁻) = n₀(I⁻) − 2x, donc v_I⁻ = 2v ≈ 2,73 × 10⁻⁶ mol/min. » (bac-d-2022-sc-pc-ex1, 3.2) |
-| Définir en cinétique (vitesse, temps de demi-réaction, facteur cinétique) (`definir` × cinetique) | 11 | la phrase du cours, puis la formule (v = (1/V)·dx/dt). | — |
+| Définir en cinétique (vitesse, temps de demi-réaction, facteur cinétique) (`definir` × cinetique) | 11 | la phrase du cours, puis la formule (v = dx/dt). | — |
 | Montrer que en suites (`montrer` × suites) | 21 | partir de u_{n+1} (ou de la récurrence), écrire la relation demandée (u_{n+1} = q·u_n), conclure avec la raison et le premier terme. | « v_{n+1} = 2√2 · v_n : (v_n) est géométrique de raison 2√2 et de premier terme v₀ = 1. » (bac-d-2018-sn-math-ex2, 3.b) |
 | Exprimer en fonction de n (`calculer` × suites) | 20 | terme général v_n = v₀·qⁿ, puis retour à u_n ; une somme se coupe en sommes connues. | « v_n = 5 × 0,8ⁿ, donc u_n = 5 + 5 × 0,8ⁿ. » (bac-d-2022-sn-math-ex3, 3.b) |
 | QCM en suites (`qcm` × suites) | 95 | une ligne de calcul (formule du terme général ou de la somme) puis « Réponse B ». | « U₁₀ = U₅ + 5r = 17 + 15 = 32. Réponse B. » (bac-d-2010-sc-math-ex1, 1) |
