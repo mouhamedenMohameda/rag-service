@@ -31,6 +31,8 @@ Routes catalogue (S2S, appelées par Next.js pour les élèves) :
   - GET  /catalog/chapter                     vue élève d'un chapitre publié
   - POST /catalog/search                     question écrite → exercices cités (V1)
   - POST /catalog/analyze                     texte d'une photo → exercice du bac
+  - POST /catalog/questions                   texte → questions déjà tombées (réponse du corrigé)
+                                              + définitions du bac (question_bank.py)
   - GET  /catalog/annales                     parcourir : années d'une série (maths)
   - GET  /catalog/annales?annee=2019          exercices d'une année, par session
   - GET  /catalog/annales-pc                  annales de physique-chimie en PDF (annales_pc.py)
@@ -59,6 +61,7 @@ import catalog_browse
 import catalog_search
 import chapter_lexicon
 import exercise_match
+import question_bank
 import scan_match
 
 log = logging.getLogger("rag-admin-chapters")
@@ -272,6 +275,12 @@ class AnalyzeBody(BaseModel):
     # Énoncé seul (sans la copie de l'élève) : sert à la vérification stricte
     # « c'est bien cet exercice » avant de servir un corrigé d'annale.
     statement: Optional[str] = Field(default=None, max_length=20000)
+
+
+class QuestionsBody(BaseModel):
+    filiere: str
+    text: str = Field(min_length=3, max_length=20000)
+    matiere: Optional[str] = None  # math | pc (physique, chimie acceptés)
 
 
 class SearchBody(BaseModel):
@@ -755,6 +764,36 @@ def build_chapters_routers(
                 for n in allowed if n not in detected
             ],
         }
+
+    @catalog.post("/questions", dependencies=[Depends(require_key)])
+    def bac_questions(body: QuestionsBody) -> dict[str, Any]:
+        """Texte d'un exercice → ses questions déjà tombées au bac, chacune avec la
+        réponse du corrigé, et les définitions du bac demandées.
+
+        Même règle de visibilité que /catalog/analyze : seuls les exercices
+        validés, avec une correction, d'un chapitre publié pour cette série
+        fournissent une réponse. Reconnaissance stricte (question_bank.py) :
+        une question dont les données diffèrent n'est pas reconnue."""
+        f = body.filiere.strip().upper()
+        if f not in FILIERES:
+            raise HTTPException(400, "filiere invalide.")
+        m = _canon_matiere((body.matiere or "").strip().lower()) if body.matiere else None
+        if m is not None and m not in ("math", "pc"):
+            raise HTTPException(400, "matiere doit être math ou pc.")
+        pubs = publications.load()
+
+        def visible(e: dict) -> bool:
+            if not e.get("validated_by_admin") or not _has_correction(e):
+                return False
+            em = _canon_matiere(e.get("matiere_id") or "")
+            for c in _chapters_of(e):
+                p = pubs.get(chapter_key(f, em, c))
+                if p and p.get("status") == "published":
+                    return True
+            return False
+
+        bank = question_bank.get_bank(json_bac_store)
+        return question_bank.match_questions(body.text, f, m, (), bank=bank, visible=visible)
 
     @catalog.get("/annales", dependencies=[Depends(require_key)])
     def browse_annales(
