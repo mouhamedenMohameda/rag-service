@@ -8,6 +8,15 @@ les demande pas). Exemple officiel (corrigé PC D 2005-2014, SN, ex. 2, 1-1) :
     en donnant OH⁻. Une base faible est toute espèce qui ne réagit pas
     totalement avec l'eau en donnant OH⁻.
 
+Les définitions en paire (base forte / base faible, acide fort / acide faible,
+oxydant / réducteur) sont deux entrées : une question qui n'en demande qu'une
+n'en reçoit qu'une. Un même concept peut avoir plusieurs entrées (autre corrigé,
+puis formulation BacUp) : ``find_definitions(text, exclude)`` sert la première
+dont la source n'est pas exclue. Lois et théorèmes à énoncer (Newton, centre
+d'inertie, TEC, énergie mécanique, Lenz, Faraday, Laplace, Kepler, décroissance
+radioactive, Descartes) : forme courte de corrigé, « formulation BacUp à
+valider » sauf quand un corrigé officiel de la base la donne.
+
 Champs de DEFINITIONS :
   - concept    : ce qui est défini ;
   - mots_cles  : expressions (sans accents, minuscules) qui désignent le concept
@@ -15,10 +24,10 @@ Champs de DEFINITIONS :
   - definition : la phrase à écrire telle quelle ;
   - source     : id de l'exercice dont le corrigé donne cette phrase, ou
                  « formulation BacUp à valider » ;
-  - officielle : vrai seulement pour une phrase tirée d'un corrigé marqué
-                 officiel (ou transmis par l'utilisateur) ; les corrigés BacUp
+  - officielle : vrai pour une phrase tirée d'un corrigé officiel de la base
+                 (ou transmis par l'utilisateur) ; faux pour les corrigés BacUp
                  non officiels (C 2013-2015 sc, C 2023 sn, D 2026) et les
-                 formulations BacUp sont à False.
+                 formulations BacUp (un test le vérifie contre content/).
 
 Extraction : réponses aux questions « Définir / Qu'appelle-t-on / Énoncer » des
 corrigés de content/ (question_bank.annale_pairs, type « definir »), relues à la
@@ -35,15 +44,22 @@ import re
 import unicodedata
 
 BACUP = "formulation BacUp à valider"
+OFFICIEL_BASE = "corrigé officiel annales PC D 2005-2014, SN, ex. 2, 1-1, transmis par l'utilisateur"
 
 DEFINITIONS: list[dict] = [
     # ── Corrigé officiel transmis par l'utilisateur ─────────────────────────
     {
-        "concept": "base forte et base faible",
-        "mots_cles": ["base forte", "base faible", "bases fortes", "bases faibles"],
-        "definition": "Une base forte est toute espèce chimique qui réagit totalement avec l'eau en donnant OH⁻. "
-                      "Une base faible est toute espèce qui ne réagit pas totalement avec l'eau en donnant OH⁻.",
-        "source": "corrigé officiel annales PC D 2005-2014, SN, ex. 2, 1-1, transmis par l'utilisateur",
+        "concept": "base forte",
+        "mots_cles": ["base forte", "bases fortes"],
+        "definition": "Une base forte est toute espèce chimique qui réagit totalement avec l'eau en donnant OH⁻.",
+        "source": OFFICIEL_BASE,
+        "officielle": True,
+    },
+    {
+        "concept": "base faible",
+        "mots_cles": ["base faible", "bases faibles"],
+        "definition": "Une base faible est toute espèce qui ne réagit pas totalement avec l'eau en donnant OH⁻.",
+        "source": OFFICIEL_BASE,
         "officielle": True,
     },
     # ── Extraites des corrigés de la base (content/) ────────────────────────
@@ -121,7 +137,7 @@ DEFINITIONS: list[dict] = [
     },
     {
         "concept": "théorème de l'énergie cinétique",
-        "mots_cles": ["theoreme de l'energie cinetique", "theoreme de l energie cinetique"],
+        "mots_cles": ["theoreme de l'energie cinetique", "theoreme de l energie cinetique", "tec"],
         "definition": "Dans un référentiel galiléen, la variation de l'énergie cinétique d'un solide entre deux instants "
                       "est égale à la somme des travaux des forces extérieures qui s'exercent sur lui entre ces deux "
                       "instants : $\\Delta E_C = \\sum W(\\vec{F}_{ext})$.",
@@ -171,10 +187,16 @@ DEFINITIONS: list[dict] = [
     },
     # ── Définitions standard du programme (forme des corrigés, à valider) ──
     {
-        "concept": "acide fort et acide faible",
-        "mots_cles": ["acide fort", "acide faible", "acides forts", "acides faibles"],
-        "definition": "Un acide fort est toute espèce chimique qui réagit totalement avec l'eau en donnant H₃O⁺. "
-                      "Un acide faible est toute espèce qui ne réagit pas totalement avec l'eau en donnant H₃O⁺.",
+        "concept": "acide fort",
+        "mots_cles": ["acide fort", "acides forts"],
+        "definition": "Un acide fort est toute espèce chimique qui réagit totalement avec l'eau en donnant H₃O⁺.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "acide faible",
+        "mots_cles": ["acide faible", "acides faibles"],
+        "definition": "Un acide faible est toute espèce qui ne réagit pas totalement avec l'eau en donnant H₃O⁺.",
         "source": BACUP,
         "officielle": False,
     },
@@ -211,10 +233,16 @@ DEFINITIONS: list[dict] = [
         "officielle": False,
     },
     {
-        "concept": "oxydant et réducteur",
-        "mots_cles": ["un oxydant", "un reducteur", "oxydant et reducteur"],
-        "definition": "Un oxydant est une espèce chimique capable de capter un ou plusieurs électrons. "
-                      "Un réducteur est une espèce chimique capable de céder un ou plusieurs électrons.",
+        "concept": "oxydant",
+        "mots_cles": ["un oxydant", "oxydant"],
+        "definition": "Un oxydant est une espèce chimique capable de capter un ou plusieurs électrons.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "réducteur",
+        "mots_cles": ["un reducteur", "reducteur"],
+        "definition": "Un réducteur est une espèce chimique capable de céder un ou plusieurs électrons.",
         "source": BACUP,
         "officielle": False,
     },
@@ -306,6 +334,189 @@ DEFINITIONS: list[dict] = [
         "source": BACUP,
         "officielle": False,
     },
+    # ── Autres sources pour un même concept (servies si la première est exclue) ──
+    {
+        "concept": "effet photoélectrique",
+        "mots_cles": ["effet photoelectrique"],
+        "definition": "L'effet photoélectrique est l'émission d'électrons par un métal éclairé par une radiation "
+                      "de fréquence suffisante.",
+        "source": "bac-d-2023-sn-pc-ex1",
+        "officielle": True,
+    },
+    {
+        "concept": "longueur d'onde",
+        "mots_cles": ["longueur d'onde", "longueur d onde"],
+        "definition": "La longueur d'onde est la distance parcourue par l'onde pendant une période $T$ : $\\lambda = \\dfrac{C}{N}$.",
+        "source": "bac-c-2024-sn-pc-ex4",
+        "officielle": True,
+    },
+    {
+        "concept": "temps de demi-réaction",
+        "mots_cles": ["temps de demi-reaction", "temps de demi reaction", "duree de demi-reaction"],
+        "definition": "Le temps de demi-réaction est la date où l'avancement vaut la moitié de l'avancement final : "
+                      "$x = \\dfrac{x_f}{2}$.",
+        "source": "bac-c-2023-sc-pc-ex1",
+        "officielle": True,
+    },
+    {
+        "concept": "vitesse de la réaction",
+        "mots_cles": ["vitesse de la reaction", "vitesse de reaction", "vitesse instantanee de la reaction"],
+        "definition": "La vitesse de la réaction est la dérivée de l'avancement par rapport au temps : "
+                      "$v = \\dfrac{dx}{dt}$. C'est le coefficient directeur de la tangente à la courbe à la date considérée.",
+        "source": "bac-c-2022-sc-pc-ex1",
+        "officielle": True,
+    },
+    {
+        "concept": "équivalence acido-basique",
+        "mots_cles": ["equivalence acido-basique", "equivalence acido basique", "point d'equivalence", "l'equivalence"],
+        "definition": "L'équivalence est atteinte quand l'acide et la base ont été mélangés dans les proportions "
+                      "stœchiométriques : $C_AV_A = C_BV_{BE}$.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "effet photoélectrique",
+        "mots_cles": ["effet photoelectrique"],
+        "definition": "L'effet photoélectrique est l'émission d'électrons par un métal éclairé par une radiation de "
+                      "fréquence supérieure à la fréquence seuil du métal.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "longueur d'onde",
+        "mots_cles": ["longueur d'onde", "longueur d onde"],
+        "definition": "La longueur d'onde $\\lambda$ est la distance parcourue par l'onde pendant une période : $\\lambda = C \\cdot T$.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "temps de demi-réaction",
+        "mots_cles": ["temps de demi-reaction", "temps de demi reaction", "duree de demi-reaction"],
+        "definition": "Le temps de demi-réaction $t_{1/2}$ est la durée au bout de laquelle l'avancement atteint la "
+                      "moitié de sa valeur finale.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "vitesse de la réaction",
+        "mots_cles": ["vitesse de la reaction", "vitesse de reaction", "vitesse instantanee de la reaction"],
+        "definition": "La vitesse de la réaction est $v = \\dfrac{dx}{dt}$ : le coefficient directeur de la tangente à la "
+                      "courbe $x(t)$ à la date considérée.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    # ── Lois et théorèmes à énoncer (forme courte de corrigé) ───────────────
+    {
+        "concept": "première loi de Newton (principe de l'inertie)",
+        "mots_cles": ["premiere loi de newton", "principe de l'inertie", "principe d'inertie"],
+        "definition": "Dans un référentiel galiléen, si la somme des forces extérieures appliquées à un solide est nulle, "
+                      "son centre d'inertie est au repos ou en mouvement rectiligne uniforme, et réciproquement.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "deuxième loi de Newton",
+        "mots_cles": ["deuxieme loi de newton", "relation fondamentale de la dynamique",
+                      "principe fondamental de la dynamique"],
+        "definition": "Dans un référentiel galiléen, la somme des forces extérieures appliquées à un solide est égale au "
+                      "produit de sa masse par l'accélération de son centre d'inertie : $\\sum \\vec{F}_{ext} = m\\vec{a}_G$.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "théorème du centre d'inertie",
+        "mots_cles": ["theoreme du centre d'inertie", "theoreme du centre d inertie", "theoreme du centre de masse"],
+        "definition": "Dans un référentiel galiléen, la somme vectorielle des forces extérieures appliquées à un système est "
+                      "égale au produit de sa masse par l'accélération de son centre d'inertie : "
+                      "$\\sum \\vec{F}_{ext} = m\\vec{a}_G$.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "troisième loi de Newton (actions réciproques)",
+        "mots_cles": ["troisieme loi de newton", "principe des actions reciproques", "action et reaction",
+                      "actions mutuelles"],
+        "definition": "Si un corps A exerce sur un corps B la force $\\vec{F}_{A/B}$, alors B exerce sur A la force "
+                      "$\\vec{F}_{B/A} = -\\vec{F}_{A/B}$ : même droite d'action, même valeur, sens opposés.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "conservation de l'énergie mécanique",
+        "mots_cles": ["conservation de l'energie mecanique", "conservation de l energie mecanique"],
+        "definition": "En l'absence de frottements, l'énergie mécanique d'un système se conserve : "
+                      "$E_m = E_C + E_P = \\text{cte}$.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "loi de Faraday",
+        "mots_cles": ["loi de faraday"],
+        "definition": "Toute variation du flux magnétique à travers un circuit y crée une f.é.m. induite "
+                      "$e = -\\dfrac{d\\Phi}{dt}$.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "loi de Lenz",
+        "mots_cles": ["loi de lenz"],
+        "definition": "Le courant induit a un sens tel que, par ses effets, il s'oppose à la cause qui lui a donné naissance.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "loi de Laplace",
+        "mots_cles": ["loi de laplace", "force de laplace"],
+        "definition": "Un conducteur rectiligne de longueur $\\ell$ parcouru par un courant $I$ et placé dans un champ "
+                      "magnétique $\\vec{B}$ subit la force $\\vec{F} = I\\vec{\\ell} \\wedge \\vec{B}$.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "première loi de Kepler",
+        "mots_cles": ["premiere loi de kepler", "lois de kepler", "loi des orbites"],
+        "definition": "Dans le référentiel héliocentrique, la trajectoire du centre de chaque planète est une ellipse dont "
+                      "le Soleil occupe l'un des foyers.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "deuxième loi de Kepler",
+        "mots_cles": ["deuxieme loi de kepler", "lois de kepler", "loi des aires"],
+        "definition": "Le segment qui relie le Soleil à la planète balaie des aires égales pendant des durées égales.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "troisième loi de Kepler",
+        "mots_cles": ["troisieme loi de kepler", "lois de kepler", "loi des periodes"],
+        "definition": "Pour tous les satellites d'un même astre, le rapport $\\dfrac{T^2}{r^3}$ est constant.",
+        "source": "bac-c-2023-sc-pc-ex1",
+        "officielle": True,
+    },
+    {
+        "concept": "troisième loi de Kepler",
+        "mots_cles": ["troisieme loi de kepler", "lois de kepler", "loi des periodes"],
+        "definition": "Le carré de la période de révolution est proportionnel au cube du rayon de l'orbite : "
+                      "$\\dfrac{T^2}{r^3} = \\text{cte}$.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "loi de décroissance radioactive",
+        "mots_cles": ["loi de decroissance radioactive", "decroissance radioactive"],
+        "definition": "Le nombre de noyaux radioactifs restants décroît exponentiellement : $N(t) = N_0e^{-\\lambda t}$, "
+                      "$\\lambda$ étant la constante radioactive.",
+        "source": BACUP,
+        "officielle": False,
+    },
+    {
+        "concept": "lois de Descartes (réfraction)",
+        "mots_cles": ["loi de descartes", "lois de descartes"],
+        "definition": "Le rayon réfracté est dans le plan d'incidence et $n_1\\sin i_1 = n_2\\sin i_2$.",
+        "source": BACUP,
+        "officielle": False,
+    },
     {
         "concept": "référentiel galiléen",
         "mots_cles": ["referentiel galileen"],
@@ -318,13 +529,22 @@ DEFINITIONS: list[dict] = [
 # Verbes et tournures qui DEMANDENT une définition (texte sans accents).
 _ASK = re.compile(
     r"\bdefini[rst]?\b|\bdefinition\b|qu.appelle.t.on|que signifie|qu.est.ce qu|\benonce[rz]?\b|"
-    r"rappeler l.enonce|\bon appelle\b"
+    r"rappeler l.enonce|\bon appelle\b|\brappeler\b|\bque dit\b|\bformuler\b"
 )
+
+
+_ORD = [
+    (r"\b1\s*\^?\{?\s*(?:re|ere|er)\b\}?", "premiere"),
+    (r"\b2\s*\^?\{?\s*(?:e|eme|nde|nd)\b\}?|\bseconde\b", "deuxieme"),
+    (r"\b3\s*\^?\{?\s*(?:e|eme)\b\}?", "troisieme"),
+]
 
 
 def _norm(s: str) -> str:
     s = "".join(ch for ch in unicodedata.normalize("NFD", (s or "").lower()) if unicodedata.category(ch) != "Mn")
-    s = s.replace("’", "'").replace("‘", "'")
+    s = s.replace("’", "'").replace("‘", "'").replace("$", "")
+    for rx, rep in _ORD:
+        s = re.sub(rx, rep, s)
     s = re.sub(r"\s+", " ", s)
     return s
 
@@ -335,15 +555,20 @@ def _sentences(text: str) -> list[str]:
     return [s for s in re.split(r"(?<!\d)[.;?!](?!\d)|\n", t) if s.strip()]
 
 
-def find_definitions(text: str) -> list[dict]:
+def find_definitions(text: str, exclude=()) -> list[dict]:
     """Définitions demandées dans ``text`` : un verbe de définition et un mot-clé
-    du concept dans la même phrase. Sans doublon, dans l'ordre du texte."""
+    du concept dans la même phrase. Sans doublon, dans l'ordre du texte.
+
+    Plusieurs entrées peuvent donner un même concept : la première dont la
+    source n'est pas dans ``exclude`` (ids d'exercices retirés) est servie."""
+    excl = set(exclude or ())
+    entries = [d for d in DEFINITIONS if d["source"] not in excl]
     found: list[tuple[int, int, dict]] = []
     for si, sent in enumerate(_sentences(text)):
         if not _ASK.search(sent):
             continue
         spans: list[tuple[int, int, dict]] = []
-        for d in DEFINITIONS:
+        for d in entries:
             best = None
             for kw in d["mots_cles"]:
                 k = _norm(kw)
@@ -355,11 +580,12 @@ def find_definitions(text: str) -> list[dict]:
         # une expression contenue dans une plus longue (« vitesse de la reaction »
         # dans « vitesse volumique de la reaction ») ne compte pas
         for s, e, d in spans:
-            inside = any((s2 <= s and e <= e2) and (e2 - s2) > (e - s) for s2, e2, d2 in spans if d2 is not d)
+            inside = any((s2 <= s and e <= e2) and (e2 - s2) > (e - s) for s2, e2, d2 in spans
+                         if d2["concept"] != d["concept"])
             if not inside:
                 found.append((si, s, d))
     out, seen = [], set()
-    for _, _, d in sorted(found, key=lambda x: (x[0], x[1])):
+    for _, _, d in sorted(found, key=lambda x: (x[0], x[1], entries.index(x[2]))):
         if d["concept"] in seen:
             continue
         seen.add(d["concept"])

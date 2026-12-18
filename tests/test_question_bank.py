@@ -107,15 +107,68 @@ def test_partie_d_une_annale_reconnue(exos, bank):
     assert m["annee"] == 2024 and m["session"] == "normale" and m["serie"] == "C"
     assert m["officielle"] is True and "butano" in m["answer"]
     assert set(m) == {"id", "key", "annee", "session", "serie", "exercice_numero",
-                      "question", "answer", "officielle", "score"}
+                      "question", "answer", "officielle", "score", "donnees_identiques"}
+    assert m["donnees_identiques"] is True
+    assert out["chapitre"] == "Chimie Organique"
+    assert out["methode"] and any("chimie organique" in l.lower() for l in out["methode"])
 
 
-def test_donnee_changee_pas_reconnue(exos, bank):
+def test_donnee_changee_seules_les_questions_dependantes_perdues(exos, bank):
     e = _ex(exos, "bac-c-2024-sn-pc-ex2")
     en = _plain(e["ennonce_complet"])
     assert "330" in en
     out = qb.match_questions(en.replace("330", "340"), "C", bank=bank)
-    assert not any(q["match"] for q in out["questions"])
+    by_key = {q["key"]: q["match"] for q in out["questions"]}
+    assert by_key["1.3"] is None  # la masse 330 g est dans la question
+    assert by_key["1.1"] and by_key["1.1"]["key"] == "1.1"  # nom : indépendant de la donnée
+    assert by_key["1.1"]["donnees_identiques"] is False
+
+
+def test_parties_I_et_II_pas_de_decalage(exos, bank):
+    e = _ex(exos, "bac-d-2022-sn-math-ex4")
+    out = qb.match_questions(_plain(e["ennonce_complet"]), "D", bank=bank)
+    by_key = {q["key"]: q["match"] for q in out["questions"]}
+    assert "I.2" in by_key and "II.2.b" in by_key
+    for k, m in by_key.items():
+        if m:
+            assert m["id"] == e["id"] and m["key"] == k, (k, m["key"])
+    assert by_key["II.2.b"] and "tableau" in by_key["II.2.b"]["question"].lower()
+
+
+def test_ligne_generique_sans_contexte_pas_reconnue(bank):
+    t = "1. a) Calculer $\\lim_{x\\to-\\infty} f(x)$ et $\\lim_{x\\to-\\infty} \\dfrac{f(x)}{x}$ puis interpréter graphiquement."
+    out = qb.match_questions(t, "D", bank=bank)
+    assert out["questions"][0]["match"] is None
+
+
+def test_bruit_ocr(exos, bank):
+    """Photo mal lue : $ perdus, accents perdus, « 1.1. » → « 1-1 »."""
+    import unicodedata
+    e = _ex(exos, "bac-c-2024-sn-pc-ex2")
+    t = _plain(e["ennonce_complet"]).replace("$", "").replace("1.1.", "1-1")
+    t = "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
+    out = qb.match_questions(t, "C", bank=bank)
+    m = next(q["match"] for q in out["questions"] if q["key"] == "1.1")
+    assert m and m["id"] == e["id"] and m["key"] == "1.1"
+
+
+def test_qcm_en_tableau_et_en_liste():
+    t = ("Pour chaque question, indiquer la réponse exacte.\n"
+         "| N° | Question | A | B | C |\n|---|---|---|---|---|\n"
+         "| 1 | La limite de $f$ en $+\\infty$ est | $0$ | $1$ | $+\\infty$ |\n"
+         "| 2 | La dérivée de $f$ est | $e^x$ | $xe^x$ | $1$ |\n")
+    _, qs = qb.split_student(t)
+    assert [q.key for q in qs] == ["1", "2"]
+    assert all(qb.question_type(q.text) == "qcm" for q in qs)
+    _, qs = qb.split_student("1. La limite est : A) 0 ; B) 1 ; C) 2.\n2. La dérivée est : A) 1 ; B) x ; C) 0.")
+    assert [q.key for q in qs] == ["1", "2"]
+
+
+def test_numero_apres_titre_et_figure():
+    _, qs = qb.split_student("Exercice 2 — 1-1 Définir une base forte.")
+    assert [(q.label, q.key) for q in qs] == [("1-1", "1.1")]
+    _, qs = qb.split_student("1. On considère le circuit (fig. 1). Calculer I.\n2. Calculer U.")
+    assert [q.key for q in qs] == ["1", "2"]
 
 
 def test_exclu_autre_serie_ou_matiere(exos, bank):
@@ -141,13 +194,13 @@ def test_visibilite(exos, bank):
     assert not any(q["match"] for q in out["questions"])
 
 
-def test_question_de_cours_reconnue_sur_le_concept(bank):
+def test_question_de_cours_servie_par_les_definitions(bank):
     out = qb.match_questions("Qu'appelle-t-on effet photoélectrique ?", "C", bank=bank)
-    m = out["questions"][0]["match"]
-    assert m and m["id"] == "bac-c-2024-sc-pc-ex6" and m["answer"].startswith("L'effet photoélectrique est")
+    assert [d["concept"] for d in out["definitions"]] == ["effet photoélectrique"]
+    assert out["definitions"][0]["officielle"] is True
     # concept différent : rien
     out = qb.match_questions("Définir l'effet Hall.", "C", bank=bank)
-    assert out["questions"][0]["match"] is None
+    assert out["questions"][0]["match"] is None and out["definitions"] == []
 
 
 def test_non_officiels(exos):
@@ -166,12 +219,18 @@ def test_leave_one_out_aucune_fausse_reconnaissance(bank):
     by_id = {be.exo["id"]: be for be in bank.exercises}
     for be in bank.exercises[::6]:
         e = be.exo
-        out = qb.match_questions(_plain(e["ennonce_complet"]), e["filiere_id"], exclude_ids=[e["id"]], bank=bank)
+        excl = [x["id"] for x in exos_same_group(bank, be)]
+        out = qb.match_questions(_plain(e["ennonce_complet"]), e["filiere_id"], exclude_ids=excl, bank=bank)
         for q in out["questions"]:
             m = q["match"]
-            if m:
+            if m:  # seule une réponse identique peut venir d'un autre sujet
+                own = next((i for i in be.questions if i.key == q["key"]), None)
                 it = next(i for i in by_id[m["id"]].questions if i.key == m["key"])
-                assert it.cours, (e["id"], q["label"], m["id"], m["key"])
+                assert own is not None and qb._same_answer(own.answer, it.answer), (e["id"], q["label"], m["id"])
+
+
+def exos_same_group(bank, be):
+    return [x.exo for x in bank.exercises if bank.same_group(x.exo, be.exo)]
 
 
 # ── Définitions ──────────────────────────────────────────────────────────────
@@ -189,10 +248,47 @@ def test_definitions_forme():
 
 def test_base_forte_officielle():
     out = defs.find_definitions("1-1) Définir une base forte et une base faible.")
-    assert [d["concept"] for d in out] == ["base forte et base faible"]
+    assert [d["concept"] for d in out] == ["base forte", "base faible"]
     d = out[0]
     assert d["officielle"] is True and "réagit totalement avec l'eau en donnant OH⁻" in d["definition"]
     assert "Kb" not in d["definition"] and "Brønsted" not in d["definition"]
+
+
+def test_definition_demandee_a_moitie():
+    assert [d["concept"] for d in defs.find_definitions("Définir un acide faible.")] == ["acide faible"]
+    assert [d["concept"] for d in defs.find_definitions("Définir une base faible.")] == ["base faible"]
+
+
+def test_definitions_exclues_avec_l_exercice():
+    q = "Définir l'effet photoélectrique."
+    assert defs.find_definitions(q)[0]["source"] == "bac-c-2024-sc-pc-ex6"
+    d = defs.find_definitions(q, exclude=["bac-c-2024-sc-pc-ex6"])
+    assert d and d[0]["source"] != "bac-c-2024-sc-pc-ex6"
+    every = {x["source"] for x in defs.DEFINITIONS if x["concept"] == "effet photoélectrique"}
+    assert defs.find_definitions(q, exclude=every - {defs.BACUP}) [0]["source"] == defs.BACUP
+
+
+@pytest.mark.parametrize("q,concept", [
+    ("Énoncer la deuxième loi de Newton.", "deuxième loi de Newton"),
+    ("Énoncer la 2e loi de Newton.", "deuxième loi de Newton"),
+    ("Énoncer le théorème du centre d'inertie.", "théorème du centre d'inertie"),
+    ("Énoncer le théorème de l'énergie cinétique.", "théorème de l'énergie cinétique"),
+    ("Énoncer la loi de Faraday.", "loi de Faraday"),
+    ("Énoncer la troisième loi de Kepler.", "troisième loi de Kepler"),
+    ("Énoncer la loi de décroissance radioactive.", "loi de décroissance radioactive"),
+])
+def test_lois_et_theoremes(q, concept):
+    got = defs.find_definitions(q)
+    assert [d["concept"] for d in got] == [concept], got
+    if got[0]["source"] == defs.BACUP:
+        assert got[0]["officielle"] is False
+
+
+def test_officielle_seulement_pour_un_corrige_officiel(exos):
+    off = {e["id"]: e["correction_officielle"] for e in exos}
+    for d in defs.DEFINITIONS:
+        if d["source"] in off:
+            assert d["officielle"] == (off[d["source"]] is not False), d["concept"]
 
 
 def test_definitions_demandees_seulement():
@@ -206,7 +302,7 @@ def test_definitions_demandees_seulement():
 def test_definitions_dans_la_reponse(bank):
     out = qb.match_questions("Définir une base forte et une base faible.", "D", bank=bank)
     assert out["questions"][0]["type"] == "definir"
-    assert out["definitions"][0]["concept"] == "base forte et base faible"
+    assert [d["concept"] for d in out["definitions"]] == ["base forte", "base faible"]
     assert set(out["definitions"][0]) == {"concept", "definition", "source", "officielle"}
 
 
@@ -218,7 +314,8 @@ def test_cli_hors_ligne(tmp_path, exos):
     f.write_text(_plain(e["ennonce_complet"]), encoding="utf-8")
     cmd = [sys.executable, str(ROOT / "scripts" / "questions_offline.py"), "--filiere", "C", "--text-file", str(f)]
     out = json.loads(subprocess.run(cmd, check=True, capture_output=True, text=True).stdout)
-    assert set(out) == {"questions", "definitions"}
+    assert {"questions", "definitions"} <= set(out)
+    assert "chapitre" in out and isinstance(out["methode"], list)
     assert any(q["match"] and q["match"]["id"] == e["id"] for q in out["questions"])
     out = json.loads(subprocess.run(cmd + ["--exclude", e["id"]], check=True, capture_output=True, text=True).stdout)
     assert not any(q["match"] for q in out["questions"])
