@@ -93,6 +93,14 @@ PAIRES: dict[tuple[str, str], tuple[str, str]] = {
         "Identifier une courbe en électricité : la courbe + « car » + le critère (amplitude, déphasage, valeur à N = 0).",
         "« U_m = Z·I_m > U_Rm = R·I_m : la courbe I, de plus grande amplitude, est u_A(t). » (bac-c-2023-sc-pc-ex6, 2.1)",
     ),
+    ("justifier", "ph"): (
+        "Justifier en acide-base : une phrase avec l'argument décisif (acide faible car pH > −log C ; à l'équivalence, l'espèce conjuguée présente donne pH < 7 si c'est un acide faible, pH > 7 si c'est une base faible, pH = 7 pour acide fort et base forte). Pas de formule de pH ni de Ka/Kb non demandés.",
+        "« À l'équivalence du dosage d'un acide faible par une base forte, la solution contient la base conjuguée C₂H₅COO⁻ : elle est basique. » (bac-c-2023-sc-pc-ex3, 3.1)",
+    ),
+    ("preciser_nature", "ph"): (
+        "Nature de la solution à l'équivalence : l'espèce présente à l'équivalence, puis acide, basique ou neutre, en une phrase.",
+        "« À l'équivalence du dosage d'un acide faible par une base forte, la solution contient la base conjuguée C₂H₅COO⁻ : elle est basique. » (bac-c-2023-sc-pc-ex3, 3.1)",
+    ),
     ("calculer", "ph"): (
         "Calculer en acide-base : relation à l'équivalence C_A·V_A = C_B·V_B ou pH = −log[H₃O⁺], application numérique, résultat.",
         "« [H₃O⁺] = 5 × 10⁻⁴ mol/L, d'où pH = −log(5 × 10⁻⁴) ≈ 3,3. » (bac-d-2024-sc-pc-ex2, 4)",
