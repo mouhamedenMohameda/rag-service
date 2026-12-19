@@ -1,4 +1,24 @@
 {
+ "SVT_C_2017_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_C_2017_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_C_2017_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.692,
+  "mots_retrouves_ocr": 0.994,
+  "mots_compares": 491,
+  "ecarts_relus": [
+   "relus",
+   "les quatre exercices relus sur les deux pivotements de la page"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "incertitudes",
+   "scan pâle par endroits, le texte des questions reste lisible ",
+   " les barres de [ab] et [a+b] notant les allèles mutés sont rendues sans barre"
+  ],
+  "relecteur": null
+ },
  "SVT_C_2018_sc": {
   "date": "2026-12-19",
   "pdf": "SVT_C_2018_sc_sujet.pdf",
