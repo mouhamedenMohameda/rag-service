@@ -1,4 +1,24 @@
 {
+ "SVT_D_2006_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2006_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2006_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.9,
+  "mots_retrouves_ocr": 0.997,
+  "mots_compares": 1552,
+  "ecarts_relus": [
+   "« Faites resortir le rôle respectif » et « mammifères » relus sur l'image",
+   "valeurs du tableau 3 relues sur l'image",
+   "tableaux 1, 2, 4 et 5 relus sur l'image"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "« 1. 35 » écrit avec une espace dans le tableau 4, gardé tel quel",
+   "figures des documents 1 à 8 non transcrites"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2007_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2007_sn_sujet.pdf",
