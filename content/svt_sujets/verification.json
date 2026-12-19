@@ -1,4 +1,24 @@
 {
+ "SVT_D_2000_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2000_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2000_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.923,
+  "mots_retrouves_ocr": 0.996,
+  "mots_compares": 1436,
+  "ecarts_relus": [
+   "nombres des tableaux des hématies, 1 et 5 relus sur captures agrandies (en-têtes verticaux mal lus par l'OCR)",
+   "« permet », « classes », exposant -12 et 5.1 relus sur l'image"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "annotation manuscrite « (e et f à gauche) » à la question 2.2 ignorée",
+   "dessins d'hématies du premier tableau décrits entre parenthèses",
+   "documents 1 à 6, cellules du néphron et arbre généalogique non transcrits"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2001_sc": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2001_sc_sujet.pdf",
