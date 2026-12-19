@@ -179,3 +179,22 @@ corrigés D 2012, 2013 et 2020 sn (pages blanches), le cahier commercial C
 2010-2020, le corrigé de physique rangé par erreur et le sujet C 2024 sc retapé
 (figure de l'exercice 3 fausse). Pour publier plus tard un de ces fichiers, le
 renommer à la main dans `annales_svt/` en suivant ce modèle.
+
+## 7 ter. Annales de maths en PDF (sujets et corrigés)
+
+Même circuit : l'archive « Sujets corrigés math » du Mac (celle qui a servi à
+retaper les exercices) est rangée dans `$RAG_PDF_ROOT/annales_maths/<C|D>/`
+(ou `RAG_ANNALES_MATHS_DIR`) et servie par `/catalog/annales-maths`. Le site
+et l'appli la montrent à la place des exercices retapés.
+
+```bash
+python3 scripts/ranger_annales_maths.py            # voir ce qui serait rangé
+python3 scripts/ranger_annales_maths.py --copier   # copier pour de vrai
+rsync -avh '/Users/mohameda/Documents/Bac/drive_archive/annales_maths/' \
+  root@5.189.153.144:/opt/rag-service/pdfs/annales_maths/
+```
+
+Noms rangés : `MATH_C_2019_sn_sujet.pdf`, `MATH_D_2021_sc_corrige.pdf`,
+`MATH_C_recueil_2016-2025.pdf`. Un fichier listé « écarté » (série, année ou
+session absente du nom) se renomme à la main dans `annales_maths/` en suivant
+ce modèle.

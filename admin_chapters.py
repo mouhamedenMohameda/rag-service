@@ -37,6 +37,7 @@ Routes catalogue (S2S, appelées par Next.js pour les élèves) :
   - GET  /catalog/annales?annee=2019          exercices d'une année, par session
   - GET  /catalog/annales-pc                  annales de physique-chimie en PDF (annales_pc.py)
   - GET  /catalog/annales-svt                 annales de SVT en PDF (annales_svt.py)
+  - GET  /catalog/annales-maths               annales de maths en PDF (annales_maths.py)
                                               reconnu, chapitre, notions, annales
 """
 from __future__ import annotations

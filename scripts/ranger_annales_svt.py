@@ -47,8 +47,11 @@ DEFAULT_SOURCES = [HOME / "Documents/Bac/drive_archive/annals/Science naturelle"
 DEFAULT_DEST = HOME / "Documents/Bac/drive_archive/annales_svt"
 
 
-def collect(sources: list[Path], dest: Path) -> tuple[dict, list[tuple[Path, str]]]:
-    """{clé (Exam|Recueil): [chemins]} et la liste des fichiers écartés avec la raison."""
+def collect(sources: list[Path], dest: Path, classify=classify_source_name) -> tuple[dict, list[tuple[Path, str]]]:
+    """{clé (Exam|Recueil): [chemins]} et la liste des fichiers écartés avec la raison.
+
+    ``classify`` : le classement de la matière (annales_svt ou annales_maths).
+    """
     found: dict = {}
     skipped: list[tuple[Path, str]] = []
     for src in sources:
@@ -60,7 +63,7 @@ def collect(sources: list[Path], dest: Path) -> tuple[dict, list[tuple[Path, str
             if dest in p.parents:
                 continue
             parents = [x.name for x in p.parents][:4]
-            key, why = classify_source_name(p.name, parents)
+            key, why = classify(p.name, parents)
             if key is None:
                 skipped.append((p, why or "nom illisible (série, année ou session) : à renommer à la main"))
                 continue
@@ -74,16 +77,23 @@ def collect(sources: list[Path], dest: Path) -> tuple[dict, list[tuple[Path, str
     return found, skipped
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def main(
+    doc: str = __doc__,
+    classify=classify_source_name,
+    exam_re=EXAM_RE,
+    recueil_re=RECUEIL_RE,
+    default_sources: list[Path] = DEFAULT_SOURCES,
+    default_dest: Path = DEFAULT_DEST,
+) -> int:
+    ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--copier", action="store_true", help="copier pour de vrai (sinon : seulement montrer)")
     ap.add_argument("--source", action="append", type=Path, help="dossier à lire (plusieurs possibles)")
-    ap.add_argument("--dest", type=Path, default=DEFAULT_DEST)
+    ap.add_argument("--dest", type=Path, default=default_dest)
     args = ap.parse_args()
-    sources = args.source or DEFAULT_SOURCES
+    sources = args.source or default_sources
     dest = args.dest.expanduser()
 
-    found, skipped = collect([s.expanduser() for s in sources], dest)
+    found, skipped = collect([s.expanduser() for s in sources], dest, classify)
     todo = plan(found, dest)
     for src, dst in todo:
         print(f"{'copie' if args.copier else 'à copier'} : {src}  →  {dst.parent.name}/{dst.name}")
@@ -94,7 +104,7 @@ def main() -> int:
     for p, why in skipped:
         print(f"écarté ({why}) : {p}")
     print(f"\n{len(todo)} fichier(s) {'copiés' if args.copier else 'à copier'} dans {dest}")
-    print(table(dest, [] if args.copier else todo, EXAM_RE, RECUEIL_RE))
+    print(table(dest, [] if args.copier else todo, exam_re, recueil_re))
     if not args.copier and todo:
         print("\nRien n'a été copié. Relance avec --copier pour le faire.")
     return 0

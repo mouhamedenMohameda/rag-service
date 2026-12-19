@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field
 from admin_api import AdminStore, build_admin_router
 from admin_courses import CoursesStore, build_courses_router
 from annales_pc import build_annales_pc_router, default_root as annales_pc_root
+from annales_maths import build_annales_maths_router, default_root as annales_maths_root
 from annales_svt import build_annales_svt_router, default_root as annales_svt_root
 from hint_cache import HintCacheStore, build_hint_cache_router
 from exercise_match import ExerciseIndexStore, build_exercise_match_router
@@ -167,6 +168,10 @@ async def lifespan(_app: FastAPI):
     svt_root = annales_svt_root()
     _app.include_router(build_annales_svt_router(svt_root, api_key=state.api_key))
     log.info("Annales SVT (PDF) montées sur /catalog/annales-svt (dossier : %s)", svt_root)
+    # Annales de maths en PDF (rangées par scripts/ranger_annales_maths.py)
+    maths_root = annales_maths_root()
+    _app.include_router(build_annales_maths_router(maths_root, api_key=state.api_key))
+    log.info("Annales de maths (PDF) montées sur /catalog/annales-maths (dossier : %s)", maths_root)
 
     # Cache des réponses IA des indices (partagé web + mobile)
     hint_cache_dir = json_path.parent / "hint_cache"
