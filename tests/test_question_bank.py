@@ -387,3 +387,43 @@ def test_reponse_chiffree():
     assert qb._numeric_answer("$n = 3{,}75$ mol")
     assert not qb._numeric_answer("Chaîne de 4 atomes de carbone : **acide butanoïque**.")
     assert not qb._numeric_answer("$CH_3COOH + H_2O$")
+
+
+# ── Badge « tombée au bac » : champ tombee ──────────────────────────────────
+
+def test_tombee_question_reconnue(exos, bank):
+    e = _ex(exos, "bac-c-2024-sn-pc-ex2")
+    out = qb.match_questions(_plain(e["ennonce_complet"]), "C", bank=bank)
+    q = next(q for q in out["questions"] if q["key"] == "1.1")
+    t = q["tombee"]
+    assert set(t) == {"id", "key", "annee", "session", "serie", "exercice_numero", "donnees_identiques"}
+    assert t["id"] == e["id"] and t["key"] == "1.1" and t["annee"] == 2024
+    assert t["session"] == "normale" and t["serie"] == "C" and t["donnees_identiques"] is True
+    assert "answer" not in t and "question" not in t
+    # même annale que la réponse servie
+    for q in out["questions"]:
+        if q["match"]:
+            assert q["tombee"] and q["tombee"]["id"] == q["match"]["id"] and q["tombee"]["key"] == q["match"]["key"]
+
+
+def test_tombee_meme_quand_la_reponse_chiffree_est_retenue(exos, bank):
+    """Donnée changée : la réponse chiffrée n'est pas servie, mais la question
+    reste reconnue (badge « même question, avec d'autres données »)."""
+    e = _ex(exos, "bac-d-2017-sn-math-ex1")
+    en = _plain(e["ennonce_complet"])
+    assert "150" in en
+    out = qb.match_questions(en.replace("150", "151"), "D", bank=bank)
+    retenues = [q for q in out["questions"] if q["tombee"] and not q["match"]]
+    assert retenues, [(q["key"], bool(q["match"]), bool(q["tombee"])) for q in out["questions"]]
+    for q in retenues:
+        assert q["tombee"]["donnees_identiques"] is False and q["tombee"]["id"] == e["id"]
+    # question qui contient la donnée changée : ni réponse, ni badge
+    e = _ex(exos, "bac-c-2024-sn-pc-ex2")
+    out = qb.match_questions(_plain(e["ennonce_complet"]).replace("330", "340"), "C", bank=bank)
+    q13 = next(q for q in out["questions"] if q["key"] == "1.3")
+    assert q13["match"] is None and q13["tombee"] is None
+
+
+def test_tombee_absente_sans_reconnaissance(bank):
+    out = qb.match_questions("Calculer la vitesse de la réaction à $t = 15$ min.", "C", bank=bank)
+    assert out["questions"][0]["tombee"] is None

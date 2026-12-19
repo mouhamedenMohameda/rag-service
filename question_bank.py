@@ -1111,7 +1111,12 @@ def match_questions(
     bank: Optional[QuestionBank] = None,
     visible: Optional[Callable[[dict], bool]] = None,
 ) -> dict:
-    """Texte de l'élève → {questions: [{label, type, match}], definitions, chapitre, methode}.
+    """Texte de l'élève → {questions: [{label, key, type, match, tombee}], definitions, chapitre, methode}.
+
+    ``tombee`` : où la question est déjà tombée (annale, année, session, série,
+    exercice, question, donnees_identiques), sans réponse ; présent aussi quand
+    la réponse n'est pas servie (donnée changée et réponse chiffrée). ``None``
+    si la question n'est pas reconnue.
 
     ``visible(exo)`` : règle de visibilité (chapitre publié…) ; par défaut tout
     exercice de la banque est visible. ``bank`` : index (par défaut celui de
@@ -1144,6 +1149,7 @@ def match_questions(
             continue
         qtype = question_type(sq.text)
         match = None
+        tombee = None
         if b is not None and pool_ids and sq.kind == "q":
             cands: list[Candidate] = []
             for it, score in _candidates_for(b, tk, pool_ids):
@@ -1155,6 +1161,19 @@ def match_questions(
                     continue
                 cands.append(Candidate(it, round(score, 3), fit))
             best = _pick(cands, b, sq.key)
+            if best is not None:
+                # Où la question est tombée (sans la réponse) : sert au badge
+                # « tombée au bac », même quand la réponse n'est pas servie.
+                e = best.item.exo
+                tombee = {
+                    "id": e.get("id"),
+                    "key": best.item.key,
+                    "annee": _int(e.get("annee")) or None,
+                    "session": _session(e.get("session")),
+                    "serie": (e.get("filiere_id") or "").upper(),
+                    "exercice_numero": e.get("exercice_numero"),
+                    "donnees_identiques": best.fit.changes == 0,
+                }
             if best is not None and best.fit.changes and (
                 _numeric_answer(best.item.answer)
                 or _mentions(best.item.answer, best.fit.old_values)
@@ -1179,7 +1198,7 @@ def match_questions(
                     "score": best.score,
                     "donnees_identiques": best.fit.changes == 0,
                 }
-        out.append({"label": sq.label, "key": sq.key, "type": qtype, "match": match})
+        out.append({"label": sq.label, "key": sq.key, "type": qtype, "match": match, "tombee": tombee})
     defs = [
         {"concept": d["concept"], "definition": d["definition"], "source": d["source"],
          "officielle": bool(d["officielle"])}
