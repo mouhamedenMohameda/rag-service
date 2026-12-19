@@ -1,4 +1,30 @@
 {
+ "SVT_D_2015_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2015_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2015_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.843,
+  "mots_retrouves_ocr": 0.997,
+  "mots_compares": 1226,
+  "ecarts_relus": [
+   "innervé, confirmer relus sur les captures agrandies",
+   "tableaux relus à part (tableau 1 LH/FSH ",
+   " tableau 2 libération 100% et 40% ",
+   " tableau 3 des réflexes ",
+   " tableau 4 des cultures)",
+   "indices N1, N2, N3, S1, S2, F1, F2 relus agrandis",
+   "annotations manuscrites (numéros de page) non transcrites",
+   "sujet au choix : exercices 1 à 4 = premier sujet, 5 à 7 = deuxième sujet, nom de partie imprimé gardé dans le titre"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 1 : fins de ligne coupées par le scan (« se propose d[?] », « sur tr[?] types »)",
+   "exercices 3 et 5 : bord gauche coupé, numéros de questions et premières lettres notés [?]",
+   "exercice 5 : le sujet dit « Complétez le tableau 2 » alors que le tableau des réflexes est numéroté 3 (tel quel dans le PDF)"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2015_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2015_sn_sujet.pdf",
