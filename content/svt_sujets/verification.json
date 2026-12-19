@@ -1,0 +1,20 @@
+{
+ "SVT_D_2019_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2019_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2019_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.884,
+  "mots_compares": 943,
+  "ecarts_relus": [
+   "3.75 (« 3.75pts » lu par l'OCR « 3.7 »)",
+   "in vitro, mais au stade, alors, strict, implanté, caryotype (haut de la page 2, scan abîmé : relus sur capture ×3)"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Indices des jours du tableau de l'exercice 3 B (J₋₁ ? J₅ ? …) et des jours des questions B c et B 4 : illisibles, notés J[?]",
+   "Numéro du 2e exercice peu lisible (« Exercice 2 » d'après l'ordre)"
+  ],
+  "relecteur": null
+ }
+}

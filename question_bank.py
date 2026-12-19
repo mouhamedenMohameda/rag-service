@@ -33,7 +33,11 @@ Reconnaissance, question par question (une fausse réponse est pire que rien) :
 
 Visibilité (comme /catalog/analyze) : seuls les exercices validés par l'admin,
 avec une correction, d'un chapitre publié pour la série de l'élève (et de la
-même série) peuvent fournir une réponse. Maths et physique-chimie (pas SVT).
+même série) peuvent fournir une réponse. Maths et physique-chimie.
+
+SVT : seulement les sujets vérifiés contre leur PDF (svt_sujets.py, champ
+``verifie_pdf``), sans corrigé : la question est reconnue (``tombee``, pour le
+badge) mais aucune réponse n'est servie (``match`` reste ``None``).
 
 L'index est reconstruit quand json_bac.json change (comme scan_match.get_index).
 """
@@ -169,7 +173,9 @@ _VERBS = (
 _DEG_RX = re.compile(r"\$?\s*(\d{1,2})\s*\^\s*\{?\s*\\(?:circ|degree)\s*\}?\s*\$?")
 _PART_LINE = re.compile(
     rf"^[ \t>#*_\-•]*(?:(?:Partie|PARTIE|partie)\s+(?P<pp>[A-D]|{_ROMAN})\b\s*[.)\-:]?|(?P<pr>{_ROMAN})\s*[.)\-–]"
-    r"|(?P<pl>[A-D])\s*[.)](?=[ \t*_]*(?:\d{1,2}\s*[.)°º]|$|(?:On|Soit|Dans|Le|La|Les|L'|Un|Une|Pour|[ÉE]tude|[ÉE]tant|Sur)\b)))"
+    r"|(?P<pl>[A-D])\s*[.)](?=[ \t*_]*(?:\d{1,2}\s*[.)°º]|$|(?:On|Soit|Dans|Le|La|Les|L'|Un|Une|Pour|[ÉE]tude|[ÉE]tant|Sur)\b))"
+    # « A- Les figures… », « B-Afin de… » (sujets de SVT) : lettre, tiret, majuscule.
+    r"|(?P<ph>[A-D])[ \t]*[-–][ \t]*(?=[A-ZÀ-ÖØ-Þ]))"
     r"[ \t*_]*", re.M)
 _LABEL_LINE = re.compile(
     r"^[ \t>#*_\-•]*(?:Q(?:uestion)?\s*)?"
@@ -180,6 +186,10 @@ _LABEL_LINE = re.compile(
     re.M,
 )
 _SUB_LINE = re.compile(r"^[ \t>#*_\-•]*(?P<sub>[a-h])\s*[)/][ \t*_]+(?P<next>\S+)", re.M)
+# Numéros collés à la consigne, courants en SVT : « 1-Le croisement… », « a-Que concluez-vous ? »
+# (tiret puis majuscule, en début de ligne).
+_LABEL_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<num>[1-9]\d?)(?P<sep>-)(?:(?P<sub>[a-h])-)?(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
+_SUB_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<sub>[a-h])[ \t]*-[ \t]*(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
 _LABEL_INLINE = re.compile(
     r"(?<=[.;:?!])[ \t]+(?P<num>[1-9]\d?(?:\s*[.\-]\s*[1-9]\d?){1,3}|[1-9]\d?\s*[)°])"
     r"(?P<sep>\s*[.)]?)(?:\s*(?P<sub>[a-h])\s*\))?[ \t]+(?P<next>\S+)")
@@ -234,7 +244,7 @@ def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
             after = re.match(r"\s*[).](?=\s)", raw[end:end + 3]) if lab[1] else None
             hits.append((m.start(), end + (after.end() if after else 0), *lab, None))
     for m in _PART_LINE.finditer(t):
-        part = m.group("pp") or m.group("pr") or m.group("pl")
+        part = m.group("pp") or m.group("pr") or m.group("pl") or m.group("ph")
         rest = t[m.end(): m.end() + 30]
         if not (rest.strip() == "" or rest[:1] == "\n" or _next_ok(rest.split()[0] if rest.split() else "")
                 or re.match(r"\d", rest.strip())):
@@ -246,14 +256,14 @@ def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
             hits.append((m.start(), m.end() + nm.end(), part, num, nm.group(2) or "", None))
         else:
             hits.append((m.start(), m.end(), part, "", "", None))
-    for rx in (_LABEL_LINE, _LABEL_INLINE):
+    for rx in (_LABEL_LINE, _LABEL_INLINE, _LABEL_TIGHT):
         for m in rx.finditer(t):
             num = re.sub(r"\s+", "", m.group("num")).replace("-", ".").rstrip(")°")
             sep = m.group("sep") or ""
             multi = "." in num
             if not multi and not re.search(r"[.)°º:/\-]", sep) and not m.group("sub"):
                 continue  # « 2 moles… » n'est pas un numéro
-            if not _next_ok(m.group("next"), rx is _LABEL_LINE):
+            if not _next_ok(m.group("next"), rx is not _LABEL_INLINE):
                 continue
             if not multi and "." in sep and re.match(r"\d", m.group("next")):
                 continue
@@ -261,7 +271,7 @@ def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
                 if _open_paren(t, m.start("num")) or _REF_BEFORE.search(t[max(0, m.start("num") - 12): m.start("num")]):
                     continue  # « (fig. 1). », « voir doc. 2) »
             hits.append((m.start("num"), m.start("next"), "", num, m.group("sub") or "", None))
-    for m in _SUB_LINE.finditer(t):
+    for m in list(_SUB_LINE.finditer(t)) + list(_SUB_TIGHT.finditer(t)):
         if _next_ok(m.group("next"), True):
             hits.append((m.start("sub"), m.start("next"), "", "", m.group("sub"), None))
     for m in _TABLE_ROW.finditer(t):
@@ -529,6 +539,7 @@ class BankQuestion:
     q_sig: frozenset             # nombres « données » de la question
     a_sig: frozenset             # … de la réponse
     vec: dict = field(default_factory=dict)
+    no_answer: bool = False      # SVT vérifiée : énoncé seul, pas de corrigé
 
 
 @dataclass
@@ -563,16 +574,20 @@ class QuestionBank:
             if not e.get("validated_by_admin"):
                 continue
             m = canon_matiere(e.get("matiere_id") or "")
-            if m not in ("math", "pc"):
+            no_answer = m == "svt"
+            if m not in ("math", "pc") and not (no_answer and e.get("verifie_pdf")):
                 continue
             enonce = e.get("ennonce_complet") or ""
             corr = e.get("correction") or ""
-            if not enonce.strip() or not corr.strip() or e.get("is_skeleton"):
-                continue
-            pre, pairs = annale_pairs(enonce, corr)
-            if not pairs:
+            if not enonce.strip() or (not no_answer and not corr.strip()) or e.get("is_skeleton"):
                 continue
             _, sqs = split_student(enonce)
+            if no_answer:
+                pairs = [(q.key, q.text, "") for q in sqs if q.kind == "q" and q.key and q.text.strip()]
+            else:
+                _pre, pairs = annale_pairs(enonce, corr)
+            if not pairs:
+                continue
             toks: list[str] = []
             seg_of: list[int] = []
             shing: set[str] = set()
@@ -596,7 +611,7 @@ class QuestionBank:
                 item = BankQuestion(
                     exo=e, key=key, question=q, answer=a, qtype=question_type(q), toks=tokens(q), words=words,
                     seg=seg_by_key.get(key, -2), order=order, q_sig=frozenset(significant(numbers(q))),
-                    a_sig=frozenset(significant(numbers(a))),
+                    a_sig=frozenset(significant(numbers(a))), no_answer=no_answer,
                 )
                 be.questions.append(item)
                 be.seg_question[item.seg] = item
@@ -712,6 +727,14 @@ def _same_answer(a: str, b: str) -> bool:
         return True
     ta, tb = tokens(a), tokens(b)
     return _jaccard(_shingles(ta), _shingles(tb)) >= SAME_ANSWER or _jaccard(ta, tb) >= 0.8
+
+
+def _items_same_answer(a: "BankQuestion", b: "BankQuestion") -> bool:
+    """Deux questions de la banque ont-elles la même réponse ? Sans corrigé (SVT),
+    seule la question elle-même : deux exercices différents ne se confondent pas."""
+    if a.no_answer or b.no_answer:
+        return a is b
+    return _same_answer(a.answer, b.answer)
 
 
 def same_question(a: list[str], b: list[str]) -> float:
@@ -997,7 +1020,7 @@ def _pick(cands: list[Candidate], bank: QuestionBank, skey: str = "") -> Optiona
         by_exo[id(c.item.exo)].append(c)
     kept: list[Candidate] = []
     for lst in by_exo.values():
-        if len(lst) > 1 and any(not _same_answer(lst[0].item.answer, c.item.answer) for c in lst[1:]):
+        if len(lst) > 1 and any(not _items_same_answer(lst[0].item, c.item) for c in lst[1:]):
             lst = [c for c in lst if _key_fits(c.item.key, skey)]
             if len(lst) != 1:
                 continue
@@ -1009,7 +1032,7 @@ def _pick(cands: list[Candidate], bank: QuestionBank, skey: str = "") -> Optiona
                               c.item.exo.get("correction_officielle") is False, -_int(c.item.exo.get("annee"))))
     best = cands[0]
     for c in cands[1:]:
-        if c.item.exo is best.item.exo or _same_answer(best.item.answer, c.item.answer):
+        if c.item.exo is best.item.exo or _items_same_answer(best.item, c.item):
             continue
         if bank.same_group(best.item.exo, c.item.exo):
             continue  # même sujet (C et D, ou repris) : on garde le meilleur
@@ -1019,7 +1042,7 @@ def _pick(cands: list[Candidate], bank: QuestionBank, skey: str = "") -> Optiona
     for c in cands[1:]:
         if (c.fit.evidence == best.fit.evidence and best.item.exo.get("correction_officielle") is False
                 and c.item.exo.get("correction_officielle") is not False
-                and _same_answer(best.item.answer, c.item.answer)):
+                and _items_same_answer(best.item, c.item)):
             return c
     return best
 
@@ -1174,6 +1197,10 @@ def match_questions(
                     "exercice_numero": e.get("exercice_numero"),
                     "donnees_identiques": best.fit.changes == 0,
                 }
+            if best is not None and best.item.no_answer:
+                # SVT : énoncé vérifié, pas de corrigé. Le badge seulement.
+                chapters[b.exercise_of(best.item).chapitre] += 1
+                best = None
             if best is not None and best.fit.changes and (
                 _numeric_answer(best.item.answer)
                 or _mentions(best.item.answer, best.fit.old_values)
@@ -1199,12 +1226,16 @@ def match_questions(
                     "donnees_identiques": best.fit.changes == 0,
                 }
         out.append({"label": sq.label, "key": sq.key, "type": qtype, "match": match, "tombee": tombee})
+    chapitre = chapters.most_common(1)[0][0] if chapters else detect_chapter(text, m)
+    if m == "svt":
+        # Définitions et méthode du correcteur : tirées des corrigés de maths et
+        # de PC, elles ne valent pas pour la SVT.
+        return {"questions": out, "definitions": [], "chapitre": chapitre or None, "methode": []}
     defs = [
         {"concept": d["concept"], "definition": d["definition"], "source": d["source"],
          "officielle": bool(d["officielle"])}
         for d in find_definitions(text, exclude=excl)
     ]
-    chapitre = chapters.most_common(1)[0][0] if chapters else detect_chapter(text, m)
     types = [q["type"] for q in out]
     return {"questions": out, "definitions": defs, "chapitre": chapitre or None,
             "methode": methode_lines(types, chapitre, m)}
@@ -1222,12 +1253,15 @@ def set_default_bank(bank: Optional[QuestionBank]) -> None:
 
 
 def get_bank(store) -> QuestionBank:
-    """Banque mise en cache tant que json_bac.json n'a pas changé."""
+    """Banque mise en cache tant que json_bac.json et les sujets de SVT vérifiés
+    n'ont pas changé. La SVT de json_bac.json (non vérifiée) n'y entre jamais."""
+    import svt_sujets
+
     path = store.json_path
-    key = (str(path), path.stat().st_mtime_ns if path.exists() else 0)
+    key = (str(path), path.stat().st_mtime_ns if path.exists() else 0, svt_sujets.signature())
     with _cache_lock:
         if _cache["key"] != key or _cache["bank"] is None:
-            _cache["bank"] = QuestionBank(store.load())
+            _cache["bank"] = QuestionBank(svt_sujets.with_verified_svt(store.load()))
             _cache["key"] = key
         return _cache["bank"]
 
