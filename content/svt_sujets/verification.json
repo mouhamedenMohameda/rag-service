@@ -53,5 +53,44 @@
    "Sujet ressaisi (retapé), pas un scan"
   ],
   "relecteur": null
+ },
+ "SVT_D_2026_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2026_sc_sujet_ressaisi.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2026_sc_sujet_ressaisi.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.829,
+  "mots_retrouves_ocr": 0.994,
+  "mots_compares": 789,
+  "ecarts_relus": [
+   "T8, HLAII, CD4 (indices), longue, II : relus sur la capture ×2,6"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Sujet ressaisi (retapé), pas un scan",
+   "Page 1 du sujet : bas de l'exercice 1 (courbe et dosages) poursuivi en page 2"
+  ],
+  "relecteur": null
+ },
+ "SVT_D_2026_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2026_sn_sujet_ressaisi.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2026_sn_sujet_ressaisi.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.834,
+  "mots_retrouves_ocr": 0.996,
+  "mots_compares": 1057,
+  "ecarts_relus": [
+   "fonction, phénotypiquement (mots coupés en fin de ligne dans le PDF) ",
+   " mv ",
+   " localisation ",
+   " 0,8 (tableau) : relus sur les captures ×3"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Sujet ressaisi (retapé), pas un scan",
+   "Notations Ab/aB et ab/ab écrites en fraction dans le PDF (QCM 4)"
+  ],
+  "relecteur": null
  }
 }
