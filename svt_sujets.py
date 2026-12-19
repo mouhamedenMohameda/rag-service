@@ -61,7 +61,7 @@ _NAME_RX = re.compile(r"^SVT_([CD])_(\d{4})_(sn|sc)$")
 _FRONT_RX = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 _EXO_RX = re.compile(r"^## Exercice (\d{1,2})(?:\s*\[([^\]]+)\])?(?:\s*[—–-]\s*(.*))?$", re.M)
 # Fiche de vérification : champs exigés pour qu'une épreuve soit chargée.
-REQUIRED = ("date", "pdf", "methode", "accord_ocr", "ecarts_relus", "tableaux_relus")
+REQUIRED = ("date", "pdf", "methode", "accord_ocr", "mots_retrouves_ocr", "ecarts_relus", "tableaux_relus")
 
 
 class SujetError(ValueError):

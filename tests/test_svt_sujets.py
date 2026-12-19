@@ -40,6 +40,9 @@ def test_epreuve_lisible_et_verifiee(path):
     assert svt_sujets.verified(fiche), f"{s['nom']} : fiche de vérification incomplète"
     assert fiche["pdf"] == s["fichier"]
     assert 0.5 <= fiche["accord_ocr"] <= 1.0
+    # mots de la transcription retrouvés dans la lecture OCR indépendante ; le
+    # reste est relu à la main et listé dans « ecarts_relus »
+    assert fiche.get("mots_retrouves_ocr", 0) >= 0.95, fiche.get("mots_retrouves_ocr")
     for e in s["exercices"]:
         assert e["chapitres"], f"{s['nom']} exercice {e['numero']} : chapitre manquant"
         _, qs = qb.split_student(e["enonce"])
