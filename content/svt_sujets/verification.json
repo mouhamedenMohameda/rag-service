@@ -1,4 +1,26 @@
 {
+ "SVT_D_2005_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2005_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2005_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.877,
+  "mots_retrouves_ocr": 0.996,
+  "mots_compares": 1131,
+  "ecarts_relus": [
+   "mots signalés appartiennent aux descriptions entre parenthèses des documents 6 et 8",
+   "tableau du document 1 relu sur l'image",
+   "nombres d'asques du document 8 relus sur l'image"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "titre « IMMUNOLOIE » gardé tel qu'imprimé",
+   "10^6 écrit avec ^ pour l'exposant",
+   "documents 6 et 8 décrits entre parenthèses",
+   "figures des documents 2 à 5 et 7 non transcrites"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2005_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2005_sn_sujet.pdf",
