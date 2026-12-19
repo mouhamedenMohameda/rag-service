@@ -180,7 +180,7 @@ _PART_LINE = re.compile(
 _LABEL_LINE = re.compile(
     r"^[ \t>#*_\-•]*(?:Q(?:uestion)?\s*)?"
     r"(?P<num>[1-9]\d?(?:\s*[.\-]\s*[1-9]\d?){0,3})"
-    r"(?P<sep>\s*(?:°|º)?\s*[.)\-:/]?\s*(?:°|º)?)"
+    r"(?P<sep>\s*(?:°|º)?\s*[.)\-–:/]?\s*(?:°|º)?)"
     r"(?:\s*[.\-]?\s*(?P<sub>[a-h])\s*[)/])?"
     r"[ \t*_]+(?P<next>\S+)",
     re.M,
@@ -261,7 +261,7 @@ def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
             num = re.sub(r"\s+", "", m.group("num")).replace("-", ".").rstrip(")°")
             sep = m.group("sep") or ""
             multi = "." in num
-            if not multi and not re.search(r"[.)°º:/\-]", sep) and not m.group("sub"):
+            if not multi and not re.search(r"[.)°º:/\-–]", sep) and not m.group("sub"):
                 continue  # « 2 moles… » n'est pas un numéro
             if not _next_ok(m.group("next"), rx is not _LABEL_INLINE):
                 continue
