@@ -191,3 +191,8 @@ def test_numero_illisible_sur_le_scan():
     _, qs = qb.split_student("A- On excite deux fibres.\n[?]-Tracer les courbes. (1pt)\n[?]-Définir la rhéobase. (1pt)\n"
                              "[?]-A = 18mm ; S2-B = 36mm.\n[?]u temps t2, on applique.")
     assert [q.key for q in qs if q.kind == "q"] == ["A.?", "A.?"]
+
+
+def test_numero_illisible_suivi_d_une_majuscule_seule():
+    _, qs = qb.split_student("Texte.\n[?]-A votre avis, quel est le phénomène ? (1pt)\n[?]-uelles sont les cellules ? (1pt)")
+    assert [q.key for q in qs if q.kind == "q"] == ["?", "?"]

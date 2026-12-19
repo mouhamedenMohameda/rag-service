@@ -232,7 +232,7 @@ def _blank(m: re.Match) -> str:
 
 
 # Transcription d'un scan dont le numéro de question est coupé : « [?]-Tracer… ».
-_LABEL_UNREADABLE = re.compile(r"^[ \t]*\[\?\][ \t]*[.\-–)][ \t]*(?P<next>[A-Za-zÀ-ÖØ-öø-ÿ][a-zà-ÿ'’])", re.M)
+_LABEL_UNREADABLE = re.compile(r"^[ \t]*\[\?\][ \t]*[.\-–)][ \t]*(?P<next>[A-Za-zÀ-ÖØ-öø-ÿ](?:[a-zà-ÿ'’]|[ \t]+[a-zà-ÿ]))", re.M)
 
 
 def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
