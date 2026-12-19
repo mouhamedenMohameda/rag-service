@@ -9,11 +9,17 @@ pages: 2
 ## Exercice 1 [QCM] — Génétique classique et humaine
 QCM (0.5×6 =3pts)
 A- Le pédigrée suivant est celui d'une famille qui présente une maladie héréditaire, dont la fréquence des hybrides est 1/20. Choisissez pour chaque item la réponse correcte parmi celles du tableau suivant :
-Tableau : Item / Réponses ; a ; b ; c / 1-L'allèle de la maladie est : ; Récessif autosomique ; Récessif, porté par X ; Porté par Y / 2-Le risque que le fœtus 6 soit malade est : ; 1/20 × 1/2 × 1/4 ; 1/20 × 2/3 × 1/4 ; 1/20 × 1/3 × 1/4
+(Tableau du sujet : items en lignes, réponses a, b, c en colonnes.)
+1-L'allèle de la maladie est : a- Récessif autosomique ; b- Récessif, porté par X ; c- Porté par Y
+2-Le risque que le fœtus 6 soit malade est : a- 1/20 × 1/2 × 1/4 ; b- 1/20 × 2/3 × 1/4 ; c- 1/20 × 1/3 × 1/4
 B- Le tableau suivant représente le résultat de l'analyse de l'ADN du gène contrôlant une maladie héréditaire.
 Tableau : ; Père ; Mère ; Fils ; Fille ; Fille / Allèle A1 ; + ; ? ; - ; + ; + / Allèle A2 ; - ; ? ; + ; - ; + / Phénotype ; ? ; Malade ; ? ; Saine ; ?
 Choisissez pour chaque item la réponse correcte parmi celles du tableau suivant :
-Tableau : Item / Réponses ; a ; b / 1-L'allèle de la maladie est ; Porté par X ; Autosomique / 2-La mère est de race ; Pure ; Hybride / 3-La maladie est ; Dominante ; Récessive / 4-L'allèle de la maladie est ; A1 ; A2
+(Tableau du sujet : items en lignes, réponses a, b en colonnes.)
+1-L'allèle de la maladie est : a- Porté par X ; b- Autosomique
+2-La mère est de race : a- Pure ; b- Hybride
+3-La maladie est : a- Dominante ; b- Récessive
+4-L'allèle de la maladie est : a- A1 ; b- A2
 
 ## Exercice 2 [Exercice 1] — Génétique classique et humaine
 Exercice 1 (4pts)

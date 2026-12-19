@@ -28,7 +28,9 @@ transcrits à partir du PDF rangé par ``scripts/ranger_annales_svt.py``
 Conventions de transcription : texte du PDF tel quel (fautes d'impression
 évidentes du scan corrigées), « [?] » pour ce qui est illisible (jamais
 deviné), tableaux sur une ligne « Tableau : a ; b / c ; d », figures non
-reproduites. Les énoncés servent à reconnaître un exercice ; ils ne sont
+reproduites. Un QCM présenté en tableau (items en lignes, réponses en
+colonnes) est écrit une ligne par item, « 1-… : a- … ; b- … », pour que
+chaque item reste une question. Les énoncés servent à reconnaître un exercice ; ils ne sont
 jamais montrés aux élèves (le sujet s'affiche en PDF).
 
 Vérification : ``content/svt_sujets/verification.json`` garde, pour chaque

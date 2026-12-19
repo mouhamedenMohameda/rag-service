@@ -23,9 +23,9 @@
   "pdf": "SVT_D_2020_sn_sujet.pdf",
   "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2020_sn_sujet.pdf",
   "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
-  "accord_ocr": 0.905,
-  "mots_retrouves_ocr": 0.995,
-  "mots_compares": 643,
+  "accord_ocr": 0.832,
+  "mots_retrouves_ocr": 0.984,
+  "mots_compares": 733,
   "ecarts_relus": [
    "« QCM (0.5×6 =3pts) » sur fond tramé ",
    " J26 ",
@@ -35,7 +35,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "Le tableau des épaisseurs a une colonne vide entre les jours 1 et 2 dans le sujet",
-   "Le pédigrée de la partie A (individus 1 à 6) n'est pas transcrit"
+   "Le pédigrée de la partie A (individus 1 à 6) n'est pas transcrit",
+   "QCM : les tableaux « items × réponses » sont écrits une ligne par item (même texte)"
   ],
   "relecteur": null
  },
