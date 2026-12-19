@@ -1,4 +1,27 @@
 {
+ "SVT_D_2017_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2017_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2017_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.911,
+  "mots_retrouves_ocr": 0.996,
+  "mots_compares": 1442,
+  "ecarts_relus": [
+   "phase, convalescence, guérison, conclusions, ralentissement relus sur les captures",
+   "tableau sérologique (X, Y, Z ",
+   " antigène O, anticorps anti-O) relu à part",
+   "indice A0 du lapin relu à ×4",
+   "puces de l'observation de l'exercice 5 écrites en tirets",
+   "annotations manuscrites (numéros de page) non transcrites",
+   "sujet au choix : exercices 1 à 3 = premier sujet, 4 à 6 = deuxième sujet, nom de partie imprimé gardé dans le titre"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 5 : fins de ligne coupées par le scan (« retour d[?] sang », « une vale[?] »)"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2017_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2017_sn_sujet.pdf",
