@@ -111,7 +111,7 @@ def plan(found: dict, dest: Path) -> list[tuple[Path, Path]]:
     return sorted(todo, key=lambda t: t[1].name)
 
 
-def table(dest: Path, todo: list[tuple[Path, Path]]) -> str:
+def table(dest: Path, todo: list[tuple[Path, Path]], exam_re=EXAM_RE, recueil_re=RECUEIL_RE) -> str:
     """Tableau par série : année, session, sujet, corrigé (après copie)."""
     names: dict[str, set[str]] = {f: set() for f in FILIERES}
     for f in FILIERES:
@@ -124,11 +124,11 @@ def table(dest: Path, todo: list[tuple[Path, Path]]) -> str:
         cells: dict[tuple[int, str], dict[str, int]] = {}
         recueils = []
         for n in names[f]:
-            m = EXAM_RE.match(n)
+            m = exam_re.match(n)
             if m:
                 c = cells.setdefault((int(m.group(2)), m.group(3)), {"sujet": 0, "corrige": 0})
                 c[m.group(4)] += 1
-            elif RECUEIL_RE.match(n):
+            elif recueil_re.match(n):
                 recueils.append(n)
         lines.append(f"\nSérie {f}")
         lines.append("  année  session        sujet  corrigé")

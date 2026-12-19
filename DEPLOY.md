@@ -150,3 +150,32 @@ rsync -avh '/Users/mohameda/Documents/Bac/drive_archive/annales_pc/' \
 Noms rangés : `PC_C_2019_sn_sujet.pdf`, `PC_C_2019_sc_corrige.pdf`,
 `PC_C_2019_sc_corrige_2.pdf` (second corrigé), `PC_D_recueil_2005-2014_corrige.pdf`.
 Un fichier mal reconnu se renomme à la main dans `annales_pc/` en suivant ce modèle.
+
+## 7 bis. Annales de SVT en PDF (sujets et corrigés)
+
+Même circuit que la physique-chimie : le rag-service lit
+`$RAG_PDF_ROOT/annales_svt/<C|D>/` (ou `RAG_ANNALES_SVT_DIR`) à chaque requête
+(`/catalog/annales-svt`), sans redémarrage ni réindexation une fois la route
+déployée.
+
+Sur le Mac, depuis le dossier rag-service :
+
+```bash
+# 1. voir ce qui serait rangé (lit drive_archive/annals/Science naturelle, Telegram compris)
+python3 scripts/ranger_annales_svt.py
+# 2. copier pour de vrai dans drive_archive/annales_svt (rien n'est effacé ni écrasé)
+python3 scripts/ranger_annales_svt.py --copier
+# 3. envoyer sur le serveur
+rsync -avh '/Users/mohameda/Documents/Bac/drive_archive/annales_svt/' \
+  root@5.189.153.144:/opt/rag-service/pdfs/annales_svt/
+```
+
+Noms rangés : `SVT_D_2019_sn_sujet.pdf`, `SVT_D_2023_sn_corrige.pdf` (corrigé
+à l'apparence officielle), `SVT_D_2024_sn_corrige_nonofficiel.pdf` (tout autre
+corrigé), `SVT_D_2025_sn_sujet_ressaisi.pdf` (sujet retapé venu de Telegram),
+`SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf`. L'élève voit « non officiel »
+ou « ressaisi » sur le bouton. Le script écarte, en disant pourquoi : les
+corrigés D 2012, 2013 et 2020 sn (pages blanches), le cahier commercial C
+2010-2020, le corrigé de physique rangé par erreur et le sujet C 2024 sc retapé
+(figure de l'exercice 3 fausse). Pour publier plus tard un de ces fichiers, le
+renommer à la main dans `annales_svt/` en suivant ce modèle.
