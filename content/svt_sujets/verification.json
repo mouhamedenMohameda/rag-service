@@ -1,4 +1,25 @@
 {
+ "SVT_D_2019_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2019_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2019_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.669,
+  "mots_retrouves_ocr": 0.967,
+  "mots_compares": 855,
+  "ecarts_relus": [
+   "Page 1 = photo floue, page 2 = photo d'un livret penché : 28 mots non retrouvés par l'OCR (calculez, trouvez, identifiez, classez, nommez, légendez, citez, manquant, figures, appareil génital…) relus un par un sur les captures ×2,8 à ×3,5",
+   "Tableaux (ddp -82 à -61 mV ",
+   " anticorps A1 et A2 de 0 à 12 mois) et effectifs X = 25, Y = 224 relus case par case"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Exercice 5 : le sujet passe de la question 1 à la question 3 (pas de question 2)",
+   "Coches d'un élève à côté de certaines réponses du QCM, non transcrites",
+   "« O5 » des questions 4.1.c et 4.2 lu sur la photo (indice petit)"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2019_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2019_sn_sujet.pdf",
