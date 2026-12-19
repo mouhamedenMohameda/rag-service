@@ -105,6 +105,15 @@ def test_numeros_a_plusieurs_niveaux_colles():
               "1-1Interpretez ce phenomene.\n1-2A quel moment ?\n1-3Ou se situe-t-il ?\n"):
         _, qs = qb.split_student(t)
         assert [q.key for q in qs if q.kind == "q"] == ["1.1", "1.2", "1.3"]
+    # « 1.Pourquoi… », « 3.1.le rôle… », « 3.1.L'amniocentèse… » et la lecture photo « 3-1le rôle »
+    for t in ("1.Pourquoi ?\n2.Donnez la séquence.\n3.1.le rôle de la cellule.\n3.2.L'origine ?\n",
+              "1.Pourquoi ?\n2.Donnez la sequence.\n3-1le role de la cellule.\n3-2L'origine ?\n"):
+        _, qs = qb.split_student(t)
+        assert [q.key for q in qs if q.kind == "q"] == ["1", "2", "3.1", "3.2"]
+    # Mesures collées en tête de ligne : pas des numéros
+    for t in ("2.5cm de long.", "1-2cos x = 0", "3.2kg de glucose."):
+        _, qs = qb.split_student(t)
+        assert not [q for q in qs if q.key], t
 
 
 # ─── Banque de questions : badge sans réponse ──────────────────────────────

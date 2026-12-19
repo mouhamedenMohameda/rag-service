@@ -186,12 +186,13 @@ _LABEL_LINE = re.compile(
     re.M,
 )
 _SUB_LINE = re.compile(r"^[ \t>#*_\-•]*(?P<sub>[a-h])\s*[)/][ \t*_]+(?P<next>\S+)", re.M)
-# Numéros collés à la consigne, courants en SVT : « 1-Le croisement… », « 7 -Que… », « a-Que concluez-vous ? »
+# Numéros collés à la consigne, courants en SVT : « 1-Le croisement… », « 7 -Que… », « 1.Pourquoi… », « a-Que concluez-vous ? »
 # (tiret puis majuscule, en début de ligne).
-_LABEL_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<num>[1-9]\d?)[ \t]?(?P<sep>-)(?:(?P<sub>[a-h])-[ \t]*)?(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
-# « 1.1.Interprétez… », « 1-4Comment… » : numéro à plusieurs niveaux collé à la consigne.
+_LABEL_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<num>[1-9]\d?)[ \t]?(?P<sep>-|\.(?=[A-ZÀ-ÖØ-Þ][a-zà-ÿ’']))(?:(?P<sub>[a-h])-[ \t]*)?(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
+# « 1.1.Interprétez… », « 1-4Comment… », « 3.1.le rôle… » (lu « 3-1le rôle » sur photo) :
+# numéro à plusieurs niveaux collé à la consigne.
 _LABEL_TIGHT_MULTI = re.compile(
-    r"^[ \t>#*_•]*(?P<num>[1-9]\d?(?:[.\-][1-9]\d?){1,2})(?P<sep>[.\-]?)(?P<sub>(?!))?(?P<next>[A-ZÀ-ÖØ-Þ](?:[a-zà-ÿ]\S*|(?=[ \t]+[a-zà-ÿ])))", re.M)
+    r"^[ \t>#*_•]*(?P<num>[1-9]\d?(?:[.\-][1-9]\d?){1,2})(?P<sep>[.\-]?)(?P<sub>(?!))?(?P<next>[A-ZÀ-ÖØ-Þ](?:[a-zà-ÿ’']\S*|(?=[ \t]+[a-zà-ÿ]))|(?<=[.\-])[a-zà-ÿ]{2,}\S*|(?<=\d)(?:le|la|les|un|une|des|du|en|on|il|ils|elle|elles|ce|ces|cette|quel|quelle|quels|quelles)(?=[ \t]))", re.M)
 _SUB_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<sub>[a-h])[ \t]*-[ \t]*(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
 _LABEL_INLINE = re.compile(
     r"(?<=[.;:?!])[ \t]+(?P<num>[1-9]\d?(?:\s*[.\-]\s*[1-9]\d?){1,3}|[1-9]\d?\s*[)°])"
