@@ -231,6 +231,10 @@ def _blank(m: re.Match) -> str:
     return " " * len(m.group(0))
 
 
+# Transcription d'un scan dont le numéro de question est coupé : « [?]-Tracer… ».
+_LABEL_UNREADABLE = re.compile(r"^[ \t]*\[\?\][ \t]*[.\-–)][ \t]*(?P<next>[A-Za-zÀ-ÖØ-öø-ÿ][a-zà-ÿ'’])", re.M)
+
+
 def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
     """Texte (élève ou annale) → (préambule, questions). Sans numéro : une seule question."""
     raw = (text or "").replace("\r", "")
@@ -275,6 +279,8 @@ def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
                 if _open_paren(t, m.start("num")) or _REF_BEFORE.search(t[max(0, m.start("num") - 12): m.start("num")]):
                     continue  # « (fig. 1). », « voir doc. 2) »
             hits.append((m.start("num"), m.start("next"), "", num, m.group("sub") or "", None))
+    for m in _LABEL_UNREADABLE.finditer(t):  # sujet SVT : numéro illisible sur le scan, noté « [?]- »
+        hits.append((m.start(), m.start("next"), "", "?", "", None))
     for m in list(_SUB_LINE.finditer(t)) + list(_SUB_TIGHT.finditer(t)):
         if _next_ok(m.group("next"), True):
             hits.append((m.start("sub"), m.start("next"), "", "", m.group("sub"), None))

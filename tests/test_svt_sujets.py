@@ -184,3 +184,10 @@ def test_recherche_svt():
     ids = [x["id"] for x in out["results"]]
     assert r["id"] in ids
     assert all(x["enonce"] == "" and x["correction"] is None for x in out["results"])
+
+
+def test_numero_illisible_sur_le_scan():
+    # « [?]- » marque un numéro de question coupé sur le scan : chaque ligne reste une question
+    _, qs = qb.split_student("A- On excite deux fibres.\n[?]-Tracer les courbes. (1pt)\n[?]-Définir la rhéobase. (1pt)\n"
+                             "[?]-A = 18mm ; S2-B = 36mm.\n[?]u temps t2, on applique.")
+    assert [q.key for q in qs if q.kind == "q"] == ["A.?", "A.?"]
