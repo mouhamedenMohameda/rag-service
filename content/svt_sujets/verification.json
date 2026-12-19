@@ -1,4 +1,30 @@
 {
+ "SVT_D_2016_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2016_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2016_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.835,
+  "mots_retrouves_ocr": 0.991,
+  "mots_compares": 1258,
+  "ecarts_relus": [
+   "candidat, traitera, BCG, nuptial, naissance, deuxième, fibres II, sprint relus sur les captures agrandies",
+   "tableaux relus à part (cellules X Y Z ",
+   " intensités A et B ",
+   " délai et intensité de la 2e stimulation dont ∞ ",
+   " types de fibres I et II) ",
+   " « 100 % » et « 1/20 » relus agrandis",
+   "annotations manuscrites (numéros de page) non transcrites",
+   "sujet au choix : exercices 1 à 4 = premier sujet, 5 à 7 = deuxième sujet, nom de partie imprimé gardé dans le titre"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "bord gauche coupé ou noirci par le scan en bas de la page 2 et sur la page 3 : numéros de questions et premières lettres notés [?] (exercices 4 à 7)",
+   "exercice 6 : fin de ligne coupée « recrutées en fonc[?] besoins »",
+   "exercice 6 : « sprint », « obtenues », « avant et » très pâles mais lisibles"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2016_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2016_sn_sujet.pdf",
