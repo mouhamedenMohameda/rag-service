@@ -65,6 +65,7 @@ import chapter_lexicon
 import exercise_match
 import question_bank
 import scan_match
+import svt_sujets
 
 log = logging.getLogger("rag-admin-chapters")
 
@@ -99,6 +100,18 @@ def _mat_match(e: dict, matiere: str) -> bool:
 
 def _canon_matiere(m: str) -> str:
     return "pc" if m in _PC_ALIASES else m
+
+
+_svt_index_cache: dict = {"sig": None, "index": None}
+
+
+def svt_index() -> "scan_match.ExerciseIndex":
+    """Index TF-IDF des sujets de SVT vérifiés (recherche écrite)."""
+    sig = svt_sujets.signature()
+    if _svt_index_cache["sig"] != sig or _svt_index_cache["index"] is None:
+        _svt_index_cache["index"] = scan_match.ExerciseIndex(svt_sujets.cached_rows())
+        _svt_index_cache["sig"] = sig
+    return _svt_index_cache["index"]
 
 
 def _chapters_of(e: dict) -> set[str]:
@@ -282,7 +295,7 @@ class AnalyzeBody(BaseModel):
 class QuestionsBody(BaseModel):
     filiere: str
     text: str = Field(min_length=3, max_length=20000)
-    matiere: Optional[str] = None  # math | pc (physique, chimie acceptés)
+    matiere: Optional[str] = None  # math | pc (physique, chimie acceptés) | svt
 
 
 class SearchBody(BaseModel):
@@ -712,6 +725,10 @@ def build_chapters_routers(
             if mode == "on" and not strict["ok"]:
                 match = None
         exercise = None
+        if match and _canon_matiere(match[1].get("matiere_id") or "") == "svt":
+            # SVT de json_bac.json : non vérifiée, jamais servie comme exercice
+            # reconnu ni comme chapitre. La SVT vérifiée passe par /catalog/questions.
+            return {**base, "status": "unknown", "matiere_id": "svt"}
         if match:
             score, e = match
             m = _canon_matiere(e.get("matiere_id") or "")
@@ -738,6 +755,8 @@ def build_chapters_routers(
                 return {**base, "status": "unknown"}
             m, chapitre, conf = ranked[0]
             m = _canon_matiere(m)
+            if m == "svt":
+                return {**base, "status": "unknown", "matiere_id": "svt"}
             pub = published(m, chapitre)
             if not pub:
                 return {**base, "status": "not_published", "matiere_id": m, "chapitre": chapitre,
@@ -780,11 +799,13 @@ def build_chapters_routers(
         if f not in FILIERES:
             raise HTTPException(400, "filiere invalide.")
         m = _canon_matiere((body.matiere or "").strip().lower()) if body.matiere else None
-        if m is not None and m not in ("math", "pc"):
-            raise HTTPException(400, "matiere doit être math ou pc.")
+        if m is not None and m not in ("math", "pc", "svt"):
+            raise HTTPException(400, "matiere doit être math, pc ou svt.")
         pubs = publications.load()
 
         def visible(e: dict) -> bool:
+            if e.get("verifie_pdf"):
+                return True  # SVT vérifiée contre son PDF : badge seulement, rien n'est montré
             if not e.get("validated_by_admin") or not _has_correction(e):
                 return False
             em = _canon_matiere(e.get("matiere_id") or "")
@@ -826,20 +847,25 @@ def build_chapters_routers(
         """Question écrite → exercices du bac cités avec leur source.
 
         Seuls les exercices validés des chapitres publiés sont cités ; les
-        autres sont seulement comptés (« en cours de vérification »)."""
+        autres sont seulement comptés (« en cours de vérification »). SVT :
+        seulement les sujets vérifiés contre leur PDF (svt_sujets.py), cités
+        avec leur PDF, sans énoncé ni corrigé."""
         f = (body.filiere or "").strip().upper() or None
         if f and f not in FILIERES:
             raise HTTPException(400, "filiere invalide.")
         pubs = publications.load()
 
         def is_published(fil: str, m: str, c: str) -> bool:
+            if m == "svt":
+                return True  # seule la SVT vérifiée reste dans les données (with_verified_svt)
             p = pubs.get(chapter_key(fil, m, c))
             return bool(p and p.get("status") == "published")
 
         out = catalog_search.search(
-            json_bac_store.load(), scan_match.get_index(json_bac_store), body.query,
+            svt_sujets.with_verified_svt(json_bac_store.load()), scan_match.get_index(json_bac_store), body.query,
             default_filiere=f, is_published=is_published, chapters_of=_chapters_of,
             canon_matiere=_canon_matiere, registry=registry_store.load(), limit=body.limit,
+            extra_index=svt_index(),
         )
         if search_log is not None:
             search_log.add({

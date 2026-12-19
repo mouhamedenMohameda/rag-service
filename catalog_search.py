@@ -129,6 +129,7 @@ def search(
     canon_matiere: Callable[[str], str],
     registry: dict,
     limit: int = 10,
+    extra_index: Optional["scan_match.ExerciseIndex"] = None,
 ) -> dict[str, Any]:
     p = parse_query(query)
     filiere = p["filiere"] or default_filiere
@@ -186,6 +187,8 @@ def search(
 
     # 3. Similarité du texte (TF-IDF existant)
     sim = {id(e): s for s, e in index.search(query, filiere=filiere, k=200)}
+    if extra_index is not None:  # SVT vérifiée : absente de l'index de json_bac.json
+        sim.update({id(e): s for s, e in extra_index.search(query, filiere=filiere, k=200)})
 
     scored = []
     for e in scope:
@@ -225,7 +228,8 @@ def search(
                     "source": f"Bac {e.get('filiere_id')} {e.get('annee')} · session "
                               f"{(e.get('session') or '').lower()} · Exercice {e.get('exercice_numero')}",
                     "fichier": e.get("fichier"),
-                    "enonce": with_figures(e.get("ennonce_complet") or "", e.get("figures_enonce")),
+                    # SVT : l'énoncé (transcription) ne sert qu'à reconnaître, jamais montré.
+                    "enonce": "" if m == "svt" else with_figures(e.get("ennonce_complet") or "", e.get("figures_enonce")),
                     "correction": with_figures(e.get("correction") or "", e.get("figures_correction"))
                     if (e.get("correction") or "").strip() else None,
                     "correction_officielle": e.get("correction_officielle") is not False,
