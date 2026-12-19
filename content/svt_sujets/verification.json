@@ -1,4 +1,30 @@
 {
+ "SVT_D_2012_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2012_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2012_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.726,
+  "mots_retrouves_ocr": 0.999,
+  "mots_compares": 1432,
+  "ecarts_relus": [
+   "captures prises sur la vue du PDF pivotée d'un quart de tour (moitiés gauche et droite de chaque page, remises droites) car les captures agrandies ne s'enregistraient plus ",
+   " chaque moitié relue à l'écran",
+   "tableau 2 de glycémie (0H à 5H30, A et B) relu sur les deux moitiés qui se recouvrent ",
+   " « 01 » imprimé ainsi (zéro au lieu de O)",
+   "tableau 3 : schémas d'artérioles décrits entre parenthèses (mots ajoutés, absents du PDF)",
+   "question 3 de l'exercice 4 barrée à la main sur le scan, transcrite telle qu'imprimée",
+   "annotations manuscrites (numéros de page, tampon de papeterie, traits) non transcrites",
+   "sujet au choix : exercices 1 à 4 = premier sujet, 5 à 8 = deuxième sujet, nom de partie imprimé gardé dans le titre"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fins de ligne coupées au bord droit du scan, notées [?] (barèmes de 1-3, B-1, 6, 2 de l'exercice 7, mots en fin de ligne)",
+   "exercice 3 : mots effacés par le scan (« justifiant votre [?] », numéros des expériences dans la question 3-2)",
+   "exercice 1 : la question 2 de la partie B commence par « 2 -Ces » (découpée avec le 1)"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2012_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2012_sn_sujet.pdf",
