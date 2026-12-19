@@ -1,4 +1,23 @@
 {
+ "SVT_C_2020_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_C_2020_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_C_2020_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.803,
+  "mots_retrouves_ocr": 1.0,
+  "mots_compares": 395,
+  "ecarts_relus": [
+   "relus",
+   "les trois exercices relus sur les deux moitiés de la page"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "incertitudes",
+   "le bord droit du scan est coupé : trois fins de ligne notées [?] (exercice 2 B-1, exercice 3 phrase d'ouverture et question 6)"
+  ],
+  "relecteur": null
+ },
  "SVT_C_2020_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_C_2020_sn_sujet.pdf",
