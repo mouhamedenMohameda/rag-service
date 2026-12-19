@@ -23,10 +23,13 @@ import re
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query
-from fastapi.responses import FileResponse
+# FastAPI n'est importé que pour monter les routes (``router``) : les scripts
+# de rangement (scripts/ranger_annales_*.py) tournent sur le Mac avec python3
+# seul, sans les dépendances du serveur.
+if TYPE_CHECKING:
+    from fastapi import APIRouter
 
 FILIERES = ("C", "D")
 SESSION_OF_CODE = {"sn": "normale", "sc": "complementaire"}
@@ -166,7 +169,10 @@ class AnnalesPdf:
         p = root / m.group(1) / name
         return p if p.is_file() and p.stat().st_size >= MIN_BYTES else None
 
-    def router(self, root: Optional[Path], api_key: str) -> APIRouter:
+    def router(self, root: Optional[Path], api_key: str) -> "APIRouter":
+        from fastapi import APIRouter, Depends, Header, HTTPException, Query
+        from fastapi.responses import FileResponse
+
         router = APIRouter(prefix=f"/catalog/{self.route}", tags=["catalog"])
 
         def require_key(x_api_key: Optional[str] = Header(default=None)) -> None:
