@@ -1,4 +1,26 @@
 {
+ "SVT_D_2009_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2009_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2009_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.901,
+  "mots_retrouves_ocr": 0.998,
+  "mots_compares": 1333,
+  "ecarts_relus": [
+   "1.3 et 1.4 relus sur l'image",
+   "III4 relu sur l'image",
+   "tableau de l'énergie musculaire relu sur capture agrandie (44 ",
+   " 2,17 ",
+   " 2,8)"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "figures des documents 1 à 7 et arbre généalogique non transcrits",
+   "le deuxième sujet commence par « SUJET II » dans le PDF"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2009_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2009_sn_sujet.pdf",
