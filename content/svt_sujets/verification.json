@@ -1,4 +1,23 @@
 {
+ "SVT_C_2020_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_C_2020_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_C_2020_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.672,
+  "mots_retrouves_ocr": 0.991,
+  "mots_compares": 430,
+  "ecarts_relus": [
+   "relus",
+   "les trois exercices relus sur les deux moitiés de la page"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "incertitudes",
+   "exercice 2 question 4b : le dernier individu est illisible sur le scan, noté II[?]"
+  ],
+  "relecteur": null
+ },
  "SVT_C_2021_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_C_2021_sn_sujet.pdf",
