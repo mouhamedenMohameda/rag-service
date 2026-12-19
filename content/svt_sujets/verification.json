@@ -1,4 +1,35 @@
 {
+ "SVT_D_2013_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2013_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2013_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.821,
+  "mots_retrouves_ocr": 0.992,
+  "mots_compares": 1551,
+  "ecarts_relus": [
+   "Mettez, Interprétez, plus, LB relus sur les captures agrandies",
+   "indices II1, II2, II3, III2, III3, IV1, I2, N1, N3, M1, M2, S1, S2, S3, a1, a2 relus agrandis",
+   "tableaux relus à part (tableau 1 vide des rats ",
+   " sections S1 S2 S3 avec + et - ",
+   " structure F 60, 65, 70, 50 mm et 30, 45, 100, 0 /s) ",
+   " tracés du document 8 décrits entre parenthèses (mots ajoutés, absents du PDF) ",
+   " marques manuscrites dans le tableau 1 non transcrites",
+   "annotations manuscrites (numéros de page, tampon de papeterie) non transcrites",
+   "sujet au choix : exercices 1 à 4 = premier sujet, 5 à 8 = deuxième sujet, nom de partie imprimé gardé dans le titre"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "page 2 : bord gauche coupé par le scan (exercices 2, 3 et 4) ",
+   " numéros de questions et premières lettres notés [?] ",
+   " l'exercice 4 n'a aucun numéro de question lisible",
+   "fins de ligne coupées à droite (pages 1 et 3), notées [?]",
+   "exercice 6 : indice du premier nerf du document 8 masqué par une marque ",
+   " exercice 8 : indice de « la femme III » illisible",
+   "exercice 3 : numéro du document dans la question 4 surchargé à la main"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2013_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2013_sn_sujet.pdf",
