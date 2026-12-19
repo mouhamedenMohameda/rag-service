@@ -1,4 +1,24 @@
 {
+ "SVT_C_2016_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_C_2016_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_C_2016_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.709,
+  "mots_retrouves_ocr": 0.984,
+  "mots_compares": 571,
+  "ecarts_relus": [
+   "relus",
+   "les trois exercices relus sur les deux pivotements de la page"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "incertitudes",
+   "bord droit coupé : barème de la question 2 de physiologie et dernière colonne du tableau marqués [?] ",
+   " numéros des individus II3 et II4 lus sur un scan peu net"
+  ],
+  "relecteur": null
+ },
  "SVT_C_2017_sc": {
   "date": "2026-12-19",
   "pdf": "SVT_C_2017_sc_sujet.pdf",
