@@ -186,9 +186,9 @@ _LABEL_LINE = re.compile(
     re.M,
 )
 _SUB_LINE = re.compile(r"^[ \t>#*_\-•]*(?P<sub>[a-h])\s*[)/][ \t*_]+(?P<next>\S+)", re.M)
-# Numéros collés à la consigne, courants en SVT : « 1-Le croisement… », « a-Que concluez-vous ? »
+# Numéros collés à la consigne, courants en SVT : « 1-Le croisement… », « 7 -Que… », « a-Que concluez-vous ? »
 # (tiret puis majuscule, en début de ligne).
-_LABEL_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<num>[1-9]\d?)(?P<sep>-)(?:(?P<sub>[a-h])-[ \t]*)?(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
+_LABEL_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<num>[1-9]\d?)[ \t]?(?P<sep>-)(?:(?P<sub>[a-h])-[ \t]*)?(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
 _SUB_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<sub>[a-h])[ \t]*-[ \t]*(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
 _LABEL_INLINE = re.compile(
     r"(?<=[.;:?!])[ \t]+(?P<num>[1-9]\d?(?:\s*[.\-]\s*[1-9]\d?){1,3}|[1-9]\d?\s*[)°])"
