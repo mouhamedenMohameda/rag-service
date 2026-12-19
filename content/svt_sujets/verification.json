@@ -1,4 +1,32 @@
 {
+ "SVT_D_2016_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2016_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2016_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.777,
+  "mots_retrouves_ocr": 0.985,
+  "mots_compares": 1372,
+  "ecarts_relus": [
+   "modernes, espacer, citer, mg, classe, immunoglobuline, atteints, ddp, observer, synaptique, signification, habituelle, rein relus sur les captures",
+   "indices II1, II2, II3, I1, I2 relus agrandis",
+   "tableaux relus à part (muscle A B C à t0 t1 ",
+   " Famille A et B ",
+   " ddp S1 S2 ",
+   " fréquence cardiaque ",
+   " glycémie et glycosurie), « -50mv » relu agrandi",
+   "annotations manuscrites (numéros de page, paraphes) non transcrites",
+   "sujet au choix : exercices 1 à 4 = premier sujet, 5 à 8 = deuxième sujet, nom de partie imprimé gardé dans le titre"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 5 : l'énoncé de la question 6 (avant 6-1 et 6-2) n'apparaît ni en bas de la page 2 ni en haut de la page 3 du scan",
+   "exercice 5 : électrodes du tableau S2 lues R2, R4, R5, R6 (indices très petits) ",
+   " R5 figure dans les deux colonnes",
+   "fins de ligne coupées par le scan : « dispara[?] », « précitée[?] », « disposi[?] », « rapprochée[?] »"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2017_sc": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2017_sc_sujet.pdf",
