@@ -1197,6 +1197,8 @@ def match_questions(
                     "exercice_numero": e.get("exercice_numero"),
                     "donnees_identiques": best.fit.changes == 0,
                 }
+                if e.get("exercice_titre"):
+                    tombee["exercice_titre"] = e["exercice_titre"]  # « QROC », « Exercice 1 des compétences… »
             if best is not None and best.item.no_answer:
                 # SVT : énoncé vérifié, pas de corrigé. Le badge seulement.
                 chapters[b.exercise_of(best.item).chapitre] += 1

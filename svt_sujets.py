@@ -20,6 +20,9 @@ transcrits à partir du PDF rangé par ``scripts/ranger_annales_svt.py``
 
     ## Exercice 1 — Génétique classique et humaine ; Régulation du milieu intérieur
     Exercice 1 (3.75pts)
+    …
+    ## Exercice 2 [QROC] — Immunologie        (titre entre crochets : nom de la
+                                               partie dans le sujet, s'il diffère)
     1-Le croisement de deux drosophiles…
 
 Conventions de transcription : texte du PDF tel quel (fautes d'impression
@@ -56,7 +59,7 @@ CHAPITRES = (
 
 _NAME_RX = re.compile(r"^SVT_([CD])_(\d{4})_(sn|sc)$")
 _FRONT_RX = re.compile(r"\A---\n(.*?)\n---\n", re.S)
-_EXO_RX = re.compile(r"^## Exercice (\d{1,2})(?:\s*[—–-]\s*(.*))?$", re.M)
+_EXO_RX = re.compile(r"^## Exercice (\d{1,2})(?:\s*\[([^\]]+)\])?(?:\s*[—–-]\s*(.*))?$", re.M)
 # Fiche de vérification : champs exigés pour qu'une épreuve soit chargée.
 REQUIRED = ("date", "pdf", "methode", "accord_ocr", "ecarts_relus", "tableaux_relus")
 
@@ -98,7 +101,8 @@ def parse(path: Path) -> dict:
         num = int(h.group(1))
         if num != i + 1:
             raise SujetError(f"{path.name} : exercices non numérotés 1, 2, 3… ({num} en position {i + 1})")
-        chaps = [c.strip() for c in (h.group(2) or "").split(";") if c.strip()]
+        titre = (h.group(2) or "").strip()
+        chaps = [c.strip() for c in (h.group(3) or "").split(";") if c.strip()]
         for c in chaps:
             if c not in CHAPITRES:
                 raise SujetError(f"{path.name} exercice {num} : chapitre inconnu {c!r}")
@@ -108,7 +112,7 @@ def parse(path: Path) -> dict:
             raise SujetError(f"{path.name} exercice {num} : énoncé vide ou trop court")
         if "|" in enonce:
             raise SujetError(f"{path.name} exercice {num} : « | » interdit (tableaux : « Tableau : a ; b / c ; d »)")
-        exos.append({"numero": num, "chapitres": chaps, "enonce": enonce})
+        exos.append({"numero": num, "titre": titre, "chapitres": chaps, "enonce": enonce})
     return {
         "nom": name, "fichier": fichier, "serie": serie, "annee": annee, "session": session,
         "consigne": body[: heads[0].start()].strip(), "exercices": exos,
@@ -150,6 +154,9 @@ def rows(directory: Optional[Path] = None) -> list[dict]:
                 "annee": s["annee"],
                 "session": "normale" if s["session"] == "sn" else "complementaire",
                 "exercice_numero": e["numero"],
+                # Nom de la partie dans le sujet quand ce n'est pas « Exercice N »
+                # (sujets récents : QCM, QROC, Exercice 1 des compétences…).
+                "exercice_titre": e["titre"] or None,
                 "ennonce_complet": e["enonce"],
                 "correction": "",
                 "correction_officielle": False,

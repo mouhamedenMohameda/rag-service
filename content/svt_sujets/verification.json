@@ -16,5 +16,22 @@
    "Numéro du 2e exercice peu lisible (« Exercice 2 » d'après l'ordre)"
   ],
   "relecteur": null
+ },
+ "SVT_D_2025_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2025_sn_sujet_ressaisi.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2025_sn_sujet_ressaisi.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.821,
+  "mots_compares": 1098,
+  "ecarts_relus": [
+   "sac, agit, régulateur, augmentation, référant, cas (×2), compléter, chat, anesthésié, Ri, potentiels, 9/16 : texte imprimé net, l'OCR lit mal le gras ",
+   " relus sur les captures ×2,2 et ×2,6"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Sujet ressaisi (retapé), pas un scan"
+  ],
+  "relecteur": null
  }
 }
