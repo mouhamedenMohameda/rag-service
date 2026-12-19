@@ -18,6 +18,25 @@
   ],
   "relecteur": null
  },
+ "SVT_D_2021_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2021_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2021_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.856,
+  "mots_retrouves_ocr": 0.988,
+  "mots_compares": 341,
+  "ecarts_relus": [
+   "« Génétique » et « Reproduction » (titres des exercices dans ce sujet), nombres de points (5.5, 0.75, 2.5) et indices (P1 à P3, H1, H2) relus sur les captures ×3,5 à ×3,8"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Page 2 du PDF non transcrite : sans en-tête, elle commence au milieu d'un exercice de neurophysiologie (« On porte sur le neurone A deux excitations… ») identique à l'exercice 3 de D 2022 SC, puis un « Exercice 4 » identique à l'exercice 4 de D 2022 SC et un « Exercice 5 » (calcémie) ",
+   " elle vient peut-être d'un autre sujet",
+   "« Siter » : orthographe du sujet (pour « Situer »)"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2022_sc": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2022_sc_sujet.pdf",
