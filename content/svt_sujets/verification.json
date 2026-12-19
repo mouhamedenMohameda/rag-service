@@ -18,6 +18,26 @@
   ],
   "relecteur": null
  },
+ "SVT_D_2022_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2022_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2022_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.931,
+  "mots_retrouves_ocr": 0.983,
+  "mots_compares": 759,
+  "ecarts_relus": [
+   "Indices en chiffres romains et en indice (II1, II2, III1, III4, III5, III6, OA) : lus sur les captures ×3 ",
+   " « NB » ",
+   " petit tableau O2/O3/O4 (-80, -75, -70) relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Le sujet n'a pas de QCM : exercice 1 = QROC ",
+   "Le sujet écrit « 0₂ », « 0₃ », « 0₄ » (zéro) à certains endroits pour O2, O3, O4 : transcrits O2, O3, O4"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2022_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2022_sn_sujet.pdf",
