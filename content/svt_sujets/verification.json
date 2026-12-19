@@ -1,4 +1,29 @@
 {
+ "SVT_D_2014_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2014_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2014_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.809,
+  "mots_retrouves_ocr": 0.992,
+  "mots_compares": 1395,
+  "ecarts_relus": [
+   "existant, Ghorgyi, isolées, environ, surtout, phosphoré, obtient, pancréatectomie, asc[?]dance relus sur les captures agrandies (phrase de Szent et Ghorgyi barrée à la main sur le scan mais lisible)",
+   "tableaux relus à part (fibres motrices et musculaires 10, 200, 1 700, 22 000, 580, 1 000 000 ",
+   " Chauveau et Kaufmann 0,220, 2,042, 5,207, 5,950, 8,432)",
+   "annotations manuscrites (H1, H2 sur le document 1, numéros de page, traits) non transcrites",
+   "sujet au choix : exercices 1 à 4 = premier sujet, 5 à 8 = deuxième sujet, nom de partie imprimé gardé dans le titre"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 8 : indices des individus (II, III, IV) trop petits sur le scan, notés [?] ",
+   " fins de ligne coupées à droite ([?])",
+   "exercice 5 : numéros des questions 4 à 6 coupés au bord gauche, notés [?] (la question qui suit 5 commence par une lettre coupée)",
+   "exercices 6 et 7 : fins de ligne coupées (« pend[?] », « j[?] alimentation »)",
+   "exercice 2 : la dernière phrase avant la question 3 est barrée à la main sur le scan, transcrite telle qu'imprimée"
+  ],
+  "relecteur": null
+ },
  "SVT_D_2014_sn": {
   "date": "2026-12-19",
   "pdf": "SVT_D_2014_sn_sujet.pdf",
