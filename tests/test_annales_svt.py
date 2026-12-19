@@ -153,3 +153,22 @@ def test_rangement(tmp_path: Path):
     assert names == ["SVT_D_2019_sn_sujet.pdf", "SVT_D_2024_sn_corrige_nonofficiel.pdf",
                      "SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf"]
     assert [(p.name, why) for p, why in skipped] == [("BAC D SN 2013 sn corrigé.pdf", "page blanche")]
+
+
+@pytest.mark.parametrize("script", ["ranger_annales_svt.py", "ranger_annales_pc.py"])
+def test_scripts_sans_fastapi(tmp_path: Path, script: str):
+    """Les scripts de rangement tournent sur le Mac avec python3 seul, sans FastAPI."""
+    import subprocess
+
+    src = tmp_path / SN / "bac d"
+    src.mkdir(parents=True)
+    (src / "Bac D SN 2019 sn.pdf").write_bytes(PDF)
+    code = (
+        "import runpy, sys; sys.modules['fastapi'] = None; "  # tout « import fastapi » échoue
+        f"sys.argv = ['x', '--source', {str(tmp_path / SN)!r}, '--dest', {str(tmp_path / 'dest')!r}]; "
+        f"runpy.run_path({str(ROOT / 'scripts' / script)!r}, run_name='__main__')"
+    )
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=tmp_path)
+    assert r.returncode == 0, r.stderr
+    if script == "ranger_annales_svt.py":
+        assert "SVT_D_2019_sn_sujet.pdf" in r.stdout
