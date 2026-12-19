@@ -1,4 +1,23 @@
 {
+ "SVT_C_2022_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_C_2022_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_C_2022_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.787,
+  "mots_retrouves_ocr": 0.992,
+  "mots_compares": 478,
+  "ecarts_relus": [
+   "relus",
+   "exercices 1 à 3 relus sur les deux moitiés de la page"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "incertitudes",
+   "question 3.1 : l'indice de la première stimulation est illisible sur le scan, noté I[?]"
+  ],
+  "relecteur": null
+ },
  "SVT_C_2023_sc": {
   "date": "2026-12-19",
   "pdf": "SVT_C_2023_sc_sujet.pdf",
