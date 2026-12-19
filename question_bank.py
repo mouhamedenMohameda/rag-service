@@ -189,6 +189,9 @@ _SUB_LINE = re.compile(r"^[ \t>#*_\-•]*(?P<sub>[a-h])\s*[)/][ \t*_]+(?P<next>\
 # Numéros collés à la consigne, courants en SVT : « 1-Le croisement… », « 7 -Que… », « a-Que concluez-vous ? »
 # (tiret puis majuscule, en début de ligne).
 _LABEL_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<num>[1-9]\d?)[ \t]?(?P<sep>-)(?:(?P<sub>[a-h])-[ \t]*)?(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
+# « 1.1.Interprétez… », « 1-4Comment… » : numéro à plusieurs niveaux collé à la consigne.
+_LABEL_TIGHT_MULTI = re.compile(
+    r"^[ \t>#*_•]*(?P<num>[1-9]\d?(?:[.\-][1-9]\d?){1,2})(?P<sep>[.\-]?)(?P<sub>(?!))?(?P<next>[A-ZÀ-ÖØ-Þ](?:[a-zà-ÿ]\S*|(?=[ \t]+[a-zà-ÿ])))", re.M)
 _SUB_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<sub>[a-h])[ \t]*-[ \t]*(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
 _LABEL_INLINE = re.compile(
     r"(?<=[.;:?!])[ \t]+(?P<num>[1-9]\d?(?:\s*[.\-]\s*[1-9]\d?){1,3}|[1-9]\d?\s*[)°])"
@@ -256,7 +259,7 @@ def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
             hits.append((m.start(), m.end() + nm.end(), part, num, nm.group(2) or "", None))
         else:
             hits.append((m.start(), m.end(), part, "", "", None))
-    for rx in (_LABEL_LINE, _LABEL_INLINE, _LABEL_TIGHT):
+    for rx in (_LABEL_LINE, _LABEL_INLINE, _LABEL_TIGHT, _LABEL_TIGHT_MULTI):
         for m in rx.finditer(t):
             num = re.sub(r"\s+", "", m.group("num")).replace("-", ".").rstrip(")°")
             sep = m.group("sep") or ""

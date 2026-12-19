@@ -99,6 +99,14 @@ def test_numeros_colles():
     assert [q.key for q in qs if q.kind == "q"] == ["A.1", "A.2", "A.4", "A.4.a", "A.4.b", "B.1"]
 
 
+def test_numeros_a_plusieurs_niveaux_colles():
+    # « 1.1.Interprétez », « 1.2.A quel moment », et leur lecture photo « 1-1Interpretez »
+    for t in ("1.1.Interprétez ce phénomène.\n1.2.A quel moment ?\n1.3.Où se situe-t-il ?\n",
+              "1-1Interpretez ce phenomene.\n1-2A quel moment ?\n1-3Ou se situe-t-il ?\n"):
+        _, qs = qb.split_student(t)
+        assert [q.key for q in qs if q.kind == "q"] == ["1.1", "1.2", "1.3"]
+
+
 # ─── Banque de questions : badge sans réponse ──────────────────────────────
 
 @pytest.fixture(scope="module")
