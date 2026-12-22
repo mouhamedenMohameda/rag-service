@@ -20,6 +20,9 @@ On n'écrit donc à la main que ce qui manque, dans un fichier par épreuve,
   élève sur le scan).
 - ``@note`` : source du corrigé et écarts. « non officiel » est obligatoire
   quand aucun corrigé officiel n'existe (la banque s'en sert).
+- ``@lire ancien => nouveau`` : rétablit un numéro ou un mot coupé au bord du
+  scan (« [?] »), une fois, sans toucher à la transcription vérifiée. À dire
+  dans la note.
 - ``@calc`` : expression sympy vraie, rejouée par content_check.py (CHECKS).
 
 Un exercice qui a déjà une correction dans un autre module svt_*.py ne doit
@@ -101,6 +104,7 @@ def mise_en_forme(enonce: str, figures: list[dict]) -> str:
             continue
         l = _POINTS.sub("", l).strip()
         l = re.sub(r"^(\d+)\s*[-.)]\s*([a-h])\s*[-.)]\s*", r"**\1. \2)** ", l)
+        l = re.sub(r"^(\d+)-(\d+)\s*-\s*", r"**\1.\2.** ", l)
         l = re.sub(r"^(\d+)\s*[-.)]\s*(?=\D)", r"**\1.** ", l)
         l = re.sub(r"^([a-h])\s*[-.)]\s*", r"\1) ", l)
         l = re.sub(r"^([A-D]|I{1,3})\s*-\s*(?=\S|$)", r"**\1.** ", l).strip()
@@ -123,7 +127,7 @@ def lire(path: Path) -> dict[int, dict]:
         if num in res:
             raise ValueError(f"{path.name} : exercice {num} en double")
         bloc = texte[t.end(): tetes[i + 1].start() if i + 1 < len(tetes) else len(texte)]
-        d: dict = {"figures": [], "note": "", "calc": [], "correction": ""}
+        d: dict = {"figures": [], "note": "", "calc": [], "lire": [], "correction": ""}
         corps = []
         for l in bloc.splitlines():
             if l.startswith("@fig "):
@@ -135,6 +139,11 @@ def lire(path: Path) -> dict[int, dict]:
                                      "legende": m[8].strip(), "avant": (m[9] or "").strip()})
             elif l.startswith("@note "):
                 d["note"] = (d["note"] + " " + l[6:]).strip()
+            elif l.startswith("@lire "):
+                ancien, sep, nouveau = l[6:].partition(" =>")
+                if not sep:
+                    raise ValueError(f"{path.name} exercice {num} : ligne @lire sans « => » : {l}")
+                d["lire"].append((ancien, nouveau.strip()))
             elif l.startswith("@calc "):
                 d["calc"].append(l[6:].strip())
             else:
@@ -147,6 +156,7 @@ def lire(path: Path) -> dict[int, dict]:
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
 CHECKS: dict[str, list[str]] = {}
+BRUTS: dict[str, str] = {}  # transcription après les @lire, avant mise en forme
 FIGURES: list[dict] = []  # {id, pdf, page, zone, fichier} pour le découpage
 
 
@@ -162,7 +172,13 @@ def _charger() -> None:
                 f["url"] = FIG + nom
                 FIGURES.append({"id": eid, "pdf": s["sujet_pdf"], "page": f["page"], "zone": f["zone"],
                                 "caches": f["caches"], "fichier": nom})
-            enonce = mise_en_forme(s["ennonce_complet"], d["figures"]) + "\n"
+            brut = s["ennonce_complet"]
+            for ancien, nouveau in d["lire"]:
+                if ancien not in brut:
+                    raise ValueError(f"{p.name} exercice {num} : @lire introuvable : {ancien}")
+                brut = brut.replace(ancien, nouveau, 1)
+            BRUTS[eid] = brut
+            enonce = mise_en_forme(brut, d["figures"]) + "\n"
             ENONCES[eid] = {"chapitre": s["chapitre"], "chapitres": s["chapitres"][1:], "enonce": enonce,
                             "note": d["note"], "replace_ocr": True}
             CORRECTIONS[eid] = {"enonce": enonce, "correction": d["correction"] + "\n", "note": d["note"]}

@@ -35,7 +35,7 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("genetique", "linkage", "Gènes liés et distance entre gènes",
            ["gènes liés", "centimorgan", "taux de recombinaison", "recombiné", "crossing", "carte factorielle"]),
         _n("genetique", "arbres", "Arbres généalogiques et maladies héréditaires",
-           ["pedigree", "pédigrée", "anomalie génétique", "arbre généalogique", "maladie héréditaire", "anomalie héréditaire", "tare héréditaire"]),
+           ["pedigree", "pédigrée", "autosomale récessive", "anomalie génétique", "arbre généalogique", "maladie héréditaire", "anomalie héréditaire", "tare héréditaire"]),
         _n("genetique", "caryotype", "Caryotype et anomalies chromosomiques",
            ["caryotype", "klinefelter", "trisomie", "turner", "non-disjonction"]),
         _n("genetique", "adn", "Allèles et analyse de l'ADN",

@@ -46,11 +46,13 @@ def test_chaque_exercice_a_correction_note_et_figures():
 
 def test_toutes_les_questions_ont_une_reponse():
     """Chaque numéro en gras de l'énoncé se retrouve dans la correction."""
-    num = re.compile(r"(?m)^\*\*(\d+)\.")
+    num = re.compile(r"(?m)^\*\*(\d+(?:\.\d+)?)\.")
     for eid, it in sa.ENONCES.items():
         assert num.findall(it["enonce"]) == list(dict.fromkeys(num.findall(it["enonce"]))) or "**A.**" in it["enonce"] \
             or "**B.**" in it["enonce"] or "**I.**" in it["enonce"], eid
-        assert set(num.findall(it["enonce"])) <= set(num.findall(sa.CORRECTIONS[eid]["correction"])), eid
+        rep = num.findall(sa.CORRECTIONS[eid]["correction"])
+        # « 4. On injecte… » suivi de 4.1, 4.2 : répondre aux sous-questions suffit.
+        assert all(n in rep or any(r.startswith(n + ".") for r in rep) for n in num.findall(it["enonce"])), eid
 
 
 def test_tableau_garde_les_cases_vides():
@@ -62,10 +64,9 @@ def test_tableau_garde_les_cases_vides():
 def test_enonces_gardent_les_mots_du_sujet_verifie():
     """La mise en forme ne perd aucun mot de la transcription (hors barème et consigne de partie)."""
     mots = lambda t: re.findall(r"[^\W\d_]{4,}", t.lower())  # noqa: E731
-    bruts = {r["id"]: r["ennonce_complet"] for r in svt_sujets.rows()}
     for eid, it in sa.ENONCES.items():
         texte = set(mots(it["enonce"]))
-        brut = "\n".join(l for l in bruts[eid].splitlines() if not sa._LEGENDE.match(l.strip()))
+        brut = "\n".join(l for l in sa.BRUTS[eid].splitlines() if not sa._LEGENDE.match(l.strip()))
         manque = {m for m in mots(brut) if m not in texte}
         assert manque <= {"tableau", "points", "point", "maîtrise", "maitrise", "connaissances", "compétences",
                           "méthodologiques", "exploitation", "documents"}, (eid, manque)
