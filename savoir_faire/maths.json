@@ -1,0 +1,5019 @@
+{
+ "matiere": "math",
+ "version": 1,
+ "note": "Savoir-faire de maths tirés des annales. Motifs : expressions régulières sur le texte normalisé (savoir_faire.normalize). 'generique' : seulement si aucun autre savoir-faire ne correspond. 'notions' : classement des notions de notions_map.json, à relire dans l'admin.",
+ "chapitres": [
+  "Nombres complexes",
+  "Suites numériques",
+  "Fonctions numériques (Limites et Continuité)",
+  "Fonctions Logarithmes et Exponentielles",
+  "Intégration et Primitives",
+  "Équations différentielles",
+  "Arithmétique",
+  "Similitudes planes directes",
+  "Coniques",
+  "Probabilités",
+  "Statistiques double",
+  "Géométrie (hors chapitre)"
+ ],
+ "skills": [
+  {
+   "id": "math.cx.calcul",
+   "chapitre": "Nombres complexes",
+   "label": "Calculer avec les complexes (forme algébrique, conjugué, puissances)",
+   "generique": false,
+   "motifs": [
+    "forme algebrique",
+    "conjugue",
+    "puissances? complexe",
+    "calculs? avec les (nombres )?complexes",
+    "\\bi\\s*\\^\\s*\\d",
+    "partie (reelle|imaginaire) de"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.cx.module-argument",
+   "chapitre": "Nombres complexes",
+   "label": "Trouver le module, un argument, la forme trigonométrique ou exponentielle",
+   "generique": false,
+   "motifs": [
+    "ecriture (trigonometrique|exponentielle)",
+    "algebrique et trigonometrique",
+    "\\bmodules?\\b",
+    "\\barguments?\\b",
+    "forme trigonometrique",
+    "forme exponentielle",
+    "\\barg\\s*\\(",
+    "\\|\\s*z"
+   ],
+   "sauf": [
+    "modulo",
+    "module premier",
+    "congru"
+   ]
+  },
+  {
+   "id": "math.cx.equation-2",
+   "chapitre": "Nombres complexes",
+   "label": "Résoudre une équation du second degré dans ℂ",
+   "generique": false,
+   "motifs": [
+    "equation .*dans c\\b",
+    "solutions z.?1, z.?2",
+    "imaginaires pures",
+    "second degre.*(dans c|complex)",
+    "(dans c|complex).*second degre",
+    "racines? carrees? (d.un|dans)",
+    "discriminant.*complex",
+    "2e degre.*complex",
+    "equation du second degre dans",
+    "equations? complexes?",
+    "resoudre.*z\\s*\\^\\s*2"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.cx.polynome",
+   "chapitre": "Nombres complexes",
+   "label": "Factoriser un polynôme complexe et résoudre P(z) = 0",
+   "generique": false,
+   "motifs": [
+    "\\bp\\s*\\(\\s*-?\\s*(\\d|i\\b|\\d?\\s*sqrt)",
+    "p\\s*\\(\\s*z\\s*\\)\\s*=\\s*0",
+    "polynome.*complex",
+    "polynomes? complexes?",
+    "polynomiale?.*(dans c|complex|\\bc\\b)",
+    "troisieme degre dans",
+    "3e degre dans",
+    "racine (reelle|imaginaire pure|z.?0)",
+    "\\bp\\s*\\(\\s*z\\s*\\)",
+    "factoris.*p\\s*\\(z",
+    "polynome p"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.cx.racines-n",
+   "chapitre": "Nombres complexes",
+   "label": "Résoudre zⁿ = a, racines n-ièmes, formules de Moivre et d'Euler",
+   "generique": false,
+   "motifs": [
+    "racines? n.iemes?",
+    "racines? (cubiques|quatriemes)",
+    "moivre",
+    "euler",
+    "lineari",
+    "\\(\\s*z\\s*-\\s*1\\s*\\)\\s*\\^\\s*n",
+    "binomiale complexe",
+    "\\)\\s*\\^\\s*n\\s*=",
+    "cos\\s*\\(\\s*p",
+    "u\\s*\\^\\s*p"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.cx.geometrie",
+   "chapitre": "Nombres complexes",
+   "label": "Interpréter géométriquement un complexe (nature d'un triangle, alignement, cocyclicité)",
+   "generique": false,
+   "motifs": [
+    "interpretation geometrique",
+    "geometrie complexe",
+    "representation geometrique",
+    "nature (du|d.un|de) (triangle|quadrilatere)",
+    "quotient\\s*z",
+    "z_?\\s*[a-d]\\s*/\\s*z"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.cx.lieux",
+   "chapitre": "Nombres complexes",
+   "label": "Déterminer un ensemble de points avec les complexes",
+   "generique": false,
+   "motifs": [
+    "lieu.*\\|",
+    "\\|.*lieu",
+    "lieu.*imaginaire pur",
+    "imaginaire pur.*lieu",
+    "lieu.*(complexe|affixe)",
+    "lieux?\\s*\\|",
+    "ensemble .{0,25}des points m.{0,6}d.affixe",
+    "lieu geometrique \\|",
+    "partie imaginaire pure",
+    "\\|\\s*z\\s*-.*\\|\\s*=",
+    "lieu.*arg",
+    "lieu des racines",
+    "lieu imaginaire"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.cx.transformation",
+   "chapitre": "Nombres complexes",
+   "label": "Étudier une transformation z' = f(z) (points invariants, image d'une droite ou d'un cercle)",
+   "generique": false,
+   "motifs": [
+    "transformations? complexes?",
+    "application f\\s*\\(?z",
+    "application affine",
+    "z\\s*'\\s*=",
+    "mobius",
+    "transformation f\\s*\\(z",
+    "fonctions? complexes?",
+    "transformation affine",
+    "point invariant",
+    "application f\\s*\\(m\\)",
+    "changement de variable \\(z"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.cx.general",
+   "chapitre": "Nombres complexes",
+   "label": "Travailler avec les nombres complexes (affixes, calculs)",
+   "generique": true,
+   "motifs": [
+    "affixes?",
+    "complexes?",
+    "dans c\\b",
+    "\\bz\\s*_\\s*[a-z0-9]"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.su.terme",
+   "chapitre": "Suites numériques",
+   "label": "Calculer des termes et exprimer uₙ en fonction de n",
+   "generique": false,
+   "motifs": [
+    "\\btermes?\\b.*[uvwab]\\s*_\\s*\\d",
+    "calculer [uvwab]\\s*_\\s*\\d",
+    "suite en fonction de son indice",
+    "nouvelle suite",
+    "produit d.une suite",
+    "calcul(er)? (explicite )?(de )?u\\s*_?\\s*[0-9]",
+    "terme general",
+    "valeur d.une suite",
+    "premiers termes",
+    "exprimer .*u\\s*_?\\s*n en fonction de n",
+    "en fonction de n",
+    "formule explicite"
+   ],
+   "sauf": [
+    "fonction (definie|numerique)",
+    "racines",
+    "variations"
+   ]
+  },
+  {
+   "id": "math.su.arith-geo",
+   "chapitre": "Suites numériques",
+   "label": "Reconnaître une suite arithmétique ou géométrique (suite auxiliaire vₙ)",
+   "generique": false,
+   "motifs": [
+    "arithmetique",
+    "geometrique",
+    "suite auxiliaire",
+    "\\braison\\b",
+    "nature (geometrique )?de \\(?[uvwxy]",
+    "type d.une suite",
+    "nature d.une suite"
+   ],
+   "sauf": [
+    "transformations? geometriques?",
+    "lieux? geometriques?",
+    "interpretation geometrique",
+    "transformation geometrique",
+    "construction geometrique",
+    "propriete geometrique",
+    "geometrique (plane|du|d.un|des)",
+    "lieu geometrique",
+    "configuration",
+    "notions? de geometrie",
+    "proprietes geometriques",
+    "nature geometrique de \\(?v"
+   ]
+  },
+  {
+   "id": "math.su.somme",
+   "chapitre": "Suites numériques",
+   "label": "Calculer une somme de termes (géométrique, télescopique)",
+   "generique": false,
+   "motifs": [
+    "\\+\\s*(dots|cdots|\\.\\.\\.)",
+    "\\bla somme\\b",
+    "sommes? de fractions",
+    "encadrer une somme",
+    "somme.*recurrence",
+    "majorer une somme",
+    "somme (des|de|d.une) (termes|suite|serie geometrique)",
+    "somme.*geometrique",
+    "telescop",
+    "sommation",
+    "s\\s*_?\\s*n\\s*=",
+    "somme partielle",
+    "\\bsum\\b",
+    "somme s.?n"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.su.recurrence",
+   "chapitre": "Suites numériques",
+   "label": "Démontrer une propriété par récurrence",
+   "generique": false,
+   "motifs": [
+    "relation de recurrence",
+    "formule de recurrence",
+    "suites? recurrentes",
+    "recursi",
+    "recurrence lineaire",
+    "par recurrence",
+    "principe d.induction",
+    "demontrer par recurrence",
+    "raisonnement par recurrence"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.su.variations",
+   "chapitre": "Suites numériques",
+   "label": "Étudier le sens de variation et les bornes d'une suite",
+   "generique": false,
+   "motifs": [
+    "encadrement de u",
+    "inegalites? de suites",
+    "comparer des suites",
+    "decroissance et positivite",
+    "suite .*croissance",
+    "monoton",
+    "suites? (croissante|decroissante)",
+    "(croissance|decroissance|croissante|decroissante).*suite",
+    "suite.*(croissante|decroissante|majoree|minoree|bornee)",
+    "majoree|minoree",
+    "bornage",
+    "u\\s*_?\\s*n\\s*\\+\\s*1\\s*-\\s*u\\s*_?\\s*n",
+    "difference.*(consecutifs|u_?n\\+1)",
+    "nature d.une suite .*constante"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.su.limite",
+   "chapitre": "Suites numériques",
+   "label": "Montrer qu'une suite converge et calculer sa limite",
+   "generique": false,
+   "motifs": [
+    "limite (de|d.une) (la )?suite",
+    "limites? de suites?",
+    "convergen",
+    "diverg",
+    "limite de \\(?[uvwsxpt]\\s*_?\\s*n",
+    "limite de n\\s*u",
+    "gendarmes",
+    "lim\\s*_?\\s*n",
+    "suite.*limite",
+    "n\\s*->\\s*\\+?\\s*inf",
+    "n tend vers"
+   ],
+   "sauf": [
+    "integrale (impropre|convergente)",
+    "convergence d.une integrale"
+   ]
+  },
+  {
+   "id": "math.su.fonction",
+   "chapitre": "Suites numériques",
+   "label": "Étudier une suite uₙ₊₁ = f(uₙ) (point fixe, accroissements finis)",
+   "generique": false,
+   "motifs": [
+    "u\\s*_?\\s*\\{?\\s*n\\s*\\+\\s*1\\s*\\}?\\s*=\\s*f\\s*\\(",
+    "accroissements finis",
+    "point fixe.*suite",
+    "suite recurrente",
+    "suites? (definies? )?par recurrence",
+    "recurrente lineaire"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.su.adjacentes",
+   "chapitre": "Suites numériques",
+   "label": "Utiliser des suites adjacentes ou approcher un nombre (e, ln 2)",
+   "generique": false,
+   "motifs": [
+    "adjacentes",
+    "approxim",
+    "valeur approchee",
+    "encadrement de e\\b",
+    "convergence vers e\\b",
+    "stirling"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.su.seuil",
+   "chapitre": "Suites numériques",
+   "label": "Trouver le plus petit entier n qui vérifie une condition",
+   "generique": false,
+   "motifs": [
+    "ensemble des entiers n",
+    ">\\s*20\\d\\d\\b",
+    "plus petit (entier|n)",
+    "nombre minimal n",
+    "seuil",
+    "a partir de quel rang"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.su.series",
+   "chapitre": "Suites numériques",
+   "label": "Étudier une série numérique ou une série entière (anciens programmes)",
+   "generique": false,
+   "motifs": [
+    "\\bseries?\\b",
+    "serie entiere",
+    "harmonique",
+    "serie alternee"
+   ],
+   "sauf": [
+    "series? statistique"
+   ]
+  },
+  {
+   "id": "math.su.solutions",
+   "chapitre": "Suites numériques",
+   "label": "Étudier la suite des solutions d'une équation (αₙ)",
+   "generique": false,
+   "motifs": [
+    "suite \\(?a\\s*_?\\s*n\\)? des solutions",
+    "racine et convergence",
+    "suite de racines",
+    "famille f.?n.*racine",
+    "alpha\\s*_?\\s*n",
+    "suite x_?n"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.su.general",
+   "chapitre": "Suites numériques",
+   "label": "Travailler avec une suite (expression d'un terme, relation entre termes)",
+   "generique": true,
+   "motifs": [
+    "\\b[uvwabtxy]\\s*_\\s*\\(?\\s*n\\b",
+    "\\bsuites?\\b"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.domaine-parite",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Trouver l'ensemble de définition et la parité d'une fonction",
+   "generique": false,
+   "motifs": [
+    "ensemble de definition",
+    "domaine de definition",
+    "\\bparite\\b",
+    "\\bpaire\\b",
+    "impaire",
+    "domaine et limites"
+   ],
+   "sauf": [
+    "parite de n"
+   ]
+  },
+  {
+   "id": "math.fn.limites",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Calculer une limite (formes indéterminées, à droite et à gauche)",
+   "generique": false,
+   "motifs": [
+    "\\blimites?\\b",
+    "forme indeterminee",
+    "l.hopital",
+    "lim\\s*_?\\s*\\(?x",
+    "x\\s*->",
+    "tend vers"
+   ],
+   "sauf": [
+    "\\bsuites?\\b",
+    "\\bn\\s*->",
+    "limite (de|d.une) (la )?suite",
+    "limites? de suites?",
+    "limite de \\(?[uvwsxpt]\\s*_?\\s*n\\b"
+   ]
+  },
+  {
+   "id": "math.fn.asymptotes",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Trouver les asymptotes et la position de la courbe par rapport à elles",
+   "generique": false,
+   "motifs": [
+    "asymptot",
+    "branche infinie",
+    "branches paraboliques",
+    "comportement asymptotique",
+    "f\\s*\\(x\\)\\s*/\\s*x"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.continuite",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Étudier la continuité et prolonger par continuité",
+   "generique": false,
+   "motifs": [
+    "continuite",
+    "\\bcontinue\\b",
+    "prolongement",
+    "definie par morceaux"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.derivabilite",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Étudier la dérivabilité en un point (taux d'accroissement, demi-tangente)",
+   "generique": false,
+   "motifs": [
+    "derivabilite",
+    "derivable",
+    "taux d.accroissement",
+    "demi.tangente",
+    "a droite en 0"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.derivee",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Calculer une dérivée (produit, quotient, composée)",
+   "generique": true,
+   "motifs": [
+    "\\b[fghuk]\\s*'\\s*\\(\\s*x\\s*\\)",
+    "calcul(er)? (de )?(la |une )?derivee",
+    "deriver",
+    "regle (du|de la) (quotient|produit|chaine)",
+    "derivation",
+    "derivee (d.un|d.une) (produit|quotient|fonction)",
+    "determiner les derivees",
+    "f\\s*'\\s*\\(\\s*x\\s*\\)\\s*=",
+    "derivees? (premiere|seconde|successives)",
+    "\\bderivees?\\b"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.variations",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Étudier le signe de la dérivée et dresser le tableau de variations",
+   "generique": false,
+   "motifs": [
+    "\\bsigne de\\b",
+    "\\bsigne d.une\\b",
+    "tableau de variation",
+    "variations?\\b",
+    "signe de (la derivee|f\\s*'|g)",
+    "signe d.une fonction",
+    "etude du signe",
+    "croissance|decroissance",
+    "monotonie d.une fonction",
+    "extrem",
+    "fonction auxiliaire",
+    "sens de variation",
+    "signe de g",
+    "f\\s*'\\s*positive"
+   ],
+   "sauf": [
+    "suite"
+   ]
+  },
+  {
+   "id": "math.fn.tangente",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Écrire l'équation d'une tangente (tangente horizontale ou parallèle à une droite)",
+   "generique": false,
+   "motifs": [
+    "tangente",
+    "tangentes"
+   ],
+   "sauf": [
+    "parabole",
+    "cercle",
+    "conique",
+    "hyperbole",
+    "ellipse"
+   ]
+  },
+  {
+   "id": "math.fn.inflexion",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Trouver un point d'inflexion et étudier la convexité",
+   "generique": false,
+   "motifs": [
+    "inflexion",
+    "convexit",
+    "concavit",
+    "derivee seconde",
+    "f\\s*''"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.bijection",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Montrer qu'une fonction est une bijection et étudier sa réciproque",
+   "generique": false,
+   "motifs": [
+    "bijecti",
+    "reciproque",
+    "injecti",
+    "surjecti",
+    "biunivoque",
+    "f\\s*\\^\\s*\\{?\\s*-\\s*1",
+    "fonctions? inverses?",
+    "g\\s*\\^\\s*\\{?\\s*-\\s*1",
+    "intervalle image"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.tvi",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Montrer qu'une équation a une unique solution α et l'encadrer",
+   "generique": false,
+   "motifs": [
+    "solution unique",
+    "\\d\\s*<\\s*(alpha|beta)\\s*<",
+    "unicite de racine",
+    "encadrement des racines",
+    "unique solution",
+    "admet une (unique|seule) solution",
+    "existence et (l.)?unicite",
+    "unicite de (la )?solution",
+    "encadrement de \\\\?alpha",
+    "\\balpha\\b",
+    "valeurs intermediaires",
+    "equation transcendante",
+    "methode numerique",
+    "zeros? d.une fonction",
+    "g\\s*\\(x\\)\\s*=\\s*0",
+    "f\\s*\\(x\\)\\s*=\\s*0",
+    "encadrement du zero",
+    "nombre de solutions",
+    "resolution d.une equation",
+    "resoudre une equation"
+   ],
+   "sauf": [
+    "similitude",
+    "triangle",
+    "graphique",
+    "differentielle",
+    "diophant",
+    "congru",
+    "complex",
+    "dans c\\b",
+    "p\\s*\\(\\s*z",
+    "recurrence"
+   ]
+  },
+  {
+   "id": "math.fn.position-courbes",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Étudier la position relative de deux courbes et leurs points d'intersection",
+   "generique": false,
+   "motifs": [
+    "coupe\\s*\\(?o[xy]",
+    "coupe l.axe",
+    "\\(o[xy]\\)",
+    "position relative",
+    "positions relatives",
+    "points? communs?",
+    "intersections?",
+    "axes de coordonnees",
+    "avec les axes",
+    "y\\s*=\\s*x\\b",
+    "au.dessus|au.dessous"
+   ],
+   "sauf": [
+    "plan",
+    "droite mobile",
+    "lieu",
+    "similitude",
+    "probabilit",
+    "cercle",
+    "barycentre",
+    "produit scalaire"
+   ]
+  },
+  {
+   "id": "math.fn.symetrie",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Montrer qu'une courbe admet un centre ou un axe de symétrie",
+   "generique": false,
+   "motifs": [
+    "f\\s*\\(x\\)\\s*\\+\\s*f\\s*\\(\\s*1",
+    "f\\s*\\(\\s*-\\s*x\\s*\\)\\s*\\+\\s*f\\s*\\(\\s*x",
+    "centre de symetrie",
+    "axe de symetrie",
+    "symetrie (de|d.une|par rapport)",
+    "f\\s*\\(\\s*-\\s*x\\s*\\)\\s*\\+\\s*f",
+    "f\\s*\\(\\s*2\\s*a\\s*-\\s*x",
+    "f\\s*\\(x\\)\\s*\\+\\s*f\\s*\\(\\s*1\\s*-\\s*x",
+    "symetries? de courbes",
+    "symetrie dans une courbe",
+    "proprietes de symetrie"
+   ],
+   "sauf": [
+    "glissante",
+    "axiale",
+    "similitude"
+   ]
+  },
+  {
+   "id": "math.fn.trace",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Tracer la courbe d'une fonction (et celle de sa réciproque)",
+   "generique": false,
+   "motifs": [
+    "represent(er|ation) graphique",
+    "construi(re|ction).*courbe",
+    "construction courbe",
+    "trac(er|e)\\b",
+    "allure",
+    "conception graphique",
+    "construire graphiquement"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.discussion",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Discuter graphiquement le nombre de solutions selon un paramètre",
+   "generique": false,
+   "motifs": [
+    "discussion",
+    "discuter",
+    "resolution graphique",
+    "selon (le parametre )?m\\b",
+    "nombre de (solutions|racines).*m\\b",
+    "interpret(er|ation) graphique(ment)? (une|d.une) equation",
+    "graphiquement le nombre"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.inegalite",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Démontrer une inégalité par l'étude d'une fonction",
+   "generique": false,
+   "motifs": [
+    "inegalites? (entre|de) fonctions",
+    "comparaison de fonctions",
+    "demonstration d.une inegalite",
+    "inegalite e\\s*\\^?\\s*x",
+    "inegalites? sur ln",
+    "ln\\s*t\\s*<",
+    "encadrer une fonction",
+    "inegalite.*fonction",
+    "inegalites? .*proprietes des fonctions",
+    "encadrement asymptotique",
+    "comparer des quantites"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.famille",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Étudier une famille de fonctions fₙ ou f_m (point commun, positions relatives)",
+   "generique": false,
+   "motifs": [
+    "c\\s*_?\\s*k\\b",
+    "famille",
+    "\\(c\\s*_?\\s*[nkm]\\)",
+    "c\\s*_?\\s*n\\b",
+    "f\\s*_?\\s*m\\b",
+    "parametre",
+    "selon la parite de n",
+    "g\\s*_?\\s*n\\b",
+    "courbes? cn",
+    "f\\s*_?\\s*n\\b",
+    "\\(c.?n\\)",
+    "\\(c.?k\\)"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.lecture",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Lire un graphique ou un tableau de variations",
+   "generique": false,
+   "motifs": [
+    "lecture",
+    "a partir de (son|leur) graphique",
+    "analyse visuelle",
+    "a partir de son tableau",
+    "identification de fonctions",
+    "reconnaitre (une|les) (courbe|proprietes)",
+    "interpreter un tableau",
+    "identification graphique",
+    "interpretation graphique d.une limite",
+    "analyse de tableau",
+    "interpreter graphiquement les proprietes"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.etude",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Mener l'étude complète d'une fonction",
+   "generique": true,
+   "motifs": [
+    "etude (de|des|d.une) fonctions?",
+    "proprietes des fonctions",
+    "etude de la fonction",
+    "fonction numerique"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.fn.algebre",
+   "chapitre": "Fonctions numériques (Limites et Continuité)",
+   "label": "Factoriser un polynôme et transformer une expression algébrique",
+   "generique": false,
+   "motifs": [
+    "polynome f",
+    "factorisation d.un polynome",
+    "degre 3",
+    "identite algebrique",
+    "egalite de deux expressions",
+    "polynome g\\(x\\)",
+    "factorisation et racines"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.le.proprietes",
+   "chapitre": "Fonctions Logarithmes et Exponentielles",
+   "label": "Simplifier une expression avec les propriétés de ln et exp",
+   "generique": false,
+   "motifs": [
+    "proprietes des logarithmes",
+    "expression logarithmique",
+    "proprietes (de la fonction )?logarithm",
+    "simplifier .*(\\bln\\b|\\bexp\\b|logarithm|exponentiel)",
+    "proprietes .*exponentielles?",
+    "somme .* de logarithmes"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.le.equations",
+   "chapitre": "Fonctions Logarithmes et Exponentielles",
+   "label": "Résoudre une équation ou inéquation avec ln ou exp",
+   "generique": false,
+   "motifs": [
+    "equations? logarithmiques?",
+    "equation exponentielle",
+    "equation transcendante avec logarithme",
+    "inequation.*(ln|exp|logarithm)",
+    "(ln|exp|logarithm|exponentielle).*inequation",
+    "equation polynomiale avec une fonction logarithmique"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.le.limites",
+   "chapitre": "Fonctions Logarithmes et Exponentielles",
+   "label": "Calculer une limite avec ln ou exp (croissances comparées)",
+   "generique": false,
+   "motifs": [
+    "limite.*(ln|logarithm|exponentiel|e\\s*\\^)",
+    "(ln|logarithm|exponentiel).*limite",
+    "croissances? comparees",
+    "ln\\s*\\(\\s*1\\s*\\+\\s*x\\s*\\)\\s*/\\s*x",
+    "developpement limite",
+    "limites? .*exponentielle"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.le.derivee",
+   "chapitre": "Fonctions Logarithmes et Exponentielles",
+   "label": "Dériver une fonction avec ln(u) ou eᵘ",
+   "generique": false,
+   "motifs": [
+    "deriv.*(logarithm|ln\\b|exponentiel|e\\s*\\^)",
+    "(logarithm|exponentiel).*deriv",
+    "derivee d.une fonction comportant un logarithme"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.le.etude",
+   "chapitre": "Fonctions Logarithmes et Exponentielles",
+   "label": "Étudier une fonction avec ln ou exp",
+   "generique": true,
+   "motifs": [
+    "etude.*(logarithm|exponentiel)",
+    "fonction (avec|logarithmique|exponentielle|rationnelle exponentielle)",
+    "fonction .*ln",
+    "fonction .*e\\s*\\^",
+    "fonction x\\s*-\\s*e",
+    "x\\s*e\\s*\\^",
+    "ln\\s*\\|",
+    "artanh",
+    "\\bln\\b",
+    "e\\s*\\^\\s*\\(?-?\\s*x",
+    "exponentiell",
+    "logarithm"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.in.primitive",
+   "chapitre": "Intégration et Primitives",
+   "label": "Trouver une primitive d'une fonction",
+   "generique": false,
+   "motifs": [
+    "primitive"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.in.calcul",
+   "chapitre": "Intégration et Primitives",
+   "label": "Calculer une intégrale",
+   "generique": true,
+   "motifs": [
+    "calcul(er)? (d.)?(une )?integrales?",
+    "calcul integral",
+    "evaluer une integrale",
+    "evaluation d.(une )?integrales?",
+    "integrer",
+    "integration\\b",
+    "integrale (d.une|de la) somme",
+    "integrales?\\b",
+    "\\bint\\b",
+    "\\\\int"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.in.ipp",
+   "chapitre": "Intégration et Primitives",
+   "label": "Intégrer par parties",
+   "generique": false,
+   "motifs": [
+    "par parties",
+    "\\bipp\\b",
+    "parties intégrales",
+    "parties integrales"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.in.changement-variable",
+   "chapitre": "Intégration et Primitives",
+   "label": "Calculer une intégrale par changement de variable (anciens programmes)",
+   "generique": false,
+   "motifs": [
+    "changement de variable",
+    "substitution",
+    "x\\s*=\\s*tan",
+    "t\\s*=\\s*e"
+   ],
+   "sauf": [
+    "\\(z"
+   ]
+  },
+  {
+   "id": "math.in.elements-simples",
+   "chapitre": "Intégration et Primitives",
+   "label": "Décomposer une fraction rationnelle pour l'intégrer (éléments simples)",
+   "generique": false,
+   "motifs": [
+    "elements? simples",
+    "decompos.*fraction rationnelle",
+    "decomposition.*\\+\\s*c\\s*/",
+    "fraction rationnelle(?!.*(entier|congru))",
+    "decomposition de f\\s*\\(",
+    "decomposition rationnelle",
+    "decomposition x"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.in.aire",
+   "chapitre": "Intégration et Primitives",
+   "label": "Calculer une aire avec une intégrale",
+   "generique": false,
+   "motifs": [
+    "\\baires?\\b"
+   ],
+   "sauf": [
+    "triangle",
+    "carre",
+    "rapport d.aires",
+    "aire constante",
+    "aire minimale",
+    "tetraedre"
+   ]
+  },
+  {
+   "id": "math.in.encadrement",
+   "chapitre": "Intégration et Primitives",
+   "label": "Encadrer ou majorer une intégrale",
+   "generique": false,
+   "motifs": [
+    "(encadr|major|minor|born).*integral",
+    "integral.*(encadr|major|minor|born|inegal)",
+    "inegalites? integrales",
+    "inegalite d.encadrement",
+    "inegalite.*integrande",
+    "comparaison d.integrandes",
+    "positivite de l.integrale",
+    "inegalite de la moyenne"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.in.suite-integrales",
+   "chapitre": "Intégration et Primitives",
+   "label": "Étudier une suite d'intégrales (récurrence, variations, limite)",
+   "generique": false,
+   "motifs": [
+    "\\b[ij]\\s*_\\s*\\(?\\s*n\\b",
+    "suites? (d|de |definie par (une )?|definie par des )integrales?",
+    "integrales? [a-z]\\s*_?\\s*n\\b",
+    "[uivjawgf]\\s*_?\\s*n\\s*=\\s*\\\\?int",
+    "suites? et integrales",
+    "integrale.*recurrence",
+    "recurrence.*integrale",
+    "[ui]\\s*_?\\s*n\\s*d.integrales",
+    "suite .*ipp",
+    "intégrale u_n",
+    "integrale u\\s*_?\\s*n",
+    "integrales i\\s*_?\\s*n",
+    "suite i\\s*_?\\s*n",
+    "suite w\\s*_?\\s*n",
+    "intégrales vₙ",
+    "suite d.aires",
+    "suite u_n=\\\\?int",
+    "integrale .* parametre"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.in.fonction-integrale",
+   "chapitre": "Intégration et Primitives",
+   "label": "Étudier une fonction définie par une intégrale",
+   "generique": false,
+   "motifs": [
+    "fonctions? (definies? par )?(integrales?|intégration)",
+    "fonction integrale",
+    "definie par integrale",
+    "definie par intégration",
+    "definies? par integrales",
+    "theoreme fondamental",
+    "definie par integration",
+    "changement de borne"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.in.somme-integrale",
+   "chapitre": "Intégration et Primitives",
+   "label": "Encadrer une somme à l'aide d'intégrales",
+   "generique": false,
+   "motifs": [
+    "somme.*integral",
+    "integral.*somme",
+    "representation d.une somme en termes",
+    "series? et integrales"
+   ],
+   "sauf": [
+    "integrale d.une somme"
+   ]
+  },
+  {
+   "id": "math.in.volume-moyenne",
+   "chapitre": "Intégration et Primitives",
+   "label": "Calculer un volume de révolution ou une valeur moyenne",
+   "generique": false,
+   "motifs": [
+    "volume de revolution",
+    "valeur moyenne",
+    "volume du solide"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.in.impropre",
+   "chapitre": "Intégration et Primitives",
+   "label": "Étudier la limite d'une intégrale quand une borne tend vers l'infini",
+   "generique": false,
+   "motifs": [
+    "impropre",
+    "aire infinie",
+    "limite d.integrale",
+    "convergence d.une integrale",
+    "divergence en \\+"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ed.premier-ordre",
+   "chapitre": "Équations différentielles",
+   "label": "Résoudre une équation différentielle y' = ay + b",
+   "generique": false,
+   "motifs": [
+    "premier ordre",
+    "y\\s*'\\s*[-+=]",
+    "y\\s*'\\s*-\\s*y",
+    "separation des variables"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ed.second-ordre",
+   "chapitre": "Équations différentielles",
+   "label": "Résoudre une équation différentielle du second ordre",
+   "generique": false,
+   "motifs": [
+    "second ordre",
+    "y\\s*''",
+    "equation caracteristique",
+    "coefficients constants"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ed.second-membre",
+   "chapitre": "Équations différentielles",
+   "label": "Trouver une solution particulière (équation avec second membre)",
+   "generique": false,
+   "motifs": [
+    "solution particuliere",
+    "second membre",
+    "superposition",
+    "\\(a\\s*x\\s*\\+\\s*b\\)\\s*e"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ed.conditions",
+   "chapitre": "Équations différentielles",
+   "label": "Trouver la solution qui vérifie des conditions initiales",
+   "generique": false,
+   "motifs": [
+    "conditions? initiales?",
+    "probleme de cauchy"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ed.general",
+   "chapitre": "Équations différentielles",
+   "label": "Résoudre une équation différentielle linéaire",
+   "generique": true,
+   "motifs": [
+    "equations? differentielles?",
+    "solutions? generales?"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ar.divisibilite",
+   "chapitre": "Arithmétique",
+   "label": "Démontrer une divisibilité (division euclidienne)",
+   "generique": false,
+   "motifs": [
+    "divisib",
+    "divise",
+    "division euclidienne",
+    "multiple de",
+    "condition d.entier",
+    "factorielles"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ar.congruences",
+   "chapitre": "Arithmétique",
+   "label": "Calculer avec les congruences (restes, puissances modulo n)",
+   "generique": false,
+   "motifs": [
+    "congru",
+    "modulo",
+    "\\breste",
+    "puissances modulo",
+    "\\[\\s*\\d+\\s*\\]",
+    "z\\s*/\\s*n\\s*z",
+    "inverses? modulo",
+    "restes quadratiques",
+    "module premier"
+   ],
+   "sauf": [
+    "systemes? de congruences",
+    "theoreme chinois",
+    "reste integral",
+    "majoration du reste"
+   ]
+  },
+  {
+   "id": "math.ar.pgcd",
+   "chapitre": "Arithmétique",
+   "label": "Calculer un PGCD et utiliser Bézout et Gauss",
+   "generique": false,
+   "motifs": [
+    "pgcd",
+    "ppcm",
+    "bezout",
+    "\\bgauss\\b",
+    "euclide",
+    "premiers entre eux"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ar.diophantienne",
+   "chapitre": "Arithmétique",
+   "label": "Résoudre une équation diophantienne ax + by = c",
+   "generique": false,
+   "motifs": [
+    "diophant",
+    "solutions entieres",
+    "coordonnees (naturelles|entieres)",
+    "points a coordonnees entieres"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ar.systeme",
+   "chapitre": "Arithmétique",
+   "label": "Résoudre un système de congruences",
+   "generique": false,
+   "motifs": [
+    "systemes? de congruences",
+    "theoreme chinois",
+    "x\\s*≡.*y\\s*≡",
+    "classe modulo"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ar.premiers",
+   "chapitre": "Arithmétique",
+   "label": "Utiliser les nombres premiers et le petit théorème de Fermat",
+   "generique": false,
+   "motifs": [
+    "fermat",
+    "nombres? premiers?"
+   ],
+   "sauf": [
+    "premiers entre eux"
+   ]
+  },
+  {
+   "id": "math.ar.numeration",
+   "chapitre": "Arithmétique",
+   "label": "Écrire un nombre dans une base b",
+   "generique": false,
+   "motifs": [
+    "numeration",
+    "\\bbase\\b"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.si.ecriture",
+   "chapitre": "Similitudes planes directes",
+   "label": "Trouver l'écriture complexe d'une similitude",
+   "generique": false,
+   "motifs": [
+    "ecriture complexe",
+    "expression complexe",
+    "similitudes? complexes?",
+    "z\\s*'\\s*=\\s*a\\s*z"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.si.elements",
+   "chapitre": "Similitudes planes directes",
+   "label": "Déterminer le rapport, l'angle et le centre d'une similitude",
+   "generique": false,
+   "motifs": [
+    "\\brapport de [a-z]\\b",
+    "angle, rapport",
+    "rapport et (centre|angle|cos|image)",
+    "centre (par|d.une)",
+    "nature et (elements|caracteristiques)",
+    "(rapport|angle|centre).*(similitude|homothetie)",
+    "similitude.*(rapport|angle|centre)",
+    "elements caracteristiques",
+    "similitude directe s\\s*:"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.si.par-points",
+   "chapitre": "Similitudes planes directes",
+   "label": "Définir une similitude par deux points et leurs images",
+   "generique": false,
+   "motifs": [
+    "m\\s*->\\s*r",
+    "\\bs\\s*:\\s*m",
+    "definie par (les )?images",
+    "images de deux points",
+    "similitude directe s\\s*:"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.si.composition",
+   "chapitre": "Similitudes planes directes",
+   "label": "Composer des transformations et trouver la nature de la composée",
+   "generique": false,
+   "motifs": [
+    "\\b[a-z]\\s*(_\\s*\\d)?\\s+o\\s+[a-z]\\s*(_\\s*\\d)?\\b",
+    "composition",
+    "\\bcompos(ition|ee|ees|er)\\b",
+    "\\bo\\s*s\\b",
+    "decomposition en symetries"
+   ],
+   "sauf": [
+    "fonction composee"
+   ]
+  },
+  {
+   "id": "math.si.image",
+   "chapitre": "Similitudes planes directes",
+   "label": "Trouver l'image d'un point, d'une droite, d'un cercle ou d'une courbe",
+   "generique": false,
+   "motifs": [
+    "image (d.une|d.un|de la|du|des) (courbe|parabole|cercle|droite|lieu|triangle|point|lieux)",
+    "image de bde",
+    "image d.une parabole",
+    "triangle .*image",
+    "lieu d.images",
+    "image d.une courbe",
+    "image du triangle"
+   ],
+   "sauf": [
+    "image d.une droite x\\s*="
+   ]
+  },
+  {
+   "id": "math.si.iterees",
+   "chapitre": "Similitudes planes directes",
+   "label": "Étudier les itérées d'une similitude et la suite de points Mₙ",
+   "generique": false,
+   "motifs": [
+    "m\\s*_\\s*\\d{3,4}",
+    "iteree",
+    "puissance d.une similitude",
+    "periodicite",
+    "\\bs\\s*\\^\\s*(\\d|n)\\b",
+    "suite m_?\\{?n\\+1",
+    "m\\s*_?\\s*n\\s*\\+\\s*1\\s*=\\s*s",
+    "programme de construction",
+    "suite (iteree|\\(m)"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.si.isometries",
+   "chapitre": "Similitudes planes directes",
+   "label": "Reconnaître une isométrie (rotation, translation, symétrie, symétrie glissante)",
+   "generique": false,
+   "motifs": [
+    "symetrie glissante",
+    "symetries? glissantes",
+    "antideplacement",
+    "deplacement",
+    "rotation",
+    "translation",
+    "symetries? axiales?",
+    "reflexion",
+    "demi.tour",
+    "isometri",
+    "forme reduite"
+   ],
+   "sauf": [
+    "translation verticale des courbes",
+    "homothetie et translation",
+    "forme reduite et cercles",
+    "puissance de distance"
+   ]
+  },
+  {
+   "id": "math.si.homothetie",
+   "chapitre": "Similitudes planes directes",
+   "label": "Utiliser une homothétie (centre, rapport, image)",
+   "generique": false,
+   "motifs": [
+    "homothetie"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.si.configurations",
+   "chapitre": "Similitudes planes directes",
+   "label": "Prouver une propriété de figure avec une similitude (alignement, orthogonalité)",
+   "generique": false,
+   "motifs": [
+    "preuve par similitude",
+    "alignements? de points",
+    "orthogonalite de segments",
+    "triangle .*similitude",
+    "similitude.*(alignement|orthogonal|triangle|milieu)",
+    "rapport d.aires"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.si.general",
+   "chapitre": "Similitudes planes directes",
+   "label": "Étudier une similitude ou une transformation du plan",
+   "generique": true,
+   "motifs": [
+    "similitudes?",
+    "transformations? geometriques?",
+    "transformations? (du plan|planes?)"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.co.equation",
+   "chapitre": "Coniques",
+   "label": "Écrire l'équation cartésienne ou réduite d'une conique",
+   "generique": false,
+   "motifs": [
+    "equation reduite d",
+    "equation (cartesienne|reduite).*(parabole|ellipse|hyperbole|conique)",
+    "(parabole|ellipse|hyperbole|conique).*equation",
+    "equation reduite \\(",
+    "equation cartesienne d.une parabole",
+    "systeme \\(a,\\s*b,\\s*c\\)",
+    "equation du 2e degre en x,\\s*y"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.co.elements",
+   "chapitre": "Coniques",
+   "label": "Trouver foyers, sommets, directrices et excentricité d'une conique",
+   "generique": false,
+   "motifs": [
+    "foyers?",
+    "directrices?",
+    "excentricite",
+    "sommets?",
+    "axe focal",
+    "centre, excentricite"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.co.lieu",
+   "chapitre": "Coniques",
+   "label": "Reconnaître une conique comme ensemble de points",
+   "generique": false,
+   "motifs": [
+    "lieu.*(ellipse|hyperbole|parabole|conique)",
+    "(ellipse|hyperbole|parabole|conique).*lieu",
+    "lieu.*\\(conique\\)",
+    "definition focus"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.co.tangente",
+   "chapitre": "Coniques",
+   "label": "Écrire la tangente à une conique",
+   "generique": false,
+   "motifs": [
+    "tangente.*(parabole|ellipse|hyperbole|conique)",
+    "(parabole|conique).*tangente"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.co.general",
+   "chapitre": "Coniques",
+   "label": "Étudier une conique (parabole, ellipse, hyperbole)",
+   "generique": true,
+   "motifs": [
+    "parabole",
+    "ellipse",
+    "hyperbole",
+    "coniques?"
+   ],
+   "sauf": [
+    "branches paraboliques"
+   ]
+  },
+  {
+   "id": "math.pr.denombrement",
+   "chapitre": "Probabilités",
+   "label": "Dénombrer des tirages (combinaisons, arrangements)",
+   "generique": false,
+   "motifs": [
+    "denombr",
+    "combinaisons?",
+    "arrangements?",
+    "tirages?",
+    "\\bcard\\b"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.pr.evenements",
+   "chapitre": "Probabilités",
+   "label": "Calculer la probabilité d'un événement (union, complémentaire)",
+   "generique": false,
+   "motifs": [
+    "probabilites? d.evenements",
+    "probabilite (d.un|de l.)",
+    "intersection [a-z] ∩",
+    "evenement complementaire",
+    "union",
+    "lecture d.un tableau",
+    "probabilite p\\s*\\(",
+    "probabilites? d.evenements"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.pr.conditionnelle",
+   "chapitre": "Probabilités",
+   "label": "Utiliser les probabilités conditionnelles et la formule des probabilités totales",
+   "generique": false,
+   "motifs": [
+    "p\\s*_\\s*\\{?[a-z]\\}?\\s*\\(",
+    "conditionnelles?",
+    "probabilites? totales",
+    "arbre",
+    "bayes",
+    "probabilite totale"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.pr.independance",
+   "chapitre": "Probabilités",
+   "label": "Montrer que des événements sont indépendants",
+   "generique": false,
+   "motifs": [
+    "independan"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.pr.variable",
+   "chapitre": "Probabilités",
+   "label": "Trouver la loi d'une variable aléatoire, son espérance et sa variance",
+   "generique": false,
+   "motifs": [
+    "variable aleatoire",
+    "esperance",
+    "variance",
+    "ecart.type",
+    "loi a trois valeurs",
+    "loi de [x-z]\\b",
+    "fonction de repartition"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.pr.binomiale",
+   "chapitre": "Probabilités",
+   "label": "Utiliser la loi binomiale (schéma de Bernoulli)",
+   "generique": false,
+   "motifs": [
+    "binomiale",
+    "bernoulli",
+    "b\\s*\\(\\s*n"
+   ],
+   "sauf": [
+    "binomiale complexe"
+   ]
+  },
+  {
+   "id": "math.pr.continue",
+   "chapitre": "Probabilités",
+   "label": "Utiliser une loi continue (uniforme, exponentielle)",
+   "generique": false,
+   "motifs": [
+    "loi uniforme",
+    "loi exponentielle",
+    "densite"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.pr.general",
+   "chapitre": "Probabilités",
+   "label": "Calculer des probabilités",
+   "generique": true,
+   "motifs": [
+    "probabilit"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.st.point-moyen",
+   "chapitre": "Statistiques double",
+   "label": "Représenter un nuage de points et trouver le point moyen",
+   "generique": false,
+   "motifs": [
+    "nuage de points",
+    "point moyen"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.st.correlation",
+   "chapitre": "Statistiques double",
+   "label": "Calculer covariance et coefficient de corrélation",
+   "generique": false,
+   "motifs": [
+    "covariance",
+    "correlation"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.st.regression",
+   "chapitre": "Statistiques double",
+   "label": "Trouver une droite de régression et faire une estimation",
+   "generique": false,
+   "motifs": [
+    "regression",
+    "moindres carres",
+    "ajustement",
+    "estimation"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ge.barycentre",
+   "chapitre": "Géométrie (hors chapitre)",
+   "label": "Utiliser le barycentre et les lignes de niveau (MA², MA·MB)",
+   "generique": false,
+   "motifs": [
+    "barycentre",
+    "isobarycentre",
+    "leibniz",
+    "ma\\s*\\^?\\s*²|ma\\s*\\^\\s*2",
+    "formes? quadratiques?",
+    "puissance de distance",
+    "lignes? de niveau",
+    "centres? de gravite",
+    "somme de modules au carre",
+    "carres de distances"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ge.lieux",
+   "chapitre": "Géométrie (hors chapitre)",
+   "label": "Déterminer un lieu géométrique (sans complexes)",
+   "generique": true,
+   "motifs": [
+    "ensemble .{0,20}des points m",
+    "lieux? (geometriques?|de points|des points|du milieu|des centres|de s|de m|d.alignement|des extrema|d.un point|de rapport|de e)",
+    "ensembles? de points",
+    "lieu Γ",
+    "lieu γ",
+    "lieu du",
+    "lieu des",
+    "apollonius",
+    "direction fixe",
+    "droite fixe",
+    "point fixe f",
+    "lieu d.un"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ge.configurations",
+   "chapitre": "Géométrie (hors chapitre)",
+   "label": "Démontrer une propriété d'une figure plane (triangles, cercles, angles)",
+   "generique": true,
+   "motifs": [
+    "triangle",
+    "quadrilatere",
+    "parallelogramme",
+    "losange",
+    "carre [a-z]{4}",
+    "rectangle",
+    "cercles?",
+    "cocycli",
+    "orthocentre",
+    "angles? orientes?",
+    "\\bangle\\b",
+    "perpendicular",
+    "orthogonalit",
+    "alignes?|alignement",
+    "milieux?",
+    "monge",
+    "concours",
+    "produits? scalaires?",
+    "projection orthogonale",
+    "configuration"
+   ],
+   "sauf": []
+  },
+  {
+   "id": "math.ge.espace",
+   "chapitre": "Géométrie (hors chapitre)",
+   "label": "Résoudre un problème de géométrie dans l'espace (plans, droites, volumes)",
+   "generique": false,
+   "motifs": [
+    "espace",
+    "equation (d.un|du|de) plan",
+    "plans?\\s*\\(\\s*[a-z]",
+    "\\bplans\\b",
+    "plan \\(?[pq]\\)?",
+    "tetraedre",
+    "\\bcube\\b",
+    "sphere",
+    "quadrique",
+    "representation parametrique",
+    "distance d.un point a un plan",
+    "produit mixte",
+    "volume",
+    "plan\\s*/\\s*plan",
+    "intersection de plans",
+    "dans l.espace"
+   ],
+   "sauf": [
+    "domaine plan",
+    "plan complexe",
+    "volume de revolution",
+    "volume du solide"
+   ]
+  },
+  {
+   "id": "math.ge.matrices",
+   "chapitre": "Géométrie (hors chapitre)",
+   "label": "Calculer avec des matrices et résoudre un système (anciens programmes)",
+   "generique": false,
+   "motifs": [
+    "matrice",
+    "systemes? lineaires?",
+    "determinant"
+   ],
+   "sauf": [
+    "probabilit"
+   ]
+  }
+ ],
+ "remap_chapitre": [
+  {
+   "chapitre": "Nombres complexes",
+   "de": "math.ge.configurations",
+   "vers": "math.cx.geometrie"
+  },
+  {
+   "chapitre": "Nombres complexes",
+   "de": "math.ge.lieux",
+   "vers": "math.cx.lieux"
+  },
+  {
+   "chapitre": "Similitudes planes directes",
+   "de": "math.ge.configurations",
+   "vers": "math.si.configurations"
+  }
+ ],
+ "notions": {
+  "math.complexe.similitude": [
+   "math.si.elements",
+   "math.si.par-points"
+  ],
+  "math.geo.transformations": [
+   "math.si.isometries"
+  ],
+  "math.triangle-rectangle-indirect-image-d-un-point-par": [
+   "math.si.elements",
+   "math.si.image",
+   "math.si.configurations"
+  ],
+  "math.lieu-geometrique-lie-a-une-famille-de-similitude": [
+   "math.fn.famille"
+  ],
+  "math.losange-et-configurations-avec-milieux-de-cotes": [
+   "math.ge.configurations"
+  ],
+  "math.triangle-rectangle-en-p-construction-et-propriet": [
+   "math.ge.configurations"
+  ],
+  "math.discriminant-d-un-trinome-g-m-x-nombre-de-racine": [
+   "math.fn.discussion"
+  ],
+  "math.encadrement-des-racines-de-x2-2x-2m-0-selon-le-s": [
+   "math.fn.variations",
+   "math.fn.tvi"
+  ],
+  "math.fonction-f-m-x-x-m-ln-x-2-x-domaine-et-limites": [
+   "math.fn.domaine-parite",
+   "math.fn.limites",
+   "math.fn.famille"
+  ],
+  "math.derivee-et-tableau-de-variations-de-f-m": [
+   "math.fn.variations",
+   "math.fn.famille"
+  ],
+  "math.point-fixe-et-centre-de-symetrie-d-une-famille-d": [
+   "math.fn.symetrie",
+   "math.fn.famille"
+  ],
+  "math.asymptotes-d-une-fonction-avec-logarithme-et-quo": [
+   "math.fn.asymptotes"
+  ],
+  "math.equation-differentielle-lineaire-du-second-ordre": [
+   "math.ed.second-ordre"
+  ],
+  "math.recherche-d-une-solution-particuliere-ax-b-e-x": [
+   "math.ed.second-membre"
+  ],
+  "math.principe-de-superposition-pour-equation-avec-sec": [
+   "math.ed.second-membre"
+  ],
+  "math.conditions-initiales-passage-par-un-point-et-tan": [
+   "math.fn.tangente",
+   "math.ed.conditions"
+  ],
+  "math.variations-de-f1-x-x-e-1-x": [
+   "math.fn.variations"
+  ],
+  "math.integrale-u-n-01-x-n-e-1-x-dx-integration-par-pa": [
+   "math.in.ipp",
+   "math.in.suite-integrales"
+  ],
+  "math.encadrement-de-u-n": [
+   "math.su.variations"
+  ],
+  "math.relation-de-recurrence-u-n-1-n-1-u-n-1": [
+   "math.su.recurrence"
+  ],
+  "math.limite-de-la-suite-u-n": [
+   "math.su.limite"
+  ],
+  "math.carres-construits-sur-les-cotes-d-un-triangle-pr": [
+   "math.ge.configurations"
+  ],
+  "math.perpendicularite-b-d-et-bd-quadrilatere-opo-q": [
+   "math.ge.configurations"
+  ],
+  "math.point-de-concours-i-et-alignements": [
+   "math.ge.configurations"
+  ],
+  "math.configurations-dans-l-espace-avec-cube-et-symetr": [
+   "math.ge.espace"
+  ],
+  "math.triangles-equilateraux-dans-un-cube-geometrie-da": [
+   "math.ge.espace"
+  ],
+  "math.centres-de-gravite-et-vecteurs-ai-gj": [
+   "math.ge.barycentre"
+  ],
+  "math.lieu-de-points-droite-passant-par-un-point-fixe": [
+   "math.ge.lieux"
+  ],
+  "math.cercles-et-c-intersections-et-configurations": [
+   "math.ge.configurations"
+  ],
+  "math.prolongement-par-continuite-en-0-de-f-x-1-ln-x": [
+   "math.fn.continuite"
+  ],
+  "math.derivabilite-en-un-point-limite-du-taux-d-accroi": [
+   "math.fn.limites",
+   "math.fn.derivabilite"
+  ],
+  "math.tableau-de-variations-et-point-d-inflexion-de-1-": [
+   "math.fn.variations",
+   "math.fn.inflexion"
+  ],
+  "math.famille-f-n-x-e-n-n-ln-x-homothetie-de-centre-o": [
+   "math.fn.famille",
+   "math.si.homothetie"
+  ],
+  "math.intersection-de-courbes-c-n-et-c-n-1-suite-x-n": [
+   "math.su.solutions",
+   "math.fn.position-courbes",
+   "math.fn.famille"
+  ],
+  "math.complexe.lieu-ellipse-affixes": [
+   "math.cx.lieux",
+   "math.co.lieu"
+  ],
+  "math.geo.similitude-directe": [
+   "math.si.elements"
+  ],
+  "math.analyse.sommes-riemann": [
+   "math.su.general",
+   "math.le.etude"
+  ],
+  "math.geo.orthocentre-cercles": [
+   "math.ge.configurations"
+  ],
+  "math.equation-du-second-degre-dans-c-parametre": [
+   "math.cx.equation-2",
+   "math.fn.famille"
+  ],
+  "math.barycentre-a-coefficients-reels-transformation-d": [
+   "math.ge.barycentre"
+  ],
+  "math.construction-geometrique-cas-3": [
+   "math.ge.configurations"
+  ],
+  "math.triangle-equilateral-caracterisation-d-une-trans": [
+   "math.ge.configurations"
+  ],
+  "math.losange-propriete-geometrique-du-centre": [
+   "math.ge.configurations"
+  ],
+  "math.iterees-d-une-similitude-programme-de-constructi": [
+   "math.si.iterees"
+  ],
+  "math.periodicite-de-s6-puissance-d-une-similitude": [
+   "math.si.iterees"
+  ],
+  "math.fonction-rationnelle-tableau-de-variations": [
+   "math.fn.variations"
+  ],
+  "math.discussion-graphique-du-nombre-de-racines-parame": [
+   "math.fn.discussion",
+   "math.fn.famille"
+  ],
+  "math.fonction-avec-exponentielle-et-asymptote-en-0-ta": [
+   "math.fn.asymptotes",
+   "math.fn.tangente"
+  ],
+  "math.tangentes-a-une-courbe-intersection-avec-l-axe-d": [
+   "math.fn.tangente",
+   "math.fn.position-courbes"
+  ],
+  "math.point-d-inflexion-equation-de-la-tangente": [
+   "math.fn.tangente",
+   "math.fn.inflexion"
+  ],
+  "math.encadrement-asymptotique-comparaison-courbe-et-t": [
+   "math.fn.asymptotes",
+   "math.fn.tangente",
+   "math.fn.inegalite"
+  ],
+  "math.suite-un-d-integrales-encadrement-et-limite": [
+   "math.su.limite",
+   "math.in.encadrement",
+   "math.in.suite-integrales"
+  ],
+  "math.integration-par-parties-limite-de-nun": [
+   "math.su.limite",
+   "math.fn.limites",
+   "math.in.ipp"
+  ],
+  "math.integrale-dependant-d-un-parametre-gn-x": [
+   "math.fn.famille",
+   "math.in.suite-integrales"
+  ],
+  "math.inegalite-ln-t-t-1-encadrement-d-integrales": [
+   "math.fn.inegalite",
+   "math.in.encadrement"
+  ],
+  "math.limites-de-gn-en-1-et-en": [
+   "math.fn.limites",
+   "math.fn.famille"
+  ],
+  "math.derivees-premiere-et-seconde-de-gn-convexite": [
+   "math.fn.inflexion",
+   "math.fn.famille"
+  ],
+  "math.tangente-horizontale-encadrement-de-l-ordonnee": [
+   "math.fn.tangente"
+  ],
+  "math.integrale-un-avec-exponentielle-majoration-minor": [
+   "math.in.encadrement",
+   "math.in.suite-integrales"
+  ],
+  "math.limite-de-un-et-de-nun": [
+   "math.su.limite"
+  ],
+  "math.suite-tn-comparaison-avec-serie-harmonique": [
+   "math.su.series"
+  ],
+  "math.limite-de-sn-somme-de-termes-integraux": [
+   "math.su.somme",
+   "math.su.limite"
+  ],
+  "math.triangles-rectangles-isoceles-construits-sur-les": [
+   "math.ge.configurations"
+  ],
+  "math.similitudes-composees-nature-de": [
+   "math.si.composition"
+  ],
+  "math.orthogonalite-de-segments-preuve-par-similitude": [
+   "math.si.configurations"
+  ],
+  "math.reconstruction-d-un-triangle-a-partir-de-p-q-r": [
+   "math.ge.configurations"
+  ],
+  "math.rapport-d-aires-similitudes-de-centre-g": [
+   "math.si.elements",
+   "math.si.configurations"
+  ],
+  "math.application-affine-sur-les-coordonnees-forme-z-5": [
+   "math.cx.transformation"
+  ],
+  "math.trois-cercles-de-meme-rayon-configuration-de-mon": [
+   "math.ge.configurations"
+  ],
+  "math.angles-orientes-de-vecteurs-relations-entre-k-a-": [
+   "math.ge.configurations"
+  ],
+  "math.cercles-circonscrits-egalite-des-rayons": [
+   "math.ge.configurations"
+  ],
+  "math.fonction-trigonometrique-exponentielle-derivee-e": [
+   "math.su.variations",
+   "math.le.derivee"
+  ],
+  "math.formule-cos-x-sin-x-linearisation-trigonometriqu": [
+   "math.cx.racines-n"
+  ],
+  "math.encadrement-et-limites-a-l-infini": [
+   "math.fn.limites"
+  ],
+  "math.derivee-seconde-concavite-et-points-de-contact": [
+   "math.fn.inflexion"
+  ],
+  "math.aire-sous-la-courbe-integrale-definie": [
+   "math.in.aire"
+  ],
+  "math.integrales-an-relation-de-recurrence-et-calcul": [
+   "math.su.recurrence",
+   "math.in.suite-integrales"
+  ],
+  "math.homothetie-rapport-et-image": [
+   "math.si.elements",
+   "math.si.homothetie"
+  ],
+  "math.parabole-foyer-directrice-et-tangente": [
+   "math.co.elements",
+   "math.co.tangente"
+  ],
+  "math.image-d-une-parabole-par-similitude": [
+   "math.si.image"
+  ],
+  "math.points-communs-et-positions-relatives-des-courbe": [
+   "math.fn.position-courbes",
+   "math.fn.famille"
+  ],
+  "math.suite-xn-monotonie-et-limite": [
+   "math.su.variations",
+   "math.su.limite"
+  ],
+  "math.aire-entre-courbes-integrale-et-limite": [
+   "math.fn.limites",
+   "math.in.aire"
+  ],
+  "math.intersections-entre-courbes-de-la-famille": [
+   "math.fn.position-courbes",
+   "math.fn.famille"
+  ],
+  "math.vecteurs-dans-l-espace-orthogonalite-de-abc": [
+   "math.ge.espace"
+  ],
+  "math.produit-scalaire-perpendicularite-plan-droite": [
+   "math.ge.configurations"
+  ],
+  "math.projection-orthogonale-coordonnees-du-projete": [
+   "math.ge.configurations"
+  ],
+  "math.volume-d-un-tetraedre-formule-par-produit-mixte": [
+   "math.ge.espace"
+  ],
+  "math.distance-d-un-point-a-un-plan": [
+   "math.ge.espace"
+  ],
+  "math.barycentre-a-coefficients-construction-de-d": [
+   "math.ge.barycentre"
+  ],
+  "math.lieu-de-points-relation-de-puissances-ma2-mb2-mc": [
+   "math.ge.barycentre"
+  ],
+  "math.produit-scalaire-ensemble-g-et-intersection": [
+   "math.ge.configurations"
+  ],
+  "math.similitude-de-centre-a-image-de-lieux-et-du-tria": [
+   "math.si.elements",
+   "math.si.configurations"
+  ],
+  "math.fonction-x-e-x-1-variations-et-asymptote": [
+   "math.fn.asymptotes",
+   "math.fn.variations"
+  ],
+  "math.image-d-une-courbe-par-transformation-g-x-1-x-ln": [
+   "math.si.image"
+  ],
+  "math.fonction-difference-h-f-g-nombre-de-solutions": [
+   "math.fn.tvi"
+  ],
+  "math.aire-d-une-region-transformee": [
+   "math.in.aire"
+  ],
+  "math.polynome-f-x-factorisation-et-racines": [
+   "math.fn.algebre"
+  ],
+  "math.lieu-imaginaire-pur-z-2-z-4i": [
+   "math.cx.lieux"
+  ],
+  "math.fonction-de-leibniz-m-lieux-de-niveau": [
+   "math.ge.barycentre"
+  ],
+  "math.point-fixe-commun-aux-courbes-cn": [
+   "math.fn.famille"
+  ],
+  "math.position-relative-des-courbes-ck": [
+   "math.fn.position-courbes",
+   "math.fn.famille"
+  ],
+  "math.lieu-des-extrema-tangente-horizontale": [
+   "math.fn.variations",
+   "math.fn.tangente"
+  ],
+  "math.somme-sn-encadrement-par-integrales": [
+   "math.su.somme",
+   "math.in.encadrement",
+   "math.in.somme-integrale"
+  ],
+  "math.convergence-de-sn-constante": [
+   "math.su.limite"
+  ],
+  "math.homotheties-concourance-de-droites-dans-un-carre": [
+   "math.si.homothetie"
+  ],
+  "math.similitude-de-centre-b-image-de-bde": [
+   "math.si.elements",
+   "math.si.image"
+  ],
+  "math.cercles-de-diametres-point-de-concours": [
+   "math.ge.configurations"
+  ],
+  "math.lieu-d-un-point-j-aire-constante": [
+   "math.ge.lieux"
+  ],
+  "math.equation-du-second-degre-module-et-argument-selo": [
+   "math.cx.module-argument"
+  ],
+  "math.lieu-des-racines-cercle": [
+   "math.cx.lieux"
+  ],
+  "math.equation-z-1-n-e-2i-racines-n-iemes": [
+   "math.cx.racines-n"
+  ],
+  "math.somme-des-distances-sn-limite-2": [
+   "math.fn.limites"
+  ],
+  "math.cocyclicite-cercles-passant-par-quatre-points": [
+   "math.ge.configurations"
+  ],
+  "math.lieu-d-images-par-similitude-cercle-circonscrit": [
+   "math.si.image"
+  ],
+  "math.similitude-milieu-m-de-mm-et-lieu-de-n": [
+   "math.si.configurations"
+  ],
+  "math.somme-geometrique-sn-x-primitive-et-formule": [
+   "math.su.arith-geo",
+   "math.su.somme",
+   "math.in.primitive"
+  ],
+  "math.developpement-limite-de-ln-1-x-reste-integral": [
+   "math.fn.limites",
+   "math.le.limites"
+  ],
+  "math.fonction-ln-1-x-x-continuite-et-derivabilite-en-": [
+   "math.fn.continuite",
+   "math.fn.derivabilite",
+   "math.le.limites"
+  ],
+  "math.fonction-g-x-x-ln-1-x-x-symetrie": [
+   "math.le.etude"
+  ],
+  "math.suites-1-1-n-n-et-1-1-n-n-1-convergence-vers-e": [
+   "math.su.limite",
+   "math.su.adjacentes"
+  ],
+  "math.suites-adjacentes-encadrement-de-e": [
+   "math.su.adjacentes"
+  ],
+  "math.parabole-definition-focus-directrice": [
+   "math.co.elements",
+   "math.co.lieu"
+  ],
+  "math.equation-cartesienne-d-une-parabole": [
+   "math.co.equation"
+  ],
+  "math.lieu-du-milieu-d-une-corde-droite-mobile": [
+   "math.ge.lieux",
+   "math.ge.configurations"
+  ],
+  "math.antideplacement-decomposition-symetrie-translati": [
+   "math.si.composition",
+   "math.si.isometries"
+  ],
+  "math.caracterisation-d-un-deplacement-ecriture-comple": [
+   "math.si.ecriture",
+   "math.si.isometries"
+  ],
+  "math.iteree-s-s-centre-barycentrique": [
+   "math.si.composition",
+   "math.si.iterees"
+  ],
+  "math.composition-de-deux-similitudes": [
+   "math.si.composition"
+  ],
+  "math.fonction-definie-par-morceaux-avec-e-x-continuit": [
+   "math.fn.continuite"
+  ],
+  "math.limite-ln-1-h-h-h2-developpement-limite": [
+   "math.fn.limites",
+   "math.le.limites"
+  ],
+  "math.fonction-auxiliaire-v-x-signe-de-la-derivee": [
+   "math.fn.variations"
+  ],
+  "math.integrale-u0-4-changement-x-tan-t": [
+   "math.in.changement-variable"
+  ],
+  "math.aire-infinie-limite-quand": [
+   "math.fn.limites",
+   "math.in.aire",
+   "math.in.impropre"
+  ],
+  "math.similitude-complexe-st-nature-et-elements": [
+   "math.si.ecriture",
+   "math.si.elements"
+  ],
+  "math.angle-droit-ommt-lieu-m": [
+   "math.ge.configurations"
+  ],
+  "math.image-d-une-droite-x-a-transformation": [
+   "math.cx.transformation"
+  ],
+  "math.cocyclicite-o-ht-a-at-mesure-d-angle": [
+   "math.ge.configurations"
+  ],
+  "math.equation-binomiale-complexe-iz-n-z-2i-n": [
+   "math.cx.racines-n"
+  ],
+  "math.identite-u-p-u-p-cos-p-4": [
+   "math.cx.racines-n"
+  ],
+  "math.formule-explicite-des-racines-tangente": [
+   "math.fn.tangente"
+  ],
+  "math.fonction-artanh-f-x-1-2-ln-1-x-1-x-parite-et-rec": [
+   "math.fn.domaine-parite",
+   "math.fn.bijection"
+  ],
+  "math.integrales-in-recurrence-et-limite": [
+   "math.fn.limites",
+   "math.in.suite-integrales"
+  ],
+  "math.decomposition-en-elements-simples-integrale-h-x": [
+   "math.in.elements-simples",
+   "math.si.composition"
+  ],
+  "math.suite-un-ln-n-n-1-2-ln-n-n-convergence-stirling": [
+   "math.su.limite",
+   "math.su.adjacentes"
+  ],
+  "math.nature-de-a-b-c-triangle-rectangle-isocele": [
+   "math.ge.configurations"
+  ],
+  "math.losange-rapport-de-diagonales-et-cercles": [
+   "math.ge.configurations"
+  ],
+  "math.lieu-de-rapport-mb-mc-2-cercle-d-apollonius": [
+   "math.ge.lieux",
+   "math.ge.configurations"
+  ],
+  "math.lieu-des-centres-de-similitudes-famille-de-cercl": [
+   "math.fn.famille",
+   "math.si.elements"
+  ],
+  "math.relation-f-x-f-1-x-0-symetrie": [
+   "math.fn.symetrie"
+  ],
+  "math.translation-verticale-des-courbes-ck": [
+   "math.fn.famille"
+  ],
+  "math.ensembles-de-points-norme-carres-de-distances-pr": [
+   "math.ge.barycentre"
+  ],
+  "math.application-f-m-m-translation-et-point-invariant": [
+   "math.cx.transformation",
+   "math.si.isometries"
+  ],
+  "math.lieu-des-centres-k-droite-ou-cercle": [
+   "math.ge.lieux",
+   "math.ge.configurations"
+  ],
+  "math.centre-de-gravite-g-lieu-quand-m-decrit-un-cercl": [
+   "math.ge.barycentre"
+  ],
+  "math.point-fixe-f-milieu-de-m-m": [
+   "math.ge.lieux",
+   "math.ge.configurations"
+  ],
+  "math.cocyclicite-a-f-t-l": [
+   "math.ge.configurations"
+  ],
+  "math.lieu-des-points-alignes-m-m-m": [
+   "math.ge.lieux",
+   "math.ge.configurations"
+  ],
+  "math.relation-vectorielle-mnm0-n-m1m0-construction-de": [
+   "math.fn.famille"
+  ],
+  "math.suite-sn-convergence-vers-1": [
+   "math.su.limite"
+  ],
+  "math.asymptotes-en-interpretation-graphique": [
+   "math.fn.asymptotes"
+  ],
+  "math.symetrie-f-x-f-x-1": [
+   "math.fn.symetrie"
+  ],
+  "math.suite-un-decroissance-et-positivite": [
+   "math.su.variations"
+  ],
+  "math.calcul-explicite-de-u2-et-u3": [
+   "math.su.terme"
+  ],
+  "math.lieu-1-2ma2-2mb2-mc2-10": [
+   "math.ge.barycentre"
+  ],
+  "math.lieu-2-ma2-mb2-5-position-relative": [
+   "math.ge.barycentre"
+  ],
+  "math.integrale-fn-x-encadrement-et-limites": [
+   "math.fn.limites",
+   "math.fn.famille",
+   "math.in.encadrement"
+  ],
+  "math.cercles-tangents-en": [
+   "math.ge.configurations"
+  ],
+  "math.alignement-m-s-m-d-propriete-sur": [
+   "math.ge.configurations"
+  ],
+  "math.lieux-de-e-f-g-transformations-de-m": [
+   "math.ge.lieux"
+  ],
+  "math.tangente-a-un-cercle-position-de-m": [
+   "math.ge.configurations"
+  ],
+  "math.suite-un-relation-un-1-un-1-2n-1": [
+   "math.su.general"
+  ],
+  "math.integrales-vn-lien-avec-un-et-ln-2": [
+   "math.in.suite-integrales"
+  ],
+  "math.lieu-des-extrema-equation-cartesienne": [
+   "math.fn.variations"
+  ],
+  "math.carre-efgh-aire-en-fonction-de-a": [
+   "math.ge.configurations"
+  ],
+  "math.similitude-de-centre-o-rapport-et-cos": [
+   "math.si.elements"
+  ],
+  "math.carre-ijkl-barycentres-et-aire": [
+   "math.ge.barycentre"
+  ],
+  "math.lieu-de-s1-m-cercle-et-cocyclicite": [
+   "math.ge.lieux",
+   "math.ge.configurations"
+  ],
+  "math.similitude-s2-centre-par-intersection": [
+   "math.si.elements"
+  ],
+  "math.direction-fixe-de-m-m": [
+   "math.ge.lieux"
+  ],
+  "math.bijection-et-fonction-reciproque-intersections": [
+   "math.fn.bijection",
+   "math.fn.position-courbes"
+  ],
+  "math.aire-entre-c-et-c-integration-par-parties": [
+   "math.in.ipp",
+   "math.in.aire"
+  ],
+  "math.famille-fn-x-xn-e-x-variations-et-points-fixes": [
+   "math.fn.variations",
+   "math.fn.famille"
+  ],
+  "math.position-relative-selon-la-parite-de-n": [
+   "math.fn.position-courbes",
+   "math.fn.famille"
+  ],
+  "math.suite-jn-lien-avec-serie-exponentielle-e": [
+   "math.su.series",
+   "math.in.suite-integrales"
+  ],
+  "math.carre-pmqn-milieux-et-perpendicularite": [
+   "math.ge.configurations"
+  ],
+  "math.similitudes-s1-et-s2-alignements-de-points": [
+   "math.si.configurations"
+  ],
+  "math.composition-s1-s2-nature-et-elements": [
+   "math.si.elements",
+   "math.si.composition"
+  ],
+  "math.suite-geometrique-zn-module-et-argument": [
+   "math.cx.module-argument",
+   "math.su.arith-geo"
+  ],
+  "math.convergence-de-vn-condition-sur": [
+   "math.su.limite"
+  ],
+  "math.symetrie-de-c0-centre-0-1-2": [
+   "math.fn.symetrie"
+  ],
+  "math.points-cocycliques-a-b-d-e": [
+   "math.ge.configurations"
+  ],
+  "math.composition-r-s-et-s-r-elements-distincts": [
+   "math.si.composition"
+  ],
+  "math.fonction-avec-ln-et-fraction-rationnelle-domaine": [
+   "math.fn.domaine-parite",
+   "math.fn.limites",
+   "math.le.limites"
+  ],
+  "math.asymptote-oblique-y-2x-3": [
+   "math.fn.asymptotes"
+  ],
+  "math.equation-f-x-0-trois-solutions-et-encadrement": [
+   "math.fn.tvi"
+  ],
+  "math.changement-de-variable-x-1-tan-t-calcul-de-b": [
+   "math.in.changement-variable"
+  ],
+  "math.fonction-e-x-x-1-inegalite-e-x-x-1": [
+   "math.fn.inegalite"
+  ],
+  "math.inegalites-sur-ln-1-x": [
+   "math.fn.inegalite"
+  ],
+  "math.suite-harmonique-sn-divergence": [
+   "math.su.limite",
+   "math.su.series"
+  ],
+  "math.polynome-p-z-racine-z0-i-et-factorisation": [
+   "math.cx.polynome"
+  ],
+  "math.solutions-z1-z2-partie-imaginaire-selon-sin": [
+   "math.cx.equation-2"
+  ],
+  "math.signe-de-f-x-via-u-1-x": [
+   "math.fn.variations"
+  ],
+  "math.integrale-in-limite-et-interpretation-d-aire": [
+   "math.fn.limites",
+   "math.in.aire",
+   "math.in.suite-integrales"
+  ],
+  "math.centre-cercles-de-diametres": [
+   "math.ge.configurations"
+  ],
+  "math.homothetie-et-composition-f-h-r": [
+   "math.si.composition",
+   "math.si.homothetie"
+  ],
+  "math.famille-de-similitudes-de-centre-o-angles-possib": [
+   "math.fn.famille",
+   "math.si.elements"
+  ],
+  "math.integrales-gn-t-tn-e-t-dt-existence-et-formules": [
+   "math.fn.famille",
+   "math.in.suite-integrales"
+  ],
+  "math.encadrement-de-g1-t-inegalites-sur-t": [
+   "math.in.encadrement"
+  ],
+  "math.limite-en-0-forme-indeterminee": [
+   "math.fn.limites"
+  ],
+  "math.suite-in-gn-1-recurrence-ipp-et-limite": [
+   "math.su.limite",
+   "math.fn.famille",
+   "math.in.ipp"
+  ],
+  "math.polynome-complexe-racine-1-i": [
+   "math.cx.polynome"
+  ],
+  "math.triangle-abc-nature-et-similitude-de-centre-a": [
+   "math.si.elements",
+   "math.si.configurations"
+  ],
+  "math.iteration-f-z-1-i-z-2-i-suite-mn": [
+   "math.si.iterees"
+  ],
+  "math.similitudes-s1-s2-composition-f-s2-s1": [
+   "math.si.composition"
+  ],
+  "math.lieu-d-alignement-m-m1-m2": [
+   "math.ge.lieux",
+   "math.ge.configurations"
+  ],
+  "math.segment-m1m2-longueur-et-direction-constantes": [
+   "math.ge.configurations"
+  ],
+  "math.decomposition-g-x-ax-b-c-x-1": [
+   "math.in.elements-simples",
+   "math.si.composition"
+  ],
+  "math.tangentes-paralleles-a-y-2x": [
+   "math.fn.tangente"
+  ],
+  "math.triangle-abc-rectangle-isocele-ordre-des-modules": [
+   "math.cx.module-argument"
+  ],
+  "math.quadrilatere-oacb-parallelogramme": [
+   "math.ge.configurations"
+  ],
+  "math.polynome-g-x-tableau-de-variations-et-bijection": [
+   "math.fn.variations",
+   "math.fn.bijection",
+   "math.fn.algebre"
+  ],
+  "math.equation-g-x-0-solution-encadree": [
+   "math.fn.tvi"
+  ],
+  "math.fonction-f-x-2xe-x-x2-2-derivee-et-signe-via-g": [
+   "math.fn.derivee",
+   "math.le.etude"
+  ],
+  "math.tableau-de-variation-de-f-trace-de-la-courbe": [
+   "math.fn.variations",
+   "math.fn.trace"
+  ],
+  "math.cercles-cocyclicite-et-alignement-m-m-t": [
+   "math.ge.configurations"
+  ],
+  "math.lieu-du-milieu-j-nature-du-quadrilatere-jk": [
+   "math.cx.geometrie"
+  ],
+  "math.decomposition-x2-x-1-aire-par-ipp": [
+   "math.in.ipp",
+   "math.in.elements-simples",
+   "math.in.aire"
+  ],
+  "math.suite-vn-relation-avec-un-et-serie-alternee-ln-2": [
+   "math.su.series"
+  ],
+  "math.comportement-f-x-x-interpretation-asymptotique": [
+   "math.fn.asymptotes"
+  ],
+  "math.tableau-de-variation-bijection-sur-intervalle-j": [
+   "math.fn.variations",
+   "math.fn.bijection"
+  ],
+  "math.calcul-d-integrale-01-f-decomposition-de-f": [
+   "math.si.composition"
+  ],
+  "math.changement-de-variable-t-e-x-1-integration-par-p": [
+   "math.in.ipp",
+   "math.in.changement-variable"
+  ],
+  "math.equation-de-plan-projection-orthogonale-f": [
+   "math.ge.espace"
+  ],
+  "math.volume-du-tetraedre-abcd": [
+   "math.ge.espace"
+  ],
+  "math.lieux-md2-et-me2-spheres-ou-quadriques": [
+   "math.ge.espace"
+  ],
+  "math.equation-e-dans-c-resolution-et-cas-0": [
+   "math.cx.equation-2"
+  ],
+  "math.solutions-doubles-et-imaginaires-pures-points-a1": [
+   "math.cx.equation-2"
+  ],
+  "math.barycentre-a-coefficients-application-f-et-expre": [
+   "math.ge.barycentre"
+  ],
+  "math.suite-un-n-n-n-limite-1-e-via-ln-et-sn": [
+   "math.su.limite",
+   "math.le.limites"
+  ],
+  "math.triangle-equilateral-milieux-de-cotes-et-symetri": [
+   "math.ge.configurations"
+  ],
+  "math.symetries-axiales-decomposition-en-symetries-gli": [
+   "math.si.composition",
+   "math.si.isometries"
+  ],
+  "math.iterees-de-similitude-somme-de-longueurs-et-limi": [
+   "math.fn.limites",
+   "math.si.iterees"
+  ],
+  "math.equation-diophantienne-lineaire-algorithme-d-euc": [
+   "math.ar.pgcd",
+   "math.ar.diophantienne"
+  ],
+  "math.equation-diophantienne-pgcd-et-bezout": [
+   "math.ar.pgcd",
+   "math.ar.diophantienne"
+  ],
+  "math.pgcd-de-deux-entiers-valeurs-possibles-dans-une-": [
+   "math.ar.pgcd"
+  ],
+  "math.nombres-premiers-entre-eux-restriction-sur-les-s": [
+   "math.ar.pgcd"
+  ],
+  "math.congruences-caracterisation-des-solutions-par-mo": [
+   "math.ar.congruences"
+  ],
+  "math.equation-polynomiale-dans-c-resolution-du-second": [
+   "math.cx.equation-2",
+   "math.cx.polynome"
+  ],
+  "math.lieu-geometrique-partie-imaginaire-pure-d-une-ex": [
+   "math.cx.lieux",
+   "math.si.ecriture"
+  ],
+  "math.conique-equation-cartesienne-et-elements-hyperbo": [
+   "math.co.equation"
+  ],
+  "math.equation-differentielle-du-premier-ordre-verific": [
+   "math.ed.premier-ordre"
+  ],
+  "math.aire-integrale-entre-courbe-et-axes": [
+   "math.in.aire"
+  ],
+  "math.suite-wn-ipp-et-limite-nulle": [
+   "math.su.limite",
+   "math.in.ipp",
+   "math.in.suite-integrales"
+  ],
+  "math.suite-de-sommes-partielles-lien-avec-integrale-e": [
+   "math.su.limite",
+   "math.le.limites",
+   "math.in.somme-integrale"
+  ],
+  "math.fonction-auxiliaire-continuite-en-0-et-limites": [
+   "math.fn.limites",
+   "math.fn.continuite",
+   "math.fn.variations"
+  ],
+  "math.fonction-integrale-derivabilite-et-sens-de-varia": [
+   "math.fn.derivabilite",
+   "math.fn.variations",
+   "math.in.fonction-integrale"
+  ],
+  "math.inegalite-d-encadrement-comparaison-d-integrande": [
+   "math.in.encadrement"
+  ],
+  "math.limite-d-integrale-encadrement-et-valeur-approch": [
+   "math.su.adjacentes",
+   "math.fn.limites",
+   "math.in.encadrement"
+  ],
+  "math.symetries-axiales-composition-et-forme-reduite": [
+   "math.si.composition",
+   "math.si.isometries"
+  ],
+  "math.composition-de-similitudes-angle-somme-et-centre": [
+   "math.si.elements",
+   "math.si.composition"
+  ],
+  "math.angle-oriente-de-vecteurs-orthogonalite": [
+   "math.ge.configurations"
+  ],
+  "math.famille-de-polynomes-tableau-de-variations": [
+   "math.fn.variations",
+   "math.fn.famille"
+  ],
+  "math.equation-polynomiale-unicite-de-racine-dans-un-i": [
+   "math.fn.tvi"
+  ],
+  "math.courbe-parametree-par-n-point-fixe-commun": [
+   "math.fn.famille"
+  ],
+  "math.courbes-positions-relatives-d-une-famille": [
+   "math.fn.position-courbes",
+   "math.fn.famille"
+  ],
+  "math.suite-de-racines-monotonie-et-convergence": [
+   "math.su.variations",
+   "math.su.limite",
+   "math.su.solutions"
+  ],
+  "math.equation-du-troisieme-degre-dans-c-modules-des-r": [
+   "math.cx.module-argument",
+   "math.cx.equation-2",
+   "math.cx.polynome"
+  ],
+  "math.puissance-de-distance-a-points-forme-reduite": [
+   "math.ge.barycentre"
+  ],
+  "math.cercle-equation-a-partir-de-forme-quadratique": [
+   "math.ge.barycentre"
+  ],
+  "math.fonction-logarithmique-rationnelle-continuite-en": [
+   "math.fn.continuite"
+  ],
+  "math.fonction-derivabilite-a-droite-en-0-et-interpret": [
+   "math.fn.derivabilite"
+  ],
+  "math.fonction-integrale-derivee-et-croissance": [
+   "math.fn.variations",
+   "math.in.fonction-integrale"
+  ],
+  "math.inegalite-d-encadrement-majoration-d-integrande": [
+   "math.in.encadrement"
+  ],
+  "math.limite-d-integrale-divergence-en": [
+   "math.su.limite",
+   "math.fn.limites",
+   "math.in.impropre"
+  ],
+  "math.similitude-expression-complexe-dans-un-repere": [
+   "math.si.ecriture"
+  ],
+  "math.famille-d-integrales-recurrence-par-ipp": [
+   "math.in.ipp",
+   "math.in.suite-integrales"
+  ],
+  "math.polynome-complexe-racines-et-triangle": [
+   "math.cx.polynome"
+  ],
+  "math.cercle-unite-parametrisation-et-image": [
+   "math.ge.configurations"
+  ],
+  "math.lieu-geometrique-hyperbole-et-elements": [
+   "math.co.lieu"
+  ],
+  "math.suite-d-integrales-integration-par-parties-et-en": [
+   "math.in.ipp",
+   "math.in.encadrement"
+  ],
+  "math.integrale-decomposition-rationnelle-avec-ex": [
+   "math.in.elements-simples",
+   "math.si.composition"
+  ],
+  "math.fonction-asymptote-horizontale-en": [
+   "math.fn.asymptotes"
+  ],
+  "math.composition-de-similitudes-homothetie": [
+   "math.si.composition",
+   "math.si.homothetie"
+  ],
+  "math.barycentre-coefficients-et-point-d-intersection": [
+   "math.ge.barycentre"
+  ],
+  "math.cube-reflexions-par-plans-de-faces": [
+   "math.si.isometries",
+   "math.ge.espace"
+  ],
+  "math.composition-de-symetries-demi-tour-et-translatio": [
+   "math.si.composition",
+   "math.si.isometries"
+  ],
+  "math.probabilites-loi-a-trois-valeurs-et-systeme-line": [
+   "math.pr.variable"
+  ],
+  "math.esperance-et-variance-variable-aleatoire-discret": [
+   "math.pr.variable"
+  ],
+  "math.equation-complexe-lieu-affine-des-solutions": [
+   "math.cx.equation-2"
+  ],
+  "math.points-a-coordonnees-entieres-sur-un-lieu": [
+   "math.ar.diophantienne"
+  ],
+  "math.triangle-rectangle-propriete-apres-transformatio": [
+   "math.ge.configurations"
+  ],
+  "math.fonction-auxiliaire-variations-et-encadrement-de": [
+   "math.fn.variations"
+  ],
+  "math.famille-de-fonctions-asymptotes-communes-et-homo": [
+   "math.fn.asymptotes",
+   "math.fn.famille",
+   "math.si.homothetie"
+  ],
+  "math.homothetie-image-d-une-courbe-par-rapport-a-un-p": [
+   "math.si.image",
+   "math.si.homothetie"
+  ],
+  "math.symetrie-glissante-forme-reduite": [
+   "math.si.isometries"
+  ],
+  "math.triangle-variable-equilateralite-et-lieu": [
+   "math.ge.configurations"
+  ],
+  "math.optimisation-rapport-om-ob-et-aire-minimale": [
+   "math.fn.variations"
+  ],
+  "math.fonction-rationnelle-exponentielle-asymptotes": [
+   "math.fn.asymptotes"
+  ],
+  "math.aire-encadrement-entre-integrale-et-valeur": [
+   "math.in.aire",
+   "math.in.encadrement"
+  ],
+  "math.somme-de-suites-d-integrales-convergence-vers-ai": [
+   "math.su.somme",
+   "math.su.limite",
+   "math.in.aire"
+  ],
+  "math.application-affine-point-invariant-et-lieu": [
+   "math.cx.transformation"
+  ],
+  "math.puissance-de-distances-nature-de-courbes": [
+   "math.ge.barycentre"
+  ],
+  "math.points-alignes-propriete-de-symetrie": [
+   "math.ge.configurations"
+  ],
+  "math.fonction-logarithmique-asymptotes-et-position-re": [
+   "math.fn.asymptotes",
+   "math.fn.position-courbes"
+  ],
+  "math.equation-f-x-0-unicite-de-solution": [
+   "math.fn.tvi"
+  ],
+  "math.aire-integrale-et-changement-de-variable": [
+   "math.in.changement-variable",
+   "math.in.aire"
+  ],
+  "math.integration-par-parties-calcul-d-aires": [
+   "math.in.ipp",
+   "math.in.aire"
+  ],
+  "math.forme-lineaire-entiere-evaluation-en-puissances": [
+   "math.ar.divisibilite"
+  ],
+  "math.congruences-reste-d-une-suite-par-7": [
+   "math.ar.congruences"
+  ],
+  "math.divisibilite-preuve-par-congruence": [
+   "math.ar.divisibilite",
+   "math.ar.congruences"
+  ],
+  "math.transformation-image-d-un-cercle-par-similitude": [
+   "math.si.image"
+  ],
+  "math.aire-integrale-et-domaine-plan": [
+   "math.in.aire"
+  ],
+  "math.serie-geometrique-finie-expression-et-somme-alte": [
+   "math.su.arith-geo",
+   "math.su.series"
+  ],
+  "math.divisibilite-consequence-sur-les-solutions": [
+   "math.ar.divisibilite"
+  ],
+  "math.fraction-rationnelle-condition-d-entier": [
+   "math.ar.divisibilite"
+  ],
+  "math.congruence-fraction-rationnelle-entiere-pour-m-e": [
+   "math.ar.congruences"
+  ],
+  "math.lieu-partie-imaginaire-pure-conique": [
+   "math.cx.lieux",
+   "math.co.lieu"
+  ],
+  "math.famille-de-courbes-homothetie-et-rapport": [
+   "math.fn.famille",
+   "math.si.homothetie"
+  ],
+  "math.fonction-point-d-inflexion": [
+   "math.fn.inflexion"
+  ],
+  "math.serie-alternee-developpement-limite-de-ln-1-x": [
+   "math.su.series",
+   "math.fn.limites",
+   "math.le.limites"
+  ],
+  "math.encadrement-d-integrale-majoration-du-reste": [
+   "math.in.encadrement"
+  ],
+  "math.barycentre-coefficients-et-cercle": [
+   "math.ge.barycentre"
+  ],
+  "math.triangle-nature-et-barycentre": [
+   "math.ge.barycentre"
+  ],
+  "math.cercle-equation-ma2-mb2-mc2-k": [
+   "math.ge.barycentre"
+  ],
+  "math.suite-fn-majoration-et-integrale": [
+   "math.fn.famille",
+   "math.in.encadrement"
+  ],
+  "math.nombre-de-solutions-de-f-x-2": [
+   "math.fn.tvi"
+  ],
+  "math.construction-courbe-et-reciproque": [
+   "math.fn.bijection",
+   "math.fn.trace"
+  ],
+  "math.parallelogramme-propriete-d-alignement": [
+   "math.ge.configurations"
+  ],
+  "math.rectangle-propriete-sur-cercle-circonscrit": [
+   "math.ge.configurations"
+  ],
+  "math.famille-de-fonctions-point-fixe": [
+   "math.fn.famille"
+  ],
+  "math.inegalite-encadrement-d-integrale-par-terme": [
+   "math.in.encadrement"
+  ],
+  "math.congruence-inverse-modulo-un-premier": [
+   "math.ar.congruences"
+  ],
+  "math.anneau-z-nz-carre-et-inverses-modulo-premier": [
+   "math.ar.congruences"
+  ],
+  "math.equation-polynomiale-dans-c-racine-reelle": [
+   "math.cx.equation-2",
+   "math.cx.polynome"
+  ],
+  "math.transformation-affine-expression-complexe": [
+   "math.cx.transformation",
+   "math.si.ecriture"
+  ],
+  "math.somme-de-modules-au-carre-forme-reduite-et-cercl": [
+   "math.cx.module-argument",
+   "math.ge.barycentre"
+  ],
+  "math.derivee-theoreme-fondamental-et-changement-de-bo": [
+   "math.in.fonction-integrale"
+  ],
+  "math.congruence-resolution-modulo-compose": [
+   "math.ar.congruences"
+  ],
+  "math.restes-quadratiques-par-module-premier": [
+   "math.ar.congruences"
+  ],
+  "math.rectangle-isocele-vecteurs-et-orthogonalite": [
+   "math.ge.configurations"
+  ],
+  "math.equation-differentielle-lineaire-solutions-gener": [
+   "math.ed.general"
+  ],
+  "math.fonction-reciproque-limite-et-intersection-de-co": [
+   "math.fn.limites",
+   "math.fn.bijection",
+   "math.fn.position-courbes"
+  ],
+  "math.fonction-limites-et-derivees-successives": [
+   "math.fn.limites"
+  ],
+  "math.suite-un-lien-avec-harmonique-et-factorielle": [
+   "math.su.series"
+  ],
+  "math.encadrement-serie-harmonique-et-1-k2": [
+   "math.su.series"
+  ],
+  "math.barycentre-formes-quadratiques-et-cercles": [
+   "math.ge.barycentre"
+  ],
+  "math.similitude-iterees-et-periodicite": [
+   "math.si.iterees"
+  ],
+  "math.homothetie-puissance-d-une-similitude": [
+   "math.si.iterees",
+   "math.si.homothetie"
+  ],
+  "math.asymptote-oblique-encadrement-et-bijection": [
+   "math.fn.asymptotes",
+   "math.fn.bijection"
+  ],
+  "math.famille-fn-racine-et-convergence-de-n": [
+   "math.su.limite",
+   "math.su.solutions",
+   "math.fn.famille"
+  ],
+  "math.hyperbole-foyers-centre-excentricite": [
+   "math.co.elements"
+  ],
+  "math.droite-fixe-alignement-m-m": [
+   "math.ge.lieux",
+   "math.ge.configurations"
+  ],
+  "math.fonction-x-2ln-1-ex-asymptotes": [
+   "math.fn.asymptotes"
+  ],
+  "math.relation-derivee2-recurrence-et-somme-vn": [
+   "math.le.derivee"
+  ],
+  "math.systeme-de-congruences-theoreme-chinois": [
+   "math.ar.systeme"
+  ],
+  "math.numeration-base-et-conversion-decimale": [
+   "math.ar.numeration"
+  ],
+  "math.congruence-systeme-x-3-5-et-y-4-7": [
+   "math.ar.congruences"
+  ],
+  "math.barycentre-cercle-et-hyperbole": [
+   "math.ge.barycentre"
+  ],
+  "math.iterees-rectangle-et-nature-du-triangle": [
+   "math.cx.geometrie",
+   "math.si.iterees"
+  ],
+  "math.aire-changement-de-variable-et-elements-simples": [
+   "math.in.changement-variable",
+   "math.in.elements-simples",
+   "math.in.aire"
+  ],
+  "math.integrale-ipp-et-encadrement": [
+   "math.in.ipp",
+   "math.in.encadrement"
+  ],
+  "math.triangle-rectangle-isocele-symetrie-glissante": [
+   "math.si.isometries"
+  ],
+  "math.systeme-de-congruences-classe-modulo-195": [
+   "math.ar.systeme"
+  ],
+  "math.numeration-ecriture-en-base-n": [
+   "math.ar.numeration"
+  ],
+  "math.congruence-plus-petit-entier-2000-dans-une-class": [
+   "math.su.seuil",
+   "math.ar.congruences"
+  ],
+  "math.cercle-formes-quadratiques-ma2": [
+   "math.ge.barycentre"
+  ],
+  "math.cercle-intersection-de-deux-formes-quadratiques": [
+   "math.ge.barycentre"
+  ],
+  "math.triangle-isocele-produits-scalaires-et-distances": [
+   "math.ge.configurations"
+  ],
+  "math.cercle-points-cocycliques-et-angles": [
+   "math.ge.configurations"
+  ],
+  "math.angle-relations-dans-configuration-isocele": [
+   "math.ge.configurations"
+  ],
+  "math.somme-telescopique-limite-1-2": [
+   "math.su.somme",
+   "math.fn.limites"
+  ],
+  "math.encadrement-serie-et-integrale-1-x": [
+   "math.su.series",
+   "math.in.encadrement"
+  ],
+  "math.courbe-reciproque-trace-de-c": [
+   "math.fn.bijection",
+   "math.fn.trace"
+  ],
+  "math.congruences-puissances-modulo-11": [
+   "math.ar.congruences"
+  ],
+  "math.numeration-multiple-de-101-et-de-20": [
+   "math.ar.divisibilite",
+   "math.ar.numeration"
+  ],
+  "math.matrice-2-2-inverse-et-determinant": [
+   "math.ge.matrices"
+  ],
+  "math.divisibilite-2021-n-par-11": [
+   "math.ar.divisibilite"
+  ],
+  "math.triangle-equilateral-construction-geometrique": [
+   "math.ge.configurations"
+  ],
+  "math.equation-f-x-x-encadrement-de": [
+   "math.fn.tvi"
+  ],
+  "math.courbe-position-relative-avec-y-x": [
+   "math.fn.position-courbes"
+  ],
+  "math.limite-suite-decroissante-positive": [
+   "math.su.variations"
+  ],
+  "math.domaine-de-definition-et-solutions-de-f-x-0": [
+   "math.fn.domaine-parite",
+   "math.fn.tvi"
+  ],
+  "math.asymptotes-verticales-et-horizontales": [
+   "math.fn.asymptotes"
+  ],
+  "math.parite-d-une-fonction": [
+   "math.fn.domaine-parite"
+  ],
+  "math.resolution-d-equation-polynomiale-dans-c": [
+   "math.cx.equation-2",
+   "math.cx.polynome"
+  ],
+  "math.lieu-geometrique-z-a-z-b": [
+   "math.cx.module-argument",
+   "math.cx.lieux"
+  ],
+  "math.somme-des-termes-d-une-suite-geometrique": [
+   "math.su.arith-geo",
+   "math.su.somme"
+  ],
+  "math.suite-non-arithmetique-non-geometrique-convergen": [
+   "math.su.arith-geo",
+   "math.su.limite"
+  ],
+  "math.telescopage-un-vn-1-vn": [
+   "math.su.somme"
+  ],
+  "math.somme-s-n-de-logarithmes-et-factorielle": [
+   "math.su.somme",
+   "math.le.proprietes"
+  ],
+  "math.encadrement-de-solution-de-g-x-0": [
+   "math.fn.tvi"
+  ],
+  "math.primitive-et-aire-sous-la-courbe": [
+   "math.in.primitive",
+   "math.in.aire"
+  ],
+  "math.suite-arithmetique-terme-general": [
+   "math.su.terme",
+   "math.su.arith-geo"
+  ],
+  "math.suite-un-10n-n-croissance": [
+   "math.su.variations"
+  ],
+  "math.suite-majoree-par-comparaison": [
+   "math.su.variations"
+  ],
+  "math.formes-algebrique-et-trigonometrique": [
+   "math.cx.module-argument"
+  ],
+  "math.triangle-oab-et-parallelogramme-oacb": [
+   "math.ge.configurations"
+  ],
+  "math.position-courbe-reciproque-et-tangente": [
+   "math.fn.tangente",
+   "math.fn.bijection"
+  ],
+  "math.symetrie-par-rapport-a-0-1-2": [
+   "math.fn.symetrie"
+  ],
+  "math.primitive-et-suite-d-aires-un": [
+   "math.in.primitive",
+   "math.in.aire",
+   "math.in.suite-integrales"
+  ],
+  "math.limite-de-p-n-quand-n": [
+   "math.su.limite"
+  ],
+  "math.probabilites-d-evenements-a-b-c-d": [
+   "math.pr.evenements"
+  ],
+  "math.probabilite-conditionnelle": [
+   "math.pr.conditionnelle"
+  ],
+  "math.factorisation-et-resolution-de-p-z-0": [
+   "math.cx.polynome"
+  ],
+  "math.transformation-f-z-z-4-z-4-4i": [
+   "math.cx.transformation"
+  ],
+  "math.lieux-f-z-1-et-f-z-imaginaire-pur": [
+   "math.cx.lieux"
+  ],
+  "math.continuite-et-derivabilite-a-droite-en-0": [
+   "math.fn.continuite",
+   "math.fn.derivabilite"
+  ],
+  "math.primitive-via-g-x": [
+   "math.in.primitive"
+  ],
+  "math.limites-et-asymptote-horizontale": [
+   "math.fn.limites",
+   "math.fn.asymptotes"
+  ],
+  "math.derivee-seconde-et-point-d-inflexion": [
+   "math.fn.inflexion"
+  ],
+  "math.intersection-courbe-axes-et-tangente-parallele": [
+   "math.fn.tangente",
+   "math.fn.position-courbes"
+  ],
+  "math.discussion-graphique-f-x-g-x": [
+   "math.fn.discussion"
+  ],
+  "math.derivee-et-variations-selon-la-parite-de-n": [
+   "math.fn.variations",
+   "math.fn.famille"
+  ],
+  "math.probabilites-d-evenements-avec-intersection": [
+   "math.pr.evenements"
+  ],
+  "math.probabilite-de-l-union-et-evenement-complementai": [
+   "math.pr.evenements"
+  ],
+  "math.formule-des-probabilites-totales": [
+   "math.pr.conditionnelle"
+  ],
+  "math.factorisation-de-p-z-z3-10z2-33z-34": [
+   "math.fn.algebre"
+  ],
+  "math.transformation-complexe-et-lieux-geometriques": [
+   "math.cx.transformation"
+  ],
+  "math.derivee-et-extremum-en-e": [
+   "math.fn.variations"
+  ],
+  "math.tangente-et-encadrement-du-zero": [
+   "math.fn.tangente",
+   "math.fn.tvi"
+  ],
+  "math.asymptotes-de-x-2-1-ex": [
+   "math.fn.asymptotes"
+  ],
+  "math.aires-et-integrales-entre-0-et-2": [
+   "math.in.aire"
+  ],
+  "math.probabilite-de-l-intersection-m-r": [
+   "math.pr.evenements"
+  ],
+  "math.probabilite-totale-p-r": [
+   "math.pr.conditionnelle"
+  ],
+  "math.transformation-f-z-et-lieux-f-z-1": [
+   "math.cx.lieux",
+   "math.cx.transformation"
+  ],
+  "math.signe-de-g-x-etude-des-variations": [
+   "math.fn.variations"
+  ],
+  "math.lien-f-x-g-x-e-x-tableau-de-variation-de-f": [
+   "math.fn.variations"
+  ],
+  "math.tangente-parallele-a-l-asymptote": [
+   "math.fn.asymptotes",
+   "math.fn.tangente"
+  ],
+  "math.aire-entre-asymptote-courbe-et-droites-verticale": [
+   "math.fn.asymptotes",
+   "math.in.aire"
+  ],
+  "math.discussion-graphique-selon-le-parametre-m": [
+   "math.fn.discussion",
+   "math.fn.famille"
+  ],
+  "math.aire-sous-la-courbe-entre-x-1-et-x": [
+   "math.in.aire"
+  ],
+  "math.nature-d-une-suite-geometrique-de-raison-e-4": [
+   "math.su.arith-geo"
+  ],
+  "math.suite-arithmetique-raison-et-terme-initial": [
+   "math.su.arith-geo"
+  ],
+  "math.suite-croissante-et-majoree-convergence": [
+   "math.su.variations",
+   "math.su.limite"
+  ],
+  "math.theoreme-des-gendarmes-limite-de-w-n": [
+   "math.su.limite"
+  ],
+  "math.resolution-d-equation-du-3e-degre-dans-c": [
+   "math.cx.equation-2",
+   "math.cx.polynome"
+  ],
+  "math.nature-d-un-triangle-rapport-de-modules": [
+   "math.cx.module-argument",
+   "math.cx.geometrie"
+  ],
+  "math.lieu-z-a-z-b-1-cercle-de-diametre-ab": [
+   "math.cx.module-argument",
+   "math.cx.lieux"
+  ],
+  "math.milieu-de-segment-nature-du-triangle-ibc": [
+   "math.cx.geometrie"
+  ],
+  "math.derivee-premiere-et-seconde-signe-de-f": [
+   "math.fn.variations"
+  ],
+  "math.intersections-courbe-axes-de-coordonnees": [
+   "math.fn.position-courbes"
+  ],
+  "math.aire-du-domaine-limite-par-la-courbe-et-les-axes": [
+   "math.fn.limites",
+   "math.in.aire"
+  ],
+  "math.tangente-au-point-d-abscisse-e": [
+   "math.fn.tangente"
+  ],
+  "math.equation-f-x-0-deux-solutions-et-relation-e-e": [
+   "math.fn.tvi"
+  ],
+  "math.terme-general-d-une-suite-derivee-de-u-n-2-n-2n": [
+   "math.su.terme"
+  ],
+  "math.nature-et-convergence-de-suites-numeriques": [
+   "math.su.limite"
+  ],
+  "math.suite-x-n-1-u-n-nature": [
+   "math.su.solutions"
+  ],
+  "math.produit-de-factorielles-determination-de-n": [
+   "math.ar.divisibilite"
+  ],
+  "math.nature-du-triangle-et-du-quadrilatere-oabc": [
+   "math.cx.geometrie"
+  ],
+  "math.application-f-z-module-et-argument": [
+   "math.cx.module-argument",
+   "math.cx.transformation"
+  ],
+  "math.position-relative-courbe-asymptote": [
+   "math.fn.asymptotes",
+   "math.fn.position-courbes"
+  ],
+  "math.integrales-e-x-dx-et-xe-x-dx-par-parties": [
+   "math.in.ipp",
+   "math.in.suite-integrales"
+  ],
+  "math.decomposition-de-f-x-asymptote-horizontale-y-2": [
+   "math.fn.asymptotes",
+   "math.in.elements-simples",
+   "math.si.composition"
+  ],
+  "math.f-x-u-x-x2": [
+   "math.fn.derivee"
+  ],
+  "math.probabilite-d-un-evenement-lecture-d-un-tableau": [
+   "math.fn.lecture",
+   "math.pr.evenements"
+  ],
+  "math.loi-uniforme-densite-sur-un-intervalle": [
+   "math.pr.continue"
+  ],
+  "math.probabilite-p-x-a-en-loi-uniforme": [
+   "math.pr.evenements",
+   "math.pr.continue"
+  ],
+  "math.racines-carrees-d-un-nombre-complexe": [
+   "math.cx.equation-2"
+  ],
+  "math.lieu-z-a-z-b-1": [
+   "math.cx.module-argument",
+   "math.cx.lieux"
+  ],
+  "math.suite-geometrique-des-modules-z-c-n": [
+   "math.cx.module-argument"
+  ],
+  "math.variations-de-f-f-positive": [
+   "math.fn.variations"
+  ],
+  "math.discussion-graphique-nombre-de-solutions-selon-m": [
+   "math.fn.discussion"
+  ],
+  "math.derivee-de-g-1-en-un-point-donne": [
+   "math.fn.bijection"
+  ],
+  "math.suite-definie-par-recurrence-u-n-1-1-2u-n-n-2": [
+   "math.su.recurrence",
+   "math.su.fonction"
+  ],
+  "math.suite-auxiliaire-v-n-u-n-2n-nature-geometrique": [
+   "math.su.arith-geo"
+  ],
+  "math.expression-i-n-e-k-0-n-1-k": [
+   "math.su.somme",
+   "math.in.suite-integrales"
+  ],
+  "math.interpretation-geometrique-du-quotient-z-b-z-a": [
+   "math.cx.geometrie"
+  ],
+  "math.resolution-f-z-i-interpretation": [
+   "math.cx.transformation"
+  ],
+  "math.tableau-de-variation-deux-racines-encadrees": [
+   "math.fn.variations"
+  ],
+  "math.relation-f-1": [
+   "math.fn.tvi"
+  ],
+  "math.signe-de-g-et-lien-avec-f-x-g-x-x3": [
+   "math.fn.variations"
+  ],
+  "math.valeur-f-en-fonction-de": [
+   "math.fn.etude"
+  ],
+  "math.nature-de-u-n-3-n-n-1": [
+   "math.su.arith-geo"
+  ],
+  "math.suite-des-differences-v-n-u-n-1-u-n": [
+   "math.su.variations"
+  ],
+  "math.inegalite-v-n-2019-plus-petit-entier-n": [
+   "math.su.seuil"
+  ],
+  "math.racines-carrees-dans-c-et-equation-du-2e-degre": [
+   "math.cx.equation-2"
+  ],
+  "math.parallelogramme-abdc": [
+   "math.ge.configurations"
+  ],
+  "math.solution-particuliere-avec-conditions-initiales": [
+   "math.ed.second-membre",
+   "math.ed.conditions"
+  ],
+  "math.asymptote-oblique-et-position-relative": [
+   "math.fn.asymptotes",
+   "math.fn.position-courbes"
+  ],
+  "math.ensemble-de-definition-et-parite": [
+   "math.fn.domaine-parite"
+  ],
+  "math.nombre-de-racines-et-d-asymptotes": [
+   "math.fn.asymptotes"
+  ],
+  "math.tangentes-horizontales": [
+   "math.fn.tangente"
+  ],
+  "math.parallelogramme-et-nature-du-triangle-acd": [
+   "math.cx.geometrie"
+  ],
+  "math.bijection-de-g-sur-0": [
+   "math.fn.bijection"
+  ],
+  "math.tangente-en-x-0": [
+   "math.fn.tangente"
+  ],
+  "math.reciproque-u-n-limite-de-u-n": [
+   "math.su.limite",
+   "math.fn.bijection"
+  ],
+  "math.terme-general-y-n-n-ln-3": [
+   "math.su.terme"
+  ],
+  "math.lieux-f-z-1-et-f-z-1-2": [
+   "math.cx.lieux"
+  ],
+  "math.forme-exponentielle-de-z-0": [
+   "math.cx.module-argument"
+  ],
+  "math.plus-petit-n-tel-que-z-n-2020": [
+   "math.cx.module-argument",
+   "math.su.seuil"
+  ],
+  "math.suite-recurrente-lineaire-d-ordre-2": [
+   "math.su.fonction"
+  ],
+  "math.suite-auxiliaire-v-n-u-n-1-u-n-3": [
+   "math.su.arith-geo",
+   "math.su.variations"
+  ],
+  "math.nature-geometrique-de-v-n": [
+   "math.su.arith-geo"
+  ],
+  "math.convergence-de-v-n": [
+   "math.su.limite"
+  ],
+  "math.lieu-f-z-1-et-arg-f-z-2": [
+   "math.cx.module-argument",
+   "math.cx.lieux"
+  ],
+  "math.aire-s-via-primitive-h-x-x-3-e-x": [
+   "math.in.primitive",
+   "math.in.aire"
+  ],
+  "math.loi-binomiale-b-n-0-05": [
+   "math.pr.binomiale"
+  ],
+  "math.probabilite-p-x-2-et-p-x-1": [
+   "math.pr.evenements"
+  ],
+  "math.inegalite-p-n-0-99-nombre-minimal-n": [
+   "math.su.seuil"
+  ],
+  "math.resolution-de-p-z-0-et-ordre-des-modules": [
+   "math.cx.module-argument",
+   "math.cx.polynome"
+  ],
+  "math.equation-reduite-x-1-2-y-1-2-3-1": [
+   "math.co.equation"
+  ],
+  "math.directrices-et-asymptotes-de-l-hyperbole": [
+   "math.fn.asymptotes",
+   "math.co.elements"
+  ],
+  "math.suite-iteree-s-n-m-periode-3": [
+   "math.si.iterees"
+  ],
+  "math.bijection-et-tableau-de-f-1": [
+   "math.fn.bijection"
+  ],
+  "math.points-d-inflexion": [
+   "math.fn.inflexion"
+  ],
+  "math.primitive-f-x-ax2-bx-c-e-x": [
+   "math.in.primitive"
+  ],
+  "math.suite-u-n-0-n-f-x-dx-croissante": [
+   "math.su.variations",
+   "math.in.suite-integrales"
+  ],
+  "math.serie-geometrique-1-t-k-t-formule-fermee": [
+   "math.su.arith-geo",
+   "math.su.series"
+  ],
+  "math.homothetie-definie-par-images-de-deux-points": [
+   "math.si.par-points",
+   "math.si.homothetie"
+  ],
+  "math.iteree-s-2023-homothetie": [
+   "math.si.iterees",
+   "math.si.homothetie"
+  ],
+  "math.resolution-polynome-parametrique-p-z": [
+   "math.cx.polynome"
+  ],
+  "math.lieu-de-m-1-quand-m-parcourt-un-cercle": [
+   "math.ge.lieux",
+   "math.ge.configurations"
+  ],
+  "math.tangente-a-une-parabole-en-un-point": [
+   "math.co.tangente"
+  ],
+  "math.aire-du-domaine-entre-c-et-c": [
+   "math.in.aire"
+  ],
+  "math.similitude-s-et-composition-s-s": [
+   "math.si.composition"
+  ],
+  "math.centre-comme-barycentre-de-b-et-i": [
+   "math.ge.barycentre"
+  ],
+  "math.changement-de-variable-z-i-z-i": [
+   "math.cx.transformation"
+  ],
+  "math.suite-m-n-1-s-m-n-alignement-periodique": [
+   "math.si.iterees"
+  ],
+  "math.axe-focal-et-troisieme-sommet-d": [
+   "math.co.elements"
+  ],
+  "math.encadrement-de-l-aire-entre-x-1-2-et-x-1": [
+   "math.in.aire"
+  ],
+  "math.representation-parametrique-d-une-droite": [
+   "math.ge.espace"
+  ],
+  "math.intersection-plan-plan-equation-2x-5y-24": [
+   "math.ge.espace"
+  ],
+  "math.solutions-entieres-points-a-coordonnees-naturell": [
+   "math.ar.diophantienne"
+  ],
+  "math.composition-f-r-t-kj-nature-et-caracteristiques": [
+   "math.si.elements",
+   "math.si.composition"
+  ],
+  "math.equation-du-2e-degre-parametrique-en-cos2": [
+   "math.fn.algebre"
+  ],
+  "math.lieu-k-equation-du-2e-degre-en-x-y": [
+   "math.co.equation"
+  ],
+  "math.hyperbole-passant-par-trois-points-systeme-a-b-c": [
+   "math.co.equation"
+  ],
+  "math.bijection-de-f-et-intervalle-image-j": [
+   "math.fn.bijection"
+  ],
+  "math.resolution-de-p-z-0-racine-reelle-z0": [
+   "math.cx.polynome"
+  ],
+  "math.triangle-equilateral-am1m2-valeur-de": [
+   "math.ge.configurations"
+  ],
+  "math.suite-a-n-des-solutions-de-g-x-1-n": [
+   "math.su.solutions"
+  ],
+  "math.etude-du-signe-d-une-fonction-derivee": [
+   "math.fn.variations"
+  ],
+  "math.etude-des-limites-d-une-fonction-forme-indetermi": [
+   "math.fn.limites"
+  ],
+  "math.demonstration-d-une-inegalite-utilisation-de-pro": [
+   "math.fn.inegalite"
+  ],
+  "math.calcul-de-derivees-regle-de-la-chaine-et-de-la-s": [
+   "math.su.somme"
+  ],
+  "math.recherche-de-l-allure-d-une-courbe-etude-de-la-t": [
+   "math.fn.tangente",
+   "math.fn.trace"
+  ],
+  "math.analyser-les-variations-d-une-fonction-methode-d": [
+   "math.fn.variations"
+  ],
+  "math.identifier-les-points-communs-entre-plusieurs-co": [
+   "math.fn.position-courbes"
+  ],
+  "math.determiner-la-position-relative-de-deux-courbes-": [
+   "math.fn.position-courbes",
+   "math.fn.inegalite"
+  ],
+  "math.reconnaitre-une-courbe-a-partir-de-son-equation-": [
+   "math.fn.lecture"
+  ],
+  "math.montrer-l-appartenance-d-un-point-a-une-courbe-m": [
+   "math.fn.position-courbes"
+  ],
+  "math.etudier-la-convergence-d-une-suite-definie-par-u": [
+   "math.su.limite",
+   "math.in.suite-integrales"
+  ],
+  "math.recherche-de-points-fixes-equations": [
+   "math.fn.famille"
+  ],
+  "math.comparaison-de-fonctions-inegalites": [
+   "math.fn.inegalite"
+  ],
+  "math.etude-de-la-position-relative-de-courbes-geometr": [
+   "math.fn.position-courbes"
+  ],
+  "math.recherche-de-tangentes-horizontales-calcul-diffe": [
+   "math.fn.tangente"
+  ],
+  "math.encadrement-de-sommes-inegalites-et-integrales": [
+   "math.in.encadrement",
+   "math.in.somme-integrale"
+  ],
+  "math.determiner-les-derivees-d-une-fonction-regles-de": [
+   "math.fn.derivee"
+  ],
+  "math.etablir-un-tableau-de-variation-d-une-fonction-a": [
+   "math.fn.variations"
+  ],
+  "math.resoudre-une-equation-fonctionnelle-utilisation-": [
+   "math.fn.tvi"
+  ],
+  "math.interpreter-graphiquement-une-equation-reconnais": [
+   "math.fn.discussion"
+  ],
+  "math.determiner-l-equation-d-une-courbe-utilisation-d": [
+   "math.fn.lecture"
+  ],
+  "math.reconnaitre-une-symetrie-dans-une-courbe-analyse": [
+   "math.fn.symetrie"
+  ],
+  "math.decrire-une-transformation-geometrique-utilisati": [
+   "math.si.general"
+  ],
+  "math.calculer-la-limite-d-une-fonction-a-droite-et-a-": [
+   "math.fn.limites"
+  ],
+  "math.representer-graphiquement-une-fonction": [
+   "math.fn.trace"
+  ],
+  "math.determiner-les-points-communs-entre-plusieurs-co": [
+   "math.fn.position-courbes"
+  ],
+  "math.trouver-l-equation-d-une-tangente-a-une-courbe": [
+   "math.fn.tangente"
+  ],
+  "math.construire-une-courbe-a-partir-de-plusieurs-autr": [
+   "math.fn.trace"
+  ],
+  "math.determiner-le-domaine-de-definition-d-une-foncti": [
+   "math.fn.domaine-parite"
+  ],
+  "math.evaluation-d-une-integrale-definie-application-d": [
+   "math.in.calcul"
+  ],
+  "math.etude-de-la-convergence-d-une-fonction-utilisati": [
+   "math.su.limite",
+   "math.fn.limites"
+  ],
+  "math.analyse-de-l-inegalite-utilisation-des-propriete": [
+   "math.fn.inegalite",
+   "math.le.proprietes"
+  ],
+  "math.representation-graphique-d-une-fonction": [
+   "math.fn.trace"
+  ],
+  "math.etude-de-la-continuite-d-une-fonction-utilisatio": [
+   "math.fn.continuite",
+   "math.in.fonction-integrale"
+  ],
+  "math.determiner-les-limites-d-une-fonction-en-un-poin": [
+   "math.fn.limites"
+  ],
+  "math.etudier-les-limites-d-une-fonction": [
+   "math.fn.limites"
+  ],
+  "math.trouver-l-equation-cartesienne-d-un-lieu-geometr": [
+   "math.ge.lieux"
+  ],
+  "math.resoudre-une-equation-transcendante": [
+   "math.fn.tvi"
+  ],
+  "math.deriver-une-fonction-composee-avec-une-fonction-": [
+   "math.le.derivee"
+  ],
+  "math.etudier-la-croissance-d-une-fonction-avec-une-de": [
+   "math.fn.variations"
+  ],
+  "math.decomposer-une-fonction-rationnelle-en-parties-p": [
+   "math.in.elements-simples",
+   "math.si.composition"
+  ],
+  "math.resolution-d-une-equation-par-etude-de-la-foncti": [
+   "math.fn.tvi"
+  ],
+  "math.determination-du-signe-d-une-fonction-en-fonctio": [
+   "math.fn.variations"
+  ],
+  "math.recherche-des-zeros-d-une-fonction-par-etude-de-": [
+   "math.fn.variations",
+   "math.fn.tvi"
+  ],
+  "math.calcul-d-une-integrale-par-application-de-la-pro": [
+   "math.in.calcul"
+  ],
+  "math.recherche-d-une-primitive-d-une-fonction-sur-un-": [
+   "math.in.primitive"
+  ],
+  "math.recherche-des-points-d-intersection-de-deux-cour": [
+   "math.fn.position-courbes"
+  ],
+  "math.calcul-d-une-aire-entre-une-courbe-et-les-axes-m": [
+   "math.in.aire"
+  ],
+  "math.determiner-les-intervalles-de-croissance-et-de-d": [
+   "math.fn.variations"
+  ],
+  "math.calculer-l-aire-sous-une-courbe-en-utilisant-des": [
+   "math.in.aire"
+  ],
+  "math.calculer-une-integrale-impropre-methode-de-conve": [
+   "math.in.impropre"
+  ],
+  "math.determiner-la-limite-d-une-suite-definie-par-int": [
+   "math.su.limite",
+   "math.in.encadrement",
+   "math.in.suite-integrales"
+  ],
+  "math.integration-par-parties-d-une-fonction": [
+   "math.in.ipp"
+  ],
+  "math.calculer-une-integrale-definie": [
+   "math.in.calcul"
+  ],
+  "math.utilisation-de-l-inegalite-pour-encadrer-une-exp": [
+   "math.fn.inegalite"
+  ],
+  "math.developpement-de-la-somme-d-une-serie-arithmetiq": [
+   "math.su.arith-geo",
+   "math.su.somme",
+   "math.su.series"
+  ],
+  "math.utilisation-des-proprietes-des-logarithmes-pour-": [
+   "math.le.proprietes"
+  ],
+  "math.resoudre-une-equation-differentielle-lineaire-du": [
+   "math.ed.premier-ordre"
+  ],
+  "math.resoudre-une-recurrence-relation-de-recurrence-e": [
+   "math.su.somme",
+   "math.su.recurrence"
+  ],
+  "math.resoudre-une-equation-par-etude-de-signe-methode": [
+   "math.fn.variations",
+   "math.fn.tvi"
+  ],
+  "math.determiner-la-derivabilite-d-une-fonction-theore": [
+   "math.fn.derivabilite"
+  ],
+  "math.etudier-les-proprietes-d-une-fonction-definie-pa": [
+   "math.in.fonction-integrale"
+  ],
+  "math.determiner-la-limite-d-une-fonction-definie-par-": [
+   "math.fn.limites"
+  ],
+  "math.representation-graphique-d-une-fonction-utilisat": [
+   "math.fn.variations",
+   "math.fn.trace"
+  ],
+  "math.calcul-d-une-integrale-definie-methode-de-substi": [
+   "math.in.changement-variable"
+  ],
+  "math.calcul-de-la-somme-d-une-suite-formule-de-sommat": [
+   "math.su.somme"
+  ],
+  "math.etude-de-la-limite-d-une-suite-utilisation-des-p": [
+   "math.fn.etude",
+   "math.in.calcul"
+  ],
+  "math.resoudre-une-equation-differentielle-lineaire-co": [
+   "math.ed.second-ordre"
+  ],
+  "math.determiner-la-limite-d-une-suite-inegalite-et-co": [
+   "math.su.limite"
+  ],
+  "math.appliquer-le-principe-d-induction-suites-recurre": [
+   "math.su.recurrence"
+  ],
+  "math.simplifier-une-integrale-fonctions-rationnelles-": [
+   "math.le.proprietes"
+  ],
+  "math.approximer-une-valeur-par-une-somme-partielle-se": [
+   "math.su.somme",
+   "math.su.limite",
+   "math.su.adjacentes"
+  ],
+  "math.etudier-la-convergence-d-une-suite-utilisation-d": [
+   "math.su.limite"
+  ],
+  "math.definir-une-suite-recursive-avec-formule-de-recu": [
+   "math.su.recurrence"
+  ],
+  "math.calculer-une-integrale-definie-avec-theoreme-fon": [
+   "math.in.fonction-integrale"
+  ],
+  "math.reconnaitre-une-serie-convergente-avec-somme-d-u": [
+   "math.su.limite",
+   "math.su.series"
+  ],
+  "math.etudier-le-comportement-asymptotique-d-une-fonct": [
+   "math.fn.asymptotes"
+  ],
+  "math.determiner-les-asymptotes-d-une-courbe": [
+   "math.fn.asymptotes"
+  ],
+  "math.etudier-les-proprietes-d-une-suite-de-fonctions-": [
+   "math.su.limite",
+   "math.si.homothetie"
+  ],
+  "math.determiner-l-equation-de-la-tangente-a-une-courb": [
+   "math.fn.tangente"
+  ],
+  "math.representer-graphiquement-une-famille-de-courbes": [
+   "math.fn.trace",
+   "math.fn.famille",
+   "math.si.homothetie"
+  ],
+  "math.rechercher-les-points-d-inflexion-d-une-fonction": [
+   "math.fn.inflexion"
+  ],
+  "math.developper-une-fonction-en-serie": [
+   "math.su.series"
+  ],
+  "math.montrer-que-une-fonction-est-une-bijection": [
+   "math.fn.bijection"
+  ],
+  "math.trouver-l-expression-d-une-fonction-inverse-fonc": [
+   "math.fn.bijection"
+  ],
+  "math.determiner-les-points-fixes-d-une-famille-de-fon": [
+   "math.fn.famille"
+  ],
+  "math.etudier-la-symetrie-d-une-courbe-par-rapport-a-l": [
+   "math.fn.symetrie"
+  ],
+  "math.etudier-la-convergence-d-une-serie-entiere": [
+   "math.su.limite",
+   "math.su.series"
+  ],
+  "math.utiliser-l-inegalite-des-accroissements-finis-po": [
+   "math.su.somme",
+   "math.su.fonction"
+  ],
+  "math.etudier-les-positions-relatives-de-deux-courbes-": [
+   "math.fn.position-courbes",
+   "math.fn.famille"
+  ],
+  "math.majorer-une-integrale-definie-inegalite-de-fonct": [
+   "math.fn.inegalite",
+   "math.in.encadrement"
+  ],
+  "math.etudier-les-variations-d-une-fonction-a-l-aide-d": [
+   "math.fn.variations"
+  ],
+  "math.encadrer-une-somme-par-des-majorations-et-des-mi": [
+   "math.su.somme"
+  ],
+  "math.etudier-les-inegalites-entre-fonctions-methode-d": [
+   "math.fn.inegalite"
+  ],
+  "math.etudier-les-points-d-inflexion-d-une-courbe-deux": [
+   "math.fn.inflexion"
+  ],
+  "math.etudier-la-bijection-d-une-fonction-sur-un-inter": [
+   "math.fn.bijection"
+  ],
+  "math.determiner-les-positions-relatives-entre-deux-co": [
+   "math.fn.position-courbes"
+  ],
+  "math.integrer-une-fonction-par-parties": [
+   "math.in.ipp"
+  ],
+  "math.decomposer-une-fraction-rationnelle-en-elements-": [
+   "math.in.elements-simples"
+  ],
+  "math.resoudre-une-equation-par-inspection-ou-numeriqu": [
+   "math.fn.tvi"
+  ],
+  "math.resoudre-une-equation-differentielle-par-inspect": [
+   "math.ed.premier-ordre"
+  ],
+  "math.etablir-une-inegalite-sur-une-integrale": [
+   "math.in.calcul"
+  ],
+  "math.determiner-la-convergence-d-une-suite": [
+   "math.su.limite"
+  ],
+  "math.etudier-la-decroissance-d-une-suite": [
+   "math.su.variations"
+  ],
+  "math.utiliser-le-test-de-convergence-d-une-suite": [
+   "math.su.limite"
+  ],
+  "math.developper-une-serie-entiere": [
+   "math.su.series"
+  ],
+  "math.etudier-l-existence-et-l-unicite-d-une-solution-": [
+   "math.fn.tvi"
+  ],
+  "math.utiliser-l-inegalite-pour-comparer-des-quantites": [
+   "math.fn.inegalite"
+  ],
+  "math.appliquer-le-principe-d-induction-pour-etablir-u": [
+   "math.su.recurrence"
+  ],
+  "math.encadrer-une-fonction-inegalites-et-majorations": [
+   "math.fn.inegalite"
+  ],
+  "math.evaluer-une-somme-formules-de-sommation": [
+   "math.su.somme"
+  ],
+  "math.calculer-la-limite-d-une-suite-proprietes-des-li": [
+   "math.su.limite"
+  ],
+  "math.determiner-la-limite-d-une-fonction-a-une-borne-": [
+   "math.fn.limites"
+  ],
+  "math.calculer-l-integrale-d-une-fonction-sur-un-inter": [
+   "math.in.calcul"
+  ],
+  "math.utiliser-l-inegalite-des-parties-integrales-pour": [
+   "math.in.ipp"
+  ],
+  "math.etudier-la-convergence-d-une-suite-a-l-aide-de-l": [
+   "math.su.limite"
+  ],
+  "math.determiner-la-bijection-d-une-fonction-sur-un-in": [
+   "math.fn.bijection"
+  ],
+  "math.etudier-les-intersections-entre-deux-courbes-met": [
+   "math.fn.position-courbes"
+  ],
+  "math.determiner-l-ensemble-de-definition-d-une-foncti": [
+   "math.fn.domaine-parite",
+   "math.fn.variations",
+   "math.fn.lecture"
+  ],
+  "math.identifier-les-asymptotes-d-une-courbe-represent": [
+   "math.fn.asymptotes"
+  ],
+  "math.interpreter-un-tableau-de-variation-pour-une-fon": [
+   "math.fn.variations",
+   "math.fn.lecture"
+  ],
+  "math.reconnaitre-les-proprietes-d-une-fonction-a-part": [
+   "math.fn.lecture"
+  ],
+  "math.determiner-si-une-fonction-est-biunivoque-etude-": [
+   "math.fn.bijection"
+  ],
+  "math.resoudre-une-equation-utilisation-de-methodes-nu": [
+   "math.fn.tvi"
+  ],
+  "math.determiner-une-primitive-d-une-fonction-utilisat": [
+   "math.in.primitive"
+  ],
+  "math.calculer-un-terme-d-une-suite-arithmetique-a-par": [
+   "math.su.arith-geo"
+  ],
+  "math.determiner-la-somme-d-une-suite-arithmetique-en-": [
+   "math.su.arith-geo",
+   "math.su.somme"
+  ],
+  "math.calculer-la-somme-d-une-suite-geometrique-en-fon": [
+   "math.su.arith-geo",
+   "math.su.somme"
+  ],
+  "math.etudier-la-monotonicite-d-une-suite-en-fonction-": [
+   "math.su.terme",
+   "math.su.variations"
+  ],
+  "math.etudier-les-proprietes-de-bornage-d-une-suite-en": [
+   "math.su.variations"
+  ],
+  "math.etudier-la-position-d-une-courbe-par-rapport-a-s": [
+   "math.fn.tangente"
+  ],
+  "math.determiner-l-aire-d-un-domaine-delimite-integral": [
+   "math.in.aire"
+  ],
+  "math.montrer-qu-une-fonction-est-biunivoque-sur-un-in": [
+   "math.fn.bijection"
+  ],
+  "math.calculer-la-limite-d-une-fonction-a-droite-d-un-": [
+   "math.fn.limites",
+   "math.fn.continuite"
+  ],
+  "math.etudier-la-limite-d-une-fonction-a-l-infini-anal": [
+   "math.fn.limites",
+   "math.fn.variations"
+  ],
+  "math.etudier-les-intersections-d-une-courbe-avec-les-": [
+   "math.fn.position-courbes"
+  ],
+  "math.calculer-une-primitive-d-une-fonction-utilisatio": [
+   "math.in.primitive"
+  ],
+  "math.determiner-l-aire-sous-une-courbe": [
+   "math.in.aire"
+  ],
+  "math.definition-d-une-suite-numerique-formule-explici": [
+   "math.su.terme"
+  ],
+  "math.etude-de-la-croissance-ou-de-la-decroissance-d-u": [
+   "math.su.variations"
+  ],
+  "math.evaluation-de-la-convergence-ou-de-la-divergence": [
+   "math.su.limite"
+  ],
+  "math.calcul-de-la-valeur-d-une-expression-logarithmiq": [
+   "math.le.proprietes"
+  ],
+  "math.etude-de-la-nature-d-une-suite-constante-croissa": [
+   "math.su.arith-geo",
+   "math.su.variations"
+  ],
+  "math.recherche-de-la-valeur-d-une-variable-equation-e": [
+   "math.le.equations"
+  ],
+  "math.developper-une-fonction-produit-fonction-exponen": [
+   "math.le.etude"
+  ],
+  "math.determiner-l-equation-d-une-asymptote-oblique-fo": [
+   "math.fn.asymptotes"
+  ],
+  "math.integrer-une-fonction-exponentielle-integration-": [
+   "math.le.etude",
+   "math.in.calcul"
+  ],
+  "math.montrer-l-existence-d-une-asymptote-horizontale-": [
+   "math.fn.asymptotes"
+  ],
+  "math.calculer-l-integrale-d-une-fonction-utilisation-": [
+   "math.in.calcul"
+  ],
+  "math.determiner-le-type-d-une-suite-numerique-context": [
+   "math.su.arith-geo"
+  ],
+  "math.etablir-une-relation-de-recurrence-methode-itera": [
+   "math.su.recurrence"
+  ],
+  "math.exprimer-une-suite-en-fonction-de-son-indice-pro": [
+   "math.su.terme"
+  ],
+  "math.definir-une-nouvelle-suite-a-partir-d-une-suite-": [
+   "math.su.terme"
+  ],
+  "math.calculer-le-produit-d-une-suite-operation-de-mul": [
+   "math.su.terme"
+  ],
+  "math.determiner-l-equation-de-la-tangente-a-une-courb-2": [
+   "math.fn.tangente"
+  ],
+  "math.resoudre-une-equation-methode-numerique": [
+   "math.fn.tvi"
+  ],
+  "math.trouver-les-points-d-intersection-d-une-courbe-a": [
+   "math.fn.position-courbes"
+  ],
+  "math.etudier-les-proprietes-d-une-fonction-injectivit": [
+   "math.fn.bijection"
+  ],
+  "math.reconnaitre-la-parite-d-une-fonction-a-partir-de": [
+   "math.fn.domaine-parite"
+  ],
+  "math.compter-le-nombre-d-asymptotes-d-une-courbe-etud": [
+   "math.fn.asymptotes"
+  ],
+  "math.resoudre-une-equation-de-la-forme-f-x-c-methodes": [
+   "math.fn.tvi"
+  ],
+  "math.calculer-la-derivee-d-une-fonction-inverse-avec-": [
+   "math.fn.bijection"
+  ],
+  "math.discuter-graphiquement-le-nombre-de-solutions-d-": [
+   "math.fn.discussion"
+  ],
+  "math.calculer-la-valeur-d-une-suite-pour-un-entier-na": [
+   "math.su.terme"
+  ],
+  "math.determiner-la-limite-d-une-suite-analyse-de-comp": [
+   "math.su.limite"
+  ],
+  "math.classer-une-suite-comme-croissante-decroissante-": [
+   "math.su.variations"
+  ],
+  "math.identifier-le-type-d-une-suite-reconnaissance-de": [
+   "math.su.arith-geo"
+  ],
+  "math.determiner-le-terme-general-d-une-suite-utilisat": [
+   "math.su.terme",
+   "math.le.proprietes"
+  ],
+  "math.calculer-la-somme-d-une-serie-geometrique-finie-": [
+   "math.su.arith-geo",
+   "math.su.somme",
+   "math.su.series"
+  ],
+  "math.calculer-la-limite-d-une-fonction-a-l-infini-uti": [
+   "math.fn.limites"
+  ],
+  "math.etudier-l-asymptote-d-une-courbe-equation-de-la-": [
+   "math.fn.asymptotes"
+  ],
+  "math.construire-graphiquement-une-courbe-repere-ortho": [
+   "math.fn.trace"
+  ],
+  "math.evaluer-une-fonction-polynomiale-a-coefficients-": [
+   "math.cx.polynome"
+  ],
+  "math.factoriser-un-polynome-a-coefficients-complexes-": [
+   "math.cx.polynome"
+  ],
+  "math.resoudre-une-equation-polynomiale-a-coefficients": [
+   "math.cx.polynome"
+  ],
+  "math.etudier-les-proprietes-d-une-suite-geometrique-u": [
+   "math.su.arith-geo",
+   "math.su.somme"
+  ],
+  "math.deriver-une-fonction-fonction-numerique": [
+   "math.fn.derivee",
+   "math.fn.etude"
+  ],
+  "math.trouver-une-primitive-d-une-fonction-fonction-nu": [
+   "math.in.primitive"
+  ],
+  "math.interpreter-graphiquement-les-proprietes-d-une-f": [
+   "math.fn.lecture"
+  ],
+  "math.calculer-l-aire-d-un-domaine-delimite-par-des-co": [
+   "math.in.aire"
+  ],
+  "math.montrer-l-existence-d-une-derivee-et-la-calculer": [
+   "math.fn.derivee"
+  ],
+  "math.montrer-qu-une-fonction-est-injective-et-surject": [
+   "math.fn.bijection"
+  ],
+  "math.utiliser-les-proprietes-des-integrales-pour-simp": [
+   "math.in.calcul"
+  ],
+  "math.determiner-les-points-d-inflexion-d-une-courbe": [
+   "math.fn.inflexion"
+  ],
+  "math.etudier-les-proprietes-d-une-fonction-pour-montr": [
+   "math.fn.bijection"
+  ],
+  "math.montrer-la-decroissance-et-la-minorite-d-une-sui": [
+   "math.su.variations"
+  ],
+  "math.justifier-l-egalite-de-deux-expressions-calculs-": [
+   "math.fn.algebre"
+  ],
+  "math.deduire-la-valeur-d-une-limite-suites-et-fonctio": [
+   "math.su.general"
+  ],
+  "math.integrer-une-fonction-sous-forme-d-expression-al": [
+   "math.in.changement-variable"
+  ],
+  "math.etudier-la-monotonicite-d-une-suite-par-comparai": [
+   "math.su.variations"
+  ],
+  "math.resoudre-une-equation-de-recurrence-lineaire-par": [
+   "math.su.recurrence"
+  ],
+  "math.evaluer-une-somme-telescopique-en-factorisant-le": [
+   "math.su.somme"
+  ],
+  "math.determiner-la-limite-d-une-suite-par-etude-de-la": [
+   "math.su.somme",
+   "math.su.limite",
+   "math.su.series"
+  ],
+  "math.utiliser-l-inegalite-triangulaire-pour-majorer-u": [
+   "math.su.somme"
+  ],
+  "math.developper-une-serie-entiere-pour-reconnaitre-un": [
+   "math.su.series"
+  ],
+  "math.dresser-le-tableau-de-variation-d-une-fonction-u": [
+   "math.fn.variations"
+  ],
+  "math.construire-la-courbe-representative-d-une-foncti": [
+   "math.fn.variations",
+   "math.fn.trace"
+  ],
+  "math.montrer-l-existence-d-une-reciproque-d-une-fonct": [
+   "math.fn.bijection"
+  ],
+  "math.deriver-une-fonction-a-l-aide-de-la-regle-du-quo": [
+   "math.fn.derivee"
+  ],
+  "math.justifier-la-convergence-d-une-integrale": [
+   "math.in.impropre"
+  ],
+  "math.calculer-la-somme-d-une-serie": [
+   "math.su.somme",
+   "math.su.series"
+  ],
+  "math.derivabilite-a-droite-d-une-fonction-en-un-point": [
+   "math.fn.derivabilite"
+  ],
+  "math.identification-de-fonctions-a-partir-de-leur-gra": [
+   "math.fn.lecture"
+  ],
+  "math.demonstration-d-appartenance-d-un-point-a-une-co": [
+   "math.fn.position-courbes"
+  ],
+  "math.calcul-d-aire-sous-une-courbe-et-etude-de-sa-lim": [
+   "math.fn.limites",
+   "math.in.aire"
+  ],
+  "math.calculer-la-limite-d-une-fonction-a-l-infini": [
+   "math.fn.limites"
+  ],
+  "math.etudier-la-variation-d-une-fonction-definie-par-": [
+   "math.fn.continuite",
+   "math.fn.variations"
+  ],
+  "math.etablir-des-relations-entre-les-derivees-de-fonc": [
+   "math.fn.derivee"
+  ],
+  "math.integrer-des-fonctions-a-l-aide-de-methodes-de-c": [
+   "math.in.calcul"
+  ],
+  "math.calculer-la-derivee-d-une-fonction-rationnelle": [
+   "math.fn.derivee"
+  ],
+  "math.derivee-d-une-fonction-comportant-un-logarithme": [
+   "math.le.derivee"
+  ],
+  "math.etablir-un-tableau-de-variation-pour-une-fonctio": [
+   "math.fn.variations"
+  ],
+  "math.interpreter-graphiquement-une-equation-fonctionn": [
+   "math.fn.discussion"
+  ],
+  "math.etudier-les-proprietes-de-symetrie-d-une-courbe-": [
+   "math.fn.symetrie"
+  ],
+  "math.determiner-l-image-d-une-courbe-par-une-transfor": [
+   "math.si.image"
+  ],
+  "math.comparer-les-proprietes-de-courbes-associees-a-d": [
+   "math.fn.famille"
+  ],
+  "math.recherche-d-asymptotes-verticales-et-horizontale": [
+   "math.fn.asymptotes"
+  ],
+  "math.resolution-d-une-equation-transcendante-avec-log": [
+   "math.fn.tvi",
+   "math.le.equations"
+  ],
+  "math.etude-de-la-derivee-d-une-fonction-definie-par-u": [
+   "math.fn.derivee"
+  ],
+  "math.etude-de-la-fonction-reciproque-d-une-fonction-l": [
+   "math.fn.variations",
+   "math.fn.bijection"
+  ],
+  "math.integrale-d-une-fonction-exponentielle-avec-comp": [
+   "math.si.composition"
+  ],
+  "math.etude-de-la-convergence-d-une-integrale-impropre": [
+   "math.fn.limites",
+   "math.in.impropre"
+  ],
+  "math.inegalite-entre-une-fonction-et-son-integrale-et": [
+   "math.in.encadrement"
+  ],
+  "math.etude-de-la-fonction-logarithme-etude-de-proprie": [
+   "math.fn.etude",
+   "math.le.etude"
+  ],
+  "math.etude-de-la-decroissance-d-une-fonction-etude-de": [
+   "math.fn.variations"
+  ],
+  "math.tableau-de-variation-d-une-fonction-definie-par-": [
+   "math.fn.variations",
+   "math.fn.trace",
+   "math.in.fonction-integrale"
+  ],
+  "math.etude-de-la-monotonie-d-une-fonction-a-l-aide-de": [
+   "math.su.variations",
+   "math.fn.variations"
+  ],
+  "math.constitution-de-la-reciproque-d-une-fonction": [
+   "math.fn.bijection"
+  ],
+  "math.calcul-d-une-integrale-definie-a-l-aide-de-la-me": [
+   "math.in.primitive"
+  ],
+  "math.recherche-de-primitives-d-une-fonction": [
+   "math.in.primitive"
+  ],
+  "math.calcul-de-limites-en-utilisant-les-proprietes-de": [
+   "math.fn.limites",
+   "math.le.limites"
+  ],
+  "math.recherche-de-solutions-pour-une-equation-polynom": [
+   "math.le.equations"
+  ],
+  "math.calcul-de-la-derivee-d-une-fonction-impliquant-d": [
+   "math.le.derivee"
+  ],
+  "math.calcul-d-une-integrale-definie-impliquant-une-fo": [
+   "math.le.etude",
+   "math.in.calcul"
+  ],
+  "math.etude-de-la-limite-d-une-fonction-produit-en-un-": [
+   "math.fn.limites"
+  ],
+  "math.determination-de-la-croissance-ou-de-la-decroiss": [
+   "math.fn.variations"
+  ],
+  "math.calcul-d-une-integrale-impropre-pour-justifier-l": [
+   "math.in.impropre"
+  ],
+  "math.etude-de-la-derivabilite-et-de-la-croissance-d-u": [
+   "math.fn.derivabilite",
+   "math.fn.variations",
+   "math.in.fonction-integrale"
+  ],
+  "math.evaluation-de-limites-en-pour-une-fonction-ratio": [
+   "math.fn.limites"
+  ],
+  "math.calcul-d-aires-sous-des-courbes-definies-par-des": [
+   "math.in.aire"
+  ],
+  "math.evaluation-d-integrales-definies-pour-des-foncti": [
+   "math.in.calcul"
+  ],
+  "math.utilisation-de-l-integration-pour-etablir-des-re": [
+   "math.in.calcul"
+  ],
+  "math.etude-de-convergence-d-une-serie": [
+   "math.su.limite",
+   "math.su.series"
+  ],
+  "math.representation-d-une-somme-en-termes-d-integrale": [
+   "math.in.somme-integrale"
+  ],
+  "math.calcul-de-la-derivee-d-un-produit-de-fonctions": [
+   "math.fn.derivee"
+  ],
+  "math.utilisation-de-l-inegalite-pour-prouver-la-conve": [
+   "math.su.limite"
+  ],
+  "math.application-du-theoreme-des-accroissements-finis": [
+   "math.su.recurrence",
+   "math.su.fonction"
+  ],
+  "math.evaluation-d-une-integrale-par-recurrence-et-rec": [
+   "math.su.recurrence",
+   "math.su.limite",
+   "math.su.series"
+  ],
+  "math.application-du-principe-d-interpolation-pour-int": [
+   "math.in.calcul"
+  ],
+  "math.interpretation-graphique-d-une-limite": [
+   "math.fn.limites",
+   "math.fn.lecture"
+  ],
+  "math.utilisation-de-l-inegalite-pour-borner-une-integ": [
+   "math.in.encadrement"
+  ],
+  "math.evaluation-de-la-limite-d-une-suite-d-integrales": [
+   "math.su.limite"
+  ],
+  "math.application-de-l-inegalite-triangulaire-pour-maj": [
+   "math.in.encadrement"
+  ],
+  "math.utilisation-de-l-integration-par-parties-pour-et": [
+   "math.in.ipp"
+  ],
+  "math.simplification-d-une-integrale-en-utilisant-une-": [
+   "math.in.elements-simples",
+   "math.in.suite-integrales",
+   "math.si.composition"
+  ],
+  "math.recherche-des-extrema-d-une-fonction-a-l-aide-de": [
+   "math.fn.variations"
+  ],
+  "math.etude-de-la-variation-d-une-fonction-rationnelle": [
+   "math.fn.variations"
+  ],
+  "math.integration-d-une-fonction-definie-par-une-expre": [
+   "math.le.etude",
+   "math.in.calcul"
+  ],
+  "math.utilisation-de-l-inegalite-pour-comparer-des-sui": [
+   "math.su.variations"
+  ],
+  "math.calcul-d-une-integrale-par-parties-pour-une-fonc": [
+   "math.in.ipp",
+   "math.in.changement-variable"
+  ],
+  "math.etude-de-la-limite-d-une-suite-definie-par-une-s": [
+   "math.su.somme",
+   "math.su.limite"
+  ],
+  "math.reconnaissance-de-la-serie-entiere-de-l-exponent": [
+   "math.su.series"
+  ],
+  "math.recherche-d-une-bijection-et-calcul-de-la-foncti": [
+   "math.fn.bijection"
+  ],
+  "math.calcul-d-une-integrale-avec-une-fonction-rationn": [
+   "math.in.calcul"
+  ],
+  "math.encadrement-d-une-quantite-a-l-aide-de-limites": [
+   "math.fn.limites"
+  ],
+  "math.etude-de-la-bijection-d-une-fonction-et-calcul-d": [
+   "math.fn.bijection"
+  ],
+  "math.calcul-de-la-derivee-de-la-reciproque-d-une-fonc": [
+   "math.fn.bijection"
+  ],
+  "math.integration-d-une-fonction-rationnelle-avec-une-": [
+   "math.in.calcul"
+  ],
+  "math.determiner-l-image-d-une-courbe-par-une-homothet": [
+   "math.si.image",
+   "math.si.homothetie"
+  ],
+  "math.integration-d-une-fonction-logarithmique": [
+   "math.le.etude",
+   "math.in.calcul"
+  ],
+  "math.developpement-en-serie-d-une-fonction-rationnell": [
+   "math.su.series"
+  ],
+  "math.derivation-d-une-fonction-puissance-avec-une-fon": [
+   "math.le.derivee"
+  ],
+  "math.resolution-d-une-equation-recursive-pour-une-sui": [
+   "math.su.recurrence",
+   "math.fn.tvi",
+   "math.in.suite-integrales"
+  ],
+  "math.etude-de-la-convergence-d-une-serie-entiere-et-d": [
+   "math.su.limite",
+   "math.su.series"
+  ],
+  "math.calculer-une-integrale-definie-a-l-aide-de-l-ine": [
+   "math.su.fonction",
+   "math.in.encadrement"
+  ],
+  "math.utiliser-le-developpement-en-serie-entiere-d-une": [
+   "math.su.series"
+  ],
+  "math.utilisation-d-inegalites-pour-etudier-les-variat": [
+   "math.fn.variations",
+   "math.fn.inegalite"
+  ],
+  "math.etude-de-l-asymptote-oblique-d-une-fonction": [
+   "math.fn.asymptotes"
+  ],
+  "math.analyse-de-la-convergence-d-une-suite-definie-pa": [
+   "math.su.limite"
+  ],
+  "math.etude-de-la-derivabilite-et-de-la-continuite-d-u": [
+   "math.fn.continuite",
+   "math.fn.derivabilite"
+  ],
+  "math.derivee-d-un-quotient-avec-logarithme-au-numerat": [
+   "math.le.derivee"
+  ],
+  "math.recherche-d-une-primitive-qui-s-annule-en-un-poi": [
+   "math.in.primitive"
+  ],
+  "math.calcul-d-aire-entre-une-courbe-et-l-axe-des-x": [
+   "math.in.aire"
+  ],
+  "math.encadrement-d-une-somme-de-fractions-rationnelle": [
+   "math.su.somme"
+  ],
+  "math.application-du-theoreme-d-integration-par-partie": [
+   "math.in.ipp"
+  ],
+  "math.derivation-d-une-fonction-produit-et-d-une-fonct": [
+   "math.fn.derivee"
+  ],
+  "math.recherche-de-l-aire-comprise-entre-deux-courbes": [
+   "math.in.aire"
+  ],
+  "math.changement-de-variable-pour-integrer-une-fonctio": [
+   "math.in.changement-variable"
+  ],
+  "math.encadrement-d-une-integrale-avec-une-fonction-po": [
+   "math.in.encadrement"
+  ],
+  "math.encadrement-d-une-fonction-a-l-aide-d-integrales": [
+   "math.in.encadrement"
+  ],
+  "math.calcul-de-sommes-de-fractions-rationnelles": [
+   "math.su.somme"
+  ],
+  "math.etude-de-la-limite-d-une-somme-de-fonctions": [
+   "math.fn.limites"
+  ],
+  "math.evaluation-d-une-integrale-a-l-aide-du-theoreme-": [
+   "math.su.fonction"
+  ],
+  "math.determination-de-la-limite-d-une-fonction-a-l-ai": [
+   "math.fn.limites"
+  ],
+  "math.conception-graphique-d-une-fonction-et-de-ses-de": [
+   "math.fn.trace"
+  ],
+  "math.derivee-d-une-fonction-somme": [
+   "math.fn.derivee"
+  ],
+  "math.determination-d-une-bijection-et-de-son-interval": [
+   "math.fn.bijection"
+  ],
+  "math.etude-de-la-courbe-representative-d-une-fonction": [
+   "math.fn.asymptotes"
+  ],
+  "math.etude-d-une-bijection-et-recherche-de-la-recipro": [
+   "math.fn.bijection"
+  ],
+  "math.calculer-les-limites-d-une-fonction-a-exponentie": [
+   "math.fn.limites",
+   "math.le.limites"
+  ],
+  "math.determination-de-la-derivee-d-une-fonction-a-exp": [
+   "math.le.derivee"
+  ],
+  "math.calcul-de-limite-d-une-fonction-avec-logarithme-": [
+   "math.fn.limites",
+   "math.le.limites"
+  ],
+  "math.demonstration-de-la-continuite-d-une-fonction-pa": [
+   "math.fn.limites",
+   "math.fn.continuite"
+  ],
+  "math.derivation-d-un-produit-de-fonctions": [
+   "math.fn.derivee"
+  ],
+  "math.integration-d-une-fonction-a-l-aide-d-une-primit": [
+   "math.in.primitive"
+  ],
+  "math.decomposition-d-une-fonction-en-facteurs-pour-et": [
+   "math.fn.limites",
+   "math.si.composition"
+  ],
+  "math.utilisation-de-la-derivee-d-une-fonction-pour-en": [
+   "math.fn.derivee"
+  ],
+  "math.bijection-et-inverse-d-une-fonction": [
+   "math.fn.bijection"
+  ],
+  "math.bijection-entre-deux-intervalles": [
+   "math.fn.bijection"
+  ],
+  "math.asymptote-d-une-courbe-representative": [
+   "math.fn.asymptotes"
+  ],
+  "math.calcul-d-une-derivee-en-utilisant-la-regle-du-qu": [
+   "math.fn.derivee"
+  ],
+  "math.developpement-d-une-fonction-produit-en-somme-de": [
+   "math.su.somme"
+  ],
+  "math.derivee-d-un-produit-avec-une-fonction-logarithm": [
+   "math.le.derivee"
+  ],
+  "math.resolution-graphique-d-une-equation": [
+   "math.fn.discussion"
+  ],
+  "math.decomposition-d-une-fonction-en-sommes-de-foncti": [
+   "math.si.composition"
+  ],
+  "math.developper-une-fonction-a-l-aide-d-une-identite-": [
+   "math.fn.algebre"
+  ],
+  "math.calculer-la-derivee-d-une-fonction-a-l-aide-de-l": [
+   "math.fn.derivee"
+  ],
+  "math.etudier-le-signe-d-une-fonction-derivee-en-fonct": [
+   "math.fn.variations"
+  ],
+  "math.etudier-les-proprietes-d-une-fonction-restreinte": [
+   "math.fn.bijection"
+  ],
+  "math.utilisation-de-la-regle-de-l-hopital-pour-calcul": [
+   "math.fn.limites"
+  ],
+  "math.resolution-d-une-equation-transcendante-a-l-aide": [
+   "math.fn.tvi"
+  ],
+  "math.somme-d-une-serie-geometrique-finie": [
+   "math.su.arith-geo",
+   "math.su.somme",
+   "math.su.series"
+  ],
+  "math.demonstration-de-la-bijection-d-une-fonction": [
+   "math.fn.bijection"
+  ],
+  "math.calcul-de-limites-a-droite-et-a-gauche-pour-une-": [
+   "math.fn.limites",
+   "math.le.limites"
+  ],
+  "math.etudier-les-variations-d-une-fonction-polynomial": [
+   "math.fn.variations"
+  ],
+  "math.determiner-le-signe-de-la-derivee-d-une-fonction": [
+   "math.fn.variations"
+  ],
+  "math.etude-des-variations-d-une-fonction-definie-par-": [
+   "math.fn.variations"
+  ],
+  "math.calcul-d-une-integrale-definie-sur-un-intervalle": [
+   "math.in.calcul"
+  ],
+  "math.etude-des-proprietes-d-une-suite-definie-par-une": [
+   "math.su.recurrence"
+  ],
+  "math.utilisation-de-la-formule-de-recurrence-pour-sim": [
+   "math.su.recurrence"
+  ],
+  "math.derivation-d-une-fonction-pour-etablir-une-relat": [
+   "math.su.recurrence"
+  ],
+  "math.evaluation-d-une-somme-a-l-aide-d-une-relation-d": [
+   "math.su.somme",
+   "math.su.recurrence"
+  ],
+  "math.fonction-reciproque-et-ses-proprietes": [
+   "math.fn.bijection"
+  ],
+  "math.integrale-d-une-somme-de-fonctions": [
+   "math.in.calcul"
+  ],
+  "math.serie-geometrique-et-somme-partielle": [
+   "math.su.arith-geo",
+   "math.su.somme",
+   "math.su.series"
+  ],
+  "math.calcul-d-integrale-definie-et-etude-de-sa-limite": [
+   "math.fn.limites"
+  ],
+  "math.equations-diophantiennes": [
+   "math.ar.diophantienne"
+  ],
+  "math.congruences": [
+   "math.ar.congruences"
+  ],
+  "math.polynomes-complexes": [
+   "math.cx.polynome"
+  ],
+  "math.similitudes-complexes": [
+   "math.si.ecriture"
+  ],
+  "math.similitudes": [
+   "math.si.general"
+  ],
+  "math.etude-de-fonctions": [
+   "math.fn.etude"
+  ],
+  "math.suites-et-series": [
+   "math.su.series"
+  ],
+  "math.parabole": [
+   "math.co.general"
+  ],
+  "math.limites-et-continuite": [
+   "math.fn.limites",
+   "math.fn.continuite"
+  ],
+  "math.integration": [
+   "math.in.calcul"
+  ],
+  "math.barycentre": [
+   "math.ge.barycentre"
+  ],
+  "math.similitude-complexe": [
+   "math.si.ecriture"
+  ],
+  "math.transformations-complexes": [
+   "math.cx.transformation"
+  ],
+  "math.inegalites-de-suites": [
+   "math.su.variations"
+  ],
+  "math.limites-de-suites": [
+   "math.su.limite"
+  ],
+  "math.proprietes-des-fonctions": [
+   "math.fn.etude"
+  ],
+  "math.calcul-d-integrales": [
+   "math.in.calcul"
+  ],
+  "math.antideplacement": [
+   "math.si.isometries"
+  ],
+  "math.equations-complexes": [
+   "math.cx.equation-2"
+  ],
+  "math.limites-et-asymptotes": [
+   "math.fn.limites",
+   "math.fn.asymptotes"
+  ],
+  "math.homotheties-de-courbes": [
+   "math.si.homothetie"
+  ],
+  "math.series-et-integrales": [
+   "math.su.series",
+   "math.in.somme-integrale"
+  ],
+  "math.calcul-d-aires-sous-des-courbes": [
+   "math.in.aire"
+  ],
+  "math.barycentres-et-alignements": [
+   "math.ge.barycentre"
+  ],
+  "math.inverses-modulo": [
+   "math.ar.congruences"
+  ],
+  "math.proprietes-des-paraboles": [
+   "math.co.general"
+  ],
+  "math.series-numeriques": [
+   "math.su.series"
+  ],
+  "math.fonctions-definies-par-integrales": [
+   "math.in.fonction-integrale"
+  ],
+  "math.lieux-geometriques": [
+   "math.ge.lieux"
+  ],
+  "math.isobarycentre": [
+   "math.ge.barycentre"
+  ],
+  "math.triangle-equilateral": [
+   "math.ge.configurations"
+  ],
+  "math.point-fixe": [
+   "math.fn.famille"
+  ],
+  "math.symetrie-de-courbes": [
+   "math.fn.symetrie"
+  ],
+  "math.suite-decroissante": [
+   "math.su.variations"
+  ],
+  "math.serie-numerique": [
+   "math.su.series"
+  ],
+  "math.ensembles-de-points": [
+   "math.ge.lieux"
+  ],
+  "math.similitudes-et-homotheties": [
+   "math.si.homothetie"
+  ],
+  "math.convergence-des-suites": [
+   "math.su.limite"
+  ],
+  "math.similitude-et-homothetie": [
+   "math.si.homothetie"
+  ],
+  "math.hyperbole": [
+   "math.co.general"
+  ],
+  "math.algorithme-d-euclide": [
+   "math.ar.pgcd"
+  ],
+  "math.proprietes-des-parallelogrammes": [
+   "math.ge.configurations"
+  ],
+  "math.homothetie": [
+   "math.si.homothetie"
+  ],
+  "math.integration-par-substitution": [
+   "math.in.changement-variable"
+  ],
+  "math.systemes-de-congruences": [
+   "math.ar.systeme"
+  ],
+  "math.geometrie-complexe": [
+   "math.cx.geometrie"
+  ],
+  "math.geometrie-du-triangle": [
+   "math.ge.configurations"
+  ],
+  "math.barycentres": [
+   "math.ge.barycentre"
+  ],
+  "math.suites-et-integrales": [
+   "math.in.suite-integrales"
+  ],
+  "math.divisibilite": [
+   "math.ar.divisibilite"
+  ],
+  "math.matrices-inversibles": [
+   "math.ge.matrices"
+  ],
+  "math.triangles-equilateraux": [
+   "math.ge.configurations"
+  ],
+  "math.cercles-circonscrits": [
+   "math.ge.configurations"
+  ],
+  "math.symetries-glissantes": [
+   "math.si.isometries"
+  ],
+  "math.similitudes-directes": [
+   "math.si.general"
+  ],
+  "math.bijections-et-reciproques": [
+   "math.fn.bijection"
+  ],
+  "math.plans-dans-l-espace": [
+   "math.ge.espace"
+  ],
+  "math.matrices-et-systemes-lineaires": [
+   "math.ge.matrices"
+  ],
+  "math.derivees-et-variations": [
+   "math.fn.variations"
+  ],
+  "math.fonctions-reciproques": [
+   "math.fn.bijection"
+  ],
+  "math.primitives-et-integrales": [
+   "math.in.primitive"
+  ],
+  "math.series-et-sommes": [
+   "math.su.series"
+  ],
+  "math.esperance-mathematique": [
+   "math.pr.variable"
+  ],
+  "math.calcul-d-aire": [
+   "math.in.aire"
+  ],
+  "math.limites-et-convergence": [
+   "math.su.limite",
+   "math.fn.limites"
+  ],
+  "math.translations": [
+   "math.si.isometries"
+  ],
+  "math.homotheties": [
+   "math.si.homothetie"
+  ],
+  "math.bijections": [
+   "math.fn.bijection"
+  ],
+  "math.produits-scalaires": [
+   "math.ge.configurations"
+  ],
+  "math.projection-orthogonale": [
+   "math.ge.configurations"
+  ],
+  "math.aire-d-un-triangle": [
+   "math.ge.configurations"
+  ],
+  "math.equation-polynomiale-complexe": [
+   "math.cx.polynome"
+  ],
+  "math.intersection-avec-les-axes": [
+   "math.fn.position-courbes"
+  ],
+  "math.equation-fonctionnelle": [
+   "math.fn.etude"
+  ],
+  "math.inegalites-integrales": [
+   "math.in.encadrement"
+  ],
+  "math.cercle-circonscrit": [
+   "math.ge.configurations"
+  ],
+  "math.intersection-de-plans": [
+   "math.ge.espace"
+  ],
+  "math.proprietes-geometriques-des-coniques": [
+   "math.co.general"
+  ],
+  "math.suites-arithmetiques-et-geometriques": [
+   "math.su.arith-geo"
+  ],
+  "math.monotonie-des-suites": [
+   "math.su.variations"
+  ],
+  "math.forme-trigonometrique-des-nombres-complexes": [
+   "math.cx.module-argument"
+  ],
+  "math.transformation-de-mobius": [
+   "math.cx.transformation"
+  ],
+  "math.asymptotes-et-comportement-a-l-infini": [
+   "math.fn.asymptotes"
+  ],
+  "math.probabilites-conditionnelles": [
+   "math.pr.conditionnelle"
+  ],
+  "math.evenements-independants": [
+   "math.pr.independance"
+  ],
+  "math.equations-logarithmiques": [
+   "math.le.equations"
+  ],
+  "math.asymptotes-et-comportement-asymptotique": [
+   "math.fn.asymptotes"
+  ],
+  "math.etude-de-fonctions-avec-logarithmes": [
+   "math.fn.etude",
+   "math.le.etude"
+  ],
+  "math.suites-definies-par-recurrence": [
+   "math.su.recurrence",
+   "math.su.fonction"
+  ],
+  "math.calculs-avec-les-nombres-complexes": [
+   "math.cx.calcul"
+  ],
+  "math.interpretation-geometrique-des-transformations-c": [
+   "math.cx.geometrie",
+   "math.cx.transformation"
+  ],
+  "math.asymptotes-et-tangentes": [
+   "math.fn.asymptotes",
+   "math.fn.tangente"
+  ],
+  "math.loi-uniforme": [
+   "math.pr.continue"
+  ],
+  "math.suites-recurrentes": [
+   "math.su.recurrence"
+  ],
+  "math.tangentes": [
+   "math.fn.tangente"
+  ],
+  "math.asymptotes-obliques": [
+   "math.fn.asymptotes"
+  ],
+  "math.difference-de-termes-consecutifs": [
+   "math.su.variations"
+  ],
+  "math.equations-polynomiales-dans-mathbb-c": [
+   "math.cx.polynome"
+  ],
+  "math.representation-geometrique-des-nombres-complexes": [
+   "math.cx.geometrie"
+  ],
+  "math.equations-differentielles-lineaires": [
+   "math.ed.general"
+  ],
+  "math.conditions-initiales": [
+   "math.ed.conditions"
+  ],
+  "math.tangentes-et-positions-relatives": [
+   "math.fn.tangente",
+   "math.fn.position-courbes"
+  ],
+  "math.bijections-et-fonctions-inverses": [
+   "math.fn.bijection"
+  ],
+  "math.suites-convergentes": [
+   "math.su.limite"
+  ],
+  "math.limites-infinies": [
+   "math.fn.limites"
+  ],
+  "math.continuite": [
+   "math.fn.continuite"
+  ],
+  "math.derivabilite": [
+   "math.fn.derivabilite"
+  ],
+  "math.calcul-integral": [
+   "math.in.calcul"
+  ],
+  "math.fonctions-complexes": [
+   "math.cx.transformation"
+  ],
+  "math.loi-exponentielle": [
+   "math.pr.continue"
+  ],
+  "math.asymptotes-et-variations": [
+   "math.fn.asymptotes",
+   "math.fn.variations"
+  ],
+  "math.derivation-et-integration-de-fonctions-logarithm": [
+   "math.le.derivee"
+  ],
+  "math.calcul-de-puissances-complexes": [
+   "math.cx.calcul"
+  ],
+  "math.derivation": [
+   "math.fn.derivee"
+  ],
+  "math.probleme-de-cauchy": [
+   "math.ed.conditions"
+  ],
+  "math.modules-et-arguments": [
+   "math.cx.module-argument"
+  ],
+  "math.theoreme-de-fermat": [
+   "math.ar.premiers"
+  ],
+  "math.integrales": [
+   "math.in.calcul"
+  ]
+ }
+}
