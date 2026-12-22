@@ -66,6 +66,7 @@ import exercise_match
 import question_bank
 import scan_match
 import svt_sujets
+from json_cache import load_shared
 
 log = logging.getLogger("rag-admin-chapters")
 
@@ -218,6 +219,10 @@ class _JsonFile:
         except json.JSONDecodeError as e:
             log.error("%s corrompu (%s)", self.path.name, e)
             raise HTTPException(500, f"{self.path.name} corrompu : {e}. Voir backups.")
+
+    def load_shared(self) -> dict:
+        """Comme ``load``, gardé en mémoire (json_cache.py) : lecture seule."""
+        return load_shared(self.path, self.load)
 
     def save(self, data: dict) -> None:
         with self.lock:
@@ -641,9 +646,9 @@ def build_chapters_routers(
     ) -> dict[str, Any]:
         if filiere not in FILIERES:
             raise HTTPException(400, "filiere invalide.")
-        registry = registry_store.load()
+        registry = registry_store.load_shared()
         items = []
-        for p in publications.load().values():
+        for p in publications.load_shared().values():
             if p.get("status") != "published" or p.get("filiere_id") != filiere:
                 continue
             if matiere and p.get("matiere_id") != _canon_matiere(matiere):
@@ -665,13 +670,13 @@ def build_chapters_routers(
         chapitre: str = Query(...),
     ) -> dict[str, Any]:
         m = _validate_scope(filiere, matiere)
-        pub = publications.get(filiere, m, chapitre)
+        pub = publications.load_shared().get(chapter_key(filiere, m, chapitre))
         if not pub or pub.get("status") != "published":
             raise HTTPException(
                 404, {"code": "not_published", "message": NOT_PUBLISHED_MESSAGE}
             )
         view = build_student_view(
-            json_bac_store.load(), registry_store.load(), courses_store.load(),
+            json_bac_store.load_shared(), registry_store.load_shared(), courses_store.load_shared(),
             filiere, m, chapitre, pub.get("notion_ids") or [],
         )
         view["status"] = "published"
@@ -693,7 +698,7 @@ def build_chapters_routers(
             raise HTTPException(400, "filiere invalide.")
         idx = scan_match.get_index(json_bac_store)
         neighbors = idx.search(body.text, filiere=f, k=8)
-        pubs = publications.load()
+        pubs = publications.load_shared()
 
         def published(m: str, c: str) -> Optional[dict]:
             p = pubs.get(chapter_key(f, m, c))
@@ -763,12 +768,12 @@ def build_chapters_routers(
                         "confidence": round(conf, 3), "message": NOT_PUBLISHED_MESSAGE}
             allowed, detected = list(pub.get("notion_ids") or []), []
 
-        registry = registry_store.load()
+        registry = registry_store.load_shared()
         if not detected:
             keywords = {n: (registry.get(n) or {}).get("keywords") or [] for n in allowed}
             detected = [n for n, _ in scan_match.score_notions(body.text, neighbors, allowed, keywords)]
-        data = json_bac_store.load()
-        view = build_student_view(data, registry, courses_store.load(), f, m, chapitre, detected)
+        data = json_bac_store.load_shared()
+        view = build_student_view(data, registry, courses_store.load_shared(), f, m, chapitre, detected)
         if exercise:  # pas de doublon : l'exercice reconnu est affiché à part
             for n in view["notions"]:
                 n["occurrences"] = [o for o in n["occurrences"] if o["id"] != exercise["id"]]
@@ -801,7 +806,7 @@ def build_chapters_routers(
         m = _canon_matiere((body.matiere or "").strip().lower()) if body.matiere else None
         if m is not None and m not in ("math", "pc", "svt"):
             raise HTTPException(400, "matiere doit être math, pc ou svt.")
-        pubs = publications.load()
+        pubs = publications.load_shared()
 
         def visible(e: dict) -> bool:
             if e.get("verifie_pdf"):
@@ -831,13 +836,13 @@ def build_chapters_routers(
         f = filiere.strip().upper()
         if f not in FILIERES:
             raise HTTPException(400, "filiere invalide.")
-        pubs = publications.load()
+        pubs = publications.load_shared()
 
         def is_published(fil: str, m: str, c: str) -> bool:
             p = pubs.get(chapter_key(fil, m, c))
             return bool(p and p.get("status") == "published")
 
-        data = json_bac_store.load()
+        data = json_bac_store.load_shared()
         if annee is None:
             return catalog_browse.index(data, f, chapters_of=_chapters_of, is_published=is_published)
         return catalog_browse.year(data, f, annee, chapters_of=_chapters_of, is_published=is_published)
@@ -853,7 +858,7 @@ def build_chapters_routers(
         f = (body.filiere or "").strip().upper() or None
         if f and f not in FILIERES:
             raise HTTPException(400, "filiere invalide.")
-        pubs = publications.load()
+        pubs = publications.load_shared()
 
         def is_published(fil: str, m: str, c: str) -> bool:
             if m == "svt":
@@ -862,9 +867,9 @@ def build_chapters_routers(
             return bool(p and p.get("status") == "published")
 
         out = catalog_search.search(
-            svt_sujets.with_verified_svt(json_bac_store.load()), scan_match.get_index(json_bac_store), body.query,
+            svt_sujets.with_verified_svt(json_bac_store.load_shared()), scan_match.get_index(json_bac_store), body.query,
             default_filiere=f, is_published=is_published, chapters_of=_chapters_of,
-            canon_matiere=_canon_matiere, registry=registry_store.load(), limit=body.limit,
+            canon_matiere=_canon_matiere, registry=registry_store.load_shared(), limit=body.limit,
             extra_index=svt_index(),
         )
         if search_log is not None:
