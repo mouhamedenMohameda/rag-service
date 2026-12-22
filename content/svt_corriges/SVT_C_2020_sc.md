@@ -1,6 +1,6 @@
 ## Exercice 1
 @fig 1 p1 520,122,729,256 | Cellule germinale 1 et cellule germinale 2 | (Document
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Dessin peu net et coupé à droite : le nombre de chromosomes de la cellule 1 est à vérifier par un professeur sur un meilleur scan.
+@note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Dessin peu net et coupé à droite. Noms, divisions et phases conformes au corrigé d'un exercice identique du manuel Essebil (SN 7D et C, tome 1), avec 3 paires de chromosomes.
 @calc Eq(2*2 + 2, 6)
 Avec 2 paires d'autosomes et une paire de chromosomes sexuels, 2n = 6.
 

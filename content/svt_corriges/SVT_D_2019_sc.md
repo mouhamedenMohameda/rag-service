@@ -45,7 +45,7 @@
 ## Exercice 3
 @fig 1 p1 450,848,772,952 | Document 1 : phases de la spermatogenèse, cellules 1 à 5 | 1-Identifiez
 @fig 2 p1 664,952,775,1108 | Document 2 : figures a et b, repères 1 à 4 | 1-Légendez
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Repères 3 et 4 du document 2 lus sur une photo peu nette ; à valider par un professeur.
+@note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Phases, cellules et évènements conformes au manuel Essebil (SN 7D et C). Repère 4 du document 2 : ce manuel répond « placenta » ; à ce stade, c'est le trophoblaste, qui le formera.
 **A.**
 
 **1.** A = **accroissement** ; B = **différenciation** (spermiogenèse) ; C = **multiplication** ; D = **maturation** (méiose).
@@ -60,7 +60,7 @@
 
 **B.**
 
-**1.** 1 = ovocyte II entouré de la corona radiata ; 2 = follicule rompu ; 3 = cavité du blastocyste ; 4 = trophoblaste qui s'enfonce dans la muqueuse utérine.
+**1.** 1 = ovocyte II entouré de la corona radiata ; 2 = follicule rompu ; 3 = bouton embryonnaire ; 4 = trophoblaste, qui s'enfonce dans la muqueuse utérine et formera le placenta.
 
 **2.** Figure a : **ovulation**. Figure b : **nidation**.
 

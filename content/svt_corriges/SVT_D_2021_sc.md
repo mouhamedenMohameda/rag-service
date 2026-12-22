@@ -1,7 +1,7 @@
 ## Exercice 1
 @fig 1 p1 496,250,722,318 | Électrophorèse de l'ADN des familles A et B (P : parents, E : enfants) | 1-
 @fig 2 p1 556,340,722,490 | Caryotype du fœtus | a- Donnez deux
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). À valider par un professeur.
+@note Corrigé BacUp, non officiel (aucun corrigé trouvé).
 **1. a)** Les deux parents de Moussa sont sains. Dans la famille A, P1 n'a que A1 et P2 n'a que A2 : l'un des deux n'a que l'allèle muté, il est donc malade. La famille A est celle de Sidi et **la famille B est celle de Moussa**.
 
 **b)** Dans la famille B, P1 est sain et n'a que A1 : **A1 est l'allèle normal**, **A2 l'allèle muté**.

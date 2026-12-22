@@ -23,7 +23,7 @@
 
 ## Exercice 2
 @fig 1 p1 585,745,812,955 | Coopération entre les cellules C1 à C5 | 1-
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Question 2 : les noms des phases varient selon les cours ; à valider par un professeur.
+@note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Question 2 : phases nommées comme dans le manuel Essebil (SN 7D et C, tome 2), induction puis amplification ; les noms varient selon les cours.
 **1.**
 - C1 : **macrophage**, cellule présentatrice de l'antigène (vésicules de phagocytose, CMH) ;
 - C2 : **lymphocyte B**, qui fixe l'antigène par ses anticorps membranaires ;

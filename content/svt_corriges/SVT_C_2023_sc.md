@@ -46,7 +46,7 @@
 
 ## Exercice 3
 @fig 1 p1 500,836,738,956 | Document 1 : température de Madame X du 19 mai au 13 juin | (Document 1
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Dates lues sur le graphique, à un jour près ; durées de vie habituelles : 3 à 4 jours pour les spermatozoïdes, 1 à 2 jours pour l'ovule.
+@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Dates lues sur le graphique, à un jour près ; durées de vie du manuel de l'IPN : 3 à 4 jours pour les spermatozoïdes, 24 heures pour l'ovule.
 @calc Eq(31 - 21 + 11, 21)
 **1.** L'ovulation correspond au dernier point bas avant la montée de température. On en voit deux : le 21 mai et le 11 juin. Le cycle dure donc environ **21 jours**.
 
@@ -54,9 +54,9 @@
 
 **b)** Menstruation : vers le **5 juin**, quand la température chute, soit 14 à 15 jours après la première ovulation.
 
-**3.** La fécondation est possible de 3 à 4 jours avant l'ovulation (survie des spermatozoïdes) à 1 ou 2 jours après (survie de l'ovule) :
-- environ du 18 au 23 mai ;
-- environ du 8 au 13 juin.
+**3.** La fécondation est possible de 3 à 4 jours avant l'ovulation (survie des spermatozoïdes) à 24 heures après (survie de l'ovule) :
+- environ du 17 au 22 mai ;
+- environ du 7 au 12 juin.
 
 **4. a)** C'est la **méthode des températures**, une forme d'abstinence périodique.
 

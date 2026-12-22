@@ -49,12 +49,12 @@ Le maximum des œstrogènes et l'apparition de la progestérone situent l'ovulat
 
 ## Exercice 2
 @fig 1 p1 410,755,860,900 | Document 3 : tracés a, b et c en fonction des étirements E1 à E4 | (Document 3
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé).
+@note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Sur le dessin, le tracé c ne commence qu'à E2 ; dans le manuel Essebil, E1 est sous le seuil et ne donne pas de potentiel d'action. Mêmes propriétés dans ce manuel.
 **1.** Tracé a : l'amplitude du potentiel de récepteur monte de 10 à plus de 40 mV quand l'étirement augmente. Le potentiel de récepteur est **graduable** : son amplitude dépend de l'intensité du stimulus.
 
 **2.** Tracé b : l'amplitude du potentiel d'action reste à 100 mV pour tous les étirements. Le potentiel d'action obéit à la **loi du tout ou rien**.
 
-**3.** Tracé c : la fréquence des potentiels d'action passe de 4 à 12 quand l'étirement augmente. Le message nerveux est **codé en fréquence**.
+**3.** Tracé c : la fréquence des potentiels d'action passe de 4 à 12 quand l'étirement augmente de E2 à E4. Le message nerveux est **codé en fréquence**.
 
 **4.** Le fuseau neuromusculaire est un **récepteur sensible à l'étirement** (mécanorécepteur). Il transforme l'étirement du muscle en message nerveux : c'est un **transducteur**. Il renseigne la moelle épinière sur l'état du muscle.
 

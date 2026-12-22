@@ -1,6 +1,6 @@
 ## Exercice 1
 @fig 1 p1 590,142,745,248 sauf 588,180,596,192 | Caractéristiques d'un gisement de pétrole, repères 1 à 8 | Annotez
-@note Corrigé BacUp, non officiel. Comparé à un corrigé manuscrit non officiel : même légende. En A.2, ce corrigé cite « Affolé et Hodhs » à la place de la dorsale Réguibat ; à valider par un professeur.
+@note Corrigé BacUp, non officiel. Comparé à un corrigé manuscrit non officiel : même légende. En A.2, les quatre unités sont celles du manuel de 7C ; le corrigé manuscrit cite « Affolé et Hodhs », qui est dans ce manuel une zone d'eaux de surface.
 **A.**
 
 **1.**

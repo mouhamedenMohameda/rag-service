@@ -1,5 +1,5 @@
 ## Exercice 1
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Item 6 : à valider par un professeur.
+@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Item 6 : réponse conforme au manuel de 7C.
 | Item | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | Réponse | c | c | c | b | a | c |
@@ -14,7 +14,7 @@
 
 **5.** **Réponse a.** La paléontologie est l'étude des fossiles.
 
-**6.** **Réponse c.** Cette bordure appartient au socle ancien, formé de roches métamorphiques et de granites.
+**6.** **Réponse c.** Cette bordure est la dorsale Réguibat, un socle ancien formé de roches métamorphiques et de granites.
 
 ## Exercice 2
 @fig 1 p1 688,568,860,664 | Document 1 : évènements E1 et E2, repères 1 à 6 | 1-

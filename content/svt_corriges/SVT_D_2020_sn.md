@@ -82,7 +82,7 @@ Croisement C × D :
 
 ## Exercice 3
 @fig 1 p2 562,334,822,456 | Événements E1 et E2, repères 1 à 6 | 1-Nommez
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Femme Z : pilule combinée retenue comme cas le plus probable. Repères 3 et 4 du dessin peu nets. À valider par un professeur.
+@note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Légende du document et état des femmes Y et Z conformes au corrigé du manuel Essebil (SN 7D et C, tome 2).
 **A.**
 
 **1.** Courbe : temps en abscisse, épaisseur en ordonnée. Elle part de 6 mm au 1er jour, descend à 2 mm au 5ème jour, remonte à 5 mm au 15ème jour et à 8 mm au 27ème jour, puis redescend à 6 mm au 28ème jour.
@@ -107,7 +107,7 @@ Croisement C × D :
 
 **1.** E1 est l'**ovulation**, E2 la **menstruation**.
 
-**2.** 1 = ovocyte II entouré de la corona radiata ; 2 = follicule rompu ; 3 = granulosa ; 4 = thèques ; 5 = couche fonctionnelle de l'endomètre, qui se détache ; 6 = couche basale, qui reste en place.
+**2.** 1 = ovocyte II entouré de la corona radiata ; 2 = follicule rompu ; 3 = granulosa ; 4 = thèques ; 5 = endomètre, dont la partie superficielle se détache ; 6 = myomètre.
 
 **3. a)** X est le **corps jaune**.
 
@@ -125,7 +125,7 @@ Croisement C × D :
 
 ## Exercice 4
 @fig 1 p2 500,616,860,778 | Circuit neuronique : neurones N1 et N2, motoneurone M, oscilloscopes O1 et O2 | 1-Nommez
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Potentiel de repos pris à −70 mV, comme l'indique la question 4.
+@note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Potentiel de repos pris à −70 mV, comme l'indique la question 4. Même hypothèse retenue à la question 4.3 dans le manuel Essebil (SN 7D et C, tome 2).
 @calc Eq(-52 - (-70), 18)
 @calc Eq(-75 - (-70), -5)
 **1.**

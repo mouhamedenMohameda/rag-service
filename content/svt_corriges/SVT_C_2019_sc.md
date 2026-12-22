@@ -59,7 +59,7 @@ La fille 5 est saine et n'a qu'un type d'ADN : elle est homozygote.
 @lire [?]-Expliquez le mécanisme => 2- Expliquez le mécanisme
 @lire [?]-Citez => 3- Citez
 @lire [?]-Expliquez comment => 4- Expliquez comment
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Lettres et numéros coupés au bord du scan rétablis. Repères 1 et 2 du document 2 : le pronucléus mâle est reconnu à l'aster dessiné à côté. À valider par un professeur.
+@note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Lettres et numéros coupés au bord du scan rétablis. Légende du document 2 conforme au corrigé du manuel Essebil (SN 7D et C, tome 2).
 **A.**
 
 **1.**

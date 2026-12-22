@@ -10,7 +10,7 @@ Exemple : les trilobites caractérisent l'ère primaire, les ammonites l'ère se
 
 ## Exercice 2
 @fig 1 p1 665,268,858,438 | Variation des hormones H1, H2 et H3 au cours du cycle de la femme X | 1-
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Question 6 : estimation fondée sur une nidation 6 à 7 jours après la fécondation ; à valider par un professeur.
+@note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Question 6 : estimation fondée sur une nidation 6 à 7 jours après la fécondation ; le manuel Essebil (SN 7D et C, tome 2) trouve le 12ème jour dans un exercice semblable.
 @calc Eq(6 + 7, 13)
 **1.**
 - **H1 = LH** : taux faible, avec un seul pic très élevé vers le 13ème ou 14ème jour, juste avant l'ovulation.

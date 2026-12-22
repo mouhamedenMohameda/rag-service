@@ -23,7 +23,7 @@
 **8.** **Réponse c.** Quand la pression baisse, les barorécepteurs du sinus carotidien sont moins stimulés : la fréquence des potentiels d'action du nerf de Hering diminue. Le cœur est ensuite accéléré et les vaisseaux se contractent.
 
 ## Exercice 2
-@note Corrigé BacUp, non officiel. Question 4 : une proposition de professeur (non officielle) répond l'inverse (« oui », par le complexe d'attaque membranaire) ; à faire trancher par un professeur de SVT. Sujet ressaisi, à comparer à un scan officiel.
+@note Corrigé BacUp, non officiel. Question 4 : le manuel Essebil (SN 7D et C, tome 2) répond « non » à une question semblable, pour la même raison ; une proposition de professeur (non officielle) répond « oui », par le complexe d'attaque membranaire. Sujet ressaisi, à comparer à un scan officiel.
 **1.** On mesure des anticorps libérés dans le plasma : c'est une réponse immunitaire spécifique **à médiation humorale** (RIMH).
 
 **2.** Comparons les deux injections du même virus.
