@@ -32,7 +32,7 @@ def test_aucun_doublon_avec_les_autres_modules():
 
 
 def test_chaque_exercice_a_correction_note_et_figures():
-    assert len(sa.ENONCES) >= 32
+    assert len(sa.ENONCES) >= 65
     for eid, it in sa.ENONCES.items():
         assert len(sa.CORRECTIONS[eid]["correction"]) > 200, eid
         assert it["note"].endswith("."), eid
@@ -49,7 +49,7 @@ def test_toutes_les_questions_ont_une_reponse():
     num = re.compile(r"(?m)^\*\*(\d+)\.")
     for eid, it in sa.ENONCES.items():
         assert num.findall(it["enonce"]) == list(dict.fromkeys(num.findall(it["enonce"]))) or "**A.**" in it["enonce"] \
-            or "**I.**" in it["enonce"], eid
+            or "**B.**" in it["enonce"] or "**I.**" in it["enonce"], eid
         assert set(num.findall(it["enonce"])) <= set(num.findall(sa.CORRECTIONS[eid]["correction"])), eid
 
 
@@ -65,7 +65,8 @@ def test_enonces_gardent_les_mots_du_sujet_verifie():
     bruts = {r["id"]: r["ennonce_complet"] for r in svt_sujets.rows()}
     for eid, it in sa.ENONCES.items():
         texte = set(mots(it["enonce"]))
-        manque = {m for m in mots(bruts[eid]) if m not in texte}
+        brut = "\n".join(l for l in bruts[eid].splitlines() if not sa._LEGENDE.match(l.strip()))
+        manque = {m for m in mots(brut) if m not in texte}
         assert manque <= {"tableau", "points", "point", "maîtrise", "maitrise", "connaissances", "compétences",
                           "méthodologiques", "exploitation", "documents"}, (eid, manque)
 

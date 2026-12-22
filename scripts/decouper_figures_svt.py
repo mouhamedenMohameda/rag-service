@@ -42,6 +42,8 @@ def main() -> int:
             list(ex.map(rendre, pages))
         for f in todo:
             im = Image.open(Path(tmp) / f"{f['pdf'][:-4]}-{f['page']}.png").convert("L")
+            for c in f["caches"]:
+                im.paste(255, [2 * v for v in c])
             im = ImageOps.autocontrast(im.crop([2 * v for v in f["zone"]]), cutoff=1)
             im.save(sortie / f["fichier"], quality=82, optimize=True)
             print("+", f["fichier"], im.size)

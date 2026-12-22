@@ -16,6 +16,8 @@ On n'écrit donc à la main que ce qui manque, dans un fichier par épreuve,
   pixels à 110 dpi), découpée par ``scripts/decouper_figures_svt.py`` dans
   app/public/static/figures/svt/<id>-docN.jpg. Le repère est le début de la
   ligne d'énoncé AVANT laquelle la figure est placée (vide : à la fin).
+  ``x0,y0,x1,y1 sauf a,b,c,d;…`` blanchit des zones (réponse manuscrite d'un
+  élève sur le scan).
 - ``@note`` : source du corrigé et écarts. « non officiel » est obligatoire
   quand aucun corrigé officiel n'existe (la banque s'en sert).
 - ``@calc`` : expression sympy vraie, rejouée par content_check.py (CHECKS).
@@ -53,7 +55,8 @@ DEJA_CORRIGES = {
 }
 
 _EXO = re.compile(r"^## Exercice (\d+)\s*$", re.M)
-_FIG = re.compile(r"^@fig (\w+) p(\d) (\d+),(\d+),(\d+),(\d+) \| ([^|]+?) \|(?: (.*))?$")
+_FIG = re.compile(r"^@fig (\w+) p(\d) (\d+),(\d+),(\d+),(\d+)(?: sauf ([\d,;]+))? \| ([^|]+?) \|(?: (.*))?$")
+_LEGENDE = re.compile(r"^\((?:Document|Pédigrée)\b.*\)$")
 _POINTS = re.compile(r"\s*\(\s*\d+(?:[.,]\d+)?\s*(?:pts?|points?)\s*\)")
 
 
@@ -78,6 +81,8 @@ def _tableau(ligne: str) -> str:
 def mise_en_forme(enonce: str, figures: list[dict]) -> str:
     """Transcription brute → Markdown de l'appli (mêmes mots, mêmes numéros)."""
     lignes = [l.strip() for l in enonce.splitlines() if l.strip()]
+    # « A- 1- Définir… » : la partie et sa première question sur deux lignes.
+    lignes = [m for l in lignes for m in re.sub(r"^([A-D]\s*-)\s*(?=\d+\s*-)", r"\1\n", l).split("\n")]
     lignes = [l for l in lignes if not re.match(r"^I{1,2}\s*-\s*(Ma[iî]trise|Compétences)", l)]
     restantes = list(figures)
     out: list[str] = []
@@ -85,10 +90,12 @@ def mise_en_forme(enonce: str, figures: list[dict]) -> str:
         for f in [f for f in restantes if f["avant"] and l.startswith(f["avant"])]:
             out.append(f"![{f['legende']}]({f['url']})")
             restantes.remove(f)
+        if figures and _LEGENDE.match(l):
+            continue  # description du transcripteur, remplacée par la figure
         if l.startswith("Tableau :"):
             out.append(_tableau(l))
             continue
-        titre = i == 0 and re.match(r"^(?:\d\s*-\s*)?((?:QCM|QROC|Exercice \d+)\b.*)$", l)
+        titre = i == 0 and re.match(r"^(?:\d\s*-\s*)?((?:QCM|QROC|Exercice)\b.*)$", l)
         if titre:
             out.append(f"**{titre.group(1)}**")
             continue
@@ -96,7 +103,7 @@ def mise_en_forme(enonce: str, figures: list[dict]) -> str:
         l = re.sub(r"^(\d+)\s*[-.)]\s*([a-h])\s*[-.)]\s*", r"**\1. \2)** ", l)
         l = re.sub(r"^(\d+)\s*[-.)]\s*(?=\D)", r"**\1.** ", l)
         l = re.sub(r"^([a-h])\s*[-.)]\s*", r"\1) ", l)
-        l = re.sub(r"^([A-D]|I{1,3})\s*-\s*(?=\S)", r"**\1.** ", l)
+        l = re.sub(r"^([A-D]|I{1,3})\s*-\s*(?=\S|$)", r"**\1.** ", l).strip()
         l = re.sub(r"^[-–]\s*(?=\S)", "- ", l)
         out.append(l)
     attendues = [f for f in restantes if f["avant"]]
@@ -124,7 +131,8 @@ def lire(path: Path) -> dict[int, dict]:
                 if not m:
                     raise ValueError(f"{path.name} exercice {num} : ligne @fig illisible : {l}")
                 d["figures"].append({"n": m[1], "page": int(m[2]), "zone": tuple(int(m[k]) for k in range(3, 7)),
-                                     "legende": m[7].strip(), "avant": (m[8] or "").strip()})
+                                     "caches": [tuple(int(v) for v in c.split(",")) for c in (m[7] or "").split(";") if c],
+                                     "legende": m[8].strip(), "avant": (m[9] or "").strip()})
             elif l.startswith("@note "):
                 d["note"] = (d["note"] + " " + l[6:]).strip()
             elif l.startswith("@calc "):
@@ -152,7 +160,8 @@ def _charger() -> None:
             for f in d["figures"]:
                 nom = f"{eid}-doc{f['n']}.jpg"
                 f["url"] = FIG + nom
-                FIGURES.append({"id": eid, "pdf": s["sujet_pdf"], "page": f["page"], "zone": f["zone"], "fichier": nom})
+                FIGURES.append({"id": eid, "pdf": s["sujet_pdf"], "page": f["page"], "zone": f["zone"],
+                                "caches": f["caches"], "fichier": nom})
             enonce = mise_en_forme(s["ennonce_complet"], d["figures"]) + "\n"
             ENONCES[eid] = {"chapitre": s["chapitre"], "chapitres": s["chapitres"][1:], "enonce": enonce,
                             "note": d["note"], "replace_ocr": True}

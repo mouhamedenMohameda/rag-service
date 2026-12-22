@@ -35,7 +35,7 @@ CHAPITRES: dict[str, list[dict]] = {
         _n("genetique", "linkage", "Gènes liés et distance entre gènes",
            ["gènes liés", "centimorgan", "taux de recombinaison", "recombiné", "crossing", "carte factorielle"]),
         _n("genetique", "arbres", "Arbres généalogiques et maladies héréditaires",
-           ["pedigree", "arbre généalogique", "maladie héréditaire", "anomalie héréditaire", "tare héréditaire"]),
+           ["pedigree", "pédigrée", "anomalie génétique", "arbre généalogique", "maladie héréditaire", "anomalie héréditaire", "tare héréditaire"]),
         _n("genetique", "caryotype", "Caryotype et anomalies chromosomiques",
            ["caryotype", "klinefelter", "trisomie", "turner", "non-disjonction"]),
         _n("genetique", "adn", "Allèles et analyse de l'ADN",
@@ -83,8 +83,11 @@ CHAPITRES: dict[str, list[dict]] = {
            ["glycémie", "insuline", "glucagon", "diabète", "pancréas"]),
     ],
     GEO: [
-        _n("geologie", "geologie", "Géologie",
-           ["roche", "plaque", "magma", "minéra", "sédiment", "faille", "tectonique"]),
+        _n("geologie", "eau", "Eaux souterraines", ["nappe", "aquifère", "piézométrique", "hydrogéolog"]),
+        _n("geologie", "ressources", "Pétrole, minerais et géologie de la Mauritanie",
+           ["pétrole", "hydrocarbure", "minerai", "gisement", "réguibat", "rgueibat", "taoudéni"]),
+        _n("geologie", "fossiles", "Fossiles, stratigraphie et roches",
+           ["fossile", "stratigraph", "paléontolog", "sédiment", "magma", "tectonique"]),
     ],
 }
 
