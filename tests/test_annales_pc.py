@@ -130,6 +130,44 @@ def test_fichier(client: TestClient):
         assert client.get(f"/catalog/annales-pc/file/{bad}", headers=H).status_code == 404
 
 
+def test_fichier_deja_chez_l_eleve(client: TestClient):
+    """Même version : 304 sans un octet de PDF. ``v`` de l'index = ETag."""
+    url = "/catalog/annales-pc/file/PC_C_2019_sn_sujet.pdf"
+    etag = client.get(url, headers=H).headers["etag"]
+    d = client.get("/catalog/annales-pc?filiere=C", headers=H).json()
+    y19 = next(y for y in d["years"] if y["annee"] == 2019)
+    assert etag == f'"{y19["sessions"][0]["sujets"][0]["v"]}"'
+    for sent in (etag, f"W/{etag}", f'"autre", {etag}'):
+        r = client.get(url, headers={**H, "If-None-Match": sent})
+        assert (r.status_code, r.content) == (304, b"")
+    assert client.get(url, headers={**H, "If-None-Match": '"autre"'}).content == PDF
+
+
+@pytest.mark.parametrize("sent,start,end", [
+    ("bytes=0-99", 0, 99),
+    ("bytes=6000-", 6000, len(PDF) - 1),
+    ("bytes=-10", len(PDF) - 10, len(PDF) - 1),
+    ("bytes=0-999999", 0, len(PDF) - 1),
+])
+def test_fichier_par_morceaux(client: TestClient, sent, start, end):
+    url = "/catalog/annales-pc/file/PC_C_2019_sn_sujet.pdf"
+    r = client.get(url, headers={**H, "Range": sent})
+    assert r.status_code == 206
+    assert r.content == PDF[start:end + 1]
+    assert r.headers["content-range"] == f"bytes {start}-{end}/{len(PDF)}"
+    assert r.headers["content-length"] == str(end - start + 1)
+
+
+def test_fichier_plage_refusee_ou_ignoree(client: TestClient):
+    url = "/catalog/annales-pc/file/PC_C_2019_sn_sujet.pdf"
+    assert client.get(url, headers={**H, "Range": "bytes=999999-"}).status_code == 416
+    for sent in ("bytes=0-1,5-6", "octets=0-1", "bytes=-", "bytes=9-2"):
+        assert client.get(url, headers={**H, "Range": sent}).status_code == 200
+    # Le PDF a été remplacé pendant un téléchargement : on renvoie tout.
+    r = client.get(url, headers={**H, "Range": "bytes=5-", "If-Range": '"ancienne"'})
+    assert (r.status_code, r.content) == (200, PDF)
+
+
 def test_cle_et_serie(client: TestClient):
     assert client.get("/catalog/annales-pc?filiere=C").status_code == 401
     assert client.get("/catalog/annales-pc/file/PC_C_2019_sn_sujet.pdf").status_code == 401

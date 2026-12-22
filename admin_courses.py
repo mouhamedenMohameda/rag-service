@@ -34,6 +34,8 @@ from typing import Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, Header, Query
 from pydantic import BaseModel
 
+from json_cache import load_shared
+
 log = logging.getLogger("rag-admin-courses")
 
 _lock = threading.RLock()
@@ -69,6 +71,10 @@ class CoursesStore:
         except json.JSONDecodeError as e:
             log.error("cours.json corrompu (%s)", e)
             raise HTTPException(500, f"cours.json corrompu : {e}. Voir backups.")
+
+    def load_shared(self) -> dict[str, dict]:
+        """Comme ``load``, gardé en mémoire (json_cache.py) : lecture seule."""
+        return load_shared(self.path, self.load)
 
     def save(self, data: dict[str, dict]) -> None:
         with _lock:
