@@ -1,0 +1,156 @@
+{
+ "SVT_D_2019_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2019_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2019_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.86,
+  "mots_retrouves_ocr": 0.99,
+  "mots_compares": 943,
+  "ecarts_relus": [
+   "3.75 (« 3.75pts » mal lu par l'OCR)",
+   "in vitro, mais au stade, alors, strict, implanté, caryotype (haut de la page 2, scan abîmé : relus sur capture ×3)"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Indices des jours du tableau de l'exercice 3 B et des jours des questions B c et B 4 : illisibles, notés J[?]",
+   "Numéro du 2e exercice peu lisible (« Exercice 2 » d'après l'ordre)"
+  ],
+  "relecteur": null
+ },
+ "SVT_D_2023_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2023_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2023_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.79,
+  "mots_retrouves_ocr": 0.991,
+  "mots_compares": 901,
+  "ecarts_relus": [
+   "« I- Maitrise des connaissances » : titre au-dessus des bandes capturées, lu sur la page entière",
+   "pistil, enceinte, voir dispositif, 2.5, 1.25 ",
+   " tableaux (68/90, 150/110 ",
+   " 98 et 101 drosophiles) relus sur les captures ×3"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Indice du neurone dans II-3 illisible (N1 ou N3), noté N[?]"
+  ],
+  "relecteur": null
+ },
+ "SVT_D_2024_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2024_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2024_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.597,
+  "mots_retrouves_ocr": 0.955,
+  "mots_compares": 858,
+  "ecarts_relus": [
+   "Scan penché et taché (redressé de 1,5 à 2° pour l'OCR) : 39 mots non retrouvés par l'OCR (connaissances, artérielle, neurohormone, stérilité, obstruction, tendon, fuseau…) relus un par un sur les captures ×3,5",
+   "Tableau progestérone (semaines 4 à 40, taux 20 à 160 ng/ml) et effectifs 99/101/102/98 relus sur la capture ×3,5"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Mot arabe manuscrit (tampon/annotation) sur le scan, non transcrit",
+   "Premier temps du tableau précédé d'une marque (lu 4)",
+   "Mots coupés au bord droit de la page 2 (« 12 », « pratiqués », « toutes les ») complétés d'après la ligne"
+  ],
+  "relecteur": null
+ },
+ "SVT_D_2024_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2024_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2024_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.718,
+  "mots_retrouves_ocr": 0.98,
+  "mots_compares": 1003,
+  "ecarts_relus": [
+   "VIH, sinus, aldostérone, angiotensine, rénine, ADH, 2.25, ayant, caractéristiques, J42, décrit, sévit, héréditaire, Baba, NB, muté, circuit, SB, tirées, structures : scan photographié taché ",
+   " relus sur les captures ×3,2 à ×3,4",
+   "Tableau des jours (14 à 42) et des taux : relu case par case sur la capture ×3,4"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Écriture manuscrite d'un élève sur le scan (« Recopions le tableau et le compléter »), non transcrite",
+   "Numéros des éléments du document de l'exercice 3 A lus sur la figure"
+  ],
+  "relecteur": null
+ },
+ "SVT_D_2025_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2025_sc_sujet_ressaisi.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2025_sc_sujet_ressaisi.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.795,
+  "mots_retrouves_ocr": 0.979,
+  "mots_compares": 921,
+  "ecarts_relus": [
+   "immunogènes, II, antigène, LT4, LB, LT8, thymus, inférieure à 60 millions, ml, empêchant la libération, déterminisme, 94, 0.75 : QCM en deux colonnes et gras mal lus par l'OCR ",
+   " relus sur les captures ×2,4 à ×3"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Sujet ressaisi (retapé), pas un scan"
+  ],
+  "relecteur": null
+ },
+ "SVT_D_2025_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2025_sn_sujet_ressaisi.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2025_sn_sujet_ressaisi.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.767,
+  "mots_retrouves_ocr": 0.989,
+  "mots_compares": 1098,
+  "ecarts_relus": [
+   "sac, agit, régulateur, augmentation, référant, cas (×2), compléter, chat, anesthésié, Ri, potentiels, 9/16 : texte imprimé net, l'OCR lit mal le gras ",
+   " relus sur les captures ×2,2 et ×2,6"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Sujet ressaisi (retapé), pas un scan"
+  ],
+  "relecteur": null
+ },
+ "SVT_D_2026_sc": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2026_sc_sujet_ressaisi.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2026_sc_sujet_ressaisi.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.829,
+  "mots_retrouves_ocr": 0.994,
+  "mots_compares": 789,
+  "ecarts_relus": [
+   "T8, HLAII, CD4 (indices), longue, II : relus sur la capture ×2,6"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Sujet ressaisi (retapé), pas un scan",
+   "Page 1 du sujet : bas de l'exercice 1 (courbe et dosages) poursuivi en page 2"
+  ],
+  "relecteur": null
+ },
+ "SVT_D_2026_sn": {
+  "date": "2026-12-19",
+  "pdf": "SVT_D_2026_sn_sujet_ressaisi.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-svt/pdf/SVT_D_2026_sn_sujet_ressaisi.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux relus à part (l'OCR ne les lit pas)",
+  "accord_ocr": 0.834,
+  "mots_retrouves_ocr": 0.996,
+  "mots_compares": 1057,
+  "ecarts_relus": [
+   "fonction, phénotypiquement (mots coupés en fin de ligne dans le PDF) ",
+   " mv ",
+   " localisation ",
+   " 0,8 (tableau) : relus sur les captures ×3"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "Sujet ressaisi (retapé), pas un scan",
+   "Notations Ab/aB et ab/ab écrites en fraction dans le PDF (QCM 4)"
+  ],
+  "relecteur": null
+ }
+}
