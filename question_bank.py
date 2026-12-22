@@ -180,15 +180,19 @@ _PART_LINE = re.compile(
 _LABEL_LINE = re.compile(
     r"^[ \t>#*_\-•]*(?:Q(?:uestion)?\s*)?"
     r"(?P<num>[1-9]\d?(?:\s*[.\-]\s*[1-9]\d?){0,3})"
-    r"(?P<sep>\s*(?:°|º)?\s*[.)\-:/]?\s*(?:°|º)?)"
+    r"(?P<sep>\s*(?:°|º)?\s*[.)\-–:/]?\s*(?:°|º)?)"
     r"(?:\s*[.\-]?\s*(?P<sub>[a-h])\s*[)/])?"
     r"[ \t*_]+(?P<next>\S+)",
     re.M,
 )
 _SUB_LINE = re.compile(r"^[ \t>#*_\-•]*(?P<sub>[a-h])\s*[)/][ \t*_]+(?P<next>\S+)", re.M)
-# Numéros collés à la consigne, courants en SVT : « 1-Le croisement… », « a-Que concluez-vous ? »
+# Numéros collés à la consigne, courants en SVT : « 1-Le croisement… », « 7 -Que… », « 1.Pourquoi… », « a-Que concluez-vous ? »
 # (tiret puis majuscule, en début de ligne).
-_LABEL_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<num>[1-9]\d?)(?P<sep>-)(?:(?P<sub>[a-h])-)?(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
+_LABEL_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<num>[1-9]\d?)[ \t]?(?P<sep>-|\.(?=[A-ZÀ-ÖØ-Þ][a-zà-ÿ’']))(?:(?P<sub>[a-h])-[ \t]*)?(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
+# « 1.1.Interprétez… », « 1-4Comment… », « 3.1.le rôle… » (lu « 3-1le rôle » sur photo) :
+# numéro à plusieurs niveaux collé à la consigne.
+_LABEL_TIGHT_MULTI = re.compile(
+    r"^[ \t>#*_•]*(?P<num>[1-9]\d?(?:[.\-][1-9]\d?){1,2})(?P<sep>[.\-]?)(?P<sub>(?!))?(?P<next>[A-ZÀ-ÖØ-Þ](?:[a-zà-ÿ’']\S*|(?=[ \t]+[a-zà-ÿ]))|(?<=[.\-])[a-zà-ÿ]{2,}\S*|(?<=\d)(?:le|la|les|un|une|des|du|en|on|il|ils|elle|elles|ce|ces|cette|quel|quelle|quels|quelles)(?=[ \t]))", re.M)
 _SUB_TIGHT = re.compile(r"^[ \t>#*_•]*(?P<sub>[a-h])[ \t]*-[ \t]*(?P<next>[A-ZÀ-ÖØ-Þ]\S*)", re.M)
 _LABEL_INLINE = re.compile(
     r"(?<=[.;:?!])[ \t]+(?P<num>[1-9]\d?(?:\s*[.\-]\s*[1-9]\d?){1,3}|[1-9]\d?\s*[)°])"
@@ -227,6 +231,10 @@ def _blank(m: re.Match) -> str:
     return " " * len(m.group(0))
 
 
+# Transcription d'un scan dont le numéro de question est coupé : « [?]-Tracer… ».
+_LABEL_UNREADABLE = re.compile(r"^[ \t]*\[\?\][ \t]*[.\-–)][ \t]*(?P<next>[A-Za-zÀ-ÖØ-öø-ÿ](?:[a-zà-ÿ'’]|[ \t]+[a-zà-ÿ]))", re.M)
+
+
 def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
     """Texte (élève ou annale) → (préambule, questions). Sans numéro : une seule question."""
     raw = (text or "").replace("\r", "")
@@ -256,12 +264,12 @@ def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
             hits.append((m.start(), m.end() + nm.end(), part, num, nm.group(2) or "", None))
         else:
             hits.append((m.start(), m.end(), part, "", "", None))
-    for rx in (_LABEL_LINE, _LABEL_INLINE, _LABEL_TIGHT):
+    for rx in (_LABEL_LINE, _LABEL_INLINE, _LABEL_TIGHT, _LABEL_TIGHT_MULTI):
         for m in rx.finditer(t):
             num = re.sub(r"\s+", "", m.group("num")).replace("-", ".").rstrip(")°")
             sep = m.group("sep") or ""
             multi = "." in num
-            if not multi and not re.search(r"[.)°º:/\-]", sep) and not m.group("sub"):
+            if not multi and not re.search(r"[.)°º:/\-–]", sep) and not m.group("sub"):
                 continue  # « 2 moles… » n'est pas un numéro
             if not _next_ok(m.group("next"), rx is not _LABEL_INLINE):
                 continue
@@ -271,6 +279,8 @@ def split_student(text: str) -> tuple[str, list[StudentQuestion]]:
                 if _open_paren(t, m.start("num")) or _REF_BEFORE.search(t[max(0, m.start("num") - 12): m.start("num")]):
                     continue  # « (fig. 1). », « voir doc. 2) »
             hits.append((m.start("num"), m.start("next"), "", num, m.group("sub") or "", None))
+    for m in _LABEL_UNREADABLE.finditer(t):  # sujet SVT : numéro illisible sur le scan, noté « [?]- »
+        hits.append((m.start(), m.start("next"), "", "?", "", None))
     for m in list(_SUB_LINE.finditer(t)) + list(_SUB_TIGHT.finditer(t)):
         if _next_ok(m.group("next"), True):
             hits.append((m.start("sub"), m.start("next"), "", "", m.group("sub"), None))

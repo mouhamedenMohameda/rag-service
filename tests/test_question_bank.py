@@ -356,7 +356,9 @@ def test_route(tmp_path, exos):
     assert cl.post("/catalog/questions", json={**body, "matiere": "bio"}, headers=H).status_code == 400
     # SVT : acceptée ; seulement les sujets vérifiés contre leur PDF, badge sans réponse
     import svt_sujets
-    sv = svt_sujets.rows()[0]
+    # un exercice à questions numérotées (certains ne sont qu'un tableau à compléter)
+    sv = next(r for r in svt_sujets.rows()
+              if sum(q.kind == "q" for q in qb.split_student(r["ennonce_complet"])[1]) >= 2)
     r = cl.post("/catalog/questions", json={"filiere": sv["filiere_id"], "text": sv["ennonce_complet"],
                                              "matiere": "svt"}, headers=H)
     assert r.status_code == 200
