@@ -37,7 +37,8 @@ même série) peuvent fournir une réponse. Maths et physique-chimie.
 
 SVT : seulement les sujets vérifiés contre leur PDF (svt_sujets.py, champ
 ``verifie_pdf``), sans corrigé : la question est reconnue (``tombee``, pour le
-badge) mais aucune réponse n'est servie (``match`` reste ``None``).
+badge) mais aucune réponse n'est servie (``match`` reste ``None``). Même chose
+pour les épreuves de PC vérifiées sans corrigé (pc_sujets.py).
 
 L'index est reconstruit quand json_bac.json change (comme scan_match.get_index).
 """
@@ -584,7 +585,10 @@ class QuestionBank:
             if not e.get("validated_by_admin"):
                 continue
             m = canon_matiere(e.get("matiere_id") or "")
-            no_answer = m == "svt"
+            # SVT vérifiée, et PC vérifiée contre son PDF sans corrigé vérifié
+            # (pc_sujets.py) : reconnue (badge), aucune réponse servie.
+            no_answer = m == "svt" or (m == "pc" and bool(e.get("verifie_pdf"))
+                                       and not (e.get("correction") or "").strip())
             if m not in ("math", "pc") and not (no_answer and e.get("verifie_pdf")):
                 continue
             enonce = e.get("ennonce_complet") or ""
@@ -1265,15 +1269,18 @@ def set_default_bank(bank: Optional[QuestionBank]) -> None:
 
 
 def get_bank(store) -> QuestionBank:
-    """Banque mise en cache tant que json_bac.json et les sujets de SVT vérifiés
-    n'ont pas changé. La SVT de json_bac.json (non vérifiée) n'y entre jamais."""
+    """Banque mise en cache tant que json_bac.json et les sujets vérifiés (SVT, PC)
+    n'ont pas changé. La SVT de json_bac.json (non vérifiée) n'y entre jamais ; la
+    PC des épreuves de pc_sujets.py y est remplacée par les énoncés vérifiés."""
+    import pc_sujets
     import svt_sujets
 
     path = store.json_path
-    key = (str(path), path.stat().st_mtime_ns if path.exists() else 0, svt_sujets.signature())
+    key = (str(path), path.stat().st_mtime_ns if path.exists() else 0, svt_sujets.signature(),
+           pc_sujets.signature())
     with _cache_lock:
         if _cache["key"] != key or _cache["bank"] is None:
-            _cache["bank"] = QuestionBank(svt_sujets.with_verified_svt(store.load()))
+            _cache["bank"] = QuestionBank(pc_sujets.with_verified_pc(svt_sujets.with_verified_svt(store.load())))
             _cache["key"] = key
         return _cache["bank"]
 
