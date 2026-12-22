@@ -1,0 +1,809 @@
+"""Énoncés — maths série C, sessions 2001 à 2009 (normales et complémentaires).
+
+Remplacent les brouillons abrégés (extraction Gemini, ~60 %) de
+scripts/fill_bac_c_math_2001_2010.py. Chaque sujet est retranscrit depuis le scan
+du sujet officiel publié dans le recueil de l'IPN « Annales du Baccalauréat
+National, Mathématiques séries C & TMGM » (IPN/Mr/2012-2013),
+MATH_C_recueil_2002-2012_corrige.pdf (pages 19 à 65), lu deux fois (lecture puis
+seconde lecture comparée) et confronté mot à mot à une lecture OCR indépendante.
+Rien n'est deviné : ce qui est illisible sur le scan est marqué et signalé dans
+la note de l'exercice ; une coquille évidente du sujet est corrigée et signalée.
+
+Numérotation : celle des cases existantes (ex1, ex2... dans l'ordre du sujet ;
+le problème est le dernier exercice).
+
+Chargé par scripts/load_enonces.py (brouillon : rien n'est validé).
+"""
+ENONCES: dict[str, dict] = {}
+CPLX = "Nombres complexes"
+FN = "Fonctions Logarithmes et Exponentielles"
+IN = "Intégration et Primitives"
+SUITES = "Suites numériques"
+SIM = "Similitudes planes directes"
+AR = "Arithmétique"
+CON = "Coniques"
+SRC = ("Source : sujet officiel, scan du recueil IPN « Annales du Baccalauréat National, Mathématiques "
+       "séries C & TMGM » (2012-2013), retranscrit et relu deux fois.")
+
+
+def _add(eid, chapitre, enonce, chapitres=None, note=""):
+    assert eid not in ENONCES, eid
+    ENONCES[eid] = {"chapitre": chapitre, "chapitres": [chapitre] + [c for c in (chapitres or []) if c != chapitre],
+                    "enonce": enonce.strip(), "note": (note + " " + SRC).strip(), "replace_ocr": True}
+
+
+# ════════════════════ 2007 — session normale ════════════════════
+_add("bac-c-2007-sn-math-ex1", CPLX, r"""
+**Exercice 1 (4 points)**
+
+Le plan est muni d'un repère orthonormé direct. On considère le triangle direct $ABC$ d'angles aigus et de centre de gravité $G$. On construit les trois segments $[AA']$, $[BB']$ et $[CC']$ tels que :
+
+$AA' = BC$ et $(\overrightarrow{BC}, \overrightarrow{AA'}) = \dfrac{\pi}{2}\ [2\pi]$ ; $\quad [1]$
+
+$BB' = CA$ et $(\overrightarrow{CA}, \overrightarrow{BB'}) = \dfrac{\pi}{2}\ [2\pi]$ ; $\quad [2]$
+
+$CC' = AB$ et $(\overrightarrow{AB}, \overrightarrow{CC'}) = \dfrac{\pi}{2}\ [2\pi]$. $\quad [3]$
+
+On note $a$, $b$, $c$, $a'$, $b'$ et $c'$ les affixes respectives des points $A$, $B$, $C$, $A'$, $B'$ et $C'$. On considère la rotation vectorielle $\varphi$ d'angle $-\dfrac{\pi}{2}$. (Une figure accompagne le sujet ; elle n'est pas reproduite ici.)
+
+L'objectif de cet exercice est l'étude de la configuration précédente en utilisant deux méthodes.
+
+**A)** Dans cette partie on se propose de démontrer, par deux méthodes, que les triangles $ABC$ et $A'B'C'$ ont le même centre de gravité.
+
+**1. Méthode 1 : utilisation des nombres complexes**
+
+**a)** Montrer que : $a' = a - ib + ic$.
+
+**b)** Écrire $b'$ et $c'$ en fonction de $a$, $b$ et $c$.
+
+**c)** En déduire que les triangles $ABC$ et $A'B'C'$ ont le même centre de gravité.
+
+**2. Méthode 2 : utilisation d'une rotation vectorielle**
+
+**a)** Vérifier que $\varphi\left(\overrightarrow{AA'} + \overrightarrow{BB'} + \overrightarrow{CC'}\right) = \vec{0}$.
+
+**b)** En déduire que $\overrightarrow{GA'} + \overrightarrow{GB'} + \overrightarrow{GC'} = \vec{0}$.
+
+**c)** En déduire que les triangles $ABC$ et $A'B'C'$ ont le même centre de gravité.
+
+**B)** L'objectif de cette partie est de construire le triangle $ABC$ connaissant le triangle $A'B'C'$.
+
+**1. Méthode 1 : utilisation des nombres complexes**
+
+**a)** Démontrer que $\dfrac{c - b'}{c - a'} = i$ ; en déduire la nature du triangle $A'B'C$.
+
+**b)** En déduire les deux résultats similaires au résultat précédent.
+
+**2. Méthode 2 : utilisation d'une rotation vectorielle**
+
+**a)** Démontrer que $\varphi\left(\overrightarrow{CB'}\right) = \overrightarrow{CA'}$ ; en déduire la nature du triangle $A'B'C$.
+
+**b)** Donner les résultats similaires au résultat précédent.
+
+**3.** Construire, en le justifiant, le triangle $ABC$ à partir d'un triangle $A'B'C'$ donné d'angles aigus.
+""", chapitres=[SIM])
+
+_add("bac-c-2007-sn-math-ex2", SIM, r"""
+**Exercice 2 (5 points)**
+
+Dans le plan orienté, on considère le losange direct $ABCD$ de centre $I$ tel que $IB = 2IC = 2a$. On désigne par $\Gamma_1$ le cercle de centre $C$ et de rayon $CI = a$ et par $\Gamma_2$ le cercle de centre $B$ et de rayon $BI = 2a$.
+
+**1. a)** Faire une figure (on pourra prendre $(BD)$ horizontale).
+
+**b)** Placer sur la figure précédente les points $E$ et $F$ tels que : $\overrightarrow{EB} + 2\overrightarrow{EC} = \vec{0}$ et $\overrightarrow{FB} - 2\overrightarrow{FC} = \vec{0}$.
+
+**2.** On considère l'ensemble $\Gamma_3$ des points $M$ du plan tels que : $\dfrac{MB}{MC} = 2$.
+
+**a)** Vérifier que les points $I$, $E$ et $F$ appartiennent à $\Gamma_3$.
+
+**b)** Déterminer puis construire l'ensemble $\Gamma_3$.
+
+**3.** Montrer qu'il existe une unique rotation $r$ qui transforme $C$ en $B$ et $A$ en $I$. Déterminer l'angle et le centre $\Omega$ de cette rotation. Placer $\Omega$ sur la figure.
+
+**4. a)** Montrer qu'il existe une unique similitude $s$ qui transforme $C$ en $B$ et $A$ en $D$.
+
+**b)** Montrer que $s(I) = I$.
+
+**c)** Donner les éléments caractéristiques de $s$.
+
+**d)** Montrer que $s(\Gamma_1) = \Gamma_2$.
+
+**5.** On pose $f = h \circ r$, où $h$ est l'homothétie de centre $B$ et de rapport $2$, et $r$ la rotation définie en 3).
+
+**a)** Montrer que $f = s$.
+
+**b)** Donner la forme réduite de $s$.
+
+**6.** Soit $s'$ une similitude directe qui transforme $\Gamma_1$ en $\Gamma_2$.
+
+**a)** Montrer que toutes les similitudes $s'$ ont le même rapport $k'$ que l'on déterminera.
+
+**b)** Déterminer le lieu géométrique des centres des similitudes $s'$.
+
+**c)** Dans le cas où $s'$ est une homothétie, donner les positions possibles du centre et les valeurs du rapport de cette homothétie.
+""")
+
+_add("bac-c-2007-sn-math-ex3", FN, r"""
+**Problème (11 points)**
+
+**Partie A**
+
+Soit $f$ la fonction de variable réelle $x$ définie par : $f(x) = \ln\left|\dfrac{x}{x - 1}\right|$ ; $x \in \mathbb{R} \setminus \{0 ; 1\}$. Soit $C$ sa courbe représentative dans un repère orthonormé direct $(O ; \vec{\imath}, \vec{\jmath})$ d'unité $2$ cm.
+
+**1. a)** Calculer $\displaystyle\lim_{x \to 0} f(x)$, $\displaystyle\lim_{x \to 1} f(x)$, $\displaystyle\lim_{x \to -\infty} f(x)$ et $\displaystyle\lim_{x \to +\infty} f(x)$. Interpréter graphiquement ces limites.
+
+**b)** Déterminer $f'(x)$ où $f'$ est la fonction dérivée de $f$.
+
+**c)** Dresser le tableau de variation de $f$.
+
+**2. a)** Pour tout $x$ appartenant à $\mathbb{R} \setminus \{0 ; 1\}$, montrer que $f(x) + f(1 - x) = 0$. Interpréter ce résultat.
+
+**b)** Tracer $C$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**3.** Pour $k \in \mathbb{R}^*$ on définit, sur $\mathbb{R} \setminus \{0 ; 1\}$, la fonction $f_k$ par : $f_k(x) = \ln\left|\dfrac{kx}{x - 1}\right|$. Soit $C_k$ sa courbe représentative dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$ d'unité $2$ cm.
+
+**a)** Montrer que le point $\Omega\left(\dfrac{1}{2} ; \ln|k|\right)$ est un centre de symétrie de $C_k$.
+
+**b)** Montrer que $C_k$ est l'image de $C$ par une transformation simple que l'on déterminera.
+
+**c)** Que peut-on dire des courbes $C_k$ et $C_{-k}$ ?
+
+**d)** En déduire que si $|k| \neq |k'|$, alors $C_k$ et $C_{k'}$ n'ont pas de points communs.
+
+**e)** Dresser, en utilisant 1), le tableau de variation de la fonction $f_e$ (le cas où $k = e$), et construire sa courbe.
+
+**4.** Soit $h$ la restriction de $f$ sur l'intervalle $I = ]0 ; 1[$, ce qui signifie que $h(x) = \ln\left(\dfrac{x}{1 - x}\right)$.
+
+**a)** Montrer que $h$ est une bijection de $I$ sur un intervalle $J$ que l'on déterminera.
+
+**b)** Soit $h^{-1}$ la fonction réciproque de $h$. Dresser le tableau de variation de $h^{-1}$. Expliciter $h^{-1}(x)$.
+
+**c)** Montrer que l'équation $h(x) = x$ admet une unique solution $\alpha$. Vérifier que $0{,}5 < \alpha < 1$.
+
+**Partie B**
+
+Soit $g$ la fonction de variable réelle $x$ définie par : $g(x) = \dfrac{e^x}{e^x + 1}$ ; $x \in \mathbb{R}$.
+
+**1. a)** Donner l'expression de $h \circ g(x)$, pour tout réel $x$, où $h$ est la fonction définie au A 4). Interpréter.
+
+**b)** Déterminer $g'(x)$ où $g'$ est la fonction dérivée de $g$, puis déterminer les réels $a$ et $b$ tels que : $\forall x \in \mathbb{R}$, $g'(x) = a\dfrac{e^x}{e^x + 1} + b\left(\dfrac{e^x}{e^x + 1}\right)^2$.
+
+**c)** Vérifier que : $\forall x \in \mathbb{R}$, $g''(x) = g'(x) - 2g(x)g'(x)$.
+
+**2.** Pour tout entier naturel non nul, on pose $I_n = \displaystyle\int_0^\alpha g^n(t)\,dt$ où $\alpha$ est le réel trouvé en A.4.c).
+
+**a)** Calculer $I_1$.
+
+**b)** Montrer que : $\forall n \in \mathbb{N}^*$, on a $I_{n+1} - I_n = \dfrac{1}{n}\left(\dfrac{1}{2^n} - \alpha^n\right)$.
+
+**c)** Montrer que la suite $(I_n)$ est décroissante et positive ; que peut-on en déduire ?
+
+**3. a)** Montrer que : $\forall n \in \mathbb{N}^*$, $\dfrac{\alpha}{2^n} \leq I_n \leq \alpha^{n+1}$.
+
+**b)** En déduire : $\displaystyle\lim_{n \to +\infty} I_n$.
+
+**4. a)** Montrer que : $I_n = -\ln\big(2(1 - \alpha)\big) + \displaystyle\sum_{k=1}^{n-1} \dfrac{1}{k}\left(\dfrac{1}{2^k} - \alpha^k\right)$.
+
+**b)** En déduire : $\displaystyle\lim_{n \to +\infty} \sum_{k=1}^{n-1} \dfrac{1}{k}\left(\dfrac{1}{2^k} - \alpha^k\right)$.
+""", chapitres=[IN, "Suites numériques"], note="$g^n$ désigne la puissance $n$-ième de $g$ (et non une dérivée), d'après 2.b).")
+
+
+# ════════════════════ 2007 — session complémentaire ════════════════════
+_add("bac-c-2007-sc-math-ex1", SIM, r"""
+**Exercice 1 (4 points)**
+
+Dans le plan orienté $P$, on considère le carré direct $ABCD$ de centre $O$ et de côté $a$ $(a > 0)$. On note $E$ le symétrique de $C$ par rapport à $D$.
+
+**1. a)** Construire le carré puis déterminer l'ensemble des points $M$ du plan $P$ dans chacun des cas suivants :
+
+$M \in \Gamma_1 \iff \left\|\overrightarrow{MA} - \overrightarrow{MB} + \overrightarrow{MC}\right\| = a$ ;
+
+$M \in \Gamma_2 \iff MA^2 - MB^2 + MC^2 = a^2$ ;
+
+$M \in \Gamma_3 \iff \left(\overrightarrow{MA} - \overrightarrow{MB} - \overrightarrow{MD}\right) \cdot \left(2\overrightarrow{MA} - 2\overrightarrow{MB} + \overrightarrow{MC}\right) = 0$ ;
+
+$M \in \Gamma_4 \iff \left\|\overrightarrow{MA} - \overrightarrow{MB} - \overrightarrow{ME}\right\| = \left\|\overrightarrow{MD} - \overrightarrow{MC}\right\|$.
+
+**b)** Quel constat peut-on faire à propos de ces quatre ensembles ?
+
+**2.** Pour tout réel $k$, on définit l'application $f_k$ du plan $P$ dans lui-même qui à tout point $M$ du plan associe le point $M'$ tel que : $\overrightarrow{MM'} = \overrightarrow{MA} - \overrightarrow{MB} + (1 - k)\overrightarrow{MC}$.
+
+**a)** Pour quelles valeurs de $k$ l'application $f_k$ est-elle une translation ? Déterminer alors son vecteur.
+
+**b)** On suppose que $k \in \mathbb{R}^* \setminus \{1\}$. Montrer que $f_k$ admet un unique point invariant $\Omega_k$. Reconnaître alors $f_k$ et donner ses éléments caractéristiques.
+
+**c)** Déterminer et construire le lieu géométrique des points $\Omega_k$ lorsque $k$ décrit $\mathbb{R}^* \setminus \{1\}$.
+
+**d)** Pour $k = \dfrac{1}{2}$, déterminer et construire le lieu géométrique du point $G$, centre de gravité du triangle $DMM'$, lorsque $M$ décrit le cercle $\Gamma$ de diamètre $[CE]$.
+""", note="Le début de 2.b) (« Reconnaître alors $f_k$ ») et de 2.c) (« Déterminer ») est très pâle sur le scan ; lu d'après la fin de la phrase.")
+
+_add("bac-c-2007-sc-math-ex2", SIM, r"""
+**Exercice 2 (6 points)**
+
+Dans le plan orienté, on considère le carré direct $ABCD$ de centre $O$ et de côté $a$ $(a > 0)$. $I$, $J$, $K$ et $L$ sont les milieux respectifs des côtés $[AB]$, $[BC]$, $[CD]$ et $[DA]$.
+
+**1. a)** Faire une figure (on pourra prendre $(AB)$ horizontale).
+
+**b)** Montrer qu'il existe une unique rotation $r$ qui transforme $A$ en $O$ et $I$ en $K$.
+
+**c)** Déterminer l'angle et le centre de cette rotation.
+
+**2. a)** Vérifier que $r = S_{(OJ)} \circ S_{(LI)} = S_{(DA)} \circ S_{(LK)}$.
+
+**b)** En déduire la nature et les éléments caractéristiques de $g$ telle que : $g = S_{(OJ)} \circ S_{(LI)} \circ S_{(LK)}$.
+
+**3. a)** Montrer qu'il existe une unique similitude directe $s_1$ qui transforme $O$ en $I$ et $C$ en $B$.
+
+**b)** Déterminer le rapport et l'angle de $s_1$.
+
+**c)** Vérifier que : $s_1(A) = A$.
+
+**4.** Soit $s_2$ la similitude directe qui transforme $A$ en $O$ et $B$ en $D$.
+
+**a)** Déterminer le rapport et l'angle de $s_2$.
+
+**b)** Montrer que le centre $T$ de $s_2$ appartient au cercle $(C_1)$ de centre $C$ et de rayon $CD$ et au cercle $(C_2)$ de diamètre $[AB]$. Placer $T$.
+
+**5.** On pose $h = s_2 \circ s_1^{-1}$ ; pour tout point $M$ du plan on pose $s_1(M) = M'$ et $s_2(M) = M''$.
+
+**a)** En utilisant $h$, montrer que le milieu $F$ du segment $[M'M'']$ est un point fixe que l'on déterminera. En déduire que le quadrilatère $AM'OM''$ est un parallélogramme.
+
+**b)** Montrer que $s_2(O) = L$.
+
+**c)** En déduire que les points $A$, $F$, $T$ et $L$ sont cocycliques.
+
+**6. a)** Déterminer la position des points $M'$ et $M''$ dans chacun des cas suivants : $M = A$, $M = F$, $M = T$ et $M = L$.
+
+**b)** On suppose que $M$ est distinct des points $A$, $L$, $F$ et $T$. Montrer que $(\overrightarrow{MM'}, \overrightarrow{MF}) = -\dfrac{\pi}{4} + (\overrightarrow{MA}, \overrightarrow{MF})\ [\pi]$.
+
+**c)** En déduire l'ensemble $\Gamma$ des points $M$ du plan tels que les points $M$, $M'$ et $M''$ soient alignés. Tracer $\Gamma$.
+""")
+
+_add("bac-c-2007-sc-math-ex3", FN, r"""
+**Problème (10 points)**
+
+**Partie A (5 points)**
+
+Pour tout entier naturel $n$ on définit la fonction $f_n$ sur $\mathbb{R}_+^*$ par : $f_n(x) = x - n\ln x$. Soit $C_n$ sa courbe représentative dans un repère orthonormé direct $(O ; \vec{\imath}, \vec{\jmath})$ d'unité $2$ cm.
+
+**1.** Dans cette question on suppose que $n = 1$, et pour tout $x$ de $\mathbb{R}_+^*$ on a : $f_1(x) = x - \ln x$.
+
+**a)** Calculer la limite de $f_1(x)$ [borne de la limite illisible sur le scan]. Donner une interprétation graphique.
+
+**b)** Calculer $\displaystyle\lim_{x \to +\infty} f_1(x)$ ; $\displaystyle\lim_{x \to +\infty} \dfrac{f_1(x)}{x}$ ; $\displaystyle\lim_{x \to +\infty} \big(f_1(x) - x\big)$. Donner une interprétation graphique.
+
+**c)** Dresser le tableau de variation de $f_1$.
+
+**d)** Tracer $C_1$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**2.** Dans cette question, on suppose que $n \geq 1$.
+
+**a)** Dresser le tableau de variation de $f_n$.
+
+**b)** Déterminer les points communs à toutes les courbes $C_n$, puis étudier les positions relatives de $C_n$ et $C_{n+1}$.
+
+**c)** Montrer que les tangentes aux courbes $C_n$ aux points d'abscisse $x_0 = e$ passent par un point commun que l'on déterminera.
+
+**3.** On considère les points $M_0$, $M_1$ et $M_n$, de même abscisse $x$, et appartenant respectivement aux courbes $C_0$, $C_1$ et $C_n$.
+
+**a)** Vérifier que pour tout $x > 0$ on a : $f_n(x) - f_0(x) = n\big(f_1(x) - f_0(x)\big)$.
+
+**b)** En déduire que : $\overrightarrow{M_0M_n} = n\overrightarrow{M_0M_1}$.
+
+**c)** Tracer $C_0$ dans le repère précédent et donner une méthode géométrique simple pour la construction de $C_n$, point par point, à partir de $C_0$ et $C_1$. Construire alors la courbe $C_2$ dans ce repère.
+
+**Partie B (5 points)**
+
+Soit $g$ la fonction de variable réelle $x$ définie par : $g(x) = \dfrac{f_0(x)}{f_1(x)} = \dfrac{x}{x - \ln x}$ pour $x > 0$, et $g(0) = 0$. Soit $\Gamma$ la courbe de $g$ dans un nouveau repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**1. a)** Déduire de A.1.c) que le domaine de définition de $g$ est $D_g = [0 ; +\infty[$.
+
+**b)** Montrer que la fonction $g$ est continue sur $D_g$.
+
+**2. a)** Calculer $\displaystyle\lim_{x \to +\infty} g(x)$. Donner une interprétation graphique.
+
+**b)** Calculer $\displaystyle\lim_{x \to 0^+} \dfrac{g(x)}{x}$. Donner une interprétation graphique.
+
+**3. a)** Calculer $g'(x)$ pour $x > 0$.
+
+**b)** Dresser le tableau de variation de $g$ puis construire sa courbe $\Gamma$.
+
+**4.** À partir d'un encadrement de $g(x)$ sur l'intervalle $[1 ; e]$, démontrer que : $\forall x \in [1 ; e]$ on a $0 \leq \dfrac{\ln x}{x} \leq \dfrac{1}{e}$.
+
+**5.** Pour tout entier naturel $n$, on définit la suite numérique $(U_n)$ par : $U_n = \displaystyle\int_1^e \left(\dfrac{\ln x}{x}\right)^n dx$ pour $n > 0$ ; et $U_0 = \displaystyle\int_1^e dx$.
+
+**a)** Calculer $U_0$ et $U_1$.
+
+**b)** Montrer que $(U_n)$ est positive et décroissante. Que peut-on en conclure ?
+
+**c)** Montrer que pour tout entier naturel $n > 1$ on a : $0 \leq U_n \leq \dfrac{e - 1}{e^n}$. En déduire $\displaystyle\lim_{n \to +\infty} U_n$.
+
+**6)** On pose $I = \displaystyle\int_1^e g(x)\,dx = \int_1^e \dfrac{x}{x - \ln x}\,dx$ et pour tout entier naturel $n$ : $S_n = U_0 + U_1 + \cdots + U_n$.
+
+**a)** Montrer que : $S_n = \displaystyle\int_1^e \dfrac{1 - \left(\frac{\ln x}{x}\right)^{n+1}}{1 - \frac{\ln x}{x}}\,dx$.
+
+**b)** Montrer que : $I - S_n = \displaystyle\int_1^e \dfrac{x}{x - \ln x}\left(\dfrac{\ln x}{x}\right)^{n+1} dx$.
+
+**c)** En utilisant B.4), montrer que : $0 \leq I - S_n \leq \dfrac{1}{e^{\,?}}$ [exposant illisible sur le scan]. En déduire que : $\displaystyle\lim_{n \to +\infty} S_n = I$.
+
+**d)** Montrer que : $S_n \leq I \leq S_n + \dfrac{1}{e^{n-1}}$.
+
+**e)** Pour quelles valeurs de $n$, $S_n$ est-il une valeur approchée de $I$ à $10^{-2}$ près ?
+""", chapitres=[IN, "Suites numériques"],
+     note="Scan pâle. Illisibles, laissés comme tels (rien n'est deviné) : la borne de la limite en A.1.a) et l'exposant de $e$ en B.6.c). Le reste est lu sur le sujet.")
+
+
+# ════════════════════ 2008 — session normale ════════════════════
+_add("bac-c-2008-sn-math-ex1", FN, r"""
+**Exercice 1 (3 points)**
+
+Soit la fonction $f$ définie sur $\mathbb{R}$ par : $f(x) = x + \dfrac{1}{e^x + 1}$. On note $(C)$ sa courbe représentative dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$ d'unité $2$ cm.
+
+**1. a)** Dresser le tableau de variation de $f$.
+
+**b)** Démontrer que $f$ réalise une bijection de $\mathbb{R}$ sur un intervalle $J$ que l'on déterminera.
+
+**2.** Démontrer et interpréter géométriquement chacune des relations suivantes :
+
+**a)** $\displaystyle\lim_{x \to -\infty} \big(f(x) - (x + 1)\big) = 0$ ;
+
+**b)** $\displaystyle\lim_{x \to +\infty} \big(f(x) - x\big) = 0$ ;
+
+**c)** $\forall x \in \mathbb{R}$ ; $x \leq f(x) \leq x + 1$ ;
+
+**d)** $\forall x \in \mathbb{R}$ ; $f(-x) + f(x) = 1$ ;
+
+**e)** $f(-0{,}7) \times f(-0{,}6) < 0$.
+
+**3.** Construire la courbe $(C)$.
+""")
+
+_add("bac-c-2008-sn-math-ex2", IN, r"""
+**Exercice 2 (3 points)**
+
+Pour tout entier naturel $n \in \mathbb{N}^*$ on pose : $U_n = \displaystyle\int_1^e x^3(\ln x)^n\,dx$.
+
+**1. a)** Démontrer en utilisant une intégration par parties que : $U_1 = \dfrac{3e^4 + 1}{16}$.
+
+**b)** Montrer que la suite $(U_n)$ est décroissante et positive. Que peut-on en déduire ?
+
+**2. a)** Montrer, en utilisant une intégration par parties, que pour tout $n \geq 2$ on a : $4U_n + nU_{n-1} = e^4$.
+
+**b)** En déduire le calcul de $U_2$ et $U_3$.
+
+**3. a)** Démontrer que pour tout entier $n \in \mathbb{N}^*$ on a : $\dfrac{e^4}{n + 5} \leq U_n \leq \dfrac{e^4}{n + 4}$.
+
+**b)** En déduire $\displaystyle\lim_{n \to +\infty} U_n$ et $\displaystyle\lim_{n \to +\infty} (nU_n)$.
+""", chapitres=["Suites numériques"])
+
+_add("bac-c-2008-sn-math-ex3", CPLX, r"""
+**Exercice 3 (4 points)**
+
+Dans l'ensemble des nombres complexes $\mathbb{C}$, on pose : $P(z) = z^3 - (5 + 6i)z^2 + (-4 + 14i)z + 8 - 8i$.
+
+**1. a)** Calculer $P(1)$.
+
+**b)** Résoudre l'équation $P(z) = 0$.
+
+**2.** Dans le plan complexe muni d'un repère orthonormé direct $(O ; \vec{u}, \vec{v})$, on considère quatre points $A$, $B$, $C$ et $G$ tels que : $z_A = 2i$, $z_B = 1$, $G = \operatorname{bar}\{(A, 2), (B, -2), (C, -1)\}$ et $z_G = 6$.
+
+**a)** Calculer l'affixe $z_C$ du point $C$ et montrer que le triangle $ABC$ est rectangle en $A$. Placer les points $A$, $B$, $C$ et $G$ sur la figure.
+
+**b)** Déterminer puis construire les deux ensembles $\Gamma_1$ et $\Gamma_2$ des points $M$ du plan définis par :
+
+$$M \in \Gamma_1 \iff 2MA^2 - 2MB^2 - MC^2 = -10$$
+
+$$M \in \Gamma_2 \iff MA^2 - MB^2 = -5.$$
+
+**c)** Que peut-on dire à propos de la position relative des deux ensembles $\Gamma_1$ et $\Gamma_2$ ?
+""")
+
+_add("bac-c-2008-sn-math-ex4", FN, r"""
+**Exercice 4 (4 points)**
+
+**1)** On considère la fonction $u$ définie sur $]1 ; +\infty[$ par : $u(x) = \dfrac{1}{\ln x}$. Dresser le tableau de variation de $u$.
+
+**2)** On considère la fonction $f$ définie sur $]1 ; +\infty[$ par : $f(x) = e^{u(x)} = e^{\frac{1}{\ln x}}$. Démontrer que $f$ est strictement décroissante sur $]1 ; +\infty[$ et dresser son tableau de variation.
+
+**3)** Pour tout entier naturel $n \in \mathbb{N}^*$ on pose : $F_n(x) = \displaystyle\int_x^{x+n} f(t)\,dt = \int_x^{x+n} e^{\frac{1}{\ln t}}\,dt$ où $x \in ]1 ; +\infty[$.
+
+**a)** Montrer que : $\forall x \in ]1 ; +\infty[$ ; $nf(x + n) \leq F_n(x) \leq nf(x)$. En déduire $\displaystyle\lim_{x \to +\infty} F_n(x)$.
+
+**b)** Montrer que : $\forall x > 0$ ; $e^x > 1 + x$. En déduire que : $\forall t > 1$ ; $0 < \ln t < t - 1$.
+
+**c)** Montrer que : $\forall x \in ]1 ; +\infty[$ ; $F_n(x) - n > \ln\left(\dfrac{x + n - 1}{x - 1}\right)$. En déduire $\displaystyle\lim_{x \to 1^+} F_n(x)$.
+
+**d)** Dresser le tableau de variation de $F_n$.
+
+**e)** Tracer une allure de la courbe représentative de la fonction $F_1$ dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$ (cas $n = 1$).
+""", chapitres=[IN])
+
+_add("bac-c-2008-sn-math-ex5", SIM, r"""
+**Exercice 5 (6 points)**
+
+Dans le plan orienté, on considère un triangle $ABE$ direct rectangle et isocèle en $A$. Soient $F$ et $G$ les points tels que le quadrilatère $AEFG$ soit un carré direct. Les points $I$, $O$ et $C$ sont les milieux respectifs des segments $[AB]$, $[BE]$ et $[EA]$. Le point $J$ est le symétrique de $I$ par rapport à $O$.
+
+**1. a)** Faire une figure illustrant les données précédentes (on pourra prendre $(AB)$ horizontale).
+
+**b)** Démontrer qu'il existe une unique rotation $r$ qui transforme $A$ en $B$ et $E$ en $A$.
+
+**c)** Déterminer l'angle et le centre de $r$.
+
+**d)** Déterminer $r(J)$.
+
+**2. a)** Démontrer qu'il existe une unique similitude directe $s$ qui transforme $C$ en $A$ et $A$ en $B$.
+
+**b)** Déterminer l'angle et le rapport de $s$.
+
+**c)** Montrer que $s(E) = G$ et déterminer l'image du carré $COJE$ par la similitude directe $s$.
+
+**3)** Soit $\Omega$ le centre de la similitude $s$.
+
+**a)** Montrer que le point $\Omega$ appartient aux cercles de diamètres $[JF]$, $[EG]$, $[CA]$ et $[AB]$.
+
+**b)** Démontrer que les deux cercles de diamètres $[JF]$ et $[AB]$ sont tangents en $\Omega$.
+
+**4.** On considère les deux cercles $\Gamma$ et $\Gamma'$ passant par $\Omega$ et de centres respectifs $A$ et $B$. Soit $D$ l'intersection de ces deux cercles autre que $\Omega$.
+
+**a)** Démontrer que $s(\Gamma) = \Gamma'$. En déduire que les points $\Omega$, $A$, $B$ et $D$ sont cocycliques.
+
+**b)** Soit $M$ un point de $\Gamma$ distinct de $\Omega$ et de $D$. On pose $s(M) = M'$. Démontrer que les points $M$, $M'$ et $D$ sont alignés.
+""")
+
+
+# ════════════════════ 2008 — session complémentaire ════════════════════
+_add("bac-c-2008-sc-math-ex1", CPLX, r"""
+**Exercice 1 (4 points)**
+
+Dans l'ensemble des nombres complexes $\mathbb{C}$, on pose : $P(z) = z^3 - (4 + 8i)z^2 + (-16 + 20i)z + 24 + 8i$.
+
+**1. a)** Calculer $P(2i)$.
+
+**b)** Déterminer les complexes $\alpha$ et $\beta$ tels que pour tout complexe $z$ on a : $P(z) = (z - 2i)(z^2 + \alpha z + \beta)$ puis résoudre l'équation $P(z) = 0$.
+
+**2)** Dans le plan complexe muni d'un repère orthonormé $(O ; \vec{u}, \vec{v})$, on considère les points $A$ et $B$ d'affixes respectives $z_A = 2 + 2i$ et $z_B = 2i$ et le cercle $\Gamma$ de diamètre $[OA]$. Soit $M$ un point variable appartenant au cercle $\Gamma$ et distinct des points $O$ et $A$. On considère les deux triangles $AEM$ et $OMF$ directs, isocèles et rectangles respectivement en $A$ et en $O$. On désigne par $G$ le centre de gravité du triangle $OAM$ et on appelle $e$, $f$, $g$ et $m$ les affixes respectives des points $E$, $F$, $G$ et $M$.
+
+**a)** Construire une figure et démontrer que, quel que soit le point $M$ choisi sur le cercle $\Gamma$, on a $|m - 1 - i| = \sqrt{2}$.
+
+**b)** Écrire en fonction de $m$ chacun des nombres complexes $e$, $f$ et $g$.
+
+**c)** Démontrer que le milieu $H$ du segment $[EF]$ est un point de $\Gamma$ indépendant de la position du point $M$ sur $\Gamma$.
+
+**d)** Déterminer et représenter les lieux géométriques des points $E$, $F$ et $G$ lorsque $M$ décrit $\Gamma$.
+
+**e)** Préciser la position de $M$ pour laquelle la droite $(EF)$ est tangente au cercle $\Gamma$. Déterminer alors l'affixe du point $E$.
+""")
+
+_add("bac-c-2008-sc-math-ex2", IN, r"""
+**Exercice 2 (4 points)**
+
+**1.** Soit $(U_n)$ la suite définie par : $U_0 = \displaystyle\int_0^1 \dfrac{1}{1 + x^2}\,dx$ et $U_n = \displaystyle\int_0^1 \dfrac{x^{2n}}{1 + x^2}\,dx$, $n \in \mathbb{N}^*$.
+
+**a)** En posant $x = \tan t$, où $t \in \left[0 ; \dfrac{\pi}{2}\right[$, montrer que $U_0 = \dfrac{\pi}{4}$.
+
+**b)** Montrer que $(U_n)$ est positive et décroissante ; en déduire qu'elle est convergente.
+
+**c)** Montrer que pour tout entier naturel $n$ on a : $U_{n+1} + U_n = \dfrac{1}{2n + 1}$ ; en déduire $U_1$ et $U_2$.
+
+**d)** Donner un encadrement de $U_n$ qui permet de calculer la limite de $U_n$ puis calculer $\displaystyle\lim_{n \to +\infty} U_n$.
+
+**2.** Soit $(V_n)$ la suite définie par : $V_0 = \displaystyle\int_0^1 \ln(1 + x^2)\,dx$ et $V_n = \displaystyle\int_0^1 (2n + 1)x^{2n}\ln(1 + x^2)\,dx$, $n \in \mathbb{N}^*$.
+
+**a)** En utilisant une intégration par parties démontrer que pour tout entier naturel $n \geq 0$ on a : $V_n = \ln 2 - 2U_{n+1}$.
+
+**b)** En déduire la valeur exacte de $\displaystyle\int_0^1 \ln(x^2 + 1)\,dx$.
+
+**c)** Déduire de ce qui précède les variations de $(V_n)$ et la valeur de $\displaystyle\lim_{n \to +\infty} V_n$.
+""", chapitres=["Suites numériques"])
+
+_add("bac-c-2008-sc-math-ex3", FN, r"""
+**Exercice 3 (4 points)**
+
+**1.** Soit $f$ la fonction numérique définie sur $\mathbb{R}_+^*$ par $f(x) = \dfrac{\ln x}{x^2}$. Dresser le tableau de variation de $f$ et tracer sa courbe représentative dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**2.** Soit $f_k$ la fonction numérique définie sur $\mathbb{R}_+^*$ par $f_k(x) = \dfrac{\ln x}{x^2} - kx$ où $k$ est un paramètre réel, $k \in [0 ; 1]$, et soit $(C_k)$ sa courbe représentative dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**a)** Calculer $\displaystyle\lim_{x \to +\infty} f_k(x)$ et $\displaystyle\lim_{x \to 0^+} f_k(x)$. En déduire les équations des asymptotes éventuelles à $(C_k)$.
+
+**b)** Montrer que l'équation $1 - kx^3 - 2\ln x = 0$ admet, dans $\mathbb{R}_+^*$, une unique solution $\alpha_k$ et que $1 \leq \alpha_k \leq \sqrt{e}$.
+
+**c)** Calculer $f_k'(x)$ et dresser le tableau de variation de $f_k$.
+
+**3. a)** Étudier la position relative des courbes $(C_k)$ et $(C_{k'})$ où $k$ et $k'$ sont deux réels avec $0 \leq k < k' \leq 1$.
+
+**b)** Sur la figure du sujet (non reproduite ici) on a représenté les courbes $(C_k)$ pour $k \in \{0 ; 0{,}2 ; 0{,}4 ; 0{,}6 ; 0{,}8 ; 1\}$, nommées $(E)$, $(F)$, $(G)$, $(H)$, $(I)$ et $(J)$. Reconnaître celle qui représente $(C_0)$, $(C_{0,2})$ et $(C_{0,8})$.
+
+**4.** Soit $M_k$ le point de $(C_k)$ en lequel la tangente est horizontale. Les points $M_k$ sont situés sur la courbe $(\Gamma)$ (voir la figure du sujet) ; donner une équation cartésienne de $(\Gamma)$.
+""", note="La figure du sujet (six courbes nommées (E) à (J) et la courbe (Γ)) n'est pas reproduite. En 3.b), le dernier indice est imprimé en très petit : lu 0,8.")
+
+_add("bac-c-2008-sc-math-ex4", SIM, r"""
+**Exercice 4 (4 points)**
+
+Dans le plan orienté on considère un carré $ABCD$ de sens direct de côté $a$ $(a > 0)$. Les points $E$, $F$, $G$ et $H$ sont définis respectivement par : $\overrightarrow{AE} = \dfrac{1}{3}\overrightarrow{AB}$, $\overrightarrow{BF} = \dfrac{1}{3}\overrightarrow{BC}$, $\overrightarrow{CG} = \dfrac{1}{3}\overrightarrow{CD}$ et $\overrightarrow{DH} = \dfrac{1}{3}\overrightarrow{DA}$.
+
+**1.** Faire une figure que l'on complétera au fur et à mesure (on prendra $(AB)$ horizontale).
+
+**2. a)** Montrer qu'il existe une unique rotation $r$ telle que $r(A) = B$ et $r(E) = F$.
+
+**b)** Déterminer un angle et le centre de la rotation $r$.
+
+**c)** Montrer que $EFGH$ est un carré et calculer son aire en fonction de $a$.
+
+**3.** Soit $s$ la similitude directe de centre $O$ qui transforme $A$ en $E$.
+
+**a)** Montrer que $s(B) = F$ puis déterminer $s(C)$ et $s(D)$.
+
+**b)** Calculer le rapport de $s$.
+
+**c)** Soit $\alpha$ une mesure de l'angle de $s$ ; déterminer la valeur exacte de $\cos\alpha$.
+
+**4.** Soient $I$, $J$, $K$ et $L$ les points définis par : $I$ l'intersection des segments $[AG]$ et $[BH]$ ; $J$ l'intersection des segments $[BH]$ et $[CE]$ ; $K$ l'intersection des segments $[CE]$ et $[DF]$ ; $L$ l'intersection des segments $[DF]$ et $[AG]$.
+
+**a)** Montrer que $IJKL$ est un carré.
+
+**b)** Montrer que $K = \operatorname{bar}\{(D, 4) ; (F, 9)\} = \operatorname{bar}\{(C, 7) ; (E, 6)\}$.
+
+**c)** En déduire l'aire du carré $IJKL$ en fonction de $a$.
+""", note="Le sujet ne définit pas le point $O$ ; c'est le centre du carré $ABCD$ (centre de la rotation $r$ de la question 2).")
+
+_add("bac-c-2008-sc-math-ex5", SIM, r"""
+**Exercice 5 (4 points)**
+
+Dans le plan orienté, on considère un triangle équilatéral $ABC$ direct de côté $a$ $(a > 0)$. Soient $D$ et $E$ les images respectives de $A$ et $B$ par la symétrie de centre $C$. Soit $I$ le milieu du segment $[BC]$.
+
+**1.** Faire une figure (qui sera complétée au fur et à mesure) illustrant les données précédentes.
+
+**2. a)** Démontrer qu'il existe une unique similitude directe $s_1$ de centre $B$ et qui transforme $D$ en $A$.
+
+**b)** Déterminer l'angle et le rapport de $s_1$.
+
+**c)** Soit $M$ un point de la droite $(DE)$ distinct de $D$ et de $E$. Déterminer le lieu géométrique du point $M'$ image de $M$ par $s_1$. Construire $M'$ à partir d'une position donnée de $M$ sur $(DE)$ puis démontrer que les points $M'$, $M$, $B$ et $E$ sont cocycliques quelle que soit la position de $M$ sur $(DE)$.
+
+**3.** Soit $s_2$ la similitude directe qui transforme $I$ en $B$ et $E$ en $D$.
+
+**a)** Déterminer l'angle et le rapport de $s_2$.
+
+**b)** Déterminer le centre de $s_2$.
+
+**4.** On pose $f = s_1 \circ s_2$.
+
+**a)** Montrer que $f$ est une similitude directe puis donner son angle et son rapport.
+
+**b)** Montrer que le centre de $f$ est le point d'intersection du cercle de diamètre $[BE]$ avec un deuxième cercle $\Gamma$ que l'on déterminera. Construire ce centre.
+""")
+
+
+# ════════════════════ 2009 — session normale ════════════════════
+_add("bac-c-2009-sn-math-ex1", CPLX, r"""
+**Exercice 1 (4 points)**
+
+On considère le plan complexe muni d'un repère orthonormé $(O ; \vec{u}, \vec{v})$. Soit l'équation $E_\theta$ : $z^2 - 2(1 + i\sin\theta)z + 2i\sin\theta = 0$ avec $\theta \in [0 ; 2\pi]$.
+
+**1. a)** Résoudre, dans l'ensemble des nombres complexes, chacune des équations $E_{\frac{\pi}{2}}$ et $E_\pi$.
+
+**b)** Déterminer les solutions $z'$ et $z''$ de l'équation $E_\theta$ sachant que $\operatorname{Re} z' \geq \operatorname{Re} z''$ si $\cos\theta \geq 0$.
+
+**2.** Soient $M'$ et $M''$ les points d'affixes respectives $z'$ et $z''$.
+
+**a)** Démontrer que si $\theta$ décrit l'intervalle $[0 ; 2\pi]$ alors le lieu géométrique $\Gamma$ des points $M'$ et $M''$ est un cercle à déterminer.
+
+**b)** Démontrer que si $M'$ et $M''$ sont distincts alors la droite $(M'M'')$ a une direction fixe indépendante de $\theta$.
+
+**c)** Construire le cercle $\Gamma$ et placer les points $M'$ et $M''$ pour $\theta = \dfrac{\pi}{6}$.
+
+**3.** Soit $G$ le point défini par : $G = \operatorname{bar}\{(M' ; 3), (M'' ; 2)\}$.
+
+**a)** Déterminer l'affixe $z_G$ de $G$ en fonction de $\theta$.
+
+**b)** Démontrer que si $\theta$ décrit $[0 ; 2\pi]$ alors le lieu géométrique $\Gamma'$ de $G$ est une ellipse dont on donnera une équation cartésienne.
+
+**c)** Déterminer le centre et les sommets et calculer l'excentricité de l'ellipse $\Gamma'$. Construire $\Gamma'$ dans le repère précédent.
+""", chapitres=["Coniques"])
+
+_add("bac-c-2009-sn-math-ex2", FN, r"""
+**Exercice 2 (4 points)**
+
+On considère la fonction $f$ définie sur l'intervalle $]-1 ; +\infty[$ par : $f(x) = x^2\ln(x + 1)$. Soit $(C)$ sa courbe représentative dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$ d'unité $2$ cm.
+
+**1. a)** Calculer $f'(x)$ et montrer que la fonction $f$ est strictement croissante sur $]-1 ; +\infty[$.
+
+**b)** Déterminer une équation de la tangente $T$ à la courbe $(C)$ au point d'abscisse $x_0 = 0$ et étudier leur position relative. Interpréter graphiquement.
+
+**c)** Dresser le tableau de variation de $f$.
+
+**2. a)** Démontrer que $f$ admet une fonction réciproque que l'on notera $g$. Soit $(C')$ sa courbe représentative dans le repère précédent.
+
+**b)** Montrer que les courbes $(C)$ et $(C')$ se coupent en trois points dont un seul est d'abscisse strictement négative $\alpha$. Vérifier que : $-0{,}8 < \alpha < -0{,}7$.
+
+**c)** Construire les courbes $(C)$ et $(C')$.
+
+**3. a)** Déterminer les réels $a$, $b$, $c$ et $d$ tels que pour tout réel $x$ de $]-1 ; +\infty[$ : $\dfrac{x^3}{x + 1} = ax^2 + bx + c + \dfrac{d}{x + 1}$.
+
+**b)** En utilisant une intégration par parties, calculer en fonction de $\alpha$, l'aire du domaine plan des points $M(x ; y)$ délimité par les courbes $(C)$ et $(C')$ où $\alpha \leq x \leq 0$.
+""", chapitres=[IN])
+
+_add("bac-c-2009-sn-math-ex3", FN, r"""
+**Exercice 3 (5 points)**
+
+À tout entier naturel $n \in \mathbb{N}^*$ on associe la fonction $f_n$ définie sur $\mathbb{R}$ par : $f_n(x) = x^ne^{-x}$. Soit $C_n$ la courbe représentative de $f_n$ dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**1. a)** Étudier les variations de la fonction $f_1$ telle que $f_1(x) = xe^{-x}$ et représenter sa courbe $C_1$.
+
+**b)** Calculer l'aire du domaine délimité par $C_1$, l'axe des abscisses et les droites $x = 0$ et $x = 1$.
+
+**2. a)** Démontrer que toutes les courbes $C_n$ passent par deux points fixes que l'on déterminera.
+
+**b)** Étudier la position relative des courbes $C_n$ et $C_{n+1}$ en fonction de la parité de $n$.
+
+**3.** Pour tout entier naturel non nul ($n \in \mathbb{N}^*$) on pose : $I_n = \displaystyle\int_0^1 f_n(x)\,dx$.
+
+**a)** Vérifier que : $I_1 = 1 - 2e^{-1}$.
+
+**b)** En utilisant une intégration par parties, démontrer que pour tout $n \in \mathbb{N}^*$ on a : $I_{n+1} = -e^{-1} + (n + 1)I_n$.
+
+**c)** Démontrer que pour tout $n \in \mathbb{N}^*$ on a : $0 \leq I_n \leq \dfrac{1}{n + 1}$. En déduire $\displaystyle\lim_{n \to +\infty} I_n$.
+
+**4.** Pour tout entier naturel non nul ($n \in \mathbb{N}^*$) on pose : $J_n = \dfrac{e}{n!}I_n$.
+
+**a)** Démontrer que pour tout $n \in \mathbb{N}^*$ on a : $J_{n+1} - J_n = \dfrac{-1}{(n + 1)!}$.
+
+**b)** En déduire que pour tout $n \in \mathbb{N}^*$ on a : $J_n = e - \left(\dfrac{1}{0!} + \dfrac{1}{1!} + \dfrac{1}{2!} + \cdots + \dfrac{1}{n!}\right)$.
+
+**c)** Calculer $\displaystyle\lim_{n \to +\infty} J_n$. En déduire $\displaystyle\lim_{n \to +\infty} \left(\dfrac{1}{0!} + \dfrac{1}{1!} + \dfrac{1}{2!} + \cdots + \dfrac{1}{n!}\right)$.
+""", chapitres=[IN, "Suites numériques"])
+
+_add("bac-c-2009-sn-math-ex4", SIM, r"""
+**Exercice 4 (7 points)**
+
+Dans le plan orienté on considère quatre points deux à deux distincts $A$, $B$, $C$ et $D$ tels que : $AC = BD$, $(\overrightarrow{AC} ; \overrightarrow{BD}) = \dfrac{\pi}{2}\ [2\pi]$. Soient les points $M$ milieu de $[AC]$, $N$ milieu de $[BD]$ et $H$ le point d'intersection de $(AC)$ et $(BD)$. On considère les cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ et $\Gamma_4$ de diamètres respectifs $[AB]$, $[BC]$, $[CD]$ et $[DA]$ (on pourra s'aider de la figure jointe au sujet, non reproduite ici ; on ne demande pas de la reproduire).
+
+**1. a)** Démontrer qu'il existe une unique rotation $r_1$ qui transforme $A$ en $B$ et $C$ en $D$. Préciser son angle et montrer que son centre $P$ appartient aux cercles $\Gamma_1$ et $\Gamma_3$.
+
+**b)** Soit $r_2$ la rotation qui transforme $A$ en $D$ et $C$ en $B$. Préciser son angle et montrer que son centre $Q$ appartient aux cercles $\Gamma_2$ et $\Gamma_4$.
+
+**c)** Démontrer que le quadrilatère $PMQN$ est un carré.
+
+**2.** Soient $P_1$ et $P_2$ les points diamétralement opposés à $P$ respectivement sur les cercles $\Gamma_1$ et $\Gamma_3$. Soient $Q_1$ et $Q_2$ les points diamétralement opposés à $Q$ respectivement sur les cercles $\Gamma_2$ et $\Gamma_4$.
+
+**a)** Démontrer qu'il existe une unique similitude directe $s_1$ qui transforme $A$ en $P_1$ et $C$ en $P_2$. Déterminer les éléments caractéristiques de cette similitude.
+
+**b)** Déterminer $s_1(M)$ ; en déduire que les points $P_1$, $P_2$, $Q$ et $H$ sont alignés.
+
+**3.** On considère la similitude directe $s_2$ de centre $Q$, de rapport $\dfrac{1}{\sqrt{2}}$ et d'angle $\dfrac{\pi}{4}$.
+
+**a)** Déterminer les images des points $Q_1$, $Q_2$ et $P$ par $s_2$.
+
+**b)** En déduire que les points $Q_1$, $Q_2$, $P$ et $H$ sont alignés.
+
+**4.** On pose $\sigma = s_1 \circ s_2$.
+
+**a)** Déterminer la nature et les éléments caractéristiques de $\sigma$.
+
+**b)** Démontrer que : $P_1P_2 = Q_1Q_2$ et $(\overrightarrow{P_1P_2}, \overrightarrow{Q_1Q_2}) = \dfrac{\pi}{2}\ [2\pi]$.
+
+**5.** Soit $r$ la rotation qui transforme $P_1$ en $Q_1$ et $P_2$ en $Q_2$.
+
+**a)** Reconnaître le centre de la rotation $r$.
+
+**b)** Démontrer la cocyclicité des points $M$, $H$, $P_2$ et $Q_2$.
+
+**c)** Quelles sont les cocyclicités semblables que l'on peut remarquer ?
+
+**d)** Démontrer que : $P_2A^2 + P_2C^2 = Q_2A^2 + Q_2C^2$.
+
+**e)** Quelles sont les relations semblables que l'on peut remarquer ?
+""")
+
+
+# ════════════════════ 2009 — session complémentaire ════════════════════
+_add("bac-c-2009-sc-math-ex1", CPLX, r"""
+**Exercice 1 (4 points)**
+
+Le plan complexe est muni d'un repère orthonormé $(O ; \vec{u}, \vec{v})$. Soit la transformation ponctuelle $f_\omega$ qui associe à tout point $M$ du plan d'affixe $z$ le point $M'$ d'affixe $z'$ tel que : $z' = \left(\dfrac{1}{2} + \omega i\right)z + 1 - 2\omega i$, $\omega \in \mathbb{C}$.
+
+**1.** Reconnaître et caractériser la transformation $f_\omega$ pour les valeurs suivantes du nombre complexe $\omega$ :
+
+**a)** $\omega = \dfrac{\sqrt{3}}{2}$ ; **b)** $\omega = -\dfrac{1}{2}i$ ; **c)** $\omega = 1 + \dfrac{1}{2}i$ ; **d)** $\omega = 2i$.
+
+**2.** Dans la suite de l'exercice on considère $\omega \in \mathbb{R}$ et on pose $\theta = \arg\left(\dfrac{1}{2} + \omega i\right)$ avec $\theta \in ]-\pi ; \pi]$. On considère les points $A(2 ; 0)$ et $M_0(3 ; 0)$. Pour tout $n \in \mathbb{N}$ on pose : $M_{n+1} = f_\omega(M_n)$ et on désigne $z_n$ l'affixe de $M_n$.
+
+**a)** Vérifier que $z_1 = \dfrac{5}{2} + \omega i$ puis calculer $z_2$ en fonction de $\omega$.
+
+**b)** Prouver que pour tout $n \in \mathbb{N}$ on a : $z_n = 2 + \left(\dfrac{1}{2\cos\theta}\right)^n e^{in\theta}$.
+
+**c)** Pour tout $n \in \mathbb{N}$ on pose : $V_n = |z_n - 2|$. Montrer que la suite $(V_n)$ est géométrique puis déterminer les valeurs de $\theta$ pour lesquelles la suite $(V_n)$ est convergente.
+
+**d)** Pour tout $n \in \mathbb{N}$ on pose : $d_n = \|\overrightarrow{M_nM_{n+1}}\|$. Montrer que $d_n = V_{n+1}$ puis calculer, en fonction de $n$, la somme $S_n = \displaystyle\sum_{k=0}^{n} d_k$, en donner une interprétation géométrique.
+""", chapitres=[SIM, "Suites numériques"])
+
+_add("bac-c-2009-sc-math-ex2", FN, r"""
+**Exercice 2 (5 points)**
+
+On considère la fonction numérique $f_n$ définie par : $f_n(x) = \dfrac{e^{(1-n)x}}{1 + e^x}$ où $n$ est un entier naturel. Soit $C_n$ sa courbe représentative dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**1. a)** Dresser le tableau de variation de $f_0$ où $f_0(x) = \dfrac{e^x}{1 + e^x}$.
+
+**b)** Montrer que $C_0$ admet deux asymptotes horizontales que l'on déterminera.
+
+**c)** Montrer que le point $\Omega\left(0, \dfrac{1}{2}\right)$ est un centre de symétrie de la courbe $C_0$ puis construire $C_0$.
+
+**2. a)** Vérifier que pour tout réel $x$ : $f_1(x) = f_0(-x)$. En déduire une transformation géométrique simple qui permet de construire $C_1$ à partir de $C_0$.
+
+**b)** Vérifier que pour tout réel $x$ : $f_1(x) = 1 - f_0(x)$. En déduire une transformation géométrique simple qui permet de construire $C_1$ à partir de $C_0$.
+
+**c)** Construction de $C_1$ à partir de $C_0$ dans le repère précédent.
+
+**3.** On pose pour tout entier naturel $n$ : $U_n = \displaystyle\int_0^1 f_n(x)\,dx$.
+
+**a)** Calculer $U_0$ et $U_1$.
+
+**b)** Prouver que pour tout entier naturel $n > 1$ on a : $0 < U_n < \dfrac{1}{n - 1}$. En déduire $\displaystyle\lim_{n \to +\infty} U_n$.
+
+**4.** On pose pour tout entier naturel non nul $n$ : $V_n = \dfrac{(-1)^n}{n}\left(1 - \dfrac{1}{e^n}\right)$ et $V_0 = 1$. Soit $S_n = V_0 + V_1 + \cdots + V_n$.
+
+**a)** Vérifier que pour tout entier naturel $n$ non nul on a : $U_{n+1} + U_n = |V_n|$.
+
+**b)** Prouver que pour tout entier naturel $n$ non nul on a : $|S_n - U_0| = |U_{n+1}|$. En déduire $\displaystyle\lim_{n \to +\infty} S_n$.
+""", chapitres=[IN, "Suites numériques"],
+     note="Borne supérieure de l'intégrale $U_n$ imprimée en tout petit sur le scan, lue 1 (cohérent avec 3.b et 4.a).")
+
+_add("bac-c-2009-sc-math-ex3", SIM, r"""
+**Exercice 3 (5 points)**
+
+Dans le plan orienté on considère un triangle équilatéral $ABC$ de sens direct et de côté $a$. Soit $G$ le centre de gravité de ce triangle et soit $D$ le symétrique de $A$ par rapport à $C$.
+
+**1.** Faire une figure illustrant les données précédentes. Elle sera complétée au fur et à mesure.
+
+**2. a)** Prouver qu'il existe une unique rotation $r$ qui transforme $A$ en $C$ et $B$ en $D$.
+
+**b)** Préciser un angle de $r$ et déterminer son centre $E$ puis le placer sur la figure.
+
+**3.** Prouver que les points $A$, $B$, $D$ et $E$ sont cocycliques, préciser le centre et le rayon de ce cercle puis le construire.
+
+**4.** Soit $s$ la similitude directe de centre $B$ qui transforme $D$ en $C$.
+
+**a)** Déterminer un angle et le rapport de $s$.
+
+**b)** Déterminer l'image du triangle $BDE$ par $s \circ s$.
+
+**5.** On pose $f = r \circ s$ et $g = s \circ r$.
+
+**a)** Préciser et construire $f(B)$, $f(E)$, $g(B)$ et $g(A)$.
+
+**b)** Déterminer la nature et les éléments caractéristiques de $f$ et $g$.
+
+**c)** Démontrer que les cercles de diamètres respectifs $[AG]$, $[BC]$, $[CE]$ et $[DB]$ ont un point commun. Quelle est la particularité de ce point ?
+""")
+
+_add("bac-c-2009-sc-math-ex4", FN, r"""
+**Exercice 4 (6 points)**
+
+On considère la fonction numérique définie par : $f(x) = 2x - 3 + \ln\left(\dfrac{x^2 - 2x + 2}{x^2}\right)$ et soit $(C)$ sa courbe représentative dans un repère orthonormé.
+
+**1. a)** Vérifier que l'ensemble de définition de $f$ est $\mathbb{R}^*$.
+
+**b)** Calculer $\displaystyle\lim_{x \to 0} f(x)$, interpréter graphiquement.
+
+**c)** Calculer $\displaystyle\lim_{x \to +\infty} f(x)$ et $\displaystyle\lim_{x \to -\infty} f(x)$.
+
+**d)** Montrer que $(C)$ admet deux asymptotes dont l'une notée $D$ est oblique. Étudier la position relative de $(C)$ et de $D$.
+
+**2. a)** Calculer $f'(x)$ puis vérifier que $f'(x) = \dfrac{2(x - 1)}{x}\varphi(x)$ où $\varphi$ est une fonction strictement positive pour tout $x \neq 0$ à déterminer.
+
+**b)** Dresser le tableau de variation de $f$.
+
+**c)** Démontrer que l'équation $f(x) = 0$ admet trois solutions distinctes $\alpha$, $\beta$ et $\gamma$ dont on donnera un encadrement d'amplitude $5 \times 10^{-1}$.
+
+**d)** Construire $(C)$.
+
+**3.** On se propose dans cette question de calculer l'aire $S$ du domaine délimité par la courbe et les droites d'équations respectives : $y = 2x - 3$, $x = 2$ et $x = 1 + \sqrt{3}$.
+
+**a)** Vérifier que pour tout réel $x$ on a : $\dfrac{2x - 4}{x^2 - 2x + 2} = \dfrac{2x - 2}{x^2 - 2x + 2} - \dfrac{2}{1 + (x - 1)^2}$.
+
+**b)** Calculer $A = \displaystyle\int_2^{1+\sqrt{3}} \dfrac{2x - 2}{x^2 - 2x + 2}\,dx$.
+
+**c)** En posant $x = 1 + \tan t$ pour tout $t \in \left[0 ; \dfrac{\pi}{2}\right[$ ; calculer $B = \displaystyle\int_2^{1+\sqrt{3}} \dfrac{2}{1 + (x - 1)^2}\,dx$.
+
+**d)** Déduire de ce qui précède le calcul de l'aire $S$ exprimée en unité d'aire.
+""", chapitres=[IN],
+     note="Coquille du sujet corrigée en 3.a) : le scan imprime « + » devant $\\frac{2}{1+(x-1)^2}$ ; l'égalité n'est vraie qu'avec « − » ($(2x-2) - 2 = 2x - 4$).")
