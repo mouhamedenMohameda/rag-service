@@ -56,6 +56,8 @@ class _Store:
     def load(self):
         return self.v
 
+    load_shared = load
+
     def get(self, *a):
         return None
 

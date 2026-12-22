@@ -19,11 +19,12 @@ Routes (clé S2S), pour chaque matière ``<route>`` (``annales-pc``, ``annales-s
 """
 from __future__ import annotations
 
+import os
 import re
 import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Optional
+from typing import TYPE_CHECKING, Iterator, Optional
 
 # FastAPI n'est importé que pour monter les routes (``router``) : les scripts
 # de rangement (scripts/ranger_annales_*.py) tournent sur le Mac avec python3
@@ -110,6 +111,47 @@ def filiere_of_folder(parts: list[str]) -> Optional[str]:
     return None
 
 
+def file_version(st: os.stat_result) -> str:
+    """Version d'un PDF : change dès que le fichier est remplacé. Sert d'ETag, et
+    de « ?v= » dans l'adresse pour que l'appareil de l'élève garde le PDF."""
+    return f"{int(st.st_mtime):x}-{st.st_size:x}"
+
+
+def _poids(p: Path) -> dict:
+    st = p.stat()
+    return {"bytes": st.st_size, "v": file_version(st)}
+
+
+def parse_range(header: Optional[str], size: int) -> Optional[tuple[int, int]]:
+    """« bytes=100-199 » → (100, 199), bornes comprises. None : pas de plage
+    utilisable, on envoie tout. ValueError : plage hors du fichier (416)."""
+    m = re.fullmatch(r"bytes=(\d*)-(\d*)", (header or "").strip(), re.ASCII)
+    if not m or not (m.group(1) or m.group(2)):
+        return None
+    if not m.group(1):  # « bytes=-500 » : les 500 derniers octets
+        n = int(m.group(2))
+        if n == 0:
+            raise ValueError("plage vide")
+        return max(0, size - n), size - 1
+    start = int(m.group(1))
+    end = min(int(m.group(2)), size - 1) if m.group(2) else size - 1
+    if start >= size:
+        raise ValueError("plage hors du fichier")
+    return (start, end) if start <= end else None
+
+
+def _read_range(p: Path, start: int, end: int, block: int = 64 * 1024) -> Iterator[bytes]:
+    left = end - start + 1
+    with p.open("rb") as f:
+        f.seek(start)
+        while left > 0:
+            data = f.read(min(block, left))
+            if not data:
+                return
+            left -= len(data)
+            yield data
+
+
 class AnnalesPdf:
     """Lecture du dossier rangé d'une matière et routes /catalog/<route>."""
 
@@ -138,7 +180,7 @@ class AnnalesPdf:
             if m and m.group(1) == filiere:
                 annee, code, kind = int(m.group(2)), m.group(3), m.group(4)
                 slot = years.setdefault(annee, {}).setdefault(SESSION_OF_CODE[code], {"sujet": [], "corrige": []})
-                slot[kind].append({"file": name, "bytes": p.stat().st_size, "note": m.group(5)})
+                slot[kind].append({"file": name, **_poids(p), "note": m.group(5)})
                 continue
             m = self.recueil_re.match(name)
             if m and m.group(1) == filiere:
@@ -147,7 +189,7 @@ class AnnalesPdf:
                     "annees": None if m.group(2) == "annales" else m.group(2),
                     "kind": m.group(3),
                     "note": m.group(4),
-                    "bytes": p.stat().st_size,
+                    **_poids(p),
                 })
         out_years = []
         for annee in sorted(years, reverse=True):
@@ -171,7 +213,7 @@ class AnnalesPdf:
 
     def router(self, root: Optional[Path], api_key: str) -> "APIRouter":
         from fastapi import APIRouter, Depends, Header, HTTPException, Query
-        from fastapi.responses import FileResponse
+        from fastapi.responses import FileResponse, Response, StreamingResponse
 
         router = APIRouter(prefix=f"/catalog/{self.route}", tags=["catalog"])
 
@@ -187,14 +229,42 @@ class AnnalesPdf:
             return self.index(root, f)
 
         @router.get("/file/{name}", dependencies=[Depends(require_key)])
-        def serve(name: str):
+        def serve(
+            name: str,
+            if_none_match: Optional[str] = Header(default=None),
+            range_: Optional[str] = Header(default=None, alias="Range"),
+            if_range: Optional[str] = Header(default=None),
+        ):
+            """Le PDF entier (200), rien si l'élève a déjà cette version (304), ou
+            la partie demandée (206) : reprise d'un téléchargement coupé."""
             p = self.file_path(root, name)
             if p is None:
                 raise HTTPException(404, "Annale introuvable.")
-            return FileResponse(p, media_type="application/pdf", headers={
+            st = p.stat()
+            etag = f'"{file_version(st)}"'
+            headers = {
                 "Content-Disposition": f'inline; filename="{name}"',
-                "Cache-Control": "public, max-age=86400",
+                "Cache-Control": "public, max-age=604800",
                 "X-Content-Type-Options": "nosniff",
-            })
+                "ETag": etag,
+                "Accept-Ranges": "bytes",
+            }
+            known = [t.strip().removeprefix("W/") for t in (if_none_match or "").split(",")]
+            if etag in known or "*" in known:
+                return Response(status_code=304, headers=headers)
+            # If-Range : la plage ne vaut que pour la version déjà commencée.
+            wanted = range_ if not if_range or if_range.strip() == etag else None
+            try:
+                part = parse_range(wanted, st.st_size)
+            except ValueError:
+                return Response(status_code=416, headers={"Content-Range": f"bytes */{st.st_size}"})
+            if part:
+                start, end = part
+                return StreamingResponse(
+                    _read_range(p, start, end), status_code=206, media_type="application/pdf",
+                    headers={**headers, "Content-Range": f"bytes {start}-{end}/{st.st_size}",
+                             "Content-Length": str(end - start + 1)},
+                )
+            return FileResponse(p, media_type="application/pdf", headers=headers, stat_result=st)
 
         return router
