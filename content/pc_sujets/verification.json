@@ -165,6 +165,27 @@
   ],
   "relecteur": null
  },
+ "PC_D_2017_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2017_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2017_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.93,
+  "mots_retrouves_ocr": 0.986,
+  "mots_exacts_ocr": 0.979,
+  "mots_compares": 427,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : arc, 0,04, valeurs des tableaux 3,4/2,0/3,9/2,5/3,0 présentes",
+   "mots absents = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "formules semi-développées du tableau de l'exercice 1 écrites en ligne (C=O noté CO)",
+   "« 2.2 Déduire que A3H est l'acide le plus fort » recopié tel quel",
+   "graphe i(t) de l'exercice 4 décrit sans relever les points"
+  ],
+  "relecteur": null
+ },
  "PC_D_2017_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2017_sn_sujet.pdf",
