@@ -35,6 +35,11 @@ def test_corrige_rattache_au_sujet(path):
     for num, ce in c["exercices"].items():
         _, sqs = qb.split_student(exos[num]["enonce"])
         keys = {q.key for q in sqs if q.kind == "q" and q.key}
+        if not keys:
+            # sujet sans question numérotée (« Analysez et interprétez ces expériences ») :
+            # le corrigé n'est servi qu'entier, avec l'exercice ; pas de numéro en gras
+            assert not qb.split_marked(ce["texte"])[1], f"exercice {num} : numéros sans question"
+            continue
         pre, ans = qb.split_marked(ce["texte"])
         assert not pre.strip(), f"exercice {num} : texte avant le premier numéro"
         assert ans, f"exercice {num} : aucune réponse numérotée"
@@ -67,6 +72,8 @@ def test_reponses_servies(path):
         # un corrigé rédigé peut laisser sans réponse ce que le sujet ne permet pas
         # de trancher (figure illisible…) : liste dans l'en-tête « sans_reponse: »
         assert len(covered) >= 0.4 * len(items), (r["id"], len(covered), len(items))
+        if not items:
+            continue  # exercice sans question numérotée : corrigé servi entier (row["correction"])
         res = qb.match_questions(r["ennonce_complet"], r["filiere_id"], "svt", bank=bank)
         served = [q for q in res["questions"] if q["match"]]
         assert served, r["id"]
