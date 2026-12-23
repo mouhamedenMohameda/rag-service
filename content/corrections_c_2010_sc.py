@@ -1,4 +1,4 @@
-"""Corrections — maths série C, session complémentaire 2010 (exercices 1, 2 et 4).
+"""Corrections — maths série C, session complémentaire 2010 (exercices 1 à 4).
 
 Rédigées d'après le corrigé du recueil d'annales C, puis contrôlées par calcul formel.
 """
@@ -117,6 +117,57 @@ $$\mathcal{A} = -\dfrac{4}{3}\alpha^3 - 3\alpha^2 - 4\alpha + \dfrac{4}{3}\beta^
     "close(Rational(1, 4) - Rational(1, 2) + 1 - log(2), Rational(3, 4) - log(2))",
     "close(integrate(2*x**2 + 2 + 2*log(x + 1), (x, -0.808723069506834, -0.528003736265586)) + 0.528003736265586**2, 0.45729697447186561, 1e-6)",
     "close(-Rational(4, 3)*(-0.528003736265586)**3 - 3*(-0.528003736265586)**2 - 4*(-0.528003736265586) + Rational(4, 3)*(-0.808723069506834)**3 + 2*(-0.808723069506834)**2 + 2*(-0.808723069506834), 0.45729697447186561, 1e-6)",
+])
+
+_add("bac-c-2010-sc-math-ex3", r"""
+**1.** Figure : le triangle équilatéral direct $ABC$, les milieux $I$, $J$, $K$, le centre $\Omega$ de $r_1$ (question 2) et, pour un point $M$, ses images $M_1$ et $M_2$ (question 5).
+
+**2. a)** Comme $CJ = \dfrac{1}{2}BC = \dfrac{1}{2}BA = BI$ et $(\overrightarrow{IB}, \overrightarrow{CJ}) = (\overrightarrow{AB}, \overrightarrow{CB}) = (\overrightarrow{BA}, \overrightarrow{BC}) = -\dfrac{\pi}{3}\ [2\pi]$, avec $\overrightarrow{IB} \neq \overrightarrow{CJ}$, il existe une unique rotation $r_1$ telle que $r_1(I) = C$ et $r_1(B) = J$.
+
+**b)** $r_1$ a pour angle $(\overrightarrow{IB}, \overrightarrow{CJ}) = -\dfrac{\pi}{3}$ et pour centre $\Omega$, point de concours des médiatrices de $[IC]$ et de $[BJ]$.
+
+**3. a)** $r_2 = t \circ r_1$ est la composée d'une rotation d'angle $-\dfrac{\pi}{3}$ et d'une translation : c'est une rotation d'angle $-\dfrac{\pi}{3}$.
+
+- $r_2(I) = t\big(r_1(I)\big) = t(C) = K$ ;
+- $r_2(B) = t\big(r_1(B)\big) = t(J) = I$.
+
+Or la rotation $r\left(J ; -\dfrac{\pi}{3}\right)$ transforme $I$ en $K$ et $B$ en $I$ ; alors $r_2 = r\left(J ; -\dfrac{\pi}{3}\right)$.
+
+**b)** $S_\Delta \circ r_2 = S_{(AJ)} \iff r_2 = S_\Delta \circ S_{(AJ)}$. Donc $J \in \Delta$ ($J = \Delta \cap (AJ)$) et $(\overrightarrow{AJ}, \Delta) = -\dfrac{\pi}{6}$ (la moitié de l'angle de $r_2$) ; alors $\Delta = (JK)$, d'où
+
+$$r_2 = S_{(JK)} \circ S_{(AJ)}.$$
+
+**4. a)** $s_1 : A \mapsto A$, $B \mapsto K \Rightarrow \theta_{s_1} = (\overrightarrow{AB}, \overrightarrow{AK}) = \dfrac{\pi}{3}$ et $k_{s_1} = \dfrac{AK}{AB} = \dfrac{1}{2}$.
+
+De même, $s_2 : C \mapsto C$, $K \mapsto B \Rightarrow \theta_{s_2} = (\overrightarrow{CK}, \overrightarrow{CB}) = \dfrac{\pi}{3}$ et $k_{s_2} = \dfrac{CB}{CK} = 2$.
+
+**b)** $f = s_2 \circ s_1$ est une similitude directe de rapport $\dfrac{1}{2} \times 2 = 1$ et d'angle $\dfrac{\pi}{3} + \dfrac{\pi}{3} = \dfrac{2\pi}{3}$ : $f$ est une rotation d'angle $\dfrac{2\pi}{3}$. Comme $f(B) = s_2(K) = B$, alors
+
+$$f = r\left(B ; \dfrac{2\pi}{3}\right).$$
+
+**5. a)** On peut écrire (relation de Chasles) :
+
+$$(\overrightarrow{M\Omega}, \overrightarrow{MJ}) = (\overrightarrow{M\Omega}, \overrightarrow{MM_1}) + (\overrightarrow{MM_1}, \overrightarrow{MM_2}) + (\overrightarrow{MM_2}, \overrightarrow{MJ})\ [2\pi].$$
+
+Or $r_1(M) = M_1 \Rightarrow (\overrightarrow{M\Omega}, \overrightarrow{MM_1}) = \dfrac{\pi}{3}$ et $r_2(M) = M_2 \Rightarrow (\overrightarrow{MM_2}, \overrightarrow{MJ}) = -\dfrac{\pi}{3}$ ; alors
+
+$$(\overrightarrow{M\Omega}, \overrightarrow{MJ}) = (\overrightarrow{MM_1}, \overrightarrow{MM_2})\ [2\pi].$$
+
+**b)** $M$, $M_1$ et $M_2$ sont alignés $\iff (\overrightarrow{MM_1}, \overrightarrow{MM_2}) = 0\ [\pi] \iff (\overrightarrow{M\Omega}, \overrightarrow{MJ}) = 0\ [\pi] \iff M \in (\Omega J) \setminus \{\Omega ; J\}$.
+
+Pour $M = \Omega$, on a $M_1 = M$, et pour $M = J$, on a $M_2 = M$ : deux des trois points sont confondus, donc ils sont alignés. Le lieu cherché est donc la droite $(\Omega J)$ tout entière.
+
+**c)** On a $r_2 = t \circ r_1 \iff t = r_2 \circ r_1^{-1}$, d'où $t(M_1) = r_2 \circ r_1^{-1}(M_1) = r_2(M) = M_2$, c'est-à-dire $\overrightarrow{M_1M_2} = \overrightarrow{CK}$.
+
+Donc la distance $M_1M_2 = CK$ est constante et la droite $(M_1M_2)$ a une direction fixe, celle de $(CK)$.
+""", note="Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 95-96). Complément en 5.b) : le corrigé exclut Ω et J ; pour ces deux points, deux des trois points sont confondus, donc le lieu est toute la droite (ΩJ).",
+   checks=[
+    "close(((Rational(1, 2)) - 1)/(0 - (Rational(1, 4) + sqrt(3)*I/4)), exp(-I*pi/3))",
+    "close((1 - exp(-I*pi/3)*(Rational(1, 4) + sqrt(3)*I/4))/(1 - exp(-I*pi/3)), Rational(1, 4) - sqrt(3)*I/4)",
+    "close(Rational(1, 2) + exp(-I*pi/3)*((Rational(1, 4) + sqrt(3)*I/4) - Rational(1, 2)), Rational(3, 4) + sqrt(3)*I/4)",
+    "close(Rational(1, 2) + exp(-I*pi/3)*(0 - Rational(1, 2)), Rational(1, 4) + sqrt(3)*I/4)",
+    "close(((Rational(3, 4) + sqrt(3)*I/4) - (Rational(1, 2) + sqrt(3)*I/2))/(0 - (Rational(1, 2) + sqrt(3)*I/2)), exp(I*pi/3)/2)",
+    "close((0 - 1)/((Rational(3, 4) + sqrt(3)*I/4) - 1), 2*exp(I*pi/3))",
 ])
 
 # Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).

@@ -1,4 +1,4 @@
-"""Corrections — maths série C, session normale 2010 (exercices 1 à 3).
+"""Corrections — maths série C, session normale 2010 (exercices 1 à 4).
 
 Rédigées d'après le corrigé du recueil d'annales C, puis contrôlées par calcul formel.
 """
@@ -107,6 +107,112 @@ Avec $f(\beta) = 0$, on a $\ln\beta = \dfrac{2}{\beta} - \dfrac{3}{2}$ et donc $
     "all(close(diff(x**2/2 - Rational(7, 36)*x**3 - x**3*log(x)/6, x).subs(x, v), -Rational(3, 4)*v**2 + v - v**2*log(v)/2) for v in [0.5, 1, 2])",
     "close(nsolve(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, x, 1.5), 1.19299, 1e-4)",
     "close(integrate(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, (x, 0, nsolve(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, x, 1.5))), nsolve(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, x, 1.5)**2/6 + nsolve(-Rational(3, 4)*x**2 + x - x**2*log(x)/2, x, 1.5)**3/18, 1e-6)",
+])
+
+_add("bac-c-2010-sn-math-ex4", r"""
+**1.** Figure : le carré $ABCD$, les milieux $I$, $J$, $K$, $L$, le point $E$ (symétrique de $C$ par rapport à $D$) et le point $F$ (symétrique de $B$ par rapport à $A$) ; $EFBC$ est un rectangle de longueur $2a$ et de largeur $a$.
+
+**2. a)** $DC = FE = a$ et $\overrightarrow{DC} \neq \overrightarrow{FE}$, donc il existe une unique rotation $r$ telle que $r(D) = F$ et $r(C) = E$.
+
+- Angle de $r$ : $(\overrightarrow{DC}, \overrightarrow{FE}) = (\overrightarrow{FA}, \overrightarrow{FE}) = \dfrac{\pi}{2}$.
+- Centre de $r$ : $\operatorname{méd}[DF] \cap \operatorname{méd}[CE] = (AE) \cap (AD) = \{A\}$.
+
+D'où $r = r\left(A ; \dfrac{\pi}{2}\right)$.
+
+**b)** $r = S_{(AD)} \circ S_{(AC)} = S_{\Delta_1} \circ S_{(AC)}$ ; $\Delta_1 = (AD)$.
+
+$r = S_{(AB)} \circ S_{(AE)} = S_{(AB)} \circ S_{\Delta_2}$ ; $\Delta_2 = (AE)$.
+
+**c)** $\sigma = S_{(AB)} \circ S_{(AD)} \circ S_{(AC)} = S_{(AB)} \circ r = S_{(AB)} \circ S_{(AB)} \circ S_{(AE)} = S_{(AE)}$.
+
+$\sigma$ est la réflexion d'axe $(AE)$.
+
+**3. a)** $D \neq C$ et $L \neq D$, donc il existe une unique similitude directe $s_1$ telle que $s_1(D) = L$ et $s_1(C) = D$.
+
+- Angle : $(\overrightarrow{DC}, \overrightarrow{LD}) = (\overrightarrow{DC}, \overrightarrow{DL}) + \pi = -\dfrac{\pi}{2} + \pi = \dfrac{\pi}{2}$.
+- Rapport : $\dfrac{LD}{DC} = \dfrac{a/2}{a} = \dfrac{1}{2}$.
+
+Donc $s_1$ a pour angle $\dfrac{\pi}{2}$ et pour rapport $\dfrac{1}{2}$.
+
+**b)** $s_1(D) = L$, $s_1(C) = D$ et $s_1(R) = R$, d'où :
+
+$(\overrightarrow{RD}, \overrightarrow{RL}) = \dfrac{\pi}{2} \Rightarrow R$ appartient au cercle de diamètre $[DL]$ ;
+
+$(\overrightarrow{RC}, \overrightarrow{RD}) = \dfrac{\pi}{2} \Rightarrow R$ appartient au cercle de diamètre $[CD]$.
+
+$R$ est donc le point d'intersection, autre que $D$, de ces deux cercles. D'autre part $(\overrightarrow{RC}, \overrightarrow{RD}) + (\overrightarrow{RD}, \overrightarrow{RL}) = \dfrac{\pi}{2} + \dfrac{\pi}{2} = \pi$, donc $R$, $C$ et $L$ sont alignés : $R \in (CL)$.
+
+Puisque $s_1(R) = R$ et $s_1\big((CL)\big) = (DI)$, on a $R \in (DI)$ ; la rotation $r\left(O ; \dfrac{\pi}{2}\right)$ transforme $C$ en $D$ et $L$ en $I$.
+
+D'où $\{R\} = (CL) \cap (DI)$, et les droites $(CL)$ et $(DI)$ sont perpendiculaires.
+
+**c)** $h = h\left(C ; \dfrac{1}{2}\right)$ et $f = h \circ r$. $f$ est la composée d'une homothétie de rapport $\dfrac{1}{2}$ et d'une rotation d'angle $\dfrac{\pi}{2}$ : c'est une similitude directe de rapport $\dfrac{1}{2}$ et d'angle $\dfrac{\pi}{2}$. Elle vérifie :
+
+$f(D) = h\big(r(D)\big) = h(F) = L$ ; $\quad f(C) = h\big(r(C)\big) = h(E) = D$.
+
+Donc $f = s_1$, car $f$ et $s_1$ coïncident en deux points distincts.
+
+**d)** $s_1$ a pour centre $R$, pour rapport $\dfrac{1}{2}$ et pour angle $\dfrac{\pi}{2}$ : sa forme réduite est $s_1 = h_1 \circ r_1 = r_1 \circ h_1$ avec $h_1 = h\left(R ; \dfrac{1}{2}\right)$ et $r_1 = r\left(R ; \dfrac{\pi}{2}\right)$.
+
+**4. a)** $s_2(F) = B$ et $s_2(B) = C$ ; l'angle de $s_2$ est $(\overrightarrow{FB}, \overrightarrow{BC}) = (\overrightarrow{BF}, \overrightarrow{BC}) + \pi = -\dfrac{\pi}{2} + \pi = \dfrac{\pi}{2}$.
+
+Le rapport de $s_2$ est $\dfrac{BC}{FB} = \dfrac{a}{2a} = \dfrac{1}{2}$. Donc $s_2 = S\left(Q ; \dfrac{1}{2} ; \dfrac{\pi}{2}\right)$.
+
+**b)** $Q$ est le centre de $s_2$ :
+$(\overrightarrow{QF}, \overrightarrow{QB}) = \dfrac{\pi}{2}$ et $(\overrightarrow{QB}, \overrightarrow{QC}) = \dfrac{\pi}{2}$ $\Rightarrow (\overrightarrow{QF}, \overrightarrow{QB}) + (\overrightarrow{QB}, \overrightarrow{QC}) = \pi \Rightarrow Q \in (FC)$.
+
+Or $(FC) = (CL)$, donc $Q \in (CL)$.
+
+D'autre part : $s_2\big((FC)\big) = s_2\big((CL)\big) = (BK) \Rightarrow Q \in (CL) \cap (BK)$.
+
+**5. a)** Soit $H = \operatorname{bar}\{(A ; -1) ; (B ; 2) ; (C ; 1) ; (D ; 3)\}$. Par associativité du barycentre : comme $\overrightarrow{AD} = \overrightarrow{BC}$, le système $\{(A ; -1) ; (D ; 1)\}$ se remplace par $\{(B ; -1) ; (C ; 1)\}$, d'où $H = \operatorname{bar}\{(B ; 1) ; (C ; 2) ; (D ; 2)\} = \operatorname{bar}\{(B ; 1) ; (K ; 4)\}$, donc $H \in (BK)$.
+
+De même, comme $\overrightarrow{AB} = \overrightarrow{DC}$, $\{(A ; -2) ; (B ; 2)\}$ se remplace par $\{(D ; -2) ; (C ; 2)\}$, d'où $H = \operatorname{bar}\{(A ; 1) ; (C ; 3) ; (D ; 1)\} = \operatorname{bar}\{(L ; 2) ; (C ; 3)\}$, donc $H \in (LC)$.
+
+Donc $H$ coïncide avec le point $Q$, intersection de $(BK)$ et $(LC)$ : $Q = \operatorname{bar}\{(A ; -1) ; (B ; 2) ; (C ; 1) ; (D ; 3)\}$.
+
+**b)** Étant donné que $P$ est l'intersection de $(AJ)$ et $(BK)$, $R$ celle de $(DI)$ et $(CL)$, $S$ celle de $(AJ)$ et $(DI)$, par analogie avec la question a) (permutation circulaire des sommets) :
+
+- $P = \operatorname{bar}\{(D ; -1) ; (A ; 2) ; (B ; 1) ; (C ; 3)\}$ ;
+- $R = \operatorname{bar}\{(B ; -1) ; (C ; 2) ; (D ; 1) ; (A ; 3)\}$ ;
+- $S = \operatorname{bar}\{(C ; -1) ; (D ; 2) ; (A ; 1) ; (B ; 3)\}$.
+
+**c)** La rotation $r\left(O ; \dfrac{\pi}{2}\right)$ transforme $A$ en $B$, $B$ en $C$, $C$ en $D$, $D$ en $A$ et $I$ en $J$, $J$ en $K$, $K$ en $L$, $L$ en $I$ ; elle transforme donc la droite $(AJ)$ en $(BK)$, $(BK)$ en $(CL)$, $(CL)$ en $(DI)$ et $(DI)$ en $(AJ)$, d'où $P \mapsto Q \mapsto R \mapsto S \mapsto P$. Ainsi deux sommets consécutifs se correspondent par un quart de tour de centre $O$ : $PQRS$ est un carré de centre $O$. Il suffit donc de calculer un côté.
+
+D'après le barycentre et le théorème du milieu, on peut écrire : $\overrightarrow{KQ} = \dfrac{1}{5}\overrightarrow{KB}$ ; $\overrightarrow{PQ} = \dfrac{2}{5}\overrightarrow{BK}$, d'où $QP = 2KQ = \dfrac{2}{5}KB$. Or $KB = \sqrt{a^2 + \dfrac{a^2}{4}} = \dfrac{a\sqrt{5}}{2}$.
+
+D'où $RS = SP = PQ = QR = \dfrac{2}{5} \times \dfrac{a\sqrt{5}}{2} = \dfrac{a\sqrt{5}}{5}$ et
+
+$$\mathcal{A}_{PQRS} = \left(\dfrac{a\sqrt{5}}{5}\right)^2 = \dfrac{5a^2}{25} = \dfrac{a^2}{5} = \dfrac{1}{5}\mathcal{A}_{ABCD}.$$
+
+**6. a)** Une similitude directe de centre $O$ qui transforme le carré $ABCD$ en $PQRS$ transforme un côté en un côté, donc son rapport est
+
+$$k = \dfrac{\text{côté de } PQRS}{\text{côté de } ABCD} = \dfrac{a\sqrt{5}}{5} \times \dfrac{1}{a} = \dfrac{\sqrt{5}}{5}.$$
+
+Toutes ces similitudes ont le même rapport $\dfrac{\sqrt{5}}{5}$.
+
+**b)** La similitude $g$ d'angle $\theta \in \left]0 ; \dfrac{\pi}{2}\right[$ est $g : A \mapsto S$, $B \mapsto P$ ; donc $\theta = (\overrightarrow{AB}, \overrightarrow{SP}) = (\overrightarrow{AB}, \overrightarrow{AJ})$ (car $S$ et $P$ sont sur $(AJ)$). Dans le triangle $ABJ$ rectangle en $B$, $AJ = \dfrac{a\sqrt{5}}{2}$ :
+
+$$\sin\theta = \dfrac{BJ}{AJ} = \dfrac{\frac{a}{2}}{\frac{a\sqrt{5}}{2}} = \dfrac{1}{\sqrt{5}} = \dfrac{\sqrt{5}}{5} \ ; \quad \cos\theta = \dfrac{AB}{AJ} = \dfrac{a}{\frac{a\sqrt{5}}{2}} = \dfrac{2}{\sqrt{5}} = \dfrac{2\sqrt{5}}{5}.$$
+
+**c)** Les autres similitudes de l'ensemble $\Gamma$ envoient $A$ sur $P$, $Q$ ou $R$ ; leurs angles sont :
+
+$$\theta + \dfrac{\pi}{2}\ [2\pi], \quad \theta + \pi\ [2\pi], \quad \theta + \dfrac{3\pi}{2}\ [2\pi].$$
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 91-93). Coquilles du corrigé corrigées : en 3.b) il écrit « {A} = (CL)∩(DI) » pour {R} ; en 3.d) "
+           "« r₁ = r(R ; 1/2) » pour r(R ; π/2) ; en 5.c) l'aire est écrite « (a√5/2)² » pour (a√5/5)². "
+           "Complément en 5.c) : la preuve que PQRS est un carré (le corrigé le dit « rectangle » sans le démontrer)."),
+   checks=[
+    "(lambda O: (lambda P, Q, R, S: close(O + I*(P - O), Q) and close(O + I*(Q - O), R) and close(O + I*(R - O), S) and close(Abs(P - Q)**2, Rational(1, 5)))(Rational(4, 5) + 2*I/5, Rational(3, 5) + 4*I/5, Rational(1, 5) + 3*I/5, Rational(2, 5) + I/5))((1 + I)/2)",
+    "close((I - I/2)/(1 + I - I), I/2)",
+    "close((I/2 + Rational(1, 2))/(1 - I/2), Rational(1, 5) + Rational(3, 5)*I)",
+    "close((1 + I/2)/(1 - I/2), Rational(3, 5) + Rational(4, 5)*I)",
+    "close((I/2)*(1 + I) + 1 + I/2, Rational(1, 2) + I)",
+    "close((-1*0 + 2*1 + 1*(1 + I) + 3*I)/5, Rational(3, 5) + Rational(4, 5)*I)",
+    "close((-1*I + 2*0 + 1*1 + 3*(1 + I))/5, Rational(4, 5) + Rational(2, 5)*I)",
+    "close((-1*1 + 2*(1 + I) + 1*I + 3*0)/5, Rational(1, 5) + Rational(3, 5)*I)",
+    "close((-1*(1 + I) + 2*I + 1*0 + 3*1)/5, Rational(2, 5) + Rational(1, 5)*I)",
+    "close(Abs((Rational(3, 5) + Rational(4, 5)*I) - (Rational(4, 5) + Rational(2, 5)*I))**2, Rational(1, 5))",
+    "close(((Rational(2, 5) + Rational(1, 5)*I) - (Rational(1, 2) + I/2))/(0 - (Rational(1, 2) + I/2)), (2 + I)/5)",
 ])
 
 # Corrigés rédigés « copie de bac » (content/corriges_copie/, voir _copie.py).

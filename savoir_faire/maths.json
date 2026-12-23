@@ -5299,6 +5299,150 @@
   ],
   "bac-c-2013-sc-math-ex4|4.a": [
    "math.ge.configurations"
+  ],
+  "bac-c-2009-sn-math-ex2|3.a": [
+   "math.in.elements-simples"
+  ],
+  "bac-c-2009-sn-math-ex4|3.a": [
+   "math.si.image"
+  ],
+  "bac-c-2009-sc-math-ex3|5.a": [
+   "math.si.image"
+  ],
+  "bac-c-2009-sc-math-ex4|3.a": [
+   "math.fn.algebre"
+  ],
+  "bac-c-2008-sc-math-ex4|4.a": [
+   "math.si.configurations"
+  ],
+  "bac-c-2008-sc-math-ex4|4.b": [
+   "math.ge.barycentre"
+  ],
+  "bac-c-2007-sn-math-ex2|2.a": [
+   "math.ge.lieux"
+  ],
+  "bac-c-2007-sn-math-ex2|2.b": [
+   "math.ge.lieux"
+  ],
+  "bac-c-2007-sn-math-ex2|5.a": [
+   "math.si.par-points"
+  ],
+  "bac-c-2007-sc-math-ex2|6.a": [
+   "math.si.image"
+  ],
+  "bac-c-2007-sc-math-ex2|6.b": [
+   "math.ge.configurations"
+  ],
+  "bac-c-2006-sn-math-ex1|1.a": [
+   "math.co.lieu"
+  ],
+  "bac-c-2006-sn-math-ex2|3": [
+   "math.si.image"
+  ],
+  "bac-c-2006-sn-math-ex3|D.1": [
+   "math.fn.continuite"
+  ],
+  "bac-c-2006-sc-math-ex2|2.a": [
+   "math.cx.geometrie"
+  ],
+  "bac-c-2006-sc-math-ex2|2.b": [
+   "math.cx.racines-n"
+  ],
+  "bac-c-2006-sc-math-ex3|A.1.a": [
+   "math.fn.domaine-parite"
+  ],
+  "bac-c-2006-sc-math-ex3|C.1.a": [
+   "math.fn.domaine-parite"
+  ],
+  "bac-c-2006-sc-math-ex3|C.1.b": [
+   "math.in.elements-simples"
+  ],
+  "bac-c-2005-sn-math-ex1|4.a": [
+   "math.cx.transformation"
+  ],
+  "bac-c-2005-sn-math-ex1|5": [
+   "math.co.general"
+  ],
+  "bac-c-2005-sc-math-ex3|C.1.a": [
+   "math.fn.domaine-parite"
+  ],
+  "bac-c-2004-sc-math-ex2|1.a": [
+   "math.ge.figure"
+  ],
+  "bac-c-2004-sc-math-ex2|1.b": [
+   "math.ge.configurations"
+  ],
+  "bac-c-2004-sc-math-ex2|2.a": [
+   "math.ge.barycentre"
+  ],
+  "bac-c-2004-sc-math-ex2|2.b": [
+   "math.ge.barycentre"
+  ],
+  "bac-c-2004-sc-math-ex2|2.c": [
+   "math.ge.barycentre"
+  ],
+  "bac-c-2003-sn-math-ex3|A.1": [
+   "math.ge.figure"
+  ],
+  "bac-c-2003-sn-math-ex3|A.2.a": [
+   "math.cx.transformation"
+  ],
+  "bac-c-2003-sc-math-ex1|3.a": [
+   "math.cx.transformation"
+  ],
+  "bac-c-2003-sc-math-ex2|1": [
+   "math.ge.figure"
+  ],
+  "bac-c-2003-sc-math-ex2|2.a": [
+   "math.si.isometries"
+  ],
+  "bac-c-2003-sc-math-ex2|3.a": [
+   "math.ge.configurations"
+  ],
+  "bac-c-2003-sc-math-ex2|3.b": [
+   "math.ge.configurations"
+  ],
+  "bac-c-2002-sc-math-ex1|2.a": [
+   "math.co.equation"
+  ],
+  "bac-c-2001-sn-math-ex1|4": [
+   "math.cx.lieux"
+  ],
+  "bac-c-2001-sn-math-ex2|3.a": [
+   "math.co.lieu"
+  ],
+  "bac-c-2001-sn-math-ex2|4.a": [
+   "math.si.image"
+  ],
+  "bac-c-2001-sc-math-ex1|2.a": [
+   "math.pr.evenements"
+  ],
+  "bac-c-2001-sc-math-ex1|2.b": [
+   "math.pr.evenements"
+  ],
+  "bac-c-2001-sc-math-ex3|4.a": [
+   "math.ar.divisibilite"
+  ],
+  "bac-c-2001-sc-math-ex3|4.b": [
+   "math.su.adjacentes"
+  ],
+  "bac-c-2001-sc-math-ex4|C.1.a": [
+   "math.si.elements"
+  ],
+  "bac-c-2001-sc-math-ex4|C.1.b": [
+   "math.si.elements"
+  ],
+  "bac-c-2001-sc-math-ex4|C.2.a": [
+   "math.ge.configurations"
+  ],
+  "bac-c-2010-sc-math-ex3|5.a": [
+   "math.si.configurations"
+  ],
+  "bac-c-2010-sn-math-ex4|5.a": [
+   "math.ge.barycentre"
+  ],
+  "bac-c-2010-sn-math-ex4|5.b": [
+   "math.ge.barycentre"
   ]
  }
 }
