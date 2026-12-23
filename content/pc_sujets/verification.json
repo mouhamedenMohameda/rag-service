@@ -1,4 +1,32 @@
 {
+ "PC_C_2011_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2011_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2011_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.934,
+  "mots_retrouves_ocr": 0.985,
+  "mots_exacts_ocr": 0.974,
+  "mots_compares": 815,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,008rad, 0, 64 μm, valeurs de zones de virage (3,1",
+   "3,8",
+   "5,4",
+   "8,2), G = 1.10^-10, HCl présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (4 pages, texte saisi)",
+   "l'en-tête de la page 1 est coupé en haut (série non imprimée, coefficient 8/4 comme la série C)",
+   "numéros de questions collés au texte dans le sujet (« 2.1Déterminer », « 1.3On », « 1.Donner ») : espace ajoutée après le numéro",
+   "exercice 3 : sur le graphe la pente est imprimée « 310^-16 », lue 3.10^-16 comme dans le texte de la question 6.2",
+   "exercice 4 : « T1 = T2 » est imprimé en exposant au-dessus de la ligne",
+   "coquilles du sujet gardées : « Exercice 2) », « maintenu », « Hind/Ind- », « obtenue », « 0, 64 μm »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_C_2011_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2011_sn_sujet.pdf",
