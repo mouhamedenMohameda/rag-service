@@ -32,6 +32,246 @@ def _add(eid, chapitre, enonce, chapitres=None, note=""):
                     "enonce": enonce.strip(), "note": (note + " " + SRC).strip(), "replace_ocr": True}
 
 
+# ════════════════════ 2004 — session normale ════════════════════
+_add("bac-c-2004-sn-math-ex1", SIM, r"""
+**Exercice 1 (5 points)**
+
+Dans le plan orienté, on considère un carré direct $ABCD$ de centre $O$ et de côté $a$. Soient $I$, $J$, $K$ et $L$ les milieux respectifs des segments $[AB]$, $[BC]$, $[CD]$ et $[DA]$ et soit $H$ l'intersection des droites $(AJ)$ et $(DI)$.
+
+*L'objectif de cet exercice est l'étude de quelques propriétés de la configuration précédente.*
+
+**1.** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure (on pourra prendre $AB = a = 8$ cm et la droite $(AB)$ horizontale).
+
+**2. Étude d'une rotation $r_1$.**
+
+**a)** Montrer qu'il existe une unique rotation $r_1$ qui transforme $A$ en $I$ et $J$ en $D$.
+
+**b)** Soit $R$ le quart de tour vectoriel direct ; montrer que $R(\overrightarrow{AJ}) = \overrightarrow{ID}$ ; en déduire l'angle de la rotation $r_1$.
+
+**c)** On se propose, dans cette question, de déterminer le centre $\Omega$ de la rotation $r_1$ par trois méthodes :
+
+**i)** Méthode 1 : montrer que les points $\Omega$, $A$, $H$ et $I$ d'une part et $\Omega$, $J$, $H$ et $D$ d'autre part sont cocycliques ; en déduire une construction de $\Omega$.
+
+**ii)** Méthode 2 : déterminer $r_1(L)$ puis $r_1 \circ r_1(L)$ et montrer que $\Omega$ appartient à $(IL)$ en précisant sa position sur $(IL)$.
+
+**iii)** Méthode 3 : déterminer une droite $(\Delta)$ telle que $r_1 = S_{(AC)} \circ S_{(\Delta)}$ (où $S$ est la réflexion par rapport à l'axe associé) puis déterminer deux réels $\alpha$ et $\gamma$ tels que $\Omega$ soit le barycentre du système $\{(A, \alpha) ; (C, \gamma)\}$.
+
+**3. Caractérisation de quelques transformations et étude de leurs actions sur le rectangle $ABJL$.**
+
+**a)** Déterminer $r_1(B)$. Déduire des questions précédentes l'image du rectangle $ABJL$ par $r_1$.
+
+**b)** Soit $g$ l'antidéplacement qui transforme $K$ en $J$ et laisse $C$ invariant. Reconnaître $g$ et préciser l'image du rectangle $ABJL$ par $g$.
+
+**c)** Soit $r_2$ la transformation définie par : $r_2 = S_{(JL)} \circ S_{(AC)}$. Déterminer la nature de $r_2$, donner ses éléments caractéristiques et préciser l'image du rectangle $ABJL$ par $r_2$.
+""")
+
+_add("bac-c-2004-sn-math-ex2", SIM, r"""
+**Exercice 2 (5 points)**
+
+On considère un triangle direct $ABC$ rectangle en $A$ avec $AB = 2AC$ et soient $H$ le milieu du segment $[AB]$ et $E$ le symétrique de $H$ par rapport à $A$. Les points $J$ et $K$ sont les projetés orthogonaux respectifs des points $A$ et $E$ sur $(BC)$ et $I$ le projeté orthogonal du point $A$ sur $(EK)$.
+
+*L'objectif de cet exercice est l'étude de la configuration précédente.*
+
+**1.** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure.
+
+**2.** On considère la rotation $r$ de centre $A$ et d'angle $-\dfrac{\pi}{2}$.
+
+**a)** Déterminer $r(E)$ ; en déduire l'image de la droite $(EK)$ par $r$.
+
+**b)** Montrer que $r(I) = J$.
+
+**c)** Déterminer $r(C)$ ; en déduire l'image de la droite $(BC)$ par $r$ puis la construire.
+
+**d)** On pose $r(K) = L$ ; déterminer le point $L$ puis le construire et montrer que $\overrightarrow{BL} = \dfrac{1}{3}\overrightarrow{BK}$.
+
+**3.** Soit $h$ l'homothétie de centre $B$ qui transforme $A$ en $E$. Déterminer le rapport de $h$ et montrer que $h(J) = K$.
+
+**4.** On pose $s = h \circ r$ et on se propose de caractériser $s$.
+
+**a)** Montrer que $s$ est une similitude directe. Donner son rapport et son angle.
+
+**b)** Soit $\Omega$ le centre de $s$ ; déterminer $s(I)$ et $s(A)$ ; montrer que $\Omega$ appartient aux deux cercles de diamètres respectifs $[AE]$ et $[IK]$ ; construire $\Omega$.
+
+**5.** Soit $(P)$ une parabole de directrice $(BC)$ et qui passe par les deux points $A$ et $I$.
+
+**a)** Démontrer qu'il existe deux paraboles $(P_1)$ et $(P_2)$ vérifiant la condition précédente ; on note $F_1$ et $F_2$ leurs foyers respectifs, où $F_1$ est le foyer le plus proche de la directrice $(BC)$. Construire les foyers $F_1$ et $F_2$ en justifiant cette construction.
+
+**b)** Construire, en le justifiant, l'axe focal et le sommet de chacune des paraboles $(P_1)$ et $(P_2)$ puis représenter $(P_1)$ et $(P_2)$ sur la figure.
+
+**c)** Déterminer le foyer, le sommet et la directrice de la parabole $(P_1')$ image de $(P_1)$ par la similitude $s$ puis construire $(P_1')$.
+""", chapitres=[CON])
+
+_add("bac-c-2004-sn-math-ex3", FN, r"""
+**Problème (10 points)**
+
+**Partie A**
+
+Soit $f_n$ la fonction numérique définie par : $f_n(x) = x^n(1 + \ln x)$ si $x > 0$ et $f_n(0) = 0$, où $n$ est un entier naturel tel que $n \geq 1$ et $x$ est une variable réelle. Soit $(C_n)$ la courbe représentative de $f_n$ dans un repère orthogonal $(O ; \vec{u}, \vec{v})$.
+
+**1.** Étudier la continuité et la dérivabilité de $f_n$ au point $x_0 = 0$ ; interpréter géométriquement (distinguer le cas particulier où $n = 1$).
+
+**2.** Étudier les variations de $f_n$ et dresser son tableau de variations.
+
+**3.** Montrer, par le calcul, que toutes les courbes $(C_n)$ passent par trois points communs que l'on déterminera.
+
+**4.** Étudier la position relative de $(C_n)$ et $(C_{n+1})$ (faire un tableau).
+
+**5.** Les courbes $(E)$, $(F)$ et $(G)$ données dans le sujet (figure non reproduite ici) représentent les fonctions $f_1$, $f_2$ et $f_3$. Associer à chaque courbe sa fonction puis justifier votre réponse (on ne demande pas de reproduire cette figure).
+
+**Partie B**
+
+Le plan est rapporté à un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$. Soit le point $M_n(x_n ; y_n)$ de la courbe $(C_n)$ d'abscisse $x_n = e^{-\left(1 + \frac{1}{n}\right)}$, où $n$ est un entier naturel non nul.
+
+**1.** Calculer $y_n$ en fonction de $n$ et montrer que tous les points $M_n(x_n ; y_n)$ appartiennent à une branche de courbe d'une fonction numérique $\varphi$ que l'on déterminera.
+
+**2.** Montrer que la suite $(x_n)$ est croissante et majorée.
+
+**3.** Calculer $\displaystyle\lim_{n \to +\infty} x_n$ et $\displaystyle\lim_{n \to +\infty} y_n$ ; en déduire que, quand $n$ tend vers $+\infty$, le point $M_n$ tend vers une position donnée que l'on déterminera.
+
+**4.** Soit $U_n$ l'aire du domaine plan délimité par la courbe $(C_n)$, l'axe des abscisses et les deux droites d'équations $x = e^{-1}$ et $x = 1$.
+
+**a)** En utilisant une intégration par parties, écrire $U_n$ en fonction de $n$ puis calculer $\displaystyle\lim_{n \to +\infty} U_n$ et interpréter graphiquement.
+
+**b)** Montrer que la suite $(U_n)$ est décroissante et positive ; donner une interprétation graphique.
+
+**Partie C**
+
+On considère la fonction $g$ définie sur $]0 ; +\infty[$ par : $g(x) = (1 + \ln x)\,e^{\frac{-\ln x}{1 + \ln x}}$ pour $x \in \left]0, \dfrac{1}{e}\right[ \cup \left]\dfrac{1}{e}, +\infty\right[$ et $g\left(\dfrac{1}{e}\right) = 0$.
+
+**1.** Calculer $\displaystyle\lim_{x \to \frac{1}{e}^-} g(x)$ et $\displaystyle\lim_{x \to \frac{1}{e}^+} g(x)$ puis étudier la continuité et la dérivabilité de $g$ au point $x_0 = \dfrac{1}{e}$ ; donner une interprétation géométrique.
+
+**2.** Calculer $\displaystyle\lim_{x \to +\infty} g(x)$, $\displaystyle\lim_{x \to +\infty} \dfrac{g(x)}{x}$ et $\displaystyle\lim_{x \to 0^+} g(x)$ puis interpréter géométriquement.
+
+**3.** Calculer $g'(x)$ puis étudier son signe.
+
+**4.** Dresser le tableau de variations de $g$ et construire sa courbe $\Gamma$ dans un nouveau repère.
+
+**5. a)** Montrer que pour tout entier naturel $n \geq 1$, les courbes $\Gamma$ et $(C_n)$ ont trois points d'intersection dont deux sont indépendants de $n$, que l'on déterminera, et donner les coordonnées du troisième point en fonction de $n$.
+
+**b)** Reconnaître le troisième point cité en 5.a). Déterminer ses coordonnées et le placer sur $\Gamma$ dans les deux cas : $n = 1$ et $n = 2$.
+""", chapitres=[IN, "Suites numériques"],
+     note=("Page 3 du sujet rognée sur le bord gauche dans le recueil : les numéros des questions des parties B et C sont "
+           "remis dans l'ordre (le sujet lui-même renvoie à « 5.a) ») ; le texte des questions est entier. En C.1), les deux "
+           "limites sont lues à gauche et à droite de $\\frac{1}{e}$ (signes en indice très petits)."))
+
+
+# ════════════════════ 2004 — session complémentaire ════════════════════
+_add("bac-c-2004-sc-math-ex1", "Géométrie dans l'espace", r"""
+**Exercice 1 (4 points)**
+
+Dans l'espace muni d'un repère orthogonal $(O ; \overrightarrow{OI}, \overrightarrow{OJ}, \overrightarrow{OK})$, on donne les points $A(2 ; -3 ; 1)$, $B(3 ; -5 ; 0)$, $C(2 ; 5 ; -4)$, $D(3 ; 2 ; 3)$. (Une figure du tétraèdre accompagne le sujet ; elle n'est pas reproduite ici.)
+
+**1. a)** Calculer les coordonnées des vecteurs $\overrightarrow{AD}$, $\overrightarrow{DB}$, $\overrightarrow{CD}$.
+
+**b)** Montrer que la droite $(CD)$ est orthogonale au plan $(ABD)$.
+
+**2.** Soit $H$ le projeté orthogonal du point $C$ sur la droite $(AB)$.
+
+**a)** Montrer que la droite $(AB)$ est orthogonale au plan $(CDH)$.
+
+**b)** Déterminer une équation cartésienne du plan $(CDH)$ et une représentation paramétrique de la droite $(AB)$.
+
+**c)** En déduire les coordonnées du point $H$.
+
+**3. a)** Calculer les longueurs $AB$, $CD$ et $DH$. En déduire le volume $V$ du tétraèdre $ABCD$ (on rappelle que $V = \dfrac{1}{3}B_1 \times h_1$, où $B_1$ est la base du tétraèdre et $h_1$ la hauteur correspondante).
+
+**b)** Calculer la distance du point $D$ au plan $(ABC)$.
+""")
+
+_add("bac-c-2004-sc-math-ex2", SIM, r"""
+**Exercice 2 (5 points)**
+
+Dans le plan orienté, on considère un triangle équilatéral $ABC$ de côté $a$ (où $a$ est un réel strictement positif) et tel que $(\overrightarrow{AB}, \overrightarrow{AC}) = \dfrac{\pi}{3}\ [2\pi]$. Soit $D$ le barycentre du système $\{(A, -1) ; (B, -2) ; (C, 2)\}$.
+
+**1. a)** Construire $D$ (prendre $a = 3$ cm et compléter cette figure au fur et à mesure).
+
+**b)** Montrer que les droites $(BC)$ et $(AD)$ sont parallèles.
+
+**c)** Montrer que le triangle $ABD$ est rectangle en $B$.
+
+**2.** Pour tout point $M$ du plan, on pose $f(M) = -MA^2 - 2MB^2 + 2MC^2$. On désigne par $(F)$ l'ensemble des points $M$ du plan tels que $f(M) = 0$.
+
+**a)** Vérifier que le point $A$ appartient à $(F)$.
+
+**b)** Exprimer $f(M)$ en fonction des distances $MD$ et $a$.
+
+**c)** Déterminer et construire l'ensemble $(F)$.
+
+**3.** Pour tout point $M$ du plan, on pose $g(M) = 2\overrightarrow{MA} \cdot \overrightarrow{DB} + a^2$.
+
+**a)** Déterminer et construire l'ensemble $(G)$ des points $M$ du plan tels que $g(M) = a^2$.
+
+**b)** Soit $E$ le point d'intersection autre que $A$ des ensembles $(F)$ et $(G)$ ; donner, en le justifiant, la nature du triangle $ADE$.
+
+**c)** Donner, en le justifiant, la nature du triangle $ACE$.
+
+**4.** Soit $s$ la similitude de centre $A$ qui transforme $B$ en $D$.
+
+**a)** Donner l'angle et le rapport de la similitude $s$.
+
+**b)** Déterminer, en le justifiant, l'image du triangle $ABC$ par $s$.
+
+**c)** Soit $s^{-1}$ la similitude réciproque de la similitude $s$ ; déterminer et construire les images par $s^{-1}$ des ensembles $(F)$ et $(G)$.
+""")
+
+_add("bac-c-2004-sc-math-ex3", FN, r"""
+**Problème (11 points)**
+
+Le plan est rapporté au repère orthonormal $(O ; \vec{\imath}, \vec{\jmath})$, unité $2$ cm.
+
+**Partie I**
+
+**1.** Soit $f$ la fonction numérique définie sur $\mathbb{R}$ par : $f(x) = x - e^{x-1}$. Soit $(C)$ la courbe représentative de $f$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**a)** Établir le tableau de variation de $f$.
+
+**b)** Montrer que la droite $(\Delta)$ d'équation $y = x$ est asymptote à la courbe $(C)$ et préciser la position de $(C)$ et $(\Delta)$.
+
+**c)** Tracer la droite $(\Delta)$ et la courbe $(C)$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**2. a)** Déterminer les positions relatives de $(C)$ et de la droite $(\Delta_1)$ d'équation $y = x - 3$.
+
+**b)** Calculer l'aire $\mathcal{A}$ de la partie $P$ du plan délimitée par la courbe $(C)$ et les droites $(\Delta_0)$ : $x = 1$ et $(\Delta_1)$ : $y = x - 3$.
+
+**Partie II**
+
+Dans cette partie, on associe à tout point $M(x, y)$ son affixe $z = x + iy$. Soit $s$ l'application du plan dans lui-même qui à tout point $M(z)$ associe le point $M'(z')$ tel que : $z' = -\dfrac{1}{2}(1 + i)z + 2$.
+
+**1.** Déterminer la nature de $s$ et donner ses éléments caractéristiques.
+
+**2.** Calculer les coordonnées $x$ et $y$ du point $M$ en fonction de $x'$ et $y'$, celles du point $M'$.
+
+**3.** Déterminer les équations des transformées par $s$ des droites $(\Delta_0)$ : $x = 1$ et $(\Delta_1)$ : $y = x - 3$.
+
+**4.** Soit $g$ la fonction numérique définie sur $]-\infty, 2[$ par $g(x) = 1 - x - \ln(4 - 2x)$ et soit $(\Gamma)$ sa courbe représentative dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**a)** Si $M$ est un point de $(C)$ et $M' = s(M)$, montrer alors que l'abscisse $x'$ de $M'$ est strictement inférieure à $2$ et que $M'$ est un point de la courbe $(\Gamma)$.
+
+**b)** Si $M'$ est sur $(\Gamma)$, montrer alors qu'il existe un point $M$ de $(C)$ tel que $M' = s(M)$.
+
+**c)** Déduire de ce qui précède que $(\Gamma)$ est l'image de $(C)$ par $s$.
+
+**Partie III**
+
+**1.** Dresser le tableau de variation de la fonction $g$, en précisant ses limites en $-\infty$ et en $2^-$.
+
+**2.** Soit $h$ la fonction numérique définie sur $]-\infty, 2[$ par : $h(x) = f(x) - g(x) = 2x - 1 - e^{x-1} + \ln(4 - 2x)$. Calculer $h'(x)$ et $h''(x)$, où $h'$ et $h''$ sont [fin de la phrase illisible sur le scan].
+
+**3. a)** Déterminer le sens de variation de $h'$ sur $]-\infty, 2[$ puis calculer $h'(1)$.
+
+**b)** Dresser le tableau de variation de $h$ sur $]-\infty, 2[$ et calculer $\displaystyle\lim_{x \to -\infty} h(x)$ et $\displaystyle\lim_{x \to 2^-} h(x)$.
+
+**c)** En déduire que l'équation $h(x) = 0$ admet exactement deux solutions $\alpha$ et $\beta$ sur $]-\infty, 2[$ avec $\alpha < \beta$ et $-0{,}1 < \alpha < 0$ et $1{,}6 < \beta < 1{,}7$.
+
+**d)** Préciser les positions relatives des courbes $(C)$ et $(\Gamma)$.
+
+**4.** Tracer $(\Gamma)$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**5.** Soit $P'$ la partie du plan délimitée par la courbe $(\Gamma)$ et les droites d'équations respectives $y = -x + 1$ et $x = \dfrac{1}{2}$. On admet que la partie $P$ est transformée en $P'$ par $s$ ; calculer l'aire $\mathcal{A}'$ de la partie $P'$.
+""", chapitres=[SIM],
+     note="En III.2), la fin de la phrase est barrée et illisible sur le scan : elle est marquée telle quelle, rien n'est deviné.")
+
+
 # ════════════════════ 2005 — session normale ════════════════════
 _add("bac-c-2005-sn-math-ex1", CPLX, r"""
 **Exercice 1 (4 points)**
@@ -1368,3 +1608,10 @@ On considère la fonction numérique définie par : $f(x) = 2x - 3 + \ln\left(\d
 **d)** Déduire de ce qui précède le calcul de l'aire $S$ exprimée en unité d'aire.
 """, chapitres=[IN],
      note="Coquille du sujet corrigée en 3.a) : le scan imprime « + » devant $\\frac{2}{1+(x-1)^2}$ ; l'égalité n'est vraie qu'avec « − » ($(2x-2) - 2 = 2x - 4$).")
+
+
+# Exercices de géométrie dans l'espace : la base n'a pas encore de chapitre de maths
+# « Géométrie dans l'espace » et load_enonces.py refuse un chapitre inconnu (comme pour
+# bac-c-2012-sn-math-ex2, voir enonces_c_2012_sn.py). Les énoncés vérifiés restent ici,
+# intacts, mais ne sont pas chargés tant que ce chapitre n'existe pas.
+EN_ATTENTE: dict[str, dict] = {k: ENONCES.pop(k) for k in [k for k, v in ENONCES.items() if v["chapitre"] == "Géométrie dans l'espace"]}
