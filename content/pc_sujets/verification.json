@@ -1,4 +1,26 @@
 {
+ "PC_C_2014_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2014_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2014_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.843,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.962,
+  "mots_compares": 808,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : ampèremètre, dérivation, Etablir, modifiant, rad/s, 1.1–1.3, 2.3, 4.1, 4.2 et valeurs des graphiques présents",
+   "Baccalauréat/Mathématiques = pied de page"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 : fin de ligne « tel que DA = L » en partie coupée au haut de la page 2, lue DA = L",
+   "exercice 5 : sur le scan, les lignes 2-3 de l'énoncé et la question 1 sont décalées (« Son » en fin de ligne, « de A » masqué)",
+   "texte remis dans l'ordre de lecture, identique à l'exercice 4 de D 2014 SN",
+   "exercice 3 question 2.2 : liste des variables coupée au bord droit, lue m, L, r, α et g"
+  ],
+  "relecteur": null
+ },
  "PC_C_2015_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2015_sn_sujet.pdf",
