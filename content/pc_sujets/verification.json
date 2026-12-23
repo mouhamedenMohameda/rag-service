@@ -1,4 +1,29 @@
 {
+ "PC_C_2004_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2004_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2004_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.833,
+  "mots_retrouves_ocr": 0.957,
+  "mots_exacts_ocr": 0.923,
+  "mots_compares": 789,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau de l'exercice 1 et nombres absents de l'OCR (0,4mol/L, 0,55V, 2,01V, valeurs du tableau, C_a=5.10^-2, M=6.10^24, M'=2.10^30) relus sur gros plan (l'OCR lit mal les tableaux et les exposants)",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 1 : la première valeur de V1 est imprimée « 1.1 » avec un point, les autres avec une virgule, gardé",
+   "exercice 1 : « thiosulfate de sodium NaS2O3 » imprimé sans le 2 de Na, gardé",
+   "fig 4 de l'exercice 4 : légende « sens du mouvement » en français et en arabe sur les figures 2 et 3",
+   "coquilles du sujet gardées : « Kl », « Le diode formé », « S'de », « V=10mLde », « aminé B », « ou R est le rayon », « crée », « relié », « précèdent »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
  "PC_C_2005_sc": {
   "date": "2026-12-23",
   "pdf": "PC_C_2005_sc_sujet.pdf",
