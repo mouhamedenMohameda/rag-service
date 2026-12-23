@@ -1,4 +1,34 @@
 {
+ "PC_C_2002_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2002_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2002_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.875,
+  "mots_retrouves_ocr": 0.944,
+  "mots_exacts_ocr": 0.934,
+  "mots_compares": 592,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau de l'exercice 1 relu cellule par cellule sur gros plan",
+   "nombres absents (13C, 20000ans, graduations de la fig 2) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 5 INCOMPLET dans le fichier : après la question 1, la phrase commence par « carbone 14 est 5600 années. » sans son début (probablement « 2. La période du »), marqué [?]",
+   "les questions 2 et 3 ne sont pas numérotées et la question 4 suit, rien n'a été ajouté",
+   "exercice 1 : « 1 On réalise » écrit « 1. On réalise » pour que la partie 1 ne soit pas lue comme une question",
+   "les grands crochets du sujet sont écrits \\left[ \\right]",
+   "exercice 3 : les questions sont imprimées comme une liste à tirets, gardée avec •",
+   "exercice 4 fig 2 : la courbe porte « Fig 2 », graduations 1 et 2 en ordonnée, 40, 60, 100, 120 en abscisse",
+   "coquilles du sujet gardées : « Carboxylate », « cordonnées », « B0 », « graphe",
+   "de la figure2 », « sur lequel faites apparaître », « Exercices 5 », « nombre d'intégrations », « 5.590 années »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
  "PC_C_2002_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2002_sn_sujet.pdf",
