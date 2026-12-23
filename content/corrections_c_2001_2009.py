@@ -1075,3 +1075,271 @@ Le centre de $f$ est le point d'intersection, autre que $B$, du cercle de diamè
     "(lambda C: close((2*C - 1 - 0)/(2*C - 1 - 0)*0 + (2*C - 0)/((2*C - 1) - 0), 2*exp(-I*pi/6)/sqrt(3)) and close((1 - 0)/((1 + C)/2 - 0), 2*exp(-I*pi/6)/sqrt(3)))(exp(I*pi/3))",
     "close(I/sqrt(3)*2*exp(-I*pi/6)/sqrt(3), Rational(2, 3)*exp(I*pi/3))",
 ])
+
+_add("bac-c-2007-sn-math-ex1", CPLX, r"""
+**A. 1. Méthode 1 : utilisation des nombres complexes**
+
+(Figure du corrigé non reproduite : le triangle $ABC$ et le triangle $A'B'C'$ qui l'entoure.)
+
+**a)** On a : $AA' = BC$ et $(\overrightarrow{BC}, \overrightarrow{AA'}) = \dfrac{\pi}{2}\ [2\pi]$ ; ces deux égalités se traduisent par :
+
+$$\begin{cases} \arg\dfrac{a' - a}{c - b} = \dfrac{\pi}{2}\ [2\pi] \\ |c - b| = |a' - a| \end{cases} \quad \text{d'où} \quad \dfrac{a' - a}{c - b} = e^{i\frac{\pi}{2}} = i.$$
+
+D'où : $a' - a = i(c - b)$, donc $a' = a - ib + ic$.
+
+**b)** De même on peut écrire : $b' - b = i(a - c)$ et $c' - c = i(b - a)$, d'où $b' = b - ic + ia$ et $c' = c - ia + ib$.
+
+**c)** Soit $G$ le centre de gravité de $ABC$ et $g$ son affixe ; il est défini par : $g = \dfrac{a + b + c}{3}$.
+
+On a : $g' = \dfrac{a' + b' + c'}{3}$ est l'affixe du centre de gravité de $A'B'C'$. Or
+
+$$\dfrac{a' + b' + c'}{3} = \dfrac{a - ib + ic + b + ia - ic + c + ib - ia}{3} = \dfrac{a + b + c}{3} = g.$$
+
+D'où $ABC$ et $A'B'C'$ ont même centre de gravité $G$.
+
+**A. 2. Méthode 2 : utilisation d'une rotation vectorielle**
+
+**a)** On a $(\overrightarrow{AA'}, \overrightarrow{BC}) = -\dfrac{\pi}{2}\ [2\pi]$ et $AA' = BC$ $\iff \varphi(\overrightarrow{AA'}) = \overrightarrow{BC}$.
+
+De même on remarque que : $\varphi(\overrightarrow{BB'}) = \overrightarrow{CA}$ et $\varphi(\overrightarrow{CC'}) = \overrightarrow{AB}$. D'après les propriétés de $\varphi$ (linéarité) on a :
+
+$$\varphi(\overrightarrow{AA'} + \overrightarrow{BB'} + \overrightarrow{CC'}) = \varphi(\overrightarrow{AA'}) + \varphi(\overrightarrow{BB'}) + \varphi(\overrightarrow{CC'}) = \overrightarrow{BC} + \overrightarrow{CA} + \overrightarrow{AB} = \vec{0}.$$
+
+**b)** De la question précédente on a : $\varphi(\overrightarrow{AA'} + \overrightarrow{BB'} + \overrightarrow{CC'}) = \vec{0} \iff \overrightarrow{AA'} + \overrightarrow{BB'} + \overrightarrow{CC'} = \vec{0}$ ; d'où, en introduisant $G$ :
+
+$$\overrightarrow{AG} + \overrightarrow{GA'} + \overrightarrow{BG} + \overrightarrow{GB'} + \overrightarrow{CG} + \overrightarrow{GC'} = \vec{0} \Rightarrow \overrightarrow{GA'} + \overrightarrow{GB'} + \overrightarrow{GC'} = \vec{0}$$
+
+(car $\overrightarrow{GA} + \overrightarrow{GB} + \overrightarrow{GC} = \vec{0}$).
+
+**c)** Il en résulte que $G$ est aussi le centre de gravité de $A'B'C'$.
+
+**B. 1. Méthode 1 : utilisation des nombres complexes**
+
+**a)** On a :
+
+$$\dfrac{c - b'}{c - a'} = \dfrac{c - ia - b + ic}{c - a + ib - ic} = \dfrac{-ia - b + (1 + i)c}{-a + ib + (1 - i)c} = \dfrac{i\big(-a + ib + (1 - i)c\big)}{-a + ib + (1 - i)c},$$
+
+d'où $\dfrac{c - b'}{c - a'} = i$. Il en découle que :
+
+$\arg\dfrac{c - b'}{c - a'} = \arg i = \dfrac{\pi}{2}\ [2\pi]$ et $|c - b'| = |c - a'| \iff (\overrightarrow{CA'}, \overrightarrow{CB'}) = \dfrac{\pi}{2}\ [2\pi]$ et $CA' = CB'$.
+
+Donc le triangle $A'B'C$ est rectangle isocèle en $C$.
+
+**b)** Comme $\dfrac{a - c'}{a - b'} = i$ et $\dfrac{b - a'}{b - c'} = i$, on en déduit que les triangles $AB'C'$ et $A'BC'$ sont respectivement rectangles et isocèles en $A$ et $B$.
+
+**B. 2. Méthode 2 : utilisation d'une rotation vectorielle**
+
+**a)** On a $\varphi(\overrightarrow{CB'}) = \varphi(\overrightarrow{CB} + \overrightarrow{BB'}) = \varphi(\overrightarrow{CB}) + \varphi(\overrightarrow{BB'}) = \overrightarrow{AA'} + \overrightarrow{CA}$ (car $\varphi(\overrightarrow{AA'}) = \overrightarrow{BC}$ et $\varphi \circ \varphi = -\mathrm{Id}$, donc $\varphi(\overrightarrow{BC}) = -\overrightarrow{AA'}$, soit $\varphi(\overrightarrow{CB}) = \overrightarrow{AA'}$), d'où $\varphi(\overrightarrow{CB'}) = \overrightarrow{CA'}$. Il résulte que :
+
+$$\begin{cases} (\overrightarrow{CB'}, \overrightarrow{CA'}) = -\dfrac{\pi}{2}\ [2\pi] \\ CA' = CB' \end{cases}$$
+
+c'est-à-dire que $A'CB'$ est un triangle rectangle et isocèle en $C$.
+
+**b)** Par analogie avec le résultat précédent, on trouve que : $\varphi(\overrightarrow{BA'}) = \overrightarrow{BC'}$ et $\varphi(\overrightarrow{AC'}) = \overrightarrow{AB'}$, et par conséquent les triangles $BC'A'$ et $AB'C'$ sont rectangles et isocèles respectivement en $B$ et $A$.
+
+**3.** Il suffit de procéder comme suit : à partir d'un triangle $A'B'C'$, construire le point $A$ tel que $B'C'A$ soit direct, rectangle et isocèle en $A$ ($A$ est le sommet de l'angle droit, du côté de $A'$). Cette construction est valable aussi pour $B$ (triangle $C'A'B$ rectangle isocèle en $B$) et pour $C$ (triangle $A'B'C$ rectangle isocèle en $C$).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 118-119). Coquilles du corrigé corrigées : en A.1.a) il écrit (a′ − a)/(b − c) pour (a′ − a)/(c − b) ; "
+           "en A.2.c) « G′ » pour G. En B.2.a), le corrigé écrit φ(CB′) = AA′ + CA sans justifier φ(CB) = AA′ ; la justification (φ est un quart de tour indirect : "
+           "si φ(AA′) = BC, alors φ(BC) = −AA′, donc φ(CB) = AA′) est ajoutée. Formules contrôlées par le calcul."),
+   checks=[
+    "(lambda a, b, c: close((c - (b + I*(a - c)))/(c - (a + I*(c - b))), I))(Rational(3, 10) + I/5, Rational(3, 2) - 2*I/5, 1 + 13*I/10)",
+    "(lambda a, b, c: close((a - (c + I*(b - a)))/(a - (b + I*(a - c))), I) and close((b - (a + I*(c - b)))/(b - (c + I*(b - a))), I))(Rational(3, 10) + I/5, Rational(3, 2) - 2*I/5, 1 + 13*I/10)",
+    "(lambda a, b, c: close((a + I*(c - b)) + (b + I*(a - c)) + (c + I*(b - a)), a + b + c))(Rational(3, 10) + I/5, Rational(3, 2) - 2*I/5, 1 + 13*I/10)",
+])
+
+_add("bac-c-2007-sn-math-ex2", SIM, r"""
+**1. a)** Figure illustrant les données et répondant à certaines questions : le losange $ABCD$ (avec $(BD)$ horizontale), les cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$, les points $E$, $F$ et le centre $\Omega$ de $r$ (figure du corrigé non reproduite).
+
+**b)** $E = \operatorname{bar}\{(B ; 1) ; (C ; 2)\} \Rightarrow \overrightarrow{BE} = \dfrac{2}{3}\overrightarrow{BC}$ ; $F = \operatorname{bar}\{(B ; 1) ; (C ; -2)\} \Rightarrow \overrightarrow{BF} = 2\overrightarrow{BC}$, d'où la construction de $E$ et $F$.
+
+**2. a)** On a $CI = a$ et $BI = 2a \Rightarrow \dfrac{BI}{IC} = 2 \Rightarrow I \in \Gamma_3$. D'autre part :
+
+- $\overrightarrow{EB} + 2\overrightarrow{EC} = \vec{0} \Rightarrow EB = 2EC \Rightarrow \dfrac{EB}{EC} = 2 \Rightarrow E \in \Gamma_3$ ;
+- $\overrightarrow{FB} - 2\overrightarrow{FC} = \vec{0} \Rightarrow FB = 2FC \Rightarrow \dfrac{FB}{FC} = 2 \Rightarrow F \in \Gamma_3$.
+
+Donc les points $I$, $E$ et $F$ appartiennent à $\Gamma_3$.
+
+**b)** $M \in \Gamma_3 \iff \dfrac{MB}{MC} = 2 \iff MB^2 - 4MC^2 = 0$ ; d'où $(\overrightarrow{MB} - 2\overrightarrow{MC}) \cdot (\overrightarrow{MB} + 2\overrightarrow{MC}) = 0 \iff -\overrightarrow{MF} \cdot 3\overrightarrow{ME} = 0$.
+
+Donc $\Gamma_3$ est le cercle de diamètre $[EF]$.
+
+**3.** On a $CA = BI \neq 0$ et $\overrightarrow{CA} \neq \overrightarrow{BI}$, d'où l'existence d'une unique rotation $r$ transformant $C$ en $B$ et $A$ en $I$. L'angle de $r$ est déterminé par :
+
+$$(\overrightarrow{CA}, \overrightarrow{BI}) = (\overrightarrow{IA}, \overrightarrow{ID}) = -\dfrac{\pi}{2}\ [2\pi].$$
+
+Le centre $\Omega$ est le point de concours des médiatrices des segments $[BC]$ et $[AI]$.
+
+**4. a)** On a $CA \neq 0$ et $BD \neq 0$, d'où l'existence d'une unique similitude directe $s$ qui transforme $C$ en $B$ et $A$ en $D$.
+
+**b)** Étant donnée la conservation du milieu d'un segment par une similitude, on constate que $s(I) = I$ ($I$ est le milieu de $[CA]$ et de $[BD]$).
+
+**c)** Éléments caractéristiques de $s$ :
+
+- le centre : $I$ ;
+- l'angle : $(\overrightarrow{CA}, \overrightarrow{BD}) = (\overrightarrow{IA}, \overrightarrow{ID}) = -\dfrac{\pi}{2}\ [2\pi]$ ;
+- le rapport : $\dfrac{BD}{CA} = \dfrac{BI}{CI} = 2$.
+
+**d)** D'après les propriétés des similitudes on a : $s(\Gamma_1)$ est le cercle de centre $s(C) = B$ et de rayon $2a$, c'est-à-dire $\Gamma_2$.
+
+**5. a)** $f = h \circ r$ est une similitude directe car c'est la composée d'une homothétie et d'une rotation. En plus, nous avons :
+
+$$\begin{cases} f(C) = h\big(r(C)\big) = h(B) = B = s(C) \\ f(A) = h\big(r(A)\big) = h(I) = D = s(A) \end{cases}$$
+
+Or une similitude directe est déterminée par l'image de deux points, d'où $f$ est identique à $s$.
+
+**b)** Il s'agit de déterminer $h'$ et $r'$ de même centre tels que : $s = h' \circ r' = r' \circ h'$. Cette écriture est vérifiée pour $h'$ l'homothétie de centre $I$ et de rapport $2$, tandis que $r'$ est la rotation de même centre et d'angle $-\dfrac{\pi}{2}$.
+
+**6. a)** Comme le rayon de $\Gamma_1$ est $a$ et celui de $\Gamma_2$ est $2a$, le rapport $k'$ de $s'$ est égal à $2$. D'où toutes les similitudes transformant $\Gamma_1$ en $\Gamma_2$ ont le même rapport $k' = 2$.
+
+**b)** Soit $s'$ une similitude de centre $M$ vérifiant $s'(\Gamma_1) = \Gamma_2$ $\iff s'$ : $C \mapsto B$, $M \mapsto M$ $\Rightarrow \dfrac{MB}{MC} = 2 \iff M \in \Gamma_3$.
+
+D'où le lieu géométrique des centres des similitudes $s'$ est $\Gamma_3$.
+
+**c)** $s'$ est une homothétie $\iff (\overrightarrow{MC}, \overrightarrow{MB}) = \pi\ [2\pi]$ ou $(\overrightarrow{MC}, \overrightarrow{MB}) = 0\ [2\pi] \iff M = E$ ou $M = F$, et par conséquent :
+
+- si $M = E$ : $h(C) = B \iff \overrightarrow{EB} = -2\overrightarrow{EC}$, d'où le rapport de $s'$ est $-2$ ;
+- si $M = F$ : $h(C) = B \iff \overrightarrow{FB} = 2\overrightarrow{FC}$, d'où le rapport de $s'$ est $2$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 119-120). Compléments : le centre I dans la liste des éléments de s en 4.c), "
+           "et la précision « s(C) = B » en 6.b) (le centre de Γ₁ va sur celui de Γ₂). Résultats contrôlés sur la figure I = 0, A = i, B = −2, C = −i, D = 2."),
+   checks=[
+    "close((-2 + 2*(-I))/3 - (-2), Rational(2, 3)*(-I - (-2)))",
+    "close(Abs(-2 - (-2 - 2*(-I))/(-1)*0 - (2*(-I) - (-2)))/Abs(-I - (2*(-I) - (-2))), 2)",
+    "close((2 - (-2))/(I - (-I)), -2*I)",
+    "close((-2) + 2*((-I) + (-I)*(I - (-I))*0 - (-2)), 2*(-I) + 2)",
+])
+
+_add("bac-c-2007-sn-math-ex3", FN, r"""
+**Partie A**
+
+**1. a)** Calcul des limites :
+
+$\lim\limits_{x \to 0}\left|\dfrac{x}{x - 1}\right| = 0^+ \Rightarrow \lim\limits_{x \to 0} f(x) = -\infty$ ; $\quad \lim\limits_{x \to +\infty}\left|\dfrac{x}{x - 1}\right| = 1 \Rightarrow \lim\limits_{x \to +\infty} f(x) = 0$ ;
+
+$\lim\limits_{x \to 1}\left|\dfrac{x}{x - 1}\right| = +\infty \Rightarrow \lim\limits_{x \to 1} f(x) = +\infty$ ; $\quad \lim\limits_{x \to -\infty}\left|\dfrac{x}{x - 1}\right| = 1 \Rightarrow \lim\limits_{x \to -\infty} f(x) = 0$.
+
+La courbe $(C)$ admet trois asymptotes d'équations respectives $x = 0$, $x = 1$ et $y = 0$.
+
+**b)** $f'(x) = \dfrac{\frac{-1}{(x - 1)^2}}{\frac{x}{x - 1}} = \dfrac{-1}{x(x - 1)}$.
+
+**c)** Tableau de variations :
+
+| $x$ | $-\infty$ | | $0$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $f'(x)$ | | $-$ | ‖ | $+$ | ‖ | $-$ | |
+| $f(x)$ | $0$ | $\searrow$ | $-\infty$ ‖ $-\infty$ | $\nearrow$ | $+\infty$ ‖ $+\infty$ | $\searrow$ | $0$ |
+
+**2. a)** On a : $f(x) + f(1 - x) = \ln\left|\dfrac{x}{x - 1}\right| + \ln\left|\dfrac{1 - x}{-x}\right| = \ln\left|\dfrac{x}{x - 1} \times \dfrac{1 - x}{-x}\right| = \ln 1 = 0$.
+
+Ce résultat veut dire que le point de coordonnées $\left(\dfrac{1}{2} ; 0\right)$ est un centre de symétrie de la courbe $(C)$.
+
+**b)** Graphique de $f$ : la courbe a pour asymptotes $x = 0$, $x = 1$ et $y = 0$, et pour centre de symétrie $\left(\dfrac{1}{2} ; 0\right)$ (figure du corrigé non reproduite).
+
+**3. a)** On a $x \neq 0 \Rightarrow 1 - x \neq 1$ et $x \neq 1 \Rightarrow 1 - x \neq 0$, d'où $\forall x \in \mathbb{R} \setminus \{0 ; 1\}$, $\left(2 \times \dfrac{1}{2} - x\right) \in \mathbb{R} \setminus \{0 ; 1\}$, et par conséquent on peut écrire
+
+$$f_k\left(2 \times \dfrac{1}{2} - x\right) = f_k(1 - x) = \ln\left|\dfrac{k(1 - x)}{-x}\right|.$$
+
+D'autre part :
+
+$$2\ln|k| - \ln\left|\dfrac{kx}{x - 1}\right| = 2\ln|k| - \ln|k| - \ln\left|\dfrac{x}{x - 1}\right| = \ln|k| + \ln\left|\dfrac{x - 1}{x}\right| = \ln\left|\dfrac{k(x - 1)}{x}\right|,$$
+
+d'où $f_k\left(2 \times \dfrac{1}{2} - x\right) = 2\ln|k| - f_k(x)$. Donc le point $\Omega\left(\dfrac{1}{2} ; \ln|k|\right)$ est un centre de symétrie de $C_k$.
+
+**b)** Soient $M(x ; y) \in C$ et $M_k(x ; y_k) \in C_k$ : $\begin{cases} y = f(x) \\ y_k = \ln|k| + f(x) \end{cases} \iff C_k = t_{\vec{u}_k}(C)$, d'où $C_k$ est l'image de $C$ par la translation de vecteur $\vec{u}_k\begin{pmatrix} 0 \\ \ln|k| \end{pmatrix}$.
+
+**c)** Comme $f_k(x) = f_{-k}(x)$, on en déduit que $C_k$ et $C_{-k}$ sont confondues.
+
+**d)** On pose $f_k(x) = f_{k'}(x)$, ce qui veut dire que : $\ln|k| + f(x) = \ln|k'| + f(x) \iff \ln|k| = \ln|k'|$. Alors, si $|k| \neq |k'|$, $C_k$ et $C_{k'}$ n'ont pas de points communs.
+
+**e)** Tableau de variations de $f_e$ ($f_e = 1 + f$) :
+
+| $x$ | $-\infty$ | | $0$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $f_e'(x)$ | | $-$ | ‖ | $+$ | ‖ | $-$ | |
+| $f_e(x)$ | $1$ | $\searrow$ | $-\infty$ ‖ $-\infty$ | $\nearrow$ | $+\infty$ ‖ $+\infty$ | $\searrow$ | $1$ |
+
+La courbe $C_e$ se déduit de $C$ par la translation de vecteur $\vec{\jmath}$ (figure du corrigé non reproduite).
+
+**4. a)** D'après le tableau de variations de $f$, on constate que $h$ est continue et strictement croissante sur $]0 ; 1[$ vers $]-\infty ; +\infty[$, d'où $h$ réalise une bijection $h$ : $]0 ; 1[ \to J = ]-\infty ; +\infty[$.
+
+**b)** On en déduit le tableau de variations de $h^{-1}$ à partir de celui de $h$ :
+
+| $x$ | $-\infty$ | | $+\infty$ |
+|---|---|---|---|
+| $(h^{-1})'(x)$ | | $+$ | |
+| $h^{-1}(x)$ | $0$ | $\nearrow$ | $1$ |
+
+Soit $y = h(x) \iff y = \ln\left(\dfrac{x}{1 - x}\right) \iff e^y = \dfrac{x}{1 - x} \iff (1 - x)e^y = x \iff (e^y + 1)x = e^y \iff x = \dfrac{e^y}{e^y + 1}$.
+
+$\forall x \in \mathbb{R}$, $h^{-1}(x) = \dfrac{e^x}{e^x + 1}$.
+
+**c)** $h(x) = x \iff h(x) - x = 0$. Soit $v(x) = h(x) - x$ ; cette fonction est dérivable sur $]0 ; 1[$, de dérivée
+
+$$v'(x) = h'(x) - 1 = \dfrac{1}{x(1 - x)} - 1 = \dfrac{x^2 - x + 1}{x(1 - x)} > 0.$$
+
+En plus $\lim\limits_{x \to 0^+} v(x) = -\infty$ et $\lim\limits_{x \to 1^-} v(x) = +\infty$, donc $v$ est continue et strictement croissante, et elle change de signe sur $]0 ; 1[$ : l'équation $v(x) = 0$ admet une unique solution $\alpha$ de cet intervalle.
+
+En plus on a : $v(0{,}5) = -0{,}5$ et $\lim\limits_{x \to 1^-} v(x) = +\infty$, d'où $0{,}5 < \alpha < 1$.
+
+**Partie B**
+
+**1. a)** On remarque que $\forall x \in \mathbb{R}$, $g(x) = h^{-1}(x) = \dfrac{e^x}{e^x + 1}$, d'où $h \circ g(x) = h\big(h^{-1}(x)\big) = x$. Ce résultat veut dire simplement que $g$ est la fonction réciproque de $h$.
+
+**b)** Calcul de la dérivée de $g$ : $\forall x \in \mathbb{R}$,
+
+$$g'(x) = \dfrac{e^x(e^x + 1) - e^xe^x}{(e^x + 1)^2} = \dfrac{e^x}{(e^x + 1)^2}\ ;\quad g'(x) = \dfrac{e^x(1 + e^x) - e^{2x}}{(e^x + 1)^2} = \dfrac{e^x}{e^x + 1} - \left(\dfrac{e^x}{e^x + 1}\right)^2.$$
+
+Donc $g'(x) = \dfrac{e^x}{e^x + 1} - \left(\dfrac{e^x}{e^x + 1}\right)^2$, avec $a = 1$ et $b = -1$.
+
+**c)** De la question b) on a : $g'(x) = g(x) - g^2(x)$ ; en dérivant membre à membre : $g''(x) = g'(x) - 2g(x)g'(x)$.
+
+**2. a)** Calcul de $I_1$, où $I_1 = \displaystyle\int_0^\alpha g(t)\,dt$ :
+
+$$\int_0^\alpha g(t)\,dt = \int_0^\alpha \dfrac{e^t}{e^t + 1}\,dt = \left[\ln|e^t + 1|\right]_0^\alpha = \ln|e^\alpha + 1| - \ln 2\ ;\ \text{d'où}\ I_1 = \ln\left(\dfrac{e^\alpha + 1}{2}\right).$$
+
+**b)** En utilisant 1.c) on a : $g'(x) = g(x) - g^2(x) \Rightarrow$ pour tout $n \neq 0$, $g'(x)g^{n-1}(x) = g^n(x) - g^{n+1}(x)$ ; en intégrant membre à membre on trouve :
+
+$$\int_0^\alpha g'(x)g^{n-1}(x)\,dx = \int_0^\alpha g^n(x)\,dx - \int_0^\alpha g^{n+1}(x)\,dx \Rightarrow \dfrac{1}{n}\left[g(x)^n\right]_0^\alpha = I_n - I_{n+1}$$
+
+$$\Rightarrow \dfrac{1}{n}\left[g(\alpha)^n - g(0)^n\right] = I_n - I_{n+1}.$$
+
+Or $g(\alpha) = \alpha$ (car $h(\alpha) = \alpha$) et $g(0) = \dfrac{1}{2}$. Finalement, $\forall n \in \mathbb{N}^*$ : $I_{n+1} - I_n = \dfrac{1}{n}\left[\dfrac{1}{2^n} - \alpha^n\right]$.
+
+*Remarque : on pourra utiliser une intégration par parties sur $I_{n+1} = \displaystyle\int_0^\alpha g^{n+1}(t)\,dt$.*
+
+**c)** On a $\dfrac{1}{2} \leq \alpha \Rightarrow \dfrac{1}{2^n} \leq \alpha^n \Rightarrow I_{n+1} - I_n \leq 0$ ; d'où $(I_n)$ est décroissante.
+
+Comme $g$ est positive sur $[0 ; \alpha]$, il en découle que $g^n(x)$ l'est aussi, ce qui justifie que $\displaystyle\int_0^\alpha g^n(x)\,dx \geq 0$, d'où $I_n \geq 0$.
+
+Donc $(I_n)$ est décroissante et minorée, d'où sa convergence.
+
+**3. a)** Comme $g$ est croissante sur $[0 ; \alpha]$, on a : $\forall n \in \mathbb{N}^*$, $0 \leq t \leq \alpha \Rightarrow g(0) \leq g(t) \leq g(\alpha) \Rightarrow \dfrac{1}{2} \leq g(t) \leq \alpha \Rightarrow \dfrac{1}{2^n} \leq g(t)^n \leq \alpha^n$ ; en intégrant on trouve :
+
+$$\dfrac{1}{2^n}\big[t\big]_0^\alpha \leq \int_0^\alpha g^n(t)\,dt \leq \alpha^{n+1} \Rightarrow \dfrac{\alpha}{2^n} \leq I_n \leq \alpha^{n+1}.$$
+
+**b)** Il en résulte que : $\lim\limits_{n \to +\infty} I_n = 0$ (car $0 < \alpha < 1$).
+
+**4. a)** En utilisant la formule de récurrence trouvée en 2.b) et en additionnant membre à membre :
+
+$$I_n - I_{n-1} = \dfrac{1}{n - 1}\left[\dfrac{1}{2^{n-1}} - \alpha^{n-1}\right] ;\ I_{n-1} - I_{n-2} = \dfrac{1}{n - 2}\left[\dfrac{1}{2^{n-2}} - \alpha^{n-2}\right] ;\ \ldots ;\ I_2 - I_1 = \dfrac{1}{2} - \alpha.$$
+
+$$I_n - I_1 = \sum_{k=1}^{n-1} \dfrac{1}{k}\left(\dfrac{1}{2^k} - \alpha^k\right) ;\ \forall n > 1,\ I_n = I_1 + \sum_{k=1}^{n-1} \dfrac{1}{k}\left(\dfrac{1}{2^k} - \alpha^k\right) = \ln\left(\dfrac{e^\alpha + 1}{2}\right) + \sum_{k=1}^{n-1} \dfrac{1}{k}\left(\dfrac{1}{2^k} - \alpha^k\right).$$
+
+Or $h(\alpha) = \alpha$, d'où $\alpha = \ln\left(\dfrac{\alpha}{1 - \alpha}\right) \iff e^\alpha = \dfrac{\alpha}{1 - \alpha}$. Donc
+
+$$I_1 = \ln\left(\dfrac{e^\alpha + 1}{2}\right) = \ln\left(\dfrac{\frac{\alpha}{1 - \alpha} + 1}{2}\right) = \ln\left(\dfrac{\frac{1}{1 - \alpha}}{2}\right) = \ln\dfrac{1}{2(1 - \alpha)} = -\ln\big(2(1 - \alpha)\big).$$
+
+Ce qui rend $I_n = -\ln\big(2(1 - \alpha)\big) + \displaystyle\sum_{k=1}^{n-1} \dfrac{1}{k}\left(\dfrac{1}{2^k} - \alpha^k\right)$.
+
+**b)** On en déduit clairement, puisque $\lim\limits_{n \to +\infty} I_n = 0$, que : $\lim\limits_{n \to +\infty} \displaystyle\sum_{k=1}^{n-1} \dfrac{1}{k}\left(\dfrac{1}{2^k} - \alpha^k\right) = \ln\big(2(1 - \alpha)\big)$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 120-123). Erreurs du corrigé corrigées : en A.1.c) et A.3.e) les tableaux font partir f (et f_e) de +∞ en −∞, "
+           "alors que f → 0 (et f_e → 1) en −∞ ; en A.4.c) le corrigé dérive g au lieu de h et conclut que v est décroissante (incompatible avec ses limites −∞ et +∞) : "
+           "v′(x) = 1/(x(1 − x)) − 1 > 0, v est croissante ; en B.1.b) le premier terme de g′ est écrit e^x/(e^x + 1)² au lieu de e^x/(e^x + 1). "
+           "Compléments : la justification de g(α) = α et de « 0 < α < 1 » en 3.b) et 4.b)."),
+   checks=[
+    "same(diff(log(x/(x - 1)), x), -1/(x*(x - 1)))",
+    "same(log(Abs(x/(x - 1))) + log(Abs((1 - x)/(-x))), 0)",
+    "racine(log(x/(1 - x)) - x, 0.5, 0.99)",
+    "same(diff(exp(x)/(exp(x) + 1), x), exp(x)/(exp(x) + 1) - (exp(x)/(exp(x) + 1))**2)",
+    "(lambda a: close(Integral(exp(x)/(exp(x) + 1), (x, 0, a)).evalf(), -log(2*(1 - a)), 1e-10))(nsolve(log(x/(1 - x)) - x, x, 0.7))",
+    "(lambda a: all(close(Integral((exp(x)/(exp(x) + 1))**(k + 1), (x, 0, a)).evalf() - Integral((exp(x)/(exp(x) + 1))**k, (x, 0, a)).evalf(), (Rational(1, 2**k) - a**k)/k, 1e-10) for k in [1, 2, 4]))(nsolve(log(x/(1 - x)) - x, x, 0.7))",
+])
