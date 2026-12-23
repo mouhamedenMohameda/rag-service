@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2010 --apply
 """
 
-from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, OND, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, NUC, OND, ORG, OSC, RLC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -466,6 +466,514 @@ Sa valeur maximale : $e_m = NB_aS\omega = 4{,}71 \times 10^{-3} \times 4\pi = 5{
 """, LAP, "fichier", chapitres=[IND], note="Écart corrigé en 3.2 : à t = 0,25 s, ωt = π et cos π = −1, donc Φ = −4,71.10^-3 Wb (le fichier donne +4,7.10^-3 Wb). Les schémas des champs sont décrits en mots.")
 
 
+# ═══════════════════════════════ C 2010 — session normale ═════════════════════
+# Recueil IPN « Corrigé des sujets du baccalauréat 7e C 2002-2012 »
+# (PC_C_recueil_2002-2012_corrige.pdf, p. 134-140), sans restriction d'usage →
+# corrigés transcrits ; parties fausses ou absentes refaites par BacUp, notées.
+
+_add("bac-c-2010-sn-pc-ex1", r"""
+**Exercice 1**
+
+L'acide benzoïque : $C_6H_5COOH$ est un monoacide faible peu soluble dans l'eau. C'est un solide blanc d'aspect soyeux. Conservateur alimentaire utilisé dans les boissons rafraîchissantes sans alcool.
+
+Le benzoate de sodium : C6H5COONa est un solide ionique blanc. La valeur du pKa à 25°C du couple $C_6H_5COOH / C_6H_5COO^-$ est 4,2
+
+**1.4.** Ecrire l'équation bilan de la réaction entre l'acide benzoïque et l'eau.(0,5pt)
+
+**1.5.** Donner, l'expression de la constante d'acidité pour ce couple. Dans quel domaine de pH la forme acide du couple est majoritaire et dans quel domaine sa forme basique est majoritaire. Les représenter sur une échelle de pH.(1pt)
+
+**1.6.** Sur l'étiquette d'une bouteille de soda, contenant le conservateur alimentaire précédent on note pH=3,7. En déduire la valeur du rapport $[C_6H_5COOH] / [C_6H_5COO]$ dans cette boisson.
+
+**2.** On dispose de la verrerie suivante :
+
+- burettes graduées de 25ml. ; 50 mL et 75 mL
+
+- béchers de 50mL ; 100mL ; 250mL
+
+- pipettes jaugées de 5 mL ; 10 mL et 20 mL
+
+- fioles jaugées de 50 mL; 100 mL et 200 mL.
+
+On se propose de préparer une solution S de benzoate de sodium de concentration C= 0,1$mol.L^{-1}$ à partir d'une solution $S_0$ de benzoate de sodium de concentration $C_0$ = 0,25$mol.L^{-1}$. Comment procéder pour préparer cette solution diluée S? Nommer la verrerie utilisée. (1pt)
+
+""", r"""
+**1.4.** $C_6H_5COOH + H_2O \rightleftharpoons C_6H_5COO^- + H_3O^+$
+
+**1.5.** $K_a = \dfrac{[H_3O^+][C_6H_5COO^-]}{[C_6H_5COOH]}$, d'où $pH = pK_a + \log\dfrac{[C_6H_5COO^-]}{[C_6H_5COOH]}$, soit $\dfrac{[C_6H_5COO^-]}{[C_6H_5COOH]} = 10^{pH - pK_a}$.
+- Si $pH > pK_a = 4{,}2$, la forme basique $C_6H_5COO^-$ est majoritaire ; elle prédomine nettement pour $pH > pK_a + 1 = 5{,}2$.
+- Si $pH < pK_a = 4{,}2$, la forme acide $C_6H_5COOH$ est majoritaire ; elle prédomine nettement pour $pH < pK_a - 1 = 3{,}2$.
+
+Sur l'échelle de pH : forme acide à gauche de 4,2, forme basique à droite de 4,2 (zones de nette prédominance : $pH < 3{,}2$ et $pH > 5{,}2$).
+
+**1.6.** $pH = pK_a + \log\dfrac{[A^-]}{[AH]} \Rightarrow \dfrac{[AH]}{[A^-]} = 10^{pK_a - pH} = 10^{0{,}5} \approx 3{,}16$.
+
+**2.** Soit $V_0$ le volume prélevé de $S_0$ et V le volume de S : $C_0V_0 = CV \Rightarrow \dfrac{V}{V_0} = \dfrac{C_0}{C} = \dfrac{0{,}25}{0{,}1} = 2{,}5$, soit $V = 2{,}5V_0$.
+
+Si $V = 50\ \text{mL}$, on a $V_0 = 20\ \text{mL}$.
+
+À l'aide d'une pipette jaugée de 20 mL, on prélève $V_0 = 20\ \text{mL}$ de $S_0$, puis on verse $V_0$ dans la fiole jaugée de 50 mL. On complète avec l'eau pure jusqu'au trait de jauge, puis on agite pour homogénéiser.
+""", AB, "fichier", note="Le fichier numérote ses réponses 1.1, 1.2, 1.3 ; l'énoncé numérote ces questions 1.4, 1.5, 1.6. Le fichier écrit « on prélève 20 mL de S » : c'est la solution mère S0 qu'on prélève. Il ne donne que les zones pH < pKa - 1 et pH > pKa + 1 ; la limite pKa = 4,2 est ajoutée.")
+
+_add("bac-c-2010-sn-pc-ex2", r"""
+**Exercice 2**
+
+**1.** On introduit 24g d'acide éthanoïque et 29,6g de butan-1-ol dans un bêcher contenant de l'eau distillée avec une goutte d'acide sulfurique concentré. Le mélange ainsi obtenu est versé dans un tube scellé.
+
+A l'instant t = 0 le tube est placé dans une étuve à 100°C.
+
+A l'instant t =1h, on fait sortir le tube de l'étuve, puis on le place pendant quelque minutes dans de l'eau glacée. Le tube est ouvert, le dosage par la soude de cette solution maintenue à 0°C montre qu'il reste 0,132mol d'acide éthanoïque dans le tube.
+
+**1.1.** Ecrire l'équation de la réaction entre l'acide éthanoïque et le butan-l-ol.
+
+**1.2.** Donner le nom de l'ester E formé.
+
+**1.3.** Déterminer la quantité de matière d'acide éthanoïque et du butan-1-ol présents dans le tube à t=0.
+
+**1.4.** Déterminer la quantité de matière de chacun des composés présents dans le tube à t = 1 h.
+
+En déduire le rendement de la réaction à cette date.
+
+**1.5.** Quel est le rôle de l'acide sulfurique concentré ? Pourquoi le dosage est effectué à 0°C?
+
+**2.** Indiquer une autre réaction permettant de préparer l'ester E plus rapidement et avec un meilleur rendement.
+
+Données : C : 12g/mol ; H : 1g/mol et O : 16g/mol
+
+""", r"""
+**1.1.** $CH_3COOH + CH_3-CH_2-CH_2-CH_2OH \rightleftharpoons CH_3COO-CH_2-CH_2-CH_2-CH_3 + H_2O$
+
+**1.2.** E est l'éthanoate de butyle.
+
+**1.3.** À $t = 0$ :
+$$n_0(ac) = \frac{m_0(ac)}{M(ac)} = \frac{24}{60} = 0{,}4\ \text{mol} \quad ; \quad n_0(al) = \frac{m_0(al)}{M(al)} = \frac{29{,}6}{74} = 0{,}4\ \text{mol}$$
+
+**1.4.** À $t = 1\ \text{h}$ : $n_r(ac) = 0{,}132\ \text{mol} \Rightarrow n_d(ac) = 0{,}4 - 0{,}132 = 0{,}268\ \text{mol}$ d'acide disparu.
+
+D'après l'équation-bilan : $n_d(ac) = n_d(al) = n_f(H_2O) = n_f(E) = 0{,}268\ \text{mol}$ et $n_r(al) = n_0(al) - n_d(al) = 0{,}132\ \text{mol}$.
+
+| temps | acide | alcool | ester | eau |
+|---|---|---|---|---|
+| à t = 0 | 0,4 mol | 0,4 mol | 0 | 0 |
+| à t = 1 h | 0,132 mol | 0,132 mol | 0,268 mol | 0,268 mol |
+
+Rendement : $R = \dfrac{n_E}{n_0(ac)} = \dfrac{0{,}268}{0{,}4} = 0{,}67 = 67\ \%$.
+
+**1.5.** $H_2SO_4$ joue le rôle de catalyseur : il accélère la réaction sans modifier son état final.
+
+Le dosage est effectué à 0 °C pour bloquer la réaction (trempe) : à basse température la réaction est pratiquement arrêtée, la composition du mélange ne change plus pendant le dosage.
+
+**2.** On remplace l'acide par le chlorure d'éthanoyle ou par l'anhydride éthanoïque : la réaction est alors rapide et totale.
+""", ORG, "fichier", chapitres=[CIN], note="Dans l'énoncé source, les questions 1.5 et 2 sont numérotées « 1/5 » et « 1 » ; la numérotation est rétablie. La phrase sur le rôle du dosage à 0 °C est complétée (le fichier écrit seulement « pour bloquer la réaction »).")
+
+_add("bac-c-2010-sn-pc-ex3", r"""
+**Exercice 3**
+
+Considérons deux conducteurs parallèles formant un "rail de Laplace" sur lequel peut se déplacer une barre mobile conductrice MN selon le schéma ci-dessous. Le générateur G a une f.é.m E = 5 V et une résistance interne r = 5 Ω, la barre MN de longueur totale L = 0,2 m a une résistance négligeable ; elle crée un court-circuit en refermant le circuit entre les deux rails dont la résistance est également négligeable. On place MN dans l'entrefer d'un aimant en U de largeur ℓ = 6 cm où règne un champ magnétique uniforme de norme B=0.2T.
+
+*Figure : rails de Laplace reliés au générateur G (E, r), barre MN, aimant en U de largeur ℓ, champ $\vec{B}$*
+
+**1.** Expliquez comment on doit placer l'aimant en U pour obtenir un champ magnétique $\vec{B}$ perpendiculaire au plan du schéma (ou des rails) et dirigé vers le haut tel qu'il est représenté sur le schéma.
+
+**2.** Déterminez le sens et l'intensité du courant dans la barre MN.
+
+**3.** Déterminez en direction, sens et grandeur la force de Laplace agissant sur la barre MN. (Aidez vous d'un schéma représentant les vecteurs significatifs).
+
+**4.** La barre MN se déplace à vitesse constante dans le champ magnétique sur une longueur de 8 cm dans le sens imposé par la force de Laplace. Déterminer le flux à travers la surface balayée par la barre.(0,5pt)
+
+**5.** Quelle est alors la force électromotrice induite dans le circuit si le parcours a lieu en 1 ms?
+
+""", r"""
+**1.** L'aimant en U doit être placé de telle sorte que la branche Nord se situe en bas et la branche Sud en haut : les lignes de champ vont du pôle Nord vers le pôle Sud, donc $\vec{B}$ est vertical et dirigé vers le haut.
+
+**2.** Le sens de I à travers MN est de M vers N (du pôle + du générateur vers le pôle −, à l'extérieur du générateur).
+
+Intensité : la barre et les rails ayant une résistance négligeable, la seule résistance du circuit est celle du générateur : $I = \dfrac{E}{r} = \dfrac{5}{5} = 1\ \text{A}$.
+
+**3.** Caractéristiques de $\vec{F}$ : $\vec{F} = I\vec{\ell} \wedge \vec{B}$ avec $\vec{\ell} = \overrightarrow{MN}$ (seule la longueur $\ell$ de barre placée dans le champ subit la force).
+- Point d'application : le milieu de la partie de MN placée dans le champ ;
+- Direction : parallèle aux rails ;
+- Sens : de la droite vers la gauche (règle de la main droite) ;
+- Valeur : $F = I\ell B = 1 \times 0{,}06 \times 0{,}2 = 1{,}2 \times 10^{-2}\ \text{N}$.
+
+**4.** La surface balayée est $S = \ell x$ avec $x = 0{,}08\ \text{m}$. En orientant la normale $\vec{n}$ dans le sens imposé par le courant, $\vec{n}$ est opposé à $\vec{B}$ :
+$$\varphi = -SB = -B\ell x = -0{,}2 \times 0{,}06 \times 0{,}08 = -9{,}6 \times 10^{-4}\ \text{Wb}$$
+
+**5.** $e = -\dfrac{d\varphi}{dt} = B\ell V$, or $V = \dfrac{x}{\Delta t} = \dfrac{0{,}08}{10^{-3}} = 80\ \text{m/s}$, donc $e = 0{,}2 \times 0{,}06 \times 80 = 0{,}96\ \text{V}$.
+""", IND, "fichier", chapitres=[LAP], note="Les schémas du fichier (aimant, vecteurs F, V, B et n) sont décrits en mots.")
+
+_add("bac-c-2010-sn-pc-ex4", r"""
+**Exercice 4**
+
+**1.** Une bobine sans noyau de fer est formée de 2000 spires de 6cm de diamètre, réparties uniformément sur une longueur de 40 cm. Cette bobine est placée en série avec un condensateur de capacité réglable (boite de condensateur) une résistance R =60Ω et un milliampèremetre de résistance négligeable. L'ensemble est branché aux bornes d'une prise de courant alternatif sinusoïdal de fréquence 50Hz, de tension efficace 120V. L'intensité efficace passe par un maximum 1,5A pour C=318μF. On demande :
+
+**1.1.** La valeur théorique de l'inductance de la bobine. On donne : $μ_0=4π.10^{-7}$S.I.
+
+**1.2.** La valeur de cette inductance déduite des résultats de l'expérience, expliquer le sens de la différence entre les deux valeurs trouvées.
+
+**1.3.** La valeur de la résistance R' de la bobine.
+
+**2.** On considère maintenant une bobine dont on ne connaît ni la résistance R ni l'inductance L. On se propose de déterminer ces deux grandeurs. Pour cela on réalise le montage suivant : entre deux bornes A et B d'une prise de courant alternatif sinusoïdal, on branche en série, dans l'ordre une résistance connue r = 25 Ω et la bobine à étudier. On appelle C le point de connexion de la résistance à la bobine.
+
+On dispose alors de trois voltmètres : V entre les bornes A et B ; $V_1$ entre A et C et $V_2$ entre C et B. Ils indiquent respectivement les valeurs efficaces : U=110V, $U_1$=45,5V et $U_2$=80V des trois tensions :
+
+$U = V_A - V_B$ ; $u_1=V_A - V_c$ et $u_2=V_c - V_B$
+
+On appelle i la valeur instantanée de l'intensité du courant de fréquence f =50Hz.
+
+**2.1.** Faire le schéma du montage.(0,5pt)
+
+**2.2.** Construire le diagramme de Fresnel relatif à cette expérience représentant les trois tensions $u_1$, $u_2$ et u.(0,5pt)
+
+**2.3.** Calculer l'impédance de la bobine.(0,5pt)
+
+**2.4.** Déterminer la phase de $u_2$ par rapport à i.(0,5pt)
+
+**2.5.** Calculer les valeurs des grandeurs R et L.(0,5pt)
+
+**2.6.** Calculer la puissance moyenne consommée dans le circuit.(1pt)
+
+""", r"""
+**1.1.** $\varphi_p = Li$ et $\varphi_p = NSB$ avec $B = \mu_0\dfrac{N}{\ell}i$, d'où $\varphi_p = NS\mu_0\dfrac{N}{\ell}i \Rightarrow L = \dfrac{\mu_0N^2S}{\ell}$.
+
+$L = \dfrac{\pi D^2\mu_0N^2}{4\ell} = \dfrac{\pi \times 0{,}06^2 \times 4\pi \times 10^{-7} \times 2000^2}{4 \times 0{,}4} \approx 36\ \text{mH}$.
+
+**1.2.** À la résonance : $LC\omega^2 = 1 \Rightarrow L_{exp} = \dfrac{1}{4\pi^2N^2C} = \dfrac{1}{4\pi^2 \times 50^2 \times 318 \times 10^{-6}} \approx 32\ \text{mH}$.
+
+*Complément BacUp (non officiel).* On trouve $L_{exp} < L_{th}$ : la formule $L = \dfrac{\mu_0N^2S}{\ell}$ suppose un solénoïde infiniment long ($D \ll \ell$). Ici $D = 6\ \text{cm}$ n'est pas très petit devant $\ell = 40\ \text{cm}$ : le champ est plus faible près des extrémités, donc l'inductance réelle est plus petite que la valeur théorique.
+
+**1.3.** À la résonance : $Z = R + R'$ et $Z = \dfrac{U}{I_0} \Rightarrow R' = \dfrac{U}{I_0} - R = \dfrac{120}{1{,}5} - 60 = 20\ \Omega$.
+
+**2.1.** Schéma : entre A et B, la résistance r (de A à C) puis la bobine (R, L) (de C à B) en série ; le voltmètre V est branché entre A et B, $V_1$ entre A et C, $V_2$ entre C et B.
+
+$U = U_{AB} = 110\ \text{V}$ ; $U_1 = U_{AC} = 45{,}5\ \text{V}$ ; $U_2 = U_{CB} = 80\ \text{V}$.
+
+**2.2.** On prend $i = I_m\cos\omega t$ comme origine des phases ; $u = u_1 + u_2$.
+- $\overrightarrow{OA_1}$ représente $u_1 = U_{m1}\cos\omega t$ : il est porté par l'axe des phases (r est une résistance pure) ;
+- $\overrightarrow{A_1A}$ représente $u_2 = U_{m2}\cos(\omega t + \varphi_2)$ : il fait l'angle $\varphi_2$ avec l'axe ;
+- $\overrightarrow{OA} = \overrightarrow{OA_1} + \overrightarrow{A_1A}$ représente $u = U_m\cos(\omega t + \varphi)$.
+
+**2.3.** $Z_2 = \dfrac{U_2}{I}$ et $r = Z_1 = \dfrac{U_1}{I} \Rightarrow Z_2 = \dfrac{U_2}{U_1}r = \dfrac{80}{45{,}5} \times 25 \approx 44\ \Omega$.
+
+**2.4.** $\overrightarrow{OA} = \overrightarrow{OA_1} + \overrightarrow{A_1A} \Rightarrow OA^2 = OA_1^2 + A_1A^2 + 2\,OA_1 \cdot A_1A\cos\varphi_2$, d'où :
+$$\cos\varphi_2 = \frac{U^2 - U_1^2 - U_2^2}{2U_1U_2} = \frac{110^2 - 45{,}5^2 - 80^2}{2 \times 45{,}5 \times 80} \approx 0{,}5 \Rightarrow \varphi_2 = \frac{\pi}{3}\ \text{rad}$$
+La tension $u_2$ est en avance de $\dfrac{\pi}{3}$ sur i.
+
+**2.5.** $\cos\varphi_2 = \dfrac{R}{Z_2} \Rightarrow R = Z_2\cos\varphi_2 = 22\ \Omega$.
+
+$\tan\varphi_2 = \dfrac{L\omega}{R} \Rightarrow L = \dfrac{R\tan\varphi_2}{2\pi f} = \dfrac{22\sqrt{3}}{100\pi} \approx 0{,}12\ \text{H}$.
+
+**2.6.** $P = (r + R)I^2 = \dfrac{(r + R)U_1^2}{r^2} = \dfrac{47 \times 45{,}5^2}{25^2} \approx 155{,}7\ \text{W}$.
+""", RLC, "fichier", chapitres=[IND], note="Le fichier explique l'écart entre les deux inductances par l'absence de noyau de fer ; la bobine est sans noyau dans les deux cas, l'écart vient de la longueur finie du solénoïde (complément BacUp). Le schéma du montage et la construction de Fresnel sont décrits en mots.")
+
+_add("bac-c-2010-sn-pc-ex5", r"""
+**Exercice 5**
+
+**1.** L'extrémité O d'une lame vibrante décrit un mouvement rectiligne sinusoïdal vertical de fréquence N=50Hz et d'amplitude a=0,5cm.
+
+**1.1.** Donner son équation horaire sachant que l'on prend t=0 quand la lame passe par la position d'élongation maximale positive.(1pt)
+
+**1.2.** On éclaire la lame à l'aide d'éclairs très brefs, jaillissant à intervalles de temps égaux. Calculer les fréquences des éclairs pour lesquelles la lame parait unique et immobile, sachant que les fréquences des éclaires $N_e$ sont telles que : 10Hz < $N_e$ < 50Hz.(1pt)
+
+**2.** La lame vibrante est maintenant reliée à un fil où les vibrations se propagent à la célérité C=5m/s.
+
+On suppose qu'il n'y a pas de réflexion ni amortissement des ondes.
+
+**2.1.** Calculer la longueur d'onde λ .(0,5pt)
+
+**2.2.** Etablir l'équation de la vibration d'un point M de la corde situé à la distance 22,5cm du point O. (1pt)
+
+**2.3.** Quelle est l'état vibratoire du point M par rapport au point O ?(0,5pt)
+
+""", r"""
+**1.1.** $x = X_m\cos(\omega t + \varphi)$ et $V = -\omega X_m\sin(\omega t + \varphi)$.
+
+À $t = 0$ : $x_0 = X_m\cos\varphi = X_m$ et $V_0 = -\omega X_m\sin\varphi = 0 \Rightarrow \cos\varphi = 1$, donc $\varphi = 0$.
+
+Avec $X_m = a = 0{,}5\ \text{cm} = 5 \times 10^{-3}\ \text{m}$ et $\omega = 2\pi N = 100\pi\ \text{rad/s}$ : $x = 5 \times 10^{-3}\cos(100\pi t)$ (en m).
+
+**1.2.** La lame paraît unique et immobile si $N = KN_e$ (K entier), soit $N_e = \dfrac{N}{K}$.
+
+$10 < \dfrac{50}{K} < 50 \Rightarrow 1 < K < 5$, donc $K \in \{2 ; 3 ; 4\}$ :
+
+| K | 2 | 3 | 4 |
+|---|---|---|---|
+| $N_e$ (Hz) | 25 | 16,7 | 12,5 |
+
+**2.1.** $\lambda = CT = \dfrac{C}{N} = \dfrac{5}{50} = 0{,}1\ \text{m}$.
+
+**2.2.** Le point M reproduit le mouvement de O avec le retard $\theta = \dfrac{x}{C}$ : $y_M(t) = y_O(t - \theta)$.
+$$y_M(t) = 5 \times 10^{-3}\cos\left(100\pi t - \frac{2\pi x}{\lambda}\right) \quad \text{avec} \quad \frac{2\pi x}{\lambda} = \frac{2\pi \times 0{,}225}{0{,}1} = 4{,}5\pi$$
+d'où $y_M(t) = 5 \times 10^{-3}\cos\left(100\pi t - \dfrac{\pi}{2}\right)$ pour $t \geq \theta = 0{,}045\ \text{s}$ ($y_M = 0$ avant).
+
+**2.3.** $\Delta\varphi = \varphi_O - \varphi_M = \dfrac{\pi}{2}$ (modulo $2\pi$) : M et O vibrent en quadrature de phase (M est en retard de $\dfrac{\pi}{2}$ sur O).
+""", OND, "fichier", chapitres=[OSC], note="Le fichier prend une amplitude de 5.10^-2 m alors que a = 0,5 cm = 5.10^-3 m. En 1.2 il garde K = 1 (Ne = 50 Hz), exclu par l'inégalité stricte Ne < 50 Hz : les fréquences sont 25 ; 16,7 et 12,5 Hz.")
+
+# ═══════════════════════════════ C 2010 — session complémentaire ══════════════
+# Recueil IPN « Corrigé des sujets du baccalauréat 7e C 2002-2012 »
+# (PC_C_recueil_2002-2012_corrige.pdf, p. 141-148), sans restriction d'usage →
+# corrigés transcrits ; parties fausses refaites par BacUp, notées.
+
+_add("bac-c-2010-sc-pc-ex1", r"""
+**Exercice 1 :**
+
+**1.** Les valeurs des potentiels standards des couples d'oxydo-réduction sont respectivement $E^0_{I_2/I^-} = 0,54V$ et $E^0_{H_2O_2/H_2O} = 1,77V$
+
+L'équation de la réaction d'oxydation des ions iodure en diiode par le peroxyde d'hydrogène ou eau oxygénée, s'écrit : $H_2O_2 + 2I^- + 2H_3O^+ \rightarrow I_2 + 4H_2O$
+
+**1.1.** Ecrire les demi-équations d'oxydoréduction correspondant aux deux couples envisagés. (1pt)
+
+**1.2.** A l'instant t=0, on mélange 10mL d'une solution d'iodure de potassium de concentration 0,10 mol/L, 10 mL d'une solution d'acide sulfurique de concentration en ion $H_3O^+$ égale 1mol/L, 8 mL d'eau et 2,0mL d'eau oxygénée de concentration molaire 0,10mol/L.
+
+Calculer en moles, pour t=0, les quantités de matières de $I^-$, $H_2O_2$ et $H_3O^+$ En déduire le réactif limitant.(1pt)
+
+*Figure : courbe $[I_2]$ x $10^{-3}$ (mol/L) en fonction de t(min) de 0 à 100, valeurs 1 à 6, avec une tangente*
+
+**1.3.** Calculer la concentration maximale $[I_2]$ produite par la réaction.
+
+**2.** Le diiode formé étant coloré, sa concentration est mesurée par une méthode optique grâce à un pectrophotomètre. On trace la courbe de la variation de la concentration molaire du diiode à différentes dates (voir courbe ci-contre).
+
+**2.1.** Quelle est la concentration du diiode au bout d'un temps très long? Est-elle conforme au résultat obtenu précédemment?
+
+*D'après le corrigé :* la tangente à la courbe au point d'abscisse $t = 30\ \text{min}$ passe par les points $A(0 ; 4 \times 10^{-3}\ \text{mol/L})$ et $B(60\ \text{min} ; 8 \times 10^{-3}\ \text{mol/L})$.
+
+**2.2.** Calculer la vitesse de formation du diiode à la date t=30min ; en déduire la vitesse de disparition des ions iodure.
+
+""", r"""
+**1.1.** Les demi-équations sont :
+- Réduction : $H_2O_2 + 2H_3O^+ + 2e^- \rightleftharpoons 4H_2O$
+- Oxydation : $2I^- \rightleftharpoons I_2 + 2e^-$
+
+**1.2.** Les quantités de matière à $t = 0$ sont :
+$$n^0_{I^-} = C_1V_1 = 0{,}1 \times 10 \times 10^{-3} = 10^{-3}\ \text{mol}$$
+$$n^0_{H_3O^+} = C_2V_2 = 1 \times 10 \times 10^{-3} = 10^{-2}\ \text{mol}$$
+$$n^0_{H_2O_2} = C_3V_3 = 0{,}1 \times 2 \times 10^{-3} = 2 \times 10^{-4}\ \text{mol}$$
+$\dfrac{n^0_{H_2O_2}}{1} < \dfrac{n^0_{I^-}}{2}$ (et $< \dfrac{n^0_{H_3O^+}}{2}$), donc $H_2O_2$ est le réactif limitant.
+
+**1.3.** $\dfrac{n^\infty_{I_2}}{1} = \dfrac{n^0_{H_2O_2}}{1} = 0{,}2 \times 10^{-3}\ \text{mol}$.
+
+Le volume total est $V_t = 10 + 10 + 8 + 2 = 30\ \text{mL}$ : $[I_2]_\infty = \dfrac{n^\infty_{I_2}}{V_t} = \dfrac{0{,}2 \times 10^{-3}}{30 \times 10^{-3}} \approx 6{,}66 \times 10^{-3}\ \text{mol/L}$.
+
+**2.1.** D'après la courbe, $[I_2]_\infty \approx 6{,}6 \times 10^{-3}\ \text{mol/L}$ : ce résultat est bien en accord avec la valeur calculée.
+
+**2.2.** Pour calculer la vitesse de formation du diiode à $t = 30\ \text{min}$, on choisit deux points de la tangente à la courbe au point d'abscisse $t = 30\ \text{min}$ : $A(0 ; 4 \times 10^{-3})$ et $B(60 ; 8 \times 10^{-3})$.
+$$V = \frac{(8 - 4) \times 10^{-3}}{60 - 0} \approx 6{,}66 \times 10^{-5}\ \text{mol/L.min}$$
+D'après l'équation-bilan : $\dfrac{V_{I_2}}{1} = \dfrac{V_{I^-}}{2} \Rightarrow V_{I^-} = 2V_{I_2} \approx 13{,}3 \times 10^{-5}\ \text{mol/L.min}$.
+""", CIN, "fichier", chapitres=[AB])
+
+_add("bac-c-2010-sc-pc-ex2", r"""
+**Exercice 2**
+
+**1.** Donner les noms des composés suivants et préciser leurs fonctions :
+
+(A) $CH_3-CH(CH_3)-CHO$ ; (B) : $CH_3-CH(CH_3)-COOH$ ; (C) :$CH_3-CH_2COCl$ ; (D) : $CH_3-CH(OH)-CH_2-CH_3$ (1pt)
+
+**2.** L'oxydation ménagée du composé D par une solution de permanganate de potassium $(MnO_4^- + K^+)$conduit à un corps organique qui réagit positivement avec la DNPH mais ne réagit pas avec la liqueur de Fehling.
+
+**2.1.** Ecrire les équations électroniques correspondantes, en déduire l'équation bilan. (1pt)
+
+**2.2.** Préciser le nom et la fonction du composé organique obtenu. (1pt)
+
+""", r"""
+**1.**
+- A : $CH_3-CH(CH_3)-CHO$, méthylpropanal (aldéhyde) ;
+- B : $CH_3-CH(CH_3)-COOH$, acide méthylpropanoïque (acide carboxylique) ;
+- C : $CH_3-CH_2-COCl$, chlorure de propanoyle (chlorure d'acyle) ;
+- D : $CH_3-CHOH-CH_2-CH_3$, butan-2-ol (alcool secondaire).
+
+**2.1.**
+$$MnO_4^- + 8H^+ + 5e^- \rightleftharpoons Mn^{2+} + 4H_2O \quad (1)$$
+$$CH_3-CHOH-CH_2-CH_3 \rightleftharpoons CH_3-CO-CH_2-CH_3 + 2H^+ + 2e^- \quad (2)$$
+On multiplie la première équation par 2 et la deuxième par 5 :
+$$2MnO_4^- + 16H^+ + 10e^- \rightleftharpoons 2Mn^{2+} + 8H_2O$$
+$$5CH_3-CHOH-CH_2-CH_3 \rightleftharpoons 5CH_3-CO-CH_2-CH_3 + 10H^+ + 10e^-$$
+La somme des deux équations donne :
+$$2MnO_4^- + 6H^+ + 5CH_3-CHOH-CH_2-CH_3 \rightarrow 2Mn^{2+} + 8H_2O + 5CH_3-CO-CH_2-CH_3$$
+
+**2.2.** Le corps organique obtenu est la butan-2-one (cétone) : il réagit avec la DNPH mais pas avec la liqueur de Fehling.
+""", ORG, "fichier")
+
+_add("bac-c-2010-sc-pc-ex3", r"""
+**Exercice 3**
+
+On néglige le champ magnétique terrestre et on donne : $μ_0 = 4π.10^{-7}$S.I
+
+On considère une bobine de longueur l=50 cm comprenant N=1000 spires de rayon moyen r=1 cm.
+
+*Figure : bobine d'axe horizontal parcourue par le courant I, centre O, aimant droit NS perpendiculaire à l'axe*
+
+**1.** La bobine est traversée par un courant d'intensité I. L'intensité $B_b$ du vecteur champ magnétique au centre de cette bobine est $10^{-2}$T.
+
+**1.1.** Calculer l'intensité du courant I.
+
+**1.2.** Indiquer par un schéma clair comment se placerait une aiguille aimantée au centre de la bobine en choisissant un sens de parcours du courant.
+
+**2.** Un aimant droit situé dans le plan horizontal est placé perpendiculairement à l'axe de la bobine horizontale, toujours traversée par le même courant.
+
+**2.1.** Reproduire le schéma en représentant au centre de la bobine les vecteurs champs magnétiques $\vec{B_a}$ (de valeur $B_a$= $1,5.10^{-2}$T) crée par l'aimant droit et $\vec{B_b}$ crée par la bobine.
+
+**2.2.** Préciser l'angle α que fait l'aiguille avec sa postions initiale. Quelle est l'intensité $B_t$ du champ résultant ?
+
+**3.** La bobine est maintenant en circuit ouvert. Dans le champ magnétique supposé uniforme horizontal $\vec{B_a}$, un dispositif approprié permet de faire tourner librement la bobine autour d'un axe vertical passant par son centre avec une vitesse angulaire constante ω = 4π rad/ s.
+
+A l'instant t=0, l'axe de la bobine et $\vec{B_a}$ sont parallèles. La normale aux spires étant orientée dans le sens de $\vec{B_a}$, calculer le flux $Φ_0$ de la bobine.
+
+A une date t quelconque, la bobine a tourné de l'angle ϑ= ωt. Montrer que l'expression du flux Φ(t) à travers la bobine est $Φ(t) = NBS\cos ωt$. Le calculer à la date t=0,25s.
+
+""", r"""
+**1.1.** $B_b = \mu_0nI \Rightarrow I = \dfrac{B_b}{\mu_0n}$ avec $n = \dfrac{N}{\ell} = \dfrac{10^3}{50 \times 10^{-2}} = 2 \times 10^3\ \text{spires/m}$.
+
+Application numérique : $I = \dfrac{10^{-2}}{4\pi \times 10^{-7} \times 2 \times 10^3} \approx 3{,}98\ \text{A}$.
+
+**1.2.** L'aiguille aimantée s'oriente suivant l'axe de la bobine, dans le sens de $\vec{B_b}$ : son pôle Nord indique le sens de $\vec{B_b}$, donné par la règle de la main droite à partir du sens du courant choisi (la face de sortie des lignes de champ est la face Nord).
+
+**2.1.** Au centre O : $\vec{B_b}$ est porté par l'axe de la bobine (horizontal) et $\vec{B_a}$, créé par l'aimant droit, lui est perpendiculaire (dans le plan horizontal). Le champ résultant est $\vec{B_t} = \vec{B_a} + \vec{B_b}$.
+
+**2.2.** L'aiguille dévie d'un angle α par rapport à sa position initiale tel que :
+$$\tan\alpha = \frac{B_a}{B_b} = \frac{1{,}5 \times 10^{-2}}{10^{-2}} = 1{,}5 \Rightarrow \alpha \approx 56{,}3°$$
+Le champ résultant a pour intensité $B_t$ telle que $B_t^2 = B_a^2 + B_b^2 \Rightarrow B_t = \sqrt{B_a^2 + B_b^2} \approx 1{,}8 \times 10^{-2}\ \text{T}$.
+
+**3.** $\Phi_0 = NB_aS\cos\theta_0$ avec $\theta_0 = (\vec{B_a}, \vec{n}) = 0$, car à $t = 0$ la normale est orientée dans le sens de $\vec{B_a}$.
+
+S, la surface d'une spire : $S = \pi r^2 = 3{,}14 \times (10^{-2})^2 = 3{,}14 \times 10^{-4}\ \text{m}^2$.
+
+$\Phi_0 = NB_aS = 10^3 \times 1{,}5 \times 10^{-2} \times 3{,}14 \times 10^{-4} \approx 4{,}71 \times 10^{-3}\ \text{Wb}$.
+
+À une date t : $\Phi = NB_aS\cos\theta$ or $\theta = \omega t$, donc $\Phi(t) = NB_aS\cos\omega t$.
+
+Si $t = 0{,}25\ \text{s}$ : $\Phi = 10^3 \times 1{,}5 \times 10^{-2} \times 3{,}14 \times 10^{-4}\cos(4\pi \times 0{,}25) = -4{,}71 \times 10^{-3}\ \text{Wb}$.
+""", IND, "fichier", chapitres=[LAP], note="L'énoncé source écrit « r = l cm » ; le corrigé utilise r = 1 cm = 10^-2 m, valeur retenue. Le fichier écrit « tgα = 56,30° » pour α = 56,3°. Les schémas de l'aiguille et des champs sont décrits en mots.")
+
+_add("bac-c-2010-sc-pc-ex4", r"""
+**Exercice 4**
+
+Le Polonium 210 est un élément radioactif rare de symbole Po. Son numéro atomique est 84. Cet élément constitue une source de radiations (α). Les notations α et $^4_2He$ sont équivalentes.
+
+Le tableau ci-contre est un extrait de la classification périodique des éléments
+
+| Symbole | Th | Pb | Bi | Po |
+|---|---|---|---|---|
+| N° atomique | 81 | 82 | 83 | 84 |
+
+**2.1.** Qu'est-ce qu'un noyau radioactif?
+
+**2.2.** Quelle est la composition du noyau de Polonium 210?
+
+**2.3.** Ecrire l'équation traduisant la désintégration de ce noyau.(0,5pt)
+
+**2.** Soit N(t) le nombre de noyaux radioactifs d'un échantillon de Polonium, non désintégrés à la date t.
+
+A t = 0 on note $N_0$ le nombre de noyaux radioactifs initial.
+
+Un détecteur de radioactivité α associé à un compteur à affichage numérique permet d'effectuer les mesures regroupées dans le tableau ci desous
+
+| t (jours) | 0 | 40 | 80 | 120 | 160 | 200 | 240 |
+|---|---|---|---|---|---|---|---|
+| $N(t)/N_0$ | 1 | 0,82 | 0,67 | 0,55 | 0,45 | 0,37 | 0,30 |
+| $-\ln[N(t)/N_0]$ |  |  |  |  |  |  |  |
+
+**2.7.** Compléter la ligne 3 du tableau .
+
+**2.8.** Tracer la courbe f(t) = - ln $[N(t)/N_0]$ en respectant l'échelle :
+
+en abscisse : 1 cm représente 20 jours et en ordonnées : 1 cm représente 0,1.
+
+**2.9.** On rappelle la loi de décroissance du nombre de noyaux non désintégrés d'un échantillon contenant initialement $N_0$ noyaux : $N = N_0e^{-λt}$.Cette loi est-elle en accord avec la représentation graphique précédente ? Justifier la réponse.
+
+**2.10.** Calculer la pente du graphe et déterminer λ constante de radioactivité caractéristique du Polonium 210.
+
+""", r"""
+**2.1.** Un noyau radioactif est un noyau instable qui se désintègre spontanément en émettant un rayonnement.
+
+**2.2.** Le noyau de polonium 210 est constitué de 84 protons et de $210 - 84 = 126$ neutrons.
+
+**2.3.** $^{210}_{84}Po \rightarrow {}^4_2He + {}^{206}_{82}Pb$ (conservation du nombre de masse et du nombre de charge ; Z = 82 correspond au plomb).
+
+**2.7.** *Complément BacUp (non officiel).*
+
+| t (jours) | 0 | 40 | 80 | 120 | 160 | 200 | 240 |
+|---|---|---|---|---|---|---|---|
+| $N(t)/N_0$ | 1 | 0,82 | 0,67 | 0,55 | 0,45 | 0,37 | 0,30 |
+| $-\ln[N(t)/N_0]$ | 0 | 0,20 | 0,40 | 0,60 | 0,80 | 0,99 | 1,20 |
+
+**2.8.** Les points ($t$ ; $-\ln[N(t)/N_0]$) sont alignés sur une droite passant par l'origine (de 0 à 1,2 pour t de 0 à 240 jours).
+
+**2.9.** $N = N_0e^{-\lambda t} \Rightarrow \dfrac{N(t)}{N_0} = e^{-\lambda t} \Rightarrow \ln\dfrac{N}{N_0} = -\lambda t$, d'où $-\ln\dfrac{N}{N_0} = \lambda t$.
+
+Donc $-\ln\dfrac{N}{N_0}$ est une fonction linéaire de t, de pente λ, dont la représentation graphique est une droite passant par l'origine : c'est bien en accord avec le graphique précédent.
+
+**2.10.** La pente est $\lambda = \dfrac{0{,}2 - 0}{40 - 0} = 0{,}005\ \text{jour}^{-1}$, soit $\lambda = \dfrac{5 \times 10^{-3}}{86400} \approx 5{,}8 \times 10^{-8}\ \text{s}^{-1}$.
+""", NUC, "fichier", note="Le fichier remplit la ligne 3 avec -log10 (0,09 ; 0,17 ; …) au lieu de -ln (0,20 ; 0,40 ; …) alors que son propre graphe monte à 1,2 et que sa pente utilise 0,2 en 40 jours ; la ligne est refaite. Il donne λ = 0,005 s^-1 : l'unité est le jour^-1. Le fichier numérote ses réponses 1.1 à 2.4, l'énoncé 2.1 à 2.10. Le graphe est décrit en mots ; le tableau de l'énoncé, mal découpé à l'extraction, est remis en forme.")
+
+_add("bac-c-2010-sc-pc-ex5", r"""
+**Exercice 5**
+
+Dans toute la suite on se place dans le cas où les frottements sont négligeables.
+
+**1.** Un oscillateur est constitué d'un solide S de masse m = 100 g, accroché à un ressort à spires non jointives de constante de raideur k. La position du centre d'inertie G du solide est repérée par son abscisse x dans le repère $(0,\vec{i})$ (voir le schéma 1).
+
+*Figure : Schéma1, ressort horizontal et solide, origine O, axe x*
+
+**2.** A l'équilibre, le centre d'inertie G coïncide avec l'origine O du repère. On réalise l'enregistrement du schéma 2
+
+*Figure : schéma2, sinusoïde x(m) en fonction de t(s) de 0 à 3, amplitude 0,1 m*
+
+**1.1.** En appliquant la RFD, établir l'équation différentielle du mouvement du centre d'inertie G du solide S . (0,75pt)
+
+**1.2.** La solution analytique de l'équation différentielle est de la forme : $x = x_m\cos(\dfrac{2πt}{T_0} + φ)$
+
+Comment nomme-t-on les constantes $x_m$ et φ? Déterminer leurs valeurs à partir de l'enregistrement de la courbe 1 (Schéma2).
+
+**1.3.** Déterminer la période propre $T_0$ de l'oscillateur en utilisant la courbe 1.
+
+**1.4.** Déterminer l'expression de la période propre $T_0$.
+
+En déduire la valeur numérique de la constante de raideur k du ressort.
+
+**2.** On étudie maintenant les différentes formes d'énergie de cet oscillateur.
+
+**2.1.** Exprimer pour le système (ressort-solide S) à une date t, l'énergie potentielle élastique $E_p$ et l'énergie cinétique $E_c$. En déduire l'expression de l'énergie mécanique E en fonction de k, m, x et v. (0,75pt)
+
+**2.2.** Montrer que cette énergie mécanique est constante au cours du mouvement. La calculer à t = 0.
+
+En déduire la vitesse de S au passage par sa position d'équilibre.
+
+**2.3.** Les figures données sur le schéma ci contre
+
+*Figure : Schéma 3, trois courbes d'énergies (mJ) en fonction de t(s) de 0 à 2 : une droite à 20 mJ et deux sinusoïdes entre 0 et 20 mJ, trois cases vides à remplir*
+
+représentent les variations au cours du temps des différentes énergies E, $E_p$ et $E_c$. Compléter le schéma en identifiant chacune des courbes. Justifier.
+
+""", r"""
+**1.1.** $\sum \vec{F} = \vec{P} + \vec{R} + \vec{T} = m\vec{a}$.
+
+En projetant sur Ox : $-T = ma \Leftrightarrow -kx = ma$, soit $a + \dfrac{k}{m}x = 0 \Leftrightarrow \ddot{x} + \omega_0^2x = 0$ avec $\omega_0^2 = \dfrac{k}{m}$.
+
+**1.2.** $x = x_m\cos\left(\dfrac{2\pi}{T_0}t + \varphi\right)$ : $x_m$ est l'amplitude et φ la phase à l'origine.
+
+D'après le graphe, $x_m = 0{,}1\ \text{m}$. À $t = 0$ : $x_0 = x_m$ et $V_0 = 0$, donc $x_m\cos\varphi = x_m$ et $-\omega x_m\sin\varphi = 0 \Rightarrow \cos\varphi = 1$ et $\sin\varphi = 0$, d'où $\varphi = 0$.
+
+**1.3.** $T_0 = 1\ \text{s}$ d'après la courbe.
+
+**1.4.** $T_0 = \dfrac{2\pi}{\omega_0} = 2\pi\sqrt{\dfrac{m}{k}}$, d'où $T_0^2 = 4\pi^2\dfrac{m}{k} \Leftrightarrow k = 4\pi^2\dfrac{m}{T_0^2} \approx 4\ \text{N/m}$.
+
+**2.1.** L'énergie potentielle élastique du système (ressort + solide) à un instant t est $E_p = \dfrac{1}{2}kx^2$ ; l'énergie cinétique du même système est $E_c = \dfrac{1}{2}mv^2$.
+
+L'énergie mécanique est : $E = \dfrac{1}{2}kx^2 + \dfrac{1}{2}mv^2$.
+
+**2.2.** Le mouvement est rectiligne sinusoïdal : $x = x_m\cos(\omega_0t + \varphi)$ et $v = -\omega_0x_m\sin(\omega_0t + \varphi)$.
+$$E = \frac{1}{2}kx_m^2\cos^2(\omega_0t + \varphi) + \frac{1}{2}m\omega_0^2x_m^2\sin^2(\omega_0t + \varphi)$$
+Or $k = m\omega_0^2$, donc $E = \dfrac{1}{2}kx_m^2\left[\cos^2(\omega_0t + \varphi) + \sin^2(\omega_0t + \varphi)\right] = \dfrac{1}{2}kx_m^2 = \text{cte}$.
+
+À $t = 0$ : $E = \dfrac{1}{2}kx_m^2 = \dfrac{1}{2} \times 4 \times 0{,}1^2 = 2 \times 10^{-2}\ \text{J} = 20\ \text{mJ}$.
+
+Au passage par la position d'équilibre : $x = 0$, $E_p = 0$, donc $E = E_{c\,max} = \dfrac{1}{2}mV_{max}^2 \Rightarrow V_{max} = \sqrt{\dfrac{2E}{m}} = \sqrt{\dfrac{2 \times 2 \times 10^{-2}}{0{,}1}} \approx 0{,}63\ \text{m/s}$.
+
+**2.3.** À $t = 0$ : $E_p = E_{p\,max} = E$, $E_c = 0$ et $E = 20\ \text{mJ}$. Donc :
+- la droite horizontale à 20 mJ représente l'énergie mécanique E (constante) ;
+- la sinusoïde qui part de 20 mJ à $t = 0$ représente $E_p$ ;
+- la sinusoïde qui part de 0 à $t = 0$ représente $E_c$.
+""", OSC, "fichier", chapitres=[CH], note="Les expressions de l'énergie du fichier contiennent des coquilles (« KX²m ») ; elles sont réécrites. Le schéma 3 complété est décrit en mots.")
+
 CHECKS = {
     "bac-d-2010-sn-pc-ex1": [
         "abs(N(10**Rational(1, 2)) - Rational(316, 100)) < 0.005 and close(Rational(25, 100)/Rational(1, 10), Rational(5, 2)) and close(50/Rational(5, 2), 20)",
@@ -504,5 +1012,41 @@ CHECKS = {
         "abs(N(atan(Rational(3, 2))*180/pi) - Rational(563, 10)) < 0.05 and abs(N(sqrt((Rational(15, 10)*10**-2)**2 + 10**-4)) - Rational(18, 10)*10**-2) < 10**-4",
         "abs(N(1000*Rational(15, 10)*10**-2*pi*10**-4) - Rational(471, 100)*10**-3) < 10**-5 and close(cos(4*pi*Rational(1, 4)), -1)",
         "abs(N(1000*Rational(15, 10)*10**-2*pi*10**-4*4*pi) - Rational(592, 100)*10**-2) < 10**-4",
+    ],
+    "bac-c-2010-sn-pc-ex1": [
+        "abs(N(10**Rational(5, 10)) - Rational(316, 100)) < 0.005 and close(Rational(25, 100)/Rational(1, 10), Rational(5, 2)) and close(50/Rational(5, 2), 20)",
+    ],
+    "bac-c-2010-sn-pc-ex2": [
+        "close(Rational(24, 60), Rational(4, 10)) and close(Rational(296, 10)/74, Rational(4, 10)) and close(Rational(4, 10) - Rational(132, 1000), Rational(268, 1000)) and close(Rational(268, 1000)/Rational(4, 10), Rational(67, 100))",
+    ],
+    "bac-c-2010-sn-pc-ex3": [
+        "close(Rational(5, 5), 1) and close(1*Rational(6, 100)*Rational(2, 10), Rational(12, 1000)) and close(Rational(2, 10)*Rational(6, 100)*Rational(8, 100), Rational(96, 100000))",
+        "close(Rational(8, 100)/10**-3, 80) and close(Rational(2, 10)*Rational(6, 100)*80, Rational(96, 100))",
+    ],
+    "bac-c-2010-sn-pc-ex4": [
+        "abs(N(pi*Rational(6, 100)**2*4*pi*10**-7*2000**2/(4*Rational(4, 10))) - Rational(36, 1000)) < 0.001 and abs(N(1/(4*pi**2*50**2*318*10**-6)) - Rational(32, 1000)) < 0.0005 and close(120/Rational(15, 10) - 60, 20)",
+        "abs(N(80/Rational(455, 10)*25) - 44) < 0.1 and abs(N((110**2 - Rational(455, 10)**2 - 80**2)/(2*Rational(455, 10)*80)) - Rational(1, 2)) < 0.005",
+        "close(44*Rational(1, 2), 22) and abs(N(22*sqrt(3)/(100*pi)) - Rational(12, 100)) < 0.002 and abs(N(47*Rational(455, 10)**2/25**2) - Rational(1557, 10)) < 0.05",
+    ],
+    "bac-c-2010-sn-pc-ex5": [
+        "close(2*pi*50, 100*pi) and close(Rational(50, 2), 25) and abs(N(Rational(50, 3)) - Rational(167, 10)) < 0.05 and close(Rational(50, 4), Rational(125, 10))",
+        "close(Rational(5, 50), Rational(1, 10)) and close(2*Rational(225, 1000)/Rational(1, 10), Rational(9, 2)) and close(Rational(225, 1000)/5, Rational(45, 1000))",
+    ],
+    "bac-c-2010-sc-pc-ex1": [
+        "close(Rational(1, 10)*10*10**-3, 10**-3) and close(1*10*10**-3, 10**-2) and close(Rational(1, 10)*2*10**-3, 2*10**-4) and abs(N(2*10**-4/(30*10**-3)) - Rational(666, 100)*10**-3) < 10**-5",
+        "abs(N(4*10**-3/60) - Rational(666, 100)*10**-5) < 10**-7 and abs(N(2*4*10**-3/60) - Rational(133, 10)*10**-5) < 10**-6",
+    ],
+    "bac-c-2010-sc-pc-ex3": [
+        "close(10**3/(50*Rational(1, 100)), 2*10**3) and abs(N(10**-2/(4*pi*10**-7*2*10**3)) - Rational(398, 100)) < 0.005",
+        "abs(N(atan(Rational(3, 2))*180/pi) - Rational(563, 10)) < 0.05 and abs(N(sqrt(Rational(15, 10)**2 + 1)*10**-2) - Rational(18, 10)*10**-2) < 10**-4",
+        "abs(N(10**3*Rational(15, 10)*10**-2*pi*10**-4) - Rational(471, 100)*10**-3) < 10**-5 and close(cos(4*pi*Rational(1, 4)), -1)",
+    ],
+    "bac-c-2010-sc-pc-ex4": [
+        "close(210 - 84, 126) and close(210 - 4, 206) and close(84 - 2, 82)",
+        "abs(N(-log(Rational(82, 100))) - Rational(20, 100)) < 0.005 and abs(N(-log(Rational(67, 100))) - Rational(40, 100)) < 0.005 and abs(N(-log(Rational(55, 100))) - Rational(60, 100)) < 0.005 and abs(N(-log(Rational(45, 100))) - Rational(80, 100)) < 0.005 and abs(N(-log(Rational(37, 100))) - Rational(99, 100)) < 0.005 and abs(N(-log(Rational(30, 100))) - Rational(120, 100)) < 0.005",
+        "close(Rational(2, 10)/40, Rational(5, 1000)) and abs(N(Rational(5, 1000)/86400) - Rational(58, 10)*10**-8) < 10**-9",
+    ],
+    "bac-c-2010-sc-pc-ex5": [
+        "abs(N(4*pi**2*Rational(1, 10)/1) - 4) < 0.06 and close(Rational(1, 2)*4*Rational(1, 10)**2, 2*10**-2) and abs(N(sqrt(2*2*10**-2/Rational(1, 10))) - Rational(63, 100)) < 0.005",
     ],
 }
