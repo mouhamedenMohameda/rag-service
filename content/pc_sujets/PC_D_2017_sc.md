@@ -35,7 +35,7 @@ Exercice 3 (6pts)
 Un faisceau homocinétique de particules de charge positive q, de masse m, pénètre dans une chambre à vide par un petit trou O avec la vitesse $\vec{V_0}$ (voir figure).
 [Figure : plaques $P_1$ et $P_2$ de longueur l, repère $(O, \vec{i}, \vec{j}, \vec{k})$, vitesse $\vec{V_0}$ suivant $\vec{i}$]
 1. Dans une première expérience on crée dans la chambre un champ électrique uniforme $\vec{E} = E\vec{j}$
-1.1 .Etablir l'équation de la trajectoire. Représenter son allure.
+1.1. Etablir l'équation de la trajectoire. Représenter son allure.
 1.2. Soit $\vec{V_1}$ La vitesse des particules à la sortie du champ $\vec{E}$.
 Déterminer les coordonnées de $\vec{V_1}$. En déduire l'expression de $tanα_1$ en fonction de q, m, E, l et $V_0$ ($α_1$ étant la déviation angulaire subie par les particules).
 1.3. Exprimer le quotient $\dfrac{q}{mV_0^2}$ en fonction de E, l et $α_1$ ($α_1$ petit).
