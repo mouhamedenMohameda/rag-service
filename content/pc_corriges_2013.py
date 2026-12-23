@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2013 --apply
 """
 
-from pc_chapitres import CIN, IND, LAP, OND, ORG, OSC  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, NUC, OND, ORG, OSC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -251,6 +251,220 @@ Représentation : $e(t)$ est en paliers, $5{,}9 \times 10^{-3}\ \text{V}$ sur $[
 """, IND, "fichier", chapitres=[LAP], note="Le fichier arrondit le coefficient à 6,9.10^-3 et donne e = −7,8.10^-3 V ; le calcul donne −7,9.10^-3 V. Le schéma et le diagramme e(t) sont décrits en mots.")
 
 
+# ═══════════════════════════════ D 2013 — session complémentaire ═══════════════
+# Fichier PC_D_2013_sc_corrige.pdf : « Solution » des Annales 2005-2014 de l'IPN,
+# sans mention de restriction → corrigés transcrits.
+
+_add("bac-d-2013-sc-pc-ex1", r"""
+**Exercice 1**
+
+**1.** Dans un laboratoire, l'étiquette d'une bouteille porte les indications suivantes :
+
+• Acide chlorhydrique
+
+• 35 % en masse
+
+• masse volumique ρ=1,19 g/cm³
+
+• M = 36,5 g/mol.
+
+On extrait de cette bouteille 9 cm³ d'acide, que l'on complète à 1 litre avec l'eau distillée.
+
+Déterminer la concentration $C_a$ de cette solution d'acide obtenu.
+
+**2.** Afin de vérifier la valeur de cette concentration molaire, on réalise le dosage d'une solution d'ammoniac de concentration $C_b=8.10^{-2}$ mol/L par la solution d'acide chlorhydrique.
+
+Dans 10 cm³ de la solution d'ammoniac, on verse progressivement la solution d'acide chlorhydrique précédemment préparée. La courbe pH = f(Va) est donnée par la fig
+
+*Figure : courbe pH = f($V_a$), $V_a$ en cm³ de 0 à 15, saut de pH vers 8 cm³*
+
+*D'après la courbe :* $pH = 11$ pour $V_a = 0$ ; $pH \approx 9{,}2$ pour $V_a = 4\ \text{cm}^3$ ; saut de pH à l'équivalence pour $V_a = 8\ \text{cm}^3$ (lecture approchée).
+
+**2.1.** Définir la base forte et la base faible.
+
+**2.2.** Déterminer les concentrations des espèces chimiques présentes dans la solution d'ammoniac avant le dosage.
+
+**3.** Écrire l'équation chimique qui a lieu au moment du dosage.
+
+**4.** À partir de la courbe, déterminer le volume d'acide versé au point d'équivalence et la valeur du pKa du couple $NH_4^+/NH_3$.
+
+En déduire la concentration de la solution d'acide utilisée. Cette concentration est-elle effectivement égale à celle déterminée en 1.
+
+**5.** Pour préparer un volume V = 70 mL d'une solution tampon S de pH = 9,2, on mélange un volume $V_a$ de la solution acide et un volume $V_b$ de la solution basique.
+
+**5.1.** Calculer les volumes $V_a$ et $V_b$.
+
+**5.2.** Calculer les concentrations de toutes les espèces présentes dans cette solution S.
+
+En déduire le pKa du couple.
+""", r"""
+**1.** La dilution conserve la quantité d'acide : $c_0v_0 = c_av_s \Rightarrow c_a = \dfrac{c_0v_0}{v_s}$, or $c_0 = \dfrac{\rho \times \%P}{M_a}$.
+
+A.N. : $c_0 = \dfrac{1190 \times 0{,}35}{36{,}5} = 11{,}4\ \text{mol/L}$, donc $c_a = \dfrac{11{,}4 \times 9 \times 10^{-3}}{1} = 1{,}02 \times 10^{-1}\ \text{mol/L}$.
+
+**2.1.** Une base forte est une espèce chimique qui réagit totalement avec l'eau en donnant $OH^-$. Une base faible est une espèce chimique qui ne réagit pas totalement avec l'eau en donnant $OH^-$.
+
+**2.2.** Espèces chimiques : $H_3O^+$, $OH^-$, $NH_4^+$, $NH_3$ (et l'eau). Avant le dosage $pH = 11$ :
+- $[H_3O^+] = 10^{-11}\ \text{mol/L}$ ; $[OH^-] = 10^{-3}\ \text{mol/L}$ ;
+- électroneutralité : $[NH_4^+] \approx [OH^-] = 10^{-3}\ \text{mol/L}$ ;
+- conservation de la matière : $[NH_3] = c_b - [NH_4^+] = 8 \times 10^{-2} - 10^{-3} = 7{,}9 \times 10^{-2}\ \text{mol/L}$.
+
+**3.** $H_3O^+ + NH_3 \rightarrow NH_4^+ + H_2O$
+
+**4.** $v_{aE} = 8\ \text{cm}^3$ ; le $pK_a$ est égal au pH de la demi-équivalence, soit $pK_a = 9{,}2$.
+
+À l'équivalence : $c_av_{aE} = c_bv_b \Rightarrow c_a = \dfrac{c_bv_b}{v_{aE}} = \dfrac{8 \times 10^{-2} \times 10}{8} = 0{,}1\ \text{mol/L}$ : la concentration est la même que celle calculée en 1 (aux erreurs de mesure près).
+
+**5.1.** Solution tampon ($pH = pK_a$) : $n_a = \dfrac{n_b}{2} \Rightarrow c_av_a = \dfrac{c_bv_b}{2}$, or $v = v_a + v_b \Rightarrow v_a = v - v_b$ :
+$$c_a(v - v_b) = \frac{c_bv_b}{2} \Rightarrow v_b = \frac{c_av}{c_a + \frac{c_b}{2}} = \frac{0{,}1 \times 70}{0{,}1 + 4 \times 10^{-2}} = 50\ \text{mL} \quad \text{et} \quad v_a = 20\ \text{mL}$$
+
+**5.2.** Espèces chimiques : $H_3O^+$, $OH^-$, $NH_4^+$, $Cl^-$, $NH_3$.
+- $[H_3O^+] = 10^{-9{,}2} = 6{,}3 \times 10^{-10}\ \text{mol/L}$ ; $[OH^-] = 10^{9{,}2-14} = 1{,}58 \times 10^{-5}\ \text{mol/L}$ ;
+- $[Cl^-] = \dfrac{c_av_a}{v} = \dfrac{0{,}1 \times 20}{70} = 2{,}86 \times 10^{-2}\ \text{mol/L}$ ;
+- électroneutralité : $[NH_4^+] \approx [Cl^-] = 2{,}86 \times 10^{-2}\ \text{mol/L}$ ;
+- conservation de la matière : $[NH_3] = \dfrac{c_bv_b}{v} - [NH_4^+] = \dfrac{8 \times 10^{-2} \times 50}{70} - 2{,}86 \times 10^{-2} = 2{,}86 \times 10^{-2}\ \text{mol/L}$.
+
+$pK_a = pH - \log\dfrac{[NH_3]}{[NH_4^+]}$, d'où $pK_a = pH = 9{,}2$.
+""", AB, "fichier")
+
+_add("bac-d-2013-sc-pc-ex2", r"""
+**Exercice 2**
+
+Soit un monoacide carboxylique A saturé à chaine linéaire de masse molaire 88g/mol.
+
+**1.** Quelle est la formule brute de l'acide A ?
+
+**2.** Donner les formules semi développées et les noms de tous les acides carboxyliques répondant à la même formule brute.
+
+**3.** L'acide A réagit avec un alcool B saturé et non cyclique, l'ester obtenu E a pour masse molaire moléculaire 130g/mol.
+
+Déterminer la formule brute de l'alcool B. Donner la formule semi développée, le nom et la classe de chacun des alcools correspondant à cette formule brute.
+
+**4.** On prépare un amide monosubstituée de formule brute $C_7H_{15}ON$ en faisant réagir le composé A avec une amine D.
+
+**4.1.** Déduire la formule brute et la classe de l'amine D.
+
+**4.2.** Ecrire à l'aide des formules semi-développées l'équation de la réaction entre D et A sachant que tous les composés sont à chaines linéaires. Nommer l'amide.
+
+**4.3.** Donner les formules semi-développées, les noms et les classes des amines ayant la même formule brute que D.
+""", r"""
+**1.** La formule générale d'un acide carboxylique saturé est $C_nH_{2n}O_2$, donc $M = 12n + 2n + 32 = 88 \Rightarrow n = \dfrac{88 - 32}{14} = 4$. D'où la formule brute de l'acide : $C_4H_8O_2$.
+
+**2.** $CH_3CH_2CH_2COOH$ : acide butanoïque ; $CH_3CH(CH_3)COOH$ : acide 2-méthylpropanoïque.
+
+**3.** La formule générale d'un ester saturé est $C_nH_{2n}O_2$, donc $M = 14n + 32 = 130 \Rightarrow n = \dfrac{130 - 32}{14} = 7$. D'où la formule brute de l'ester : $C_7H_{14}O_2$, et celle de l'alcool B : $C_3H_8O$.
+
+Formules semi-développées correspondant à B : $CH_3CH_2CH_2OH$, propan-1-ol (alcool primaire) ; $CH_3CHOHCH_3$, propan-2-ol (alcool secondaire).
+
+**4.1.** La formule brute de l'amine D est $C_3H_9N$. L'amide est monosubstitué, donc l'amine D est primaire.
+
+**4.2.**
+$$CH_3CH_2CH_2COOH + CH_3CH_2CH_2NH_2 \rightleftharpoons (CH_3CH_2CH_2COO^-, CH_3CH_2CH_2NH_3^+)$$
+suivi de
+$$(CH_3CH_2CH_2COO^-, CH_3CH_2CH_2NH_3^+) \xrightarrow{\text{chauffage}} CH_3CH_2CH_2CONHCH_2CH_2CH_3 + H_2O$$
+$CH_3CH_2CH_2CONHCH_2CH_2CH_3$ : N-propylbutanamide.
+
+**4.3.** Amines de formule brute $C_3H_9N$ :
+- $CH_3CH_2CH_2NH_2$ : propan-1-amine (primaire) ;
+- $CH_3CH(CH_3)NH_2$ : propan-2-amine (primaire) ;
+- $CH_3NHCH_2CH_3$ : N-méthyléthanamine (secondaire) ;
+- $(CH_3)_3N$ : N,N-diméthylméthanamine (tertiaire).
+""", ORG, "fichier", note="Formule brute de D corrigée (C3H9N, coquille C3H7N du fichier) ; l'amine tertiaire, absente du fichier, est ajoutée.")
+
+_add("bac-d-2013-sc-pc-ex3", r"""
+**Exercice 3**
+
+Les frottements sont négligeables.
+
+On étudie le mouvement d'un solide S de masse m initialement au repos en A. On le lance sur la piste ABE représentée par la figure, en faisant agir sur lui, le long de la partie AB de la trajectoire une force $\vec{F}$ horizontale d'intensité constante.
+
+La portion AC de la trajectoire est horizontale et la portion CE est un demi cercle de centre O et de rayon r.
+
+Ces deux portions sont dans un plan vertical.
+
+*Figure : piste horizontale ABC, demi-cercle CE de centre O, point M repéré par l'angle θ, force $\vec{F}$*
+
+**1.** Déterminer en fonction de F, l et m l'expression de la vitesse $V_B$ en B sachant que AB=l.
+
+**2.** On considère le point M défini par l'angle $θ = (\overrightarrow{OC};\overrightarrow{OM})$, déterminer en fonction de F, l, m, r, g et θ l'expression de :
+
+**2.1.** La vitesse V de S en M.
+
+**2.2.** La réaction R de la piste en M.
+
+**3.** Exprimer en fonction de m, g, r et l la valeur minimale $F_0$ de F qui permet à S de rester en contact avec la piste jusqu'au point E. Calculer $F_0$ sachant que m=500g ; r=1m ; l=1,5m et g=9,8m/s².
+
+**4.** Calculer la variation de l'énergie potentielle du système (solide+terre) quand le solide passe du point C au point G milieu de l'arc [?].
+""", r"""
+**1.** Théorème de l'énergie cinétique entre A et B : $\dfrac{1}{2}mv_B^2 = F\,l \Rightarrow v_B = \sqrt{\dfrac{2Fl}{m}}$
+
+**2.1.** Sans frottement, $v_C = v_B$. Entre C et M (le solide monte de $h = r(1 - \cos\theta)$) :
+$$\frac{1}{2}mv_M^2 - \frac{1}{2}mv_B^2 = -mgh \Rightarrow v_M = \sqrt{v_B^2 - 2gh} = \sqrt{\frac{2Fl}{m} - 2gr(1 - \cos\theta)}$$
+
+**2.2.** $\sum \vec{F}_{app} = m\vec{a} \Rightarrow \vec{P} + \vec{R}_M = m\vec{a}$ (1). Projection sur la normale (dirigée vers O) :
+$$-mg\cos\theta + R_M = \frac{mv_M^2}{r} \Rightarrow R_M = m\left(3g\cos\theta + \frac{2Fl}{mr} - 2g\right)$$
+
+**3.** Le solide reste en contact jusqu'en E si $R_E \geq 0$ ; au point E, $\theta = \pi$ : $R_E = m\left(-5g + \dfrac{2Fl}{mr}\right) \geq 0$, donc $\dfrac{2Fl}{mr} \geq 5g \Rightarrow F \geq \dfrac{5mgr}{2l}$, d'où
+$$F_0 = \frac{5mgr}{2l} = \frac{5 \times 0{,}5 \times 9{,}8 \times 1}{2 \times 1{,}5} = 8{,}2\ \text{N}$$
+
+**4.** $\Delta E_p = E_{pG} - E_{pC} = mgh'$ avec $h' = r(1 - \cos\theta')$ et, pour G milieu de l'arc considéré par le fichier, $\theta' = \dfrac{\pi}{4}$ :
+$$\Delta E_p = mgr\left(1 - \frac{\sqrt{2}}{2}\right) = 0{,}5 \times 9{,}8 \times 1 \times \left(1 - \frac{\sqrt{2}}{2}\right) = 1{,}4\ \text{J}$$
+""", CIN, "fichier", note="Le nom de l'arc est illisible dans l'énoncé ; le fichier prend G à θ' = π/4 (milieu du quart de cercle partant de C).")
+
+_add("bac-d-2013-sc-pc-ex4", r"""
+**Exercice 4**
+
+Un réacteur de centrale nucléaire fonctionne à l'uranium enrichi (3% d'uranium 235 fissile et 97% d'uranium 238 non fissile).
+
+**1.** On considère le noyau d'uranium 235
+
+Donner la composition du noyau d'uranium $^{235}_{92}U$.
+
+**2.** Les produits de fission de l'uranium $^{235}_{92}U$ sont radioactifs et se transmutent en d'autres produits, eux-mêmes radioactifs. Parmi ces déchets, on trouve le césium 137, radioactif $β^-$
+
+**2.1.** Écrire l'équation de la désintégration d'un noyau de césium 137, le noyau fils étant formé dans un état excité.
+
+**2.2.** Calculer l'énergie libérée au cours de cette désintégration en joule et en MeV.
+
+**2.3.** Quelle est la nature du rayonnement émis lors de la désexcitation du noyau fils ?
+
+**3.** La demi-vie du césium 137 est T = 30 ans.
+
+**3.1.** Définir la demi-vie d'un noyau radioactif.
+
+**3.2.** À un instant choisi comme origine des dates, on dispose d'un échantillon de césium 137 de masse $m_0$. Donner l'expression littérale de la masse m de césium 137 restant à l'instant de date t en fonction de $m_0$ et de T.
+
+**3.3.** Montrer qu'à la date t = nT, la masse restante vaut : $m = m_0 \times \dfrac{1}{2^n}$.
+
+En déduire la durée approximative au bout de laquelle la masse restante de césium 137 est égale à 0,1% de sa masse initiale.
+
+| Eléments | iode I | xénon Xe | césium Cs | baryum Ba | lanthane La | Uranium U |
+|---|---|---|---|---|---|---|
+| N° atomique Z | 53 | 54 | 55 | 56 | 57 | 92 |
+
+masse m(Cs)= 136,90709u; masse m(U)=236,75378u ; masse m(Ba)= 136,87511u ; m(β⁻) = 0,00055 u 1eV=1,6.$10^{-19}$J ; 1MeV=$10^6$eV ;1u=1,67.$10^{-27}$kg et C=3 .$10^8$m/s.
+""", r"""
+**1.** $^{235}_{92}U$ : 92 protons et $235 - 92 = 143$ neutrons.
+
+**2.1.** $^{137}_{55}Cs \rightarrow\ ^{0}_{-1}e + {}^{137}_{56}Ba^*$
+
+**2.2.** Le défaut de masse de la réaction nucléaire est égal à :
+$$\Delta m = m(\beta^-) + m(Ba) - m(Cs) = 0{,}00055 + 136{,}87511 - 136{,}90709 = -0{,}03143\ \text{u}$$
+Ce défaut de masse correspond à une énergie libérée :
+$$E = |\Delta m|c^2 = 0{,}03143 \times 1{,}67 \times 10^{-27} \times (3 \times 10^8)^2 = 4{,}7 \times 10^{-12}\ \text{J} \approx 29{,}5\ \text{MeV}$$
+
+**2.3.** C'est un rayonnement électromagnétique $\gamma$.
+
+**3.1.** La demi-vie T est la durée au bout de laquelle la moitié des noyaux initiaux $N_0$ s'est désintégrée.
+
+**3.2.** $m = m_0e^{-\lambda t}$ et $T = \dfrac{\ln 2}{\lambda} \Rightarrow \lambda = \dfrac{\ln 2}{T}$, d'où $m = m_0e^{-\frac{\ln 2}{T}t}$.
+
+**3.3.** $t = nT \Rightarrow m = m_0e^{-n\ln 2} = m_0e^{-\ln(2^n)} = \dfrac{m_0}{2^n}$, donc $m = m_0 \times \dfrac{1}{2^n}$.
+
+$\dfrac{0{,}1}{100}m_0 = m_0 \times \dfrac{1}{2^n} \Rightarrow 2^n = 1000 \Rightarrow n\ln 2 = \ln 1000 \Rightarrow n = \dfrac{\ln 1000}{\ln 2} \approx 10$, donc $t \approx 10 \times 30 = 300$ ans.
+""", NUC, "fichier", note="Le fichier écrit m(Xe) dans la formule du défaut de masse (les valeurs sont celles du baryum) et arrondit E à 29,4 MeV ; le calcul donne 29,5 MeV.")
+
+
 CHECKS = {
     "bac-d-2013-sn-pc-ex1": [
         "close(Rational(464, 100)*10**-2*100/200, Rational(232, 100)*10**-2) and close(4*10**-2*100/200, 2*10**-2)",
@@ -269,5 +483,22 @@ CHECKS = {
         "abs(N(400*pi*36*10**-4/4*4*pi*10**-7*1000) - Rational(142, 100)*10**-3) < 10**-5",
         "abs(N(400*pi*36*10**-4/4*4*pi*10**-7*1000/Rational(9, 10)*Rational(375, 100)) - Rational(59, 10)*10**-3) < 10**-4",
         "abs(N(400*pi*36*10**-4/4*4*pi*10**-7*1000/Rational(9, 10)*5) - Rational(79, 10)*10**-3) < 10**-4",
+    ],
+    "bac-d-2013-sc-pc-ex1": [
+        "abs(N(1190*Rational(35, 100)/Rational(365, 10)) - Rational(114, 10)) < 0.02",
+        "close(8*10**-2*10/8, Rational(1, 10)) and close(Rational(1, 10)*70/(Rational(1, 10) + 4*10**-2), 50)",
+        "abs(N(Rational(1, 10)*20/70) - Rational(286, 10000)) < 0.0001 and abs(N(8*10**-2*50/70 - Rational(2, 70)) - Rational(286, 10000)) < 0.0001",
+    ],
+    "bac-d-2013-sc-pc-ex2": [
+        "close((88 - 32)/Rational(14), 4) and close((130 - 32)/Rational(14), 7)",
+    ],
+    "bac-d-2013-sc-pc-ex3": [
+        "abs(N(5*Rational(1, 2)*Rational(98, 10)*1/(2*Rational(15, 10))) - Rational(82, 10)) < 0.05",
+        "abs(N(Rational(1, 2)*Rational(98, 10)*(1 - sqrt(2)/2)) - Rational(14, 10)) < 0.05",
+    ],
+    "bac-d-2013-sc-pc-ex4": [
+        "close(Rational(55, 100000) + Rational(13687511, 100000) - Rational(13690709, 100000), -Rational(3143, 100000))",
+        "abs(N(Rational(3143, 100000)*Rational(167, 100)*10**-27*9*10**16/(Rational(16, 10)*10**-13)) - Rational(295, 10)) < 0.1",
+        "abs(N(log(1000)/log(2)) - 10) < 0.05",
     ],
 }
