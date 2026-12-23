@@ -801,6 +801,53 @@ En déduire la célérité des ondes qui se propagent le long de la corde.
 """, OND, "fichier", note="Le diagramme des temps (3.3) est décrit en mots.")
 
 
+# ═══════════════════════════════ C 2014 — session complémentaire, ex4 ═════════
+# Pas de corrigé pour la session complémentaire 2014 → corrigé BacUp. L'énoncé
+# de l'annale est incomplet : la question 3 annoncée est absente, et m et l ne
+# sont pas donnés.
+
+_add("bac-c-2014-sc-pc-ex4", r"""
+**Exercice 4 (4,5pts)**
+
+On néglige le phénomène d'induction sauf dans la question 3 et les frottements
+
+**1.** Une barre de cuivre MN homogène, de masse m et de longueur l, est posée perpendiculairement sur deux rails AC et A'C' horizontaux. Elle peut glisser sans frottement, le long de deux rails AC et A'C', parallèles, reliés aux bornes d'un générateur G. La barre reste perpendiculaire aux rails AC et A'C' et maintient avec eux un contact électrique en M et N.
+
+La barre est parcourue par un courant électrique d'intensité I = 0,1A. Le circuit est placé dans un champ magnétique uniforme $\vec{B}$, d'intensité 1T, dont la direction est perpendiculaire au plan des rails.
+
+*Figure : fig1, générateur G, rails AC et A'C', barre MN*
+
+**1.1.** Préciser sur un schéma le sens du vecteur champ magnétique $\vec{B}$, pour que la barre glisse sans frottement vers G.
+
+**1.2.** Calculer l'intensité de la force qui s'exerce sur la barre MN.
+
+**2.** On dispose maintenant les rails verticalement comme l'indique la figure2 ci-contre.
+
+La tige est maintenue à une position prise comme référence.
+
+*Figure : fig2, rails verticaux, générateur G en haut, tige MN horizontale*
+
+Quelle est maintenant la direction et le sens de $\vec{B}$ pour que la tige MN s'élève lorsqu'elle est libérée à elle-même sachant qu'elle restera en contact avec les rails au cours de son déplacement. Déterminer la valeur minimale de l'intensité I au-delà de la quelle la barre monte.
+
+""", r"""
+**1.1.** La barre glisse vers G si la force de Laplace $\vec{F} = I\overrightarrow{MN} \wedge \vec{B}$ est dirigée, parallèlement aux rails, vers G.
+
+Avec le sens du courant imposé par le générateur, on applique la règle de la main droite (ou le trièdre direct $I\overrightarrow{MN}$, $\vec{B}$, $\vec{F}$) :
+- si le courant circule de M vers N dans la barre, $\vec{B}$ doit être vertical ascendant ;
+- si le courant circule de N vers M, $\vec{B}$ doit être vertical descendant.
+
+**1.2.** La barre est perpendiculaire à $\vec{B}$ : $F = IlB\sin 90° = IlB = 0{,}1 \times l \times 1 = 0{,}1\,l$ (F en N, l en m).
+
+La longueur l n'est pas donnée dans l'énoncé de l'annale : on ne peut pas aller plus loin dans le calcul numérique.
+
+**2.** Pour que la tige s'élève, la force de Laplace doit être verticale et dirigée vers le haut. Elle est perpendiculaire à $\vec{B}$ et à la tige : $\vec{B}$ est donc horizontal, perpendiculaire au plan des rails, et son sens est donné par la règle de la main droite à partir du sens du courant dans MN (en inversant le courant, on inverse le sens de $\vec{B}$ nécessaire).
+
+La tige, de poids $\vec{P}$, est soumise à $\vec{P}$ et à $\vec{F}$ (les frottements sont négligés). Elle monte si $F > P$ :
+$$IlB > mg \Rightarrow I > \frac{mg}{lB} \quad ; \quad I_{min} = \frac{mg}{lB}$$
+La masse m et la longueur l ne sont pas données dans l'énoncé de l'annale : $I_{min}$ reste sous forme littérale.
+""", LAP, "bacup", note="Corrigé BacUp : pas de corrigé pour cette session. L'énoncé de l'annale s'arrête à la question 2 (la question 3 annoncée est absente) et ne donne ni m ni l ; le sens du courant sur la figure 1 est illisible, d'où les deux cas en 1.1.")
+
+
 CHECKS = {
     "bac-d-2014-sn-pc-ex1": [
         "abs(N(1400/Rational(3111, 100)) - 45) < 0.01 and close(14*2 + 17, 45)",
@@ -858,5 +905,8 @@ CHECKS = {
     ],
     "bac-c-2014-sn-pc-ex5": [
         "close(Rational(1, 10)*100, 10) and close(Rational(125, 1000)/10, Rational(125, 10)*10**-3) and close(2*pi*Rational(125, 1000)/Rational(1, 10), 5*pi/2) and close(Rational(125, 10)*10**-3*100, Rational(125, 100))",
+    ],
+    "bac-c-2014-sc-pc-ex4": [
+        "close(Rational(1, 10)*1, Rational(1, 10))",
     ],
 }

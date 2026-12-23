@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2013 --apply
 """
 
-from pc_chapitres import AB, CH, CIN, IND, LAP, NUC, OND, ORG, OSC  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, NUC, OND, ORG, OSC, RLC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -465,6 +465,231 @@ $\dfrac{0{,}1}{100}m_0 = m_0 \times \dfrac{1}{2^n} \Rightarrow 2^n = 1000 \Right
 """, NUC, "fichier", note="Le fichier écrit m(Xe) dans la formule du défaut de masse (les valeurs sont celles du baryum) et arrondit E à 29,4 MeV ; le calcul donne 29,5 MeV.")
 
 
+# ═══════════════════════════════ C 2013 — session normale ═════════════════════
+# Fichier PC_C_2013_sn_corrige.pdf : corrigé manuscrit « BAC C S.N 2013 »,
+# avec barème, sans restriction d'usage → corrigés transcrits ; une erreur du
+# fichier corrigée et notée (ex2).
+
+_add("bac-c-2013-sn-pc-ex2", r"""
+**Exercice 2 (3,5pt)**
+
+Dans un bécher A on verse un volume $V_1$=5mL d'une solution $S_1$ d'un acide $A_1H$ de concentration molaire $C_1=4.10^{-2}$mol/L et de $pH_1$=3,1.
+
+Dans un Becher B on verse un volume $V_2$=5mL d'une solution $S_2$ d'un acide $A_2H$ de concentration molaire $C_2=3,16.10^{-2}$mol/L et de $pH_2$=1,5.
+
+On ajoute dans chaque Becher un volume de 45mL d'eau pure et on mesure le pH des nouvelles solutions $S'_1$ et $S'_2$ obtenues. On trouve $pH'_1$=3,6 et $pH'_2$=2,5.
+
+**1.** L'un des deux acides est fort préciser lequel.
+
+**2.** Faire le bilan qualitatif et quantitatif des espèces chimiques présentes dans la solution d'acide faible avant la dilution. En déduire le pKa du couple acide-base $AH/A^-$ présent dans cette solution.
+
+**3.1.** Définir le coefficient d'ionisation α d'un acide.
+
+**3.2.** Calculer α pour chacune des solutions $S_1$ et $S_1'$. En déduire l'influence de la dilution sur l'ionisation de cet acide.
+
+**4.** Etablir la relation $Ka = \dfrac{Cα^2}{1-α}$ pour un acide faible.
+
+""", r"""
+**1.** $A_2H$ est un acide fort, car pour une dilution 10 fois le pH a augmenté d'une unité ($\Delta pH_2 = 2{,}5 - 1{,}5 = 1$, alors que $\Delta pH_1 = 0{,}5$).
+
+**2.** La solution d'acide faible est $S_1$. Les espèces présentes : $H_2O$, $H_3O^+$, $OH^-$, $A_1H$, $A_1^-$.
+- $[H_3O^+] = 10^{-3{,}1} \approx 7{,}94 \times 10^{-4}\ \text{mol/L}$ ;
+- $[OH^-] = 10^{3{,}1 - 14} \approx 1{,}26 \times 10^{-11}\ \text{mol/L}$ ;
+- électroneutralité ($[OH^-]$ négligeable) : $[A_1^-] = [H_3O^+] \approx 7{,}9 \times 10^{-4}\ \text{mol/L}$ ;
+- conservation de la matière : $[A_1H] = C_1 - [A_1^-] = 4 \times 10^{-2} - 7{,}9 \times 10^{-4} \approx 3{,}92 \times 10^{-2}\ \text{mol/L}$.
+
+$pK_A = -\log K_A = -\log\dfrac{[H_3O^+][A_1^-]}{[A_1H]} \approx 4{,}8$.
+
+**3.1.** Le coefficient d'ionisation α est la proportion d'acide dissocié : $\alpha = \dfrac{[A^-]}{C_a}$.
+
+**3.2.** $\alpha_1 = \dfrac{[A_1^-]}{C_1} = \dfrac{7{,}94 \times 10^{-4}}{4 \times 10^{-2}} \approx 2\ \%$ ; après dilution, $C'_1 = 4 \times 10^{-3}\ \text{mol/L}$ et $[A_1^-]' = 10^{-3{,}6}$, d'où $\alpha'_1 = \dfrac{[A_1^-]'}{C'_1} \approx 6{,}3\ \%$.
+
+$\alpha'_1 > \alpha_1$ : la dilution favorise l'ionisation de l'acide.
+
+**4.** $K_A = \dfrac{[H_3O^+][A^-]}{[AH]}$ avec $[A^-] = [H_3O^+] = \alpha C_a$ et $[AH] = C_a(1 - \alpha)$, d'où
+$$K_A = \frac{\alpha^2C_a}{1 - \alpha}$$
+""", AB, "fichier", note="Le fichier calcule [A1H] avec la concentration C2 = 3,16.10^-2 mol/L de l'acide fort ; l'acide faible est A1H, de concentration C1 = 4.10^-2 mol/L, d'où [A1H] ≈ 3,92.10^-2 mol/L (le pKa reste 4,8). Le fichier écrit « A1H est un acide fort » en surcharge ; c'est A2H, comme le montre le pH.")
+
+_add("bac-c-2013-sn-pc-ex3", r"""
+**Exercice 3 (5pt)**
+
+Le poids de la particule est négligeable.
+
+**1.** Une particule de masse m et de charge q traverse une région DQRS où règne un champ magnétique uniforme $\vec{B}$ voir fig 1. La particule décrit deux arcs de cercle de rayon $R_1$ et $R_2$ respectivement dans les parties ① et ② de la région telle que $R_2=3R_1$. Elle ralentit en franchissant la surface AC séparant les deux parties.
+
+*Figure : fig1, région rectangulaire DQRS séparée par AC en parties ① et ②, trajectoire de la particule*
+
+**1.1.** Etablir l'expression de $R_1$ et de $R_2$ en fonction de q, m, B et des vitesses respectives $V_1$ et $V_2$ de la particule.
+
+Dans quel sens se déplace la particule (de ① vers ② ou bien de ② vers ①) ?
+
+**1.2.** Quel est le signe de la charge de la particule ? Justifier la réponse.
+
+**1.3.** Calculer la charge massique $\dfrac{\lvert q \rvert}{m}$ et identifier la particule.
+
+On donne: B=0,5T Vitesse d'entrée $V=6.10^7$m/s, $R_1$=41,6cm, $e=1,6.10^{-19}$C, $m_e= 9,1.10^{-31}$kg , $m_p=1,67.10^{-27}$kg, $m_{He^{2+}}=6,68.10^{-27}$kg.
+
+**2.** Après la sortie du champ $\vec{B}$ la particule pénètre en O avec une vitesse $\vec{V_0}$ à un instant pris comme origine des instants t=0 dans une région R comprise entre deux plans parallèles P et P' distant de d, il existe un champ électrique $\vec{E}$ crée par des électrodes constituée de fins grillages métalliques disposées suivant P et P'. $\vec{E}$ est nul à l'extérieur de R voir fig 2 et $\vec{V_0}$ fait α avec Ox.
+
+*Figure : fig2, plans P et P' distants de d, champ $\vec{E}$, vitesse $\vec{V_0}$ faisant l'angle α avec Ox*
+
+**2.1.** Représenter la force électrique qui s'exerce sur la particule en O.
+
+**2.2.** Etablir l'expression de l'équation de la trajectoire de la particule dans le repère $(O,\vec{i},\vec{j})$. Quelle est sa nature ?
+
+**2.3.** En utilisant le théorème de l'énergie cinétique, exprimer la composante $V_x$ de la vitesse en fonction de x.
+
+**2.4.** Calculer la valeur $V_F$ de la vitesse de la particule ainsi que l'angle β qu'elle fait avec l'horizontale au moment où elle arrive dans le plan P' au point F.
+
+**2.5.** Exprimer le rapport $\dfrac{\sin α}{\sin β}$ en fonction de q, E, d, m, et $V_0$.
+
+Données : $V_0 = 2.10^6$m/s, $E =5.10^4$V/m, $d = 10^{-1}$ m, α = 10°
+
+""", r"""
+**1.1.** Dans le champ magnétique, la force de Lorentz est normale à la vitesse : le mouvement est circulaire uniforme, de rayon
+$$R_1 = \frac{mV_1}{|q|B} \quad ; \quad R_2 = \frac{mV_2}{|q|B}$$
+$R_2 > R_1 \Rightarrow V_2 > V_1$. La particule ralentit, donc elle se déplace de ② vers ①.
+
+**1.2.** La particule est de charge $q > 0$ : sur la figure, la force $\vec{F}$ est centripète, ce qui, avec le sens de $\vec{B}$ et de la vitesse, donne $q > 0$.
+
+**1.3.** Charge massique : $\dfrac{q}{m} = \dfrac{V_2}{R_2B} = \dfrac{6 \times 10^7}{3 \times 41{,}6 \times 10^{-2} \times 0{,}5} \approx 9{,}6 \times 10^7\ \text{C/kg}$.
+
+Identification de la particule : $\dfrac{q_p}{m_p} = \dfrac{1{,}6 \times 10^{-19}}{1{,}67 \times 10^{-27}} \approx 9{,}58 \times 10^7\ \text{C/kg}$ ; $\dfrac{q_{He}}{m_{He}} = \dfrac{3{,}2 \times 10^{-19}}{6{,}68 \times 10^{-27}} \approx 4{,}8 \times 10^7\ \text{C/kg}$. La particule étudiée est le proton.
+
+**2.1.** La force électrique $\vec{F}_e = q\vec{E}$ a le sens de $\vec{E}$ (q > 0) : en O, elle est parallèle à Ox et dirigée dans le sens négatif (vers P).
+
+**2.2.** $\sum \vec{F}_{app} = m\vec{a}$ ; projection sur les axes :
+- Ox : $-F_e = ma_x \Rightarrow a_x = -\dfrac{qE}{m}$, mouvement rectiligne uniformément varié : $x = -\dfrac{qE}{2m}t^2 + (V_0\cos\alpha)t$ (1) ;
+- Oy : $0 = ma_y$, mouvement rectiligne uniforme : $y = (V_0\sin\alpha)t$ (2).
+
+(2) dans (1) : $x = -\dfrac{qE}{2mV_0^2\sin^2\alpha}y^2 + \dfrac{y}{\tan\alpha}$. C'est une parabole d'axe Ox.
+
+**2.3.** Le T.E.C. : $\dfrac{1}{2}mV^2 - \dfrac{1}{2}mV_0^2 = -qEx$ (le travail de la force électrique est $W(\vec{F}_e) = qU = -qEx$), avec $V^2 = V_x^2 + V_y^2$ et $V_y = V_0\sin\alpha$ :
+$$V_x^2 - V_0^2 + V_0^2\sin^2\alpha = -\frac{2qE}{m}x \Rightarrow V_x^2 = V_0^2\cos^2\alpha - \frac{2qE}{m}x \Rightarrow V_x = \sqrt{V_0^2\cos^2\alpha - \frac{2qE}{m}x}$$
+
+**2.4.** T.E.C. en F, $x = d$ : $V_F^2 = V_x^2 + V_y^2 = V_0^2 - \dfrac{2qEd}{m}$, d'où
+$$V_F = \sqrt{V_0^2 - \frac{2qEd}{m}} \approx 1{,}7 \times 10^6\ \text{m/s}$$
+$\sin\beta = \dfrac{V_{Fy}}{V_F} = \dfrac{2 \times 10^6 \times \sin 10°}{1{,}74 \times 10^6} \approx 0{,}2 \Rightarrow \beta \approx 11{,}5°$.
+
+**2.5.** $V_0\sin\alpha = V_F\sin\beta$ (la composante $V_y$ se conserve), donc
+$$\frac{\sin\alpha}{\sin\beta} = \frac{V_F}{V_0} = \sqrt{1 - \frac{2qEd}{mV_0^2}}$$
+""", MCU, "fichier", chapitres=[LAP], note="Le fichier arrondit β à 12° ; le calcul donne 11,5°. Il donne q/m = 4,6.10^7 C/kg pour l'ion hélium ; le calcul donne 4,8.10^7 C/kg. La représentation de la force (2.1) est décrite en mots.")
+
+_add("bac-c-2013-sn-pc-ex4", r"""
+**Exercice 4 (5pt)**
+
+On dispose d'un générateur GBF délivrant une tension sinusoïdale de fréquence f et de valeur efficace U constante, d'un ampèremètre, d'un wattmètre et des 3 dipôles suivants :
+
+• $D_1$ est un conducteur ohmique de résistance R=56 Ω.
+
+• $D_2$ est un condensateur de capacité C=10 µF.
+
+• $D_3$ est une bobine d'inductance L et de résistance r=12 Ω.
+
+**1.** On branche chacun des dipôles aux bornes du générateur. Pour une fréquence f=100Hz et une tension efficace U=4V; on relève pour chaque dipôle les indications de l'ampèremètre et du wattmètre
+
+Les indications sont consignées dans le tableau suivant :
+
+| Dipôles | L'indication de l'ampèremètre | L'indication du wattmètre |
+|---|---|---|
+| $D_1$ | $I_1$=72mA | $P_1$=0,29W |
+| $D_2$ | $I_2$=25mA | $P_2$=0 |
+| $D_3$ | $I_3$=62,5mA | $P_3$=0,047W |
+
+**1.1.** Donner l'expression de la puissance moyenne consommée dans un dipôle soumis à une tension alternative sinusoïdale de valeur efficace U et traversé par un courant d'intensité efficace I.
+
+**1.2.** Qu'appelle-t-on facteur de puissance ?
+
+**1.3.** Calculer la valeur numérique du facteur de puissance pour chacun des 3 dipôles.
+
+**1.4.** Vérifier que pour les dipôles $D_1$ et $D_2$ les indications de l'ampèremètre et du wattmètre sont en accord avec les caractéristiques de ces dipôles.
+
+**1.5.** Déterminer l'impédance $Z_3$ de la bobine. En déduire la valeur de l'inductance L.
+
+**2.** On branche en série les trois dipôles précédents aux bornes du générateur. Les indications de l'ampèremètre et du wattmètre deviennent alors I=34mA et P=0,079W.
+
+**2.1.** Calculer l'impédance Z du dipôle RLC ainsi constitué.
+
+**2.2.** Déterminer la valeur du facteur de puissance.
+
+**3.** On augmente progressivement la fréquence f de la tension délivrée par le GBF alimentant le circuit RLC de la question 2, la valeur efficace U de la tension restant constante et égale à 4V.
+
+On constate que les indications de l'ampèremètre et du wattmètre augmentent simultanément, passent par un maximum pour une fréquence $f_0$=159Hz puis décroissent.
+
+**3.1.** Comment peut-on caractériser le circuit pour la fréquence $f_0$ ?
+
+**3.2.** Calculer la valeur de l'inductance L de la bobine et la comparer à la valeur trouvée précédemment.
+
+**3.3.** Quelles sont les valeurs maximales indiquées par l'ampèremètre et par le wattmètre ?
+
+""", r"""
+**1.1.** Expression de la puissance moyenne : $P = UI\cos\varphi$.
+
+**1.2.** Le facteur de puissance est $\cos\varphi$, où φ est le déphasage entre la tension et l'intensité.
+
+**1.3.** $\cos\varphi = \dfrac{P}{UI}$ :
+- $D_1$ : $\cos\varphi = \dfrac{0{,}29}{4 \times 72 \times 10^{-3}} \approx 1$ ;
+- $D_2$ : $\cos\varphi = \dfrac{0}{4 \times 25 \times 10^{-3}} = 0$ ;
+- $D_3$ : $\cos\varphi = \dfrac{0{,}047}{4 \times 62{,}5 \times 10^{-3}} = 0{,}188$.
+
+**1.4.** $D_1$ : $P = RI^2 = 56 \times (72 \times 10^{-3})^2 \approx 0{,}29\ \text{W}$, en accord avec le wattmètre. $D_2$ : $P = 0$, car il n'y a pas de dissipation d'énergie dans un condensateur ; et $I = UC\omega = 4 \times 10^{-5} \times 2\pi \times 100 \approx 25\ \text{mA}$, en accord avec l'ampèremètre.
+
+**1.5.** $U = Z_3I \Rightarrow Z_3 = \dfrac{U}{I}$ ; Application numérique : $Z_3 = \dfrac{4}{62{,}5 \times 10^{-3}} = 64\ \Omega$.
+
+$Z_3^2 = r^2 + L^2 4\pi^2f^2 \Rightarrow L = \sqrt{\dfrac{Z_3^2 - r^2}{4\pi^2f^2}} \approx 0{,}1\ \text{H}$.
+
+**2.1.** $U = ZI \Rightarrow Z = \dfrac{U}{I} = \dfrac{4}{34 \times 10^{-3}} \approx 118\ \Omega$.
+
+**2.2.** $\cos\varphi = \dfrac{R + r}{Z} = \dfrac{68}{118} \approx 0{,}58$.
+
+**3.1.** Phénomène de résonance d'intensité.
+
+**3.2.** $L2\pi f_0 = \dfrac{1}{C2\pi f_0} \Rightarrow L = \dfrac{1}{C4\pi^2f_0^2} \approx 0{,}1\ \text{H}$ : les résultats sont les mêmes.
+
+**3.3.** À la résonance, $Z = R + r$ : $U = ZI_0 \Rightarrow I_0 = \dfrac{U}{Z} = \dfrac{4}{68} \approx 0{,}059\ \text{A}$ ; $P = (R + r)I_0^2 = 68 \times (0{,}059)^2 \approx 0{,}24\ \text{W}$.
+""", RLC, "fichier")
+
+_add("bac-c-2013-sn-pc-ex5", r"""
+**Exercice 5 (3pt)**
+
+Une lame vibrante est animée d'un mouvement sinusoïdal de fréquence N=100Hz. Elle est munie d'une pointe qui détermine en un point S de la surface d'une nappe d'eau des vibrations transversales d'amplitude a=1mm. La célérité des ondes C=20m/s. On suppose qu'il n'ya ni réflexion ni amortissement de l'onde.
+
+On considère l'origine des temps l'instant du passage de S par la position d'élongation $\dfrac{\sqrt{2}}{2}$ mm, dans le sens positif.
+
+**1.** Calculer la longueur d'onde λ.
+
+**2.** Trouver l'équation du mouvement de S.
+
+**3.** Trouver l'équation du mouvement d'un point M de la surface de l'eau situé à la distance x de S.
+
+**4.** On considère deux points $M_1$ et $M_2$ situés respectivement à 10cm et 20cm de S.
+
+Quel est l'état vibratoire de $M_1$ et $M_2$ par rapport à S.
+
+**5.** On éclaire la surface de l'eau par un stroboscope dont la fréquence Ne varie de 20Hz à 50Hz.
+
+Pour quelles valeurs de Ne la surface de l'eau parait-elle immobile?
+
+""", r"""
+**1.** $\lambda = C \times \dfrac{1}{N} = 0{,}2\ \text{m}$.
+
+**2.** $y_S(t) = a\cos(\omega t + \varphi)$ avec $a = 10^{-3}\ \text{m}$ et $\omega = 2\pi N = 200\pi\ \text{rad/s}$. À $t = 0$ : $y_S = \dfrac{\sqrt{2}}{2} \times 10^{-3}\ \text{m}$ et $V > 0$.
+
+$\cos\varphi = \dfrac{\sqrt{2}}{2} \Rightarrow \varphi = \dfrac{\pi}{4}$ ou $\varphi = -\dfrac{\pi}{4}$ ; $V = -a\omega\sin\varphi > 0 \Rightarrow \varphi = -\dfrac{\pi}{4}$, d'où
+$$y_S(t) = 10^{-3}\cos\left(200\pi t - \frac{\pi}{4}\right) \quad (t \text{ en s, } y \text{ en m})$$
+
+**3.** $y_M = 10^{-3}\cos\left(200\pi t - \dfrac{\pi}{4} - \dfrac{2\pi x}{\lambda}\right)$, pour $t \geq \dfrac{x}{C}$.
+
+**4.** $d_{SM_1} = 10\ \text{cm} = \dfrac{\lambda}{2}$ : $M_1$ vibre en opposition de phase avec S. $d_{SM_2} = 20\ \text{cm} = \lambda$ : $M_2$ vibre en phase avec S.
+
+**5.** Immobilité apparente : $N_e = \dfrac{N}{k}$ ; $20 \leq N_e \leq 50 \Rightarrow 20 \leq \dfrac{N}{k} \leq 50 \Rightarrow 0{,}2 \leq \dfrac{1}{k} \leq 0{,}5 \Rightarrow 2 \leq k \leq 5$, soit $k \in \{2 ; 3 ; 4 ; 5\}$.
+
+| k | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| $N_e$ (Hz) | 50 | 33,3 | 25 | 20 |
+""", OND, "fichier")
+
+
 CHECKS = {
     "bac-d-2013-sn-pc-ex1": [
         "close(Rational(464, 100)*10**-2*100/200, Rational(232, 100)*10**-2) and close(4*10**-2*100/200, 2*10**-2)",
@@ -500,5 +725,21 @@ CHECKS = {
         "close(Rational(55, 100000) + Rational(13687511, 100000) - Rational(13690709, 100000), -Rational(3143, 100000))",
         "abs(N(Rational(3143, 100000)*Rational(167, 100)*10**-27*9*10**16/(Rational(16, 10)*10**-13)) - Rational(295, 10)) < 0.1",
         "abs(N(log(1000)/log(2)) - 10) < 0.05",
+    ],
+    "bac-c-2013-sn-pc-ex2": [
+        "abs(N(10**Rational(-31, 10)) - Rational(794, 100)*10**-4) < 10**-6 and abs(N(4*10**-2 - 10**Rational(-31, 10)) - Rational(392, 100)*10**-2) < 10**-4 and abs(N(-log(10**Rational(-62, 10)/(4*10**-2 - 10**Rational(-31, 10)), 10)) - Rational(48, 10)) < 0.01",
+        "abs(N(10**Rational(-31, 10)/(4*10**-2)) - Rational(2, 100)) < 0.0005 and abs(N(10**Rational(-36, 10)/(4*10**-3)) - Rational(63, 1000)) < 0.0005 and abs(N(-log(Rational(316, 100)*10**-2, 10)) - Rational(15, 10)) < 0.005",
+    ],
+    "bac-c-2013-sn-pc-ex3": [
+        "abs(N(6*10**7/(3*Rational(416, 1000)*Rational(1, 2))) - Rational(96, 10)*10**7) < 3*10**5 and abs(N(Rational(16, 10)*10**-19/(Rational(167, 100)*10**-27)) - Rational(958, 100)*10**7) < 10**5 and abs(N(Rational(32, 10)*10**-19/(Rational(668, 100)*10**-27)) - Rational(48, 10)*10**7) < 3*10**5",
+        "abs(N(sqrt(4*10**12 - 2*Rational(96, 10)*10**7*5*10**4*Rational(1, 10))) - Rational(174, 100)*10**6) < 10**4 and abs(N(asin(2*10**6*sin(pi/18)/(Rational(174, 100)*10**6))*180/pi) - Rational(115, 10)) < 0.05",
+    ],
+    "bac-c-2013-sn-pc-ex4": [
+        "abs(N(Rational(29, 100)/(4*72*10**-3)) - 1) < 0.01 and close(Rational(47, 1000)/(4*Rational(625, 10)*10**-3), Rational(188, 1000)) and abs(N(56*(72*10**-3)**2) - Rational(29, 100)) < 0.005 and abs(N(4*10**-5*2*pi*100) - 25*10**-3) < 5*10**-4",
+        "close(4/(Rational(625, 10)*10**-3), 64) and abs(N(sqrt(64**2 - 12**2)/(2*pi*100)) - Rational(1, 10)) < 0.001 and abs(N(4/(34*10**-3)) - 118) < 0.5 and abs(N(Rational(68, 118)) - Rational(58, 100)) < 0.005",
+        "abs(N(1/(10**-5*4*pi**2*159**2)) - Rational(1, 10)) < 0.001 and abs(N(Rational(4, 68)) - Rational(59, 1000)) < 0.0005 and abs(N(68*Rational(4, 68)**2) - Rational(24, 100)) < 0.005",
+    ],
+    "bac-c-2013-sn-pc-ex5": [
+        "close(20/100, Rational(2, 10)) and close(100/2, 50) and abs(N(Rational(100, 3)) - Rational(333, 10)) < 0.05 and close(Rational(100, 4), 25) and close(Rational(100, 5), 20)",
     ],
 }
