@@ -1,4 +1,24 @@
 {
+ "PC_C_2019_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2019_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2019_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.96,
+  "mots_retrouves_ocr": 0.995,
+  "mots_exacts_ocr": 0.983,
+  "mots_compares": 644,
+  "ecarts_relus": [
+   "police étroite : 0 lu D et 1 lu I par l'OCR",
+   "nombres du tableau des durées et des données relus un à un sur les captures ×2,5",
+   "tableau relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "légende de la figure 3 (sensibilités) recopiée, imprimée sous l'oscillogramme"
+  ],
+  "relecteur": null
+ },
  "PC_C_2019_sn": {
   "date": "2026-12-22",
   "pdf": "PC_C_2019_sn_sujet.pdf",
@@ -102,6 +122,28 @@
    "en-tête : série coupée au bord du scan (Mathématiques/T.M[?])",
    "exercice 3 question 4 : mot « variat[?]s » masqué par une tache",
    "exposant -2 des concentrations du tableau de l'exercice 1 peu net"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2018_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2018_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2018_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.976,
+  "mots_retrouves_ocr": 1.0,
+  "mots_exacts_ocr": 0.998,
+  "mots_compares": 467,
+  "ecarts_relus": [
+   "nombres absents de l'OCR (8,8 g",
+   "indice 8 de C4H8O2) relus sur la capture"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "« d'ur _ lame » et « fréquer.ce » du scan lus « d'une lame » et « fréquence » (lettres effacées)",
+   "puces de la question 2 de l'exercice 2 mises sur une ligne séparées par «",
+   "»"
   ],
   "relecteur": null
  },
