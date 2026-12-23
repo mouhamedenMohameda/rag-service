@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2009 --apply
 """
 
-from pc_chapitres import AB, CIN, LAP, OND, ORG, OSC  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, OND, OPT, ORG, OSC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -241,6 +241,185 @@ Par projection sur la verticale descendante : $P - T + F = 0 \Rightarrow T = F +
 """, LAP, "fichier", note="Les schémas des forces, dessinés dans le fichier, sont décrits en mots.")
 
 
+# ═══════════════════════════════ D 2009 — session complémentaire ═══════════════
+# Fichier PC_D_2009_sc_corrige.pdf : « Solution » des Annales 2005-2014 de l'IPN,
+# sans mention de restriction → corrigés transcrits.
+
+_add("bac-d-2009-sc-pc-ex1", r"""
+**Exercice 1**
+
+**1.** On fait réagir l'acide éthanoïque A avec un alcool B, on obtient un composé C et de l'eau. Quel est le nom de cette réaction ? Quelles sont ses caractéristiques ?
+
+**2.** Le composé C obtenu a pour formule $C_6H_{12}O_2$. Déterminer les formules semi-développées possibles des isomères du composé C qui ont la même fonction.
+
+Préciser le nom du composé correspondant à chaque formule.
+
+**3.** Le composé B donne par oxydation ménagée un corps D qui donne un précipité jaune avec la 2-4 D.N.P.H et qui ne réagit pas avec la liqueur de Fehling.
+
+**3.1.** Donner la formule semi-développée, le nom et la classe de l'alcool B.
+
+**3.2.** Cette molécule d'alcool B possède un carbone asymétrique. Indiquer lequel et représenter les formules spatiales des deux énantiomères.
+
+**3.3.** Donner un isomère de position et un isomère de fonction de B en précisant le nom de chacun.
+
+**4.** En déduire la formule semi-développée et le nom de C.
+""", r"""
+**1.** L'action d'un alcool sur un acide carboxylique est une estérification ; elle est lente, limitée et athermique.
+
+**2.** Le corps obtenu C est un ester de formule $C_6H_{12}O_2$. C provient de l'acide éthanoïque ; les esters de l'acide éthanoïque de cette formule sont :
+- $CH_3-COO-CH_2-CH_2-CH_2-CH_3$ : éthanoate de butyle ;
+- $CH_3-COO-CH_2-CH(CH_3)-CH_3$ : éthanoate de 2-méthylpropyle ;
+- $CH_3-COO-CH(CH_3)-CH_2-CH_3$ : éthanoate de 1-méthylpropyle ;
+- $CH_3-COO-C(CH_3)_3$ : éthanoate de 1,1-diméthyléthyle.
+
+**3.** $B + [O] \rightarrow D$
+
+**3.1.** D réagit avec la DNPH et ne réagit pas avec la liqueur de Fehling : c'est une cétone, obtenue à partir d'un alcool B secondaire, qui apporte 4 atomes de carbone à l'ester (l'acide en apporte 2). Donc l'alcool B a pour formule semi-développée $CH_3-CH_2-CH(OH)-CH_3$ : butan-2-ol, alcool secondaire.
+
+**3.2.** Le carbone asymétrique est celui qui possède quatre liaisons avec quatre groupements différents ; il s'agit ici du carbone fonctionnel : $CH_3-CH_2-C^*H(OH)-CH_3$. Ses deux énantiomères sont les deux dispositions de $H$, $OH$, $CH_3$ et $C_2H_5$ autour de ce carbone, images l'une de l'autre dans un miroir et non superposables.
+
+**3.3.**
+- Isomère de position : $CH_3-CH_2-CH_2-CH_2OH$, butan-1-ol.
+- Isomère de fonction : $CH_3-CH_2-CH_2-O-CH_3$, 1-méthoxypropane (un éther-oxyde).
+
+**4.** Le composé C étant l'ester donné par l'acide éthanoïque et le butan-2-ol, sa formule semi-développée est $CH_3-COO-CH(CH_3)-CH_2-CH_3$ : éthanoate de 1-méthylpropyle.
+""", ORG, "fichier", note="Formule corrigée en 2 : le fichier écrit CH3-COOC(CH3)2-CH2-CH3, qui a 7 atomes de carbone ; le quatrième ester est l'éthanoate de 1,1-diméthyléthyle CH3-COO-C(CH3)3. Les énantiomères sont décrits en mots.")
+
+_add("bac-d-2009-sc-pc-ex2", r"""
+**Exercice 2**
+
+Une quantité d'un acide carboxylique R-COOH a été obtenue par l'oxydation ménagée de 9g d'un alcool primaire A. On suppose que tout l'alcool a été oxydé en acide. Cette quantité d'acide, dissoute dans l'eau, est dosée par une solution de soude. Pour obtenir l'équivalence, il a fallu verser un volume de la solution basique contenant 0,15mol de soude.
+
+**1.** Déterminer la masse molaire de l'alcool A. Donner sa formule semi-développée et son nom.
+
+**2.** En déduire la formule semi-développée de l'acide R-COOH et donner son nom.
+
+**3.1.** Donner les formules semi-développées des deux isomères non acides qui ont la même formule brute que l'acide précédent.
+
+**3.2.** Ecrire les équations bilans de la réaction de l'eau avec ces deux isomères. Préciser les noms et les fonctions des produits obtenus.
+
+On donne: M(O)=16g /mol ; M(C)= 12g/mol ; M(H)=1g/mol
+""", r"""
+**1.** À l'équivalence acido-basique : $n_{Ac} = n_b$. D'après le texte, tout l'alcool est oxydé en acide : $n_{Ac} = n_{al}$, donc
+$$n_{al} = n_b \Leftrightarrow \frac{m_{al}}{M_{al}} = n_b \Rightarrow M_{al} = \frac{m_{al}}{n_b} = \frac{9}{0{,}15} = 60\ \text{g/mol}$$
+La formule de l'alcool est $C_nH_{2n+2}O$ : $M_{al} = 12n + 2n + 18 = 60 \Rightarrow n = \dfrac{60 - 18}{14} = 3$, d'où la formule brute $C_3H_7OH$.
+
+L'alcool étant primaire, sa formule semi-développée est $CH_3-CH_2-CH_2OH$ : le propan-1-ol.
+
+**2.** Le nombre de carbones étant conservé par l'oxydation ménagée, la formule semi-développée de l'acide donné par le propan-1-ol est $CH_3-CH_2-COOH$ : acide propanoïque.
+
+**3.1.** Les esters qui ont la même formule brute $C_3H_6O_2$ que l'acide précédent :
+- $CH_3-COO-CH_3$ : éthanoate de méthyle ;
+- $HCOO-CH_2-CH_3$ : méthanoate d'éthyle.
+
+**3.2.** Les équations des réactions (hydrolyse) :
+$$CH_3-COO-CH_3 + H_2O \rightleftharpoons CH_3-COOH + CH_3OH$$
+$$HCOO-CH_2-CH_3 + H_2O \rightleftharpoons HCOOH + CH_3-CH_2OH$$
+Les noms et fonctions des produits : $CH_3-COOH$, acide éthanoïque (acide carboxylique) ; $CH_3OH$, méthanol (alcool) ; $HCOOH$, acide méthanoïque (acide carboxylique) ; $CH_3-CH_2OH$, éthanol (alcool).
+""", ORG, "fichier", chapitres=[AB])
+
+_add("bac-d-2009-sc-pc-ex3", r"""
+**Exercice 3**
+
+Un solénoïde de résistance R=3Ω comprend N=5000 spires jointives réparties sur une longueur ℓ= 60 cm.
+
+**1.** Dans un premier temps les extrémités du solénoïde sont branchées aux bornes d'un générateur G de f.e.m E= 12V et de résistance interne r = 1Ω.
+
+**1.1.** Préciser les caractéristiques du vecteur champ magnétique $\vec{B}$ à l'intérieur du solénoïde.
+
+Faire un schéma du solénoïde où on indiquera clairement le sens du courant et où on représentera le vecteur champ magnétique $\vec{B}$ .
+
+On donne : perméabilité du vide $μ_0 = 4π.10^{-7}$S.I
+
+**1.2.** On introduit à l'intérieur du solénoïde une bobine plate comportant N' = 100 spires. La surface de chaque spire est $S = 5cm^2$. L'axe du solénoïde est confondu avec celui de la bobine. Calculer le flux d'induction magnétique à travers la bobine.
+
+Faire un schéma où on indiquera clairement le sens de $\vec{B}$ et l'orientation choisie sur la bobine intérieure.
+
+**2.** On remplace le générateur G par un autre générateur G' qui débite dans le solénoïde un courant périodique (Figure ci-contre).On relie ensuite les extrémités de la bobine intérieure à un oscillographe.
+
+*Figure : i(A) en fonction de t(s), signal triangulaire : de 0 à 5 A entre 0 et 0,5 s, retour à 0 à 1,5 s, 5 A à 2 s, 0 à 3 s*
+
+**2.1.** Expliquer pourquoi la bobine est le siège d'un phénomène d'induction.
+
+**2.2.** Trouver l'expression du flux magnétique à travers la bobine dans une période. En déduire la f.e.m d'induction e dans cette période.
+
+On fera un schéma clair où seront représentés l'orientation choisie sur la bobine intérieure et ses connexions à l'oscillographe.
+
+**2.3.** Représenter la courbe e =f(t).
+""", r"""
+**1.1.** Caractéristiques du champ $\vec{B}$ à l'intérieur du solénoïde (champ uniforme) :
+- direction : l'axe du solénoïde ;
+- sens : donné par la règle de la main droite (il va de la face sud vers la face nord à l'intérieur) ;
+- intensité : $B = \mu_0nI = \mu_0\dfrac{N}{l}I$, avec $I = \dfrac{E}{\sum R} = \dfrac{12}{3 + 1} = 3\ \text{A}$.
+
+A.N. : $B = 4\pi \times 10^{-7} \times \dfrac{5000}{0{,}6} \times 3 = 314 \times 10^{-4}\ \text{T}$.
+
+**1.2.** Calcul du flux à travers la bobine intérieure : $\Phi = N'BS\cos\theta$ avec $\theta = (\vec{n}, \vec{B}) = 0$ (normale orientée dans le sens de $\vec{B}$), d'où
+$$\Phi = N'BS = 100 \times 314 \times 10^{-4} \times 5 \times 10^{-4} = 1{,}57 \times 10^{-3}\ \text{Wb}$$
+
+**2.1.** Comme l'intensité du courant varie en fonction du temps, B varie aussi, d'où la variation du flux à travers la bobine et l'apparition d'un phénomène d'induction ($e = -\dfrac{d\Phi}{dt} \neq 0$).
+
+**2.2.** L'expression du flux magnétique à travers la bobine :
+$$\Phi = N'BS = N'S\mu_0\frac{N}{l}i = 5{,}2 \times 10^{-4}\,i$$
+- Sur $[0\ ;\ 0{,}5\ \text{s}]$ : $i_1 = at + b$ avec $a = \dfrac{\Delta i}{\Delta t} = \dfrac{5}{0{,}5} = 10\ \text{A/s}$ et $b = 0$, donc $i_1 = 10t$, soit $\Phi_1 = 5{,}2 \times 10^{-3}\,t$.
+- Sur $[0{,}5\ ;\ 1{,}5\ \text{s}]$ : $i_2 = a't + b'$ avec $a' = \dfrac{0 - 5}{1{,}5 - 0{,}5} = -5\ \text{A/s}$ et $b' = 7{,}5\ \text{A}$, donc $i_2 = -5t + 7{,}5$, soit $\Phi_2 = 5{,}2 \times 10^{-4}(-5t + 7{,}5)$.
+
+Déduction de la f.é.m. induite sur une période : $e = -\dfrac{d\Phi}{dt} = -5{,}2 \times 10^{-4}\dfrac{di}{dt}$.
+- Sur $[0\ ;\ 0{,}5\ \text{s}]$ : $e_1 = -\dfrac{d\Phi_1}{dt} = -5{,}2 \times 10^{-3}\ \text{V}$ ;
+- sur $[0{,}5\ ;\ 1{,}5\ \text{s}]$ : $e_2 = -\dfrac{d\Phi_2}{dt} = 2{,}6 \times 10^{-3}\ \text{V}$.
+
+**2.3.** La courbe $e = f(t)$ est un signal en créneaux de période $1{,}5\ \text{s}$ : $e = -5{,}2\ \text{mV}$ sur $[0\ ;\ 0{,}5\ \text{s}]$, puis $e = +2{,}6\ \text{mV}$ sur $[0{,}5\ ;\ 1{,}5\ \text{s}]$, et ainsi de suite ($-5{,}2\ \text{mV}$ sur $[1{,}5\ ;\ 2\ \text{s}]$, $+2{,}6\ \text{mV}$ sur $[2\ ;\ 3\ \text{s}]$).
+""", IND, "fichier", chapitres=[LAP], note="La courbe e = f(t) et les schémas du fichier sont décrits en mots.")
+
+_add("bac-d-2009-sc-pc-ex4", r"""
+**Exercice 4**
+
+On dispose d'un dispositif d'interférence constitué de deux sources $S_1$ et $S_2$ et d'un écran E d'observation placé perpendiculairement à la trajectoire moyenne de la lumière et situé à la distance D=2,5m du plan des sources.
+
+**1.** On éclaire le dispositif à l'aide d'une source S qui émet une lumière monochromatique de longueur d'onde λ = 0,6μm.
+
+*Figure : sources S1 et S2, point I, écran en O à la distance D, angle α sous lequel on voit S1S2 depuis O*
+
+**1.1.** On observe la distance $S_1S_2$ à partir du centre O de l'écran sous l'angle $α = 8.10^{-4}$rad (voir figure).
+
+Calculer la distance a = $S_1S_2$.
+
+**1.2.** Calculer l'interfrange i du phénomène d'interférence et préciser la nature des franges dont les milieux sont situés aux points d'abscisses respectives $x_1$ = 4,5mm et $x_2$ = 6mm.
+
+**1.3.** Trouver l'expression de la différence de marche δ.
+
+**2.** La source S émet simultanément deux radiations de longueurs d'onde $λ_1$ = 0,42μm et $λ_2$ = 0,63μm. A quelle distance du milieu de la frange centrale observe t-on la 1ère coïncidence entre les franges brillantes des deux radiations?
+
+**3.** La source S émet à présent de la lumière blanche.
+
+Soit un point P de l'écran situé à x = 5mm du milieu de la frange centrale.
+
+Trouver les longueurs d'onde des radiations qui présentent en P une frange noire. On donne les limites du spectre visible : [0,4μm ; 0,8μm].
+""", r"""
+**1.1.** D'après le schéma, $\tan\dfrac{\alpha}{2} = \dfrac{IS_1}{D} = \dfrac{a/2}{D}$ ; l'angle étant petit, $\alpha = \dfrac{a}{D} \Rightarrow a = \alpha D = 8 \times 10^{-4} \times 2{,}5 = 2 \times 10^{-3}\ \text{m}$.
+
+**1.2.** $i = \dfrac{\lambda D}{a} = \dfrac{0{,}6 \times 10^{-6} \times 2{,}5}{2 \times 10^{-3}} = 0{,}75 \times 10^{-3}\ \text{m}$.
+
+Nature des franges : $\dfrac{x_1}{i} = \dfrac{4{,}5}{0{,}75} = 6$ et $\dfrac{x_2}{i} = \dfrac{6}{0{,}75} = 8$ sont des entiers : $x_1$ et $x_2$ sont les milieux de deux franges brillantes.
+
+**1.3.** En un point M d'abscisse $x$, en utilisant le théorème de Pythagore :
+$$d_1^2 = D^2 + \left(x - \frac{a}{2}\right)^2 \qquad d_2^2 = D^2 + \left(x + \frac{a}{2}\right)^2$$
+d'où $d_2^2 - d_1^2 = 2ax$, soit $d_2 - d_1 = \dfrac{2ax}{d_1 + d_2}$ ; or $d_1 + d_2 \approx 2D$. On pose $\delta = d_2 - d_1$, ce qui donne $\delta = \dfrac{ax}{D}$.
+
+**2.** Il y a coïncidence entre franges brillantes si et seulement si :
+$$x_1 = x_2 \Leftrightarrow \frac{k_1\lambda_1D}{a} = \frac{k_2\lambda_2D}{a} \Leftrightarrow k_1\lambda_1 = k_2\lambda_2 \Rightarrow \frac{k_1}{k_2} = \frac{\lambda_2}{\lambda_1} = \frac{0{,}63}{0{,}42} = \frac{3}{2}$$
+La première coïncidence est entre la 3e frange brillante pour $\lambda_1$ et la 2e frange brillante pour $\lambda_2$, à la distance
+$$x = \frac{k_1\lambda_1D}{a} = \frac{3 \times 0{,}42 \times 10^{-6} \times 2{,}5}{2 \times 10^{-3}} = 1{,}575 \times 10^{-3}\ \text{m}$$
+
+**3.** Au point P défini par $x = 5\ \text{mm}$, les franges obscures sont caractérisées par :
+$$x = \frac{(2k + 1)\lambda D}{2a} \Rightarrow \lambda = \frac{2ax}{(2k + 1)D} = \frac{2 \times 2 \times 10^{-3} \times 5 \times 10^{-3}}{2{,}5(2k + 1)} \quad \text{soit} \quad \lambda = \frac{8 \times 10^{-6}}{2k + 1}$$
+D'après les limites du spectre visible : $0{,}4 \times 10^{-6} \leq \dfrac{8 \times 10^{-6}}{2k + 1} \leq 0{,}8 \times 10^{-6} \Leftrightarrow 10 \leq 2k + 1 \leq 20 \Leftrightarrow 4{,}5 \leq k \leq 9{,}5$, donc $k \in \{5, 6, 7, 8, 9\}$.
+
+On observe en P 5 franges obscures, de longueurs d'onde respectives :
+$\lambda_1 = \dfrac{8 \times 10^{-6}}{11} \approx 0{,}73\ \mu\text{m}$ ; $\lambda_2 = \dfrac{8 \times 10^{-6}}{13} \approx 0{,}62\ \mu\text{m}$ ; $\lambda_3 = \dfrac{8 \times 10^{-6}}{15} \approx 0{,}53\ \mu\text{m}$ ; $\lambda_4 = \dfrac{8 \times 10^{-6}}{17} \approx 0{,}47\ \mu\text{m}$ ; $\lambda_5 = \dfrac{8 \times 10^{-6}}{19} \approx 0{,}42\ \mu\text{m}$.
+""", OPT, "fichier")
+
+
 CHECKS = {
     "bac-d-2009-sn-pc-ex1": [
         "close((Rational(37, 10) - Rational(17, 10))*10**-5/250, 8*10**-8)",
@@ -255,5 +434,21 @@ CHECKS = {
     ],
     "bac-d-2009-sn-pc-ex4": [
         "close(Rational(35, 10) - Rational(25, 10), 1) and close(1/(Rational(2, 10)*10), Rational(1, 2)) and close(Rational(25, 10) - 1, Rational(15, 10))",
+    ],
+    "bac-d-2009-sc-pc-ex2": [
+        "close(9/Rational(15, 100), 60) and close(Rational(60 - 18, 14), 3)",
+    ],
+    "bac-d-2009-sc-pc-ex3": [
+        "close(Rational(12, 4), 3) and abs(N(4*pi*10**-7*5000/Rational(6, 10)*3) - 314*10**-4) < 2*10**-5",
+        "abs(N(100*314*10**-4*5*10**-4) - Rational(157, 100)*10**-3) < 10**-6",
+        "abs(N(100*5*10**-4*4*pi*10**-7*5000/Rational(6, 10)) - Rational(52, 10)*10**-4) < 5*10**-6",
+        "abs(N(Rational(52, 10)*10**-4*10) - Rational(52, 10)*10**-3) < 10**-6 and abs(N(Rational(52, 10)*10**-4*5) - Rational(26, 10)*10**-3) < 10**-6",
+    ],
+    "bac-d-2009-sc-pc-ex4": [
+        "close(8*10**-4*Rational(25, 10), 2*10**-3) and close(Rational(6, 10)*10**-6*Rational(25, 10)/(2*10**-3), Rational(75, 100)*10**-3)",
+        "close(Rational(45, 10)/Rational(75, 100), 6) and close(6/Rational(75, 100), 8) and close(Rational(63, 100)/Rational(42, 100), Rational(3, 2))",
+        "close(3*Rational(42, 100)*10**-6*Rational(25, 10)/(2*10**-3), Rational(1575, 1000)*10**-3)",
+        "close(2*2*10**-3*5*10**-3/Rational(25, 10), 8*10**-6) and abs(N(Rational(8, 11)) - Rational(73, 100)) < 0.005",
+        "abs(N(8/13) - Rational(62, 100)) < 0.005 and abs(N(Rational(8, 15)) - Rational(53, 100)) < 0.005 and abs(N(Rational(8, 17)) - Rational(47, 100)) < 0.005 and abs(N(Rational(8, 19)) - Rational(42, 100)) < 0.005",
     ],
 }
