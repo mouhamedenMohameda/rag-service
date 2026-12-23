@@ -59,11 +59,11 @@ import exercise_match
 _ROOT = Path(__file__).resolve().parent
 try:  # content/ est un dossier de modules (sans __init__) : import direct si possible
     from content.definitions_bac import find_definitions  # type: ignore
-    from content.methode_correcteur import methode_lines  # type: ignore
+    from content.methode_correcteur import methode_lines, principes, question_type_matiere  # type: ignore
 except ImportError:  # pragma: no cover - lancé depuis un autre dossier
     sys.path.insert(0, str(_ROOT / "content"))
     from definitions_bac import find_definitions  # type: ignore  # noqa: E402
-    from methode_correcteur import methode_lines  # type: ignore  # noqa: E402
+    from methode_correcteur import methode_lines, principes, question_type_matiere  # type: ignore  # noqa: E402
 
 # ─── Types de questions (catalogue docs/types-de-questions-bac.md) ───────────
 
@@ -1159,7 +1159,7 @@ def match_questions(
     bank: Optional[QuestionBank] = None,
     visible: Optional[Callable[[dict], bool]] = None,
 ) -> dict:
-    """Texte de l'élève → {questions: [{label, key, type, match, tombee}], definitions, chapitre, methode}.
+    """Texte de l'élève → {questions: [{label, key, type, match, tombee}], definitions, chapitre, methode, principes}.
 
     ``tombee`` : où la question est déjà tombée (annale, année, session, série,
     exercice, question, donnees_identiques), sans réponse ; présent aussi quand
@@ -1195,7 +1195,7 @@ def match_questions(
     for si, sq, tk in st.segs:
         if sq is None or sq.kind == "free":
             continue
-        qtype = question_type(sq.text)
+        qtype = question_type_matiere(sq.text, m) if m == "svt" else question_type(sq.text)
         match = None
         tombee = None
         if b is not None and pool_ids and sq.kind == "q":
@@ -1254,18 +1254,19 @@ def match_questions(
                 }
         out.append({"label": sq.label, "key": sq.key, "type": qtype, "match": match, "tombee": tombee})
     chapitre = chapters.most_common(1)[0][0] if chapters else detect_chapter(text, m)
+    types = [q["type"] for q in out]
     if m == "svt":
-        # Définitions et méthode du correcteur : tirées des corrigés de maths et
-        # de PC, elles ne valent pas pour la SVT.
-        return {"questions": out, "definitions": [], "chapitre": chapitre or None, "methode": []}
+        # Définitions tirées des corrigés de maths et de PC : pas pour la SVT. La
+        # méthode est celle des corrigés de SVT (docs/habitudes-correcteurs.md).
+        return {"questions": out, "definitions": [], "chapitre": chapitre or None,
+                "methode": methode_lines(types, chapitre, m), "principes": principes(m)}
     defs = [
         {"concept": d["concept"], "definition": d["definition"], "source": d["source"],
          "officielle": bool(d["officielle"])}
         for d in find_definitions(text, exclude=excl)
     ]
-    types = [q["type"] for q in out]
     return {"questions": out, "definitions": defs, "chapitre": chapitre or None,
-            "methode": methode_lines(types, chapitre, m)}
+            "methode": methode_lines(types, chapitre, m, texte=text), "principes": principes(m)}
 
 
 # ─── Index partagé (serveur) ────────────────────────────────────────────────

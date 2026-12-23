@@ -147,7 +147,7 @@ def test_reconnue_sans_reponse(bank, noise):
         text = ocr_noise(r["ennonce_complet"]) if noise else r["ennonce_complet"]
         res = qb.match_questions(text, r["filiere_id"], "svt", bank=bank)
         qs = [q for q in res["questions"] if q["key"] and not q["key"].isalpha()]
-        assert res["definitions"] == [] and res["methode"] == []
+        assert res["definitions"] == [] and res["principes"] and isinstance(res["methode"], list)
         answered = {it.key for be in bank.exercises if be.exo["id"] == r["id"]
                     for it in be.questions if not it.no_answer}
         for q in res["questions"]:

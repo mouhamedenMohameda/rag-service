@@ -5,6 +5,11 @@ Source : relevé des corrigés de content/ (docs/types-de-questions-bac.md, reco
 par scripts/types_questions.py). Les exemples sont des extraits courts de corrigés
 de la base (id de l'exercice et question entre parenthèses).
 
+Habitudes des correcteurs par matière (corrigés officiels IPN de maths, corrigés
+du ministère et des enseignants en SVT) : docs/habitudes-correcteurs.md, chiffres
+refaits par scripts/habitudes_correcteurs.py. ``PRINCIPES_MATIERE`` est repris
+tel quel dans le prompt du site (src/lib/prompts.ts, CORRECTEUR_STYLE_MATIERE).
+
 Utilisation : ``methode_lines(types, chapitre, matiere)`` → lignes à mettre dans
 le bloc STYLE du prompt (debloquemoi) : la ligne du couple type × chapitre quand
 il y en a une, sinon celle du type (sauf les types déjà couverts par les
@@ -25,6 +30,32 @@ PRINCIPES = [
     "« Montrer que » se termine par l'égalité demandée, recopiée.",
     "Le barème note la formule et le résultat, pas le commentaire : 0,25 pt ≈ une ligne, 1 pt ≈ formule + calcul + résultat.",
 ]
+
+# Principes propres à la matière (docs/habitudes-correcteurs.md) : repris tels
+# quels dans le prompt du site, à la place des principes communs, pour la matière.
+PRINCIPES_MATIERE: dict[str, list[str]] = {
+    "math": [
+        "Comme le corrigé officiel : une réponse par question, en 2 ou 3 lignes, sans introduction ni rappel de cours.",
+        "Calcul en chaîne avec ⟹ et ⟺ ; « On a : » pour partir d'un résultat connu ; la conclusion commence par « Donc » ou « D'où ».",
+        "Un théorème se cite par son nom ou ses hypothèses en une proposition (« f est continue et strictement croissante sur I, donc f réalise une bijection de I sur f(I) »), jamais par son énoncé complet.",
+        "Étude de fonction en rubriques : ensemble de définition, limites aux bornes (avec l'asymptote ou la branche parabolique), dérivée et son signe, tableau de variations.",
+        "Résultat sous la forme attendue : égalité demandée recopiée, S = {…}, aire avec son unité (u.a. ou cm²), « Γ est le cercle de centre … et de rayon … ».",
+    ],
+    "svt": [
+        "Comme le corrigé officiel : forme « étiquette : réponse » (« Hormone X : progestérone »), phrases courtes, sans introduction ni cours.",
+        "Longueur selon le barème de la question : 0,25 pt ≈ une idée (une ligne) ; 1 pt ≈ un constat chiffré et sa conclusion (deux lignes).",
+        "Analyser = les valeurs lues sur le document, avec unités et intervalles ; déduire = le constat, « donc », la conclusion, en une phrase.",
+        "Le terme exact du programme (potentiel d'action, phase lutéale, LT4, CMH, rétrocontrôle positif), jamais une périphrase.",
+        "Génétique : génotypes avec barre (b+/b vg+/vg), phénotypes entre crochets [b+ vg+], gamètes avec leurs proportions, bilan comparé aux résultats de l'énoncé.",
+    ],
+}
+
+
+def principes(matiere: str | None) -> list[str]:
+    """Principes du correcteur pour la matière (liste vide si la matière n'a pas
+    encore les siens : le site garde alors les principes communs)."""
+    return list(PRINCIPES_MATIERE.get((matiere or "").lower(), []))
+
 
 # Forme par type (champ `type` de /catalog/questions).
 TYPES: dict[str, str] = {
@@ -130,16 +161,24 @@ PAIRES: dict[tuple[str, str], tuple[str, str]] = {
         "« Δ' = (−2)² − 5 = −1 = i², donc z = 2 ± i : z₁ = 2 + i, z₂ = 2 − i. » (bac-d-2012-sn-math-ex2, 1.a)",
     ),
     ("preciser_nature", "similitudes"): (
-        "Caractériser une transformation : nature, puis centre, rapport et angle (écriture complexe z' = az + b ou point fixe).",
-        "« f a pour angle 2π/3 + π/3 = π : c'est une symétrie centrale de centre K (f(K) = K). » (bac-c-2015-sc-math-ex3, 2.a)",
+        "Caractériser une transformation : nature, puis centre, rapport et angle (écriture complexe z' = az + b ou point fixe), écrits S(Ω ; k ; θ).",
+        "« S ∘ S = S(Ω ; π ; 1/4) ⟺ S ∘ S = h(Ω ; −1/4). » (corrigé officiel bac-c-2006-sn-math-ex2, 6.a)",
     ),
     ("montrer", "similitudes"): (
-        "Montrer en géométrie : le critère utilisé (rapport, angle, point fixe, quotient complexe), le calcul, la conclusion.",
-        "« s = r ∘ h est une similitude directe de rapport ½ et d'angle π/2. » (bac-c-2012-sc-math-ex4, 2.a)",
+        "Montrer en géométrie : les conditions d'existence d'abord (« Comme AC = BD et AC ≠ BD, il existe une unique rotation … »), puis centre, rapport, angle et la conclusion.",
+        "« Comme AC = BD et →AC ≠ →BD, il existe une unique rotation r₁ telle que r₁(A) = B et r₁(C) = D. » (corrigé officiel bac-c-2009-sn-math-ex4, 1.a)",
     ),
     ("justifier", "logarithme"): (
-        "Interpréter une limite : la limite, puis « la droite d'équation … est asymptote (verticale, horizontale, oblique) à (C) ».",
-        "« lim f(x) = −∞ en −1⁺ : la droite x = −1 est asymptote verticale à (C). » (bac-c-2010-sc-math-ex4, II.1.a)",
+        "Interpréter une limite : la limite, puis « ⟹ la droite d'équation … est asymptote (verticale, horizontale, oblique) de (C) » ou « (C) admet une branche parabolique de direction … », dans la même ligne.",
+        "« lim f(x) = +∞ quand x → 0 ⟹ x = 0 est une asymptote verticale de (C). » (corrigé officiel bac-c-2009-sc-math-ex4, 1.b)",
+    ),
+    ("calculer", "integration"): (
+        "Calculer une intégrale : primitive reconnue, ou intégration par parties écrite « on pose u(x) = …, v'(x) = … ⟹ u'(x) = …, v(x) = … », puis le crochet ; une aire finit par son unité (u.a. ou cm²).",
+        "« On pose u(x) = x, v'(x) = e^(−x) ⟹ u'(x) = 1, v(x) = −e^(−x) … = 1 − 2/e u.a. » (corrigé officiel bac-c-2009-sn-math-ex3, 1.b)",
+    ),
+    ("deduire", "suites"): (
+        "En déduire une limite de suite : l'encadrement obtenu, puis « d'après le théorème des gendarmes » ; une suite croissante et majorée converge.",
+        "« 0 ≤ I_n ≤ 1/(n + 1) ; lim I_n = 0, d'après le théorème des gendarmes. » (corrigé officiel bac-c-2009-sn-math-ex3, 3.c)",
     ),
     ("variations", "logarithme"): (
         "Tableau de variation : dérivée et son signe justifié, limites aux bornes, valeurs remarquables, puis le tableau.",
@@ -151,6 +190,41 @@ PAIRES: dict[tuple[str, str], tuple[str, str]] = {
     ),
 }
 
+# Motifs de question (sur le texte sans accents) qui appellent une rédaction
+# précise du corrigé officiel, quel que soit le type : ligne la plus précise.
+MOTIFS: dict[str, list[tuple[str, str, str]]] = {
+    "math": [
+        (r"bijection|\breciproque\b|admet une (seule|unique) solution|solution unique|unique (reel|solution)",
+         "Bijection, solution unique : « f est continue et strictement croissante (ou décroissante) sur I, donc f réalise une bijection de I sur f(I) », puis 0 ∈ f(I) ⟹ il existe un unique α ; encadrement de α par le signe de f aux bornes.",
+         "« f est continue et strictement croissante sur ]−1 ; 1[, donc f réalise une bijection de ]−1 ; 1[ sur ℝ. » (corrigé officiel bac-c-2006-sc-math-ex3, 2.a)"),
+        (r"\blimites?\b|\blim\b",
+         "Limite : la valeur et sa raison en une parenthèse (« car … → 0 »), puis « ⟹ … est asymptote de (C) » ou la branche parabolique, dans la même ligne, si l'énoncé demande l'interprétation.",
+         "« lim f(x) = +∞ quand x → 0 (car (x² − 2x + 2)/x² → +∞) ⟹ x = 0 est une asymptote verticale de (C). » (corrigé officiel bac-c-2009-sc-math-ex4, 1.b)"),
+        (r"recurrence",
+         "Récurrence : « Démontrons par récurrence que … », puis « Initialisation : » et « Hérédité : supposons … et montrons que … », et la conclusion.",
+         ""),
+        (r"par parties",
+         "Intégration par parties : « on pose u(x) = …, v'(x) = … ⟹ u'(x) = …, v(x) = … », puis le crochet et l'intégrale restante.",
+         "« On pose u(x) = x, v'(x) = e^(−x) ⟹ u'(x) = 1, v(x) = −e^(−x). » (corrigé officiel bac-c-2009-sn-math-ex3, 1.b)"),
+        (r"ensemble des points|lieu (geometrique|des points)",
+         "Lieu géométrique : « M ∈ Γ ⟺ … » jusqu'à la forme reconnue, puis « Donc Γ est le cercle de centre … et de rayon … » (ou la droite, la médiatrice …).",
+         "« M ∈ Γ₁ ⟺ −MG² + 10 = −10 ⟺ MG = 2√5. Donc Γ₁ est le cercle de centre G passant par C. » (corrigé officiel bac-c-2008-sn-math-ex3, 2.b)"),
+    ],
+}
+_MOTIFS_RX = {m: [(re.compile(rx), line, ex) for rx, line, ex in v] for m, v in MOTIFS.items()}
+
+
+def motif_lines(texte: str | None, matiere: str | None) -> list[str]:
+    """Lignes des motifs présents dans le texte de l'élève (exemple compris)."""
+    q = _norm(texte or "")
+    out = []
+    for rx, line, ex in _MOTIFS_RX.get((matiere or "").lower(), []):
+        if rx.search(q):
+            ex = re.sub(r"\s*\([^()]*\)\s*$", "", ex)
+            out.append(line + (f" Exemple : {ex}" if ex else ""))
+    return out
+
+
 # Ligne propre au chapitre (indépendante du type), quand elle aide.
 LIGNES_CHAPITRE: dict[str, str] = {
     "cinetique": "Cinétique : lectures graphiques nommées (palier, tangente), tableau d'avancement, unités mol et mol·L⁻¹·min⁻¹.",
@@ -158,6 +232,10 @@ LIGNES_CHAPITRE: dict[str, str] = {
     "ph": "Acide-base : espèces présentes, électroneutralité et conservation de la matière ; pH à 0,1 près.",
     "newton": "Mécanique : système, référentiel galiléen, bilan des forces, puis la loi utilisée nommée.",
     "organique": "Chimie organique : formules semi-développées et noms systématiques.",
+    "complexes": "Lieu géométrique : « M ∈ Γ ⟺ … » jusqu'à la forme reconnue, puis « Donc Γ est le cercle de centre … et de rayon … » (ou la droite …).",
+    "similitudes": "Similitudes : conditions d'existence (points distincts, rapport des distances), puis centre, rapport et angle, notés S(Ω ; k ; θ).",
+    "logarithme": "Étude de fonction : ensemble de définition, limites aux bornes et asymptotes, dérivée et son signe, tableau de variations, dans cet ordre.",
+    "integration": "Intégrales : « on pose u, v' ⟹ u', v » pour une intégration par parties ; une aire se donne en u.a. ou en cm².",
 }
 
 
@@ -175,6 +253,7 @@ _CHAP_KEYS = [
     ("gravitation", "gravitation"), ("organique", "organique"), ("rlc", "rlc"),
     ("complexes", "complexes"), ("similitudes", "similitudes"),
     ("logarithme", "logarithme"), ("exponentielle", "logarithme"), ("fonctions numeriques", "logarithme"),
+    ("integration", "integration"), ("primitive", "integration"),
 ]
 
 
@@ -191,13 +270,17 @@ DANS_LES_PRINCIPES = frozenset({"definir", "calculer", "montrer", "deduire", "ju
 
 
 def methode_lines(types, chapitre=None, matiere=None, *, max_lines: int = 5,
-                  max_chars: int = 900) -> list[str]:
+                  max_chars: int = 900, texte: str | None = None) -> list[str]:
     """Lignes de méthode pour les types présents (sans doublon) : d'abord les
     couples type × chapitre (les plus précis, avec leur exemple), puis la ligne
     générique des types que les principes ne couvrent pas, puis la ligne du
     chapitre. Au plus ``max_lines`` lignes ; au-delà de ``max_chars`` caractères,
     les exemples sont retirés (en partant de la fin). ``matiere`` est accepté
-    pour l'API (le chapitre suffit)."""
+    pour l'API (le chapitre suffit), et choisit les formes de la SVT. ``texte`` :
+    l'énoncé de l'élève, pour les motifs (bijection, limite, récurrence…), qui
+    passent en premier."""
+    if (matiere or "").lower() == "svt":
+        return svt_methode_lines(types, chapitre, max_lines=max_lines, max_chars=max_chars)
     key = chapter_key(chapitre)
     pairs: list[str] = []
     generic: list[str] = []
@@ -212,9 +295,146 @@ def methode_lines(types, chapitre=None, matiere=None, *, max_lines: int = 5,
             pairs.append(pair[0] + (f" Exemple : {ex}" if ex else ""))
         elif t not in DANS_LES_PRINCIPES:
             generic.append(TYPES[t])
-    out = pairs + generic
+    motifs = motif_lines(texte, matiere) if texte else []
+    out = motifs + pairs + generic
     if key and key in LIGNES_CHAPITRE:
         out.append(LIGNES_CHAPITRE[key])
+    out = out[:max_lines]
+    for i in range(len(out) - 1, -1, -1):
+        if sum(len(x) for x in out) <= max_chars:
+            break
+        out[i] = out[i].split(" Exemple : ")[0]
+    return out
+
+
+# ─── Types de questions de SVT ──────────────────────────────────────────────
+# Les verbes des sujets de SVT (« Analysez », « Légendez », « Déduisez »…) ne
+# sont pas ceux des maths et de la PC : classement propre, sur le texte sans
+# accents. Un QCM se reconnaît à ses propositions en minuscules (« a- … b- … c- »,
+# « (a) … (b) ») ; une question qui parle de croisement (génotypes, gamètes, échiquier)
+# est de la génétique quel que soit son verbe ; sinon, le premier verbe gagne
+# (« Analysez … puis déduisez » est une analyse).
+SVT_TYPES = (
+    "qcm", "definir", "legender", "schematiser", "genetique", "analyser", "expliquer",
+    "hypothese", "deduire", "nommer", "calculer", "completer", "autre",
+)
+_SVT_PRIORITE = [
+    ("definir", r"\bdefini(ssez|r|tion)\b|qu.appelle.t.on|qu.est.ce qu"),
+    ("legender", r"\blegend|\bannot|\btitr(ez|e)\b|donnez un titre"),
+    ("genetique", r"echiquier|\bgenotype|\bgamete|interpretation chromosomique|\bcroisement|\ballele"
+                  r"|\bphenotype|mode de transmission|\bhomozygot|\bheterozygot|\bdescendan|\bautosom"
+                  r"|\bgonosom|chromosome sexuel|lie au sexe|porte par (le|un) chromosome|\bcentimorgan|\bcarte factorielle"
+                  r"|arbre genealogique|\bprobabilit|\brisque\b|race pure|\bbrassage|\bsoit (une fille|un garcon|malade|atteint)"),
+]
+_SVT_VERBES = [
+    ("schematiser", r"\bschematis|\brepresent(ez|er)\b|\bdessin|\breprodui(sez|re)\b|realis(ez|er) un schema|fai(tes|re) un schema|\btrac(ez|er)\b|\bconstrui"),
+    ("analyser", r"\banalys|\bdecri|\bexploit|\bdegag|\bcompar|\bcomment(ez|er)\b|\bdecouvr|\betudi(ez|er)\b|comment (varie|evolue)|qu.observe"),
+    ("expliquer", r"determinez si|en quoi consiste|que signifie|qu.apport|\bresum|\bexpliqu|\binterpret|\bjustifi|\bpourquoi\b|\bmontrez\b|\bdemontr|\bargument|\bdiscut"),
+    ("hypothese", r"\bhypothes|\bpropos(ez|er)\b|\bformul(ez|er)\b|\bprevoy|\bprevoir\b|\benvisag|\bremed"),
+    ("deduire", r"\bdedui|\bconclu|\btirez\b|\bconfirm"),
+    ("calculer", r"\bcalcul|\bdetermin(?!ez si)|\bexprim|\bestim|\bvitesse\b"),
+    ("completer", r"\bcomplet(ez|er)\b|\bdress(ez|er)\b|\bclass(ez|er)\b|\breconstitu"),
+    ("nommer", r"\bnomm|\bidentifi|\bcit(ez|er)\b|\bprecis|\bindiqu|\bdonn(ez|er)\b|\benumer|\blocalis|\breconnai|\bquel(le)?s?\b|\bsitu|\bappel(er|le)\b|\battribu|correspondance"),
+]
+_SVT_PRIO_RX = [(n, re.compile(rx)) for n, rx in _SVT_PRIORITE]
+_SVT_VERB_RX = [(n, re.compile(rx)) for n, rx in _SVT_VERBES]
+
+
+_SVT_QCM_RX = re.compile(r"(?:^|\s)a\s*[-–)].{1,300}?\sb\s*[-–)].{1,300}?\sc\s*[-–)]|\(a\).{1,300}\(b\)", re.S)
+_SVT_QCM_MOTS = re.compile(r"reponses? exactes?|reponse juste|vrai ou faux|\bqcm\b")
+
+
+def svt_question_type(text: str) -> str:
+    q = _norm(text)
+    if _SVT_QCM_RX.search(text or "") or _SVT_QCM_MOTS.search(q):
+        return "qcm"
+    for name, rx in _SVT_PRIO_RX:
+        if rx.search(q):
+            return name
+    best: tuple[int, str] | None = None
+    for name, rx in _SVT_VERB_RX:
+        m = rx.search(q)
+        if m and (best is None or m.start() < best[0]):
+            best = (m.start(), name)
+    return best[1] if best else "autre"
+
+
+def question_type_matiere(text: str, matiere: str | None = None) -> str:
+    """Type d'une question : classement SVT pour la SVT, celui de question_bank sinon."""
+    if (matiere or "").lower() == "svt":
+        return svt_question_type(text)
+    import question_bank  # import tardif : question_bank importe ce module
+
+    return question_bank.question_type(text)
+
+
+# ─── Forme des réponses de SVT (corrigés du ministère et des enseignants) ──
+# Exemples : corrigés officiels de content/svt_corriges (docs/habitudes-correcteurs.md).
+SVT_FORMES: dict[str, tuple[str, str]] = {
+    "qcm": ("QCM : la lettre et la proposition, sans justification sauf si elle est demandée.",
+            "« d (l'augmentation de la calcémie). »"),
+    "definir": ("Définir : la définition du programme en une phrase, sans exemple ni historique.", ""),
+    "legender": ("Légender : « 1 = … ; 2 = … » dans l'ordre des numéros (ou des lettres), puis le titre s'il est demandé.",
+                 "« Légendes : 1 = ovocyte I ; 2 = granulosa ; 3 = thèque interne. » (corrigé officiel D 2015 SN, ex. 1, B.1)"),
+    "schematiser": ("Schéma : les éléments et leurs liens fléchés (« hypocalcémie → parathyroïdes → PTH → … »), annotés, avec un titre ; pas de paragraphe.", ""),
+    "genetique": ("Génétique : conclusions en mots-clés (mono/dihybridisme, dominance, races pures), génotypes avec barre, phénotypes entre crochets, gamètes avec proportions, échiquier ou liste des descendants, bilan comparé aux résultats de l'énoncé.",
+                  "« Back-cross (test-cross) ; présence de 4 phénotypes à proportions égales : les gènes sont indépendants. » (corrigé officiel D 2015 SN, ex. 4, A.2)"),
+    "analyser": ("Analyser, décrire, comparer : les constats lus sur le document, avec valeurs, unités et intervalles, phase par phase ; pas d'explication si elle n'est pas demandée.",
+                 "« Temps de latence (0-18 ms) ; contraction (18-60 ms) ; relâchement (60-120 ms). » (corrigé officiel D 2017 SN, ex. 2, 1)"),
+    "expliquer": ("Expliquer, interpréter, justifier : le mécanisme en une ou deux phrases avec le vocabulaire du programme ; justifier = l'argument tiré du document (« car … »).",
+                  "« Le gène est porté par X car les parents présentent chacun un seul type d'ADN et leur enfant 3 ne possède qu'une seule forme F1. » (corrigé officiel D 2015 SN, ex. 8, 1)"),
+    "hypothese": ("Hypothèses : le nombre demandé, chacune en une proposition (tirets, ou « soit …, soit … »).",
+                  "« La substance X inhibe la sécrétion de progestérone, soit en détruisant le corps jaune, soit en bloquant la sécrétion de la progestérone. » (corrigé officiel D 2025 SC, ex. 3, 2)"),
+    "deduire": ("Déduire, conclure : le constat qui fonde, « donc », la conclusion, en une phrase.",
+                "« L'amplitude du potentiel récepteur augmente en fonction de la masse (étirement), donc le potentiel récepteur est codé en modulation d'amplitude (gradable). » (corrigé officiel D 2017 SN, ex. 5, 3)"),
+    "nommer": ("Nommer, identifier, préciser : « étiquette : nom », avec au plus l'indice qui le prouve.",
+               "« Hormone X : progestérone ; hormone Y : œstradiol. » (corrigé officiel D 2015 SN, ex. 1, C.1)"),
+    "calculer": ("Calculer : la formule, l'application numérique, le résultat avec son unité, pour chaque cas.",
+                 "« Va = 100 mm / 1 ms = 100 m/s ; Vb = 100 mm / 2 ms = 50 m/s. » (corrigé officiel D 2015 SN, ex. 5, A.4)"),
+    "completer": ("Compléter un tableau : une ligne par case, dans l'ordre du tableau, sans commentaire.", ""),
+}
+
+# Ligne propre au chapitre de SVT (chapitres des sujets vérifiés, svt_sujets).
+SVT_LIGNES_CHAPITRE: dict[str, str] = {
+    "genetique": "Génétique : notations de l'énoncé gardées (b+, vg) ; arbre généalogique : éliminer Y, puis X, puis conclure, chaque fois avec l'individu qui le prouve (II2, III4) ; gènes liés : % de recombinés = distance en cM.",
+    "neuro": "Neurophysiologie : potentiel de repos, potentiel local (gradable) et potentiel d'action (tout ou rien) bien distingués ; vitesse = distance / temps avec les unités ; codage en fréquence ou en amplitude nommé.",
+    "reproduction": "Reproduction : phases nommées (folliculaire, ovulation, lutéale, menstruation) avec leurs dates lues sur le document ; hormones (GnRH, FSH, LH, œstradiol, progestérone, HCG) et rétrocontrôle positif ou négatif.",
+    "regulation": "Régulation : système réglé, capteurs, centre, effecteurs et hormone nommés ; valeur de référence et écart lus sur le document.",
+    "immuno": "Immunologie : cellules nommées (LB, plasmocytes, LT4, LT8, macrophages), réponse à médiation humorale ou cellulaire, soi / non-soi par le CMH.",
+    "geologie": "Géologie : unités nommées (dorsale Réguibat, bassin de Taoudéni, Mauritanides, bassin côtier) ; roche mère, réservoir, couverture et piège pour un gisement.",
+}
+
+_SVT_CHAP_KEYS = [
+    ("genetique", "genetique"), ("neuro", "neuro"), ("reproduction", "reproduction"),
+    ("regulation", "regulation"), ("milieu interieur", "regulation"), ("immuno", "immuno"),
+    ("geologie", "geologie"),
+]
+
+
+def svt_chapter_key(chapitre: str | None) -> str | None:
+    c = _norm(chapitre or "")
+    for needle, key in _SVT_CHAP_KEYS:
+        if needle in c:
+            return key
+    return None
+
+
+def svt_methode_lines(types, chapitre=None, *, max_lines: int = 5, max_chars: int = 900) -> list[str]:
+    """Lignes de méthode de SVT pour les types présents (sans doublon), dans
+    l'ordre d'apparition, puis la ligne du chapitre. Mêmes règles de taille que
+    ``methode_lines``."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for t in types or ():
+        if t in seen or t not in SVT_FORMES:
+            continue
+        seen.add(t)
+        forme, ex = SVT_FORMES[t]
+        ex = re.sub(r"\s*\([^()]*\)\s*$", "", ex)  # la source reste dans la doc
+        out.append(forme + (f" Exemple : {ex}" if ex else ""))
+    key = svt_chapter_key(chapitre)
+    if key:
+        out = out[: max_lines - 1] + [SVT_LIGNES_CHAPITRE[key]]
     out = out[:max_lines]
     for i in range(len(out) - 1, -1, -1):
         if sum(len(x) for x in out) <= max_chars:
