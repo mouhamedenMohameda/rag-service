@@ -4244,3 +4244,259 @@ On en déduit que : $\lim\limits_{n \to +\infty} nU_n = \dfrac{1}{3}$, selon les
     "all((m + 3)/(3*(m + 1)*(m + 2)) <= Integral(x**m/(1 + x + x**2), (x, 0, 1)).evalf(30) <= (m + 5)/(3*(m + 1)*(m + 2)) for m in [1, 4, 10])",
     "all(close(Integral(x**m/(1 + x + x**2), (x, 0, 1)).evalf(30), Rational(1, 3*(m + 1)) + Integral(x**(m + 1)*(1 + 2*x)/(1 + x + x**2)**2, (x, 0, 1)).evalf(30)/(m + 1)) for m in [1, 3])",
 ])
+
+_add("bac-c-2001-sn-math-ex1", SIM, r"""
+**1.** Étant donné l'expression complexe donnant $f_\theta$ : $z' = (1 - i\cos\theta)z - \cos\theta$ avec $\theta \in \left]0 ; \dfrac{\pi}{2}\right[$, qui est de la forme $z' = az + b$ avec $a = 1 - i\cos\theta$ et $b = -\cos\theta$ ; $a \neq 1$ car $\cos\theta \neq 0$.
+
+Alors $f_\theta$ est une similitude directe d'éléments caractéristiques :
+
+- rapport : $k = |1 - i\cos\theta| = \sqrt{1 + \cos^2\theta}$ ;
+- centre : $\Omega$, le point invariant par $f_\theta$, d'affixe $\dfrac{b}{1 - a} = \dfrac{-\cos\theta}{i\cos\theta} = i$.
+
+**2. a)** Les points $\Omega$, $M$ et $M'$ ont pour affixes respectives $i$, $z$ et $z'$ ; on a $z - z' = i\cos\theta\, z + \cos\theta = i\cos\theta\,(z - i)$, donc :
+
+$\dfrac{z_\Omega - z_M}{z_{M'} - z_M} = \dfrac{i - z}{-i\cos\theta\,(z - i)} = \dfrac{1}{i\cos\theta} = -\dfrac{1}{\cos\theta}\, i$.
+
+On en déduit que $(\overrightarrow{MM'} ; \overrightarrow{M\Omega}) = -\dfrac{\pi}{2}\ [2\pi]$ ; d'où le triangle $\Omega MM'$ est rectangle en $M$ et de sens indirect.
+
+**b)** $f_\theta$ étant une similitude de centre $\Omega$ transformant $M$ en $M'$, alors $\dfrac{\Omega M'}{\Omega M} = |a| = \sqrt{1 + \cos^2\theta} < \sqrt{2}$ car $\theta \in \left]0 ; \dfrac{\pi}{2}\right[$ ; d'où $\dfrac{\Omega M}{\Omega M'} > \dfrac{1}{\sqrt{2}}$.
+
+D'autre part, le triangle $\Omega MM'$ est rectangle en $M$, donc $\cos\alpha = \dfrac{\Omega M}{\Omega M'} = \dfrac{1}{\sqrt{1 + \cos^2\theta}} > \dfrac{1}{\sqrt{2}}$. On en déduit que $\alpha \in \left]-\dfrac{\pi}{4} ; \dfrac{\pi}{4}\right[$, et puisque $\Omega MM'$ est indirect, $\alpha = (\overrightarrow{\Omega M} ; \overrightarrow{\Omega M'})$ est négatif : $\alpha \in \left]-\dfrac{\pi}{4} ; 0\right[$.
+
+**3. a)** $A$ est un point fixé du plan, différent de $\Omega$ ; $\Gamma_1 = \{M \,/\, f_\theta(A) = M\}$ quand $\theta$ varie dans $\left]0 ; \dfrac{\pi}{2}\right[$.
+
+$M \in \Gamma_1 \iff f_\theta(A) = M \iff \begin{cases} (\overrightarrow{\Omega A} ; \overrightarrow{\Omega M}) = \alpha\ [2\pi] \\ \Omega M = \sqrt{1 + \cos^2\theta}\ \Omega A \end{cases}$
+
+Or $\alpha \in \left]-\dfrac{\pi}{4} ; 0\right[$ et, d'après 2.a), $(\overrightarrow{A\Omega} ; \overrightarrow{AM}) = \dfrac{\pi}{2}\ [2\pi]$ ; de plus $AM = \cos\theta\ \Omega A$ ($z_M - z_A = -i\cos\theta\,(z_A - i)$) varie dans $]0 ; \Omega A[$.
+
+On en déduit que $M$ décrit le segment $[AA_1]$ privé de ses extrémités, où $A_1$ est le point tel que $AA_1 = A\Omega$ et $(\overrightarrow{A\Omega} ; \overrightarrow{AA_1}) = \dfrac{\pi}{2}$ ; le triangle $\Omega AA_1$ est alors rectangle isocèle en $A$.
+
+D'où $\Gamma_1 = [AA_1] \setminus \{A ; A_1\}$.
+
+**b)** $\Gamma_2 = \{M \,/\, f_\theta(M) = A\}$ : $M \in \Gamma_2 \iff \begin{cases} (\overrightarrow{\Omega M} ; \overrightarrow{\Omega A}) = \alpha\ [2\pi] \\ \Omega A = \sqrt{1 + \cos^2\theta}\ \Omega M \end{cases}$ avec $\alpha \in \left]-\dfrac{\pi}{4} ; 0\right[$, et $(\overrightarrow{M\Omega} ; \overrightarrow{MA}) = -\dfrac{\pi}{2}\ [2\pi]$ (2.a).
+
+On en déduit que $M$ est sur le cercle de diamètre $[\Omega A]$ ; l'angle $(\overrightarrow{\Omega A} ; \overrightarrow{\Omega M}) = -\alpha$ décrivant $\left]0 ; \dfrac{\pi}{4}\right[$, $M$ décrit l'arc $\overset{\frown}{AA_2}$ de ce cercle privé de ses extrémités, où $A_2$ est le point du cercle tel que $(\overrightarrow{\Omega A} ; \overrightarrow{\Omega A_2}) = \dfrac{\pi}{4}$.
+
+**4.** Dans le cas où $A(1 ; 1)$ on aura $A_1(1 ; 0)$ et $A_2\left(\dfrac{1}{2} ; \dfrac{3}{2}\right)$.
+
+La figure illustre les données et les constructions demandées : $\Gamma_1$ est le segment vertical $]AA_1[$ et $\Gamma_2$ est le quart de cercle de centre $\left(\dfrac{1}{2} ; 1\right)$ et de rayon $\dfrac{1}{2}$ allant de $A$ à $A_2$ (figure du corrigé non reproduite).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 183). "
+           "Corrections : en 2.a) le corrigé écrit le quotient avec $Z_M - Z_{M'}$ au dénominateur et conclut « rectangle en M » à partir d'un angle mal orienté : le calcul est refait avec $z_{M'} - z_M$ ; "
+           "en 3.a) il dit le triangle $\\Omega AA_1$ « isocèle en $A_1$ » : il est rectangle isocèle en $A$ ($AA_1 = A\\Omega$). "
+           "Compléments : $a \\neq 1$ en 1), la longueur $AM = \\cos\\theta\\,\\Omega A$ qui justifie que tout le segment est décrit en 3.a), la position de l'arc en 3.b). "
+           "Contrôlé pour $A = 1 + i$ : $f_\\theta(A) = 1 + i(1 - \\cos\\theta)$ décrit $]A_1A[$ avec $A_1 = 1$, et l'antécédent de $A$ décrit l'arc de $A$ à $A_2 = \\frac12 + \\frac32 i$."),
+   checks=[
+    "(lambda c: close((-c)/(1 - (1 - I*c)), I) and close(Abs(1 - I*c), sqrt(1 + c**2)))(cos(Rational(2, 3)))",
+    "(lambda c, z: close((I - z)/(((1 - I*c)*z - c) - z), -I/c))(cos(Rational(2, 3)), Rational(3, 2) - 2*I)",
+    "(lambda c: close(cos(arg(1 - I*c)), 1/sqrt(1 + c**2)) and arg(1 - I*c) < 0 and arg(1 - I*c) > -pi/4)(cos(Rational(1, 5)))",
+    "(lambda c: close((1 - I*c)*(1 + I) - c, 1 + I*(1 - c)))(cos(Rational(4, 5)))",
+    "(lambda t: (lambda c: (lambda M: close(Abs(M - (Rational(1, 2) + I)), Rational(1, 2)) and close((1 - I*c)*M - c, 1 + I))((1 + I + c)/(1 - I*c)))(cos(t)))(Rational(3, 4))",
+    "(lambda M: close(Abs(M - (Rational(1, 2) + I)), Rational(1, 2)))(Rational(1, 2) + Rational(3, 2)*I) and close((1 + I + 0)/(1 - 0), 1 + I)",
+])
+
+_add("bac-c-2001-sn-math-ex2", CON, r"""
+**1. a)** Figure illustrant les données : le losange $ABCD$, son centre $O$, les milieux $I$, $J$, $K$, $L$, le point $P$ et les ellipses $(E)$ et $(E')$ (figure du corrigé non reproduite).
+
+**b)** D'après 1) : $AB = AD = DB$ (le triangle $ABD$ est équilatéral car $AB = AD$ et $(\overrightarrow{AB} ; \overrightarrow{AD}) = \dfrac{\pi}{3}$), de même $BCD$ est équilatéral.
+
+$\begin{cases} (\overrightarrow{DB} ; \overrightarrow{DA}) = -\dfrac{\pi}{3}\ [2\pi] \\ DB = DA \end{cases} \Rightarrow r_1(B) = A$ ; et comme $\begin{cases} (\overrightarrow{DC} ; \overrightarrow{DB}) = -\dfrac{\pi}{3}\ [2\pi] \\ DC = DB \end{cases}$ alors $r_1(C) = B$ ;
+
+$r_2(B) = B$ (centre) et $r_2(C) = A$ ($BC = BA$ et $(\overrightarrow{BC} ; \overrightarrow{BA}) = \dfrac{2\pi}{3}$) ; $s_1(B) = B$ et $s_1(C) = A$ ($(BD)$ est la médiatrice de $[AC]$).
+
+**2. a)** $g(B) = r_1 \circ s_2(B) = r_1(B) = A$ ; $g(C) = r_1 \circ s_2(C) = r_1(C) = B$.
+
+**b)** $g$ est la composée d'un déplacement et d'un antidéplacement, donc c'est un antidéplacement ; et parce que les segments $[BA]$ et $[CB]$ n'ont pas la même médiatrice, $g$ n'est pas une réflexion : $g$ est une symétrie glissée.
+
+Écrivons $g$ sous sa forme réduite :
+
+$g = r_1 \circ s_2 = S_{(DB)} \circ S_{(DJ)} \circ S_{(BC)} = S_{(DB)} \circ S_{(KJ)} \circ S_{(IJ)} = t_{\overrightarrow{CO}} \circ S_{(IJ)}$
+
+(car $S_{(DJ)} \circ S_{(BC)}$ et $S_{(KJ)} \circ S_{(IJ)}$ sont la symétrie centrale de centre $J$, et $S_{(DB)} \circ S_{(KJ)} = t_{\overrightarrow{CO}}$ puisque $(KJ) \parallel (DB)$).
+
+Le vecteur $\overrightarrow{CO}$ est un vecteur directeur de l'axe $(IJ)$ ; on en déduit que $g$ est la symétrie glissée de vecteur $\overrightarrow{CO}$ et d'axe $(IJ)$.
+
+**3. a)** $(E)$ est l'ellipse de foyers $C$ et $B$ passant par le point $O$ ; son grand axe mesure $2a$. $(E)$ étant l'ensemble des points $M$ du plan qui vérifient la relation $MC + MB = 2a$, on en déduit que $OB + OC = 2a$.
+
+Or d'après la figure $KC = OB$ et $KB = OC$, d'où $KC + KB = 2a$, donc $K \in (E)$.
+
+D'autre part, nous savons que le triangle $DPB$ est isocèle rectangle en $P$ (car $P$ est sur la médiatrice $(AC)$ de $[BD]$), donc l'angle $\widehat{PBD}$ mesure $\dfrac{\pi}{4}$ radian. On en déduit que le triangle $OPB$ est également isocèle rectangle en $O$, donc $OP = OB$, d'où : $CP = CO + OP = CO + OB = 2a$.
+
+**b)** Les deux sommets de l'axe focal sont les points d'intersection de $(E)$ avec le grand axe $(BC)$ ; ce sont aussi les points d'intersection de $(BC)$ avec le cercle $\mathscr{C}_1(J ; r)$ où $r = \dfrac{1}{2}CP = a$ ($J$ est le centre de l'ellipse).
+
+Les deux autres sommets sont les points d'intersection de $(E)$ avec son petit axe (la médiatrice de $[BC]$) : ce sont les points de cette médiatrice situés à la distance $a$ de $B$, c'est-à-dire ses points d'intersection avec le cercle de centre $B$ et de rayon $a$ ; ils sont symétriques par rapport à $J$.
+
+**4. a)** Nous savons que chacune des isométries $r_1$, $r_2$, $s_1$, $g$ transforme une ellipse en une ellipse isométrique ; il suffit donc de déterminer les images des deux foyers par chacune de ces isométries. D'après 1.b) et 2.a) : $r_1(B) = A$ et $r_1(C) = B$ ; $r_2(B) = B$ et $r_2(C) = A$ ; $s_1(B) = B$ et $s_1(C) = A$ ; $g(B) = A$ et $g(C) = B$.
+
+On constate que les quatre isométries transforment la paire de foyers $\{B ; C\}$ en $\{A ; B\}$ ; il s'ensuit que les quatre courbes $E_1$, $E_2$, $E_3$ et $E_4$ se confondent avec l'ellipse $(E')$ de foyers $A$ et $B$ et de grand axe $2a$, qui passe par $O$ (car $OA + OB = OC + OB = 2a$).
+
+**b)** Calculons l'image de $K$ par chacune des transformations $r_1$, $r_2$, $s_1$ et $g$ :
+
+$r_1(K) = K_1 = O$ ; $r_2(K) = K_2 = L'$ ; $s_1(K) = K_3 = L$ ; $g(K) = K_4 = O'$, avec $L' = S_{(AB)}(L)$ et $O' = S_{(AB)}(O)$ ($g(K) = r_1 \circ s_2(K)$ et $s_2(K)$ est le symétrique de $K$ par rapport à $(BC)$).
+
+Nous constatons enfin que les quatre points appartiennent à $(E')$ : comme $K \in (E)$, l'image de $K$ par chacune des isométries appartient à l'image de $(E)$, qui est $(E')$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 184). "
+           "Erreurs du corrigé corrigées : en 1.b) il écrit d'abord « $r_1(B) = D$ » (il le corrige lui-même en 4.a) : $r_1(B) = A$) ; "
+           "en 4.b) il calcule $g(K) = r_1 \\circ S_1(K) = r_1(L) = O$ alors que $g = r_1 \\circ s_2$ : $g(K)$ est le symétrique $O'$ de $O$ par rapport à $(AB)$. "
+           "Compléments : la justification « pas même médiatrice » de la nature de $g$, l'égalité $S_{(DB)} \\circ S_{(KJ)} = t_{\\overrightarrow{CO}}$, la construction des sommets du petit axe en 3.b) (phrase incomplète dans le corrigé) et le passage de $(E')$ par $O$. "
+           "Contrôlé sur $A = 0$, $B = 1$, $D = e^{i\\pi/3}$."),
+   checks=[
+    "(lambda w: (lambda D, C: close(D + exp(-I*pi/3)*(1 - D), 0) and close(D + exp(-I*pi/3)*(C - D), 1) and close(1 + exp(2*I*pi/3)*(C - 1), 0))(w, 1 + w))(exp(I*pi/3))",
+    "(lambda w: (lambda D, C: (lambda s2: close(D + exp(-I*pi/3)*(s2(1) - D), 0) and close(D + exp(-I*pi/3)*(s2(C) - D), 1))(lambda z: 1 + ((C - 1)/Abs(C - 1))**2*conjugate(z - 1)))(w, 1 + w))(exp(I*pi/3))",
+    "(lambda w: (lambda D, C, O: (lambda Ip, J, z: (lambda s2: close(D + exp(-I*pi/3)*(s2(z) - D), Ip + ((J - Ip)/Abs(J - Ip))**2*conjugate(z - Ip) + O - C))(lambda u: 1 + ((C - 1)/Abs(C - 1))**2*conjugate(u - 1)))(Rational(1, 2), (2 + w)/2, Rational(3, 10) + Rational(7, 10)*I))(w, 1 + w, (1 + w)/2))(exp(I*pi/3))",
+    "(lambda w: (lambda C, D, O: (lambda K, P: close(Abs(K - 1) + Abs(K - C), Abs(O - 1) + Abs(O - C)) and close(Abs(C - P), Abs(O - 1) + Abs(O - C)) and close(re((1 - P)*conjugate(D - P)), 0))((C + D)/2, O - Rational(1, 2)*(C/Abs(C))))(1 + w, w, (1 + w)/2))(exp(I*pi/3))",
+    "(lambda w: (lambda C, D, O: (lambda K: (lambda K4: close(K4, conjugate(O)) and close(Abs(K4) + Abs(K4 - 1), Abs(O) + Abs(O - 1)))(D + exp(-I*pi/3)*(1 + ((C - 1)/Abs(C - 1))**2*conjugate(K - 1) - D)))((C + D)/2))(1 + w, w, (1 + w)/2))(exp(I*pi/3))",
+    "(lambda w: (lambda C, D, O: (lambda K: close(D + exp(-I*pi/3)*(K - D), O) and close(1 + exp(2*I*pi/3)*(K - 1), conjugate(D/2)) and close(Abs(conjugate(D/2)) + Abs(conjugate(D/2) - 1), Abs(O) + Abs(O - 1)))((C + D)/2))(1 + w, w, (1 + w)/2))(exp(I*pi/3))",
+])
+
+_add("bac-c-2001-sn-math-ex3", FN, r"""
+**Partie A**
+
+**1.** $\forall x \in \mathbb{R}$, $g_m(x) = x^2 + 2x - 2m$ où $m$ est un paramètre réel non nul. $g_m(x) = 0$ ; on a : $\Delta' = 1 + 2m$.
+
+- $\Delta' < 0 \iff m < -\dfrac{1}{2}$ : l'équation n'admet pas de solution ;
+- $\Delta' = 0 \iff m = -\dfrac{1}{2}$ : l'équation admet une solution double ($x = -1$) ;
+- $\Delta' > 0 \iff m > -\dfrac{1}{2}$ ($m \neq 0$) : l'équation admet deux solutions différentes $x'$ et $x''$ avec $x' < x''$.
+
+**2.** D'après 1) : $x' = -1 - \sqrt{1 + 2m}$ ; $x'' = -1 + \sqrt{1 + 2m}$, donc :
+
+- pour $-\dfrac{1}{2} < m < 0$ : $0 < 2m + 1 < 1 \Rightarrow -1 + \sqrt{1 + 2m} < 0$ et $-1 - \sqrt{1 + 2m} > -2$ ; d'où $-2 < x' < x'' < 0$ ;
+- pour $m > 0$ : $2m + 1 > 1 \Rightarrow -1 - \sqrt{1 + 2m} < -2$ et $-1 + \sqrt{1 + 2m} > 0$ ; d'où $x' < -2 < 0 < x''$.
+
+Dans la suite du problème on considère $m > 0$.
+
+**Partie B : étude d'une famille de fonctions** $f_m(x) = x + m\ln\left|\dfrac{x + 2}{x}\right|$.
+
+**1. a)** $D_f = \mathbb{R} \setminus \{-2 ; 0\}$.
+
+Calcul des limites aux bornes :
+
+- $\lim\limits_{x \to -\infty} f_m(x) = -\infty$ ; $\lim\limits_{x \to -2^-} f_m(x) = -\infty$ ;
+- $\lim\limits_{x \to -2^+} f_m(x) = -\infty$ ; $\lim\limits_{x \to 0^-} f_m(x) = +\infty$ ;
+- $\lim\limits_{x \to 0^+} f_m(x) = +\infty$ ; $\lim\limits_{x \to +\infty} f_m(x) = +\infty$.
+
+**b)** $f_m'(x) = 1 + m\,\dfrac{\frac{x - x - 2}{x^2}}{\frac{x + 2}{x}} = 1 + m\,\dfrac{-2}{x^2} \times \dfrac{x}{x + 2} = 1 + m\,\dfrac{-2}{x(x + 2)} = \dfrac{x^2 + 2x - 2m}{x(x + 2)}$.
+
+On remarque : $f_m'(x) = \dfrac{g_m(x)}{x(x + 2)}$, où $g_m$ est celle définie dans la partie A. Comme $m > 0$, on a $g_m(x) \leq 0$ si $x \in [x' ; x'']$ et $g_m(x) \geq 0$ ailleurs. D'où le tableau de variations de $f_m$ :
+
+| $x$ | $-\infty$ | | $x'$ | | $-2$ | | $0$ | | $x''$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $g_m(x)$ | | $+$ | $0$ | $-$ | | $-$ | | $-$ | $0$ | $+$ | |
+| $x(x + 2)$ | | $+$ | | $+$ | $0$ | $-$ | $0$ | $+$ | | $+$ | |
+| $f_m'(x)$ | | $+$ | $0$ | $-$ | ‖ | $+$ | ‖ | $-$ | $0$ | $+$ | |
+| $f_m(x)$ | $-\infty$ | $\nearrow$ | $y'$ | $\searrow$ | $-\infty$ ‖ $-\infty$ | $\nearrow$ | $+\infty$ ‖ $+\infty$ | $\searrow$ | $y''$ | $\nearrow$ | $+\infty$ |
+
+avec $y' = f_m(x')$ et $y'' = f_m(x'')$.
+
+**2. a)** $\forall m > 0$, $I(x_0 ; y_0) \in C_m \iff \forall m > 0$, $x_0 + m\ln\left|\dfrac{x_0 + 2}{x_0}\right| = y_0 \iff \forall m > 0$, $x_0 - y_0 + m\ln\left|\dfrac{x_0 + 2}{x_0}\right| = 0 \iff$
+
+$\begin{cases} \ln\left|\dfrac{x_0 + 2}{x_0}\right| = 0 \\ x_0 - y_0 = 0 \end{cases} \iff \begin{cases} \left|\dfrac{x_0 + 2}{x_0}\right| = 1 \\ x_0 = y_0 \end{cases} \iff \begin{cases} x_0 + 2 = x_0 \text{ ou } x_0 + 2 = -x_0 \\ x_0 = y_0 \end{cases} \iff \begin{cases} x_0 = -1 \\ y_0 = -1 \end{cases}$
+
+D'où $I(-1 ; -1)$.
+
+Ce point vérifie bien $f_m(2a - x) = 2b - f_m(x)$ où $(a ; b) = (-1 ; -1)$ : pour $x \in D_f$, $-2 - x \in D_f$ et
+
+$f_m(-2 - x) = -2 - x + m\ln\left|\dfrac{-2 - x + 2}{-2 - x}\right| = -2 - x + m\ln\left|\dfrac{x}{x + 2}\right| = -2 - x - m\ln\left|\dfrac{x + 2}{x}\right| = -2 - f_m(x)$.
+
+Donc le point $I(-1 ; -1)$ est bien un centre de symétrie de toutes les courbes $C_m$.
+
+**b)** D'après les limites, la courbe $C_m$ possède deux asymptotes verticales d'équations respectives $x = 0$ et $x = -2$.
+
+Calculons les coefficients de l'équation de son asymptote oblique $\Delta$ :
+
+- $a = \lim\limits_{x \to -\infty} \dfrac{f_m(x)}{x} = \lim\limits_{x \to -\infty} \left(1 + \dfrac{m\ln\left|\frac{x + 2}{x}\right|}{x}\right) = 1$ ;
+- $b = \lim\limits_{x \to -\infty} \big(f_m(x) - x\big) = \lim\limits_{x \to -\infty} m\ln\left|\dfrac{x + 2}{x}\right| = 0$ (de même en $+\infty$).
+
+On a donc l'équation de $\Delta$ : $y = x$.
+
+Déterminons la position relative de $C_m$ par rapport à $\Delta$ ; pour cela étudions le signe de $f_m(x) - x = m\ln\left|\dfrac{x + 2}{x}\right|$ ; $m > 0$ et $m\ln\left|\dfrac{x + 2}{x}\right| \geq 0 \iff \left|\dfrac{x + 2}{x}\right| \geq 1$. On a trois cas :
+
+- $x \in\ ]-\infty ; -2[\ \Rightarrow x < x + 2 < 0$ ; donc $0 < \dfrac{x + 2}{x} < 1$, d'où $\ln\left|\dfrac{x + 2}{x}\right| < 0$ : $f_m(x) - x < 0$, donc $\Delta$ est au-dessus de $C_m$ ;
+- $x \in\ ]0 ; +\infty[\ \Rightarrow \dfrac{x + 2}{x} > 1$ ; donc $\ln\left|\dfrac{x + 2}{x}\right| > 0$ : $f_m(x) - x > 0$, donc $\Delta$ est au-dessous de $C_m$ ;
+- $x \in\ ]-2 ; 0[$ : on distingue deux cas :
+  1. $-2 < x < -1 \Rightarrow 0 < x + 2 < 1 < -x \Rightarrow -1 < \dfrac{x + 2}{x} < 0$, d'où $\ln\left|\dfrac{x + 2}{x}\right| < 0$ ; donc $f_m(x) - x < 0$, d'où $\Delta$ est au-dessus de $C_m$ ;
+  2. $-1 < x < 0 \Rightarrow 0 < -x < 1 < x + 2 < 2 \Rightarrow \dfrac{x + 2}{x} < -1$, d'où $\left|\dfrac{x + 2}{x}\right| > 1$ ; on en déduit que $\ln\left|\dfrac{x + 2}{x}\right| > 0$, d'où $f_m(x) - x > 0$ ; donc $\Delta$ est au-dessous de $C_m$.
+
+On résume la position relative dans le tableau suivant :
+
+| $x$ | $-\infty$ | | $-2$ | | $-1$ | | $0$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|---|---|
+| $f_m(x) - x$ | | $-$ | ‖ | $-$ | $0$ | $+$ | ‖ | $+$ | |
+| Position relative | | $\Delta$ au-dessus de $C_m$ | ‖ | $\Delta$ au-dessus de $C_m$ | $I$ | $C_m$ au-dessus de $\Delta$ | ‖ | $C_m$ au-dessus de $\Delta$ | |
+
+**c)** Représentation graphique de $C_1$ (et de $C_2$, partie C) : figure du corrigé non reproduite. Pour $m = 1$ : $x' = -1 - \sqrt{3}$, $x'' = -1 + \sqrt{3}$, $y' = f_1(x') \approx -4{,}05$ et $y'' = f_1(x'') = -2 - y' \approx 2{,}05$.
+
+**Partie C**
+
+$\varphi_m : M(z) \mapsto M'(z')$ tel que $z' = \dfrac{1}{2}\big[(1 + m) + (1 - m)i\big]z + \dfrac{1}{2}\big[(1 - m) + (1 - m)i\big]\bar{z}$, où $m \in \mathbb{R}_+^* \setminus \{1\}$.
+
+**1. a)** $\varphi_m(M) = M' \iff x' + iy' = \dfrac{1}{2}\big[(1 + m) + (1 - m)i\big](x + iy) + \dfrac{1}{2}\big[(1 - m) + (1 - m)i\big](x - iy) \iff \begin{cases} x' = \dfrac{1}{2}(2x) = x \\ y' = (1 - m)x + my \end{cases}$
+
+**b)** L'ensemble des points invariants par $\varphi_m$ est l'ensemble des points vérifiant $\varphi_m(M) = M$ :
+
+$\varphi_m(M) = M \iff \begin{cases} x = x \\ y = (1 - m)x + my \end{cases} \iff (1 - m)(x - y) = 0 \iff y = x$ (car $m \neq 1$) $\iff M \in \Delta$.
+
+**c)** $\overrightarrow{MM'}\begin{pmatrix} x - x \\ (1 - m)x + my - y \end{pmatrix} = \overrightarrow{MM'}\begin{pmatrix} 0 \\ (1 - m)(x - y) \end{pmatrix}$ ; puisque $M \notin \Delta$ et $m \neq 1$, alors $\overrightarrow{MM'}$ est non nul et colinéaire à $\vec{\jmath}$, d'où $(MM')$ est parallèle à la droite fixe $(\Delta') = (y'Oy)$, de vecteur directeur $\vec{\jmath}$.
+
+**d)** $M_0$, projeté de $M$ sur $\Delta$ parallèlement à $(y'Oy)$, a pour coordonnées $(x ; x)$ :
+
+$\overrightarrow{M_0M'} = \overrightarrow{M_0M} + \overrightarrow{MM'} = (y - x)\vec{\jmath} + (1 - m)(x - y)\vec{\jmath} = (1 + m - 1)(y - x)\vec{\jmath} = m\overrightarrow{M_0M}$.
+
+**2. a)** $f_1(x) = x + \ln\left|\dfrac{x + 2}{x}\right|$ et $\varphi_m(M) = M' \iff \begin{cases} x' = x \\ y' = (1 - m)x + my \end{cases}$ ;
+
+si $M(x ; y) \in C_1$, alors $y = f_1(x)$, d'où $y' = (1 - m)x + mx + m\ln\left|\dfrac{x + 2}{x}\right| = x' + m\ln\left|\dfrac{x' + 2}{x'}\right| = f_m(x')$ : $M'(x' ; y') \in C_m$. Réciproquement, tout point $M'(x' ; f_m(x'))$ de $C_m$ est l'image du point $M(x' ; f_1(x'))$ de $C_1$. Donc $\varphi_m(C_1) = C_m$.
+
+On en déduit que pour construire $C_m$ il suffit de prendre un point $M(x ; y)$ de $C_1$ et son projeté $M_0(x ; x)$ sur $\Delta$ parallèlement à $(y'Oy)$ ; $M'$ sera alors le point de la droite $(M_0M)$ qui vérifie : $\overrightarrow{M_0M'} = m\overrightarrow{M_0M}$.
+
+**b)** Construction de $C_2$ : voir la représentation faite dans la partie B (figure du corrigé non reproduite) ; chaque point de $C_2$ s'obtient en doublant l'écart vertical entre $C_1$ et $\Delta$.
+
+**Partie D : étude de la convergence d'une suite numérique**
+
+**1.** Pour $0 < \lambda < 1$ et $\lambda \leq x \leq 1$ : $x > 0 \Rightarrow \dfrac{x + 2}{x} > 1 \Rightarrow \ln\left|\dfrac{x + 2}{x}\right| > 0$ ; il s'ensuit que pour $m > 0$, $x + (m + 1)\ln\left|\dfrac{x + 2}{x}\right| > x + m\ln\left|\dfrac{x + 2}{x}\right|$, donc $f_{m+1}(x) > f_m(x)$. On en déduit que :
+
+$A(\lambda) = \displaystyle\int_\lambda^1 \big(f_{m+1}(x) - f_m(x)\big)\,dx = \int_\lambda^1 \ln\left|\dfrac{x + 2}{x}\right| dx = \int_\lambda^1 \ln\dfrac{x + 2}{x}\,dx$ (en unités d'aire, $1$ u.a. $= 1$ cm²).
+
+Posons $\begin{cases} u'(x) = 1 \\ v(x) = \ln\dfrac{x + 2}{x} \end{cases} \Rightarrow \begin{cases} u(x) = x \\ v'(x) = \dfrac{-2}{x(x + 2)} \end{cases}$ ;
+
+$A(\lambda) = \left[x\ln\dfrac{x + 2}{x}\right]_\lambda^1 + \displaystyle\int_\lambda^1 \dfrac{2}{x + 2}\,dx = \ln 3 - \lambda\ln\dfrac{\lambda + 2}{\lambda} + 2\ln 3 - 2\ln(\lambda + 2) = 3\ln 3 - (\lambda + 2)\ln(\lambda + 2) + \lambda\ln\lambda$.
+
+Donc $\lim\limits_{\lambda \to 0^+} A(\lambda) = \lim\limits_{\lambda \to 0^+} \big(3\ln 3 - (\lambda + 2)\ln(\lambda + 2) + \lambda\ln\lambda\big) = 3\ln 3 - 2\ln 2 = \ln\dfrac{27}{4}$ (car $\lim\limits_{\lambda \to 0^+} \lambda\ln\lambda = 0$).
+
+**2. a)** Pour $x > 0$, $h(x) = \ln\left(1 + \dfrac{2}{x}\right)$ ; $h'(x) = \dfrac{x - x - 2}{x^2} \times \dfrac{x}{x + 2} = \dfrac{-2}{x(x + 2)} < 0$ ; on en déduit que $h$ est décroissante sur $]0 ; 1]$.
+
+Pour $1 \leq p \leq n - 1$ nous avons : $x \in \left[\dfrac{p}{n} ; \dfrac{p + 1}{n}\right] \Rightarrow h\left(\dfrac{p + 1}{n}\right) \leq h(x) \leq h\left(\dfrac{p}{n}\right) \Rightarrow$
+
+$\displaystyle\int_{\frac{p}{n}}^{\frac{p+1}{n}} h\left(\dfrac{p + 1}{n}\right) dx \leq \int_{\frac{p}{n}}^{\frac{p+1}{n}} h(x)\,dx \leq \int_{\frac{p}{n}}^{\frac{p+1}{n}} h\left(\dfrac{p}{n}\right) dx \Rightarrow \dfrac{1}{n}h\left(\dfrac{p + 1}{n}\right) \leq \int_{\frac{p}{n}}^{\frac{p+1}{n}} h(x)\,dx \leq \dfrac{1}{n}h\left(\dfrac{p}{n}\right)$.
+
+**b)** En sommant pour $p$ allant de $1$ à $n - 1$ (relation de Chasles) : $\dfrac{1}{n}\displaystyle\sum_{p=1}^{n-1} h\left(\dfrac{p + 1}{n}\right) \leq \int_{\frac{1}{n}}^{1} h(x)\,dx \leq \dfrac{1}{n}\sum_{p=1}^{n-1} h\left(\dfrac{p}{n}\right)$.
+
+Or $h(x) = \ln\dfrac{x + 2}{x}$, donc $\displaystyle\int_{\frac{1}{n}}^{1} h(x)\,dx = A\left(\dfrac{1}{n}\right)$ ; de plus $\dfrac{1}{n}\displaystyle\sum_{p=1}^{n-1} h\left(\dfrac{p + 1}{n}\right) = S_n - \dfrac{1}{n}h\left(\dfrac{1}{n}\right)$ et $\dfrac{1}{n}\displaystyle\sum_{p=1}^{n-1} h\left(\dfrac{p}{n}\right) = S_n - \dfrac{1}{n}h(1) \leq S_n$.
+
+Donc $S_n - \dfrac{1}{n}h\left(\dfrac{1}{n}\right) \leq A\left(\dfrac{1}{n}\right) \leq S_n$ ; il s'ensuit que $A\left(\dfrac{1}{n}\right) \leq S_n$ et $S_n \leq A\left(\dfrac{1}{n}\right) + \dfrac{1}{n}h\left(\dfrac{1}{n}\right)$ ;
+
+soit $A\left(\dfrac{1}{n}\right) \leq S_n \leq A\left(\dfrac{1}{n}\right) + \dfrac{1}{n}h\left(\dfrac{1}{n}\right)$ $\quad (1)$.
+
+**c)** Posons $\lambda = \dfrac{1}{n}$ : $n \to +\infty \iff \lambda \to 0^+$, d'où $\lim\limits_{n \to +\infty} A\left(\dfrac{1}{n}\right) = \ln\dfrac{27}{4}$.
+
+$\lim\limits_{n \to +\infty} \dfrac{1}{n}h\left(\dfrac{1}{n}\right) = \lim\limits_{n \to +\infty} \dfrac{1}{n}\ln(1 + 2n) = \lim\limits_{n \to +\infty} \dfrac{\ln(1 + 2n)}{1 + 2n} \times \dfrac{1 + 2n}{n} = 0 \times 2 = 0$.
+
+En passant à la limite, l'inégalité $(1)$ se conserve, d'où : $\ln\dfrac{27}{4} \leq \lim\limits_{n \to +\infty} S_n \leq \ln\dfrac{27}{4} + 0$ ; d'où $\lim\limits_{n \to +\infty} S_n = \ln\dfrac{27}{4}$ (théorème des gendarmes).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 184-188). "
+           "Coquilles du corrigé corrigées : « $x \\in\\ ]-\\infty ; 2[$ » pour $]-\\infty ; -2[$ en B.2.b) ; « $\\ln\\frac{22}{4}$ » pour $\\ln\\frac{27}{4}$ en D.2.c) ; "
+           "en D.2.b) il somme l'encadrement de $p = 1$ à $n$ alors qu'il ne vaut que pour $p \\leq n - 1$ : la somme est faite de $1$ à $n - 1$ ; "
+           "en A.2) le cas $m < 0$ suppose $m > -\\frac12$ (deux racines). "
+           "Compléments : la réciproque de $\\varphi_m(C_1) = C_m$ et les valeurs $y'$, $y''$ pour $m = 1$ (les figures ne sont pas reproduites)."),
+   checks=[
+    "solve(x**2 + 2*x - 2*Rational(3, 2), x) == [-3, 1]",
+    "same(diff(x + Rational(5, 2)*log((x + 2)/x), x), (x**2 + 2*x - 5)/(x*(x + 2)))",
+    "close((-2 - Rational(7, 3)) + 3*log(Abs((-2 - Rational(7, 3) + 2)/(-2 - Rational(7, 3)))), -2 - (Rational(7, 3) + 3*log(Abs((Rational(7, 3) + 2)/Rational(7, 3)))))",
+    "lim((x + 2*log(Abs((x + 2)/x))) - x, -oo, 0) and lim((x + 2*log(Abs((x + 2)/x)))/x, oo, 1)",
+    "log(Abs((Rational(-3, 2) + 2)/Rational(-3, 2))) < 0 and log(Abs((Rational(-1, 2) + 2)/Rational(-1, 2))) > 0 and log(Abs((-3 + 2)/(-3))) < 0",
+    "close(re(Rational(1, 2)*((1 + 3) + (1 - 3)*I)*(2 + 5*I) + Rational(1, 2)*((1 - 3) + (1 - 3)*I)*(2 - 5*I)), 2) and close(im(Rational(1, 2)*((1 + 3) + (1 - 3)*I)*(2 + 5*I) + Rational(1, 2)*((1 - 3) + (1 - 3)*I)*(2 - 5*I)), (1 - 3)*2 + 3*5)",
+    "same((1 - 3)*x + 3*(x + log((x + 2)/x)), x + 3*log((x + 2)/x))",
+    "close(-1 - sqrt(3) + log(Abs((1 - sqrt(3))/(-1 - sqrt(3)))), -4.0490, 1e-3) and close(-1 + sqrt(3) + log(Abs((1 + sqrt(3))/(-1 + sqrt(3)))), 2.0490, 1e-3)",
+    "integ(log((x + 2)/x), Rational(1, 4), 1, 3*log(3) - (Rational(1, 4) + 2)*log(Rational(1, 4) + 2) + Rational(1, 4)*log(Rational(1, 4)))",
+    "close(limit(3*log(3) - (x + 2)*log(x + 2) + x*log(x), x, 0, '+'), log(Rational(27, 4)))",
+    "same(diff(log(1 + 2/x), x), -2/(x*(x + 2)))",
+    "(lambda n: (lambda S, A: S - log(1 + 2*n)/n <= A and A <= S - log(3)/n)(sum(log(1 + 2*Rational(n, p))/n for p in range(1, n + 1)), 3*log(3) - (Rational(1, n) + 2)*log(Rational(1, n) + 2) + log(Rational(1, n))/n))(7)",
+    "lim(log(1 + 2*x)/x, oo, 0)",
+])
