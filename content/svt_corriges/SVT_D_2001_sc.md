@@ -2,7 +2,6 @@
 sujet: SVT_D_2001_sc
 source: non_officiel
 fichier: SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf
-sans_reponse: exercice 4, question 2.1 (légendes 1 à 7 du document 3 illisibles sur le scan)
 ---
 
 ## Exercice 1
@@ -40,36 +39,44 @@ _Correction : le corrigé non officiel ajoute « il y aura une forte concentrati
 **4.2.** Si la plante est O//O R//B : toute la descendance a une corolle ouverte (avec [f B] : 1/2 [O RB], 1/2 [O B]). Si elle est O//f R//B : la moitié de la descendance a une corolle ouverte et l'autre moitié une corolle fermée ; avec [f B] : [O RB] 1/4, [O B] 1/4, [f RB] 1/4, [f B] 1/4 ; avec [f R] : [O R] 1/4, [O RB] 1/4, [f R] 1/4, [f RB] 1/4. Parmi les 165 plantes roses, on attend environ 1/3 d'homozygotes O//O et 2/3 d'hétérozygotes O//f.
 _Correction : le corrigé non officiel ne traite que le cas O//f ; une plante rose à corolle ouverte peut aussi être O//O, qui donne une descendance entièrement à corolle ouverte._
 
-## Exercice 4 [redige]
+## Exercice 4
 **1.** Le document 1 est le brin transcrit du gène ; l'ARN messager lui est complémentaire (A–U, T–A, C–G, G–C) :
 - brin d'ADN : CCT CTC GCA CCG AAG AAG ATG TGA GGA ;
-- ARNm : GGA GAG CGU GGC UUC UUC UAC ACU CCU ;
-- d'après le code génétique (document 2), séquence des acides aminés : Gly – Glu (acide glutamique) – Arg – Gly – Phe – Phe – Tyr – Thr – Pro.
+- ARNm (partie codante) : GGA GAG CGU GGC UUC UUC UAC ACU CCU ;
+- d'après le code génétique (document 2), séquence des acides aminés : Gly – Glu – Arg – Gly – Phe – Phe – Tyr – Thr – Pro.
 
-**2.1.** D'après la position des organites et le document 4 : A : réticulum endoplasmique granuleux (rugueux) ; B : appareil de Golgi ; C : grains (vésicules) de sécrétion ; D : mitochondries. Les numéros 1 à 7 désignent les autres structures de la cellule (noyau, nucléole, enveloppe nucléaire, membrane plasmique, cytoplasme…), que le scan ne permet pas d'attribuer avec certitude.
+**2.1.** Légende : 1 = membrane plasmique ; 2 = chromatine ; 3 = enveloppe nucléaire ; 4 = pore nucléaire ; 5 = hyaloplasme ; 6 = mitochondrie ; 7 = vésicule d'exocytose. A = réticulum endoplasmique granuleux ; B = appareil de Golgi ; C = vésicules golgiennes (grains de sécrétion) ; D = noyau.
 
-**2.2.** Cette cellule a été prélevée dans le pancréas, au niveau d'un îlot de Langerhans : c'est une cellule β.
+**2.2.** Une cellule sécrétrice d'insuline (hormone) est une cellule endocrine : elle appartient au pancréas endocrine, plus précisément c'est une cellule β des îlots de Langerhans.
 
-**3.1.** La radioactivité de l'organite A est maximale dès le début (environ 30 % à 5 min), puis diminue rapidement ; celle de l'organite B augmente, atteint un maximum (30 %) vers 20 à 25 minutes, puis diminue ; celle de l'organite C n'apparaît qu'après 20 à 30 minutes et augmente progressivement jusqu'à la fin ; celle de l'organite D reste faible et à peu près constante.
+**3.1.** Au bout de 5 minutes, la radioactivité est maximale (30 %) dans le réticulum endoplasmique granuleux (organite A) ; elle y chute très vite, pendant qu'elle augmente très vite dans l'appareil de Golgi (organite B), où elle est maximale vers 20 à 25 minutes : il y a transfert de radioactivité d'un organite à l'autre. Ensuite, vers une vingtaine de minutes, la radioactivité apparaît et augmente progressivement dans les vésicules golgiennes ou grains de sécrétion (organite C), alors qu'elle chute dans l'appareil de Golgi. Le noyau (organite D) garde une radioactivité très faible et constante tout au long de l'expérience.
 
-**3.2.** La phénylalanine radioactive est d'abord incorporée dans les protéines au niveau du réticulum endoplasmique granuleux (A, synthèse sur les ribosomes) ; les protéines passent ensuite dans l'appareil de Golgi (B), où elles sont modifiées et concentrées, puis dans les grains de sécrétion (C), qui les déversent hors de la cellule par exocytose. Les molécules sécrétées suivent donc le trajet REG → appareil de Golgi → grains de sécrétion → milieu extracellulaire.
+**3.2.** Ce transfert traduit la biosynthèse et le cheminement des protéines : les acides aminés arrivés au niveau des ribosomes du réticulum endoplasmique granuleux (organite A) sont intégrés dans une chaîne polypeptidique (traduction de l'ARNm) ; les molécules protéiques synthétisées (ici l'insuline) passent dans les cavités du réticulum puis dans celles de l'appareil de Golgi (organite B), où elles subissent une maturation (acquisition de la structure définitive) et sont concentrées ; l'insuline est enfin accumulée dans les vésicules golgiennes (organite C), dont le contenu est expulsé par exocytose quand les cellules β sont sollicitées par une hyperglycémie.
 
-**3.3.** L'organite D (mitochondrie) ne fait pas partie du trajet de la sécrétion : sa faible radioactivité, constante, correspond à l'incorporation de l'acide aminé dans ses propres protéines ; il intervient en fournissant l'énergie (ATP) nécessaire à la synthèse et à la sécrétion.
+**3.3.** Le noyau (organite D) a une radioactivité très faible, qui ne varie pas : il n'utilise pratiquement pas la phénylalanine marquée et ne fait pas partie du trajet de l'insuline ; il intervient en amont, par la transcription du gène de l'insuline en ARNm.
+_Correction : le corrigé non officiel parle d'une radioactivité « nulle » ; le document 4 montre une radioactivité très faible mais constante pour l'organite D._
 
-**4.1.** La synthèse et la sécrétion de l'insuline nécessitent de l'énergie (ATP), fournie par la respiration cellulaire.
+**4.1.** En présence d'un inhibiteur respiratoire, la synthèse et la sécrétion d'insuline s'arrêtent : cette synthèse (et la sécrétion qui la suit) consomme de l'énergie, normalement fournie sous forme d'ATP par la respiration cellulaire.
 
-**4.2.** Le DNP agit au niveau des mitochondries (organite D), siège de la respiration cellulaire et de la production d'ATP.
+**4.2.** Le DNP agit au niveau de la mitochondrie (n° 6), siège de la respiration cellulaire et de la production d'ATP, plus précisément au niveau de ses membranes.
 
-**5.1.** Pour de faibles concentrations de glucose (jusqu'à environ 90 mg/100 mL), la sécrétion d'insuline est très faible ; au-delà, elle augmente fortement avec la concentration de glucose (de 90 à 300 mg/100 mL), puis plus lentement, vers une valeur maximale (environ 240 unités à 500 mg/100 mL). La sécrétion d'insuline dépend donc de la concentration de glucose : elle est déclenchée par l'hyperglycémie.
+**5.1.** Pour de faibles concentrations de glucose (jusqu'à environ 90 mg/100 mL), la sécrétion d'insuline est très faible ; entre 90 et 300 mg/100 mL, elle augmente fortement avec la concentration de glucose ; au-delà, elle n'augmente plus que faiblement (environ 240 unités à 500 mg/100 mL) : tout se passe comme si les cellules β avaient atteint leur capacité maximale de synthèse d'insuline. La sécrétion d'insuline est donc stimulée par l'élévation de la concentration de glucose (hyperglycémie).
 
-**5.2.** Hypothèses : le glucose extracellulaire se fixe sur des récepteurs membranaires de la cellule β, ce qui déclenche la sécrétion ; le glucose entre dans la cellule et son utilisation (dégradation, production d'ATP) déclenche l'exocytose des grains d'insuline ; le glucose stimule la synthèse de l'insuline (expression du gène).
+**5.2.** Hypothèses :
+- la concentration de glucose extracellulaire agit sur la transcription du gène de l'insuline (synthèse d'insuline) ;
+- la concentration de glucose extracellulaire agit sur la vitesse de l'exocytose (libération de l'insuline stockée).
 
-**6.** On obtient une sécrétion d'insuline sans glucose extracellulaire en faisant utiliser par la cellule ses réserves de glycogène : ce n'est pas la présence du glucose à l'extérieur de la cellule qui déclenche la sécrétion, mais l'utilisation (le métabolisme) du glucose à l'intérieur de la cellule ; l'hypothèse de récepteurs membranaires au glucose n'est pas retenue.
+**6.** On peut provoquer une sécrétion d'insuline sans glucose extracellulaire, en faisant utiliser par les cellules β leur glycogène : c'est donc le glucose présent à l'intérieur de la cellule (et son utilisation) qui déclenche la sécrétion d'insuline, et non le glucose extracellulaire lui-même ; l'expérience ne permet pas de préciser le mode d'action de ce glucose intracellulaire.
 
-## Exercice 5 [redige]
-**1.** Arbre généalogique : génération I : le père et la mère, sains ; génération II : l'homme daltonien, ses trois frères (dont un daltonien) et ses trois sœurs (dont une saine qui a des enfants) ; le frère daltonien épouse une femme daltonienne ; la sœur saine épouse un homme à vision normale ; génération III : enfants du frère : une fille et deux garçons, tous daltoniens ; enfants de la sœur : une fille à vision normale, un garçon sain et un garçon daltonien.
+## Exercice 5
+**1.** Arbre généalogique : génération I : le père (I1) et la mère (I2), sains ; génération II : Mr X (II1), daltonien ; ses trois frères II2 (sain), II4 (daltonien) et II6 (sain) ; ses trois sœurs II3, II7 (saines) et II8 (saine) ; II5, épouse daltonienne de II4 ; II9, époux à vision normale de II8 ; génération III : enfants de II4 et II5 : une fille (III1) et deux garçons (III2, III3), tous daltoniens ; enfants de II8 et II9 : une fille à vision normale (III4), un garçon sain (III5) et un garçon daltonien (III6).
 
-**2.** Le daltonisme est récessif : les parents (I), non atteints, ont des fils atteints ; ils portent l'allèle sans l'exprimer. Il est porté par le chromosome X : il ne peut pas être porté par Y, car le père (I) est sain alors que ses fils sont atteints ; la sœur saine, dont le mari est sain, a un fils atteint : elle lui a transmis un X porteur de l'allèle (elle est conductrice) ; le père n'est pas atteint et la mère est conductrice : tous les atteints de la famille sont des garçons, sauf la fille du couple où les deux parents sont daltoniens.
+**2.** Le couple I1 × I2, phénotypiquement sain, a des enfants atteints : l'allèle du daltonisme est récessif (N : vision normale, dominant ; d : daltonisme, récessif).
+Il n'est pas porté par le chromosome Y : le père I1 est sain alors que ses fils II1 et II4 sont atteints, et la fille III1 est atteinte. Il est porté par le chromosome X : les fils atteints II1 et II4 ont reçu leur X de leur mère I2, saine, qui est donc conductrice (XN//Xd) ; de même, III6 est atteint alors que son père II9 est sain : il tient son Xd de sa mère II8, saine et conductrice ; la fille III1 n'est atteinte que parce que ses deux parents (II4 et II5) sont daltoniens.
+_Correction : le corrigé non officiel conclut « puisque le gène apparaît chez les deux sexes, il est porté par X » ; la présence chez les deux sexes exclut seulement le chromosome Y, il faut s'appuyer sur la transmission mère conductrice → fils atteint._
 
-**3.** Génotypes de la génération II (N : vision normale ; d : daltonisme) : l'homme daltonien : Xd//Y ; le frère daltonien : Xd//Y ; sa femme daltonienne : Xd//Xd ; les deux autres frères, sains : XN//Y ; la sœur saine qui a un fils atteint : XN//Xd ; les deux autres sœurs : XN//XN ou XN//Xd ; le mari de la sœur : XN//Y.
-Réponse à l'inquiétude de l'homme daltonien (Xd//Y) : il transmet son chromosome Y à ses fils et son chromosome X (porteur de d) à ses filles. Si sa femme est XN//XN, aucun de ses enfants ne sera atteint : ses fils seront sains, ses filles seront conductrices (XN//Xd). Si sa femme est conductrice (XN//Xd), la moitié de ses fils et la moitié de ses filles risquent d'être daltoniens.
+**3.** Génotypes de la génération II : II1 et II4 : Xd//Y ; II2, II6 et II9 : XN//Y ; II5 : Xd//Xd ; II3 et II7 : XN//XN ou XN//Xd ; II8 : XN//Xd.
+Réponse à l'inquiétude de Mr X (Xd//Y) :
+- si sa femme est XN//XN, tous ses enfants seront sains, mais ses filles seront conductrices (XN//Xd) ;
+- si sa femme est XN//Xd, la moitié de ses enfants (garçons comme filles) risque d'être atteinte ;
+- si sa femme est daltonienne (Xd//Xd), tous ses enfants seront atteints.
