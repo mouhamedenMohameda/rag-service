@@ -264,7 +264,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "incertitudes",
-   "dernière ligne de l'exercice 3 : signe entre B/b et Jaune et second symbole de Longue illisibles, marqués [?]"
+   "dernière ligne de l'exercice 3 : signe entre B/b et Jaune et second symbole de Longue illisibles, marqués [?]",
+   "exercice 3, symboles : le signe après « B/b » (lu « = ») et la lettre après « L/ » (lue « l ») sont raturés sur le scan"
   ],
   "relecteur": null
  },
