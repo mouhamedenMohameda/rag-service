@@ -51,6 +51,7 @@ def test_taxonomie_coherente(tax):
     ids = [s["id"] for s in data["skills"]]
     assert len(ids) == len(set(ids))
     assert 80 <= len(ids) <= 130, "une centaine de savoir-faire en maths"
+    assert all(s.get("statut") == "valide" for s in data["skills"]), "relus face au programme"
     for s in data["skills"]:
         assert s["chapitre"] in data["chapitres"], s["id"]
         assert s["motifs"], s["id"]
@@ -103,10 +104,31 @@ def test_couverture_des_questions(bank, tax):
     src = Counter(ln.source for ln in links)
     direct = src["motifs"] / len(links)
     total = 1 - src["aucun"] / len(links)
-    assert direct >= 0.88, src
-    assert total >= 0.94, src
+    assert direct >= 0.93, src
+    assert total == 1.0, src  # questions restantes classées à la main dans maths.json
     # Chaque question ne pointe que vers des savoir-faire actifs
     assert all(s in tax.skills for ln in links for s in ln.skills)
+
+
+@pytest.mark.parametrize("texte,attendu,absent", [
+    ("calculer l'aire du domaine plan limité par la courbe (C) et l'axe des abscisses.", "math.in.aire", "math.fn.limites"),
+    ("Montrer que $f(\\alpha) = \\dfrac{2(1-\\alpha)^2}{\\alpha}$.", "math.fn.tvi", None),
+    ("Résoudre l'équation différentielle (E) : $y'' - 4y' + 3y = 0$.", "math.ed.second-ordre", "math.ed.premier-ordre"),
+    ("Déterminer deux entiers relatifs u et v tels que 25u + 9v = 1 ; en déduire une solution particulière (x ; y).",
+     "math.ar.diophantienne", "math.ed.second-membre"),
+    ("Faire une figure illustrant les données précédentes.", "math.ge.figure", None),
+    ("Calculer $\\lim\\limits_{x \\to +\\infty} f(x)$ et interpréter graphiquement.", "math.fn.limites", None),
+])
+def test_relecture(tax, texte, attendu, absent):
+    r = tax.classify(texte)
+    assert attendu in r
+    assert absent not in r
+
+
+def test_seulement_par_chapitre(tax):
+    t = "Montrer que pour tout réel $x > -1$ : $\\ln(1 + x) \\le x$."
+    assert "math.fn.inegalite" in tax.classify(t, "Fonctions Logarithmes et Exponentielles")
+    assert "math.fn.inegalite" not in tax.classify(t, "Nombres complexes")
 
 
 def test_heritage_meme_numero():
@@ -173,9 +195,10 @@ def test_api(client):
     assert d["notions"] and d["questions"]
     q = d["questions"][0]
 
-    # Renommer et valider
+    # Renommer et remettre en « proposé »
+    assert ipp["statut"] == "valide"
     assert cl.put("/admin/savoir-faire/skill", json={"id": "math.in.ipp", "label": "Intégrer par parties",
-                                                      "statut": "valide"}, headers=H).status_code == 200
+                                                      "statut": "propose"}, headers=H).status_code == 200
     assert cl.put("/admin/savoir-faire/skill", json={"id": "math.in.ipp", "statut": "bof"},
                   headers=H).status_code == 400
     # Corriger une question, puis une notion
@@ -202,12 +225,12 @@ def test_api(client):
                    headers=H).status_code == 200
     assert cl.get("/admin/savoir-faire/detail", params={"id": new_id}, headers=H).status_code == 409
     ov2 = cl.get("/admin/savoir-faire", headers=H).json()
-    assert ov2["totaux"]["valides"] == 1
+    assert ov2["totaux"]["valides"] == ov2["totaux"]["skills"] - 1
     assert all(s["id"] != new_id for c in ov2["chapitres"] for s in c["skills"])
 
     saved = json.loads((tmp / "savoir_faire_edits.json").read_text(encoding="utf-8"))
-    assert saved["math"]["skills"]["math.in.ipp"]["statut"] == "valide"
+    assert saved["math"]["skills"]["math.in.ipp"]["statut"] == "propose"
 
     ac = cl.get("/admin/savoir-faire/a-classer", headers=H).json()
-    assert ac["notions"] == [] and ac["questions_total"] >= 0
+    assert ac["notions"] == [] and ac["questions_total"] == 0
     assert cl.get("/admin/savoir-faire", params={"matiere": "pc"}, headers=H).status_code == 404

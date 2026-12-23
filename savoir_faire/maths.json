@@ -1,7 +1,7 @@
 {
  "matiere": "math",
- "version": 1,
- "note": "Savoir-faire de maths tirés des annales. Motifs : expressions régulières sur le texte normalisé (savoir_faire.normalize). 'generique' : seulement si aucun autre savoir-faire ne correspond. 'notions' : classement des notions de notions_map.json, à relire dans l'admin.",
+ "version": 2,
+ "note": "Savoir-faire de maths tirés des annales, relus par Claude face au programme mauritanien (séries C et D) le 23 déc. 2026, à la demande de MOHAMEDA. Motifs : expressions régulières sur le texte normalisé (savoir_faire.normalize). niveau : 0 spécifique, 1 générique (seulement si aucun spécifique), 2 dernier recours. seulement : chapitres d'exercice où les motifs s'appliquent. notions : classement des notions de notions_map.json. questions : questions relues à la main (exercice|question). L'admin peut tout corriger ; ses corrections passent devant.",
  "chapitres": [
   "Nombres complexes",
   "Suites numériques",
@@ -21,7 +21,6 @@
    "id": "math.cx.calcul",
    "chapitre": "Nombres complexes",
    "label": "Calculer avec les complexes (forme algébrique, conjugué, puissances)",
-   "generique": false,
    "motifs": [
     "forme algebrique",
     "conjugue",
@@ -30,13 +29,14 @@
     "\\bi\\s*\\^\\s*\\d",
     "partie (reelle|imaginaire) de"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.cx.module-argument",
    "chapitre": "Nombres complexes",
    "label": "Trouver le module, un argument, la forme trigonométrique ou exponentielle",
-   "generique": false,
    "motifs": [
     "ecriture (trigonometrique|exponentielle)",
     "algebrique et trigonometrique",
@@ -45,19 +45,21 @@
     "forme trigonometrique",
     "forme exponentielle",
     "\\barg\\s*\\(",
-    "\\|\\s*z"
+    "\\|\\s*z",
+    "m\\s*_\\s*n appartient"
    ],
    "sauf": [
     "modulo",
     "module premier",
     "congru"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.cx.equation-2",
    "chapitre": "Nombres complexes",
    "label": "Résoudre une équation du second degré dans ℂ",
-   "generique": false,
    "motifs": [
     "equation .*dans c\\b",
     "solutions z.?1, z.?2",
@@ -69,15 +71,19 @@
     "2e degre.*complex",
     "equation du second degre dans",
     "equations? complexes?",
-    "resoudre.*z\\s*\\^\\s*2"
+    "resoudre.*z\\s*\\^\\s*2",
+    "resoudre,? dans c\\b",
+    "resoudre dans l.ensemble (des nombres complexes|c)\\b",
+    "solutions dans c de l.equation"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.cx.polynome",
    "chapitre": "Nombres complexes",
    "label": "Factoriser un polynôme complexe et résoudre P(z) = 0",
-   "generique": false,
    "motifs": [
     "\\bp\\s*\\(\\s*-?\\s*(\\d|i\\b|\\d?\\s*sqrt)",
     "p\\s*\\(\\s*z\\s*\\)\\s*=\\s*0",
@@ -89,15 +95,18 @@
     "racine (reelle|imaginaire pure|z.?0)",
     "\\bp\\s*\\(\\s*z\\s*\\)",
     "factoris.*p\\s*\\(z",
-    "polynome p"
+    "polynome p",
+    "\\b[pqf]\\s*\\(\\s*i\\s*\\)\\s*=\\s*0",
+    "solutions de l.equation [pqf]\\s*\\(\\s*z\\s*\\)"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.cx.racines-n",
    "chapitre": "Nombres complexes",
    "label": "Résoudre zⁿ = a, racines n-ièmes, formules de Moivre et d'Euler",
-   "generique": false,
    "motifs": [
     "racines? n.iemes?",
     "racines? (cubiques|quatriemes)",
@@ -110,28 +119,32 @@
     "cos\\s*\\(\\s*p",
     "u\\s*\\^\\s*p"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.cx.geometrie",
    "chapitre": "Nombres complexes",
    "label": "Interpréter géométriquement un complexe (nature d'un triangle, alignement, cocyclicité)",
-   "generique": false,
    "motifs": [
-    "interpretation geometrique",
     "geometrie complexe",
     "representation geometrique",
     "nature (du|d.un|de) (triangle|quadrilatere)",
     "quotient\\s*z",
-    "z_?\\s*[a-d]\\s*/\\s*z"
+    "z_?\\s*[a-d]\\s*/\\s*z",
+    "interpretation geometrique (du|de) (quotient|nombre|module|argument|z)",
+    "interpreter geometriquement (le|ce) (quotient|nombre|module|argument)",
+    "affixe[^.]{0,60}(parallelogramme|triangle|carre|losange|rectangle|alignes|equilateral|isocele)"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.cx.lieux",
    "chapitre": "Nombres complexes",
    "label": "Déterminer un ensemble de points avec les complexes",
-   "generique": false,
    "motifs": [
     "lieu.*\\|",
     "\\|.*lieu",
@@ -147,13 +160,14 @@
     "lieu des racines",
     "lieu imaginaire"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.cx.transformation",
    "chapitre": "Nombres complexes",
    "label": "Étudier une transformation z' = f(z) (points invariants, image d'une droite ou d'un cercle)",
-   "generique": false,
    "motifs": [
     "transformations? complexes?",
     "application f\\s*\\(?z",
@@ -167,26 +181,28 @@
     "application f\\s*\\(m\\)",
     "changement de variable \\(z"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.cx.general",
    "chapitre": "Nombres complexes",
    "label": "Travailler avec les nombres complexes (affixes, calculs)",
-   "generique": true,
    "motifs": [
     "affixes?",
     "complexes?",
     "dans c\\b",
     "\\bz\\s*_\\s*[a-z0-9]"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 2,
+   "statut": "valide"
   },
   {
    "id": "math.su.terme",
    "chapitre": "Suites numériques",
    "label": "Calculer des termes et exprimer uₙ en fonction de n",
-   "generique": false,
    "motifs": [
     "\\btermes?\\b.*[uvwab]\\s*_\\s*\\d",
     "calculer [uvwab]\\s*_\\s*\\d",
@@ -199,19 +215,23 @@
     "premiers termes",
     "exprimer .*u\\s*_?\\s*n en fonction de n",
     "en fonction de n",
-    "formule explicite"
+    "formule explicite",
+    "valeur de [uvwx]\\s*_\\s*\\d",
+    "\\b[uvw]\\s*_\\s*\\d+\\s*=",
+    "produit [uvw]\\s*_"
    ],
    "sauf": [
     "fonction (definie|numerique)",
     "racines",
     "variations"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.arith-geo",
    "chapitre": "Suites numériques",
    "label": "Reconnaître une suite arithmétique ou géométrique (suite auxiliaire vₙ)",
-   "generique": false,
    "motifs": [
     "arithmetique",
     "geometrique",
@@ -233,14 +253,16 @@
     "configuration",
     "notions? de geometrie",
     "proprietes geometriques",
-    "nature geometrique de \\(?v"
-   ]
+    "nature geometrique de \\(?v",
+    "geometriquement"
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.somme",
    "chapitre": "Suites numériques",
    "label": "Calculer une somme de termes (géométrique, télescopique)",
-   "generique": false,
    "motifs": [
     "\\+\\s*(dots|cdots|\\.\\.\\.)",
     "\\bla somme\\b",
@@ -255,15 +277,19 @@
     "s\\s*_?\\s*n\\s*=",
     "somme partielle",
     "\\bsum\\b",
-    "somme s.?n"
+    "somme s.?n",
+    "valeur de s\\s*_\\s*n",
+    "\\\\sum\\b|\\bsum_",
+    "s\\s*_\\s*n\\s*\\(\\s*[xt]\\s*\\)\\s*="
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.recurrence",
    "chapitre": "Suites numériques",
    "label": "Démontrer une propriété par récurrence",
-   "generique": false,
    "motifs": [
     "relation de recurrence",
     "formule de recurrence",
@@ -275,13 +301,14 @@
     "demontrer par recurrence",
     "raisonnement par recurrence"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.variations",
    "chapitre": "Suites numériques",
    "label": "Étudier le sens de variation et les bornes d'une suite",
-   "generique": false,
    "motifs": [
     "encadrement de u",
     "inegalites? de suites",
@@ -298,13 +325,14 @@
     "difference.*(consecutifs|u_?n\\+1)",
     "nature d.une suite .*constante"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.limite",
    "chapitre": "Suites numériques",
    "label": "Montrer qu'une suite converge et calculer sa limite",
-   "generique": false,
    "motifs": [
     "limite (de|d.une) (la )?suite",
     "limites? de suites?",
@@ -316,18 +344,21 @@
     "lim\\s*_?\\s*n",
     "suite.*limite",
     "n\\s*->\\s*\\+?\\s*inf",
-    "n tend vers"
+    "n tend vers",
+    "\\blim\\s*_?\\s*[a-z]\\s*_\\s*n\\b",
+    "\\blim\\s+[a-z]\\s*_\\s*n\\b"
    ],
    "sauf": [
     "integrale (impropre|convergente)",
     "convergence d.une integrale"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.fonction",
    "chapitre": "Suites numériques",
    "label": "Étudier une suite uₙ₊₁ = f(uₙ) (point fixe, accroissements finis)",
-   "generique": false,
    "motifs": [
     "u\\s*_?\\s*\\{?\\s*n\\s*\\+\\s*1\\s*\\}?\\s*=\\s*f\\s*\\(",
     "accroissements finis",
@@ -336,28 +367,31 @@
     "suites? (definies? )?par recurrence",
     "recurrente lineaire"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.adjacentes",
    "chapitre": "Suites numériques",
    "label": "Utiliser des suites adjacentes ou approcher un nombre (e, ln 2)",
-   "generique": false,
    "motifs": [
     "adjacentes",
-    "approxim",
-    "valeur approchee",
+    "stirling",
     "encadrement de e\\b",
     "convergence vers e\\b",
-    "stirling"
+    "valeur approchee (de|du nombre) (e|\\\\ln|ln|pi)\\b",
+    "approximer une valeur par une somme",
+    "approxim.*(\\be\\b|ln 2|serie)"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.seuil",
    "chapitre": "Suites numériques",
    "label": "Trouver le plus petit entier n qui vérifie une condition",
-   "generique": false,
    "motifs": [
     "ensemble des entiers n",
     ">\\s*20\\d\\d\\b",
@@ -366,13 +400,14 @@
     "seuil",
     "a partir de quel rang"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.series",
    "chapitre": "Suites numériques",
    "label": "Étudier une série numérique ou une série entière (anciens programmes)",
-   "generique": false,
    "motifs": [
     "\\bseries?\\b",
     "serie entiere",
@@ -381,13 +416,14 @@
    ],
    "sauf": [
     "series? statistique"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.solutions",
    "chapitre": "Suites numériques",
    "label": "Étudier la suite des solutions d'une équation (αₙ)",
-   "generique": false,
    "motifs": [
     "suite \\(?a\\s*_?\\s*n\\)? des solutions",
     "racine et convergence",
@@ -396,24 +432,26 @@
     "alpha\\s*_?\\s*n",
     "suite x_?n"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.su.general",
    "chapitre": "Suites numériques",
    "label": "Travailler avec une suite (expression d'un terme, relation entre termes)",
-   "generique": true,
    "motifs": [
     "\\b[uvwabtxy]\\s*_\\s*\\(?\\s*n\\b",
     "\\bsuites?\\b"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 2,
+   "statut": "valide"
   },
   {
    "id": "math.fn.domaine-parite",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Trouver l'ensemble de définition et la parité d'une fonction",
-   "generique": false,
    "motifs": [
     "ensemble de definition",
     "domaine de definition",
@@ -424,13 +462,14 @@
    ],
    "sauf": [
     "parite de n"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.limites",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Calculer une limite (formes indéterminées, à droite et à gauche)",
-   "generique": false,
    "motifs": [
     "\\blimites?\\b",
     "forme indeterminee",
@@ -444,14 +483,17 @@
     "\\bn\\s*->",
     "limite (de|d.une) (la )?suite",
     "limites? de suites?",
-    "limite de \\(?[uvwsxpt]\\s*_?\\s*n\\b"
-   ]
+    "limite de \\(?[uvwsxpt]\\s*_?\\s*n\\b",
+    "\\blimitee? par\\b",
+    "domaine plan limite"
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.asymptotes",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Trouver les asymptotes et la position de la courbe par rapport à elles",
-   "generique": false,
    "motifs": [
     "asymptot",
     "branche infinie",
@@ -459,26 +501,31 @@
     "comportement asymptotique",
     "f\\s*\\(x\\)\\s*/\\s*x"
    ],
-   "sauf": []
+   "sauf": [
+    "hyperbole",
+    "sommets"
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.continuite",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Étudier la continuité et prolonger par continuité",
-   "generique": false,
    "motifs": [
     "continuite",
     "\\bcontinue\\b",
     "prolongement",
     "definie par morceaux"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.derivabilite",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Étudier la dérivabilité en un point (taux d'accroissement, demi-tangente)",
-   "generique": false,
    "motifs": [
     "derivabilite",
     "derivable",
@@ -486,13 +533,14 @@
     "demi.tangente",
     "a droite en 0"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.derivee",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Calculer une dérivée (produit, quotient, composée)",
-   "generique": true,
    "motifs": [
     "\\b[fghuk]\\s*'\\s*\\(\\s*x\\s*\\)",
     "calcul(er)? (de )?(la |une )?derivee",
@@ -505,13 +553,14 @@
     "derivees? (premiere|seconde|successives)",
     "\\bderivees?\\b"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 1,
+   "statut": "valide"
   },
   {
    "id": "math.fn.variations",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Étudier le signe de la dérivée et dresser le tableau de variations",
-   "generique": false,
    "motifs": [
     "\\bsigne de\\b",
     "\\bsigne d.une\\b",
@@ -526,17 +575,21 @@
     "fonction auxiliaire",
     "sens de variation",
     "signe de g",
-    "f\\s*'\\s*positive"
+    "f\\s*'\\s*positive",
+    "strictement (de)?croissante",
+    "est (positive|negative) sur",
+    "\\b[gfuvh]\\s*\\(x\\)\\s*[<>]=?\\s*0"
    ],
    "sauf": [
     "suite"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.tangente",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Écrire l'équation d'une tangente (tangente horizontale ou parallèle à une droite)",
-   "generique": false,
    "motifs": [
     "tangente",
     "tangentes"
@@ -547,13 +600,14 @@
     "conique",
     "hyperbole",
     "ellipse"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.inflexion",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Trouver un point d'inflexion et étudier la convexité",
-   "generique": false,
    "motifs": [
     "inflexion",
     "convexit",
@@ -561,13 +615,14 @@
     "derivee seconde",
     "f\\s*''"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.bijection",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Montrer qu'une fonction est une bijection et étudier sa réciproque",
-   "generique": false,
    "motifs": [
     "bijecti",
     "reciproque",
@@ -579,13 +634,14 @@
     "g\\s*\\^\\s*\\{?\\s*-\\s*1",
     "intervalle image"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.tvi",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Montrer qu'une équation a une unique solution α et l'encadrer",
-   "generique": false,
    "motifs": [
     "solution unique",
     "\\d\\s*<\\s*(alpha|beta)\\s*<",
@@ -596,17 +652,22 @@
     "existence et (l.)?unicite",
     "unicite de (la )?solution",
     "encadrement de \\\\?alpha",
-    "\\balpha\\b",
     "valeurs intermediaires",
     "equation transcendante",
     "methode numerique",
     "zeros? d.une fonction",
-    "g\\s*\\(x\\)\\s*=\\s*0",
-    "f\\s*\\(x\\)\\s*=\\s*0",
     "encadrement du zero",
     "nombre de solutions",
     "resolution d.une equation",
-    "resoudre une equation"
+    "resoudre une equation",
+    "solution alpha",
+    "(admet|possede) .{0,40}solutions?",
+    "alpha\\s*\\\\in\\s*\\]",
+    "\\bunique reel alpha",
+    "une solution unique",
+    "(equation|resoudre|solutions? de)[^.]{0,30}[fgh]\\s*\\(x\\)\\s*=\\s*0",
+    "[fg]\\s*\\(\\s*alpha\\s*\\)\\s*=",
+    "(equation|resoudre)[^.]{0,30}[a-z]\\s*\\(x\\)\\s*=\\s*0"
    ],
    "sauf": [
     "similitude",
@@ -618,14 +679,17 @@
     "complex",
     "dans c\\b",
     "p\\s*\\(\\s*z",
-    "recurrence"
-   ]
+    "recurrence",
+    "theta",
+    "\\bz\\b"
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.position-courbes",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Étudier la position relative de deux courbes et leurs points d'intersection",
-   "generique": false,
    "motifs": [
     "coupe\\s*\\(?o[xy]",
     "coupe l.axe",
@@ -637,7 +701,8 @@
     "axes de coordonnees",
     "avec les axes",
     "y\\s*=\\s*x\\b",
-    "au.dessus|au.dessous"
+    "au.dessus|au.dessous",
+    "se coupent"
    ],
    "sauf": [
     "plan",
@@ -648,13 +713,14 @@
     "cercle",
     "barycentre",
     "produit scalaire"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.symetrie",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Montrer qu'une courbe admet un centre ou un axe de symétrie",
-   "generique": false,
    "motifs": [
     "f\\s*\\(x\\)\\s*\\+\\s*f\\s*\\(\\s*1",
     "f\\s*\\(\\s*-\\s*x\\s*\\)\\s*\\+\\s*f\\s*\\(\\s*x",
@@ -666,19 +732,21 @@
     "f\\s*\\(x\\)\\s*\\+\\s*f\\s*\\(\\s*1\\s*-\\s*x",
     "symetries? de courbes",
     "symetrie dans une courbe",
-    "proprietes de symetrie"
+    "proprietes de symetrie",
+    "symetriques par rapport"
    ],
    "sauf": [
     "glissante",
     "axiale",
     "similitude"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.trace",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Tracer la courbe d'une fonction (et celle de sa réciproque)",
-   "generique": false,
    "motifs": [
     "represent(er|ation) graphique",
     "construi(re|ction).*courbe",
@@ -686,15 +754,18 @@
     "trac(er|e)\\b",
     "allure",
     "conception graphique",
-    "construire graphiquement"
+    "construire graphiquement",
+    "\\bconstruire (gamma|\\(c|c\\b|la courbe|les courbes)",
+    "representer (la courbe|les courbes|\\(c)"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.discussion",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Discuter graphiquement le nombre de solutions selon un paramètre",
-   "generique": false,
    "motifs": [
     "discussion",
     "discuter",
@@ -704,13 +775,14 @@
     "interpret(er|ation) graphique(ment)? (une|d.une) equation",
     "graphiquement le nombre"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.inegalite",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Démontrer une inégalité par l'étude d'une fonction",
-   "generique": false,
    "motifs": [
     "inegalites? (entre|de) fonctions",
     "comparaison de fonctions",
@@ -722,15 +794,22 @@
     "inegalite.*fonction",
     "inegalites? .*proprietes des fonctions",
     "encadrement asymptotique",
-    "comparer des quantites"
+    "comparer des quantites",
+    "\\b(f|g|h|e\\s*\\^\\s*x|\\\\ln|ln)\\b[^.<>=:]{0,30}(<=|>=)\\s*[^0\\s]"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "seulement": [
+    "Fonctions Logarithmes et Exponentielles",
+    "Fonctions numériques (Limites et Continuité)",
+    "Intégration et Primitives"
+   ],
+   "statut": "valide"
   },
   {
    "id": "math.fn.famille",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Étudier une famille de fonctions fₙ ou f_m (point commun, positions relatives)",
-   "generique": false,
    "motifs": [
     "c\\s*_?\\s*k\\b",
     "famille",
@@ -745,13 +824,17 @@
     "\\(c.?n\\)",
     "\\(c.?k\\)"
    ],
-   "sauf": []
+   "sauf": [
+    "complex",
+    "dans c\\b"
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.lecture",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Lire un graphique ou un tableau de variations",
-   "generique": false,
    "motifs": [
     "lecture",
     "a partir de (son|leur) graphique",
@@ -763,28 +846,33 @@
     "identification graphique",
     "interpretation graphique d.une limite",
     "analyse de tableau",
-    "interpreter graphiquement les proprietes"
+    "interpreter graphiquement les proprietes",
+    "par lecture graphique",
+    "d.apres (la figure|le graphique|la courbe|le tableau)",
+    "\\blire (sur|graphiquement)"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.fn.etude",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Mener l'étude complète d'une fonction",
-   "generique": true,
    "motifs": [
     "etude (de|des|d.une) fonctions?",
     "proprietes des fonctions",
     "etude de la fonction",
     "fonction numerique"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 2,
+   "statut": "valide"
   },
   {
    "id": "math.fn.algebre",
    "chapitre": "Fonctions numériques (Limites et Continuité)",
    "label": "Factoriser un polynôme et transformer une expression algébrique",
-   "generique": false,
    "motifs": [
     "polynome f",
     "factorisation d.un polynome",
@@ -792,15 +880,17 @@
     "identite algebrique",
     "egalite de deux expressions",
     "polynome g\\(x\\)",
-    "factorisation et racines"
+    "factorisation et racines",
+    "determiner (les reels|les nombres|a , b et c|deux reels|trois reels|a et b)[^.]{0,30}tels? que[^.]{0,30}[fgh]\\s*\\(x\\)"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.le.proprietes",
    "chapitre": "Fonctions Logarithmes et Exponentielles",
    "label": "Simplifier une expression avec les propriétés de ln et exp",
-   "generique": false,
    "motifs": [
     "proprietes des logarithmes",
     "expression logarithmique",
@@ -809,13 +899,14 @@
     "proprietes .*exponentielles?",
     "somme .* de logarithmes"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.le.equations",
    "chapitre": "Fonctions Logarithmes et Exponentielles",
    "label": "Résoudre une équation ou inéquation avec ln ou exp",
-   "generique": false,
    "motifs": [
     "equations? logarithmiques?",
     "equation exponentielle",
@@ -824,13 +915,14 @@
     "(ln|exp|logarithm|exponentielle).*inequation",
     "equation polynomiale avec une fonction logarithmique"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.le.limites",
    "chapitre": "Fonctions Logarithmes et Exponentielles",
    "label": "Calculer une limite avec ln ou exp (croissances comparées)",
-   "generique": false,
    "motifs": [
     "limite.*(ln|logarithm|exponentiel|e\\s*\\^)",
     "(ln|logarithm|exponentiel).*limite",
@@ -839,25 +931,30 @@
     "developpement limite",
     "limites? .*exponentielle"
    ],
-   "sauf": []
+   "sauf": [
+    "\\blimitee? par\\b",
+    "domaine plan limite"
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.le.derivee",
    "chapitre": "Fonctions Logarithmes et Exponentielles",
    "label": "Dériver une fonction avec ln(u) ou eᵘ",
-   "generique": false,
    "motifs": [
     "deriv.*(logarithm|ln\\b|exponentiel|e\\s*\\^)",
     "(logarithm|exponentiel).*deriv",
     "derivee d.une fonction comportant un logarithme"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.le.etude",
    "chapitre": "Fonctions Logarithmes et Exponentielles",
    "label": "Étudier une fonction avec ln ou exp",
-   "generique": true,
    "motifs": [
     "etude.*(logarithm|exponentiel)",
     "fonction (avec|logarithmique|exponentielle|rationnelle exponentielle)",
@@ -872,23 +969,25 @@
     "exponentiell",
     "logarithm"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 2,
+   "statut": "valide"
   },
   {
    "id": "math.in.primitive",
    "chapitre": "Intégration et Primitives",
    "label": "Trouver une primitive d'une fonction",
-   "generique": false,
    "motifs": [
     "primitive"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.calcul",
    "chapitre": "Intégration et Primitives",
    "label": "Calculer une intégrale",
-   "generique": true,
    "motifs": [
     "calcul(er)? (d.)?(une )?integrales?",
     "calcul integral",
@@ -901,26 +1000,28 @@
     "\\bint\\b",
     "\\\\int"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 1,
+   "statut": "valide"
   },
   {
    "id": "math.in.ipp",
    "chapitre": "Intégration et Primitives",
    "label": "Intégrer par parties",
-   "generique": false,
    "motifs": [
     "par parties",
     "\\bipp\\b",
     "parties intégrales",
     "parties integrales"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.changement-variable",
    "chapitre": "Intégration et Primitives",
    "label": "Calculer une intégrale par changement de variable (anciens programmes)",
-   "generique": false,
    "motifs": [
     "changement de variable",
     "substitution",
@@ -929,13 +1030,14 @@
    ],
    "sauf": [
     "\\(z"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.elements-simples",
    "chapitre": "Intégration et Primitives",
    "label": "Décomposer une fraction rationnelle pour l'intégrer (éléments simples)",
-   "generique": false,
    "motifs": [
     "elements? simples",
     "decompos.*fraction rationnelle",
@@ -945,13 +1047,14 @@
     "decomposition rationnelle",
     "decomposition x"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.aire",
    "chapitre": "Intégration et Primitives",
    "label": "Calculer une aire avec une intégrale",
-   "generique": false,
    "motifs": [
     "\\baires?\\b"
    ],
@@ -962,13 +1065,14 @@
     "aire constante",
     "aire minimale",
     "tetraedre"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.encadrement",
    "chapitre": "Intégration et Primitives",
    "label": "Encadrer ou majorer une intégrale",
-   "generique": false,
    "motifs": [
     "(encadr|major|minor|born).*integral",
     "integral.*(encadr|major|minor|born|inegal)",
@@ -977,15 +1081,19 @@
     "inegalite.*integrande",
     "comparaison d.integrandes",
     "positivite de l.integrale",
-    "inegalite de la moyenne"
+    "inegalite de la moyenne",
+    "<=\\s*int\\b",
+    "\\bint\\b[^.]{0,80}<=",
+    "encadrement de l.integrale"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.suite-integrales",
    "chapitre": "Intégration et Primitives",
    "label": "Étudier une suite d'intégrales (récurrence, variations, limite)",
-   "generique": false,
    "motifs": [
     "\\b[ij]\\s*_\\s*\\(?\\s*n\\b",
     "suites? (d|de |definie par (une )?|definie par des )integrales?",
@@ -1004,15 +1112,17 @@
     "intégrales vₙ",
     "suite d.aires",
     "suite u_n=\\\\?int",
-    "integrale .* parametre"
+    "integrale .* parametre",
+    "\\b[ijk]\\s*_\\s*\\d\\b"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.fonction-integrale",
    "chapitre": "Intégration et Primitives",
    "label": "Étudier une fonction définie par une intégrale",
-   "generique": false,
    "motifs": [
     "fonctions? (definies? par )?(integrales?|intégration)",
     "fonction integrale",
@@ -1023,13 +1133,14 @@
     "definie par integration",
     "changement de borne"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.somme-integrale",
    "chapitre": "Intégration et Primitives",
    "label": "Encadrer une somme à l'aide d'intégrales",
-   "generique": false,
    "motifs": [
     "somme.*integral",
     "integral.*somme",
@@ -1038,25 +1149,27 @@
    ],
    "sauf": [
     "integrale d.une somme"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.volume-moyenne",
    "chapitre": "Intégration et Primitives",
    "label": "Calculer un volume de révolution ou une valeur moyenne",
-   "generique": false,
    "motifs": [
     "volume de revolution",
     "valeur moyenne",
     "volume du solide"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.in.impropre",
    "chapitre": "Intégration et Primitives",
    "label": "Étudier la limite d'une intégrale quand une borne tend vers l'infini",
-   "generique": false,
    "motifs": [
     "impropre",
     "aire infinie",
@@ -1064,74 +1177,108 @@
     "convergence d.une integrale",
     "divergence en \\+"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ed.premier-ordre",
    "chapitre": "Équations différentielles",
    "label": "Résoudre une équation différentielle y' = ay + b",
-   "generique": false,
    "motifs": [
     "premier ordre",
     "y\\s*'\\s*[-+=]",
     "y\\s*'\\s*-\\s*y",
     "separation des variables"
    ],
-   "sauf": []
+   "sauf": [
+    "y\\s*''",
+    "second ordre"
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ed.second-ordre",
    "chapitre": "Équations différentielles",
    "label": "Résoudre une équation différentielle du second ordre",
-   "generique": false,
    "motifs": [
     "second ordre",
     "y\\s*''",
     "equation caracteristique",
     "coefficients constants"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ed.second-membre",
    "chapitre": "Équations différentielles",
    "label": "Trouver une solution particulière (équation avec second membre)",
-   "generique": false,
    "motifs": [
     "solution particuliere",
     "second membre",
     "superposition",
     "\\(a\\s*x\\s*\\+\\s*b\\)\\s*e"
    ],
-   "sauf": []
+   "sauf": [
+    "entiers",
+    "\\(x\\s*;\\s*y\\)",
+    "diophant",
+    "euclide"
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ed.conditions",
    "chapitre": "Équations différentielles",
    "label": "Trouver la solution qui vérifie des conditions initiales",
-   "generique": false,
    "motifs": [
     "conditions? initiales?",
     "probleme de cauchy"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ed.general",
    "chapitre": "Équations différentielles",
    "label": "Résoudre une équation différentielle linéaire",
-   "generique": true,
    "motifs": [
     "equations? differentielles?",
     "solutions? generales?"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 1,
+   "statut": "valide"
+  },
+  {
+   "id": "math.ed.modelisation",
+   "chapitre": "Équations différentielles",
+   "label": "Utiliser une équation différentielle dans un problème concret (médicament, refroidissement)",
+   "niveau": 0,
+   "motifs": [
+    "medicament",
+    "concentration",
+    "refroidissement",
+    "temperature",
+    "population",
+    "au bout de \\d+",
+    "temps (t )?necessaire"
+   ],
+   "sauf": [],
+   "seulement": [
+    "Équations différentielles"
+   ],
+   "statut": "valide"
   },
   {
    "id": "math.ar.divisibilite",
    "chapitre": "Arithmétique",
    "label": "Démontrer une divisibilité (division euclidienne)",
-   "generique": false,
    "motifs": [
     "divisib",
     "divise",
@@ -1140,114 +1287,132 @@
     "condition d.entier",
     "factorielles"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ar.congruences",
    "chapitre": "Arithmétique",
    "label": "Calculer avec les congruences (restes, puissances modulo n)",
-   "generique": false,
    "motifs": [
     "congru",
     "modulo",
-    "\\breste",
     "puissances modulo",
-    "\\[\\s*\\d+\\s*\\]",
     "z\\s*/\\s*n\\s*z",
     "inverses? modulo",
     "restes quadratiques",
-    "module premier"
+    "module premier",
+    "\\brestes?\\b",
+    "\\bequiv\\b",
+    "\\bpmod\\b",
+    "\\[\\s*\\d+\\s*\\]\\s*$"
    ],
    "sauf": [
     "systemes? de congruences",
     "theoreme chinois",
     "reste integral",
-    "majoration du reste"
-   ]
+    "majoration du reste",
+    "\\barg"
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ar.pgcd",
    "chapitre": "Arithmétique",
    "label": "Calculer un PGCD et utiliser Bézout et Gauss",
-   "generique": false,
    "motifs": [
     "pgcd",
     "ppcm",
     "bezout",
     "\\bgauss\\b",
     "euclide",
-    "premiers entre eux"
+    "premiers entre eux",
+    "valeurs possibles de d\\b"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ar.diophantienne",
    "chapitre": "Arithmétique",
    "label": "Résoudre une équation diophantienne ax + by = c",
-   "generique": false,
    "motifs": [
     "diophant",
     "solutions entieres",
     "coordonnees (naturelles|entieres)",
-    "points a coordonnees entieres"
+    "points a coordonnees entieres",
+    "entiers relatifs .{0,30}tels? que",
+    "couples? \\(x\\s*;\\s*y\\)",
+    "\\(x\\s*;\\s*y\\) d.entiers",
+    "dans z\\s*(\\^\\s*2|x\\s*z)",
+    "solution particuliere \\(x",
+    "couples? d.entiers"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ar.systeme",
    "chapitre": "Arithmétique",
    "label": "Résoudre un système de congruences",
-   "generique": false,
    "motifs": [
     "systemes? de congruences",
     "theoreme chinois",
     "x\\s*≡.*y\\s*≡",
     "classe modulo"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ar.premiers",
    "chapitre": "Arithmétique",
    "label": "Utiliser les nombres premiers et le petit théorème de Fermat",
-   "generique": false,
    "motifs": [
     "fermat",
     "nombres? premiers?"
    ],
    "sauf": [
     "premiers entre eux"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ar.numeration",
    "chapitre": "Arithmétique",
    "label": "Écrire un nombre dans une base b",
-   "generique": false,
    "motifs": [
     "numeration",
     "\\bbase\\b"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.si.ecriture",
    "chapitre": "Similitudes planes directes",
    "label": "Trouver l'écriture complexe d'une similitude",
-   "generique": false,
    "motifs": [
     "ecriture complexe",
     "expression complexe",
     "similitudes? complexes?",
     "z\\s*'\\s*=\\s*a\\s*z"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.si.elements",
    "chapitre": "Similitudes planes directes",
    "label": "Déterminer le rapport, l'angle et le centre d'une similitude",
-   "generique": false,
    "motifs": [
     "\\brapport de [a-z]\\b",
     "angle, rapport",
@@ -1257,45 +1422,54 @@
     "(rapport|angle|centre).*(similitude|homothetie)",
     "similitude.*(rapport|angle|centre)",
     "elements caracteristiques",
-    "similitude directe s\\s*:"
+    "similitude directe s\\s*:",
+    "\\bcaracteriser\\b",
+    "quelle est la nature de [a-z]\\b"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.si.par-points",
    "chapitre": "Similitudes planes directes",
    "label": "Définir une similitude par deux points et leurs images",
-   "generique": false,
    "motifs": [
     "m\\s*->\\s*r",
     "\\bs\\s*:\\s*m",
     "definie par (les )?images",
     "images de deux points",
-    "similitude directe s\\s*:"
+    "similitude directe s\\s*:",
+    "transforme [a-z]\\s*(_\\s*\\d)? en [a-z]\\s*(_\\s*\\d)? et [a-z]\\s*(_\\s*\\d)? en [a-z]",
+    "definie? par [a-z]\\s*\\(\\s*[a-z]\\s*\\)\\s*=\\s*[a-z] et",
+    "transformant [a-z]\\s*(_\\s*\\d)? en [a-z]\\s*(_\\s*\\d)? et [a-z]\\s*(_\\s*\\d)? en [a-z]"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.si.composition",
    "chapitre": "Similitudes planes directes",
    "label": "Composer des transformations et trouver la nature de la composée",
-   "generique": false,
    "motifs": [
-    "\\b[a-z]\\s*(_\\s*\\d)?\\s+o\\s+[a-z]\\s*(_\\s*\\d)?\\b",
+    "\\b[a-z]\\s*(_\\s*\\d)?\\s+o\\s+[a-z](?![a-z])",
     "composition",
     "\\bcompos(ition|ee|ees|er)\\b",
     "\\bo\\s*s\\b",
-    "decomposition en symetries"
+    "decomposition en symetries",
+    "\\)\\s+o\\s+[a-z](?![a-z])"
    ],
    "sauf": [
     "fonction composee"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.si.image",
    "chapitre": "Similitudes planes directes",
    "label": "Trouver l'image d'un point, d'une droite, d'un cercle ou d'une courbe",
-   "generique": false,
    "motifs": [
     "image (d.une|d.un|de la|du|des) (courbe|parabole|cercle|droite|lieu|triangle|point|lieux)",
     "image de bde",
@@ -1303,17 +1477,27 @@
     "triangle .*image",
     "lieu d.images",
     "image d.une courbe",
-    "image du triangle"
+    "image du triangle",
+    "\\b[rsg]\\s*_\\s*\\d\\s*\\(\\s*[a-su-wyz]\\s*\\)",
+    "determiner (f|s|r|g|sigma)\\s*\\(\\s*[a-z]\\s*\\)",
+    "montrer que s\\s*\\(\\s*[a-z]\\s*\\)\\s*=",
+    "determiner m\\s*_\\s*1 et (construire )?m\\s*_\\s*2"
    ],
    "sauf": [
     "image d.une droite x\\s*="
-   ]
+   ],
+   "niveau": 0,
+   "seulement": [
+    "Similitudes planes directes",
+    "Nombres complexes",
+    "Coniques"
+   ],
+   "statut": "valide"
   },
   {
    "id": "math.si.iterees",
    "chapitre": "Similitudes planes directes",
    "label": "Étudier les itérées d'une similitude et la suite de points Mₙ",
-   "generique": false,
    "motifs": [
     "m\\s*_\\s*\\d{3,4}",
     "iteree",
@@ -1325,13 +1509,14 @@
     "programme de construction",
     "suite (iteree|\\(m)"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.si.isometries",
    "chapitre": "Similitudes planes directes",
    "label": "Reconnaître une isométrie (rotation, translation, symétrie, symétrie glissante)",
-   "generique": false,
    "motifs": [
     "symetrie glissante",
     "symetries? glissantes",
@@ -1350,23 +1535,25 @@
     "homothetie et translation",
     "forme reduite et cercles",
     "puissance de distance"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.si.homothetie",
    "chapitre": "Similitudes planes directes",
    "label": "Utiliser une homothétie (centre, rapport, image)",
-   "generique": false,
    "motifs": [
     "homothetie"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.si.configurations",
    "chapitre": "Similitudes planes directes",
    "label": "Prouver une propriété de figure avec une similitude (alignement, orthogonalité)",
-   "generique": false,
    "motifs": [
     "preuve par similitude",
     "alignements? de points",
@@ -1375,25 +1562,27 @@
     "similitude.*(alignement|orthogonal|triangle|milieu)",
     "rapport d.aires"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.si.general",
    "chapitre": "Similitudes planes directes",
    "label": "Étudier une similitude ou une transformation du plan",
-   "generique": true,
    "motifs": [
     "similitudes?",
     "transformations? geometriques?",
     "transformations? (du plan|planes?)"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 1,
+   "statut": "valide"
   },
   {
    "id": "math.co.equation",
    "chapitre": "Coniques",
    "label": "Écrire l'équation cartésienne ou réduite d'une conique",
-   "generique": false,
    "motifs": [
     "equation reduite d",
     "equation (cartesienne|reduite).*(parabole|ellipse|hyperbole|conique)",
@@ -1401,54 +1590,66 @@
     "equation reduite \\(",
     "equation cartesienne d.une parabole",
     "systeme \\(a,\\s*b,\\s*c\\)",
-    "equation du 2e degre en x,\\s*y"
+    "equation du 2e degre en x,\\s*y",
+    "equation de (gamma|e|\\(e\\)|\\(p\\)|p)( dans ce repere)?\\s*\\.?$",
+    "le systeme .{0,30}cases"
    ],
-   "sauf": []
+   "sauf": [
+    "tangente"
+   ],
+   "niveau": 0,
+   "seulement": [],
+   "statut": "valide"
   },
   {
    "id": "math.co.elements",
    "chapitre": "Coniques",
    "label": "Trouver foyers, sommets, directrices et excentricité d'une conique",
-   "generique": false,
    "motifs": [
     "foyers?",
     "directrices?",
     "excentricite",
     "sommets?",
     "axe focal",
-    "centre, excentricite"
+    "centre, excentricite",
+    "grand axe",
+    "petit axe"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.co.lieu",
    "chapitre": "Coniques",
    "label": "Reconnaître une conique comme ensemble de points",
-   "generique": false,
    "motifs": [
     "lieu.*(ellipse|hyperbole|parabole|conique)",
     "(ellipse|hyperbole|parabole|conique).*lieu",
     "lieu.*\\(conique\\)",
     "definition focus"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.co.tangente",
    "chapitre": "Coniques",
    "label": "Écrire la tangente à une conique",
-   "generique": false,
    "motifs": [
     "tangente.*(parabole|ellipse|hyperbole|conique)",
-    "(parabole|conique).*tangente"
+    "(parabole|conique).*tangente",
+    "tangentes? a (\\(p\\)|\\(e\\)|\\(h\\)|l.(ellipse|hyperbole|parabole))"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.co.general",
    "chapitre": "Coniques",
    "label": "Étudier une conique (parabole, ellipse, hyperbole)",
-   "generique": true,
    "motifs": [
     "parabole",
     "ellipse",
@@ -1457,13 +1658,14 @@
    ],
    "sauf": [
     "branches paraboliques"
-   ]
+   ],
+   "niveau": 1,
+   "statut": "valide"
   },
   {
    "id": "math.pr.denombrement",
    "chapitre": "Probabilités",
    "label": "Dénombrer des tirages (combinaisons, arrangements)",
-   "generique": false,
    "motifs": [
     "denombr",
     "combinaisons?",
@@ -1471,13 +1673,14 @@
     "tirages?",
     "\\bcard\\b"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.pr.evenements",
    "chapitre": "Probabilités",
    "label": "Calculer la probabilité d'un événement (union, complémentaire)",
-   "generique": false,
    "motifs": [
     "probabilites? d.evenements",
     "probabilite (d.un|de l.)",
@@ -1488,38 +1691,43 @@
     "probabilite p\\s*\\(",
     "probabilites? d.evenements"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.pr.conditionnelle",
    "chapitre": "Probabilités",
    "label": "Utiliser les probabilités conditionnelles et la formule des probabilités totales",
-   "generique": false,
    "motifs": [
     "p\\s*_\\s*\\{?[a-z]\\}?\\s*\\(",
     "conditionnelles?",
     "probabilites? totales",
     "arbre",
     "bayes",
-    "probabilite totale"
+    "probabilite totale",
+    "\\bp\\s*\\(\\s*[a-z]\\s*/\\s*[a-z]\\s*\\)",
+    "probabilit.*sachant|sachant .*probabilit"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.pr.independance",
    "chapitre": "Probabilités",
    "label": "Montrer que des événements sont indépendants",
-   "generique": false,
    "motifs": [
     "independan"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.pr.variable",
    "chapitre": "Probabilités",
    "label": "Trouver la loi d'une variable aléatoire, son espérance et sa variance",
-   "generique": false,
    "motifs": [
     "variable aleatoire",
     "esperance",
@@ -1527,15 +1735,18 @@
     "ecart.type",
     "loi a trois valeurs",
     "loi de [x-z]\\b",
-    "fonction de repartition"
+    "fonction de repartition",
+    "ensemble des valeurs (de|prises par) x",
+    "que l.on peut esperer"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.pr.binomiale",
    "chapitre": "Probabilités",
    "label": "Utiliser la loi binomiale (schéma de Bernoulli)",
-   "generique": false,
    "motifs": [
     "binomiale",
     "bernoulli",
@@ -1543,70 +1754,76 @@
    ],
    "sauf": [
     "binomiale complexe"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.pr.continue",
    "chapitre": "Probabilités",
    "label": "Utiliser une loi continue (uniforme, exponentielle)",
-   "generique": false,
    "motifs": [
     "loi uniforme",
     "loi exponentielle",
     "densite"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.pr.general",
    "chapitre": "Probabilités",
    "label": "Calculer des probabilités",
-   "generique": true,
    "motifs": [
     "probabilit"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 1,
+   "statut": "valide"
   },
   {
    "id": "math.st.point-moyen",
    "chapitre": "Statistiques double",
    "label": "Représenter un nuage de points et trouver le point moyen",
-   "generique": false,
    "motifs": [
     "nuage de points",
     "point moyen"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.st.correlation",
    "chapitre": "Statistiques double",
    "label": "Calculer covariance et coefficient de corrélation",
-   "generique": false,
    "motifs": [
     "covariance",
     "correlation"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.st.regression",
    "chapitre": "Statistiques double",
    "label": "Trouver une droite de régression et faire une estimation",
-   "generique": false,
    "motifs": [
     "regression",
     "moindres carres",
     "ajustement",
     "estimation"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ge.barycentre",
    "chapitre": "Géométrie (hors chapitre)",
    "label": "Utiliser le barycentre et les lignes de niveau (MA², MA·MB)",
-   "generique": false,
    "motifs": [
     "barycentre",
     "isobarycentre",
@@ -1619,13 +1836,14 @@
     "somme de modules au carre",
     "carres de distances"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ge.lieux",
    "chapitre": "Géométrie (hors chapitre)",
    "label": "Déterminer un lieu géométrique (sans complexes)",
-   "generique": true,
    "motifs": [
     "ensemble .{0,20}des points m",
     "lieux? (geometriques?|de points|des points|du milieu|des centres|de s|de m|d.alignement|des extrema|d.un point|de rapport|de e)",
@@ -1638,15 +1856,17 @@
     "direction fixe",
     "droite fixe",
     "point fixe f",
-    "lieu d.un"
+    "lieu d.un",
+    "passe par un point fixe"
    ],
-   "sauf": []
+   "sauf": [],
+   "niveau": 1,
+   "statut": "valide"
   },
   {
    "id": "math.ge.configurations",
    "chapitre": "Géométrie (hors chapitre)",
    "label": "Démontrer une propriété d'une figure plane (triangles, cercles, angles)",
-   "generique": true,
    "motifs": [
     "triangle",
     "quadrilatere",
@@ -1669,13 +1889,16 @@
     "projection orthogonale",
     "configuration"
    ],
-   "sauf": []
+   "sauf": [
+    "affixe"
+   ],
+   "niveau": 1,
+   "statut": "valide"
   },
   {
    "id": "math.ge.espace",
    "chapitre": "Géométrie (hors chapitre)",
    "label": "Résoudre un problème de géométrie dans l'espace (plans, droites, volumes)",
-   "generique": false,
    "motifs": [
     "espace",
     "equation (d.un|du|de) plan",
@@ -1699,13 +1922,14 @@
     "plan complexe",
     "volume de revolution",
     "volume du solide"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
   },
   {
    "id": "math.ge.matrices",
    "chapitre": "Géométrie (hors chapitre)",
    "label": "Calculer avec des matrices et résoudre un système (anciens programmes)",
-   "generique": false,
    "motifs": [
     "matrice",
     "systemes? lineaires?",
@@ -1713,7 +1937,25 @@
    ],
    "sauf": [
     "probabilit"
-   ]
+   ],
+   "niveau": 0,
+   "statut": "valide"
+  },
+  {
+   "id": "math.ge.figure",
+   "chapitre": "Géométrie (hors chapitre)",
+   "label": "Faire la figure et placer les points donnés",
+   "niveau": 0,
+   "motifs": [
+    "faire une figure",
+    "placer (les|ces|dans|sur)\\b",
+    "representer les donnees",
+    "placer les donnees",
+    "construire (la|une) figure",
+    "sur une nouvelle figure"
+   ],
+   "sauf": [],
+   "statut": "valide"
   }
  ],
  "remap_chapitre": [
@@ -1731,6 +1973,16 @@
    "chapitre": "Similitudes planes directes",
    "de": "math.ge.configurations",
    "vers": "math.si.configurations"
+  },
+  {
+   "chapitre": "Coniques",
+   "de": "math.fn.tangente",
+   "vers": "math.co.tangente"
+  },
+  {
+   "chapitre": "Coniques",
+   "de": "math.fn.asymptotes",
+   "vers": "math.co.elements"
   }
  ],
  "notions": {
@@ -1866,8 +2118,7 @@
    "math.ge.configurations"
   ],
   "math.equation-du-second-degre-dans-c-parametre": [
-   "math.cx.equation-2",
-   "math.fn.famille"
+   "math.cx.equation-2"
   ],
   "math.barycentre-a-coefficients-reels-transformation-d": [
    "math.ge.barycentre"
@@ -1983,7 +2234,7 @@
    "math.ge.configurations"
   ],
   "math.fonction-trigonometrique-exponentielle-derivee-e": [
-   "math.su.variations",
+   "math.fn.variations",
    "math.le.derivee"
   ],
   "math.formule-cos-x-sin-x-linearisation-trigonometriqu": [
@@ -2231,8 +2482,7 @@
    "math.in.suite-integrales"
   ],
   "math.decomposition-en-elements-simples-integrale-h-x": [
-   "math.in.elements-simples",
-   "math.si.composition"
+   "math.in.elements-simples"
   ],
   "math.suite-un-ln-n-n-1-2-ln-n-n-convergence-stirling": [
    "math.su.limite",
@@ -2483,8 +2733,7 @@
    "math.ge.configurations"
   ],
   "math.decomposition-g-x-ax-b-c-x-1": [
-   "math.in.elements-simples",
-   "math.si.composition"
+   "math.in.elements-simples"
   ],
   "math.tangentes-paralleles-a-y-2x": [
    "math.fn.tangente"
@@ -2505,7 +2754,7 @@
   ],
   "math.fonction-f-x-2xe-x-x2-2-derivee-et-signe-via-g": [
    "math.fn.derivee",
-   "math.le.etude"
+   "math.fn.variations"
   ],
   "math.tableau-de-variation-de-f-trace-de-la-courbe": [
    "math.fn.variations",
@@ -2630,9 +2879,9 @@
    "math.in.encadrement"
   ],
   "math.limite-d-integrale-encadrement-et-valeur-approch": [
-   "math.su.adjacentes",
    "math.fn.limites",
-   "math.in.encadrement"
+   "math.in.encadrement",
+   "math.in.impropre"
   ],
   "math.symetries-axiales-composition-et-forme-reduite": [
    "math.si.composition",
@@ -3261,7 +3510,6 @@
    "math.fn.position-courbes"
   ],
   "math.aire-du-domaine-limite-par-la-courbe-et-les-axes": [
-   "math.fn.limites",
    "math.in.aire"
   ],
   "math.tangente-au-point-d-abscisse-e": [
@@ -3299,8 +3547,7 @@
   ],
   "math.decomposition-de-f-x-asymptote-horizontale-y-2": [
    "math.fn.asymptotes",
-   "math.in.elements-simples",
-   "math.si.composition"
+   "math.in.elements-simples"
   ],
   "math.f-x-u-x-x2": [
    "math.fn.derivee"
@@ -3460,7 +3707,6 @@
    "math.co.equation"
   ],
   "math.directrices-et-asymptotes-de-l-hyperbole": [
-   "math.fn.asymptotes",
    "math.co.elements"
   ],
   "math.suite-iteree-s-n-m-periode-3": [
@@ -3684,8 +3930,7 @@
    "math.fn.variations"
   ],
   "math.decomposer-une-fonction-rationnelle-en-parties-p": [
-   "math.in.elements-simples",
-   "math.si.composition"
+   "math.in.elements-simples"
   ],
   "math.resolution-d-une-equation-par-etude-de-la-foncti": [
    "math.fn.tvi"
@@ -3771,7 +4016,6 @@
    "math.su.somme"
   ],
   "math.etude-de-la-limite-d-une-suite-utilisation-des-p": [
-   "math.fn.etude",
    "math.in.calcul"
   ],
   "math.resoudre-une-equation-differentielle-lineaire-co": [
@@ -4031,7 +4275,6 @@
    "math.fn.asymptotes"
   ],
   "math.integrer-une-fonction-exponentielle-integration-": [
-   "math.le.etude",
    "math.in.calcul"
   ],
   "math.montrer-l-existence-d-une-asymptote-horizontale-": [
@@ -4126,8 +4369,7 @@
    "math.su.somme"
   ],
   "math.deriver-une-fonction-fonction-numerique": [
-   "math.fn.derivee",
-   "math.fn.etude"
+   "math.fn.derivee"
   ],
   "math.trouver-une-primitive-d-une-fonction-fonction-nu": [
    "math.in.primitive"
@@ -4312,7 +4554,6 @@
    "math.le.derivee"
   ],
   "math.calcul-d-une-integrale-definie-impliquant-une-fo": [
-   "math.le.etude",
    "math.in.calcul"
   ],
   "math.etude-de-la-limite-d-une-fonction-produit-en-un-": [
@@ -4384,8 +4625,7 @@
   ],
   "math.simplification-d-une-integrale-en-utilisant-une-": [
    "math.in.elements-simples",
-   "math.in.suite-integrales",
-   "math.si.composition"
+   "math.in.suite-integrales"
   ],
   "math.recherche-des-extrema-d-une-fonction-a-l-aide-de": [
    "math.fn.variations"
@@ -4394,7 +4634,6 @@
    "math.fn.variations"
   ],
   "math.integration-d-une-fonction-definie-par-une-expre": [
-   "math.le.etude",
    "math.in.calcul"
   ],
   "math.utilisation-de-l-inegalite-pour-comparer-des-sui": [
@@ -4434,7 +4673,6 @@
    "math.si.homothetie"
   ],
   "math.integration-d-une-fonction-logarithmique": [
-   "math.le.etude",
    "math.in.calcul"
   ],
   "math.developpement-en-serie-d-une-fonction-rationnell": [
@@ -4553,7 +4791,7 @@
   ],
   "math.decomposition-d-une-fonction-en-facteurs-pour-et": [
    "math.fn.limites",
-   "math.si.composition"
+   "math.fn.algebre"
   ],
   "math.utilisation-de-la-derivee-d-une-fonction-pour-en": [
    "math.fn.derivee"
@@ -4580,7 +4818,7 @@
    "math.fn.discussion"
   ],
   "math.decomposition-d-une-fonction-en-sommes-de-foncti": [
-   "math.si.composition"
+   "math.fn.algebre"
   ],
   "math.developper-une-fonction-a-l-aide-d-une-identite-": [
    "math.fn.algebre"
@@ -5014,6 +5252,53 @@
   ],
   "math.integrales": [
    "math.in.calcul"
+  ]
+ },
+ "questions": {
+  "bac-d-2020-sc-math-ex1|2": [
+   "math.fn.lecture"
+  ],
+  "bac-d-2022-sn-math-ex3|1": [
+   "math.su.terme"
+  ],
+  "bac-c-2014-sn-math-ex1|2.a": [
+   "math.cx.lieux"
+  ],
+  "bac-c-2014-sn-math-ex1|2.b": [
+   "math.cx.lieux"
+  ],
+  "bac-d-2008-sn-math-ex1|1.a": [
+   "math.in.elements-simples"
+  ],
+  "bac-d-2008-sn-math-ex1|3.a": [
+   "math.su.somme"
+  ],
+  "bac-d-2011-sc-math-ex2|1.a": [
+   "math.cx.transformation"
+  ],
+  "bac-d-2026-sn-math-ex1|6": [
+   "math.pr.general"
+  ],
+  "bac-c-2015-sn-math-ex4|4.a": [
+   "math.in.elements-simples"
+  ],
+  "bac-c-2021-sn-math-ex3|1.a": [
+   "math.cx.equation-2"
+  ],
+  "bac-c-2023-sn-math-ex3|II.1": [
+   "math.cx.transformation"
+  ],
+  "bac-c-2015-sn-math-ex2|6.a": [
+   "math.si.configurations"
+  ],
+  "bac-c-2015-sc-math-ex3|4.a": [
+   "math.si.configurations"
+  ],
+  "bac-c-2018-sc-math-ex3|4.a": [
+   "math.ge.configurations"
+  ],
+  "bac-c-2013-sc-math-ex4|4.a": [
+   "math.ge.configurations"
   ]
  }
 }

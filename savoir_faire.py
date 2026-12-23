@@ -65,7 +65,7 @@ _SUB = str.maketrans({
     "—": " - ", "×": "x", "√": "sqrt",
 })
 _LATEX_DROP = re.compile(
-    r"\\(mathbb|mathrm|mathcal|text|textbf|left|right|displaystyle|dfrac|tfrac|frac|vec|overrightarrow|limits|big|Big)\b"
+    r"\\(mathbb|mathrm|mathcal|operatorname|text|textbf|left|right|displaystyle|dfrac|tfrac|frac|vec|overrightarrow|limits|big|Big)(?![a-zA-Z])"
 )
 
 
@@ -98,11 +98,16 @@ class Skill:
     id: str
     chapitre: str
     label: str
-    generique: bool = False
+    niveau: int = 0  # 0 spécifique ; 1 générique ; 2 dernier recours (seulement si rien d'autre)
     motifs: list = field(default_factory=list)
     sauf: list = field(default_factory=list)
+    seulement: list = field(default_factory=list)  # chapitres d'exercice où les motifs s'appliquent (vide : partout)
     statut: str = "propose"
     nouveau: bool = False  # créé dans l'admin (pas dans le fichier du dépôt)
+
+    @property
+    def generique(self) -> bool:
+        return self.niveau > 0
 
     def __post_init__(self) -> None:
         self._rx = [re.compile(p) for p in self.motifs]
@@ -123,8 +128,11 @@ class Taxonomy:
         self.redirect: dict[str, str] = {}
         self.skills: dict[str, Skill] = {}
         for s in data["skills"]:
-            sk = Skill(id=s["id"], chapitre=s["chapitre"], label=s["label"], generique=bool(s.get("generique")),
-                       motifs=list(s.get("motifs") or []), sauf=list(s.get("sauf") or []))
+            niveau = int(s.get("niveau", 1 if s.get("generique") else 0))
+            sk = Skill(id=s["id"], chapitre=s["chapitre"], label=s["label"], niveau=niveau,
+                       motifs=list(s.get("motifs") or []), sauf=list(s.get("sauf") or []),
+                       seulement=list(s.get("seulement") or []),
+                       statut=s.get("statut") if s.get("statut") in STATUTS else "propose")
             self.skills[sk.id] = sk
         for s in edits.get("nouveaux") or []:
             if s.get("id") and s["id"] not in self.skills:
@@ -147,7 +155,8 @@ class Taxonomy:
         }
         self.base_notions: dict[str, list[str]] = dict(data.get("notions") or {})
         self.edit_notions: dict[str, list[str]] = dict(edits.get("notions") or {})
-        self.edit_questions: dict[str, list[str]] = dict(edits.get("questions") or {})
+        # Questions relues (fichier du dépôt) puis corrections de l'admin, qui passent devant.
+        self.edit_questions: dict[str, list[str]] = {**(data.get("questions") or {}), **(edits.get("questions") or {})}
 
     # Fusions en chaîne (a → b → c) : on suit jusqu'au bout, sans boucle.
     def resolve(self, sid: str) -> Optional[str]:
@@ -173,9 +182,12 @@ class Taxonomy:
         t = normalize(text)
         if not t:
             return []
-        hits = [s for s in self.skills.values() if s.motifs and s.matches(t)]
-        spec = [s for s in hits if not s.generique]
-        ids = [s.id for s in (spec or hits)]
+        hits = [s for s in self.skills.values()
+                if s.motifs and not (chapitre and s.seulement and chapitre not in s.seulement) and s.matches(t)]
+        if not hits:
+            return []
+        best = min(s.niveau for s in hits)
+        ids = [s.id for s in hits if s.niveau == best]
         if chapitre:
             ids = [self.remap.get((chapitre, i), i) for i in ids]
         return self.resolve_all(ids)[:MAX_PAR_TEXTE]
