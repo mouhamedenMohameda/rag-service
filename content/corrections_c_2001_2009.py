@@ -1964,3 +1964,316 @@ Donc $\lim\limits_{n \to +\infty} S_n = \lim\limits_{n \to +\infty} \left(2I_n +
     "all(integ((x**2/pi - x)*cos(2*k*x), 0, pi/2, Rational(1, 4*k**2)) for k in [1, 2, 3]) and integ(x**2/pi - x, 0, pi/2, -pi**2/12)",
     "close(2*Integral((x**2/pi - x)/sin(x)*sin(7*x), (x, 0, pi/2)).evalf(30) + pi**2/6, 1 + Rational(1, 4) + Rational(1, 9))",
 ])
+
+_add("bac-c-2006-sc-math-ex1", SIM, r"""
+**1. a)** $s_t$ : $z_t = f(t)e^{it}z$.
+
+Donc $s_t$ est une similitude directe de centre $O$, de rapport $f(t)$ et d'angle $t$.
+
+**b)** $s_t$ : $z_t = f(t)e^{it}z$ ; soit $z = x + iy$ et $z_t = x_t + iy_t$ avec $x, y, x_t, y_t \in \mathbb{R}$ $\Rightarrow$
+
+$$x_t + iy_t = f(t)(\cos t + i\sin t)(x + iy) = f(t)\big[(x\cos t - y\sin t) + i(y\cos t + x\sin t)\big] \Rightarrow \begin{cases} x_t = f(t)(x\cos t - y\sin t) \\ y_t = f(t)(y\cos t + x\sin t) \end{cases}$$
+
+$s_t^{-1}$ est une similitude directe de centre $O$, de rapport $\dfrac{1}{f(t)}$ et d'angle $(-t)$. Donc $s_t^{-1}$ admet une écriture complexe de la forme : $z' = \dfrac{1}{f(t)}e^{-it}z$.
+
+Soit $z' = x' + iy'$ et $z = x + iy$, avec $x', y', x, y \in \mathbb{R}$ $\Rightarrow x' + iy' = \dfrac{1}{f(t)}\big((x\cos t + y\sin t) + i(y\cos t - x\sin t)\big)$
+
+$$\Rightarrow s_t^{-1} : \begin{cases} x' = \dfrac{1}{f(t)}(x\cos t + y\sin t) \\ y' = \dfrac{1}{f(t)}(y\cos t - x\sin t) \end{cases}$$
+
+**2.** $f(t) = \dfrac{1}{\cos t}$ ; $t \in \left]-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right[$.
+
+**a)** Pour $t \neq 0$ (si $t = 0$, $M_t = M$) :
+
+$$(\overrightarrow{MO}, \overrightarrow{MM_t}) = \arg\dfrac{z_t - z}{-z}\ (2\pi) = \arg\left(\dfrac{z - z_t}{z}\right) = \arg\dfrac{z - f(t)e^{it}z}{z} = \arg\big(1 - f(t)e^{it}\big) = \arg\left(1 - \dfrac{1}{\cos t}(\cos t + i\sin t)\right)$$
+
+$$= \arg(1 - 1 - i\tan t) = \arg(-i\tan t) = \pm\dfrac{\pi}{2}\ (2\pi).$$
+
+Donc le triangle $OMM_t$ est rectangle en $M$.
+
+**b)** Si $M$ est fixe, alors $M_t$ décrit la droite perpendiculaire en $M$ à $(OM)$ ($z_t = z(1 + i\tan t)$ et $\tan t$ décrit $\mathbb{R}$).
+
+**c)** $M \in (D) \Rightarrow M(a ; y) \Rightarrow M_t = s_t(M)$ a pour coordonnées :
+
+$$\begin{cases} x_t = \dfrac{1}{\cos t}(a\cos t - y\sin t) = a - y\tan t \\ y_t = \dfrac{1}{\cos t}(y\cos t + a\sin t) = y + a\tan t \end{cases} \Rightarrow x_t + y_t\tan t = a + a\tan^2 t.$$
+
+Donc l'image de $(D)$ par $s_t$ est une droite $(D_t)$ d'équation : $x + y\tan t = a(1 + \tan^2 t)$.
+
+**3. a)** $f(t) = \cos t$ ; pour $t \neq 0$ :
+
+$$(\overrightarrow{M_tO}, \overrightarrow{M_tM}) = \arg\left(\dfrac{z - z_t}{-z_t}\right)\ (2\pi) = \arg\left(\dfrac{z_t - z}{z_t}\right) = \arg\left(\dfrac{\cos t(\cos t + i\sin t)z - z}{\cos t(\cos t + i\sin t)z}\right) = \arg\dfrac{-\sin^2 t + i\cos t\sin t}{\cos t(\cos t + i\sin t)}$$
+
+$$= \arg\dfrac{i\sin t(\cos t + i\sin t)}{\cos t(\cos t + i\sin t)} = \arg(i\tan t) = \pm\dfrac{\pi}{2}\ (2\pi).$$
+
+Le triangle $OMM_t$ est rectangle en $M_t$.
+
+**b)** Si $M$ est fixe, on a, $\forall M \neq O$ : $(\overrightarrow{M_tO}, \overrightarrow{M_tM}) = \pm\dfrac{\pi}{2}\ (2\pi)$ pour $t \neq 0$ $\Rightarrow M_t$ décrit le cercle de diamètre $[OM]$ privé de $O$ (pour $t = 0$, $M_t = M$ ; $M_t = O$ n'est jamais atteint car $\cos t \neq 0$).
+
+**4. a)** $(\overrightarrow{AM}, \overrightarrow{A_tM_t}) = \arg\dfrac{z_t - z_{A_t}}{z - z_A}\ (2\pi) = \arg\left(\dfrac{\cos t\,e^{it}z - \cos t\,e^{it}a}{z - a}\right)\ (2\pi) = \arg(\cos t\,e^{it})\ (2\pi) = t\ (2\pi)$ (car $\cos t > 0$).
+
+**b)** $(\overrightarrow{H_tA}, \overrightarrow{H_tA_t}) = (\overrightarrow{AM}, \overrightarrow{A_tM_t})\ (\pi) = t\ (\pi)$.
+
+D'autre part : $(\overrightarrow{OA}, \overrightarrow{OA_t}) = \arg\dfrac{\cos t\,e^{it}a}{a} = \arg(\cos t\,e^{it}) = t\ (\pi)$ $\Rightarrow (\overrightarrow{H_tA}, \overrightarrow{H_tA_t}) = (\overrightarrow{OA}, \overrightarrow{OA_t})\ (\pi)$ $\Rightarrow O$, $H_t$, $A$ et $A_t$ sont cocycliques.
+
+**c)** $(\overrightarrow{OM}, \overrightarrow{OM_t}) = \arg\dfrac{z_t}{z}\ (\pi) = \arg\big(f(t)e^{it}\big)\ (\pi) = t\ (\pi)$ ;
+
+$(\overrightarrow{H_tM}, \overrightarrow{H_tM_t}) = (\overrightarrow{AM}, \overrightarrow{A_tM_t})\ (\pi) = t\ (\pi) \Rightarrow (\overrightarrow{OM}, \overrightarrow{OM_t}) = (\overrightarrow{H_tM}, \overrightarrow{H_tM_t})\ (\pi)$ $\Rightarrow O$, $M$, $M_t$, $H_t$ sont cocycliques
+
+$\Rightarrow (\overrightarrow{H_tO}, \overrightarrow{H_tM}) = (\overrightarrow{M_tO}, \overrightarrow{M_tM})\ (\pi)$. Or le triangle $OMM_t$ est rectangle en $M_t$ (3.a), donc $(\overrightarrow{H_tO}, \overrightarrow{H_tM}) = \dfrac{\pi}{2}\ (\pi)$ : le projeté orthogonal de $O$ sur la droite $(AM)$ est le point $H_t$.
+
+**d)** Prenons $M \in (D)$, $M \neq A$ : alors $(AM) = (D)$ et $(A_tM_t) = (D_t)$, donc $H_t = (D) \cap (D_t)$. D'après c), $H_t$ est le projeté orthogonal de $O$ sur $(D)$, c'est-à-dire $A$. Donc $A$ est le point d'intersection de $(D)$ et $(D_t)$ ; d'où $(D_t)$ passe par le point fixe $A$ lorsque $t$ varie.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 135-136). Coquilles du corrigé corrigées : en 2.a) « arg(1 − 1 − i tan t) = arg(i tan t) » devient arg(−i tan t) (même conclusion ±π/2) ; "
+           "en 2.c) la ligne x_t + y_t tan t = a − a tan²t devient a + a tan²t (le corrigé conclut juste a(1 + tan²t)) ; en 3.a) le signe du quotient est remis d'accord avec l'angle écrit ; "
+           "en 3.b) le corrigé dit « cercle privé de O et M », or M est atteint pour t = 0 : le cercle est privé de O seulement ; "
+           "en 4.c) « le triangle H_tOM est rectangle en M_t » devient « OMM_t est rectangle en M_t » ; en 4.d) la droite notée Δ est (D), et le choix M ∈ (D) est précisé. "
+           "Complément : le cas t = 0 (M_t = M) en 2.a) et 3.a). Contrôlé numériquement (a = 2, z = 1,3 + 0,7i, t = 0,6)."),
+   checks=[
+    "(lambda z, s: close((z - z*exp(I*s)/cos(s))/z, -I*tan(s)))(Rational(13, 10) + 7*I/10, Rational(3, 5))",
+    "(lambda a, y, s: (lambda w: close(re(w) + im(w)*tan(s), a*(1 + tan(s)**2)))((a + I*y)*exp(I*s)/cos(s)))(2, Rational(-7, 3), Rational(3, 5))",
+    "(lambda z, s: close((cos(s)*exp(I*s)*z - z)/(cos(s)*exp(I*s)*z), I*tan(s)) and close(cos(s)*exp(I*s)*z, z/2 + z/2*exp(2*I*s)))(Rational(13, 10) + 7*I/10, Rational(3, 5))",
+    "(lambda z, a, s: close(arg((cos(s)*exp(I*s)*(z - a))/(z - a)), s))(Rational(13, 10) + 7*I/10, 2, Rational(3, 5))",
+    "(lambda z, a, s: (lambda P: close(im((P - cos(s)*exp(I*s)*a)/(cos(s)*exp(I*s)*(z - a))), 0))(a + re((0 - a)*conjugate(z - a))/Abs(z - a)**2*(z - a)))(Rational(13, 10) + 7*I/10, 2, Rational(3, 5))",
+    "(lambda a, s: close(re(a/(cos(s)*exp(I*s))), a))(2, Rational(3, 5))",
+])
+
+_add("bac-c-2006-sc-math-ex2", CPLX, r"""
+**1. a)** $(E_2)$ : $(iz)^2 = (z + 2i)^2 \iff -z^2 = z^2 + 4iz - 4 \iff 2z^2 + 4iz - 4 = 0 \iff z^2 + 2iz - 2 = 0$ ;
+
+$\Delta = -4 + 8 = 4 \Rightarrow z_1 = \dfrac{-2i - 2}{2} = -1 - i$ ; $z_2 = \dfrac{-2i + 2}{2} = 1 - i$ $\Rightarrow$
+
+$$z_1 = \sqrt{2}\left(\cos\dfrac{5\pi}{4} + i\sin\dfrac{5\pi}{4}\right)\ ;\quad z_2 = \sqrt{2}\left(\cos\left(-\dfrac{\pi}{4}\right) + i\sin\left(-\dfrac{\pi}{4}\right)\right).$$
+
+**b)** $u = -\dfrac{\sqrt{2}}{2}z_1 = -\dfrac{\sqrt{2}}{2} \times \sqrt{2}e^{i\frac{5\pi}{4}} = -e^{i\pi} \times e^{i\frac{\pi}{4}} = \cos\dfrac{\pi}{4} + i\sin\dfrac{\pi}{4}$ ;
+
+$u^p + \bar{u}^p = e^{i\frac{p\pi}{4}} + e^{-i\frac{p\pi}{4}} = 2\cos\left(\dfrac{p\pi}{4}\right)$.
+
+**c)** $\dfrac{1}{2}\left[(1 + uz)^n + (1 + \bar{u}z)^n\right] = \dfrac{1}{2}\left[\displaystyle\sum_{p=0}^{n} C_n^p u^pz^p + \sum_{p=0}^{n} C_n^p \bar{u}^pz^p\right] = \dfrac{1}{2}\left[\sum_{p=0}^{n} C_n^p z^p(u^p + \bar{u}^p)\right] = \dfrac{1}{2}\sum_{p=0}^{n} C_n^p z^p\left(2\cos\dfrac{p\pi}{4}\right) = f(z)$.
+
+**d)** $f(z) = 0 \iff (1 + uz)^n + (1 + \bar{u}z)^n = 0 \iff (1 + uz)^n = -(1 + \bar{u}z)^n$ ;
+
+$1 + \bar{u}z = 0$ donnerait $1 + uz = 0$, impossible ($u \neq \bar{u}$) ; donc $\dfrac{(1 + uz)^n}{(1 + \bar{u}z)^n} = -1 \iff \left(\dfrac{1 + uz}{1 + \bar{u}z}\right)^n = -1$.
+
+Soit $w = \dfrac{1 + uz}{1 + \bar{u}z} \iff z = \dfrac{w - 1}{u - \bar{u}w}$ (pour $w \neq \dfrac{u}{\bar{u}} = i$) $\Rightarrow w^n = -1 \iff w = e^{i\left(\frac{\pi + 2k\pi}{n}\right)}$, $0 \leq k \leq n - 1$ $\iff$
+
+$$z = \dfrac{e^{i\left(\frac{\pi + 2k\pi}{n}\right)} - 1}{u - \bar{u}e^{i\left(\frac{\pi + 2k\pi}{n}\right)}},\quad 0 \leq k \leq n - 1$$
+
+(en écartant, lorsque $n \equiv 2\ [4]$, la valeur de $k$ pour laquelle $e^{i\frac{\pi + 2k\pi}{n}} = i$, qui ne donne pas de solution).
+
+**2. a)** $z$ est solution de $(E_n) \iff (iz)^n = (z + 2i)^n \Rightarrow |iz|^n = |z + 2i|^n \iff |i|^n|z|^n = |z + 2i|^n \iff |z| = |z + 2i| = |z - (-2i)| \iff OM = AM$.
+
+**b)** $z$ est solution de $(E_n) \Rightarrow M \in$ médiatrice de $[OA]$ $\Rightarrow \operatorname{Im}(z) = -1$ (la médiatrice de $[OA]$ est la droite d'équation $y = -1$) $\Rightarrow z = a - i$, $a \in \mathbb{R}$.
+
+**3. a)** $z = -2i$ n'est pas solution ($(2)^n \neq 0$) ; $(iz)^n = (z + 2i)^n \iff \left(\dfrac{iz}{z + 2i}\right)^n = 1$.
+
+Soit $T = \dfrac{iz}{z + 2i} \iff z = \dfrac{2iT}{i - T}$ (pour $T \neq i$) $\Rightarrow T^n = 1 \Rightarrow T = e^{i\frac{2k\pi}{n}}$, $0 \leq k \leq n - 1$ (en écartant $T = i$, qui ne donne pas de solution) $\Rightarrow$
+
+$$z = \dfrac{2ie^{i\frac{2k\pi}{n}}}{i - e^{i\frac{2k\pi}{n}}} = \dfrac{2ie^{i\frac{2k\pi}{n}}}{i\left(1 + ie^{i\frac{2k\pi}{n}}\right)} = \dfrac{2e^{i\frac{2k\pi}{n}}}{1 + e^{i\left(\frac{2k\pi}{n} + \frac{\pi}{2}\right)}} \iff z = \dfrac{2e^{i\frac{2k\pi}{n}}}{e^{i\left(\frac{k\pi}{n} + \frac{\pi}{4}\right)} \times 2\cos\left(\dfrac{k\pi}{n} + \dfrac{\pi}{4}\right)}$$
+
+$$\iff z = \dfrac{e^{i\left(\frac{k\pi}{n} - \frac{\pi}{4}\right)}}{\cos\left(\frac{k\pi}{n} + \frac{\pi}{4}\right)} \iff z = \dfrac{\cos\left(\frac{k\pi}{n} - \frac{\pi}{4}\right) + i\sin\left(\frac{k\pi}{n} - \frac{\pi}{4}\right)}{\cos\left(\frac{k\pi}{n} + \frac{\pi}{4}\right)}\ ;$$
+
+or $\dfrac{k\pi}{n} + \dfrac{\pi}{4} = \left(\dfrac{k\pi}{n} - \dfrac{\pi}{4}\right) + \dfrac{\pi}{2}$ et $\cos\left(x + \dfrac{\pi}{2}\right) = -\sin x \Rightarrow \cos\left(\dfrac{k\pi}{n} + \dfrac{\pi}{4}\right) = -\sin\left(\dfrac{k\pi}{n} - \dfrac{\pi}{4}\right)$
+
+$$\Rightarrow z = \dfrac{\cos\left(\frac{k\pi}{n} - \frac{\pi}{4}\right) + i\sin\left(\frac{k\pi}{n} - \frac{\pi}{4}\right)}{-\sin\left(\frac{k\pi}{n} - \frac{\pi}{4}\right)} \iff z = -i - \dfrac{\cos\left(\frac{k\pi}{n} - \frac{\pi}{4}\right)}{\sin\left(\frac{k\pi}{n} - \frac{\pi}{4}\right)} \iff z = -i - \cot\left(\dfrac{k\pi}{n} - \dfrac{\pi}{4}\right),\ k \in \{0 ; 1 ; \ldots ; n - 1\}.$$
+
+**b)** $-\cot\left(\dfrac{k\pi}{n} - \dfrac{\pi}{4}\right) = \tan\left(\dfrac{k\pi}{n} - \dfrac{\pi}{4} + \dfrac{\pi}{2}\right) = \tan\left(\dfrac{\pi}{4} + \dfrac{k\pi}{n}\right)$ ; en remplaçant $k$ par $n - k$ (qui décrit aussi $\{0 ; \ldots ; n - 1\}$ modulo $n$), $\tan\left(\dfrac{\pi}{4} + \dfrac{(n - k)\pi}{n}\right) = \tan\left(\dfrac{\pi}{4} - \dfrac{k\pi}{n} + \pi\right) = \tan\left(\dfrac{\pi}{4} - \dfrac{k\pi}{n}\right)$.
+
+Les solutions de $(E_n)$ s'écrivent donc $z_k = -i + \tan\left(\dfrac{\pi}{4} - \dfrac{k\pi}{n}\right)$, $k \in \{0, 1, \ldots, n - 1\}$ (lorsque $n$ est multiple de $4$, la valeur de $k$ pour laquelle la tangente n'est pas définie est écartée : $(E_n)$ a alors $n - 1$ solutions).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 136). Erreurs du corrigé corrigées : en 1.a) il écrit z₂ = √2(cos 3π/4 + i sin 3π/4), qui vaut −1 + i ; z₂ = 1 − i = √2 e^{−iπ/4} ; "
+           "en 3.a) il prend T = e^{i(π + 2kπ)/n} (racines de −1) alors que T^n = 1 donne T = e^{2ikπ/n} ; la suite de son calcul (et son résultat z = −i − cot(kπ/n − π/4)) correspond bien à T = e^{2ikπ/n}. "
+           "Compléments : en 1.d) et 3.a) les valeurs exclues (1 + ūz ≠ 0, w ≠ i, T ≠ i) ; en 3.b), que le corrigé ne traite pas, le passage à la forme −i + tan(π/4 − kπ/n) de l'énoncé. "
+           "Contrôlé numériquement pour n = 3, 4, 5, 6, 8."),
+   checks=[
+    "close((-1 - I)**2 + 2*I*(-1 - I) - 2, 0) and close((1 - I)**2 + 2*I*(1 - I) - 2, 0) and close(sqrt(2)*exp(5*I*pi/4), -1 - I) and close(sqrt(2)*exp(-I*pi/4), 1 - I)",
+    "close(-sqrt(2)/2*(-1 - I), exp(I*pi/4)) and all(close(exp(I*pi*p/4) + exp(-I*pi*p/4), 2*cos(p*pi/4)) for p in range(9))",
+    "(lambda z, m: close(sum(binomial(m, p)*z**p*cos(p*pi/4) for p in range(m + 1)), ((1 + exp(I*pi/4)*z)**m + (1 + exp(-I*pi/4)*z)**m)/2))(Rational(2, 3) - I/5, 5)",
+    "all((lambda w: close(sum(binomial(5, p)*((w - 1)/(exp(I*pi/4) - exp(-I*pi/4)*w))**p*cos(p*pi/4) for p in range(6)), 0))(exp(I*(pi + 2*k*pi)/5)) for k in range(5))",
+    "all(close((I*(-I + tan(pi/4 - k*pi/m)))**m, (-I + tan(pi/4 - k*pi/m) + 2*I)**m) for m in [3, 5, 6] for k in range(m))",
+    "all(close(-I - cot(k*pi/m - pi/4), -I + tan(pi/4 + k*pi/m)) for m in [3, 5] for k in range(m))",
+])
+
+_add("bac-c-2006-sc-math-ex3", FN, r"""
+**Partie A**
+
+$f(x) = \dfrac{1}{2}\ln\left(\dfrac{1 + x}{1 - x}\right)$.
+
+**1. a)** $f$ est définie $\iff \dfrac{1 + x}{1 - x} > 0 \iff x \in ]-1 ; 1[ \Rightarrow D_f = ]-1 ; 1[$.
+
+**b)** $\forall x \in D_f$, $-x \in D_f$ ; $f(-x) = \dfrac{1}{2}\ln\left(\dfrac{1 - x}{1 + x}\right) = -\dfrac{1}{2}\ln\dfrac{1 + x}{1 - x} = -f(x) \Rightarrow f$ est impaire.
+
+**c)** Tableau de variations de $f$ :
+
+$$f'(x) = \dfrac{1}{2} \times \dfrac{\left(\frac{1 + x}{1 - x}\right)'}{\frac{1 + x}{1 - x}} = \dfrac{1}{2} \times \dfrac{1 - x}{1 + x} \times \dfrac{1 - x + 1 + x}{(1 - x)^2} = \dfrac{1}{1 - x^2}\ ;\quad f'(x) = \dfrac{1}{1 - x^2} > 0,\ \forall x \in D_f.$$
+
+| $x$ | $-1$ | | $1$ |
+|---|---|---|---|
+| $f'(x)$ | | $+$ | |
+| $f(x)$ | $-\infty$ | $\nearrow$ | $+\infty$ |
+
+**d)** Représentation graphique de $C_f$ : asymptotes $x = -1$ et $x = 1$, tangente $y = x$ en $O$ (centre de symétrie) (figure du corrigé non reproduite, qui porte aussi $C'$).
+
+**2. a)** $f$ est continue et strictement croissante sur $]-1 ; 1[$, donc $f$ réalise une bijection de $]-1 ; 1[$ sur $\mathbb{R}$.
+
+**b)** On pose $y = f(x) = \dfrac{1}{2}\ln\left(\dfrac{1 + x}{1 - x}\right) \iff 2y = \ln\left(\dfrac{1 + x}{1 - x}\right) \iff e^{2y} = \dfrac{1 + x}{1 - x} \iff e^{2y} - xe^{2y} = 1 + x$
+
+$\iff e^{2y} - 1 = xe^{2y} + x = (e^{2y} + 1)x \iff x = \dfrac{e^{2y} - 1}{e^{2y} + 1} = \dfrac{e^y(e^y - e^{-y})}{e^y(e^y + e^{-y})} = \dfrac{e^y - e^{-y}}{e^y + e^{-y}}$.
+
+Donc $g$ est définie sur $\mathbb{R}$ par : $g(x) = \dfrac{e^x - e^{-x}}{e^x + e^{-x}}$.
+
+- $2^{\text{e}}$ méthode :
+
+$$f\left(\dfrac{e^x - e^{-x}}{e^x + e^{-x}}\right) = \dfrac{1}{2}\ln\left(\dfrac{1 + \frac{e^x - e^{-x}}{e^x + e^{-x}}}{1 - \frac{e^x - e^{-x}}{e^x + e^{-x}}}\right) = \dfrac{1}{2}\ln\left(\dfrac{e^x + e^{-x} + e^x - e^{-x}}{e^x + e^{-x} - e^x + e^{-x}}\right) = \dfrac{1}{2}\ln\left(\dfrac{2e^x}{2e^{-x}}\right) = \dfrac{1}{2}\ln e^{2x}$$
+
+$f\left(\dfrac{e^x - e^{-x}}{e^x + e^{-x}}\right) = \dfrac{1}{2}(2x) = x \Rightarrow f^{-1}(x) = \dfrac{e^x - e^{-x}}{e^x + e^{-x}} \iff g(x) = \dfrac{e^x - e^{-x}}{e^x + e^{-x}}$.
+
+**c)** $(C')$ est l'image de $(C)$ par la symétrie orthogonale d'axe $\Delta : y = x$ (voir figure).
+
+**3.** Soit $\mathscr{A}$ l'aire cherchée. Par symétrie (par rapport à $O$ et à la droite $y = x$), la partie se compose de quatre morceaux de même aire que celui compris entre $(C')$ et la droite $y = x$ pour $0 \leq x \leq 1$. On a :
+
+$$\mathscr{A} = 4\int_0^1 \big(x - g(x)\big)\,dx = 4\int_0^1 \left(x - \dfrac{e^x - e^{-x}}{e^x + e^{-x}}\right)dx = 4\left[\dfrac{x^2}{2} - \ln(e^x + e^{-x})\right]_0^1 = 4\left[\dfrac{1}{2} - \ln(e + e^{-1}) + \ln 2\right]$$
+
+$$= 4\left[\dfrac{1}{2} - \ln\dfrac{e^2 + 1}{e} + \ln 2\right] = 4\left[\dfrac{1}{2} - \ln(e^2 + 1) + 1 + \ln 2\right] = 4\left[\dfrac{3}{2} + \ln 2 - \ln(e^2 + 1)\right] = 4\left[\dfrac{3}{2} + \ln\left(\dfrac{2}{e^2 + 1}\right)\right]\ \text{u.a.}$$
+
+soit, avec $1$ u.a. $= 16$ cm², $\mathscr{A} = 64\left[\dfrac{3}{2} + \ln\left(\dfrac{2}{e^2 + 1}\right)\right]$ cm² $\approx 4{,}24$ cm².
+
+**Partie B**
+
+**1. a)** $t \mapsto [g(t)]^n$ est continue sur $\mathbb{R}$ $\Rightarrow I_n(x) = \displaystyle\int_0^x [g(t)]^n\,dt$ existe $\forall n \in \mathbb{N}$ et $\forall x \geq 0$.
+
+**b)** $I_0(x) = \displaystyle\int_0^x 1\,dt = [t]_0^x = x$ ;
+
+$I_1(x) = \displaystyle\int_0^x g(t)\,dt = \left[\ln(e^t + e^{-t})\right]_0^x = \ln(e^x + e^{-x}) - \ln 2 \iff I_1(x) = \ln\left(\dfrac{e^x + e^{-x}}{2}\right)$.
+
+**c)** $\forall p \geq 1$ et $\forall x \geq 0$, on a : $0 \leq t \leq x$ et $g$ est croissante $\Rightarrow g(0) \leq g(t) \leq g(x) \iff 0 \leq [g(t)]^{2p} \leq [g(x)]^{2p}$ $\Rightarrow$
+
+$$0 \leq \int_0^x [g(t)]^{2p}\,dt \leq \int_0^x [g(x)]^{2p}\,dt \iff 0 \leq I_{2p}(x) \leq x[g(x)]^{2p}.$$
+
+**d)** $\forall x \in \mathbb{R}_+$, $g(x) \in [0 ; 1[ \Rightarrow \lim\limits_{p \to +\infty} [g(x)]^{2p} = 0$. Donc $\big(I_{2p}(x)\big)$ est convergente et on a : $\lim\limits_{p \to +\infty} I_{2p}(x) = 0$.
+
+**2. a)** $g'(t) = \dfrac{(e^t + e^{-t})^2 - (e^t - e^{-t})^2}{(e^t + e^{-t})^2} \iff g'(t) = \dfrac{(e^t + e^{-t})^2}{(e^t + e^{-t})^2} - \dfrac{(e^t - e^{-t})^2}{(e^t + e^{-t})^2}$
+
+$\iff g'(t) = 1 - [g(t)]^2 \iff [g(t)]^2 = 1 - g'(t)$, $\forall t \in \mathbb{R}$.
+
+**b)** $I_{n+2}(x) = \displaystyle\int_0^x [g(t)]^{n+2}\,dt = \int_0^x [g(t)]^2[g(t)]^n\,dt = \int_0^x \big(1 - g'(t)\big)[g(t)]^n\,dt = \int_0^x 1 \times \big(g(t)\big)^n\,dt - \int_0^x g'(t)\big(g(t)\big)^n\,dt$
+
+$= I_n(x) - \left[\dfrac{1}{n + 1}[g(t)]^{n+1}\right]_0^x = I_n(x) - \dfrac{1}{n + 1}g(x)^{n+1}$.
+
+**c)** D'après 2.b) on a :
+
+- si $n = 0$ : $I_2(x) = I_0(x) - g(x)$ ;
+- si $n = 2$ : $I_4(x) = I_2(x) - \dfrac{1}{3}[g(x)]^3$ ;
+- si $n = 4$ : $I_6(x) = I_4(x) - \dfrac{1}{5}[g(x)]^5$ ;
+- $\ldots$
+- si $n = 2p - 2$ : $I_{2p}(x) = I_{2p-2}(x) - \dfrac{1}{2p - 1}[g(x)]^{2p-1}$.
+
+En sommant membre à membre :
+
+$I_2(x) + I_4(x) + \cdots + I_{2p}(x) = I_0(x) + I_2(x) + \cdots + I_{2p-2}(x) - \left[g(x) + \dfrac{1}{3}[g(x)]^3 + \cdots + \dfrac{1}{2p - 1}[g(x)]^{2p-1}\right]$
+
+$\iff I_{2p}(x) = I_0(x) - \left[g(x) + \dfrac{1}{3}[g(x)]^3 + \cdots + \dfrac{1}{2p - 1}[g(x)]^{2p-1}\right] \iff I_{2p}(x) = x - \left[g(x) + \dfrac{1}{3}[g(x)]^3 + \cdots + \dfrac{1}{2p - 1}[g(x)]^{2p-1}\right]$.
+
+**d)** $f\left(\dfrac{1}{3}\right) = \dfrac{1}{2}\ln 2 = \ln\sqrt{2} \Rightarrow g(\ln\sqrt{2}) = \dfrac{1}{3}$ $\Rightarrow$
+
+$I_{2p}(\ln\sqrt{2}) = \ln\sqrt{2} - \left[g(\ln\sqrt{2}) + \dfrac{1}{3}[g(\ln\sqrt{2})]^3 + \cdots + \dfrac{1}{2p - 1}[g(\ln\sqrt{2})]^{2p-1}\right]$
+
+$\iff I_{2p}(\ln\sqrt{2}) = \ln\sqrt{2} - \left[\dfrac{1}{3} + \dfrac{1}{3}\left(\dfrac{1}{3}\right)^3 + \cdots + \dfrac{1}{2p - 1}\left(\dfrac{1}{3}\right)^{2p-1}\right]$. Comme $\lim\limits_{p \to +\infty} I_{2p}(\ln\sqrt{2}) = 0$ $\Rightarrow$
+
+$$\lim_{p \to +\infty} \left[\dfrac{1}{3} + \dfrac{1}{3}\left(\dfrac{1}{3}\right)^3 + \cdots + \dfrac{1}{2p - 1}\left(\dfrac{1}{3}\right)^{2p-1}\right] = \ln\sqrt{2}.$$
+
+**Partie C**
+
+$h(x) = \displaystyle\int_0^x \dfrac{t^2}{1 - t^2}\,dt$ ; $x \in ]-1 ; 1[$.
+
+*La numérotation des questions qui suivent 1.c) est celle du corrigé officiel (elle manque sur la page rognée du sujet).*
+
+**1. a)** La fonction $t \mapsto \dfrac{t^2}{1 - t^2}$ est continue sur $]-1 ; 1[$, qui contient $0$ ; donc $h$ est bien définie sur $]-1 ; 1[$.
+
+**b)** $\forall t \in \mathbb{R} \setminus \{-1 ; 1\}$, on a :
+
+$$\dfrac{t^2}{1 - t^2} = \dfrac{t^2 - 1}{1 - t^2} + \dfrac{1}{1 - t^2} = -1 + \dfrac{1}{2}\left[\dfrac{(1 + t) + (1 - t)}{(1 + t)(1 - t)}\right] = -1 + \dfrac{1}{2}\left(\dfrac{1}{1 - t}\right) + \dfrac{1}{2}\left(\dfrac{1}{1 + t}\right) \iff \dfrac{t^2}{1 - t^2} = -1 + \dfrac{\frac{1}{2}}{1 - t} + \dfrac{\frac{1}{2}}{1 + t}$$
+
+$\Rightarrow a = -1$ ; $b = \dfrac{1}{2}$ ; $c = \dfrac{1}{2}$.
+
+**c)** $h(x) = \displaystyle\int_0^x \left(-1 + \dfrac{\frac{1}{2}}{1 - t} + \dfrac{\frac{1}{2}}{1 + t}\right)dt = \left[-t - \dfrac{1}{2}\ln(1 - t) + \dfrac{1}{2}\ln(1 + t)\right]_0^x = \left[-t + \dfrac{1}{2}\big(\ln(1 + t) - \ln(1 - t)\big)\right]_0^x = \left[-t + \dfrac{1}{2}\ln\left(\dfrac{1 + t}{1 - t}\right)\right]_0^x$
+
+$\iff h(x) = -x + f(x)$.
+
+**d)** $h'(x) = -1 + f'(x) = -1 + \dfrac{1}{1 - x^2} = \dfrac{x^2}{1 - x^2} \geq 0$ ; $\lim\limits_{x \to -1^+} h(x) = -\infty$, $\lim\limits_{x \to 1^-} h(x) = +\infty$.
+
+- Tableau de variations :
+
+| $x$ | $-1$ | | $0$ | | $1$ |
+|---|---|---|---|---|---|
+| $h'(x)$ | | $+$ | $0$ | $+$ | |
+| $h(x)$ | $-\infty$ | $\nearrow$ | $0$ | $\nearrow$ | $+\infty$ |
+
+- Représentation graphique de $(C'')$ : asymptotes $x = -1$ et $x = 1$, tangente horizontale (point d'inflexion) en $O$ (figure du corrigé non reproduite).
+
+**2.** $\forall x > 0$, $\forall k \in \mathbb{N}^*$ ; on pose : $u(x) = \ln x - \dfrac{x}{k} + 1 - \ln k$ ; $u'(x) = \dfrac{1}{x} - \dfrac{1}{k} = \dfrac{k - x}{kx}$.
+
+- Tableau de variations :
+
+| $x$ | $0$ | | $k$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $u'(x)$ | | $+$ | $0$ | $-$ | |
+| $u(x)$ | | $\nearrow$ | $u(k)$ | $\searrow$ | |
+
+$u(k) = \ln k - \dfrac{k}{k} + 1 - \ln k = 0 \Rightarrow \forall x > 0$, $\forall k \in \mathbb{N}^*$ : $u(x) \leq u(k) = 0 \iff \ln x - \dfrac{x}{k} + 1 - \ln k \leq 0 \iff \ln x \leq \dfrac{x}{k} - 1 + \ln k$.
+
+**3. a)** On a : $\ln x \leq \dfrac{x}{k} - 1 + \ln k \Rightarrow$
+
+$$\int_{k-\frac{1}{2}}^{k+\frac{1}{2}} \ln x\,dx \leq \int_{k-\frac{1}{2}}^{k+\frac{1}{2}} \left(\dfrac{x}{k} - 1 + \ln k\right)dx \iff \int_{k-\frac{1}{2}}^{k+\frac{1}{2}} \ln x\,dx \leq \left[\dfrac{x^2}{2k} - x + (\ln k)x\right]_{k-\frac{1}{2}}^{k+\frac{1}{2}}$$
+
+$$\iff \int_{k-\frac{1}{2}}^{k+\frac{1}{2}} \ln x\,dx \leq \dfrac{\left(k + \frac{1}{2}\right)^2}{2k} - k - \dfrac{1}{2} + (\ln k)\left(k + \dfrac{1}{2}\right) - \dfrac{\left(k - \frac{1}{2}\right)^2}{2k} + k - \dfrac{1}{2} - (\ln k)\left(k - \dfrac{1}{2}\right)$$
+
+$$\iff \int_{k-\frac{1}{2}}^{k+\frac{1}{2}} \ln x\,dx \leq 1 - 1 + \ln k \iff \int_{k-\frac{1}{2}}^{k+\frac{1}{2}} \ln x\,dx \leq \ln k.$$
+
+**b)**
+
+- si $k = 1$ : $\displaystyle\int_{\frac{1}{2}}^{\frac{3}{2}} \ln x\,dx \leq \ln 1$ ;
+- si $k = 2$ : $\displaystyle\int_{\frac{3}{2}}^{\frac{5}{2}} \ln x\,dx \leq \ln 2$ ;
+- $\ldots$
+- si $k = n$ : $\displaystyle\int_{n-\frac{1}{2}}^{n+\frac{1}{2}} \ln x\,dx \leq \ln n$.
+
+En additionnant membre à membre : $\displaystyle\int_{\frac{1}{2}}^{\frac{3}{2}} \ln x\,dx + \int_{\frac{3}{2}}^{\frac{5}{2}} \ln x\,dx + \cdots + \int_{n-\frac{1}{2}}^{n+\frac{1}{2}} \ln x\,dx \leq \ln(1 \times 2 \times \cdots \times n) \iff \int_{\frac{1}{2}}^{n+\frac{1}{2}} \ln x\,dx \leq \ln(n!)$.
+
+**c)** Donc $\ln(n!) \geq \displaystyle\int_{\frac{1}{2}}^{n+\frac{1}{2}} \ln x\,dx$ ; or
+
+$$\int_{\frac{1}{2}}^{n+\frac{1}{2}} \ln x\,dx = \big[x\ln x - x\big]_{\frac{1}{2}}^{n+\frac{1}{2}} = \left(n + \dfrac{1}{2}\right)\ln\left(n + \dfrac{1}{2}\right) - \left(n + \dfrac{1}{2}\right) - \dfrac{1}{2}\ln\dfrac{1}{2} + \dfrac{1}{2} = \left(n + \dfrac{1}{2}\right)\ln\left(n + \dfrac{1}{2}\right) - n + \dfrac{1}{2}\ln 2$$
+
+$\Rightarrow \ln(n!) \geq \left(n + \dfrac{1}{2}\right)\ln\left(n + \dfrac{1}{2}\right) - n + \dfrac{1}{2}\ln 2$.
+
+**4.** $U_n = \ln(n!) - \left(n + \dfrac{1}{2}\right)\ln(n) + n$ ;
+
+**a)** $U_n - U_{n+1} = \ln(n!) - \left(n + \dfrac{1}{2}\right)\ln(n) + n - \ln\big((n + 1)!\big) + \left(n + \dfrac{3}{2}\right)\ln(n + 1) - n - 1$
+
+$= -\ln(n + 1) + \left(n + \dfrac{3}{2}\right)\ln(n + 1) - 1 - \left(n + \dfrac{1}{2}\right)\ln(n)$
+
+$= \left(n + \dfrac{1}{2}\right)\big(\ln(n + 1) - \ln(n)\big) - 1 = (2n + 1)\dfrac{1}{2}\ln\left(\dfrac{n + 1}{n}\right) - 1$ ; or
+
+$$f\left(\dfrac{1}{2n + 1}\right) = \dfrac{1}{2}\ln\left(\dfrac{1 + \frac{1}{2n + 1}}{1 - \frac{1}{2n + 1}}\right) = \dfrac{1}{2}\ln\left(\dfrac{n + 1}{n}\right) \Rightarrow U_n - U_{n+1} = (2n + 1)f\left(\dfrac{1}{2n + 1}\right) - 1.$$
+
+- $U_n - U_{n+1} = (2n + 1)\left(f\left(\dfrac{1}{2n + 1}\right) - \dfrac{1}{2n + 1}\right) = (2n + 1)\,h\left(\dfrac{1}{2n + 1}\right) \geq 0$, car $h(x) \geq 0$, $\forall x \geq 0$ $\Rightarrow (U_n)$ est décroissante.
+
+**b)** On a : $\ln(n!) \geq \left(n + \dfrac{1}{2}\right)\ln\left(n + \dfrac{1}{2}\right) - n + \dfrac{1}{2}\ln 2$ et $\left(n + \dfrac{1}{2}\right)\ln\left(n + \dfrac{1}{2}\right) \geq \left(n + \dfrac{1}{2}\right)\ln(n)$ $\Rightarrow$
+
+$\ln(n!) \geq \left(n + \dfrac{1}{2}\right)\ln(n) - n + \dfrac{\ln 2}{2} \iff \ln(n!) - \left(n + \dfrac{1}{2}\right)\ln(n) + n \geq \dfrac{\ln 2}{2} \iff U_n \geq \dfrac{\ln 2}{2}$.
+
+**c)** $(U_n)$ est convergente car elle est décroissante et minorée par $\dfrac{\ln 2}{2}$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 137-140). La numérotation de la partie C après 1.c) suit le corrigé (page du sujet rognée). "
+           "Coquilles du corrigé corrigées : en A.3) il écrit « 𝒜 = ∫₀¹(x − g(x))dx = 4∫₀¹… » (le facteur 4 compte les quatre morceaux symétriques) ; en C) il écrit t²/(1 + t²) au lieu de t²/(1 − t²) ; "
+           "en C.2) le tableau de u va de 0 à « 1 » au lieu de +∞ et il écrit u(k) = ln k − k/x + … pour − k/k. "
+           "Compléments : la justification de la symétrie et l'aire en cm² (unité 4 cm) en A.3), les limites de h et le tracé décrit en C.1.d)."),
+   checks=[
+    "same(diff(log((1 + x)/(1 - x))/2, x), 1/(1 - x**2))",
+    "same(log((1 + (exp(x) - exp(-x))/(exp(x) + exp(-x)))/(1 - (exp(x) - exp(-x))/(exp(x) + exp(-x))))/2, x)",
+    "integ(x - (exp(x) - exp(-x))/(exp(x) + exp(-x)), 0, 1, Rational(3, 2) + log(2) - log(E**2 + 1)) and close(64*(Rational(3, 2) + log(2/(E**2 + 1))), 4.2386, 1e-3)",
+    "integ((exp(x) - exp(-x))/(exp(x) + exp(-x)), 0, Rational(4, 5), log((exp(Rational(4, 5)) + exp(-Rational(4, 5)))/2))",
+    "same(diff(tanh(x), x), 1 - tanh(x)**2)",
+    "all(close(Integral(tanh(x)**(m + 2), (x, 0, Rational(4, 5))).evalf(30), Integral(tanh(x)**m, (x, 0, Rational(4, 5))).evalf(30) - tanh(Rational(4, 5))**(m + 1)/(m + 1)) for m in [0, 1, 2, 3])",
+    "close(Integral(tanh(x)**6, (x, 0, Rational(4, 5))).evalf(30), Rational(4, 5) - (tanh(Rational(4, 5)) + tanh(Rational(4, 5))**3/3 + tanh(Rational(4, 5))**5/5))",
+    "close(log((1 + Rational(1, 3))/(1 - Rational(1, 3)))/2, log(sqrt(2))) and close(sum(Rational(1, 3)**(2*k - 1)/(2*k - 1) for k in range(1, 40)), log(sqrt(2)))",
+    "same(x**2/(1 - x**2), -1 + Rational(1, 2)/(1 - x) + Rational(1, 2)/(1 + x))",
+    "close(Integral(x**2/(1 - x**2), (x, 0, Rational(3, 5))).evalf(30), -Rational(3, 5) + log((1 + Rational(3, 5))/(1 - Rational(3, 5)))/2)",
+    "integ(x/3 - 1 + log(3), Rational(5, 2), Rational(7, 2), log(3)) and integ(log(x), Rational(1, 2), Rational(11, 2), Rational(11, 2)*log(Rational(11, 2)) - 5 + log(2)/2)",
+    "all(close((log(factorial(m)) - (m + Rational(1, 2))*log(m) + m) - (log(factorial(m + 1)) - (m + Rational(3, 2))*log(m + 1) + m + 1), (2*m + 1)*(-Rational(1, 2*m + 1) + log((1 + Rational(1, 2*m + 1))/(1 - Rational(1, 2*m + 1)))/2)) for m in [1, 2, 7])",
+    "all(log(factorial(m)) - (m + Rational(1, 2))*log(m) + m >= log(2)/2 for m in [1, 2, 5, 20])",
+])
