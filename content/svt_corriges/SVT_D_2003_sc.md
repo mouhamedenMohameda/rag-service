@@ -70,7 +70,7 @@ _Correction : le corrigé non officiel répond « Expérience 1 : c'est une RIMC
 ## Exercice 6
 **III. 1.** Le couple I1 × I2, phénotypiquement sain, a des enfants atteints (II1, II4, II5…) : l'allèle responsable de la maladie était présent chez un parent sans s'exprimer : il est récessif.
 
-**III. 2.** Seuls des garçons sont atteints, et ils naissent de parents sains (mères conductrices) : l'allèle ne peut pas être sur Y (le père I1 est sain alors que ses fils sont atteints) ; il est porté par la partie propre (non homologue) du chromosome X. Les garçons atteints (Xm//Y) ont reçu leur X de leur mère, conductrice (XN//Xm) ; c'est le cas de I2 et des femmes III1, III3, III5, III7 et IV1 qui ont des fils atteints.
+**III. 2.** Seuls des garçons sont atteints, et ils naissent de parents sains (mères conductrices) : l'allèle ne peut pas être sur Y (le père I1 est sain alors que ses fils sont atteints) ; il est porté par la partie propre (non homologue) du chromosome X. Les garçons atteints (Xm//Y) ont reçu leur X de leur mère, conductrice (XN//Xm) ; c'est le cas de I2, de II3 (mère de quatre filles conductrices) et des femmes III1, III3, III5, III7 et IV1, qui ont des fils atteints.
 
 **III. 3.** Une fille malade (Xm//Xm) devrait recevoir un X porteur de m de chacun de ses parents ; son père devrait donc être malade. Or les garçons malades meurent généralement avant la puberté et n'ont pas de descendance : une fillette malade est donc très peu probable.
 
