@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2021 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, OPT, ORG, OSC, RLC  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, MCU, OPT, ORG, OSC, RLC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -661,6 +661,272 @@ Les tensions sont en phase : c'est la résonance d'intensité. Calcul de $I_0$ :
 """, RLC, "fichier", note="Écart corrigé en 3 : avec 1/(Cω) = Lω + √(Z² − (R + R1)²), formule du fichier, on trouve C ≈ 1,44.10^-6 F (le fichier donne 1,6.10^-6 F), d'où N2 ≈ 171 Hz et Q ≈ 32 (le fichier : 162,5 Hz et 30,6).")
 
 
+# ═══════════════════════════════ C 2021 — session complémentaire ═══════════════
+# Fichier PC_C_2021_sc_corrige.pdf : corrigé manuscrit d'un enseignant (mention
+# « Bac C sujets »), sans restriction d'usage → corrigés transcrits.
+
+_add("bac-c-2021-sc-pc-ex1", r"""
+**Exercice 1 (3,5pts)**
+
+Données :
+
+| Le composé organique | La masse molaire | La masse volumique |
+|---|---|---|
+| L'acide A | 88g/mol | 0,956 g/mL |
+| L'alcool B | 88g/mol | 0,810 g/mL |
+| L'anhydride AN | 158g/mol | 0,966 g/mL |
+
+On mélange dans une fiole un volume $V_A=11mL$ d'un acide à chaine linéaire A de formule $C_3H_7COOH$ et 0,12mol d'un alcool B de formule semi-développée $CH_3-CH(CH_3)-CH_2-CH_2OH$
+
+On ajoute au mélange quelques gouttes d'acide sulfurique concentré.
+
+Après chauffage du mélange, il se forme un composé organique E de masse molaire M(E)=158g/mol.
+
+La courbe donne le graphe x=f(t) de l'avancement x de la réaction en fonction du temps.
+
+*D'après la courbe :* $x$ en mmol, $t$ en min ; la courbe part de l'origine et atteint un palier $x_f = 80\ \text{mmol}$ vers $t = 40\ \text{min}$ ; $x = 40\ \text{mmol}$ à $t \approx 7{,}5\ \text{min}$ ; la tangente à l'origine passe par le point ($10\ \text{min}$ ; $80\ \text{mmol}$) (lecture approchée).
+
+**1.1.** Définir le temps de la demi-réaction et déterminer sa valeur.
+
+**1.2.** Calculer la vitesse initiale de la réaction et en déduire sa vitesse volumique.
+
+**2.**
+
+**2.1.** Ecrire l'équation de la réaction entre A et B qui donne E et donner les noms des composés A, B et E.
+
+**2.2.** Calculer la quantité initiale de l'acide A.
+
+**2.3.** Calculer la constante d'équilibre K.
+
+**3.** On mélange un volume $V_B=13mL$ de l'alcool B et un volume $V_{AN}=14mL$ d'anhydride butanoïque et on obtient une masse m(E) du composé E.
+
+Ecrire l'équation de la réaction et calculer m(E).
+
+""", r"""
+**1.1.** Le temps de demi-réaction $t_{1/2}$ est la durée nécessaire pour que l'avancement atteigne la moitié de sa valeur finale : $x(t_{1/2}) = \dfrac{x_f}{2}$. Ici $x_f = 80\ \text{mmol}$, donc $x(t_{1/2}) = 40\ \text{mmol}$, qui correspond à $t_{1/2} = 7{,}5\ \text{min}$.
+
+**1.2.** La vitesse initiale est le coefficient directeur de la tangente à l'origine, qui passe par $(0\ ;\ 0)$ et $(10\ \text{min}\ ;\ 80\ \text{mmol})$ :
+$$V_0 = \frac{80 - 0}{10 - 0} = 8\ \text{mmol/min} = 8 \times 10^{-3}\ \text{mol/min}$$
+La vitesse volumique : $V_v = \dfrac{V_0}{V_S}$ avec $V_S = V_A + V_B$. Le volume de l'alcool : $V_B = \dfrac{nM}{\rho} = \dfrac{0{,}12 \times 88}{0{,}810} \approx 13\ \text{mL}$, d'où $V_S = 11 + 13 = 24\ \text{mL}$ et
+$$V_v = \frac{8 \times 10^{-3}}{24 \times 10^{-3}} \approx 0{,}33\ \text{mol.L}^{-1}.\text{min}^{-1}$$
+
+**2.1.** $CH_3-CH_2-CH_2-COOH + CH_3-CH(CH_3)-CH_2-CH_2OH \rightleftharpoons CH_3-CH_2-CH_2-COO-CH_2-CH_2-CH(CH_3)-CH_3 + H_2O$
+- A : acide butanoïque ;
+- B : 3-méthylbutan-1-ol ;
+- E : butanoate de 3-méthylbutyle.
+
+**2.2.** $n(A) = \dfrac{m}{M}$ et $\rho = \dfrac{m}{V} \Rightarrow m = \rho V$, donc $n(A) = \dfrac{\rho V}{M} = \dfrac{0{,}956 \times 11}{88} \approx 0{,}12\ \text{mol}$.
+
+**2.3.** À l'équilibre, $x_f = 80 \times 10^{-3}\ \text{mol}$ et $n(A) = n(B) = 0{,}12\ \text{mol}$ :
+$$K = \frac{x_f^2}{(n(A) - x_f)(n(B) - x_f)} = \frac{(80 \times 10^{-3})^2}{(0{,}12 - 80 \times 10^{-3})^2} = 4$$
+
+**3.** $B + AN \rightarrow E + \text{acide}$ :
+$$CH_3-CH(CH_3)-CH_2-CH_2OH + (CH_3-CH_2-CH_2-CO)_2O \rightarrow CH_3-CH_2-CH_2-COO-CH_2-CH_2-CH(CH_3)-CH_3 + CH_3-CH_2-CH_2-COOH$$
+$m(AN) = \rho_{AN}V_{AN} = 0{,}966 \times 14 = 13{,}524\ \text{g}$, d'où $n(AN) = \dfrac{13{,}524}{158} \approx 0{,}0856\ \text{mol}$ ; $n(B) = \dfrac{\rho_BV_B}{M} = \dfrac{13 \times 0{,}810}{88} \approx 0{,}12\ \text{mol}$.
+
+$n(B) > n(AN)$ : l'anhydride est le réactif limitant, et la réaction est totale, donc $n_E = n(AN) \approx 0{,}0856\ \text{mol}$ et
+$$m_E = n_E \times M(E) = 0{,}0856 \times 158 \approx 13{,}5\ \text{g}$$
+""", ORG, "fichier", chapitres=[CIN], note="Le fichier arrondit n(AN) à 0,085 mol et trouve 13,43 g ; avec 0,0856 mol, mE ≈ 13,5 g. Le volume du mélange en 1.2 (VA + VB = 24 mL) est explicité.")
+
+_add("bac-c-2021-sc-pc-ex2", r"""
+**Exercice 2 (3,5pts)**
+
+On considère deux solutions acides de même concentration $C=10^{-2}mol/L$.
+
+$S_1$ est une solution d'acide chlorhydrique de pH=2 et $S_2$ est une solution d'acide méthanoïque de pH=2,9.
+
+**1.** En déterminant les concentrations en ions $H_3O^+$ de $S_1$ et de $S_2$, montrer que l'une des solutions est une solution d'acide fort et l'autre une solution d'acide faible.
+
+Écrire les équations-bilans des réactions de ces acides avec l'eau.
+
+2.On considère la solution d'acide faible.
+
+**2.1.** Vérifier que la constante pKa du couple correspondant à cet acide faible est égale à 3,74.
+
+**2.2.** Calculer son coefficient de dissociation $\alpha$.
+
+**3.** Soit $V_1$ le volume d'eau à ajouter à un volume $V=10^{-2}L$ de $S_1$ pour obtenir une solution $S'_1$ de volume $V'_1$ et de pH=3,4. Déterminer $V_1$.
+
+""", r"""
+**1.** $[H_3O^+]_1 = 10^{-pH_1} = 10^{-2}\ \text{mol/L} = C$ : $S_1$ est une solution d'acide fort.
+
+$[H_3O^+]_2 = 10^{-pH_2} = 10^{-2{,}9} \approx 1{,}26 \times 10^{-3}\ \text{mol/L} \neq C$ : $S_2$ est une solution d'acide faible.
+
+Les équations-bilans des réactions des acides avec l'eau :
+- $S_1$, acide chlorhydrique : $HCl + H_2O \rightarrow Cl^- + H_3O^+$ ;
+- $S_2$, acide méthanoïque : $H-COOH + H_2O \rightleftharpoons HCOO^- + H_3O^+$.
+
+**2.1.** $pK_a = -\log K_a = -\log\left(\dfrac{[H_3O^+][HCOO^-]}{[HCOOH]}\right)$. Bilan des espèces : $H_3O^+$, $OH^-$, $H_2O$, $HCOO^-$, $HCOOH$.
+- Électroneutralité : $[H_3O^+] = [OH^-] + [HCOO^-]$ avec $[OH^-] \ll [H_3O^+]$ (solution acide), donc $[H_3O^+] = [HCOO^-] = 1{,}26 \times 10^{-3}\ \text{mol/L}$.
+- Conservation de la matière : $C = [HCOOH] + [HCOO^-] \Rightarrow [HCOOH] = C - [HCOO^-] = 8{,}74 \times 10^{-3}\ \text{mol/L}$.
+
+D'où $pK_a = -\log\left(\dfrac{[H_3O^+]^2}{[HCOOH]}\right) = -\log\left(\dfrac{(1{,}26 \times 10^{-3})^2}{8{,}74 \times 10^{-3}}\right) \approx 3{,}74$.
+
+**2.2.** Coefficient de dissociation : $\alpha = \dfrac{[H_3O^+]}{C} = \dfrac{1{,}26 \times 10^{-3}}{10^{-2}} = 0{,}126$, soit $\alpha = 12{,}6\ \%$.
+
+**3.** $V'_1 = V_1 + V \Rightarrow V_1 = V'_1 - V$. Loi de la dilution (acide fort) : $[H_3O^+]V = [H_3O^+]'V'_1 \Rightarrow V'_1 = \dfrac{[H_3O^+]V}{[H_3O^+]'}$.
+
+A.N. : $V'_1 = \dfrac{10^{-2} \times 10^{-2}}{10^{-3{,}4}} \approx 0{,}25\ \text{L}$, d'où $V_1 = 0{,}25 - 10^{-2} = 0{,}24\ \text{L} = 240\ \text{mL}$.
+""", AB, "fichier")
+
+_add("bac-c-2021-sc-pc-ex3", r"""
+**Exercice 3 (4,5pts)**
+
+Deux particules chargées $Li^+$ et $X^{2+}$ sont introduites en un point O, avec la même vitesse initiale $\vec{V}$, dans un espace où règne un champ magnétique uniforme $\vec{B}$ perpendiculaire au vecteur $\vec{V}$.
+
+Données :
+
+- La vitesse initiale : $V=3.10^5 m.s^{-1}$ ;
+
+- La charge élémentaire: $e=1{,}6.10^{-19}$ C;
+
+- La masse de $Li^+$: $m_{Li}=10^{-26}kg$; la masse de proton est $mp=1{,}67.10^{-27}$ kg
+
+- La figure représente les trajectoires des deux particules dans le champ $\vec{B}$
+
+- $q_X$ et $m_X$ sont respectivement la charge électrique et la masse de la particule $X^{2+}$.
+
+On considère que $Li^+$ et $X^{2+}$ sont soumises seulement à la force de Lorentz.
+
+*D'après la figure 1 :* axe vertical gradué en cm ; la trajectoire de $Li^+$ (demi-cercle en pointillés) recoupe l'axe à $3\ \text{cm}$ de O, celle de $X^{2+}$ à $6\ \text{cm}$ de O ; $\vec{V}$ est horizontal en O, vers la droite, et les deux ions sont déviés vers le bas.
+
+**1.** Préciser le sens du vecteur $\vec{B}$.
+
+**2.** Donner les caractéristiques de la force de Lorentz exercée sur la particule $Li^+$au point O.
+
+**3.** Montrer que le mouvement de l'ion $Li^+$ est uniforme et que sa trajectoire est circulaire.
+
+**4.** Calculer la valeur de B.
+
+**5.** En exploitant les données de la figure 1, déterminer le rapport $\dfrac{r_{X^{2+}}}{r_{Li^+}}$ ; avec $r_{X^{2+}}$ le rayon de la trajectoire de la particule $X^{2+}$ et $r_{Li^+}$ le rayon de la trajectoire de la particule $Li^+$ :
+
+**6.** Sachant que la particule $X^{2+}$ se trouve parmi les trois ions proposés dans le tableau ci-dessous, identifier $X^{2+}$ en justifiant la réponse.
+
+| Ion | $^{24}_{12}Mg^{2+}$ | $^{26}_{12}Mg^{2+}$ | $^{40}_{20}Ca^{2+}$ |
+|---|---|---|---|
+
+""", r"""
+**1.** On applique la R.F.D. : $\vec{F}_m = m\vec{a}$ ; $\vec{F}_m$ est dirigée vers le centre de la trajectoire, car $\vec{F}_m$ et $\vec{a}$ sont colinéaires. D'après la règle de la main droite, le trièdre $(q\vec{V}\ ;\ \vec{F}_m\ ;\ \vec{B})$ est direct : $\vec{B}$ est sortant.
+
+**2.** Les caractéristiques de $\vec{F}_m$ en O :
+- point d'application : le point O ;
+- direction : perpendiculaire à $\vec{V}$ ;
+- sens : vers le centre de la trajectoire (vers le bas sur la figure) ;
+- intensité : $F_m = qVB$.
+
+**3.** R.F.D. : $\vec{F}_m = m\vec{a}$.
+- Projection sur la tangente : $ma_t = 0 \Rightarrow a_t = 0 \Rightarrow V = V_0 = 3 \times 10^5\ \text{m/s} = cste$ : le mouvement est uniforme.
+- Projection sur la normale : $F_m = ma_n$ avec $a_n = \dfrac{V^2}{r}$, d'où $qVB = m\dfrac{V^2}{r} \Rightarrow r = \dfrac{mV}{qB} = cste$ : la trajectoire est circulaire.
+
+**4.** Pour $Li^+$ : $m_{Li^+} = 10^{-26}\ \text{kg}$, $V = 3 \times 10^5\ \text{m/s}$, $q = e = 1{,}6 \times 10^{-19}\ \text{C}$ et, d'après la figure, $r_{Li^+} = 1{,}5 \times 10^{-2}\ \text{m}$ (demi-cercle de diamètre 3 cm).
+$$r_{Li^+} = \frac{m_{Li^+}V}{q_{Li^+}B} \Rightarrow B = \frac{m_{Li^+}V}{r_{Li^+}q_{Li^+}} = \frac{10^{-26} \times 3 \times 10^5}{1{,}5 \times 10^{-2} \times 1{,}6 \times 10^{-19}} = 1{,}25\ \text{T}$$
+
+**5.** D'après la figure, $r_{X^{2+}} = \dfrac{6}{2} \times 10^{-2} = 3 \times 10^{-2}\ \text{m}$ et $r_{Li^+} = 1{,}5 \times 10^{-2}\ \text{m}$, donc $\dfrac{r_{X^{2+}}}{r_{Li^+}} = \dfrac{3 \times 10^{-2}}{1{,}5 \times 10^{-2}} = 2$.
+
+**6.** $r_{X^{2+}} = \dfrac{m_XV}{q_XB}$ et $r_{Li^+} = \dfrac{m_{Li}V}{q_{Li}B}$, d'où
+$$\frac{r_{X^{2+}}}{r_{Li^+}} = \frac{m_X}{2e} \times \frac{e}{m_{Li}} = \frac{m_X}{2m_{Li}} = 2 \Rightarrow m_X = 4 \times 10^{-26}\ \text{kg}$$
+$\dfrac{m_X}{m_p} = \dfrac{4 \times 10^{-26}}{1{,}67 \times 10^{-27}} \approx 24 \Rightarrow m_X \approx 24m_p$ : $X^{2+}$ est l'ion $^{24}_{12}Mg^{2+}$.
+""", MCU, "fichier", chapitres=[LAP])
+
+_add("bac-c-2021-sc-pc-ex4", r"""
+**Exercice 4 (4pts)**
+
+Le montage de la figure 1 comporte un générateur de tension de f.é.m. E, un condensateur de capacité C initialement déchargé, un conducteur ohmique de résistance R et un interrupteur K.
+
+On ferme K à un instant de date t=0, puis on l'ouvre à un instant de date $t=t_1$.
+
+Un oscilloscope permet d'enregistrer l'évolution au cours du temps des tensions $u_{AM}$ et $u_{MB}$.
+
+**1.** Reproduire le schéma de la figure1 et faire les connexions de l'oscilloscope afin de visualiser la tension $u_{AM}$ sur la voie X et la tension $u_{MB}$ sur la voie Y.
+
+**2.1.** Montrer que la tension $u_{AM}(t)$ est régie par l'équation différentielle : $\dfrac{du_{AM}(t)}{dt}+\dfrac{1}{RC}u_{AM}(t)=\dfrac{E}{RC}$
+
+**2.2.** En admettant que la solution de l'équation différentielle est de la forme : $u_{AM}(t)=U_P(1-e^{-\frac{t}{\tau}})$
+
+Préciser les expressions de $U_P$ et de $\tau$.
+
+**3.** Les courbes $(C_1)$ et $(C_2)$ de la figure2 représentent l'évolution au cours du temps des tensions $u_{AM}$ et $u_{MB}$.
+
+*D'après la figure 2 :* tensions en V ; la courbe $(C_1)$ croît depuis $0$, la courbe $(C_2)$ décroît depuis $12\ \text{V}$ ; à l'instant $t_1$, $(C_1)$ vaut environ $11\ \text{V}$ et $(C_2)$ environ $1\ \text{V}$.
+
+**3.1.** En justifiant la réponse, faire correspondre chacune des courbes $(C_1)$ et $(C_2)$ à la tension qu'elle représente.
+
+**3.2.** En déduire la valeur de la f.é.m. E du générateur.
+
+**3.3.** Justifier qu'à l'instant $t_1$, le phénomène de charge n'a pas encore atteint le régime permanent.
+
+""", r"""
+**1.** Connexions de l'oscilloscope : la masse de l'oscilloscope est reliée au point M ; la voie X est reliée au point A (elle visualise $u_{AM}$) et la voie Y au point B ; elle visualise alors $u_{BM} = -u_{MB}$, et on appuie sur la touche d'inversion de la voie Y pour obtenir $u_{MB}$.
+
+**2.1.** Loi d'additivité des tensions : $u_{AM}(t) + u_{MB}(t) = E$, avec $u_{MB}(t) = Ri(t)$ et $i(t) = \dfrac{dq}{dt}$ ; or $q = Cu_{AM}(t)$, donc $i(t) = C\dfrac{du_{AM}(t)}{dt}$.
+
+D'où $u_{AM}(t) + RC\dfrac{du_{AM}(t)}{dt} = E$, soit
+$$\frac{du_{AM}(t)}{dt} + \frac{1}{RC}u_{AM}(t) = \frac{E}{RC}$$
+
+**2.2.** $u_{AM}(t) = U_P(1 - e^{-t/\tau}) \Rightarrow \dfrac{du_{AM}(t)}{dt} = \dfrac{U_P}{\tau}e^{-t/\tau}$. On remplace dans l'équation différentielle :
+$$\frac{U_P}{\tau}e^{-t/\tau} + \frac{U_P}{RC}(1 - e^{-t/\tau}) = \frac{E}{RC}$$
+- Lorsque $t \to +\infty$ : $\dfrac{U_P}{RC} = \dfrac{E}{RC} \Rightarrow U_P = E$.
+- À $t = 0$ : $\dfrac{U_P}{\tau} = \dfrac{E}{RC}$, avec $U_P = E$, d'où $\tau = RC$.
+
+**3.1.** $u_{AM}(t) + u_{MB}(t) = E$. Le condensateur est initialement déchargé, donc $u_{AM}(0) = 0$ et $u_{AM}(t)$ est croissante ; comme $u_{AM}(t) + u_{MB}(t) = E = cste$, $u_{MB}(t)$ est décroissante. Donc $(C_1)$ représente $u_{AM}$ et $(C_2)$ représente $u_{MB}$.
+
+**3.2.** À $t = 0$ : $u_{AM}(0) + u_{MB}(0) = E$, avec $u_{AM}(0) = 0$ et $u_{MB}(0) = 12\ \text{V}$, d'où $E = 12\ \text{V}$.
+
+**3.3.** À $t = t_1$, $u_{AM} = 11\ \text{V} < E = 12\ \text{V}$ : le phénomène de charge n'a pas encore atteint le régime permanent, où l'on aurait $u_{AM} = E = 12\ \text{V}$.
+""", RLC, "fichier", note="Le schéma des connexions, dessiné dans le fichier, est décrit en mots (avec l'inversion de la voie Y).")
+
+_add("bac-c-2021-sc-pc-ex5", r"""
+**Exercice 1 (4,5pts)**
+
+Un dispositif interférentiel comporte deux sources lumineuses $S_1$ et $S_2$ ponctuelles émettant en concordance de phase une radiation monochromatique de longueur d'onde $\lambda$.
+
+La distance entre $S_1$ et $S_2$ est a.
+
+On place un écran E parallèle au plan formé par $S_1$ et $S_2$ à une distance D=1,5m de ce dernier.
+
+**1.** Pour $a=a_1$(en mm) l'interfrange du système d'interférences obtenu est $i_1=0{,}36mm$.
+
+L'interfrange devient $i_2=0{,}3mm$ pour $a_2=a_1+\varepsilon$ (avec $a_1$ toujours exprimé en mm et $\varepsilon=0{,}6mm$).
+
+**1.1.** Rappeler la définition de l'interfrange.
+
+**1.2.** Déduire des données la valeur de $a_1$ et celle de $\lambda$.
+
+Dans la suite de l'exercice on prendra a=3mm.
+
+**2.** Les faisceaux issus de $S_1$ et $S_2$ ont chacun pour angle d'ouverture $\alpha=0{,}006rad$ et les bords des faisceaux sont parallèles deux à deux.
+
+**2.1.** Représenter les faisceaux émis et hachurer le champ d'interférences. Déterminer la largeur $l$ du champ d'interférences.
+
+**2.2.** Déterminer le nombre de franges brillantes et celui de franges sombres sur l'écran.
+
+**3.** Les sources $S_1$ et $S_2$ sont maintenant éclairées en lumière blanche.
+
+Quelles sont les longueurs d'onde des radiations appartenant au spectre visible pour lesquelles une frange obscure se forme sur l'écran E à la distance x=2mm de la frange centrale brillante?
+
+On rappelle que le domaine du spectre visible est $0{,}4\mu m \le \lambda \le 0{,}8\mu m$
+
+""", r"""
+**1.1.** L'interfrange est la distance qui sépare deux franges consécutives de même nature : $i = \dfrac{\lambda D}{a}$.
+
+**1.2.** On a $i_1 = \dfrac{\lambda D}{a_1}$ et $i_2 = \dfrac{\lambda D}{a_2}$, d'où $\lambda = \dfrac{i_1a_1}{D}$ (1) et $\lambda = \dfrac{i_2a_2}{D}$ (2). (1) et (2) sont égales :
+$$i_1a_1 = i_2a_2 \text{ avec } a_2 = a_1 + \varepsilon \Rightarrow (i_1 - i_2)a_1 = i_2\varepsilon \Rightarrow a_1 = \frac{i_2\varepsilon}{i_1 - i_2} = \frac{0{,}3 \times 0{,}6}{0{,}36 - 0{,}3} = 3\ \text{mm}$$
+$\lambda = \dfrac{i_1a_1}{D} = \dfrac{0{,}36 \times 10^{-3} \times 3 \times 10^{-3}}{1{,}5} = 0{,}72 \times 10^{-6}\ \text{m} = 0{,}72\ \mu\text{m}$.
+
+**2.1.** Les deux faisceaux se recouvrent à partir du point O', à la distance $OO'$ du plan des sources : $\tan\dfrac{\alpha}{2} = \dfrac{a/2}{OO'} \Rightarrow OO' = \dfrac{a}{2\tan\frac{\alpha}{2}}$. Comme $\dfrac{\alpha}{2} = 0{,}003\ \text{rad}$ est très petit, $\tan\dfrac{\alpha}{2} \approx \dfrac{\alpha}{2}$, donc $OO' = \dfrac{a}{\alpha}$. De même, $O'I = \dfrac{l}{\alpha}$. Avec $D = OO' + O'I$ :
+$$D = \frac{a}{\alpha} + \frac{l}{\alpha} \Rightarrow l = \alpha D - a = 0{,}006 \times 1{,}5 - 3 \times 10^{-3} = 6 \times 10^{-3}\ \text{m} = 6\ \text{mm}$$
+
+**2.2.** Avec $a = 3\ \text{mm}$ : $i = \dfrac{\lambda D}{a} = 0{,}36\ \text{mm}$.
+- Franges brillantes : $x = pi$ avec $-\dfrac{l}{2} \leq pi \leq \dfrac{l}{2}$, soit $-3 \leq 0{,}36\,p \leq 3$, $-8{,}3 \leq p \leq 8{,}3$ : il y a 17 franges brillantes (frange centrale $p = 0$ comprise).
+- Franges sombres : $x = \left(p + \dfrac{1}{2}\right)i$ avec $-3 \leq 0{,}36\left(p + \dfrac{1}{2}\right) \leq 3$, soit $-8{,}8 \leq p \leq 7{,}8$ : il y a 16 franges sombres.
+
+**3.** Les franges obscures vérifient $x = \left(k + \dfrac{1}{2}\right)\dfrac{\lambda D}{a}$ ($k$ entier), d'où $\lambda = \dfrac{ax}{D\left(k + \frac{1}{2}\right)}$ avec $\dfrac{ax}{D} = \dfrac{3 \times 10^{-3} \times 2 \times 10^{-3}}{1{,}5} = 4 \times 10^{-6}\ \text{m}$.
+$$0{,}4 \times 10^{-6} \leq \frac{4 \times 10^{-6}}{k + \frac{1}{2}} \leq 0{,}8 \times 10^{-6} \Rightarrow 5 \leq k + \frac{1}{2} \leq 10 \Rightarrow 4{,}5 \leq k \leq 9{,}5$$
+donc $k \in \{5, 6, 7, 8, 9\}$, soit $k + \dfrac{1}{2} \in \{5{,}5\ ;\ 6{,}5\ ;\ 7{,}5\ ;\ 8{,}5\ ;\ 9{,}5\}$ :
+$\lambda = \dfrac{4}{5{,}5} \approx 0{,}73\ \mu\text{m}$ ; $\dfrac{4}{6{,}5} \approx 0{,}62\ \mu\text{m}$ ; $\dfrac{4}{7{,}5} \approx 0{,}53\ \mu\text{m}$ ; $\dfrac{4}{8{,}5} \approx 0{,}47\ \mu\text{m}$ ; $\dfrac{4}{9{,}5} \approx 0{,}42\ \mu\text{m}$.
+""", OPT, "fichier", note="Écart corrigé en 3 : k étant entier, k + 1/2 prend les valeurs 5,5 à 9,5 ; le fichier prend k + 1/2 entier (5 à 10) et trouve 0,8 ; 0,66 ; 0,57 ; 0,5 ; 0,44 et 0,4 µm. Les cinq longueurs d'onde correctes sont 0,73 ; 0,62 ; 0,53 ; 0,47 et 0,42 µm.")
+
+
 CHECKS = {
     "bac-d-2021-sn-pc-ex1": [
         "close((8 - Rational(125, 100))*10**-3/150, Rational(45, 10)*10**-5)",
@@ -710,5 +976,22 @@ CHECKS = {
         "abs(N(1/((1000*pi/3)*(Rational(6, 10)*1000*pi/3 + sqrt(1200)))) - Rational(144, 100)*10**-6) < 10**-8",
         "close(Rational(16 - 4 - 4, 8), 1) and abs(N(4/(sqrt(2)*20)) - Rational(14, 100)) < 0.002",
         "abs(N(1/(2*pi*sqrt(Rational(6, 10)*Rational(144, 100)*10**-6))) - 171) < 1 and abs(N(sqrt(Rational(6, 10)/(Rational(144, 100)*10**-6))/20) - 32) < 0.5",
+    ],
+    "bac-c-2021-sc-pc-ex1": [
+        "close(Rational(80, 10), 8) and abs(N(Rational(12, 100)*88/Rational(81, 100)) - 13) < 0.1 and abs(N(8*10**-3/(24*10**-3)) - Rational(33, 100)) < 0.005",
+        "abs(N(Rational(956, 1000)*11/88) - Rational(12, 100)) < 0.001 and close((80*10**-3)**2/(Rational(12, 100) - 80*10**-3)**2, 4)",
+        "abs(N(Rational(966, 1000)*14/158) - Rational(856, 10000)) < 0.0001 and abs(N(Rational(966, 1000)*14/158*158) - Rational(135, 10)) < 0.05",
+    ],
+    "bac-c-2021-sc-pc-ex2": [
+        "abs(N(10**(-Rational(29, 10))) - Rational(126, 100)*10**-3) < 10**-5 and abs(N(-log((Rational(126, 100)*10**-3)**2/(Rational(874, 100)*10**-3), 10)) - Rational(374, 100)) < 0.01",
+        "abs(N(10**-4/10**(-Rational(34, 10))) - Rational(25, 100)) < 0.005 and abs(N(10**-4/10**(-Rational(34, 10)) - Rational(1, 100)) - Rational(24, 100)) < 0.005",
+    ],
+    "bac-c-2021-sc-pc-ex3": [
+        "close(10**-26*3*10**5/(Rational(15, 10)*10**-2*Rational(16, 10)*10**-19), Rational(125, 100)) and close(2*2*10**-26, 4*10**-26) and abs(N(4*10**-26/(Rational(167, 100)*10**-27)) - 24) < 0.1",
+    ],
+    "bac-c-2021-sc-pc-ex5": [
+        "close(Rational(3, 10)*Rational(6, 10)/(Rational(36, 100) - Rational(3, 10)), 3) and close(Rational(36, 100)*10**-3*3*10**-3/Rational(3, 2), Rational(72, 100)*10**-6)",
+        "close(Rational(6, 1000)*Rational(3, 2) - 3*10**-3, 6*10**-3) and abs(N(3/Rational(36, 100)) - Rational(83, 10)) < 0.05",
+        "close(3*10**-3*2*10**-3/Rational(3, 2), 4*10**-6) and abs(N(4/Rational(55, 10)) - Rational(73, 100)) < 0.005 and abs(N(4/Rational(95, 10)) - Rational(42, 100)) < 0.005",
     ],
 }
