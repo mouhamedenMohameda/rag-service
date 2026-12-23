@@ -88,7 +88,8 @@ tableau 4
 ## Exercice 7 [Deuxième sujet, Génie génétique] — Génétique classique et humaine
 Génie génétique (3 points)
 Les manipulations génétiques ont été rendues possibles grâce à la découverte d'enzymes dites de restriction. Ces enzymes coupent l'ADN au niveau de séquences bien déterminées. Ainsi EcoR 1 coupe l'ADN après avoir reconnu la séquence TTAA selon le schéma du document 6. La coupure effectuée est dite collante.
-Un ADN circulaire de 5000 paires de bases (5000 pb) est soumis à l'action de EcoR1. L'hydrolysat est chromatographié, on identifie deux ADN issus de l'hydrolyse : un ADN de 4000 pb environ et un ADN de 500 pb environ. 1- Que peut-on en conclure ?(2 pts)
+Un ADN circulaire de 5000 paires de bases (5000 pb) est soumis à l'action de EcoR1. L'hydrolysat est chromatographié, on identifie deux ADN issus de l'hydrolyse : un ADN de 4000 pb environ et un ADN de 500 pb environ.
+1- Que peut-on en conclure ?(2 pts)
 2- Quelle est l'utilité des enzymes de restriction ?(1pt)
 
 ## Exercice 8 [Deuxième sujet, Génétique] — Génétique classique et humaine

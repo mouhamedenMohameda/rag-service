@@ -354,7 +354,7 @@ def test_route(tmp_path, exos):
     H = {"X-Api-Key": "k"}
     assert cl.post("/catalog/questions", json={**body, "filiere": "X"}, headers=H).status_code == 400
     assert cl.post("/catalog/questions", json={**body, "matiere": "bio"}, headers=H).status_code == 400
-    # SVT : acceptée ; seulement les sujets vérifiés contre leur PDF, badge sans réponse
+    # SVT : acceptée ; seulement les sujets vérifiés contre leur PDF ; réponse si corrigé
     import svt_sujets
     # un exercice à questions numérotées (certains ne sont qu'un tableau à compléter)
     sv = next(r for r in svt_sujets.rows()
@@ -364,7 +364,9 @@ def test_route(tmp_path, exos):
     assert r.status_code == 200
     qs = r.json()["questions"]
     assert any(q["tombee"] and q["tombee"]["id"] == sv["id"] for q in qs)
-    assert not any(q["match"] for q in qs)
+    # Réponse servie seulement depuis le corrigé (content/svt_corriges), quand il en a une
+    assert all(q["match"]["id"] == sv["id"] for q in qs if q["match"])
+    assert any(q["match"] for q in qs) == bool((sv.get("correction") or "").strip())
 
     # chapitre en brouillon : aucune réponse servie
     r = cl.post("/catalog/questions", json=body, headers=H)

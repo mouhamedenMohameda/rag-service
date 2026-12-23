@@ -30,8 +30,8 @@ C-Suite à un retard des règles, le médecin de Madame H lui prescrit des dosag
 Physiologie nerveuse (6pts)
 Chez l'homme, la percussion du tendon d'Achille provoque toujours une extension du pied.
 1- Nommez ce type de réaction et précisez ses caractéristiques. (1pt)
-2- Le tableau suivant résume les différents éléments qui interviennent dans cette réaction. Complétez ce tableau. (1.[?])
-Tableau : ; Stimulus ; récepteur ; Conducteur sensitif ; Centre nerveux ; Conducteur moteur ; Eff[?] / Réflexe Achilléen ; ; ; ; ; ;
+2- Le tableau suivant résume les différents éléments qui interviennent dans cette réaction. Complétez ce tableau. (1.5pt)
+Tableau : ; Stimulus ; récepteur ; Conducteur sensitif ; Centre nerveux ; Conducteur moteur ; Effecteur / Réflexe Achilléen ; ; ; ; ; ;
 Suite à un étirement du muscle M extenseur du pied au temps t0, on enregistre les courbes a et b du document 4 grâce aux électrodes réceptrices R1 et R2 placées sur une fibre (document 3).
 (Document 3 : muscle M, étirement, électrodes R1 et R2 ; Document 4 : enregistrements a et b avec les temps L1, L2 et L3)
 3- Analysez l'enregistrement a. (1pt)

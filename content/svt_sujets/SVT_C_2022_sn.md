@@ -44,7 +44,7 @@ On applique sur une terminaison nerveuse (document ci-contre) une série d'excit
 (Document : terminaison nerveuse avec le stimulateur St et les oscilloscopes O1, O2 et O3)
 Les résultats obtenus sont regroupés dans le tableau suivant :
 Tableau : Intensités des excitations (I) en mA ; I0 ; I1 ; I2 ; I3 ; I4 ; I5 ; I6 ; I7 ; I8 ; I9 / 1 Amplitudes de dépolarisation en O1(mv) ; 0 ; 5 ; 10 ; 15 ; 20 ; 25 ; 30 ; 35 ; 40 ; 45 / 2 Amplitudes de dépolarisation en O2(mv) ; 0 ; 5 ; 10 ; 15 ; 100 ; 100 ; 100 ; 100 ; 100 ; 100 / 3 Fréquences des potentiels d'action en O2 ; 0 ; 0 ; 0 ; 0 ; 10 ; 20 ; 30 ; 40 ; 50 ; 60 / 4 Amplitudes de dépolarisation en O3(mv) ; (cases vides à compléter)
-1-Représentez la réponse obtenue en O2 suite aux stimulations I[?] et I7 (1.5pt)
+1-Représentez la réponse obtenue en O2 suite aux stimulations I2 et I7 (1.5pt)
 2-Identifiez le phénomène enregistré en O1 et déduire l'une de ses propriétés. (1.5pt)
 3-Quelles propriétés du potentiel d'action et du message nerveux peut-on déduire des enregistrements en O2 ? (1.5pt)
 4-Complétez la ligne 4 du tableau. (1.5pt)

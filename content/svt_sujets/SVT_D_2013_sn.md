@@ -35,18 +35,18 @@ On se propose d'étudier le fonctionnement cardiaque d'un animal par l'analyse d
 (3A) = Enregistrement obtenu avec un cœur isolé.
 1- Analysez l'enregistrement 3A et déduisez la propriété du cœur mise en évidence. (1pt)
 2- Précisez la fréquence cardiaque dans ce cas (bat / mn). (0. 25pt)
-[?]- Décrivez l'expérience réalisée pour chacun des enregistrements 3B et 3C. ([?]
-[?]- Expliquez chacun des enregistrements 3B et 3C. (1pt)
+3- Décrivez l'expérience réalisée pour chacun des enregistrements 3B et 3C. ([?]
+4- Expliquez chacun des enregistrements 3B et 3C. (1pt)
 Un sujet au repos est allongé sur une planche à bascule, son rythme [?]rdiaque est de 70 battements /mn.
 On fait brutalement basculer la planche de telle façon que le sujet [?]it en position verticale (debout).On constate une accélération [?]assagère du cœur (94 bat/mn).
 Une hémorragie importante provoque également une cardioaccélération.
-[?]- Comment on qualifie la réaction cardiaque observée ? Expliquez (0. 75pt)
+5- Comment on qualifie la réaction cardiaque observée ? Expliquez (0. 75pt)
 
 ## Exercice 3 [Premier sujet, Glycémie] — Régulation du milieu intérieur
 [?]lycémie (4pts)
 [?]a section du nerf pneumogastrique qui innerve le pancréas et l'excitation de son bout périphérique provoque une [?]évation du taux d'insuline dans le sang.
-[?]-Qu'en déduisez-vous ? (0.5pt)
-[?]- Quelle sera l'évolution de la glycémie ? (0.5pt)
+1-Qu'en déduisez-vous ? (0.5pt)
+2- Quelle sera l'évolution de la glycémie ? (0.5pt)
 [?]n effectue une expérience sur trois chiens A, B et C (document 4) dont [?] glycémie est normale. La tête du chien B n'est reliée au tronc que par [?]s nerfs pneumogastriques. Elle est irriguée par le sang du chien A. Une [?]eine pancréatique du chien B est mise en communication avec une veine du cou du chien C. On injecte une solution concentrée de glucose au chien A Une hypoglycémie apparaît chez le chien C.
 3-Expliquez ce résultat. (1pt)
 On étudie, sur des îlots pancréatiques isolés d'un rat, l'effet de la concentration de glucose sur la sécrétion d'insuline (document 5)
@@ -61,10 +61,10 @@ On étudie, sur des îlots pancréatiques isolés d'un rat, l'effet de la concen
 Par analyse de l'ADN, on peut distinguer l'allèle normal de l'allèle muté à l'origine de la maladie. Le tableau 2 regroupe les résultats d'analyses effectuées sur des individus de la deuxième génération (II) :
 Tableau : Individus ; II2 ; II3 ; II4 ; II5 / ADN normal ; - ; + ; + ; [?] / ADN muté ; + ; + ; + ; +
 Tableau 2
-[?] Écrivez le(s)génotype(s) des individus I1, II2, III4, et IV3. (2pts)
-[?] Un dépistage a permis de préciser que la fréquence des individus hybrides pour cette anomalie dans une [?]pulation est de 1/34. Quel est le risque d'avoir des enfants malades dans le cas où :
-[?] III4 épouse un homme sain. (0.5pt)
-[?] IV3 épouse une femme saine. (0.5pt)
+3- Écrivez le(s)génotype(s) des individus I1, II2, III4, et IV3. (2pts)
+4- Un dépistage a permis de préciser que la fréquence des individus hybrides pour cette anomalie dans une [?]pulation est de 1/34. Quel est le risque d'avoir des enfants malades dans le cas où :
+a- III4 épouse un homme sain. (0.5pt)
+b- IV3 épouse une femme saine. (0.5pt)
 
 ## Exercice 5 [Deuxième sujet, Physiologie nerveuse] — Neurophysiologie
 Deuxième sujet :
