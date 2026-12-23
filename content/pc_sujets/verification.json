@@ -209,6 +209,31 @@
   ],
   "relecteur": null
  },
+ "PC_D_2016_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2016_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2016_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.784,
+  "mots_retrouves_ocr": 0.974,
+  "mots_exacts_ocr": 0.922,
+  "mots_compares": 463,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : ajoutait, permettant, portant, produisent, restant, 31,25, 40Hz, 2.10^-4 lus à l'image (lettres effacées)",
+   "en-tête imprimé illisible (session complémentaire 2016 lue au pied de page)",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "bord gauche de la page 1 coupé au scan : débuts de mots (sulfurique, oxygénée, différents, restant, la courbe, solution, On mesure, fonction, ion ammonium, acide, précédente, permettant) et numéros des questions rétablis",
+   "numéros 2.1–2.4 de l'exercice 1 et 1.1–1.6, 2.1, 2.2 de l'exercice 2 confirmés par le corrigé officiel (PC_D_2016_sc_corrige.pdf)",
+   "bord droit de l'exercice 4 coupé : fins de mots marquées [?] et barème de l'exercice 4 illisible [?]",
+   "coefficient de l'en-tête illisible [?]",
+   "le deuxième exercice est titré « Exercice 1 (5pt) » sur le sujet, gardé tel quel",
+   "puces (coches) des données de l'exercice 2 rendues par •"
+  ],
+  "relecteur": null
+ },
  "PC_D_2016_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2016_sn_sujet.pdf",
