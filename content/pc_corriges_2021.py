@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2021 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, OPT, ORG  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -217,6 +217,176 @@ $$f = |i|\,d\,B = \frac{B^2d^2V}{r} = \frac{0{,}5^2 \times 0{,}20^2}{2}\,V = 5 \
 """, IND, "bacup", chapitres=[LAP], note="Les sens de B (questions 1.1 et 2.1) et du courant induit (3.1) dépendent des figures du sujet ; ils concordent avec le fichier corrigé du site. Valeurs numériques identiques à celles du fichier.")
 
 
+
+# ═══════════════════════════════ D 2021 — session complémentaire ═══════════════
+# Fichier PC_D_2021_sc_corrige.pdf : même enseignant, même interdiction de modifier
+# → corrigés BacUp, vérifiés contre ce fichier. L'exercice 3 est dans pc_cinematique.
+
+_add("bac-d-2021-sc-pc-ex1", r"""
+**Exercice 1 (4pts)**
+
+On réalise pour différentes expériences la même réaction d'hydrolyse d'un même ester le méthanoate d'éthyle de formule brute $C_3H_6O_2$ dans deux ballons (A) et (B) dans des conditions différentes.
+
+On étudie l'équilibre chimique hydrolyse-estérification.
+
+**1.** Ecrire l'équation chimique en remplaçant les différents composés organiques par leurs formules semi-développées et en indiquant leurs noms.
+
+**2.** Les conditions initiales des expériences dans les deux ballons sont décrites ci-dessous.
+
+| Expérience dans (A) | Température : $T_1=60°$ | Catalyseur : ion $H^+$ | $n_i(ester)=0{,}6mol$ | $n_i(eau)=0{,}6mol$ |
+|---|---|---|---|---|
+| Expérience dans (B) | Température : $T_2=80°$ | Catalyseur : ion $H^+$ | $n_i(ester)=0{,}3mol$ | $n_i(eau)=0{,}6mol$ |
+
+On suit par la suite l'évolution du système chimique dans les deux ballons en dosant l'acide formé à différents instants puis on déduit le nombre de moles d'alcool formé. Sur la figure ci-contre on a tracé les courbes de variation du nombre de moles d'alcool formé au cours du temps et ceci pour les deux expériences ainsi réalisées.
+
+*D'après la figure :* $n(\text{alcool})$ en $10^{-2}\ \text{mol}$, $t$ en min (graduations 0 à 100) ; les deux courbes croissent puis atteignent un palier : $20 \times 10^{-2}\ \text{mol}$ pour (A), $13{,}72 \times 10^{-2}\ \text{mol}$ pour (B).
+
+Montrer, en exploitant les deux courbes, que ces expériences montrent que les réactions inverses hydrolyse et estérification sont lentes et limitées.
+
+**3.**
+
+**3.1.** Déterminer la composition molaire du système chimique dans chacun des deux ballons à l'équilibre chimique.
+
+**3.2.** En déduire la constante d'équilibre pour les deux systèmes chimiques dans (A) et (B).
+
+**3.3.** Que peut-on conclure à propos du caractère énergétique des réactions d'hydrolyse et d'estérification?
+
+**4.** Dans une deuxième expérience on prépare un mélange initial formé de 2 mol d'ester ; 4 mol d'eau ; 3mol d'alcool et 2 mol d'acide. A une date ultérieure t, on dose l'acide restant et on trouve à cette date t un nombre de moles, n(acide)=1,8mol. Quel est le sens d'évolution spontanée de la réaction à cette date t ?
+""", r"""
+**1.** Hydrolyse de l'ester (réaction inverse : estérification) :
+$$HCOO-CH_2-CH_3 + H_2O \rightleftharpoons HCOOH + CH_3-CH_2-OH$$
+méthanoate d'éthyle + eau $\rightleftharpoons$ acide méthanoïque + éthanol.
+
+**2.**
+- Le nombre de moles d'alcool augmente progressivement pendant plusieurs dizaines de minutes avant d'atteindre son palier : la réaction est lente.
+- Au palier, l'alcool formé ($0{,}20\ \text{mol}$ dans (A), $0{,}137\ \text{mol}$ dans (B)) reste inférieur à ce que donnerait une réaction totale ($0{,}6\ \text{mol}$ dans (A), $0{,}3\ \text{mol}$ dans (B)) : la réaction est limitée par la réaction inverse, l'estérification.
+
+Hydrolyse et estérification, réactions inverses l'une de l'autre, sont donc lentes et limitées.
+
+**3.1.** À l'équilibre, $n(\text{acide}) = n(\text{alcool}) = x_{eq}$, $n(\text{ester}) = n_i(\text{ester}) - x_{eq}$ et $n(\text{eau}) = n_i(\text{eau}) - x_{eq}$.
+- Ballon (A), $x_{eq} = 0{,}20\ \text{mol}$ : alcool $0{,}20\ \text{mol}$ ; acide $0{,}20\ \text{mol}$ ; ester $0{,}6 - 0{,}2 = 0{,}40\ \text{mol}$ ; eau $0{,}6 - 0{,}2 = 0{,}40\ \text{mol}$.
+- Ballon (B), $x_{eq} = 0{,}1372\ \text{mol}$ : alcool $0{,}1372\ \text{mol}$ ; acide $0{,}1372\ \text{mol}$ ; ester $0{,}3 - 0{,}1372 = 0{,}1628\ \text{mol}$ ; eau $0{,}6 - 0{,}1372 = 0{,}4628\ \text{mol}$.
+
+**3.2.** Constante d'équilibre de l'hydrolyse (le volume se simplifie) :
+$$K = \frac{n(\text{acide})\,n(\text{alcool})}{n(\text{ester})\,n(\text{eau})}$$
+- (A) : $K = \dfrac{0{,}2 \times 0{,}2}{0{,}4 \times 0{,}4} = 0{,}25$
+- (B) : $K = \dfrac{0{,}1372^2}{0{,}1628 \times 0{,}4628} \approx 0{,}25$
+
+**3.3.** La constante d'équilibre est la même à $60°$ et à $80°$ : elle ne dépend pas de la température. L'hydrolyse et l'estérification sont athermiques.
+
+**4.** Quotient de réaction initial de l'hydrolyse :
+$$Q_{r,i} = \frac{n(\text{acide})\,n(\text{alcool})}{n(\text{ester})\,n(\text{eau})} = \frac{2 \times 3}{2 \times 4} = 0{,}75 > K = 0{,}25$$
+Le système évolue dans le sens inverse de l'hydrolyse, c'est-à-dire dans le sens de l'estérification. Le dosage le confirme : l'acide passe de $2\ \text{mol}$ à $1{,}8\ \text{mol}$, il est consommé.
+""", ORG, "bacup", chapitres=[CIN], note="Résultats conformes au fichier corrigé du site.")
+
+_add("bac-d-2021-sc-pc-ex2", r"""
+**Exercice 2 (5pts)**
+
+On considère deux solutions acides de même concentration $C=10^{-2}mol/L$.
+
+$S_1$ est une solution d'acide chlorhydrique de pH=2 et $S_2$ est une solution d'acide méthanoïque de pH=2,9.
+
+**1.** En déterminant les concentrations en ions $H_3O^+$ de $S_1$ et $S_2$, montrer que l'une est une solution d'acide fort et l'autre une solution d'acide faible.
+
+Écrire les équations-bilans des réactions de ces acides avec l'eau.
+
+**2.** On considère la solution de l'acide faible.
+
+**2.1.** Vérifier que la constante pKa du couple correspondant à cet acide faible est égale à 3,74.
+
+**2.2.** Etablir l'expression de son pH en fonction de C et pKa du couple acide-base correspondant. (On supposera que cet acide est très faiblement ionisé).
+
+**2.3.** Calculer le coefficient de dissociation $\alpha$.
+
+**2.4.** On dilue cette solution 10 fois pour obtenir une nouvelle solution de concentration molaire C'. Calculer la concentration molaire C' et la valeur du pH de la solution diluée.
+
+**3.** Soit $V_1$ le volume d'eau à ajouter à un volume $V=10^{-2}L$ de la solution $S_1$ pour obtenir une solution $S'_1$ de volume $V'_1$ et de pH=3,4. Déterminer $V_1$.
+""", r"""
+**1.**
+- $S_1$ : $[H_3O^+] = 10^{-pH} = 10^{-2}\ \text{mol/L} = C$ : l'acide est totalement ionisé, c'est un acide fort.
+$$HCl + H_2O \rightarrow H_3O^+ + Cl^-$$
+- $S_2$ : $[H_3O^+] = 10^{-2{,}9} = 1{,}26 \times 10^{-3}\ \text{mol/L} < C$ : l'acide n'est que partiellement ionisé, c'est un acide faible.
+$$HCOOH + H_2O \rightleftharpoons HCOO^- + H_3O^+$$
+
+**2.1.** Dans $S_2$, $[OH^-] \ll [H_3O^+]$ ; l'électroneutralité donne $[HCOO^-] = [H_3O^+] = 1{,}26 \times 10^{-3}\ \text{mol/L}$ et la conservation de la matière $[HCOOH] = C - [HCOO^-] = 8{,}74 \times 10^{-3}\ \text{mol/L}$.
+$$pK_a = pH - \log\frac{[HCOO^-]}{[HCOOH]} = 2{,}9 - \log\frac{1{,}26 \times 10^{-3}}{8{,}74 \times 10^{-3}} = 3{,}74$$
+
+**2.2.** Acide très faiblement ionisé : $[HCOOH] \approx C$ et $[HCOO^-] = [H_3O^+]$, d'où
+$$K_a = \frac{[H_3O^+]^2}{C} \Rightarrow -\log K_a = -2\log[H_3O^+] + \log C \Rightarrow pH = \frac{1}{2}(pK_a - \log C)$$
+
+**2.3.** $\alpha = \dfrac{[HCOO^-]}{C} = \dfrac{10^{-2{,}9}}{10^{-2}} = 10^{-0{,}9} \approx 0{,}126$, soit environ $12{,}6\ \%$.
+
+**2.4.** $C' = \dfrac{C}{10} = 10^{-3}\ \text{mol/L}$ et $pH' = \dfrac{1}{2}(pK_a - \log C') = \dfrac{1}{2}(3{,}74 + 3) = 3{,}37$.
+
+**3.** $S_1$ est une solution d'acide fort : $[H_3O^+] = C$. La dilution conserve la quantité d'ions $H_3O^+$ : $C\,V = C'_1\,V'_1$ avec $C'_1 = 10^{-3{,}4}\ \text{mol/L}$.
+$$V'_1 = \frac{C\,V}{10^{-3{,}4}} = \frac{10^{-2} \times 10^{-2}}{10^{-3{,}4}} \approx 0{,}251\ \text{L}$$
+$$V_1 = V'_1 - V = 0{,}251 - 0{,}010 \approx 0{,}24\ \text{L}$$
+""", AB, "bacup", note="Résultats conformes au fichier corrigé du site (qui arrondit α à 12,5 %).")
+
+_add("bac-d-2021-sc-pc-ex4", r"""
+**Exercice 4 (6pts)**
+
+Un dispositif interférentiel comporte deux sources lumineuses $S_1$ et $S_2$ ponctuelles émettant en concordance de phase une radiation monochromatique de longueur d'onde $\lambda$.
+
+La distance entre $S_1$ et $S_2$ est a.
+
+On place un écran E parallèle au plan formé par $S_1$ et $S_2$ à une distance D=1,5m de ce dernier.
+
+**1.** Pour $a=a_1$ (mm) l'interfrange du système d'interférences obtenu est $i_1=0{,}36mm$.
+
+L'interfrange devient $i_2=0{,}3mm$ pour $a_2=a_1+\varepsilon$ (avec $a_1$ toujours exprimé en mm et $\varepsilon=0{,}6mm$).
+
+**1.1.** Rappeler la définition de l'interfrange.
+
+**1.2.** Déduire des données la valeur de $a_1$ et celle de $\lambda$.
+
+Dans la suite de l'exercice on prendra a=3mm.
+
+**2.** Les faisceaux issus de $S_1$ et $S_2$ ont chacun pour angle d'ouverture $\alpha=0{,}006rad$ et les bords des faisceaux sont parallèles deux à deux.
+
+**2.1.** Représenter les faisceaux émis et hachurer le champ d'interférences. Déterminer la largeur $l$ du champ d'interférences.
+
+**2.2.** Déterminer le nombre de franges brillantes et celui de franges sombres sur l'écran.
+
+**3.** La source S émet à présent deux radiations de longueur d'onde respective $\lambda_1=0{,}48\mu m$ et $\lambda_2=0{,}54\mu m$.
+
+**3.1.** Qu'observe-t-on sur l'écran E ?
+
+**3.2.** A quelle distance de la frange centrale observe-t-on la première coïncidence entre franges brillantes ?
+
+**4.** Les sources $S_1$ et $S_2$ sont maintenant éclairées en lumière blanche.
+
+Quelles sont les longueurs d'onde des radiations appartenant au spectre visible pour lesquelles une frange obscure se forme sur l'écran E à la distance x=2mm de la frange centrale brillante?
+
+On rappelle que le domaine du spectre visible est $0{,}4\mu m \le \lambda \le 0{,}8\mu m$
+""", r"""
+**1.1.** L'interfrange $i$ est la distance entre les milieux de deux franges brillantes (ou de deux franges sombres) consécutives.
+
+**1.2.** $i = \dfrac{\lambda D}{a}$, donc $i\,a = \lambda D$ ne dépend pas de $a$ : $i_1\,a_1 = i_2\,a_2 = i_2\,(a_1 + \varepsilon)$.
+$$a_1 = \frac{i_2\,\varepsilon}{i_1 - i_2} = \frac{0{,}3 \times 0{,}6}{0{,}36 - 0{,}3} = 3\ \text{mm}$$
+$$\lambda = \frac{i_1\,a_1}{D} = \frac{0{,}36 \times 10^{-3} \times 3 \times 10^{-3}}{1{,}5} = 7{,}2 \times 10^{-7}\ \text{m} = 0{,}72\ \mu\text{m}$$
+
+**2.1.** Les deux faisceaux, de même ouverture $\alpha$ et à bords parallèles deux à deux, se recouvrent à partir de la distance $d$ des sources telle que $\tan\dfrac{\alpha}{2} \approx \dfrac{\alpha}{2} = \dfrac{a/2}{d}$, soit $d = \dfrac{a}{\alpha}$. Sur l'écran, le champ d'interférences (zone commune aux deux faisceaux, à hachurer sur le schéma) a pour largeur
+$$l = \alpha\,(D - d) = \alpha D - a = 0{,}006 \times 1{,}5 - 3 \times 10^{-3} = 6 \times 10^{-3}\ \text{m} = 6\ \text{mm}$$
+
+**2.2.** Avec $a = 3\ \text{mm}$ : $i = \dfrac{\lambda D}{a} = 0{,}36\ \text{mm}$ et le champ s'étend de $-3\ \text{mm}$ à $3\ \text{mm}$ autour de la frange centrale.
+- Franges brillantes : $x = k\,i$ avec $|k\,i| \leq 3\ \text{mm}$, soit $|k| \leq 8{,}33$ : $k = -8, \dots, 8$, donc 17 franges brillantes.
+- Franges sombres : $x = \left(k + \frac{1}{2}\right) i$ avec $\left|k + \frac{1}{2}\right| \leq 8{,}33$ : $k = -8, \dots, 7$, donc 16 franges sombres.
+
+**3.1.** On observe deux systèmes de franges superposés, d'interfranges différents. Leurs franges centrales coïncident en O ; de part et d'autre, d'autres coïncidences de franges brillantes peuvent apparaître.
+
+**3.2.** Coïncidence de franges brillantes : $k_1\dfrac{\lambda_1 D}{a} = k_2\dfrac{\lambda_2 D}{a}$, soit $\dfrac{k_1}{k_2} = \dfrac{\lambda_2}{\lambda_1} = \dfrac{0{,}54}{0{,}48} = \dfrac{9}{8}$. La première coïncidence a lieu pour $k_1 = 9$ et $k_2 = 8$ :
+$$x = \frac{9\,\lambda_1 D}{a} = \frac{9 \times 0{,}48 \times 10^{-6} \times 1{,}5}{3 \times 10^{-3}} = 2{,}16 \times 10^{-3}\ \text{m} = 2{,}16\ \text{mm}$$
+
+**4.** Frange obscure en $x$ : $x = \left(k + \frac{1}{2}\right)\dfrac{\lambda D}{a}$, d'où
+$$\lambda = \frac{a\,x}{\left(k + \frac{1}{2}\right) D} = \frac{3 \times 10^{-3} \times 2 \times 10^{-3}}{1{,}5\left(k + \frac{1}{2}\right)} = \frac{8}{2k + 1}\ \mu\text{m}$$
+$0{,}4 \leq \lambda \leq 0{,}8\ \mu\text{m}$ donne $5 \leq k \leq 9{,}5$, soit $k = 5, 6, 7, 8, 9$ :
+
+| $k$ | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|
+| $\lambda$ (µm) | 0,727 | 0,615 | 0,533 | 0,471 | 0,421 |
+""", OPT, "bacup", note="Résultats conformes au fichier corrigé du site.")
+
 CHECKS = {
     "bac-d-2021-sn-pc-ex1": [
         "close((8 - Rational(125, 100))*10**-3/150, Rational(45, 10)*10**-5)",
@@ -229,5 +399,24 @@ CHECKS = {
         "close((Rational(4, 100)*10 + 10*Rational(1, 100))/(Rational(2, 10)*Rational(1, 2)), 5)",
         "close(Rational(1, 2)*Rational(2, 10), Rational(1, 10)) and close(Rational(1, 10)/2, Rational(5, 100))",
         "close(Rational(1, 2)**2*Rational(2, 10)**2/2, 5*10**-3)",
+    ],
+    "bac-d-2021-sc-pc-ex1": [
+        "abs(N(Rational(1372, 10000)**2/(Rational(1628, 10000)*Rational(4628, 10000))) - Rational(1, 4)) < 0.001",
+        "close(Rational(2, 10)**2/Rational(4, 10)**2, Rational(1, 4)) and close(Rational(2*3, 2*4), Rational(3, 4))",
+        "abs(N(-Rational(9, 10) + sqrt(Rational(81, 100) + 4*3*Rational(18, 100)))/6 - Rational(1372, 10000)) < 0.0005",
+    ],
+    "bac-d-2021-sc-pc-ex2": [
+        "abs(N(Rational(29, 10) - log(10**Rational(-29, 10)/(10**-2 - 10**Rational(-29, 10)), 10)) - Rational(374, 100)) < 0.005",
+        "abs(N(10**Rational(-9, 10)) - Rational(126, 1000)) < 0.0005",
+        "close((Rational(374, 100) + 3)/2, Rational(337, 100))",
+        "abs(N(10**-4/10**Rational(-34, 10) - Rational(1, 100)) - Rational(24, 100)) < 0.005",
+    ],
+    "bac-d-2021-sc-pc-ex4": [
+        "close(Rational(3, 10)*Rational(6, 10)/(Rational(36, 100) - Rational(3, 10)), 3)",
+        "close(Rational(36, 100)*10**-3*3*10**-3/Rational(3, 2), Rational(72, 100)*10**-6)",
+        "close(Rational(6, 1000)*Rational(3, 2) - 3*10**-3, 6*10**-3)",
+        "close(Rational(72, 100)*10**-6*Rational(3, 2)/(3*10**-3), Rational(36, 100)*10**-3)",
+        "close(9*Rational(48, 100)*10**-6*Rational(3, 2)/(3*10**-3), Rational(216, 100)*10**-3)",
+        "abs(N(Rational(8, 11)) - Rational(727, 1000)) < 0.0005 and abs(N(Rational(8, 19)) - Rational(421, 1000)) < 0.0005",
     ],
 }
