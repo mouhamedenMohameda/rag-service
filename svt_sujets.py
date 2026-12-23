@@ -40,6 +40,7 @@ même découpage « ## Exercice N » que le sujet :
     sujet: SVT_D_2015_sn
     source: officiel            (officiel | non_officiel | redige)
     fichier: SVT_D_2015_sn_corrige.pdf   (vide pour un corrigé rédigé)
+    sans_reponse: exercice 2, question 1 (figure illisible)   (facultatif)
     ---
     ## Exercice 1
     **A. 1.** Figure a : spermatogenèse…
