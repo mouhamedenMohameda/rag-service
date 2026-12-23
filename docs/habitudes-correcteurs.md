@@ -10,7 +10,7 @@ rapporte chaque point du barème. Les chiffres sont refaits par
 | Matière | Corrigés retenus | Réponses mesurées |
 |---|---|---|
 | Maths | corrigés **officiels de l'IPN**, série C, sessions 2001 à 2010 (recueil « Annales du Baccalauréat National, Mathématiques séries C & TMGM », IPN 2012-2013), transcrits dans `content/corrections_c_2001_2009.py` et `corrections_c_2010_s*.py` | 662 réponses, 62 exercices |
-| SVT | `content/svt_corriges/` : exercices **officiels** (ministère : D 2015 SN, 2017 SN, 2019 SN, 2022 SN, 2023 SN, 2025 SC) et **non officiels** (corrigés d'enseignants : D 2000-2018, 2024, 2025 SN, C 2023 SN, recueil D 2000-2010) | 996 réponses (216 officielles, 780 d'enseignants), 189 exercices |
+| SVT | `content/svt_corriges/` : exercices **officiels** (ministère : D 2015 SN, 2017 SN, 2019 SN, 2022 SN, 2023 SN, 2025 SC) et **non officiels** (corrigés d'enseignants : D 2011, 2013, 2014, 2016, 2018, 2024 et 2025 SN, C 2023 SN, et le recueil D 2000-2010) | 996 réponses (216 officielles, 780 d'enseignants), 189 exercices |
 
 Écartés : tout ce que BacUp a rédigé (corrigés « redige » de SVT,
 `content/corriges_copie/`, corrections de maths C 2011+ et D, rédigées puis
@@ -49,7 +49,8 @@ Limites :
 ### Rédaction attendue
 
 - **Calcul en chaîne.** Les étapes s'enchaînent par ⟹ et ⟺ sur une ou deux
-  lignes (32 % des réponses ont ⟹, 20 % ⟺), et la phrase de conclusion commence
+  lignes (32 % des réponses ont ⟹, 20 % ⟺, ce dernier seulement quand chaque
+  étape se renverse), et la phrase de conclusion commence
   par « Donc » ou « D'où » (40 % et 23 % des réponses). « On a : » ouvre un
   calcul qui part d'un résultat connu (21 %).
   > $M \in \Gamma_1 \iff -MG^2 + 10 = -10 \iff MG^2 = 20 \iff MG = 2\sqrt{5}$.
@@ -57,8 +58,8 @@ Limites :
 - **Étude de fonction en rubriques**, dans cet ordre, chacune en une ligne :
   ensemble de définition, « Limites aux bornes de D_f » (avec l'asymptote ou la
   branche parabolique déduite), « Dérivée et sens de variation », « Tableau de
-  variations ». Toutes les questions de variations du corpus finissent par le
-  tableau (100 %).
+  variations ». Toutes les réponses aux questions de variations du corpus
+  contiennent le tableau (100 %).
   > $f_1'(x) = (1 - x)e^{-x}$ ; $f_1'(x) \geq 0$ pour $x \leq 1$ ; $f_1'(x) \leq 0$ pour $x \geq 1$. (C 2009 SN, ex. 3, 1.a)
 - **Limite = limite + interprétation** dans la même ligne :
   > $\lim_{x \to 0} f(x) = +\infty$ (car …) $\Rightarrow x = 0$ est une asymptote verticale de $(C)$. (C 2009 SC, ex. 4, 1.b)
@@ -150,7 +151,8 @@ longueur des réponses donne l'ordre de grandeur (une question ≈ 2 à 3 lignes
   sont de races pures ; double dominance : b+ > b et vg+ > vg. » (D 2015 SN, ex. 4, A.1, officiel)
 - Le type de croisement nommé et ce qu'il prouve : « Back-cross (test-cross) ;
   présence de 4 phénotypes à proportions égales : les gènes sont indépendants. »
-- Écriture : génotypes avec barre (b+/b vg+/vg ou b+//b), phénotypes entre
+- Écriture : génotypes avec barre (b+/b vg+/vg ou b+//b ; gènes liés écrits
+  sur le même chromosome, b+ n+ // b n), phénotypes entre
   crochets [b+ vg+], gamètes listés avec leur proportion, puis l'échiquier ou la
   liste des descendants et le bilan (« 6/16 [b+ r+] ; 2/16 [b r] »), et la
   vérification avec les résultats de l'énoncé (« comme les résultats obtenus »,
@@ -271,18 +273,18 @@ en SVT).
 
 | Type | Réponses | Mots (médiane / 90 %) | Lignes (médiane) | « car »/« puisque » | Tableau | Fin la plus fréquente |
 |---|---|---|---|---|---|---|
-| nommer | 306 | 28 / 80 | 1 | 4 % | 0 % | autre 100 %, Donc / D'où … 0 % |
-| genetique | 156 | 44 / 102 | 1 | 10 % | 0 % | autre 99 %, Donc / D'où … 1 % |
-| expliquer | 119 | 51 / 110 | 1 | 7 % | 0 % | autre 100 % |
-| autre | 114 | 34 / 78 | 1 | 2 % | 0 % | autre 100 % |
-| analyser | 97 | 55 / 125 | 1 | 2 % | 0 % | autre 97 %, Donc / D'où … 3 % |
-| deduire | 49 | 31 / 94 | 1 | 0 % | 0 % | autre 98 %, Donc / D'où … 2 % |
+| nommer | 305 | 28 / 80 | 1 | 4 % | 0 % | autre 100 %, Donc / D'où … 0 % |
+| genetique | 172 | 44 / 100 | 1 | 9 % | 0 % | autre 99 %, Donc / D'où … 1 % |
+| expliquer | 128 | 48 / 100 | 1 | 6 % | 0 % | autre 100 % |
+| analyser | 98 | 56 / 130 | 1 | 2 % | 0 % | autre 97 %, Donc / D'où … 3 % |
+| autre | 74 | 33 / 75 | 1 | 1 % | 0 % | autre 100 % |
+| deduire | 48 | 31 / 94 | 1 | 0 % | 0 % | autre 98 %, Donc / D'où … 2 % |
+| schematiser | 45 | 43 / 82 | 1 | 2 % | 0 % | autre 100 % |
 | legender | 35 | 36 / 70 | 1 | 3 % | 0 % | autre 100 % |
-| schematiser | 34 | 42 / 82 | 1 | 0 % | 0 % | autre 100 % |
 | qcm | 29 | 6 / 12 | 1 | 3 % | 0 % | autre 100 % |
-| hypothese | 18 | 31 / 57 | 1 | 0 % | 0 % | autre 100 % |
-| calculer | 16 | 47 / 68 | 1 | 0 % | 0 % | autre 100 % |
-| completer | 15 | 48 / 74 | 1 | 0 % | 0 % | autre 100 % |
+| hypothese | 24 | 33 / 57 | 1 | 0 % | 0 % | autre 100 % |
+| completer | 16 | 47 / 74 | 1 | 0 % | 0 % | autre 100 % |
+| calculer | 14 | 47 / 63 | 1 | 0 % | 0 % | autre 100 % |
 | definir | 8 | 32 / 50 | 1 | 0 % | 0 % | autre 100 % |
 
 | Mot de liaison | Pour 1000 mots | % des réponses |

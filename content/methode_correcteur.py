@@ -36,7 +36,7 @@ PRINCIPES = [
 PRINCIPES_MATIERE: dict[str, list[str]] = {
     "math": [
         "Comme le corrigé officiel : une réponse par question, en 2 ou 3 lignes, sans introduction ni rappel de cours.",
-        "Calcul en chaîne avec ⟹ et ⟺ ; « On a : » pour partir d'un résultat connu ; la conclusion commence par « Donc » ou « D'où ».",
+        "Calcul en chaîne avec ⟹ (⟺ seulement si chaque étape est réversible) ; « On a : » pour partir d'un résultat connu ; la conclusion commence par « Donc » ou « D'où ».",
         "Un théorème se cite par son nom ou ses hypothèses en une proposition (« f est continue et strictement croissante sur I, donc f réalise une bijection de I sur f(I) »), jamais par son énoncé complet.",
         "Étude de fonction en rubriques : ensemble de définition, limites aux bornes (avec l'asymptote ou la branche parabolique), dérivée et son signe, tableau de variations.",
         "Résultat sous la forme attendue : égalité demandée recopiée, S = {…}, aire avec son unité (u.a. ou cm²), « Γ est le cercle de centre … et de rayon … ».",
@@ -46,7 +46,7 @@ PRINCIPES_MATIERE: dict[str, list[str]] = {
         "Longueur selon le barème de la question : 0,25 pt ≈ une idée (une ligne) ; 1 pt ≈ un constat chiffré et sa conclusion (deux lignes).",
         "Analyser = les valeurs lues sur le document, avec unités et intervalles ; déduire = le constat, « donc », la conclusion, en une phrase.",
         "Le terme exact du programme (potentiel d'action, phase lutéale, LT4, CMH, rétrocontrôle positif), jamais une périphrase.",
-        "Génétique : génotypes avec barre (b+/b vg+/vg), phénotypes entre crochets [b+ vg+], gamètes avec leurs proportions, bilan comparé aux résultats de l'énoncé.",
+        "Génétique : génotypes avec barre (b+/b vg+/vg ; gènes liés : b+ vg+ // b vg), phénotypes entre crochets [b+ vg+], gamètes avec leurs proportions, bilan comparé aux résultats de l'énoncé.",
     ],
 }
 
@@ -377,7 +377,7 @@ SVT_FORMES: dict[str, tuple[str, str]] = {
     "legender": ("Légender : « 1 = … ; 2 = … » dans l'ordre des numéros (ou des lettres), puis le titre s'il est demandé.",
                  "« Légendes : 1 = ovocyte I ; 2 = granulosa ; 3 = thèque interne. » (corrigé officiel D 2015 SN, ex. 1, B.1)"),
     "schematiser": ("Schéma : les éléments et leurs liens fléchés (« hypocalcémie → parathyroïdes → PTH → … »), annotés, avec un titre ; pas de paragraphe.", ""),
-    "genetique": ("Génétique : conclusions en mots-clés (mono/dihybridisme, dominance, races pures), génotypes avec barre, phénotypes entre crochets, gamètes avec proportions, échiquier ou liste des descendants, bilan comparé aux résultats de l'énoncé.",
+    "genetique": ("Génétique : conclusions en mots-clés (mono/dihybridisme, dominance, races pures), génotypes avec barre (gènes liés sur le même chromosome : b+ vg+ // b vg), phénotypes entre crochets, gamètes avec proportions, échiquier ou liste des descendants, bilan comparé aux résultats de l'énoncé.",
                   "« Back-cross (test-cross) ; présence de 4 phénotypes à proportions égales : les gènes sont indépendants. » (corrigé officiel D 2015 SN, ex. 4, A.2)"),
     "analyser": ("Analyser, décrire, comparer : les constats lus sur le document, avec valeurs, unités et intervalles, phase par phase ; pas d'explication si elle n'est pas demandée.",
                  "« Temps de latence (0-18 ms) ; contraction (18-60 ms) ; relâchement (60-120 ms). » (corrigé officiel D 2017 SN, ex. 2, 1)"),
@@ -400,7 +400,7 @@ SVT_LIGNES_CHAPITRE: dict[str, str] = {
     "neuro": "Neurophysiologie : potentiel de repos, potentiel local (gradable) et potentiel d'action (tout ou rien) bien distingués ; vitesse = distance / temps avec les unités ; codage en fréquence ou en amplitude nommé.",
     "reproduction": "Reproduction : phases nommées (folliculaire, ovulation, lutéale, menstruation) avec leurs dates lues sur le document ; hormones (GnRH, FSH, LH, œstradiol, progestérone, HCG) et rétrocontrôle positif ou négatif.",
     "regulation": "Régulation : système réglé, capteurs, centre, effecteurs et hormone nommés ; valeur de référence et écart lus sur le document.",
-    "immuno": "Immunologie : cellules nommées (LB, plasmocytes, LT4, LT8, macrophages), réponse à médiation humorale ou cellulaire, soi / non-soi par le CMH.",
+    "immuno": "Immunologie : cellules nommées (LB, plasmocytes, LT4, LT8, macrophages), réponse à médiation humorale (RIMH) ou cellulaire (RIMC), soi / non-soi par le CMH.",
     "geologie": "Géologie : unités nommées (dorsale Réguibat, bassin de Taoudéni, Mauritanides, bassin côtier) ; roche mère, réservoir, couverture et piège pour un gisement.",
 }
 
