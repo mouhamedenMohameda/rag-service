@@ -815,3 +815,263 @@ $(\overrightarrow{DM}, \overrightarrow{DM'}) = \dfrac{1}{2}\left[(\overrightarro
     "close(((-2 + 2*I) - (Rational(2, 5) + Rational(4, 5)*I))/(2 - (Rational(2, 5) + Rational(4, 5)*I)), -Rational(3, 2))",
     "close(Abs((Rational(2, 5) - Rational(4, 5)*I) - 1), Abs((Rational(2, 5) + Rational(4, 5)*I) - 1))",
 ])
+
+_add("bac-c-2008-sc-math-ex1", CPLX, r"""
+**1. a)** $P(2i) = -8i + 4(4 + 8i) - 32i - 40 + 24 + 8i = -8i + 16 + 32i - 32i - 16 + 8i = 0$.
+
+**b)** À l'aide du tableau suivant (schéma de Horner) on détermine les coefficients cherchés :
+
+| | $1$ | $-4 - 8i$ | $-16 + 20i$ | $24 + 8i$ |
+|---|---|---|---|---|
+| $2i$ | | $2i$ | $-8i + 12$ | $-8i - 24$ |
+| | $1$ | $-4 - 6i$ | $-4 + 12i$ | $0$ |
+
+Donc : $\alpha = -4 - 6i$ ; $\beta = -4 + 12i$.
+
+$P(z) = 0 \iff z - 2i = 0 \Rightarrow z = 2i$ ou $z^2 - (4 + 6i)z - 4 + 12i = 0$ ;
+
+$\Delta = (4 + 6i)^2 - 4(-4 + 12i) = 16 + 48i - 36 + 16 - 48i$ ; $\Delta = -4 = (2i)^2 \Rightarrow$
+
+$z = \dfrac{4 + 6i + 2i}{2} = 2 + 4i$ ou $z = \dfrac{4 + 6i - 2i}{2} = 2 + 2i$.
+
+Donc les solutions sont $S = \{2i ; 2 + 4i ; 2 + 2i\}$.
+
+**2. a)** Avec $I$ milieu de $[OA]$, on a : $IM = \dfrac{OA}{2}$, $z_I = \dfrac{2 + 2i}{2} = 1 + i$ et $\dfrac{OA}{2} = \dfrac{|2 + 2i|}{2} = \dfrac{2\sqrt{2}}{2} = \sqrt{2}$ $\Rightarrow |m - 1 - i| = \sqrt{2}$.
+
+(Figure du corrigé non reproduite : le cercle $\Gamma$ de centre $I(1 ; 1)$ passant par $O$, $A(2 ; 2)$ et $B(0 ; 2)$.)
+
+**b)** On a la rotation :
+
+- de centre $A$, d'angle $-\dfrac{\pi}{2}$, qui transforme $M$ en $E$ ;
+- de centre $O$, d'angle $\dfrac{\pi}{2}$, qui transforme $M$ en $F$.
+
+Donc : $e - 2 - 2i = e^{-i\frac{\pi}{2}}(m - 2 - 2i) = -i(m - 2 - 2i)$ $\Rightarrow e - 2 - 2i = -im + 2i - 2$ $\Rightarrow e = -im + 2i - 2 + 2 + 2i \Rightarrow e = -im + 4i$.
+
+- $f = e^{i\frac{\pi}{2}}m = im \Rightarrow f = im$.
+- $g = \dfrac{z_O + z_A + z_M}{3} = \dfrac{0 + 2 + 2i + m}{3} \Rightarrow g = \dfrac{1}{3}m + \dfrac{2 + 2i}{3}$.
+
+**c)** Comme $\dfrac{e + f}{2} = \dfrac{4i}{2} = 2i = z_B \Rightarrow H = B$. Or $|z_B - 1 - i| = |2i - 1 - i| = |-1 + i| = \sqrt{2} \Rightarrow B \in \Gamma$ ; donc $H$ est un point fixe de $\Gamma$ indépendant de la position du point $M$ sur $\Gamma$.
+
+**d)** Les lieux géométriques demandés :
+
+- celui de $E$ est le cercle image de $\Gamma$ par la rotation de centre $A$ d'angle $-\dfrac{\pi}{2}$ ;
+- celui de $F$ est le cercle image de $\Gamma$ par la rotation de centre $O$ et d'angle $\dfrac{\pi}{2}$.
+
+Ces deux cercles ont pour diamètres respectifs $[AO']$ et $[OA']$, tels que $AOO'$ est isocèle rectangle indirect en $A$ et $OAA'$ est isocèle rectangle direct en $O$ ;
+
+- celui de $G$ est le cercle image de $\Gamma$ par l'homothétie de rapport $\dfrac{1}{3}$ et de centre le point d'affixe $\dfrac{\frac{2 + 2i}{3}}{1 - \frac{1}{3}} = 1 + i$, qui est $I$, centre de $\Gamma$.
+
+Donc le lieu géométrique de $G$ est le cercle de centre $I$ et de rayon $\dfrac{1}{3}IA$.
+
+**e)** Comme $B \in (EF)$ et $B \in \Gamma$, on a : $(EF)$ est tangente à $\Gamma \iff E \neq F$ et $\overrightarrow{EF} \perp \overrightarrow{IB}$. Or $\overrightarrow{EF} \perp \overrightarrow{IB} \iff \dfrac{f - e}{2i - 1 - i} \in i\mathbb{R}$. Or
+
+$$\dfrac{f - e}{2i - 1 - i} = \dfrac{2im - 4i}{-1 + i} = \dfrac{(2im - 4i)(-1 - i)}{2} = (im - 2i)(-1 - i)\ ;\ \text{avec}\ M(x ; y)\ :\ \dfrac{f - e}{-1 + i} = (x + y - 2) + i(y - x + 2).$$
+
+Donc $\overrightarrow{EF} \perp \overrightarrow{IB} \iff x + y - 2 = 0$, c'est-à-dire $y = -x + 2$. Or la droite d'équation $y = -x + 2$ coupe $\Gamma$ en deux points : $B$ et le point d'affixe $2$. Or pour $M$ d'affixe $2$ on a : $E = F = B$.
+
+Donc $B$ est la position de $M$ pour laquelle la droite $(EF)$ est tangente au cercle $\Gamma$, d'où $e = -i(2i) + 4i = 2 + 4i$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 113-114). Coquille du corrigé corrigée : en 2.e) il écrit le vecteur directeur de (IB) « 1 + i − 2i » "
+           "(c'est z_I − z_B) mais calcule ensuite avec 1 − i ; le calcul est repris avec z_B − z_I = −1 + i, ce qui donne la même droite y = −x + 2. Résultats contrôlés."),
+   checks=[
+    "all(close(w**3 - (4 + 8*I)*w**2 + (-16 + 20*I)*w + 24 + 8*I, 0) for w in [2*I, 2 + 4*I, 2 + 2*I])",
+    "all(close(((-I*w + 4*I) + I*w)/2, 2*I) for w in [1 + I + sqrt(2)*exp(I*Rational(1, 3)), 1 + I + sqrt(2)*exp(2*I)])",
+    "close(re((I*2*I - (-I*2*I + 4*I))*conjugate(2*I - (1 + I))), 0) and close(Abs(2*I - 1 - I), sqrt(2))",
+    "close((-I*2*I + 4*I) + I*(2*I - (-I*2*I + 4*I))*0, 2 + 4*I)",
+])
+
+_add("bac-c-2008-sc-math-ex2", IN, r"""
+**1. a)** Avec $x = \tan t$ ; $t \in \left[0 ; \dfrac{\pi}{2}\right[$ ; on a : $x = 0 \iff \tan t = 0 \iff t = 0$ ; $x = 1 \iff \tan t = 1 \iff t = \dfrac{\pi}{4}$ $\Rightarrow$
+
+$$U_0 = \int_0^{\frac{\pi}{4}} \dfrac{1}{1 + \tan^2 t}(1 + \tan^2 t)\,dt = \int_0^{\frac{\pi}{4}} dt = 1\left(\dfrac{\pi}{4} - 0\right) = \dfrac{\pi}{4}.$$
+
+**b)** $\forall x \in [0 ; 1]$ : $\dfrac{1}{1 + x^2} > 0$ et $\dfrac{x^{2n}}{1 + x^2} \geq 0 \Rightarrow U_0 \geq 0$ et, pour $n \in \mathbb{N}^*$, $U_n \geq 0$. Puis $\forall x \in [0 ; 1]$ : $x^{2n+2} \leq x^{2n} \leq 1$, d'où $\forall x \in [0 ; 1]$ :
+
+$$\dfrac{x^{2n+2}}{1 + x^2} \leq \dfrac{x^{2n}}{1 + x^2} \leq \dfrac{1}{1 + x^2} \Rightarrow \forall n \in \mathbb{N} : U_{n+1} \leq U_n \leq U_0.$$
+
+D'où $(U_n)$ est positive et décroissante, donc $(U_n)$ est convergente (car elle est minorée et décroissante).
+
+**c)** $U_{n+1} + U_n = \displaystyle\int_0^1 \dfrac{x^{2n+2} + x^{2n}}{1 + x^2}\,dx = \int_0^1 \dfrac{x^{2n}(x^2 + 1)}{1 + x^2}\,dx = \int_0^1 x^{2n}\,dx = \left[\dfrac{1}{2n + 1}x^{2n+1}\right]_0^1 = \dfrac{1}{2n + 1}$.
+
+- $n = 0$ : $U_1 + U_0 = 1 \Rightarrow U_1 = 1 - U_0 = 1 - \dfrac{\pi}{4}$.
+- $n = 1$ : $U_2 + U_1 = \dfrac{1}{3} \Rightarrow U_2 = \dfrac{1}{3} - U_1 = \dfrac{1}{3} - 1 + \dfrac{\pi}{4} = -\dfrac{2}{3} + \dfrac{\pi}{4}$.
+
+**d)** On a : $\forall n \in \mathbb{N}$, $U_n \geq 0$, d'où $\forall n \in \mathbb{N}$ : $U_{n+1} + U_n \geq U_n$, donc $\forall n \in \mathbb{N}$ : $0 \leq U_n \leq \dfrac{1}{2n + 1}$ $\Rightarrow \lim\limits_{n \to +\infty} U_n = 0$, d'après le théorème des gendarmes.
+
+**2. a)** $V_0 = \displaystyle\int_0^1 \ln(1 + x^2)\,dx$ ; on pose $u(x) = \ln(1 + x^2) \Rightarrow u'(x) = \dfrac{2x}{1 + x^2}$ ; $v'(x) = 1 \Rightarrow v(x) = x$ :
+
+$$V_0 = \left[x\ln(1 + x^2)\right]_0^1 - 2\int_0^1 \dfrac{x^2}{1 + x^2}\,dx = \ln 2 - 2U_1.$$
+
+$\forall n \geq 1$, $V_n = \displaystyle\int_0^1 (2n + 1)x^{2n}\ln(1 + x^2)\,dx$ ; on pose $u(x) = \ln(1 + x^2) \Rightarrow u'(x) = \dfrac{2x}{1 + x^2}$ ; $v'(x) = (2n + 1)x^{2n} \Rightarrow v(x) = x^{2n+1}$ :
+
+$$V_n = \left[x^{2n+1}\ln(1 + x^2)\right]_0^1 - 2\int_0^1 \dfrac{x^{2n+2}}{1 + x^2}\,dx = \ln 2 - 2U_{n+1}.$$
+
+**b)** $\displaystyle\int_0^1 \ln(1 + x^2)\,dx = V_0 = \ln 2 - 2U_1 = \ln 2 - 2\left(1 - \dfrac{\pi}{4}\right) = \ln 2 - 2 + \dfrac{\pi}{2}$.
+
+**c)** Comme $(U_n)$ est décroissante et $V_n = \ln 2 - 2U_{n+1}$, alors $(V_n)$ est croissante.
+
+$\lim\limits_{n \to +\infty} V_n = \lim\limits_{n \to +\infty}(\ln 2 - 2U_{n+1}) = \ln 2 - 2(0) = \ln 2$.
+""", note="Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 114). Coquilles du corrigé corrigées : en 1.a) et 1.b) il note I₀ pour U₀ ; en 1.c) il écrit « U₂ = 1 − U₀ » pour U₂ = 1/3 − U₁.",
+   checks=[
+    "integ(1/(1 + x**2), 0, 1, pi/4)",
+    "integ(x**2/(1 + x**2), 0, 1, 1 - pi/4)",
+    "integ(x**4/(1 + x**2), 0, 1, pi/4 - Rational(2, 3))",
+    "integ(log(1 + x**2), 0, 1, log(2) - 2 + pi/2)",
+    "all(close(Integral((2*k + 1)*x**(2*k)*log(1 + x**2), (x, 0, 1)).evalf(), log(2) - 2*Integral(x**(2*k + 2)/(1 + x**2), (x, 0, 1)).evalf(), 1e-12) for k in [1, 3])",
+])
+
+_add("bac-c-2008-sc-math-ex3", FN, r"""
+**1)** Étude de $f$.
+
+- $D_f = \mathbb{R}_+^* = ]0 ; +\infty[$.
+- Limites aux bornes : $\lim\limits_{x \to 0^+} f(x) = -\infty$ ; $\lim\limits_{x \to +\infty} f(x) = 0$.
+- Dérivée et sens de variation : $f'(x) = \dfrac{\frac{1}{x}x^2 - 2x\ln x}{x^4} = \dfrac{1 - 2\ln x}{x^3}$. Soit $f'(x) = 0 \iff \ln x = \dfrac{1}{2} \iff x = e^{\frac{1}{2}}$ ; $f\left(e^{\frac{1}{2}}\right) = \dfrac{\frac{1}{2}}{e} = \dfrac{1}{2e}$.
+
+$0 < x < e^{\frac{1}{2}} \Rightarrow f'(x) > 0$ ; $x > e^{\frac{1}{2}} \Rightarrow f'(x) < 0$.
+
+- Tableau de variations :
+
+| $x$ | $0$ | | $e^{\frac{1}{2}}$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f'(x)$ | | $+$ | $0$ | $-$ | |
+| $f(x)$ | $-\infty$ | $\nearrow$ | $\dfrac{1}{2e}$ | $\searrow$ | $0$ |
+
+- Représentation graphique de $f$ : la courbe coupe l'axe des abscisses en $(1 ; 0)$, admet un maximum en $\left(\sqrt{e} ; \dfrac{1}{2e}\right)$, puis tend vers $0$ (figure du corrigé non reproduite).
+
+**2. a)** $\lim\limits_{x \to 0^+} f_k(x) = -\infty$ ; $\lim\limits_{x \to +\infty} f_k(x) = \begin{cases} 0 & \text{si } k = 0 \\ -\infty & \text{si } k \in ]0 ; 1] \end{cases}$
+
+On a les cas suivants :
+
+| Si | alors |
+|---|---|
+| $k = 0$ | $C_k = C_f$ a 2 asymptotes : $x = 0$ et $y = 0$ |
+| $k \in ]0 ; 1]$ | $\lim\limits_{x \to +\infty} \dfrac{f_k(x)}{x} = -k$ et $\lim\limits_{x \to +\infty}\big(f_k(x) + kx\big) = 0$ : $C_k$ a deux asymptotes, $x = 0$ et la droite $y = -kx$ |
+
+**b)** $\varphi_k(x) = 1 - kx^3 - 2\ln x$ ; $\lim\limits_{x \to 0^+} \varphi_k(x) = +\infty$ ; $\lim\limits_{x \to +\infty} \varphi_k(x) = -\infty$ ;
+
+$\varphi_k'(x) = -3kx^2 - \dfrac{2}{x} < 0$, $\forall x \in \mathbb{R}_+^*$, $\forall k \in [0 ; 1]$.
+
+| $x$ | $0$ | | $\alpha_k$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $\varphi_k'(x)$ | | $-$ | | $-$ | |
+| $\varphi_k(x)$ | $+\infty$ | $\searrow$ | $0$ | $\searrow$ | $-\infty$ |
+
+D'après le tableau de variation de $\varphi_k$ et sa continuité sur $\mathbb{R}_+^*$, l'équation $1 - kx^3 - 2\ln x = 0$ admet une solution unique $\alpha_k$. Or $\varphi_k(1) = 1 - k \geq 0$ et $\varphi_k(\sqrt{e}) = -ke^{\frac{3}{2}} \leq 0$, d'où $1 \leq \alpha_k \leq \sqrt{e}$.
+
+**c)** $f_k'(x) = \dfrac{1 - 2\ln x}{x^3} - k = \dfrac{\varphi_k(x)}{x^3}$ a le même signe que $1 - kx^3 - 2\ln x$, d'où le tableau de variation de $f_k$ :
+
+| $x$ | $0$ | | $\alpha_k$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f_k'(x)$ | | $+$ | $0$ | $-$ | |
+| $f_k(x)$ | $-\infty$ | $\nearrow$ | $f_k(\alpha_k)$ | $\searrow$ | $-\infty$ (ou $0$ si $k = 0$) |
+
+**3. a)** $0 \leq k < k' \leq 1$ alors : $-k' < -k$ ; d'où $-k'x < -kx$, $\forall x \in \mathbb{R}_+^*$ $\Rightarrow f_{k'}(x) < f_k(x)$, $\forall x \in \mathbb{R}_+^*$ ; alors on en déduit :
+
+| $x$ | $0$ | | $+\infty$ |
+|---|---|---|---|
+| Position relative | | $C_k$ au-dessus de $C_{k'}$ | |
+
+**b)** $C_0 = (E)$ ; $C_{0,2} = (F)$ ; $C_{0,8} = (I)$.
+
+**4)** $M_k(x ; y)$ avec $x = \alpha_k$ et $y = f_k(\alpha_k) = \dfrac{\ln\alpha_k}{\alpha_k^2} - k\alpha_k$. Or $1 - k\alpha_k^3 - 2\ln\alpha_k = 0$, alors $k = \dfrac{1 - 2\ln\alpha_k}{\alpha_k^3}$ $\Rightarrow$
+
+$$y = \dfrac{\ln\alpha_k}{\alpha_k^2} - \dfrac{1 - 2\ln\alpha_k}{\alpha_k^2} = \dfrac{3\ln\alpha_k - 1}{\alpha_k^2} = \dfrac{3\ln x - 1}{x^2}.$$
+
+Donc l'équation cartésienne de $(\Gamma)$ est $y = \dfrac{3\ln x - 1}{x^2}$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 114-116). Coquilles du corrigé corrigées : en 2.b) il écrit φ_k(x) = −kx³ − 2 ln x (le « 1 » manque) "
+           "et intitule les lignes du tableau f′ et f au lieu de φ′_k et φ_k. Erreur corrigée en 2.a) : pour k ∈ ]0 ; 1], le corrigé donne lim f_k(x)/x = 0 et une seule asymptote ; "
+           "en fait lim f_k(x)/x = −k et la droite y = −kx est asymptote oblique (f_k(x) + kx = ln x/x² → 0). La réponse 3.b) dépend de la figure du sujet (non reproduite)."),
+   checks=[
+    "same(diff(log(x)/x**2, x), (1 - 2*log(x))/x**3)",
+    "close(log(sqrt(E))/E, 1/(2*E))",
+    "all(1 <= nsolve(1 - k*x**3 - 2*log(x), x, 1.3) <= sqrt(E) for k in [Rational(1, 5), Rational(1, 2), 1])",
+    "all(close((log(a)/a**2 - ((1 - 2*log(a))/a**3)*a), (3*log(a) - 1)/a**2) for a in [Rational(11, 10), Rational(3, 2)])",
+    "lim(log(x)/x**2, oo, 0)",
+])
+
+_add("bac-c-2008-sc-math-ex4", SIM, r"""
+**1)** Figure illustrant les données et répondant à certaines questions : le carré $ABCD$, les points $E$, $F$, $G$, $H$, le carré $EFGH$, le centre $O$ et les points $I$, $J$, $K$, $L$ (figure du corrigé non reproduite).
+
+**2. a)** Comme $AE = \dfrac{1}{3}AB$ ; $BF = \dfrac{1}{3}BC$ et $AB = BC$, d'où $AE = BF$ ; or $\overrightarrow{AE} \neq \overrightarrow{BF}$, donc il existe une rotation unique $r$ telle que $A \mapsto B$ et $E \mapsto F$.
+
+**b)** L'angle de $r$ est : $(\overrightarrow{AE}, \overrightarrow{BF}) = (\overrightarrow{AB}, \overrightarrow{AD}) = \dfrac{\pi}{2}$. Or avec $O$ le centre de $ABCD$ on a : $OA = OB$ et $(\overrightarrow{OA}, \overrightarrow{OB}) = \dfrac{\pi}{2}$, donc $O$ est le centre de $r$.
+
+**c)** On a $r$ : $A \mapsto B$, $B \mapsto C$, $C \mapsto D$, $D \mapsto A$ et $E = \operatorname{bar}\{(A ; 2) ; (B ; 1)\}$, $F = \operatorname{bar}\{(B ; 2) ; (C ; 1)\}$, $G = \operatorname{bar}\{(C ; 2) ; (D ; 1)\}$, $H = \operatorname{bar}\{(D ; 2) ; (A ; 1)\}$ ; donc, $r$ conservant le barycentre, $r$ : $E \mapsto F$, $F \mapsto G$, $G \mapsto H$, $H \mapsto E$ $\Rightarrow$ les triangles $OEF$, $OFG$, $OGH$ et $OHE$ sont des triangles isocèles rectangles en $O$, d'où $EFGH$ est un carré. L'aire de $EFGH$ est :
+
+$$EF^2 = BE^2 + BF^2 = \left(\dfrac{2}{3}a\right)^2 + \left(\dfrac{1}{3}a\right)^2 = \dfrac{5}{9}a^2.$$
+
+**3. a)** Comme $r$ : $O \mapsto O$, $A \mapsto B$, $E \mapsto F$ $\Rightarrow (\overrightarrow{OB}, \overrightarrow{OF}) = (\overrightarrow{OA}, \overrightarrow{OE})$ et $\dfrac{OF}{OB} = \dfrac{OE}{OA}$.
+
+Donc $s(B) = F$. Or $ABCD$ et $EFGH$ sont des carrés directs de centre $O$, d'où $s(C) = G$ et $s(D) = H$.
+
+**b)** On a : $s$ : $ABCD \to EFGH$, donc le carré du rapport de $s$ est : $\dfrac{\text{aire}(EFGH)}{\text{aire}(ABCD)} = \dfrac{\frac{5}{9}a^2}{a^2} = \dfrac{5}{9}$, d'où le rapport de $s$ est $\dfrac{\sqrt{5}}{3}$.
+
+**c)** Comme $s$ : $A \mapsto E$, $B \mapsto F$, l'angle de $s$ est $(\overrightarrow{AB}, \overrightarrow{EF}) = (\overrightarrow{EB}, \overrightarrow{EF})$. Or le triangle $EBF$ est rectangle en $B$, d'où
+
+$$\cos\alpha = \dfrac{EB}{EF} = \dfrac{\frac{2}{3}a}{a\frac{\sqrt{5}}{3}} = \dfrac{2}{\sqrt{5}}.$$
+
+**4. a)** Comme $r$ : $[AG] \mapsto [BH]$ ; $[BH] \mapsto [CE]$ ; $[CE] \mapsto [DF]$ ; $[DF] \mapsto [AG]$.
+
+Donc, par conservation des points d'intersection, $r$ : $I \mapsto J$ ; $J \mapsto K$ ; $K \mapsto L$ ; $L \mapsto I$, d'où $IJKL$ est un carré.
+
+**b)** Soit $M = \operatorname{bar}\{(D ; 4) ; (F ; 9)\}$. On a : $M \in (DF)$. Or
+
+$M = \operatorname{bar}\{(D ; 4) ; (B ; 6) ; (C ; 3)\}$ (car $F = \operatorname{bar}\{(B ; 2) ; (C ; 1)\}$)
+
+$= \operatorname{bar}\{(A ; 4) ; (B ; -4) ; (C ; 4) ; (B ; 6) ; (C ; 3)\}$ (car $\overrightarrow{AD} = \overrightarrow{BC}$)
+
+$= \operatorname{bar}\{(A ; 4) ; (B ; 2) ; (C ; 7)\} = \operatorname{bar}\{(E ; 6) ; (C ; 7)\}$.
+
+Donc $M \in (CE)$ ; ainsi $M = K$, d'où $K = \operatorname{bar}\{(D ; 4) ; (F ; 9)\} = \operatorname{bar}\{(C ; 7) ; (E ; 6)\}$.
+
+**c)** On a : $\overrightarrow{CK} = \dfrac{6}{13}\overrightarrow{CE}$. Or $r^{-1}$ conserve le barycentre, d'où $J = \operatorname{bar}\{(C ; 4) ; (E ; 9)\}$, alors $\overrightarrow{CJ} = \dfrac{9}{13}\overrightarrow{CE} \Rightarrow \overrightarrow{KJ} = \dfrac{3}{13}\overrightarrow{CE} \Rightarrow KJ = \dfrac{3}{13}CE$.
+
+Or l'aire de $IJKL$ est $KJ^2$, où $KJ^2 = \dfrac{9}{169}CE^2 = \dfrac{9}{169}\left(\dfrac{4a^2}{9} + a^2\right)$. Donc l'aire de $IJKL$ est $\dfrac{a^2}{13}$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 115-116). Coquille du corrigé corrigée : en 3.c) il écrit cos α = BF/EF = (2a/3)/(a√5/3) ; "
+           "le côté adjacent à l'angle en E est EB = 2a/3 (BF = a/3), d'où cos α = EB/EF = 2/√5. Résultats contrôlés sur le carré unité."),
+   checks=[
+    "close(Rational(4, 9) + Rational(1, 9), Rational(5, 9))",
+    "close((4*(I) + 9*(1 + I/3))/13, (7*(1 + I) + 6*Rational(1, 3))/13)",
+    "close(Abs((1 + I) - (7*(1 + I) + 6*Rational(1, 3))/13)/Abs((1 + I) - Rational(1, 3)), Rational(6, 13))",
+    "close(Rational(9, 169)*(Rational(4, 9) + 1), Rational(1, 13))",
+    "close(re((1 + I/3 - Rational(1, 3))/1)/Abs(1 + I/3 - Rational(1, 3)), 2/sqrt(5))",
+])
+
+_add("bac-c-2008-sc-math-ex5", SIM, r"""
+**1)** Figure illustrant les données et répondant à certaines questions : le triangle $ABC$, les points $D$ et $E$ (symétriques de $A$ et $B$ par rapport à $C$), le rectangle $ABDE$, le point $I$, un point $M$ de $(DE)$ et son image $M'$, le centre $\Omega$ de $f$ et les cercles de la question 4 (figure du corrigé non reproduite).
+
+**2. a)** Comme $B \neq D$ et $B \neq A$, il existe une unique similitude directe $s_1$ de centre $B$ qui transforme $D$ en $A$.
+
+**b)** L'angle de $s_1$ est $(\overrightarrow{BD}, \overrightarrow{BA})$. Or les segments $[AD]$ et $[BE]$ ont le même milieu $C$ et ont la même longueur ($2a$), donc $ABDE$ est un rectangle direct, d'où $(\overrightarrow{BD}, \overrightarrow{BA}) = \dfrac{\pi}{2}$ ; donc l'angle de $s_1$ est $\dfrac{\pi}{2}$.
+
+Le rapport de $s_1$ est $\dfrac{BA}{BD} = \dfrac{a}{\sqrt{(2a)^2 - a^2}} = \dfrac{a}{\sqrt{3a^2}} = \dfrac{a}{a\sqrt{3}} = \dfrac{1}{\sqrt{3}}$.
+
+**c)** Comme $s_1(D) = A$ et l'angle de $s_1$ est $\dfrac{\pi}{2}$, l'image de la droite $(DE)$ est la perpendiculaire à $(DE)$ passant par $A$, qui est la droite $(AE)$.
+
+Donc le lieu géométrique de $M'$ est la droite $(AE)$ privée des points $A$ et $E' = s_1(E)$ ; $M'$ est le point d'intersection de $(AE)$ avec la perpendiculaire à $(BM)$ en $B$.
+
+Comme les triangles $BMM'$ et $EMM'$ sont rectangles de même hypoténuse $[MM']$, les points $M'$, $M$, $B$ et $E$ sont cocycliques.
+
+**3. a)** L'angle de $s_2$ est : $(\overrightarrow{IE}, \overrightarrow{BD}) = (\overrightarrow{BE}, \overrightarrow{BD}) = (\overrightarrow{BC}, \overrightarrow{BA}) + (\overrightarrow{BA}, \overrightarrow{BD}) = \dfrac{\pi}{3} - \dfrac{\pi}{2} = -\dfrac{\pi}{6}$.
+
+Le rapport de $s_2$ est : $\dfrac{BD}{IE} = \dfrac{a\sqrt{3}}{\frac{3}{2}a} = \dfrac{2\sqrt{3}}{3}$.
+
+**b)** On a : $(\overrightarrow{AI}, \overrightarrow{AB}) = -\dfrac{\pi}{6}$ et $\dfrac{AB}{AI} = \dfrac{a}{\frac{a\sqrt{3}}{2}} = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{3}$ ; $(\overrightarrow{AE}, \overrightarrow{AD}) = -\dfrac{\pi}{6}$ et $\dfrac{AD}{AE} = \dfrac{2a}{a\sqrt{3}} = \dfrac{2}{\sqrt{3}} = \dfrac{2\sqrt{3}}{3}$.
+
+La similitude de centre $A$, d'angle $-\dfrac{\pi}{6}$ et de rapport $\dfrac{2\sqrt{3}}{3}$ transforme donc $I$ en $B$ et $E$ en $D$ : c'est $s_2$. Donc le centre de $s_2$ est $A$.
+
+**4. a)** Comme $f$ est la composée de deux similitudes directes, $f$ est une similitude directe ; son angle est la somme des angles : $\dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}$ ; son rapport est le produit des rapports : $\dfrac{1}{\sqrt{3}} \times \dfrac{2\sqrt{3}}{3} = \dfrac{2}{3}$.
+
+**b)** On a : $f(E) = s_1 \circ s_2(E) = s_1(D) = A$. Avec $\Omega$ centre de $f$, on a : $(\overrightarrow{\Omega E}, \overrightarrow{\Omega A}) = \dfrac{\pi}{3}$. Or $(\overrightarrow{DE}, \overrightarrow{DA}) = \dfrac{\pi}{3}$, d'où $(\overrightarrow{\Omega E}, \overrightarrow{\Omega A}) = (\overrightarrow{DE}, \overrightarrow{DA})$.
+
+Donc les points $\Omega$, $E$, $A$, $D$ sont cocycliques, d'où $\Omega$ appartient au cercle de diamètre $[AD]$, qui est le cercle de diamètre $[BE]$.
+
+On a : $f(I) = s_1 \circ s_2(I) = s_1(B) = B \Rightarrow (\overrightarrow{\Omega I}, \overrightarrow{\Omega B}) = \dfrac{\pi}{3}$. Or $(\overrightarrow{BI}, \overrightarrow{BA}) = \dfrac{\pi}{3}$, d'où $(\overrightarrow{\Omega I}, \overrightarrow{\Omega B}) = (\overrightarrow{BI}, \overrightarrow{BA})$ ; donc $\Omega$ appartient au cercle $\Gamma$ passant par $I$ et $B$ et tangent à la droite $(AB)$ en $B$.
+
+Le centre de $f$ est le point d'intersection, autre que $B$, du cercle de diamètre $[BE]$ et du cercle $\Gamma$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 116-117). Coquille du corrigé corrigée : en 3.b) il écrit AI = a√2/2 au lieu de a√3/2 (le résultat 2/√3 est juste). "
+           "Compléments : la phrase de conclusion sur s₂ en 3.b) et celle sur le centre de f en 4.b). Résultats contrôlés par le calcul (A = 0, B = 1, C = e^{iπ/3})."),
+   checks=[
+    "(lambda C: close((0 - 1)/((2*C) - 1), I/sqrt(3)))(exp(I*pi/3))",
+    "(lambda C: close((2*C - 1 - 0)/(2*C - 1 - 0)*0 + (2*C - 0)/((2*C - 1) - 0), 2*exp(-I*pi/6)/sqrt(3)) and close((1 - 0)/((1 + C)/2 - 0), 2*exp(-I*pi/6)/sqrt(3)))(exp(I*pi/3))",
+    "close(I/sqrt(3)*2*exp(-I*pi/6)/sqrt(3), Rational(2, 3)*exp(I*pi/3))",
+])
