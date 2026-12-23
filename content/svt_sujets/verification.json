@@ -285,7 +285,8 @@
    "incertitudes",
    "le bord gauche du scan est coupé : la plupart des numéros de questions des exercices 2 et 3, et deux de l'exercice 1, sont marqués [?] ",
    " les deux dernières lignes de l'exercice 3 sont floues, fins marquées [?] ",
-   " le texte nomme un neurone M absent du document 3, gardé tel quel"
+   " le texte nomme un neurone M absent du document 3, gardé tel quel",
+   "numéros de questions et débuts de lignes coupés au bord gauche du scan rétablis d'après l'ordre et le sens (« A- », « B- », 1- à 4-, « Représentez », « On stimule isolément », « Indiquez, avec justification », « en O1 »)"
   ],
   "relecteur": null
  },
