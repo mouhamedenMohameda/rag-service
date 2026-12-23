@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2019 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, MCU, OPT, ORG, PHOTO  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, MCU, OPT, ORG, OSC, PHOTO, RLC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -476,6 +476,256 @@ $$U_0 = -\frac{mv_C^2}{2e} = -\frac{E_C}{e} = -0{,}19375 \approx -0{,}2\ \text{V
 """, OPT, "fichier", chapitres=[PHOTO])
 
 
+# ═══════════════════════════════ C 2019 — session normale ═════════════════════
+# Fichier PC_C_2019_sn_corrige.pdf : corrigé de la session normale 2019 avec
+# barème, sans restriction d'usage → corrigés transcrits.
+
+_add("bac-c-2019-sn-pc-ex1", r"""
+EXERCICE 1 (3,5pts)
+
+On réalise l'oxydation des ions iodures $I^-$ par l'ion peroxodisulfate selon la réaction totale : $2\ I^- + S_2O_8^{2-} \rightarrow I_2 + 2\ SO_4^{2-}$
+
+A une date t=0s on mélange une solution $S_1$ de peroxodisulfate de potassium de concentration $C_1$ et de volume $V_1=50mL$ et une solution $S_2$ d'iodure de potassium KI de concentration $C_2 = 0{,}1$ mol/L de volume $V_2=50mL$.
+
+**1.** Pour suivre la formation du diiode, on opère sur des prélèvements de même volume $V_0$ qu'on dose aux dates t avec une solution de $Na_2S_2O_3$ de concentration molaire C=0,02mol/L. Les résultats expérimentaux permettent de tracer la courbe $[I_2]=f(t)$ représentée sur la figure.
+
+*D'après la courbe :* $[I_2]$ en $10^{-2}\ \text{mol/L}$, $t$ en min ; la courbe part de l'origine et tend vers l'asymptote $[I_2] = 2 \times 10^{-2}\ \text{mol/L}$ ; la tangente à l'origine passe par le point ($10\ \text{min}$ ; $2 \times 10^{-2}\ \text{mol/L}$) (lecture approchée).
+
+**1.1.** Calculer la concentration initiale $[I^-]_0$ dans le mélange.
+
+**1.2.** En utilisant la courbe, montrer que $S_2O_8^{2-}$ est le réactif limitant dans le mélange réactionnel. En déduire la concentration initiale $[S_2O_8^{2-}]_0$ dans le mélange ainsi que la valeur de $C_1$.
+
+**1.3.** Recopier et compléter le tableau descriptif d'évolution du système chimique.
+
+| Etat de la réaction | Avancement volumique | Concentrations $2\ I^- + S_2O_8^{2-} \rightarrow I_2 + 2\ SO_4^{2-}$ |
+|---|---|---|
+| Etat initial |  |  |
+| Etat en cours |  |  |
+| Etat final | ; |  |
+
+**2.** Montrer que la vitesse volumique de la réaction à une date t donnée s'exprime par la relation: $v(t)= -\dfrac{d[I^-]}{2dt}$ . Déterminer sa valeur initiale.
+
+""", r"""
+**1.1.** $[I^-]_0 = \dfrac{C_2V_2}{V_1 + V_2} = \dfrac{0{,}1 \times 50}{100} = 5 \times 10^{-2}\ \text{mol/L}$
+
+**1.2.** D'après le graphe, $[I_2]_{max} = 2 \times 10^{-2}\ \text{mol/L}$. Or $\dfrac{[I^-]_0}{2} = 2{,}5 \times 10^{-2}\ \text{mol/L} > [I_2]_{max}$ : $I^-$ est en excès et $S_2O_8^{2-}$ est le réactif limitant, car la réaction est totale.
+
+Déduction de la concentration : $\dfrac{[S_2O_8^{2-}]_0}{1} = \dfrac{[I_2]_{max}}{1} \Rightarrow [S_2O_8^{2-}]_0 = 2 \times 10^{-2}\ \text{mol/L}$.
+
+Déduction de $C_1$ : $[S_2O_8^{2-}]_0 = \dfrac{C_1V_1}{V_S} \Rightarrow C_1 = \dfrac{[S_2O_8^{2-}]_0V_S}{V_1} = \dfrac{2 \times 10^{-2} \times 100}{50} = 4 \times 10^{-2}\ \text{mol/L}$.
+
+**1.3.** Le tableau d'avancement (concentrations en mol/L, $y$ avancement volumique) :
+
+| État | Avancement | $[I^-]$ | $[S_2O_8^{2-}]$ | $[I_2]$ | $[SO_4^{2-}]$ |
+|---|---|---|---|---|---|
+| initial ($t = 0$) | 0 | $5 \times 10^{-2}$ | $2 \times 10^{-2}$ | 0 | 0 |
+| en cours | $y$ | $5 \times 10^{-2} - 2y$ | $2 \times 10^{-2} - y$ | $y$ | $2y$ |
+| final | $y_f = 2 \times 10^{-2}$ | $10^{-2}$ | 0 | $2 \times 10^{-2}$ | $4 \times 10^{-2}$ |
+
+**2.** $V(t) = \dfrac{dy}{dt}$ ; or $[I^-] = [I^-]_0 - 2y \Rightarrow y = \dfrac{[I^-]_0 - [I^-]}{2}$, d'où $V(t) = -\dfrac{d[I^-]}{2dt}$.
+
+(Autre méthode : d'après l'équation-bilan, $V(t) = \dfrac{V_d(I^-)}{2}$ avec $V_d(I^-) = -\dfrac{d[I^-]}{dt}$.)
+
+Calcul de la vitesse initiale : $V(t) = \dfrac{dy}{dt} = \dfrac{d[I_2]}{dt}$, ce qui correspond au coefficient directeur de la tangente à la courbe au point d'abscisse $t = 0$ :
+$$V(0) = \frac{2 \times 10^{-2} - 0}{10 - 0} = 2 \times 10^{-3}\ \text{mol.L}^{-1}.\text{min}^{-1}$$
+""", CIN, "fichier")
+
+_add("bac-c-2019-sn-pc-ex2", r"""
+EXERCICE 2 (3,5pts)
+
+**1.** Nommer les composés suivants:
+
+①: $CH_3-CH_2-CH(CH_3)-CH_2OH$;②:$CH_3-CH(CH_3)-COOH$; ③:$CH_3-CHO$; ④:$CH_3-CO-CH_2-CH_3$.
+
+**2.** L'hydrolyse d'une masse $m_1$ d'un ester E de formule $C_4H_8O_2$ par une quantité d'eau de masse $m_2$ conduit à la formation de l'acide méthanoïque et d'un composé A.
+
+**2.1.** A quelle famille appartient le composé A?
+
+**2.2.** Le composé A est oxydé par le permanganate de potassium en milieu acide. Il se forme un composé B. B réagit avec la 2,4-dinitrophénylhydrazine (2,4-DNPH) et il est sans action sur la liqueur de Fehling.
+
+**2.2.1.** A quelle famille appartient le composé B ?
+
+**2.2.2.** Donner les formules semi-développées et les noms des composés B et A.
+
+**2.3.1.** Donner la formule semi-développée et le nom de l'ester E.
+
+**2.3.2.** Ecrire l'équation-bilan de la réaction d'hydrolyse de l'ester E. Donner les caractéristiques de cette réaction.
+
+*D'après la courbe :* $n_{ester}$ en $10^{-2}\ \text{mol}$, $t$ en h ; la courbe part de $2$ à $t = 0$ et tend vers $1{,}34$.
+
+**2.4.** La courbe de la figure ci-contre représente les variations du nombre de mol d'ester $n_E$ restant dans le mélange en fonction du temps. Sachant que le mélange initial d'ester et d'eau est équimolaire, déterminer la composition molaire du mélange initial puis calculer $m_1$ et $m_2$.
+
+""", r"""
+**1.** Les noms des composés : ① 2-méthylbutan-1-ol ; ② acide 2-méthylpropanoïque ; ③ éthanal ; ④ butan-2-one (butanone).
+
+**2.1.** Le corps A est un alcool.
+
+**2.2.1.** Le corps B est une cétone (test positif à la DNPH, négatif à la liqueur de Fehling).
+
+**2.2.2.** L'ester a 4 carbones et l'acide (méthanoïque) un seul : l'alcool doit avoir 3 carbones, et comme il donne la cétone B, c'est un alcool secondaire. Les formules semi-développées et les noms de A et de B sont :
+- A : $CH_3-CH(OH)-CH_3$, propan-2-ol ;
+- B : $CH_3-CO-CH_3$, propanone.
+
+**2.3.1.** L'ester E : $H-COO-CH(CH_3)-CH_3$, méthanoate de 1-méthyléthyle.
+
+**2.3.2.** L'équation de la réaction d'hydrolyse :
+$$H-COO-CH(CH_3)-CH_3 + H_2O \rightleftharpoons HCOOH + CH_3-CH(OH)-CH_3$$
+Cette réaction est lente, limitée et athermique.
+
+**2.4.** La composition initiale du mélange : d'après le graphe, $(n_E)_0 = (n_{eau})_0 = 2 \times 10^{-2}\ \text{mol}$ et $(n_{al})_0 = (n_{ac})_0 = 0$.
+
+Calcul des masses : $m_1 = (n_E)_0 \times M_E = 2 \times 10^{-2} \times 88 = 1{,}76\ \text{g}$ ; $m_2 = (n_{eau})_0 \times M_{eau} = 2 \times 10^{-2} \times 18 = 0{,}36\ \text{g}$.
+""", ORG, "fichier")
+
+_add("bac-c-2019-sn-pc-ex3", r"""
+EXERCICE 3 (4,5pts)
+
+On étudie le mouvement des ions $^6_3Li^+$ dans différents champs électriques et magnétique.
+
+**1.** Dans une première expérience les ions pénètrent au point $O_1$ sans vitesse initiale dans un champ électrique $\vec{E}_0$ crée entre deux plaques P et P' et sont accélérés par une tension $U_0=U_{PP'}=1252{,}5V$. Montrer que la valeur de la vitesse $V_0$ des ions au point $O_2$ est $V_0=2.10^5m/s$. On donne : $e=1{,}6.10^{-19}C$; $m_n= m_P=1{,}67.10^{-27}kg$.
+
+**2.** Dans une deuxième expérience les ions rentrent avec une vitesse horizontale $\vec{V}_0$ ayant la valeur précédente au point O dans une zone de largeur $l$=1cm où règne un champ magnétique uniforme $\vec{B}$ d'intensité $B=2{,}5.10^{-1}$ T (voir figure).
+
+**2.1.** Déterminer le sens du champ $\vec{B}$ pour que les particules sortent de ce champ par le point S.
+
+**2.2.** Montrer que le mouvement d'un ion dans ce champ est uniforme et donner l'expression du rayon r de sa trajectoire. Calculer r.
+
+**2.3.** Représenter sur le schéma la déviation angulaire $\alpha$ puis la calculer.
+
+**3.** Dans une troisième expérience l'ion entre avec une vitesse de valeur $V_0$ dans un champ électrique $\vec{E}$ crée entre les armatures C et D d'un condensateur plan.
+
+Soit $l'$ la longueur de ces armatures et d leur écartement.
+
+**3.1.** La vitesse $\vec{V}_0$ est contenue dans le plan $(O,\vec{i},\vec{j})$ et fait un angle $\alpha=15°$ avec Ox. Déterminer le sens de la force électrique pour que les ions passent par le point S.
+
+**3.2.** Etablir l'expression de l'équation de la trajectoire des ions entre les armatures C et D.
+
+**3.3.** Calculer alors la valeur de $V_0$. On donne : $E=2{,}5.10^4V/m$ et $l'$=20cm.
+
+**3.4.** Déterminer la distance d entre les armatures C et D si la distance minimale séparant la trajectoire de l'ion et la plaque inferieure est 0,8cm et si le point O est équidistant des armatures.
+
+""", r"""
+**1.** Théorème de l'énergie cinétique entre $O_1$ et $O_2$ : $\Delta E_c = \sum W_{\vec{F}} \Leftrightarrow \dfrac{1}{2}mV_0^2 = Fd = qU_0$, d'où
+$$V_0 = \sqrt{\frac{2qU_0}{m}} = \sqrt{\frac{2eU_0}{6m_p}} = \sqrt{\frac{2 \times 1{,}6 \times 10^{-19} \times 1252{,}5}{6 \times 1{,}67 \times 10^{-27}}} = 2 \times 10^5\ \text{m/s}$$
+
+**2.1.** D'après la règle de la main droite, $\vec{B}$ est sortant.
+
+**2.2.** La seule force qui s'exerce est la force de Lorentz, car le poids est négligeable. La R.F.D. permet d'écrire $\sum \vec{F} = m\vec{a}$.
+- On projette sur la tangente : $0 = ma_t$ ; l'accélération tangentielle est nulle, $a_t = \dfrac{dV}{dt} = 0 \Rightarrow V = cste$ : le mouvement est uniforme.
+- En projetant sur la normale : $qV_0B = \dfrac{mV_0^2}{r} \Rightarrow r = \dfrac{mV_0}{qB} = \dfrac{6m_pV_0}{eB}$.
+
+A.N. : $r = \dfrac{6 \times 1{,}67 \times 10^{-27} \times 2 \times 10^5}{1{,}6 \times 10^{-19} \times 0{,}25} \approx 5 \times 10^{-2}\ \text{m}$.
+
+**2.3.** La déviation angulaire $\alpha$ est l'angle entre $\vec{V}_0$ (en O) et la vitesse de sortie $\vec{V}_S$ (en S). Calcul : $\sin\alpha = \dfrac{l}{r} = \dfrac{10^{-2}}{5 \times 10^{-2}} = 0{,}2 \Rightarrow \alpha \approx 11{,}5°$.
+
+**3.1.** Pour que l'ion passe par S, il faut que $\vec{F}$ soit dirigée vers le haut.
+
+**3.2.** Étude du mouvement entre les plaques C et D. Conditions initiales : $x_0 = y_0 = 0$ ; $V_{0x} = V_0\cos\alpha$ et $V_{0y} = -V_0\sin\alpha$.
+
+$\sum \vec{F} = m\vec{a} \Leftrightarrow \vec{F} = m\vec{a} \Rightarrow \vec{a} = \dfrac{\vec{F}}{m}$ : $a_x = 0$ et $a_y = \dfrac{F}{m}$, d'où
+$$V_x = V_0\cos\alpha \quad ; \quad V_y = \frac{F}{m}t - V_0\sin\alpha \quad ; \quad x = (V_0\cos\alpha)t \ (1) \quad ; \quad y = \frac{F}{2m}t^2 - (V_0\sin\alpha)t \ (2)$$
+L'équation de la trajectoire : de (1), $t = \dfrac{x}{V_0\cos\alpha}$ ; en remplaçant dans (2), avec $F = eE$ et $m = 6m_p$ :
+$$y = \frac{F}{2mV_0^2\cos^2\alpha}x^2 - x\tan\alpha = \frac{eE}{12m_pV_0^2\cos^2\alpha}x^2 - x\tan\alpha$$
+
+**3.3.** L'ion sort par le point S ($x = l'$, $y = 0$) :
+$$0 = \frac{eE}{12m_pV_0^2\cos^2\alpha}l'^2 - l'\tan\alpha \Leftrightarrow \frac{eEl'}{12m_pV_0^2\cos^2\alpha} = \tan\alpha \Rightarrow V_0 = \sqrt{\frac{eEl'}{6m_p\sin 2\alpha}}$$
+A.N. : $V_0 = \sqrt{\dfrac{1{,}6 \times 10^{-19} \times 2{,}5 \times 10^4 \times 0{,}2}{6 \times 1{,}67 \times 10^{-27} \times \sin 30°}} \approx 4 \times 10^5\ \text{m/s}$.
+
+**3.4.** L'ordonnée du point S' le plus bas de la trajectoire ($V_y = 0$), d'après la relation indépendante du temps $-V_{0y}^2 = 2a_y(y_{S'} - y_0)$ :
+$$y_{S'} = -\frac{V_0^2\sin^2\alpha}{2\frac{F}{m}} = -\frac{6m_pV_0^2\sin^2\alpha}{2eE} = -\frac{6 \times 1{,}67 \times 10^{-27} \times (4 \times 10^5)^2 \times \sin^2 15°}{2 \times 1{,}6 \times 10^{-19} \times 2{,}5 \times 10^4} \approx -1{,}34 \times 10^{-2}\ \text{m}$$
+O étant équidistant des armatures, la distance d est : $d = 2(|y_{S'}| + 0{,}8 \times 10^{-2}) \approx 4{,}3 \times 10^{-2}\ \text{m}$.
+
+(Autre méthode : au point le plus bas, $\dfrac{dy}{dx} = 0 \Rightarrow x_{S'} = \dfrac{mV_0^2\cos\alpha\sin\alpha}{F} = 10\ \text{cm}$, que l'on reporte dans l'équation de la trajectoire.)
+""", MCU, "fichier", chapitres=[LAP], note="Le fichier arrondit sin 15° à 0,26 et trouve yS' ≈ −1,355.10^-2 m ; avec sin 15° = 0,2588, yS' ≈ −1,34.10^-2 m (même valeur de d, 4,3 cm).")
+
+_add("bac-c-2019-sn-pc-ex4", r"""
+EXERCICE 4 (4pts)
+
+Un solide S de masse m=200g est accroché à l'extrémité inférieure d'un ressort élastique à spires non jointives de longueur à vide $l_0$=14cm et de masse négligeable. L'axe du ressort est vertical et son autre extrémité est fixée à un support immobile. A l'équilibre, la longueur du ressort est $l$=24cm (fig1). On donne $g=10m/s^2$.
+
+**1.** Déduire la valeur de la constante de raideur K du ressort.
+
+**2.** On déplace verticalement vers le bas le solide S d'une distance a et on lui communique une vitesse initiale $V_0$ à l'instant de date t=0.
+
+L'étude du mouvement du centre d'inertie G du solide S à permis d'établir son équation des vitesses $V(t)=0{,}6.\sin(10t - 3\pi/4)$ ; t en s et V en m/s.
+
+Déterminer l'équation horaire du mouvement de S. Déduire les valeurs de a et de $V_0$ en précisant le sens du mouvement à t=0.
+
+**3.** On ramène le solide S à la position où le ressort a sa longueur à vide $l_0$ puis on le lâche du point O' origine de l'axe X'X ; son centre d'inertie G atteint alors le point A (voir fig2). Par la suite le ressort remonte pour effectuer des oscillations libres.
+
+**3.1.** En appliquant le théorème de l'énergie cinétique au solide, déterminer l'abscisse $x_A$ du point A.
+
+**3.2.1.** En utilisant ce théorème, exprimer l'énergie cinétique du solide en fonction de l'abscisse x de G à un instant t quelconque. En déduire l'abscisse $x_B$ du point B où cette énergie est maximale.
+
+**3.2.2.** Calculer la vitesse $V_B$ au point B.
+
+""", r"""
+**1.** À l'équilibre, $\sum \vec{F} = \vec{0} \Leftrightarrow \vec{P} + \vec{T} = \vec{0}$. En projetant suivant la verticale : $P - T = 0 \Leftrightarrow k(l - l_0) = mg \Leftrightarrow k = \dfrac{mg}{l - l_0} = \dfrac{0{,}2 \times 10}{0{,}1} = 20\ \text{N/m}$.
+
+**2.** $V(t) = \dfrac{dx(t)}{dt} \Rightarrow x(t) = \int v(t)\,dt = -0{,}06\cos\left(10t - \dfrac{3\pi}{4}\right) = 6 \times 10^{-2}\cos\left(10t + \dfrac{\pi}{4}\right)$ (en m).
+
+Déduction de a et de $V_0$ :
+- $a = x(0) = 6 \times 10^{-2}\cos\dfrac{\pi}{4} = 3\sqrt{2} \times 10^{-2}\ \text{m} \approx 4{,}24\ \text{cm}$ ;
+- $V_0 = V(0) = 0{,}6\sin\left(-\dfrac{3\pi}{4}\right) = -0{,}3\sqrt{2}\ \text{m/s} \approx -0{,}42\ \text{m/s}$ : à $t = 0$, le solide se déplace dans le sens négatif de l'axe, vers le haut.
+
+**3.1.** Application du théorème de l'énergie cinétique entre O' et A (vitesses nulles en O' et en A) :
+$$E_{cA} - E_{cO'} = W_{\vec{P}} + W_{\vec{T}} \Leftrightarrow mgx_A - \frac{1}{2}kx_A^2 = 0 \Leftrightarrow 2mgx_A = kx_A^2 \Rightarrow x_A = \frac{2mg}{k} = 0{,}2\ \text{m}$$
+
+**3.2.1.** L'expression de $E_c$ en un point M quelconque : $E_{cM} - E_{cO'} = mgx - \dfrac{1}{2}kx^2$, avec $E_{cO'} = 0$, soit $E_{cM} = mgx - \dfrac{1}{2}kx^2$.
+
+L'énergie cinétique est maximale si sa dérivée est nulle : $\dfrac{dE_c}{dx} = 0 \Leftrightarrow mg - kx = 0 \Leftrightarrow x_B = \dfrac{mg}{k} = 0{,}1\ \text{m}$.
+
+**3.2.2.** $E_{c\,max} = \dfrac{1}{2}mV_{max}^2 \Leftrightarrow V_{max} = \sqrt{\dfrac{2E_{c\,max}}{m}} = \sqrt{\dfrac{2\left(mgx_B - \frac{1}{2}kx_B^2\right)}{m}} = 1\ \text{m/s}$
+""", OSC, "fichier")
+
+_add("bac-c-2019-sn-pc-ex5", r"""
+EXERCICE 5 (4,5pts)
+
+On dispose d'une bobine B dont on veut connaitre les caractéristiques (inductance L et résistance r).
+
+**1.** Dans une première expérience, la bobine est placée dans un circuit et on applique à ses bornes, une tension continue U=15V. L'intensité du courant vaut alors I=2A.
+
+Calculer la résistance r de la bobine.
+
+**2.** Dans une seconde expérience, la bobine B est placée en série avec un condensateur de capacité $C=6{,}1\mu F$, un conducteur ohmique de résistance $R=400\Omega$ et un générateur de tension alternative sinusoïdale, de fréquence réglable, qui maintient entre ses bornes une tension efficace $U_0=2V$.
+
+On veut visualiser avec un oscilloscope bicourbe, les variations en fonction du temps de l'intensité dans le circuit et de la tension aux bornes du générateur. Faire un schéma du montage, avec les connexions de l'oscilloscope.
+
+Quelle sont les grandeurs observées sur chaque voie de l'oscilloscope ?
+
+**3.** On fait varier la fréquence f de la tension délivrée par le générateur. Les deux sinusoïdes de l'oscillogramme sont en phase lorsque la fréquence f=148Hz.
+
+**3.1.** Quel est le phénomène observé ? Calculer l'inductance L de la bobine.
+
+**3.2.** Calculer la valeur de l'intensité efficace dans le circuit.
+
+**3.3.** La tension efficace mesurée aux bornes du condensateur est $U_C=15{,}4V$.
+
+Comparer cette valeur avec $U_0$ ; qu'appelle-t-on ce phénomène ? Calculer le facteur de qualité Q et en déduire la largeur de la bande passante.
+
+""", r"""
+**1.** Calcul de la résistance r (en courant continu, la bobine se comporte comme un résistor) : $U = rI \Rightarrow r = \dfrac{U}{I} = \dfrac{15}{2} = 7{,}5\ \Omega$.
+
+**2.** Montage : le générateur (GBF), le conducteur ohmique R, la bobine (L, r) et le condensateur C sont en série ; la masse de l'oscilloscope est placée entre le générateur et le conducteur ohmique ; la voie $Y_1$ est reliée à l'autre borne du conducteur ohmique, la voie $Y_2$ à l'autre borne du générateur.
+
+Les tensions observées :
+- sur la voie $Y_1$ : la tension aux bornes du conducteur ohmique $u_R = Ri$, image de l'intensité ;
+- sur la voie $Y_2$ : la tension aux bornes du générateur $u$.
+
+**3.1.** Le phénomène observé est la résonance d'intensité.
+
+Calcul de L : à la résonance, $L\omega_0 = \dfrac{1}{C\omega_0} \Rightarrow L = \dfrac{1}{C\omega_0^2} = \dfrac{1}{4\pi^2f_0^2C} = \dfrac{1}{4\pi^2 \times 148^2 \times 6{,}1 \times 10^{-6}} \approx 0{,}19\ \text{H}$.
+
+**3.2.** Calcul de $I_0$ : $I_0 = \dfrac{U_0}{\sum R} = \dfrac{U_0}{R + r} = \dfrac{2}{407{,}5} \approx 5\ \text{mA}$.
+
+**3.3.** Comparaison des tensions : $U_C > U_0$ ; c'est le phénomène de surtension.
+
+Calcul du facteur de qualité : $Q = \dfrac{U_C}{U_0} = \dfrac{15{,}4}{2} = 7{,}7$.
+
+La largeur de la bande passante : $\Delta f = \dfrac{f_0}{Q} = \dfrac{148}{7{,}7} \approx 19{,}2\ \text{Hz}$, soit $\Delta\omega = 2\pi\Delta f \approx 120{,}6\ \text{rad/s}$.
+""", RLC, "fichier", note="Le schéma du montage est décrit en mots. Le fichier donne L = 0,187 H ; le calcul donne 0,19 H. Les données de l'énoncé ne sont pas cohérentes entre elles : avec R + r = 407,5 Ω et C = 6,1 µF, la formule Q = 1/((R + r)Cω0) donnerait 0,43 ; on suit le corrigé officiel, Q = UC/U0 = 7,7.")
+
+
 CHECKS = {
     "bac-d-2019-sn-pc-ex1": [
         "close(Rational(1, 10)*50/100, 5*10**-2) and close(2*10**-2*100/50, 4*10**-2)",
@@ -518,5 +768,26 @@ CHECKS = {
         "abs(N(Rational(662, 100)*10**-34*3*10**8/(Rational(6, 10)*10**-6) - Rational(1875, 1000)*Rational(16, 10)*10**-19) - Rational(31, 100)*10**-19) < 10**-22",
         "abs(N(sqrt(2*Rational(31, 100)*10**-19/(Rational(91, 10)*10**-31))) - Rational(26, 10)*10**5) < 2000",
         "abs(N(Rational(31, 100)*10**-19/(Rational(16, 10)*10**-19)) - Rational(19375, 100000)) < 0.0001",
+    ],
+    "bac-c-2019-sn-pc-ex1": [
+        "close(Rational(1, 10)*50/100, 5*10**-2) and close(2*10**-2*100/50, 4*10**-2) and close(2*10**-2/10, 2*10**-3) and close(5*10**-2 - 2*2*10**-2, 10**-2)",
+    ],
+    "bac-c-2019-sn-pc-ex2": [
+        "close(2*10**-2*88, Rational(176, 100)) and close(2*10**-2*18, Rational(36, 100))",
+    ],
+    "bac-c-2019-sn-pc-ex3": [
+        "abs(N(sqrt(2*Rational(16, 10)*10**-19*Rational(12525, 10)/(6*Rational(167, 100)*10**-27))) - 2*10**5) < 100",
+        "abs(N(6*Rational(167, 100)*10**-27*2*10**5/(Rational(16, 10)*10**-19*Rational(1, 4))) - 5*10**-2) < 10**-4 and abs(N(asin(Rational(2, 10))*180/pi) - Rational(115, 10)) < 0.05",
+        "abs(N(sqrt(Rational(16, 10)*10**-19*Rational(25, 10)*10**4*Rational(2, 10)/(6*Rational(167, 100)*10**-27*Rational(1, 2)))) - 4*10**5) < 1000",
+        "abs(N(6*Rational(167, 100)*10**-27*(4*10**5)**2*sin(pi/12)**2/(2*Rational(16, 10)*10**-19*Rational(25, 10)*10**4)) - Rational(134, 100)*10**-2) < 10**-4 and abs(N(2*(Rational(134, 100) + Rational(8, 10))) - Rational(43, 10)) < 0.05",
+    ],
+    "bac-c-2019-sn-pc-ex4": [
+        "close(Rational(2, 10)*10/Rational(1, 10), 20) and close(sqrt(20/Rational(2, 10)), 10) and abs(N(6*cos(pi/4)) - Rational(424, 100)) < 0.005",
+        "abs(N(Rational(6, 10)*sin(-3*pi/4)) + Rational(42, 100)) < 0.005 and close(2*Rational(2, 10)*10/20, Rational(2, 10)) and close(Rational(2, 10)*10/20, Rational(1, 10))",
+        "close(sqrt(2*(Rational(2, 10)*10*Rational(1, 10) - Rational(1, 2)*20*Rational(1, 100))/Rational(2, 10)), 1)",
+    ],
+    "bac-c-2019-sn-pc-ex5": [
+        "close(Rational(15, 2), Rational(75, 10)) and abs(N(1/(4*pi**2*148**2*Rational(61, 10)*10**-6)) - Rational(19, 100)) < 0.002",
+        "abs(N(2/Rational(4075, 10)) - 5*10**-3) < 10**-4 and close(Rational(154, 10)/2, Rational(77, 10)) and abs(N(148/Rational(77, 10)) - Rational(192, 10)) < 0.05",
     ],
 }
