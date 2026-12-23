@@ -1,4 +1,26 @@
 {
+ "PC_C_2015_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2015_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2015_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.811,
+  "mots_retrouves_ocr": 0.98,
+  "mots_exacts_ocr": 0.944,
+  "mots_compares": 587,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : physiques (en-tête), 1,2g/cm³, R=100Ω, R=18Ω, 6,29g/L, 5.10^-3 présents",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "page 2 tachée (lettres effacées) : mots relus d'après les lettres visibles (Etablir, Quel, Justifier, Donner, induite, intervalles, Soient A, Déterminer, tension, sachant, résistance, Représenter, intervalle, questions, indépendantes, Aux, condensateur, figure2, la valeur)",
+   "exercice 1 : la question finale « Définir la vitesse… » est sans numéro sur le sujet, gardée ainsi",
+   "« H2CO2 » imprimé « H2C02 »",
+   "« Quelle est le nom » et « quelle est de la courbe I » sont des coquilles du sujet, gardées"
+  ],
+  "relecteur": null
+ },
  "PC_C_2016_sc": {
   "date": "2026-12-23",
   "pdf": "PC_C_2016_sc_corrige.pdf",
