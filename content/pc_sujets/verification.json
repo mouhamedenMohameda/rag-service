@@ -1,4 +1,31 @@
 {
+ "PC_C_2005_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2005_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2005_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.868,
+  "mots_retrouves_ocr": 0.958,
+  "mots_exacts_ocr": 0.934,
+  "mots_compares": 692,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR, relu sur l'image",
+   "nombres absents relus sur gros plan : O'A1=23.04cm, 68 (nombre de masse du zinc), 50mL",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 3 question 2 : le barème est coupé au bord droit de la page, lu « (0. » puis [?]",
+   "exercice 3 : la courbe de la fig 2 est lue comme une droite d'ordonnée à l'origine 1",
+   "graduations visibles 1 et 5 en ordonnée, 0,5 en abscisse, la pente doit être lue sur la grille",
+   "exercice 4 question 2.2 : « OO'≠O'A1 » imprimé tel quel",
+   "question 3.1 « en fonction de m, et m2 » imprimé avec une virgule à la place de l'indice 1",
+   "coquilles du sujet gardées : « ct », « ces formules », « donner les noms. et », « est donné », « l'Expression », « g=10m/s^-2 », « chambre d'ionisation 2 », « qui s'ionisent », « y'aurait », « de50mL »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
  "PC_C_2006_sc": {
   "date": "2026-12-23",
   "pdf": "PC_C_2006_sc_sujet.pdf",
