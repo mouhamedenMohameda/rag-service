@@ -846,7 +846,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "bord gauche du scan coupé aux pages 2 et 3 : débuts de lignes et numéros de questions marqués [?]",
-   "caryotype du document 2 et figures non transcrits"
+   "caryotype du document 2 et figures non transcrits",
+   "exercices 3 à 6 : numéros des questions coupés au bord gauche du scan, déduits de l'ordre des questions et du barème, et repris du recueil non officiel (SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf, 23/12/2026) ; exercices 7 et 8 laissés tels quels (lettres coupées en plus des numéros)"
   ],
   "relecteur": null
  },
