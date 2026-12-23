@@ -32,6 +32,218 @@ def _add(eid, chapitre, enonce, chapitres=None, note=""):
                     "enonce": enonce.strip(), "note": (note + " " + SRC).strip(), "replace_ocr": True}
 
 
+# ════════════════════ 2002 — session normale ════════════════════
+_add("bac-c-2002-sn-math-ex1", "Géométrie dans l'espace", r"""
+**Exercice 1 (4 points)**
+
+On considère le cube $ABCDEFGH$ de centre $O$ et d'arête $a$ $(a > 0)$ (une figure du cube accompagne le sujet ; ne pas refaire la figure).
+
+**1.** Montrer que les triangles $BED$ et $CHF$ sont équilatéraux.
+
+**2.** Soient $I$ et $J$ les centres de gravité respectifs des triangles $BED$ et $CHF$.
+
+**a)** Prouver que : $\overrightarrow{AI} = \dfrac{1}{3}\overrightarrow{AG}$ et $\overrightarrow{GJ} = \dfrac{1}{3}\overrightarrow{GA}$.
+
+**b)** En déduire que : $\overrightarrow{AI} = \overrightarrow{IJ} = \overrightarrow{JG}$ et que $O$ est le milieu de $[IJ]$.
+
+**3.** Soit $s_1$ la réflexion de plan $(BAG)$ et soit $s_2$ la réflexion de plan $(DAG)$ ; on pose $f = s_1 \circ s_2$.
+
+**a)** Montrer que $f$ est une rotation puis déterminer $f(G)$ et $f(A)$ ; que peut-on en déduire ?
+
+**b)** Montrer que la droite $(AG)$ est perpendiculaire aux deux plans $(BED)$ et $(CHF)$.
+
+**c)** Montrer que $f$ laisse globalement invariants les triangles $BED$ et $CHF$.
+
+**d)** En déduire l'angle de $f$ par rapport à un axe orienté dont on donnera le sens.
+""")
+
+_add("bac-c-2002-sn-math-ex2", SIM, r"""
+**Exercice 2 (5 points)**
+
+On considère un triangle $ABC$ direct, rectangle et isocèle en $A$ et soit $\Sigma$ et $\Gamma$ deux cercles passant par $A$ et de centres respectifs $B$ et $C$. Soit $G$ le deuxième point d'intersection de $\Sigma$ et $\Gamma$ et soit $D$ le point de $\Sigma$ diamétralement opposé à $A$.
+
+**1. a)** Faire une figure illustrant les données précédentes, à compléter au fur et à mesure (on prend pour la construction $AB = 4$ cm).
+
+**b)** Prouver l'existence d'une unique rotation $r$ qui transforme $A$ en $D$ et $C$ en $B$ ; donner ses éléments caractéristiques.
+
+**2.** Pour tout point $M$ de $\Gamma$, distinct de $G$, on pose $r(M) = M'$ ; la droite $(GM)$ coupe $\Sigma$ en $N'$ et la droite $(GM')$ coupe $\Gamma$ en $N$.
+
+**a)** Construire les deux points $R$ et $S$ tels que les deux quadrilatères $M'GMR$ et $N'GNS$ soient des carrés, puis déterminer les éléments caractéristiques de la similitude directe $s$ qui transforme $M$ en $R$ et $N$ en $S$.
+
+**b)** Prouver que la droite $(RS)$ passe par un point fixe lorsque $M$ décrit $\Gamma$ privé de $G$.
+
+**3.** Soit $s'$ la similitude directe qui transforme $D$ en $B$ et $B$ en $C$ ; et soit $I$ son centre.
+
+**a)** Déterminer l'angle et le rapport de $s'$.
+
+**b)** Démontrer que $(\overrightarrow{ID}, \overrightarrow{IB}) = (\overrightarrow{GD}, \overrightarrow{GB})\ [\pi]$ $\quad (1)$ et $(\overrightarrow{ID}, \overrightarrow{IC}) = (\overrightarrow{AD}, \overrightarrow{AC})\ [\pi]$ $\quad (2)$.
+
+**c)** Déduire de $(1)$ et de $(2)$ la position du point $I$, centre de $s'$, puis déterminer la nature du quadrilatère $ACID$.
+
+**4.** On pose $f = s \circ s'$ ; montrer que $f$ est une homothétie et déterminer son rapport et son centre.
+""")
+
+_add("bac-c-2002-sn-math-ex3", FN, r"""
+**Problème (11 points)**
+
+*N.B. : la partie C de ce problème peut être traitée avant la partie B.*
+
+**Partie A**
+
+On considère la fonction numérique $f$ définie par : $f(x) = \dfrac{1}{\ln x}$ pour $x \in ]0 ; 1[ \cup ]1 ; +\infty[$ et $f(0) = 0$. Soit $C_0$ sa courbe représentative dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$ (unité $1$ cm).
+
+**1.** Étudier la continuité et la dérivabilité de $f$ au point d'abscisse $x_0 = 0$.
+
+**2.** Dresser le tableau de variation de $f$.
+
+**3.** Démontrer que $C_0$ admet un point d'inflexion dont on donnera les coordonnées.
+
+**4.** Construire $C_0$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**Partie B**
+
+Soit $f_n$ la fonction définie sur $\mathbb{R}_+^* \setminus \{e^n\}$ par : $f_n(x) = \dfrac{e^n}{-n + \ln x}$ où $n$ est un entier naturel, et soit $C_n$ sa courbe représentative dans le repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**1.** Démontrer que $C_n$ est l'image de $C_0$ par une homothétie $h_n$ de centre $O$ dont on donnera le rapport.
+
+**2.** Dresser le tableau de variation de $f_n$ (on pourra le déduire de celui de $f$).
+
+**3.** Démontrer que la courbe $C_{n+1}$ de $f_{n+1}$ est l'image de $C_n$ par $h_1$.
+
+**4. a)** Démontrer que les deux courbes $C_n$ et $C_{n+1}$ se coupent en un point $M_n$ d'abscisse $x_n = e^{n - \frac{1}{e - 1}}$.
+
+**b)** Démontrer que les points $M_n$ appartiennent à une droite fixe passant par $O$.
+
+**c)** Construire, dans un même repère, une allure de $C_n$ et $C_{n+1}$ ; en déduire la position relative de ces deux courbes (à résumer dans un tableau).
+
+**5.** Soit $g$ la fonction définie sur $\mathbb{R}_+^* \setminus \{e\}$ par : $g(x) = \dfrac{e}{-1 + \ln x}$. Comment déduire de $C_0$ une construction de la courbe $\Gamma$ représentative de $g$ (sans étudier $g$) ? Construire $C_0$ et $\Gamma$ dans un nouveau repère.
+
+**Partie C**
+
+Soit $F$ la fonction numérique définie par : $F(x) = \displaystyle\int_x^{e^{x-1}} f(t)\,dt$ pour $x > 1$ et $F(1) = 0$, où $f$ est la fonction définie à la partie A (le calcul de l'intégrale $F(x)$ n'est pas demandé).
+
+**1.** Montrer que pour tout $x > 1$ on a : $e^{x-1} \geq x$ puis justifier l'existence de $F(x)$ pour tout $x \geq 1$.
+
+**2. a)** Montrer que pour tout $x > 1$ on a : $\dfrac{e^{x-1} - x}{x - 1} \leq F(x) \leq \dfrac{e^{x-1} - x}{\ln x}$ $\quad (*)$.
+
+**b)** En déduire que $F$ est continue au point d'abscisse $x_1 = 1$.
+
+**3.** Soit $G$ la restriction de $F$ sur $[2 ; +\infty[$.
+
+**a)** Calculer $G'(x)$ et $G''(x)$ puis montrer que $\forall x \geq 2$ : $G'(x) > 0$.
+
+**b)** Calculer $\displaystyle\lim_{x \to +\infty} G(x)$ et $\displaystyle\lim_{x \to +\infty} \dfrac{G(x)}{x}$ (on pourra utiliser l'inégalité $(*)$).
+
+**c)** Dresser le tableau de variation de $G$ puis construire une allure de sa courbe représentative dans un nouveau repère orthonormé.
+""", chapitres=[IN], note="En B.4.a), l'exposant de $x_n$ est imprimé en très petit : lu $n - \\frac{1}{e-1}$, valeur que donne le calcul $f_n(x) = f_{n+1}(x)$.")
+
+
+# ════════════════════ 2002 — session complémentaire ════════════════════
+_add("bac-c-2002-sc-math-ex1", CON, r"""
+**Exercice 1 (4 points)**
+
+Soit $\theta$ un nombre réel tel que $\theta \in [0, 2\pi]$.
+
+**1.** Résoudre, dans l'ensemble des nombres complexes, l'équation : $z^2 - (8\cos\theta)z + 16 - 7\sin^2\theta = 0$ et soient $z_1$ et $z_2$ ses deux solutions.
+
+**2.** On considère le plan complexe muni d'un repère orthonormé $(O ; \vec{u}, \vec{v})$, unité $1$ cm. On note $M_1$ et $M_2$ les points d'affixes respectives $z_1$ et $z_2$ et soit $\Gamma$ l'ensemble des points $M_1$ et $M_2$ lorsque $\theta$ décrit $[0, 2\pi]$.
+
+**a)** Déterminer une équation cartésienne de $\Gamma$.
+
+**b)** Quelle est la nature de $\Gamma$ ? Donner ses éléments caractéristiques puis construire cet ensemble dans le repère $(O ; \vec{u}, \vec{v})$.
+
+**3.** Soit le point $A(0 ; 1)$ et soit $M$ un point de $\Gamma$. On considère le point $G$ barycentre du système de points pondérés $\{(A, -3), (M, 1)\}$.
+
+**a)** Démontrer que lorsque $M$ décrit $\Gamma$ alors le point $G$ décrit une ellipse $\Gamma'$ dont on précisera le centre et les sommets.
+
+**b)** En déduire une équation cartésienne de $\Gamma'$ dans le repère $(O ; \vec{u}, \vec{v})$ puis la construire.
+
+**c)** Pour $\theta = \dfrac{\pi}{3}$, construire les points $M_1$, $M_2$, $G_1$ et $G_2$ sur la figure précédente.
+""", chapitres=[CPLX])
+
+_add("bac-c-2002-sc-math-ex2", SIM, r"""
+**Exercice 2 (5 points)**
+
+Dans le plan orienté, on considère un triangle $ABC$ équilatéral de sens direct. Soit $I$ le milieu du segment $[BC]$ et $O$ le milieu du segment $[AC]$ et soit $B'$ le symétrique de $B$ par rapport à $O$.
+
+**1.** Soit $t$ la translation de vecteur $\overrightarrow{OB}$ et soit $r$ la rotation de centre $A$ et d'angle $\dfrac{\pi}{3}$ ; on pose $f = t \circ r$.
+
+**a)** Faire une figure illustrant les données précédentes puis placer les points $f(A) = A'$ et $f(B) = C'$.
+
+**b)** Déterminer la nature du triangle $ICO$ puis préciser $f(C)$.
+
+**c)** Caractériser l'application $f$ ; en déduire la nature du triangle $IAA'$.
+
+**2.** Soit $s$ la similitude directe telle que $s(O) = A$ et $s(C) = I$. Montrer que $s(I) = A'$ puis déterminer l'angle et le rapport de $s$.
+
+**3.** Soit $\Omega$ le centre de $s$.
+
+**a)** Démontrer que les points $\Omega$, $I$, $C$ et $A$ sont cocycliques et qu'il en est de même des points $\Omega$, $A$, $O$ et $B'$.
+
+**b)** En déduire la position du point $\Omega$ et sa construction.
+
+**4. a)** Montrer que le quadrilatère $\Omega OIC$ est un losange.
+
+**b)** Donner un programme de construction des images du losange $\Omega OIC$ par $s^2 = s \circ s$ et par $s^3 = s \circ s \circ s$ puis les construire.
+
+**c)** Quelle est la particularité de l'application $s^6$ ?
+""")
+
+_add("bac-c-2002-sc-math-ex3", FN, r"""
+**Problème (11 points)**
+
+**I. Étude d'une fonction auxiliaire**
+
+On considère la fonction numérique $f$ définie pour tout réel $x$ par : $f(x) = \dfrac{x}{1 + x + x^2}$. Soit $C$ la courbe représentative de $f$ dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$ (unité $1$ cm).
+
+**1.** Dresser le tableau de variation de $f$ et construire sa courbe $C$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**2.** Discuter graphiquement, suivant les valeurs du paramètre $m$, le nombre et le signe des solutions, dans $\mathbb{R}$, de l'équation : $mx^2 + (m - 1)x + m = 0$.
+
+**II. Étude des tangentes à une courbe**
+
+Soit $g$ la fonction numérique définie par : $g(0) = 0$ et $g(x) = (x + 1)e^{-\frac{1}{x}}$ pour $x > 0$. Et soit $\Gamma$ sa courbe représentative dans un nouveau repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$, unité $3$ cm.
+
+**1. a)** Démontrer que $\Gamma$ admet une tangente en chacun de ses points d'abscisse $x > 0$ ; préciser sa tangente à l'origine.
+
+**b)** Dresser le tableau de variation de $g$.
+
+**2.** Soit $T_a$ la tangente à $\Gamma$ au point d'abscisse $a$.
+
+**a)** Démontrer que les tangentes $T_a$ et $T_{\frac{1}{a}}$ $(a > 0$ et $a \neq 1)$ coupent $(Ox)$ au point d'abscisse $f(a) = \dfrac{a}{1 + a + a^2}$.
+
+**b)** Démontrer que toutes les tangentes à $\Gamma$ coupent le segment $[OB]$ où $B$ est le point de coordonnées $\left(\dfrac{1}{3} ; 0\right)$ (on pourra utiliser I-1).
+
+**c)** Démontrer que de chaque point $A(m ; 0)$ du segment $[OB]$ privé de $O$ passent deux tangentes distinctes à $\Gamma$ (on pourra utiliser I-2).
+
+**d)** Démontrer que $\Gamma$ admet un point d'inflexion puis donner une équation de la tangente $T$ à $\Gamma$ en ce point et préciser le point d'intersection de cette tangente $T$ avec l'axe des abscisses.
+
+**3.** Soit $h$ la fonction numérique définie par : $h(t) = 1 - (1 + t)e^{-t}$, $t \geq 0$.
+
+**a)** Démontrer que pour tout réel $t \geq 0$ on a : $0 \leq h'(t) \leq t$ ; en déduire que $0 \leq h(t) \leq \dfrac{t^2}{2}$.
+
+**b)** Démontrer que : $\forall x > 0$, $0 \leq x - g(x) \leq \dfrac{1}{2x}$ ; donner une interprétation graphique de ce résultat.
+
+**4.** Construire, dans le repère $(O ; \vec{\imath}, \vec{\jmath})$, les tangentes $T_0$, $T_1$, $T_2$, $T_{\frac{1}{2}}$ et la courbe $\Gamma$.
+
+**III. Étude d'une suite**
+
+Soit $f_n$ la fonction numérique définie sur $\mathbb{R}$ par : $f_n(x) = \dfrac{x^n}{1 + x + x^2}$ où $n$ est un entier naturel strictement positif, et soit $(U_n)_{n \in \mathbb{N}^*}$ la suite numérique définie par : $U_n = \displaystyle\int_0^1 f_n(x)\,dx$.
+
+**1.** Démontrer que $(U_n)_{n \in \mathbb{N}^*}$ est décroissante et que $\forall n \in \mathbb{N}^*$ : $0 \leq U_n \leq \dfrac{1}{n + 1}$ ; en déduire $\displaystyle\lim_{n \to +\infty} U_n$.
+
+**2.** On pose : $\varphi(x) = \dfrac{1 + 2x}{(1 + x + x^2)^2}$, $x \in [0 ; 1]$.
+
+**a)** En utilisant une intégration par parties, démontrer que : $\forall n \in \mathbb{N}^*$, $U_n = \dfrac{1}{3(n + 1)} + \dfrac{1}{n + 1}\displaystyle\int_0^1 x^{n+1}\varphi(x)\,dx$.
+
+**b)** Démontrer que : $\forall x \in [0 ; 1]$, $\dfrac{1}{3} \leq \varphi(x) \leq 1$.
+
+**3.** Démontrer que : $\forall n \geq 1$, $\dfrac{n + 3}{3(n + 1)(n + 2)} \leq U_n \leq \dfrac{n + 5}{3(n + 1)(n + 2)}$ ; en déduire $\displaystyle\lim_{n \to +\infty} nU_n$.
+""", chapitres=[IN, "Suites numériques"],
+     note=("Page 2 du sujet rognée sur le bord gauche dans le recueil : le numéro « 2. » de la question I-2 et le début de "
+           "« de l'équation » manquent ; le sujet lui-même y renvoie (« On pourra utiliser I-2 »)."))
+
+
 # ════════════════════ 2003 — session normale ════════════════════
 _add("bac-c-2003-sn-math-ex1", FN, r"""
 **Exercice 1 (4 points)**
