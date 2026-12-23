@@ -4500,3 +4500,251 @@ En passant à la limite, l'inégalité $(1)$ se conserve, d'où : $\ln\dfrac{27}
     "(lambda n: (lambda S, A: S - log(1 + 2*n)/n <= A and A <= S - log(3)/n)(sum(log(1 + 2*Rational(n, p))/n for p in range(1, n + 1)), 3*log(3) - (Rational(1, n) + 2)*log(Rational(1, n) + 2) + log(Rational(1, n))/n))(7)",
     "lim(log(1 + 2*x)/x, oo, 0)",
 ])
+
+_add("bac-c-2001-sc-math-ex1", CPLX, r"""
+**1. a)** Le calcul donne : $P(i) = 0$ ; $P(2i) = 0$.
+
+**b)** Soit $P(z) = (z^2 - 3iz - 2)(z^2 + az + b)$ où $a$ et $b$ sont des nombres complexes à déterminer.
+
+$P(z) = (z^2 - 3iz - 2)(z^2 + az + b) = z^4 + (a - 3i)z^3 - (3ia - b + 2)z^2 + (-3ib - 2a)z - 2b \iff$
+
+$\begin{cases} a - 3i = -2 - 6i \\ -3ia + b - 2 = -12 + 9i \\ -3ib - 2a = 13 + 9i \\ -2b = 2 - 6i \end{cases} \iff \begin{cases} a = -2 - 3i \\ b = -1 + 3i \end{cases} \Rightarrow P(z) = (z^2 - 3iz - 2)\big(z^2 - (2 + 3i)z - 1 + 3i\big)$.
+
+**c)** Résolvons l'équation : $P(z) = 0 \iff (z^2 - 3iz - 2)\big(z^2 - (2 + 3i)z - 1 + 3i\big) = 0$.
+
+D'après 1.a), $i$ et $2i$ sont les racines du premier facteur (leur somme vaut $3i$ et leur produit $-2$).
+
+Pour le second : $\Delta = (2 + 3i)^2 - 4(-1 + 3i) = 4 - 9 + 12i + 4 - 12i = -1 = i^2$. D'où $z' = \dfrac{2 + 3i - i}{2} = 1 + i$ et $z'' = \dfrac{2 + 3i + i}{2} = 1 + 2i$.
+
+Comme $|i| = 1 < |1 + i| = \sqrt{2} < |2i| = 2 < |1 + 2i| = \sqrt{5}$, les solutions de l'équation donnée sont : $z_1 = i$ ; $z_2 = 1 + i$ ; $z_3 = 2i$ ; $z_4 = 1 + 2i$.
+
+**2. a)** $\displaystyle\sum_{k=1}^{4} p_k = \sum_{k=1}^{4} t|z_k|^2 = 1 \iff t(1 + 2 + 4 + 5) = 1 \iff t = \dfrac{1}{12}$ ; $p_1 = \dfrac{1}{12}|i|^2 = \dfrac{1}{12}$.
+
+**b)** $p_2 = \dfrac{1}{12} \times 2 = \dfrac{1}{6}$ ; $p_3 = \dfrac{1}{12} \times 4 = \dfrac{1}{3}$ ; $p_4 = \dfrac{1}{12} \times 5 = \dfrac{5}{12}$.
+
+**c)** La somme des parties imaginaires des quatre nombres vaut $1 + 1 + 2 + 2 = 6$ ; si la face cachée porte $z_k$, alors $X = 6 - \operatorname{Im}(z_k)$ : $X = 5$ si la face cachée porte $z_1$ ou $z_2$, et $X = 4$ si elle porte $z_3$ ou $z_4$. Donc $X(\Omega) = \{4 ; 5\}$ :
+
+| $x_i$ | $4$ | $5$ |
+|---|---|---|
+| $P(X = x_i)$ | $\dfrac{9}{12}$ | $\dfrac{3}{12}$ |
+
+($P(X = 4) = p_3 + p_4 = \dfrac{9}{12} = \dfrac{3}{4}$ et $P(X = 5) = p_1 + p_2 = \dfrac{3}{12} = \dfrac{1}{4}$.)
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 189). "
+           "Compléments : l'ordre des modules en 1.c) et la justification des deux valeurs de $X$ en 2.c) (le corrigé donne seulement le tableau)."),
+   checks=[
+    "(lambda P: P(I) == 0 and P(2*I) == 0 and P(1 + I) == 0 and P(1 + 2*I) == 0)(lambda z: expand(z**4 - (2 + 6*I)*z**3 + (-12 + 9*I)*z**2 + (13 + 9*I)*z + 2 - 6*I))",
+    "expand((x**2 - 3*I*x - 2)*(x**2 + (-2 - 3*I)*x - 1 + 3*I) - (x**4 - (2 + 6*I)*x**3 + (-12 + 9*I)*x**2 + (13 + 9*I)*x + 2 - 6*I)) == 0",
+    "expand((2 + 3*I)**2 - 4*(-1 + 3*I)) == -1",
+    "(lambda t: t == Rational(1, 12) and t*2 == Rational(1, 6) and t*4 == Rational(1, 3) and t*5 == Rational(5, 12))(Rational(1, 1 + 2 + 4 + 5))",
+    "Rational(4, 12) + Rational(5, 12) == Rational(3, 4) and Rational(1, 12) + Rational(2, 12) == Rational(1, 4) and 6 - 1 == 5 and 6 - 2 == 4",
+])
+
+_add("bac-c-2001-sc-math-ex2", "Équations différentielles", r"""
+**1.** $(E)$ : $y'' - 4y' + 5y = 0$. L'équation caractéristique associée à $(E)$ est : $r^2 - 4r + 5 = 0$ ; elle admet deux solutions complexes conjuguées $2 + i$ et $2 - i$.
+
+Donc les solutions de $(E)$ sont les fonctions : $x \mapsto e^{2x}(A\cos x + B\sin x)$, $A$ et $B \in \mathbb{R}$.
+
+**2. a)** On a : $g(x) = (ax + b)e^x$ ; $g'(x) = (a + b + ax)e^x$ ; $g''(x) = (2a + b + ax)e^x$.
+
+Comme $g$ est solution de $(E')$, on a : $g''(x) - 4g'(x) + 5g(x) = (-x + 1)e^x \iff$
+
+$(2a + b + ax)e^x - 4(a + b + ax)e^x + 5(ax + b)e^x = (-x + 1)e^x \iff (-2a + 2b + 2ax)e^x = (-x + 1)e^x \iff$
+
+$\begin{cases} 2a = -1 \\ -2a + 2b = 1 \end{cases} \iff a = -\dfrac{1}{2}$ et $b = 0$.
+
+Donc $g(x) = -\dfrac{1}{2}xe^x$.
+
+**b)** $[g(x) + h(x)]'' - 4[g(x) + h(x)]' + 5[g(x) + h(x)] = \big[g''(x) - 4g'(x) + 5g(x)\big] + \big[h''(x) - 4h'(x) + 5h(x)\big] = (-x + 1)e^x + 0 = (-x + 1)e^x$.
+
+D'où $f = g + h$ est une solution de l'équation $(E')$.
+
+**3.** On a : $f(x) = g(x) + h(x)$ avec $h(x) = e^{2x}(A\cos x + B\sin x)$, et $f'(x) = g'(x) + h'(x)$ :
+
+$f'(x) = -\dfrac{1}{2}e^x - \dfrac{1}{2}xe^x + e^{2x}\big[(2A + B)\cos x + (2B - A)\sin x\big]$.
+
+La courbe passe par $A(0 ; 1)$ et la tangente en ce point est parallèle à la droite d'équation $y = -x$ (coefficient directeur $-1$) ; d'après les données et 2.a) on a :
+
+$f(0) = g(0) + h(0) = 0 + A = 1 \Rightarrow A = 1$ ;
+
+$f'(0) = g'(0) + h'(0) = -\dfrac{1}{2} + 2A + B = -1 \Rightarrow B = -\dfrac{1}{2} - 2A = -\dfrac{5}{2}$.
+
+Donc la fonction cherchée est : $f : x \mapsto -\dfrac{1}{2}xe^x + e^{2x}\left(\cos x - \dfrac{5}{2}\sin x\right)$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 189). "
+           "Erreurs du corrigé corrigées en 3) : il écrit $f(0) = A = 0$ alors que la courbe passe par $A(0 ; 1)$, donc $A = 1$ ; "
+           "et son expression de $f'$ porte un facteur $2$ en trop devant $e^{2x}[\\dots]$, d'où $f'(0) = -\\frac12 + 2(2A + B)$ et $B = -\\frac14$ : "
+           "avec $h'(0) = 2A + B$ on obtient $B = -\\frac52$ et $f(x) = -\\frac12 xe^x + e^{2x}(\\cos x - \\frac52\\sin x)$ (le corrigé donnait $-\\frac12 xe^x - \\frac14 e^{2x}\\sin x$, qui ne passe pas par $A$)."),
+   checks=[
+    "expand((2 + I)**2 - 4*(2 + I) + 5) == 0 and expand((2 - I)**2 - 4*(2 - I) + 5) == 0",
+    "same(diff(exp(2*x)*(3*cos(x) - 7*sin(x)), x, 2) - 4*diff(exp(2*x)*(3*cos(x) - 7*sin(x)), x) + 5*exp(2*x)*(3*cos(x) - 7*sin(x)), 0)",
+    "(lambda g: same(diff(g, x, 2) - 4*diff(g, x) + 5*g, (-x + 1)*exp(x)))(-x*exp(x)/2)",
+    "same(diff(exp(2*x)*(3*cos(x) - 7*sin(x)), x), exp(2*x)*((2*3 - 7)*cos(x) + (2*(-7) - 3)*sin(x)))",
+    "(lambda f: same(diff(f, x, 2) - 4*diff(f, x) + 5*f, (-x + 1)*exp(x)) and f.subs(x, 0) == 1 and diff(f, x).subs(x, 0) == -1)(-x*exp(x)/2 + exp(2*x)*(cos(x) - Rational(5, 2)*sin(x)))",
+])
+
+_add("bac-c-2001-sc-math-ex3", IN, r"""
+**1.** $f_1(x) = xe^{1-x}$ ; $D_{f_1} = \mathbb{R}$.
+
+- Limites aux bornes : $\lim\limits_{x \to -\infty} f_1(x) = -\infty$ ; $\lim\limits_{x \to +\infty} f_1(x) = \lim\limits_{x \to +\infty} e \cdot \dfrac{x}{e^x} = 0$.
+- Dérivée : $f_1'(x) = e^{1-x}(1 - x)$.
+- Tableau de variations :
+
+| $x$ | $-\infty$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f_1'(x)$ | | $+$ | $0$ | $-$ | |
+| $f_1(x)$ | $-\infty$ | $\nearrow$ | $1$ | $\searrow$ | $0$ |
+
+**2. a)** Pour tout $n$ non nul, $U_n = \displaystyle\int_0^1 f_n(x)\,dx$. On pose $\begin{cases} u(x) = x^n \Rightarrow u'(x) = nx^{n-1} \\ v'(x) = e^{1-x} \Rightarrow v(x) = -e^{1-x} \end{cases} \Rightarrow$
+
+$U_n = -\big[x^ne^{1-x}\big]_0^1 + n\displaystyle\int_0^1 x^{n-1}e^{1-x}\,dx$, soit pour $n \geq 2$ : $U_n = -1 + nU_{n-1}$.
+
+Pour $n = 1$ on a : $U_1 = \displaystyle\int_0^1 xe^{1-x}\,dx = \big[-xe^{1-x}\big]_0^1 + \int_0^1 e^{1-x}\,dx = \big[-(1 + x)e^{1-x}\big]_0^1 = -2 + e$.
+
+**b)** On a pour tout $n$ de $\mathbb{N}^*$ et tout $x$ de $[0 ; 1]$ : $0 \leq 1 - x \leq 1$, donc $1 \leq e^{1-x} \leq e$, d'où $x^n \leq x^ne^{1-x} \leq ex^n$ ; d'où :
+
+$\displaystyle\int_0^1 x^n\,dx \leq \int_0^1 x^ne^{1-x}\,dx \leq \int_0^1 ex^n\,dx \Rightarrow \dfrac{1}{n + 1} \leq U_n \leq \dfrac{e}{n + 1}$.
+
+**c)** D'après la relation trouvée en 2.a) (écrite au rang $n + 1$) : $U_{n+1} = (n + 1)U_n - 1$.
+
+**3. a)** $\forall n \in \mathbb{N}^*$, $V_{n+1} = (n + 1)!\,e - U_{n+1} = (n + 1)!\,e - (n + 1)U_n + 1$ ; d'où
+
+$V_{n+1} = (n + 1)\big[n!\,e - U_n\big] + 1 = (n + 1)V_n + 1$.
+
+**b)** On constate que :
+
+- $V_1 = e - U_1 = e - (-2 + e) = 2$, qui est de $\mathbb{N}$ ;
+- on suppose que $V_n \in \mathbb{N}$ ;
+- on démontre que $V_{n+1} \in \mathbb{N}$ : or $V_{n+1} = (n + 1)V_n + 1$ ; d'après l'hypothèse de récurrence $V_n \in \mathbb{N}$, et par conséquent $V_{n+1}$ est la somme de deux entiers naturels,
+
+ce qui prouve que $V_n \in \mathbb{N}$ pour tout $n \in \mathbb{N}^*$.
+
+**c)** Nous savons que pour $n \geq 2$ : $0 < \dfrac{1}{n + 1} \leq U_n \leq \dfrac{e}{n + 1} \leq \dfrac{e}{3} < 1$ ; donc $U_n \notin \mathbb{N}$. Or $V_n \in \mathbb{N}$ ; on en déduit que : $n!\,e = U_n + V_n \notin \mathbb{N}$.
+
+**4. a)** $n \geq q \Rightarrow n!$ est un multiple de $q$ : soit $n! = dq$ avec $d \in \mathbb{N}^*$ ; d'où $\dfrac{n!\,p}{q} = \dfrac{dqp}{q} = dp \in \mathbb{N}$.
+
+**b)** Supposons que $e$ est un rationnel : $e = \dfrac{p}{q}$ avec $p \in \mathbb{N}^*$ et $q \in \mathbb{N}^*$.
+
+Soit $n \geq q$ et $n \geq 2$ ; alors d'après 4.a) $\dfrac{n!\,p}{q} \in \mathbb{N}$, c'est-à-dire $n!\,e \in \mathbb{N}$.
+
+Ce qui est en contradiction avec le résultat de 3.c). Donc $e$ n'est pas rationnel.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 189-190). "
+           "Corrections : en 3.c) le corrigé écrit « $\\frac13 \\leq U_n \\leq \\frac e3$ » pour $n \\geq 2$ : seule la majoration $U_n \\leq \\frac e3 < 1$ est vraie (avec $U_n > 0$) ; "
+           "en 4.b) il faut prendre $n \\geq q$ et $n \\geq 2$ pour appliquer 3.c) ; coquilles d'exposant ($e^{x-1}$ pour $e^{1-x}$) et notation $f_0$ pour $f_1$ corrigées. "
+           "Complément : la limite en $+\\infty$ justifiée."),
+   checks=[
+    "same(diff(x*exp(1 - x), x), (1 - x)*exp(1 - x)) and lim(x*exp(1 - x), oo, 0) and lim(x*exp(1 - x), -oo, -oo)",
+    "integ(x*exp(1 - x), 0, 1, E - 2)",
+    "(lambda U: all(U(n + 1) == expand((n + 1)*U(n) - 1) for n in range(1, 6)) and all(Rational(1, n + 1) <= U(n) <= E/(n + 1) for n in range(1, 8)))(lambda n: expand(integrate(x**n*exp(1 - x), (x, 0, 1))))",
+    "(lambda U: all(simplify(factorial(n)*E - U(n)).is_Integer for n in range(1, 8)) and simplify(E - U(1)) == 2)(lambda n: expand(integrate(x**n*exp(1 - x), (x, 0, 1))))",
+    "N(E/3) < 1 and factorial(7)*Rational(5, 3) == 8400",
+])
+
+_add("bac-c-2001-sc-math-ex4", SIM, r"""
+**Partie A**
+
+**1. a)** Figure illustrant les données et répondant à certaines questions : le triangle $ABB'$, les carrés $ABCD$ et $AB'C'D'$ de centres $O$ et $O'$, les points $P$, $Q$, $I$, $H$, $K$ et le cercle passant par $O$, $P$, $O'$, $Q$ (figure du corrigé non reproduite).
+
+**b)** On considère la rotation $r\left(A ; \dfrac{\pi}{2}\right)$ : $r(D) = B$ et $r(B') = D'$. Donc $r(\overrightarrow{DB'}) = \overrightarrow{BD'}$, d'où $DB' = BD'$ et $(\overrightarrow{DB'} ; \overrightarrow{BD'}) = \dfrac{\pi}{2}\ [2\pi]$ ; d'où $B'D = BD'$ et $(B'D) \perp (BD')$.
+
+En appliquant plusieurs fois le théorème de la droite des milieux dans les triangles $DBB'$, $DB'D'$, $BB'D'$ et $DBD'$ : $\overrightarrow{OP} = \overrightarrow{QO'} = \dfrac{1}{2}\overrightarrow{DB'}$ et $\overrightarrow{PO'} = \overrightarrow{OQ} = \dfrac{1}{2}\overrightarrow{BD'}$ ; et en tenant compte de la relation $DB' = BD'$ et $(\overrightarrow{DB'} ; \overrightarrow{BD'}) = \dfrac{\pi}{2}$, on en déduit que $OPO'Q$ est un carré.
+
+**2. a)** Les deux triangles $BAD$ et $BID$ sont rectangles (en $A$ et en $I$), d'hypoténuse commune $[BD]$ ; on en déduit que le cercle de diamètre $[BD]$ passe par $A$ et $I$, donc $OA = OI$. De même $O'A = O'I$ (triangles $B'AD'$ et $B'ID'$).
+
+On en déduit donc que $O$ et $O'$ appartiennent à la médiatrice de $[AI]$, d'où $A$ et $I$ sont symétriques par rapport à $(OO')$.
+
+**b)** Soit $S_{(OO')}$ la symétrie axiale d'axe $(OO')$ ; d'après 1.b) et 2.a) : $S_{(OO')}(A) = I$ et $S_{(OO')}(Q) = P$ ($(OO')$ est une diagonale du carré $OPO'Q$). $S_{(OO')}$ étant une isométrie, on en déduit que : $AQ = IP$ et $AP = IQ$.
+
+D'autre part, on sait que les triangles $BIB'$ et $DID'$ sont rectangles en $I$ ; on en déduit (médiane relative à l'hypoténuse) que : $IP = \dfrac{BB'}{2}$ et $IQ = \dfrac{DD'}{2}$ ; d'où $AQ = IP = \dfrac{BB'}{2}$ et $AP = IQ = \dfrac{DD'}{2}$.
+
+**3. a)** $\overrightarrow{AQ} \cdot \overrightarrow{BB'} = \dfrac{1}{2}(\overrightarrow{AD} + \overrightarrow{AD'}) \cdot (\overrightarrow{BA} - \overrightarrow{B'A}) = \dfrac{1}{2}\big(\underbrace{\overrightarrow{AD} \cdot \overrightarrow{BA}}_{0} - \overrightarrow{AD} \cdot \overrightarrow{B'A} + \overrightarrow{AD'} \cdot \overrightarrow{BA} - \underbrace{\overrightarrow{AD'} \cdot \overrightarrow{B'A}}_{0}\big) = \dfrac{1}{2}\big(\overrightarrow{AD'} \cdot \overrightarrow{BA} - \overrightarrow{AD} \cdot \overrightarrow{B'A}\big)$.
+
+Et comme la rotation $r\left(A ; \dfrac{\pi}{2}\right)$ transforme $A$ en $A$, $D$ en $B$ et $B'$ en $D'$ et qu'elle conserve le produit scalaire : $\overrightarrow{AD'} \cdot \overrightarrow{AB} = \overrightarrow{AD} \cdot \overrightarrow{AB'}$ ; donc $\dfrac{1}{2}\big(\overrightarrow{AD'} \cdot \overrightarrow{BA} - \overrightarrow{AD} \cdot \overrightarrow{B'A}\big) = 0$ ; d'où $\overrightarrow{AQ} \cdot \overrightarrow{BB'} = 0$.
+
+De la même façon on démontre que $\overrightarrow{AP} \cdot \overrightarrow{DD'} = 0$. On en déduit que les droites $(AQ)$ et $(AP)$ sont respectivement des hauteurs dans les triangles $ABB'$ et $ADD'$.
+
+**b)** $O$, $O'$, $P$ et $Q$ sont évidemment des points du cercle circonscrit au carré $OPO'Q$, qui est le cercle de diamètre $[PQ]$.
+
+Les triangles $PHQ$ et $PKQ$ sont rectangles respectivement en $H$ ($H \in (BB')$, $P \in (BB')$, $Q \in (AQ)$ et $(AQ) \perp (BB')$) et en $K$ ; ils ont pour cercle circonscrit le cercle de diamètre $[PQ]$, c'est-à-dire le cercle circonscrit au carré $OPO'Q$. On en déduit que $O$, $O'$, $P$, $Q$, $H$ et $K$ sont cocycliques.
+
+**Partie B**
+
+**1. a)** Figure illustrant les données et répondant à certaines questions (figure du corrigé non reproduite). D'après A.2.a), $A$ et $I$ appartiennent aux deux cercles $\Gamma$ (de centre $O$) et $\Gamma'$ (de centre $O'$), qui sont distincts : $\Gamma \cap \Gamma' = \{A ; I\}$.
+
+**b)** $s$ est une similitude directe de centre $I$ transformant $O$ (centre du cercle $\Gamma$) en $O'$ (centre du cercle $\Gamma'$). Comme $I$ est un point invariant commun aux deux cercles $\Gamma$ et $\Gamma'$, alors $s(\Gamma) = \Gamma'$ (le cercle de centre $s(O) = O'$ passant par $s(I) = I$).
+
+D'autre part, $s$ conserve les angles orientés, donc : $(\overrightarrow{IO} ; \overrightarrow{IA}) = (\overrightarrow{IO'} ; \overrightarrow{IA_1})\ [2\pi]$. Il suffit alors de tracer la demi-droite d'origine $I$ faisant avec $[IO')$ un angle orienté égal à $(\overrightarrow{IO} ; \overrightarrow{IA})$ ; l'intersection de cette demi-droite avec $\Gamma'$ (autre que $I$) est le point $A_1$ cherché.
+
+**2. a)** Soit $M \in \Gamma \setminus \{A ; I\}$. On a : $\begin{cases} s(I) = I \\ s(O) = O' \\ s(M) = M_1 \end{cases} \Rightarrow (\overrightarrow{OI} ; \overrightarrow{OM}) = (\overrightarrow{O'I} ; \overrightarrow{O'M_1})\ [2\pi]$.
+
+D'autre part, d'après le théorème de l'angle inscrit (dans $\Gamma$ puis dans $\Gamma'$) :
+
+$(\overrightarrow{AM} ; \overrightarrow{AM_1}) = (\overrightarrow{AM} ; \overrightarrow{AI}) + (\overrightarrow{AI} ; \overrightarrow{AM_1}) = \dfrac{1}{2}(\overrightarrow{OM} ; \overrightarrow{OI}) + \dfrac{1}{2}(\overrightarrow{O'I} ; \overrightarrow{O'M_1}) = 0\ [\pi]$.
+
+Donc $A$, $M$ et $M_1$ sont alignés.
+
+**b)** On en déduit que $M_1$ est le point d'intersection de la droite $(AM)$ avec $\Gamma'$, autre que $A$.
+
+**3. a)** On utilise ce procédé pour construire les points $B_1$, $C_1$, $D_1$, images respectives de $B$, $C$, $D$ : $B_1$ est le second point d'intersection de $(AB)$ avec $\Gamma'$, etc. Deuxième méthode de construction de $A_1$ : $A_1B_1C_1D_1$ étant un carré de centre $O'$ (question b), $A_1$ est le symétrique de $C_1$ par rapport à $O'$ ; c'est aussi le second point d'intersection avec $\Gamma'$ de la tangente en $A$ au cercle $\Gamma$ (position limite de la droite $(AM)$ quand $M$ tend vers $A$).
+
+**b)** Comme la similitude $s$ conserve les angles, les rapports de longueurs et les milieux, les points $A_1$, $B_1$, $C_1$, $D_1$ constituent les sommets d'un carré (image du carré $ABCD$ par $s$) inscrit dans le cercle $\Gamma' = s(\Gamma)$. Son centre est évidemment $s(O) = O'$.
+
+**4.** La rotation $r\left(O' ; \dfrac{\pi}{2}\right)$ transforme $A_1$ en $D_1$, $B_1$ en $A_1$, $C_1$ en $B_1$, $D_1$ en $C_1$ ; en plus $r$ : $A \mapsto B'$, $B' \mapsto C'$, $C' \mapsto D'$, $D' \mapsto A$.
+
+D'autre part, $r$ conserve l'intersection, donc : $r(E) = r\big([AB'] \cap [A_1B_1]\big) = [B'C'] \cap [D_1A_1] = F$ ; de même $r(F) = G$, $r(G) = J$ et $r(J) = E$.
+
+Donc $O'E = O'F = O'G = O'J$ et $(\overrightarrow{O'E} ; \overrightarrow{O'F}) = (\overrightarrow{O'F} ; \overrightarrow{O'G}) = (\overrightarrow{O'G} ; \overrightarrow{O'J}) = (\overrightarrow{O'J} ; \overrightarrow{O'E}) = \dfrac{\pi}{2}$ : $EFGJ$ est un carré de centre $O'$.
+
+**Partie C**
+
+$\alpha$ est l'angle de la similitude directe $s$ ; $\beta = (\overrightarrow{B_1A_1} ; \overrightarrow{AB'})\ [2\pi]$.
+
+**1. a)** D'après les propriétés de la configuration ($A$ et $I$ symétriques par rapport à $(OO')$, et la symétrie inverse les angles orientés) on a :
+
+$\alpha = (\overrightarrow{IO} ; \overrightarrow{IO'}) = -(\overrightarrow{AO} ; \overrightarrow{AO'}) = -\big[(\overrightarrow{AO} ; \overrightarrow{AB}) + (\overrightarrow{AB} ; \overrightarrow{AB'}) + (\overrightarrow{AB'} ; \overrightarrow{AO'})\big]\ [2\pi]$
+
+$\Rightarrow \alpha = -\left(\dfrac{\pi}{4} + \theta + \dfrac{\pi}{4}\right) \Rightarrow \alpha = -\theta - \dfrac{\pi}{2}\ [2\pi]$ $\quad (1)$.
+
+D'autre part : $\alpha = (\overrightarrow{AB} ; \overrightarrow{A_1B_1}) = (\overrightarrow{AB} ; \overrightarrow{AB'}) + (\overrightarrow{AB'} ; \overrightarrow{A_1B_1})\ [2\pi]$
+
+$\Rightarrow \alpha = \theta - (\overrightarrow{A_1B_1} ; \overrightarrow{AB'}) = \theta - (\overrightarrow{B_1A_1} ; \overrightarrow{AB'}) + \pi\ [2\pi]$, soit $\alpha = \theta - \beta + \pi\ [2\pi]$ $\quad (2)$.
+
+**b)** Soustrayons $(1)$ de $(2)$ : $0 = 2\theta - \beta + \dfrac{3\pi}{2}\ [2\pi]$ ; il vient $\beta = 2\theta - \dfrac{\pi}{2}\ [2\pi]$ $\quad (3)$.
+
+**2. a)** Les triangles $O'JE$, $EJA$ et $EJB_1$ sont rectangles (en $O'$, en $A$ et en $B_1$) et de même hypoténuse $[JE]$ ; donc les points $O'$, $J$, $A$, $E$, $B_1$ sont cocycliques, d'où (angles inscrits) :
+
+$(\overrightarrow{O'B_1} ; \overrightarrow{O'A}) = (\overrightarrow{EB_1} ; \overrightarrow{EA}) = (\overrightarrow{A_1B_1} ; \overrightarrow{B'A}) = (\overrightarrow{B_1A_1} ; \overrightarrow{AB'}) = \beta\ [2\pi]$.
+
+**b)** Les deux carrés $AB'C'D'$ et $A_1B_1C_1D_1$ sont inscrits dans le même cercle $\Gamma'$ de centre $O'$ ; l'octogone formé par leurs sommets est régulier si et seulement si chaque sommet de l'un est au milieu d'un arc joignant deux sommets consécutifs de l'autre, c'est-à-dire $(\overrightarrow{O'B_1} ; \overrightarrow{O'A}) = \dfrac{\pi}{4}\ \left[\dfrac{\pi}{2}\right]$. Comme $\theta \in \left]0 ; \dfrac{\pi}{2}\right[$, $\beta = 2\theta - \dfrac{\pi}{2} \in \left]-\dfrac{\pi}{2} ; \dfrac{\pi}{2}\right[$ ; l'octogone est donc régulier dans le cas où $\beta = -\dfrac{\pi}{4}$ ou $\beta = \dfrac{\pi}{4}$.
+
+**c)** $\beta = -\dfrac{\pi}{4} \Rightarrow 2\theta - \dfrac{\pi}{2} = -\dfrac{\pi}{4}\ [2\pi] \Rightarrow 2\theta = \dfrac{\pi}{4}\ [2\pi] \iff \theta = \dfrac{\pi}{8}\ [\pi]$, soit $\theta = \dfrac{\pi}{8}$ ou $\theta = \dfrac{9\pi}{8}$ ; or $\theta$ est un angle aigu, donc $\theta = \dfrac{\pi}{8}$.
+
+$\beta = \dfrac{\pi}{4} \Rightarrow 2\theta = \dfrac{3\pi}{4}\ [2\pi] \iff \theta = \dfrac{3\pi}{8}\ [\pi]$ ; $\theta$ étant aigu, $\theta = \dfrac{3\pi}{8}$.
+
+Les valeurs de $\theta$ qui font de l'octogone précédent un octogone régulier sont donc $\theta = \dfrac{\pi}{8}$ et $\theta = \dfrac{3\pi}{8}$.
+
+**3.** Notons $\mathscr{A}$ l'aire demandée. Le carré $AB'C'D'$ est formé du carré $EFGJ$ et de quatre triangles rectangles isométriques à $AEJ$ (images par $r$), avec $AJ = EB'$ ($r(J) = E$ et $r(A) = B'$) :
+
+$\mathscr{A}(AB'C'D') = (AB')^2 = a^2 = 4\,\mathscr{A}(AEJ) + \mathscr{A}(EFGJ) = 4 \times \dfrac{1}{2} \times AE \times EB' + \mathscr{A}(EFGJ) \iff \mathscr{A}(EFGJ) = a^2 - 2 \times AE \times EB'$.
+
+L'angle $\widehat{AEJ}$ mesure $\theta$ : en effet, les points $A$, $E$, $J$, $B_1$ étant cocycliques (2.a), $(\overrightarrow{EA} ; \overrightarrow{EJ}) = (\overrightarrow{B_1A} ; \overrightarrow{B_1J})\ [\pi]$ ; or $B_1 \in (AB)$ (B.2.a) avec $M = B$) et $(B_1J) = (B_1C_1) = s\big((BC)\big)$, d'où $(\overrightarrow{B_1A} ; \overrightarrow{B_1J}) = (\overrightarrow{AB} ; \overrightarrow{BC}) + \alpha = -\dfrac{\pi}{2} - \theta - \dfrac{\pi}{2} = -\theta\ [\pi]$.
+
+Le triangle $AEJ$ étant rectangle en $A$ : $AE = EJ\cos\theta$ et $EB' = AJ = EJ\sin\theta$, d'où
+
+$\mathscr{A}(EFGJ) = a^2 - 2\,EJ\cos\theta \times EJ\sin\theta = a^2 - (EJ)^2 \times 2\sin\theta\cos\theta = a^2 - (EJ)^2\sin 2\theta = a^2 - (EJ)^2 \times \dfrac{\sqrt{2}}{2}$
+
+(car $\sin 2\theta = \sin\dfrac{\pi}{4} = \sin\dfrac{3\pi}{4} = \dfrac{\sqrt{2}}{2}$). Or $\mathscr{A}(EFGJ) = (EJ)^2$, d'où $\left(1 + \dfrac{\sqrt{2}}{2}\right)(EJ)^2 = a^2 \iff (EJ)^2 = \dfrac{2a^2}{2 + \sqrt{2}}$.
+
+Soit $\mathscr{A}(EFGJ) = \dfrac{2a^2}{2 + \sqrt{2}} = (2 - \sqrt{2})\,a^2$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 190-192). "
+           "Erreurs du corrigé corrigées : en B.3.b) le carré $A_1B_1C_1D_1$ est inscrit dans $\\Gamma'$ (et non $\\Gamma$) ; en B.4) $EFGJ$ est un carré de centre $O'$ (et non $O$) ; "
+           "en C.2.c) le corrigé écrit « $\\theta = \\frac{\\pi}{3}$ est la solution retenue » après avoir trouvé $\\frac{\\pi}{8}$, et il oublie le cas $\\beta = \\frac{\\pi}{4}$, qui donne aussi un octogone régulier pour $\\theta = \\frac{3\\pi}{8}$ (vérifié numériquement ; l'aire du carré $EFGJ$ est la même). "
+           "Compléments : la justification des égalités de vecteurs en A.1.b), l'intersection $\\Gamma \\cap \\Gamma'$ en B.1.a), la deuxième construction de $A_1$ en B.3.a) (phrase incomplète dans le corrigé), la justification de $\\widehat{AEJ} = \\theta$ en C.3 (admise dans le corrigé). "
+           "Contrôlé avec $A = 0$, $B = 5$, $B' = 7e^{i\\theta}$, $D = -5i$, $D' = iB'$ pour $\\theta = 50°$, $\\frac{\\pi}{8}$ et $\\frac{3\\pi}{8}$."),
+   checks=[
+    "(lambda Bp: (lambda D, Dp: (lambda O, Op, P, Q: close(P - O, Op - Q) and close(Abs(P - O), Abs(Q - O)) and close(re((P - O)*conjugate(Q - O)), 0) and close(Abs(Q), Abs(Bp - 5)/2) and close(re(Q*conjugate(Bp - 5)), 0) and close(re(P*conjugate(Dp - D)), 0))((5 + D)/2, (Bp + Dp)/2, (5 + Bp)/2, (D + Dp)/2))(-5*I, I*Bp))(7*exp(I*N(5*pi/18, 30)))",
+    "(lambda Bp: (lambda D, Dp: (lambda t: (lambda Ip: (lambda O, Op: close(Abs(Ip - O), Abs(O)) and close(Abs(Ip - Op), Abs(Op)) and close(re((5 - Ip)*conjugate(D - Ip)), 0))((5 + D)/2, (Bp + Dp)/2))(Bp + t*(D - Bp)))(im(conjugate(5 - Bp)*(Dp - 5))/im(conjugate(D - Bp)*(Dp - 5))))(-5*I, I*Bp))(7*exp(I*N(5*pi/18, 30)))",
+    "(lambda th: (lambda Bp: (lambda D, Dp: (lambda t: (lambda Ip: (lambda O, Op: (lambda k: close(arg(k), -th - pi/2) and close(Abs(Ip + k*(0 - Ip) - Op), Abs(Op)) and close(re((Ip + k*(0 - Ip))*conjugate(O)), 0) and close(im(conjugate(Ip + k*(5 - Ip))*5), 0))((Op - Ip)/(O - Ip)))((5 + D)/2, (Bp + Dp)/2))(Bp + t*(D - Bp)))(im(conjugate(5 - Bp)*(Dp - 5))/im(conjugate(D - Bp)*(Dp - 5))))(-5*I, I*Bp))(7*exp(I*th)))(N(5*pi/18, 30))",
+    "(lambda th: (lambda Bp: (lambda D, Dp: (lambda t: (lambda Ip: (lambda O, Op: (lambda k: (lambda A1, B1: close(arg(Bp/(A1 - B1)), 2*th - pi/2) and close(arg((0 - Op)/(B1 - Op)), 2*th - pi/2))(Ip + k*(0 - Ip), Ip + k*(5 - Ip)))((Op - Ip)/(O - Ip)))((5 + D)/2, (Bp + Dp)/2))(Bp + t*(D - Bp)))(im(conjugate(5 - Bp)*(Dp - 5))/im(conjugate(D - Bp)*(Dp - 5))))(-5*I, I*Bp))(7*exp(I*th)))(N(5*pi/18, 30))",
+    "(lambda th: (lambda Bp: (lambda D, Dp: (lambda t: (lambda Ip: (lambda O, Op: (lambda k: (lambda A1, B1: (lambda u: close(2*Abs(u*Bp - Op)**2, 49*(2 - sqrt(2))))(im(conjugate(A1)*(B1 - A1))/im(conjugate(Bp)*(B1 - A1))))(Ip + k*(0 - Ip), Ip + k*(5 - Ip)))((Op - Ip)/(O - Ip)))((5 + D)/2, (Bp + Dp)/2))(Bp + t*(D - Bp)))(im(conjugate(5 - Bp)*(Dp - 5))/im(conjugate(D - Bp)*(Dp - 5))))(-5*I, I*Bp))(7*exp(I*th)))(N(pi/8, 30))",
+    "(lambda th: (lambda Bp: (lambda D, Dp: (lambda t: (lambda Ip: (lambda O, Op: (lambda k: (lambda A1, B1: (lambda u: close(2*Abs(u*Bp - Op)**2, 49*(2 - sqrt(2))))(im(conjugate(A1)*(B1 - A1))/im(conjugate(Bp)*(B1 - A1))))(Ip + k*(0 - Ip), Ip + k*(5 - Ip)))((Op - Ip)/(O - Ip)))((5 + D)/2, (Bp + Dp)/2))(Bp + t*(D - Bp)))(im(conjugate(5 - Bp)*(Dp - 5))/im(conjugate(D - Bp)*(Dp - 5))))(-5*I, I*Bp))(7*exp(I*th)))(N(3*pi/8, 30))",
+    "close(2/(2 + sqrt(2)), 2 - sqrt(2)) and close(sin(pi/4), sin(3*pi/4))",
+])
