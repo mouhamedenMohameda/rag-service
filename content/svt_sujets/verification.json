@@ -1042,7 +1042,8 @@
    " fins de ligne coupées à droite ([?])",
    "exercice 5 : numéros des questions 4 à 6 coupés au bord gauche, notés [?] (la question qui suit 5 commence par une lettre coupée)",
    "exercices 6 et 7 : fins de ligne coupées (« pend[?] », « j[?] alimentation »)",
-   "exercice 2 : la dernière phrase avant la question 3 est barrée à la main sur le scan, transcrite telle qu'imprimée"
+   "exercice 2 : la dernière phrase avant la question 3 est barrée à la main sur le scan, transcrite telle qu'imprimée",
+   "numéros coupés au bord du scan rétablis d'après la suite (4-, 5-, a-, b- de la physiologie nerveuse) ; mots et numéros d'individus coupés au bord droit de la page 3 relus sur l'arbre et l'énoncé agrandis (pendant, jeûne, responsable, H ou h, ou, II2, III3, II3, ascendance, III6, IV6 ; « jeûne » et « H ou h » rétablis d'après le sens)"
   ],
   "relecteur": null
  },
