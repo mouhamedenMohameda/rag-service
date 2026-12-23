@@ -540,6 +540,30 @@
   ],
   "relecteur": null
  },
+ "PC_D_2008_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2008_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2008_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.921,
+  "mots_retrouves_ocr": 0.986,
+  "mots_exacts_ocr": 0.972,
+  "mots_compares": 567,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : G=6,67.10^-11, 11,5cm³, e=1,6.10^-19 (masqué par le filigrane, valeur habituelle confirmée par la forme des chiffres), exposants 24/27, Cr2O7 2- présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 35-36), texte saisi avec filigrane de site",
+   "exercice 4 : la valeur de e est en partie masquée par le filigrane (« e=1,6.10-19C »)",
+   "lue sur les chiffres visibles",
+   "exercice 1 : formule de l'ion dichromate imprimée « Cr2O7 2- / Cr3+ » avec le 3+ coupé, lue Cr3+",
+   "coquilles du sujet gardées : « obtient-t-on », « dinitrophénilhydrazine », « pH1 », « crée », « distante »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2009_sc": {
   "date": "2026-12-23",
   "pdf": "PC_D_2009_sc_sujet.pdf",
