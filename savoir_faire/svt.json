@@ -1,0 +1,3998 @@
+{
+ "matiere": "svt",
+ "version": 1,
+ "preferer_chapitre": true,
+ "chapitres": [
+  "Génétique classique et humaine",
+  "Reproduction humaine et endocrinologie",
+  "Neurophysiologie",
+  "Immunologie",
+  "Régulation du milieu intérieur",
+  "Géologie",
+  "Méthodes (tous chapitres)"
+ ],
+ "skills": [
+  {
+   "id": "svt.gen.mitose-meiose",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Reconnaître les phases de la mitose et de la méiose",
+   "niveau": 0,
+   "motifs": [
+    "\\bmitose",
+    "\\bmeiose",
+    "prophase|metaphase|anaphase|telophase",
+    "division (cellulaire|reductionnelle|equationnelle)",
+    "cellules? filles?",
+    "chromatides?",
+    "\\bfuseau (de division|achromatique)",
+    "\\bbivalents?\\b|\\btetrades?\\b",
+    "nombre (de|des) chromosomes",
+    "\\b2n\\s*=",
+    "comportement des chromosomes|nombre chromosomique|figures cytologiques|transformations cytologiques",
+    "\\btypes? de division"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.gen.adn",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Suivre la quantité d'ADN et la réplication au cours du cycle cellulaire",
+   "niveau": 0,
+   "motifs": [
+    "quantite d.adn",
+    "\\breplication\\b",
+    "cycle cellulaire",
+    "phases? (g1|g2|s)\\b",
+    "\\binterphase\\b",
+    "dosage (de l.|d.)adn|quantite d.adn",
+    "synthese de l.adn|courbe d.adn"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.gen.expression",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Expliquer l'expression d'un gène (transcription, traduction, mutation)",
+   "niveau": 0,
+   "motifs": [
+    "\\btranscription\\b",
+    "\\btraduction\\b",
+    "\\barn\\s*m?\\b|\\barnm\\b",
+    "code genetique",
+    "\\bcodons?\\b",
+    "sequence (d.acides amines|nucleotid|peptidique)",
+    "\\bmutation",
+    "\\bacides? amines?\\b",
+    "\\bproteine\\b.{0,30}(gene|synthese)",
+    "brin (transcrit|codant)",
+    "hemoglobine|drepanocyt|thalassemi",
+    "nucleotid",
+    "\\benzymes?\\b",
+    "\\badn\\b.{0,30}(sequence|molecule|brin)",
+    "synthese des proteines|proteosynth",
+    "electrophorese",
+    "genetique moleculaire|plasmide|genie genetique|sequences? .{0,20}adn|analyse de l.adn|resultats adn"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.gen.monohybridisme",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Interpréter un croisement à un gène (dominance, codominance, test-cross)",
+   "niveau": 0,
+   "motifs": [
+    "monohybrid",
+    "\\bdominan(t|ce)\\b|\\brecessif",
+    "codominan",
+    "\\bletal",
+    "test-?cross|croisement[- ]test",
+    "\\bf\\s*1\\b|\\bf\\s*2\\b|premiere generation|deuxieme generation",
+    "lignees? pures?",
+    "\\bphenotypes?\\b",
+    "\\bgenotypes?\\b",
+    "echiquier|tableau de croisement",
+    "\\ballele",
+    "\\bhybride",
+    "\\bgametes?\\b",
+    "race pure",
+    "drosophile|souris|mais\\b|croisement",
+    "repartition (genotypique|phenotypique)",
+    "mendel|pourcentages? theoriques?|descendance|epistasie|genes complementaires|selection genetique|polymorphisme"
+   ],
+   "sauf": [
+    "fibres? (nerveuses?|musculaires?)"
+   ],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.gen.dihybridisme",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Interpréter un croisement à deux gènes indépendants (brassage interchromosomique)",
+   "niveau": 0,
+   "motifs": [
+    "dihybrid",
+    "deux (couples d.alleles|genes)",
+    "genes? independants?|\\bindependance\\b",
+    "brassage interchromosomique",
+    "9\\s*/\\s*16|\\b9\\s*:\\s*3\\s*:\\s*3\\s*:\\s*1|proportions? 1\\s*/\\s*4"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.gen.linkage",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Interpréter des gènes liés (crossing-over, recombinés, carte factorielle)",
+   "niveau": 0,
+   "motifs": [
+    "\\blies\\b|\\bliaison\\b|\\blinkage",
+    "crossing-?over|enjambement",
+    "recombin",
+    "carte (factorielle|genetique)",
+    "distance (entre (les )?(deux )?genes|gene|genetique)|centimorgan|unites? de recombinaison",
+    "brassage intrachromosomique",
+    "parentaux",
+    "position (relative )?des genes",
+    "cartes? (factorielles?|genetiques?)|cartographie",
+    "position (relative )?des (deux |trois )?genes"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.gen.lie-sexe",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Reconnaître une hérédité liée au sexe (chromosomes X et Y)",
+   "niveau": 0,
+   "motifs": [
+    "lie au sexe|liee au sexe|lies au sexe",
+    "chromosomes? (x|y|sexuels?)\\b",
+    "\\bgonosom",
+    "\\bautosom",
+    "porte(e|s)? par (le )?(chromosome )?x",
+    "determinisme du sexe|parthenogenese|abeilles?"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.gen.genealogie",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Analyser un arbre généalogique et calculer un risque",
+   "niveau": 0,
+   "motifs": [
+    "arbre genealogique|pedigree|genealog",
+    "\\brisque\\b",
+    "enfant a naitre|futur enfant|couple .{0,20}enfant",
+    "\\bconseil genetique",
+    "individus? [ivx]+\\s*-?\\s*\\d",
+    "\\bfamilles?\\b(?! (chimique|du compose|de composes))",
+    "maladie (hereditaire|genetique)",
+    "probabilit|population|enfant atteint|foetus sain|heredit|transmission (familiale|hereditaire|genetique|des genes)|maladies? (genetiques?|hereditaires?|de )|anomalies? (hereditaires?|recessives?)|daltonism|gaucher|cooley|thalassemi|groupe o\\b|\\bfrere|mere saine|localisation (chromosomique )?du gene|localisation des genes|fond d.oeil"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.gen.anomalies",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Expliquer une anomalie chromosomique (caryotype, non-disjonction)",
+   "niveau": 0,
+   "motifs": [
+    "\\bcaryotype",
+    "non-?disjonction",
+    "trisomie|monosomie|turner|klinefelter|down",
+    "anomalie chromosomique",
+    "meiose anormale",
+    "amniocentese|diagnostic prenatal|classement des chromosomes|colchicine|formule chromosomique|avortements? spontanes?|anomalies chromosomiques|jumeaux"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.gen.cycles",
+   "chapitre": "Génétique classique et humaine",
+   "label": "Analyser un cycle de développement (haplophase, diplophase, asques)",
+   "niveau": 0,
+   "motifs": [
+    "haplophase|diplophase|haplonte|diplonte|haplodiplo",
+    "cycle de (developpement|vie|reproduction)",
+    "\\basques?\\b|\\bspores?\\b|neurospora|sordaria|chlamydomonas|fucus|levure",
+    "pre-?reductionnel|post-?reductionnel",
+    "gametophyte|sporophyte",
+    "angiospermes?",
+    "haplontique|diplontique",
+    "cycles? reproducteurs? des algues|\\balgues?\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.rep.appareils",
+   "chapitre": "Reproduction humaine et endocrinologie",
+   "label": "Décrire les appareils génitaux et leurs structures",
+   "niveau": 0,
+   "motifs": [
+    "appareil (genital|reproducteur)",
+    "\\blegende",
+    "\\btesticule|\\bovaire|\\buterus|\\btrompe|\\bprostate|vesicule seminale|tubes? seminiferes?",
+    "coupe (de|d.un) (testicule|ovaire)"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.rep.gametogenese",
+   "chapitre": "Reproduction humaine et endocrinologie",
+   "label": "Expliquer la spermatogenèse et l'ovogenèse",
+   "niveau": 0,
+   "motifs": [
+    "spermatogenese|ovogenese|gametogenese",
+    "spermatocyte|spermatide|spermatogonie|ovocyte|ovogonie|ovotide",
+    "spermatozoides?.{0,30}(formation|structure)|structure du spermatozoide",
+    "\\bglobule polaire",
+    "cellules (germinales|gametiques|de soutien)|cellules germinales"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.rep.cycles",
+   "chapitre": "Reproduction humaine et endocrinologie",
+   "label": "Décrire les cycles ovarien et utérin",
+   "niveau": 0,
+   "motifs": [
+    "cycle (ovarien|uterin|menstruel|sexuel)",
+    "follicule",
+    "corps jaune",
+    "muqueuse uterine|endometre",
+    "\\bovulation\\b",
+    "\\bregles\\b|menstruation",
+    "\\bstades?\\b",
+    "jours? (du cycle|j?\\d)|\\bj\\d+\\b",
+    "structures? ovariennes?",
+    "tableau ovarien|ovarien",
+    "evolution folliculaire|pic thermique|coupes uterines|courbes hormonales",
+    "duree du cycle|datation du cycle|datation ovulation"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.rep.hormones-femme",
+   "chapitre": "Reproduction humaine et endocrinologie",
+   "label": "Expliquer la régulation hormonale chez la femme (FSH, LH, rétrocontrôles)",
+   "niveau": 0,
+   "motifs": [
+    "oestrog|oestradiol|progesteron",
+    "\\bfsh\\b|\\blh\\b|gnrh",
+    "hypothalam|hypophys|antehypophyse",
+    "retro-?control|feed-?back",
+    "(ovarienne|ovariennes|chez la femme).{0,30}hormon|hormon.{0,30}(ovarienne|feminin)",
+    "regulation hormonale|controle endocrinien|hormones? (sexuelles|de la reproduction|urinaires|[a-z]\\b et|h\\d)|interactions hormonales|secretions hormonales|taux hormonaux|evolution hormonale|determinisme hormonal|role hormonal|injection hormonale|ovariectomie|parabiose|puberte|lactation|prolactine|fonction reproduct",
+    "allaitement"
+   ],
+   "sauf": [
+    "testosteron"
+   ],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.rep.hormones-homme",
+   "chapitre": "Reproduction humaine et endocrinologie",
+   "label": "Expliquer la régulation hormonale chez l'homme (testostérone)",
+   "niveau": 0,
+   "motifs": [
+    "testosteron",
+    "cellules? (de )?(leydig|sertoli|interstitielles?)",
+    "castration",
+    "chez l.homme .{0,20}hormon",
+    "\\babp\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.rep.fecondation",
+   "chapitre": "Reproduction humaine et endocrinologie",
+   "label": "Expliquer la fécondation, la nidation et la grossesse",
+   "niveau": 0,
+   "motifs": [
+    "fecondation",
+    "\\bnidation\\b|implantation",
+    "grossesse|gestation|enceinte",
+    "\\bhcg\\b",
+    "\\bembryon|\\bzygote|cellule-?oeuf|\\boeuf\\b",
+    "placenta",
+    "penetration du spermatozoide|\\bconception\\b|materno-?foetale|reproduction humaine|phenomenes .{0,25}reproduction|courbes de fecondite|duree de vie des (ovules|spermatozoides)"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.rep.contraception",
+   "chapitre": "Reproduction humaine et endocrinologie",
+   "label": "Expliquer la contraception, la stérilité et la procréation assistée",
+   "niveau": 0,
+   "motifs": [
+    "contracep|pilule|sterilet",
+    "sterilite|infertilit|amenorrhee",
+    "\\bfiv\\b|fecondation in vitro|procreation|insemination",
+    "ru\\s*486|traitement",
+    "\\bmenopause"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.rep.plantes",
+   "chapitre": "Reproduction humaine et endocrinologie",
+   "label": "Expliquer la reproduction des plantes à fleurs (pollen, carpelle, double fécondation)",
+   "niveau": 0,
+   "motifs": [
+    "pollen|carpelle|etamine|pistil|\\bovule\\b|\\bfleurs?\\b|double fecondation|sac embryonnaire|\\bgraines?\\b|\\bfruit",
+    "monoique|dioique|hermaphrodite",
+    "spermaphytes?|reproduction des plantes"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.neu.potentiels",
+   "chapitre": "Neurophysiologie",
+   "label": "Interpréter un potentiel de repos ou d'action",
+   "niveau": 0,
+   "motifs": [
+    "potentiel (de repos|d.action|de membrane|global)",
+    "depolarisation|repolarisation|hyperpolarisation",
+    "\\boscillo",
+    "canaux? (ioniques?|sodium|potassium|na|k)|\\bna\\s*\\+|\\bk\\s*\\+",
+    "pompe (na|sodium)",
+    "\\bseuil\\b|stimulation (efficace|infraliminaire|supraliminaire)|intensite de stimulation",
+    "periode refractaire",
+    "loi du tout ou rien",
+    "excitation|\\bddp\\b|stimul|electrodes?",
+    "excitabilite|\\bpa\\b",
+    "rheobase|chronaxie|temps utile|potentiel de recepteur|mecanismes ioniques|potentiels? d.action|proprietes electriques|phenomenes electriques|enregistrements? o_?\\d|reponses? a i_?\\d"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.neu.propagation",
+   "chapitre": "Neurophysiologie",
+   "label": "Expliquer la propagation et le codage du message nerveux",
+   "niveau": 0,
+   "motifs": [
+    "propagation",
+    "vitesse (de conduction|de propagation)",
+    "myelin",
+    "\\bfibres? nerveuses?\\b",
+    "codage|frequence des potentiels|frequence des pa\\b",
+    "nerf (mixte|sciatique)",
+    "\\baxone",
+    "tout ou rien",
+    "polysynodisme|potentiel complexe|vitesse de l.influx|\\binflux\\b",
+    "message nerveux|conduction nerveuse|decremental|distance entre points d.enregistrement|delai .{0,25}distance|courbes? intensite-frequence"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.neu.synapse",
+   "chapitre": "Neurophysiologie",
+   "label": "Expliquer la transmission synaptique (neurotransmetteurs, PPSE, PPSI, sommation)",
+   "niveau": 0,
+   "motifs": [
+    "synap",
+    "neurotransmetteur|neuromediateur|acetylcholine|gaba|dopamine|serotonine",
+    "\\bppse\\b|\\bppsi\\b|post-?synaptique|pre-?synaptique",
+    "sommation",
+    "curare|drogue|morphine|venin|toxine",
+    "psychoactives?|accoutumance|transmission nerveuse|hypotheses de transmission|noradrenalin|excitateurs? ou inhibiteurs?|myasthenie|substances x"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.neu.reflexe",
+   "chapitre": "Neurophysiologie",
+   "label": "Analyser un réflexe et un arc réflexe (fuseau neuromusculaire)",
+   "niveau": 0,
+   "motifs": [
+    "reflexe",
+    "arc reflexe",
+    "fuseau neuromusculaire",
+    "\\bmotoneurone|interneurone|neurone (sensitif|moteur|d.association)",
+    "innervation reciproque",
+    "antagonist|flechisseur|extenseur",
+    "moelle epiniere|racines? (dorsale|ventrale|rachidiennes?)",
+    "decerebr|grenouille|spinal",
+    "racines? (nerveuses|anterieures?|posterieures?|rachidiennes)|section nerveuse|branches motrices"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.neu.muscle",
+   "chapitre": "Neurophysiologie",
+   "label": "Expliquer la contraction et le métabolisme musculaires",
+   "niveau": 0,
+   "motifs": [
+    "contraction musculaire|fibre musculaire|myofibrille|sarcomere",
+    "actine|myosine",
+    "\\batp\\b|phosphocreatine|glycogene musculaire",
+    "metabolisme (musculaire|energetique)|respiration|fermentation",
+    "jonction neuromusculaire|plaque motrice",
+    "secousse|tetanos musculaire",
+    "chaleur (initiale|retardee)|myotherm|myogramme",
+    "bilan o_?2|origine energetique",
+    "activite musculaire|fibres? musculaires?|unite motrice|anaerobiose|lactate|muscle strie|entraine|exercice|adaptation musculaire|energie musculaire|\\bemg\\b|\\bmuscles?\\b|reponse musculaire",
+    "reactions chimiques qui accompagnent"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.neu.integration",
+   "chapitre": "Neurophysiologie",
+   "label": "Expliquer l'intégration nerveuse (chaîne neuronale, centres nerveux)",
+   "niveau": 0,
+   "motifs": [
+    "integration",
+    "chaine neuronale|circuit neuronal",
+    "centres? nerveux",
+    "neurone (integrateur|post)",
+    "\\bcortex\\b|cerveau|bulbe",
+    "circuits? (neuroniques?|nerveux)|voie nerveuse|reseau de .{0,20}neurones|types? (de )?neurones|nature des neurones|systeme nerveux|physiologie nerveuse|communication nerveuse|reponse nerveuse|parties de neurones|neurones? [a-d] |neurone - parties|chaine nerveuse|mouvements oculaires"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.imm.soi",
+   "chapitre": "Immunologie",
+   "label": "Distinguer le soi du non-soi (CMH, greffes, groupes sanguins)",
+   "niveau": 0,
+   "motifs": [
+    "\\bsoi\\b|non-?soi",
+    "\\bcmh\\b|\\bhla\\b|histocompatib",
+    "greffe|greffon|rejet",
+    "groupes? sanguins?|transfusion|rhesus|systeme abo|agglutin"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.imm.humorale",
+   "chapitre": "Immunologie",
+   "label": "Expliquer la réponse immunitaire humorale (lymphocytes B, anticorps)",
+   "niveau": 0,
+   "motifs": [
+    "anticorps|immunoglobul|\\big[a-z]?\\b",
+    "lymphocytes? b\\b|\\blb\\b|plasmocyte",
+    "complexe immun",
+    "humoral",
+    "\\bantigene|epitope",
+    "neutralis",
+    "reponses? immunitaires?",
+    "ganglion|\\brate\\b|organes? lymphoides?",
+    "immunites? specifiques?",
+    "cellules? (effectrices?|immunitaires?)|reponses? specifiques?|paratop|epitop|lieux .{0,25}reponses|phases serologiques|serolog|seroconversion",
+    "\\bimmunitaires?\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.imm.cellulaire",
+   "chapitre": "Immunologie",
+   "label": "Expliquer la réponse immunitaire cellulaire (LT4, LT8)",
+   "niveau": 0,
+   "motifs": [
+    "lymphocytes? t\\s*(4|8|c|cytotox|auxiliaire)?|\\blt\\s*(4|8|c)\\b|\\blt\\b",
+    "cytotox",
+    "interleukin",
+    "mediation cellulaire|cellulaire",
+    "cellules? (infectees|cibles)",
+    "cd\\s*4|cd\\s*8",
+    "thymus",
+    "immunites? specifiques?",
+    "bacille de koch|tubercul"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.imm.memoire",
+   "chapitre": "Immunologie",
+   "label": "Expliquer la mémoire immunitaire, la vaccination et la sérothérapie",
+   "niveau": 0,
+   "motifs": [
+    "vaccin",
+    "serotherapie|serum",
+    "memoire immunitaire|cellules? memoire|reponse secondaire|reponse primaire|rappel",
+    "anatoxine",
+    "antidiphter|antitetan",
+    "immunite secondaire|primo-?infection"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.imm.dysfonctionnements",
+   "chapitre": "Immunologie",
+   "label": "Expliquer un dysfonctionnement immunitaire (SIDA, allergie)",
+   "niveau": 0,
+   "motifs": [
+    "\\bsida\\b|\\bvih\\b|retrovir|seropositi",
+    "allerg|mastocyte|histamine|\\bige\\b",
+    "auto-?immun",
+    "immunodeficien",
+    "anaphylact"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.imm.non-specifique",
+   "chapitre": "Immunologie",
+   "label": "Expliquer la réponse immunitaire non spécifique (inflammation, phagocytose)",
+   "niveau": 0,
+   "motifs": [
+    "phagocyt|macrophage|granulocyte|polynucleaire",
+    "inflammat",
+    "non specifique|innee"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.reg.glycemie",
+   "chapitre": "Régulation du milieu intérieur",
+   "label": "Expliquer la régulation de la glycémie (insuline, glucagon, diabète)",
+   "niveau": 0,
+   "motifs": [
+    "glycemi|glucose|sucre sanguin",
+    "insulin|glucagon",
+    "pancrea|ilots de langerhans|cellules? (alpha|beta)\\b",
+    "diabet",
+    "\\bfoie\\b|glycogen",
+    "hyperglycemi|hypoglycemi"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.reg.coeur",
+   "chapitre": "Régulation du milieu intérieur",
+   "label": "Expliquer l'activité cardiaque et sa régulation nerveuse",
+   "niveau": 0,
+   "motifs": [
+    "cardiaque|\\bcoeur\\b|\\bcardio",
+    "automatisme",
+    "noeud (sinusal|septal)|tissu nodal",
+    "orthosympathique|parasympathique|nerf (vague|x)\\b|pneumogastrique",
+    "frequence cardiaque|rythme cardiaque",
+    "electrocardiogramme|\\becg\\b",
+    "debit (sanguin|cardiaque)",
+    "\\bnerfs? (cardiaques?|de hering|de cyon|vagues?|x)\\b",
+    "oreillettes?|ventricul"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.reg.pression",
+   "chapitre": "Régulation du milieu intérieur",
+   "label": "Expliquer la régulation de la pression artérielle",
+   "niveau": 0,
+   "motifs": [
+    "pression arterielle|tension arterielle|hypertension",
+    "barorecept|sinus carotidien|crosse aortique",
+    "vasoconstriction|vasodilatation",
+    "\\brein\\b|renine|aldosteron|adh\\b|volemie",
+    "corticosurren|aldosteron|sodium .{0,30}(renal|rein)",
+    "(reabsorption|dosage|excretion|role|taux|retention) .{0,20}sodium|sodium .{0,30}(renal|rein|plasma|urin)|reabsorption|\\breins?\\b|renale?s?\\b|excretion|(effets? du|consommation de|regime|apport) .{0,10}\\bsel\\b|angiotensine|\\bhomeostasie\\b",
+    "nephron"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.reg.autres",
+   "chapitre": "Régulation du milieu intérieur",
+   "label": "Expliquer une autre régulation hormonale (calcémie, thyroïde)",
+   "niveau": 0,
+   "motifs": [
+    "parathyro|calcemi|calcium|thyro",
+    "homeostasie calcique|hormones digestives|schema fonctionnel des hormones calciques"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.geo.tectonique",
+   "chapitre": "Géologie",
+   "label": "Expliquer la tectonique des plaques (dorsale, subduction, failles, plis)",
+   "niveau": 0,
+   "motifs": [
+    "tectonique|plaques? (lithospheriques|tectoniques)",
+    "dorsale|subduction|rift|fosse oceanique|collision",
+    "\\bfailles?\\b|\\bplis?\\b|anticlinal|synclinal",
+    "seisme|volcan|magma",
+    "expansion oceanique"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.geo.datation",
+   "chapitre": "Géologie",
+   "label": "Dater des roches et reconstituer une histoire géologique",
+   "niveau": 0,
+   "motifs": [
+    "\\bdatation\\b(?! (du cycle|de l.ovulation|ovulation))|chronologie|stratigraph",
+    "\\bfossiles?\\b",
+    "principe de (superposition|recoupement|continuite)",
+    "couches?|strates?|\\bdiscordance",
+    "histoire geologique",
+    "radiochronologie|\\bage\\b.{0,20}(roche|couche)"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.geo.ressources",
+   "chapitre": "Géologie",
+   "label": "Expliquer la formation des ressources géologiques (pétrole, pièges)",
+   "niveau": 0,
+   "motifs": [
+    "petrole|hydrocarbure|gaz naturel",
+    "piege (structural|petrolier)|roche (mere|reservoir|couverture)",
+    "\\bminerai|gisement|\\bfer\\b|charbon",
+    "sedimentation|bassin sedimentaire",
+    "ressources naturelles|roches et ressources|geographie geologique|geologie de la mauritanie"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.geo.eaux",
+   "chapitre": "Géologie",
+   "label": "Expliquer le stockage et la circulation des eaux souterraines (nappes, aquifères)",
+   "niveau": 0,
+   "motifs": [
+    "hydrogeolog|eaux? souterraines?|aquifere|piezometr|\\bpuits\\b|forage|permeab|porosit",
+    "nappes? (phreatiques?|libres?|captives?|souterraines?|alluviales?)|\\bnappes?\\b(?! d.eau)"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.meth.analyse",
+   "chapitre": "Méthodes (tous chapitres)",
+   "label": "Analyser un document (courbe, tableau, résultats d'expérience) et en tirer une conclusion",
+   "niveau": 1,
+   "motifs": [
+    "analys",
+    "\\binterpret",
+    "\\bdocuments?\\b",
+    "\\bcourbes?\\b|\\bgraphes?\\b|\\btableau\\b",
+    "resultats?\\b|experience",
+    "comparez|comparer",
+    "deduisez|deduire|en deduire|conclu"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.meth.schema",
+   "chapitre": "Méthodes (tous chapitres)",
+   "label": "Réaliser un schéma annoté ou de synthèse",
+   "niveau": 1,
+   "motifs": [
+    "\\bschema",
+    "\\bdessin",
+    "representez|representer",
+    "annot"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.meth.identifier",
+   "chapitre": "Méthodes (tous chapitres)",
+   "label": "Identifier et nommer des structures, cellules, hormones ou étapes sur un document",
+   "niveau": 1,
+   "motifs": [
+    "\\bidentif",
+    "\\bnommez|\\bnommer|donnez un nom|quel nom",
+    "\\bprecisez|preciser",
+    "\\blegend"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "svt.meth.expliquer",
+   "chapitre": "Méthodes (tous chapitres)",
+   "label": "Expliquer un résultat avec ses connaissances",
+   "niveau": 1,
+   "motifs": [
+    "expliqu",
+    "vos connaissances",
+    "justifi",
+    "\\bcomment\\b|\\bpourquoi\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  }
+ ],
+ "remap_chapitre": [],
+ "notions": {
+  "pc.action-de-la-fsh-sur-les-tubes-seminiferes": [
+   "svt.rep.appareils",
+   "svt.rep.hormones-femme"
+  ],
+  "pc.action-du-gaba-sur-la-synapse": [
+   "svt.neu.synapse"
+  ],
+  "pc.action-hormonale-sur-la-muqueuse-uterine": [
+   "svt.rep.cycles"
+  ],
+  "pc.action-orthosympathique-et-parasympathique-sur-l": [
+   "svt.reg.coeur"
+  ],
+  "pc.activite-enzymatique-et-genotypes": [
+   "svt.gen.monohybridisme"
+  ],
+  "pc.activite-musculaire-traces-emg-et-contraction": [
+   "svt.neu.muscle"
+  ],
+  "pc.allergene-et-reaction-allergique-mastocytes-ige": [
+   "svt.imm.humorale",
+   "svt.imm.dysfonctionnements"
+  ],
+  "pc.allogreffe-et-histocompatibilite": [
+   "svt.imm.soi"
+  ],
+  "pc.alternance-haplophase-diplophase-chez-les-angios": [
+   "svt.gen.cycles"
+  ],
+  "pc.amenorrhee-causes-selon-le-profil-de-la-patiente": [
+   "svt.rep.contraception"
+  ],
+  "pc.analyse-d-un-trace-oscilloscopique-nerveux": [
+   "svt.neu.potentiels"
+  ],
+  "pc.analyse-de-documents-sur-le-metabolisme-musculai": [
+   "svt.neu.muscle"
+  ],
+  "pc.anatoxine-tetanique-nature-de-la-reponse-immunit": [
+   "svt.neu.synapse",
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "pc.anticlinal-et-piege-structural": [
+   "svt.geo.tectonique",
+   "svt.geo.ressources"
+  ],
+  "pc.anticorps-structure-et-neutralisation-d-antigene": [
+   "svt.imm.humorale"
+  ],
+  "pc.appareil-genital-feminin-legende": [
+   "svt.rep.appareils"
+  ],
+  "pc.arc-reflexe-de-flexion-annotation-et-influx": [
+   "svt.neu.propagation",
+   "svt.neu.reflexe"
+  ],
+  "pc.arc-reflexe-myotatique": [
+   "svt.neu.reflexe"
+  ],
+  "pc.asques-de-neurospora-types-pre-et-post-reduction": [
+   "svt.gen.cycles"
+  ],
+  "pc.automatisme-cardiaque-interpretation-de-donnees": [
+   "svt.reg.coeur"
+  ],
+  "pc.b-thalassemie-deux-formes-et-genotypes": [
+   "svt.gen.expression",
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "pc.blocage-de-la-transmission-synaptique": [
+   "svt.neu.synapse"
+  ],
+  "pc.c-ur-transplante-denervation-et-frequence-cardia": [
+   "svt.reg.coeur"
+  ],
+  "pc.carte-factorielle": [
+   "svt.gen.linkage"
+  ],
+  "pc.causes-de-sterilite-et-traitements": [
+   "svt.rep.contraception"
+  ],
+  "pc.cellules-gametiques-a-b-et-c-noms-et-origine": [
+   "svt.rep.gametogenese"
+  ],
+  "pc.cellules-germinales-vs-cellules-de-soutien": [
+   "svt.rep.gametogenese"
+  ],
+  "pc.chaine-neuronale-identification-et-schema": [
+   "svt.neu.integration"
+  ],
+  "pc.comparaison-cycles-haplontique-et-diplontique": [
+   "svt.gen.cycles"
+  ],
+  "pc.comparaison-spermatozoide-et-ovocyte-ii": [
+   "svt.rep.gametogenese"
+  ],
+  "pc.corps-jaune-formation-hormonalite-et-devenir": [
+   "svt.rep.cycles"
+  ],
+  "pc.courbe-de-temperature-et-ovulation": [
+   "svt.rep.cycles"
+  ],
+  "pc.courbes-hormonales-du-cycle-sexuel": [
+   "svt.rep.cycles"
+  ],
+  "pc.courbes-intensite-frequence-neurone-a-et-b": [
+   "svt.neu.propagation",
+   "svt.neu.integration"
+  ],
+  "pc.culture-cellulaire-origine-de-l-automatisme": [
+   "svt.imm.cellulaire",
+   "svt.reg.coeur"
+  ],
+  "pc.cycle-de-reproduction-du-chlamydomonas": [
+   "svt.gen.cycles"
+  ],
+  "pc.cycle-du-fucus-spiralis-alternance": [
+   "svt.gen.cycles"
+  ],
+  "pc.cycle-menstruel-modifie-par-ru486": [
+   "svt.rep.cycles",
+   "svt.rep.contraception"
+  ],
+  "pc.cycle-ovarien-dosages-hormonaux-et-graphiques": [
+   "svt.rep.cycles"
+  ],
+  "pc.cycle-ovarien-evolution-des-structures": [
+   "svt.rep.cycles"
+  ],
+  "pc.cycle-ovarien-hormones-h1-et-h2": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "pc.definition-d-aquifere-nappe-et-nappe-phreatique": [
+   "svt.geo.eaux"
+  ],
+  "pc.difference-entre-nappe-libre-et-nappe-captive": [
+   "svt.geo.eaux"
+  ],
+  "pc.distance-gene-centromere": [
+   "svt.gen.linkage"
+  ],
+  "pc.duree-de-vie-des-ovules-et-spermatozoides-courbe": [
+   "svt.rep.fecondation"
+  ],
+  "pc.effet-de-la-lh-sur-la-secretion-de-testosterone": [
+   "svt.rep.hormones-homme"
+  ],
+  "pc.effet-des-hormones-ovariennes-sur-l-uterus": [
+   "svt.rep.appareils",
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "pc.electrophorese-adn-a-bande-unique": [
+   "svt.gen.expression"
+  ],
+  "pc.elements-de-l-oviducte-legende-et-identification": [
+   "svt.rep.appareils"
+  ],
+  "pc.enregistrements-de-potentiels-zones-a-et-b-du-c-": [
+   "svt.reg.coeur"
+  ],
+  "pc.enregistrements-electriques-aux-synapses": [
+   "svt.neu.synapse"
+  ],
+  "pc.etape-de-la-reponse-immunitaire-identification-e": [
+   "svt.rep.appareils",
+   "svt.imm.humorale"
+  ],
+  "pc.evolution-de-l-endometre": [
+   "svt.rep.cycles"
+  ],
+  "pc.evolution-de-la-quantite-d-adn": [
+   "svt.gen.adn"
+  ],
+  "pc.fossiles-guides-et-datation-relative-des-couches": [
+   "svt.geo.datation"
+  ],
+  "pc.fuseau-neuromusculaire-sites-et-role": [
+   "svt.neu.reflexe"
+  ],
+  "pc.gametophyte-et-sporophyte-chez-les-angiospermes": [
+   "svt.gen.cycles"
+  ],
+  "pc.gene-sur-autosome-ou-chromosome-sexuel": [
+   "svt.gen.lie-sexe"
+  ],
+  "pc.genetique-de-la-couleur-du-pelage-chez-la-souris": [
+   "svt.gen.monohybridisme"
+  ],
+  "pc.genetique-des-drosophiles-croisements-et-linkage": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "pc.genetique-des-drosophiles-proportions-de-descend": [
+   "svt.gen.monohybridisme"
+  ],
+  "pc.genotypes-a-partir-de-donnees-genealogiques": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "pc.genotypes-et-schemas-de-meiose-anormale": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.monohybridisme",
+   "svt.gen.anomalies"
+  ],
+  "pc.glycemie-post-prandiale-diabete": [
+   "svt.reg.glycemie"
+  ],
+  "pc.hemoglobines-normale-et-anormale-heterozygote": [
+   "svt.gen.expression"
+  ],
+  "pc.hormones-peptidiques-hypophysaires-du-cycle-sexu": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "pc.identification-de-la-fsh-et-de-sa-cible": [
+   "svt.rep.hormones-femme"
+  ],
+  "pc.identification-de-la-reponse-a-une-stimulation-e": [
+   "svt.neu.potentiels"
+  ],
+  "pc.identification-des-hormones-ovariennes-h1-et-h2": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "pc.immunite-antidiphterique-type-de-defense": [
+   "svt.imm.memoire"
+  ],
+  "pc.insemination-artificielle-protocole-experimental": [
+   "svt.rep.contraception"
+  ],
+  "pc.interpretation-d-experiences-de-section-nerveuse": [
+   "svt.neu.reflexe"
+  ],
+  "pc.jour-d-ovulation-et-premier-jour-de-menstruation": [
+   "svt.rep.cycles"
+  ],
+  "pc.legendation-d-une-coupe-de-testicule": [
+   "svt.rep.appareils"
+  ],
+  "pc.mecanisme-d-une-synapse-chimique": [
+   "svt.neu.synapse"
+  ],
+  "pc.meiose-anormale-anomalie-chromosomique": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.anomalies"
+  ],
+  "pc.meiose-et-formation-de-spores": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.cycles"
+  ],
+  "pc.meiose-etapes-et-garniture-chromosomique": [
+   "svt.gen.mitose-meiose"
+  ],
+  "pc.memoire-immunitaire-lymphocytes-memoires": [
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "pc.modifications-de-l-endometre-au-microscope": [
+   "svt.rep.cycles"
+  ],
+  "pc.muqueuse-uterine-apres-fecondation": [
+   "svt.rep.cycles",
+   "svt.rep.fecondation"
+  ],
+  "pc.niveau-piezometrique-definition": [
+   "svt.geo.eaux"
+  ],
+  "pc.nombre-chromosomique-des-cellules-germinales": [
+   "svt.gen.mitose-meiose",
+   "svt.rep.gametogenese"
+  ],
+  "pc.nombre-de-genes-impliques-dans-la-couleur-des-sp": [
+   "svt.gen.cycles"
+  ],
+  "pc.origine-de-la-graine-transformation-de-l-ovule": [
+   "svt.rep.plantes"
+  ],
+  "pc.paleontologie-et-stratigraphie-interet-et-exempl": [
+   "svt.geo.datation"
+  ],
+  "pc.phenomenes-entre-stade-a-et-stade-b": [
+   "svt.rep.cycles"
+  ],
+  "pc.plantes-monoiques-dioiques-et-hermaphrodites": [
+   "svt.rep.plantes"
+  ],
+  "pc.position-du-niveau-piezometrique-nappe-libre-et-": [
+   "svt.geo.eaux"
+  ],
+  "pc.potentiel-d-action-phases-et-mecanisme-ionique": [
+   "svt.neu.potentiels"
+  ],
+  "pc.probabilite-d-enfant-atteint-de-cooley": [
+   "svt.gen.genealogie"
+  ],
+  "pc.probabilite-de-malade-dans-la-population": [
+   "svt.gen.genealogie"
+  ],
+  "pc.propagation-de-l-influx-nerveux-le-long-d-une-fi": [
+   "svt.neu.propagation"
+  ],
+  "pc.propagation-du-potentiel-d-action-le-long-d-un-a": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "pc.propriete-de-la-fibre-nerveuse-deduite-des-docum": [
+   "svt.neu.propagation"
+  ],
+  "pc.propriete-de-la-fibre-nerveuse-seuil-periode-ref": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "pc.propriete-du-message-nerveux-codage-en-frequence": [
+   "svt.neu.propagation"
+  ],
+  "pc.reactions-chimiques-de-la-contraction-musculaire": [
+   "svt.neu.muscle"
+  ],
+  "pc.recepteurs-a-l-insuline-cellules-hepatiques": [
+   "svt.reg.glycemie"
+  ],
+  "pc.recharge-musculaire-en-atp-voies-metaboliques": [
+   "svt.neu.muscle"
+  ],
+  "pc.reconstruction-d-un-circuit-neuronal": [
+   "svt.neu.integration"
+  ],
+  "pc.reflexe-myotatique-enregistrements-d1-et-d2": [
+   "svt.neu.reflexe"
+  ],
+  "pc.regulation-de-la-fsh-par-gnrh-et-testosterone": [
+   "svt.rep.hormones-homme"
+  ],
+  "pc.regulation-de-la-pression-arterielle": [
+   "svt.reg.pression"
+  ],
+  "pc.regulation-du-calcium-thyroide-et-parathyroides": [
+   "svt.reg.autres"
+  ],
+  "pc.rejet-de-greffe-immunologie": [
+   "svt.imm.soi"
+  ],
+  "pc.relation-niveau-piezometrique-et-pression-de-la-": [
+   "svt.geo.eaux"
+  ],
+  "pc.repartition-petrole-gaz-et-eau-dans-le-gisement": [
+   "svt.geo.ressources"
+  ],
+  "pc.reponse-tout-ou-rien-d-une-fibre": [
+   "svt.neu.propagation"
+  ],
+  "pc.retrocontroles-hormonaux-aux-jours-cles-du-cycle": [
+   "svt.rep.hormones-femme"
+  ],
+  "pc.risque-genetique-selon-antecedents-familiaux": [
+   "svt.gen.genealogie"
+  ],
+  "pc.roche-mere-roche-reservoir-et-roche-couverture": [
+   "svt.geo.ressources"
+  ],
+  "pc.role-de-l-stradiol-et-de-la-progesterone": [
+   "svt.rep.hormones-femme"
+  ],
+  "pc.role-des-cellules-de-sertoli-dans-la-spermatogen": [
+   "svt.rep.gametogenese",
+   "svt.rep.hormones-homme"
+  ],
+  "pc.role-des-recepteurs-musculaires-et-du-nerf-moteu": [
+   "svt.neu.reflexe"
+  ],
+  "pc.ru486-mode-d-action-sur-les-recepteurs": [
+   "svt.rep.contraception"
+  ],
+  "pc.schema-d-un-gisement-de-petrole-legendation": [
+   "svt.geo.ressources"
+  ],
+  "pc.schema-de-crossing-over-post-reductionnel": [
+   "svt.gen.linkage",
+   "svt.gen.cycles"
+  ],
+  "pc.schema-de-l-arnm-et-traduction": [
+   "svt.gen.expression"
+  ],
+  "pc.schema-fonctionnel-des-hormones-calciques": [
+   "svt.reg.autres"
+  ],
+  "pc.spectro.acceleration-ions": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "pc.spermatogenese-et-ovogenese-identification-des-p": [
+   "svt.rep.gametogenese"
+  ],
+  "pc.stimulation-croissante-d-une-fibre-nerveuse": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "pc.stimulations-et-reponses-d-une-chaine-nerveuse": [
+   "svt.neu.potentiels",
+   "svt.neu.integration"
+  ],
+  "pc.stockage-et-circulation-de-l-eau-souterraine": [
+   "svt.geo.eaux"
+  ],
+  "pc.structure-histologique-du-testicule-pubere": [
+   "svt.rep.appareils"
+  ],
+  "pc.structures-ovarienne-aux-temps-t1-t2-t3-et-t4": [
+   "svt.rep.cycles"
+  ],
+  "pc.succession-des-evenements-contraction-des-oreill": [
+   "svt.reg.coeur"
+  ],
+  "pc.synapse-medullaire-gaba-inhibiteur": [
+   "svt.neu.synapse"
+  ],
+  "pc.synapse-neuromusculaire-acetylcholine": [
+   "svt.neu.synapse"
+  ],
+  "pc.synthese-des-proteines-etapes-et-localisation": [
+   "svt.gen.expression"
+  ],
+  "pc.systeme-abo-et-independance-genetique": [
+   "svt.gen.dihybridisme",
+   "svt.imm.soi"
+  ],
+  "pc.taux-de-recombinaison-et-test-cross": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "pc.test-d-hyperglycemie-provoquee-diabete-de-type-1": [
+   "svt.reg.glycemie"
+  ],
+  "pc.transmission-neuromusculaire-curare-et-acetylcho": [
+   "svt.neu.synapse"
+  ],
+  "pc.transmission-synaptique-depolarisation-et-hyperp": [
+   "svt.neu.synapse"
+  ],
+  "pc.types-de-neurones-afferent-efferent-interneurone": [
+   "svt.neu.reflexe",
+   "svt.neu.integration"
+  ],
+  "pc.unites-hydrogeologiques-de-la-mauritanie": [
+   "svt.geo.eaux"
+  ],
+  "pc.vaccin-et-immunite-active": [
+   "svt.imm.memoire"
+  ],
+  "pc.vih-recepteur-cd4": [
+   "svt.imm.cellulaire",
+   "svt.imm.dysfonctionnements"
+  ],
+  "pc.vih-reponses-immunitaire-humorale-et-cellulaire": [
+   "svt.imm.humorale",
+   "svt.imm.cellulaire",
+   "svt.imm.dysfonctionnements"
+  ],
+  "pc.vih-structure-du-virus": [
+   "svt.imm.dysfonctionnements"
+  ],
+  "pc.vitesse-de-propagation-de-l-influx-nerveux": [
+   "svt.neu.propagation"
+  ],
+  "svt.abp-et-hormones": [
+   "svt.rep.hormones-homme"
+  ],
+  "svt.accoutumance-aux-substances-psychoactives": [
+   "svt.neu.synapse"
+  ],
+  "svt.acetylcholine": [
+   "svt.neu.synapse"
+  ],
+  "svt.action-hormonale-sur-la-muqueuse-uterine-protoco": [
+   "svt.rep.cycles"
+  ],
+  "svt.activite-musculaire": [
+   "svt.neu.muscle"
+  ],
+  "svt.adaptation-cardiaque-a-l-effort-tachycardie-phys": [
+   "svt.reg.coeur"
+  ],
+  "svt.adaptation-musculaire": [
+   "svt.neu.muscle"
+  ],
+  "svt.agglutination-des-pneumocoques-anticorps": [
+   "svt.imm.soi",
+   "svt.imm.humorale"
+  ],
+  "svt.aldosterone-mode-d-action-sur-l-excretion-sodee": [
+   "svt.reg.pression"
+  ],
+  "svt.allaitement-effets-sur-le-cycle-ovarien": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.allele-normal-et-allele-mute": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.allele-responsable-de-la-maladie": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.alleles-autosomiques": [
+   "svt.gen.monohybridisme",
+   "svt.gen.lie-sexe"
+  ],
+  "svt.amenorrhee-et-hormones": [
+   "svt.rep.contraception"
+  ],
+  "svt.amniocentese": [
+   "svt.gen.anomalies"
+  ],
+  "svt.amniocentese-colchicine-et-milieu-hypotonique": [
+   "svt.gen.anomalies"
+  ],
+  "svt.analyse-de-l-adn": [
+   "svt.gen.expression"
+  ],
+  "svt.analyse-de-la-descendance": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.analyse-genealogique": [
+   "svt.gen.genealogie"
+  ],
+  "svt.anatomie-de-l-ovaire-structures-du-cycle": [
+   "svt.rep.cycles"
+  ],
+  "svt.anatoxine-tetanique-vaccination-et-memoire": [
+   "svt.neu.synapse",
+   "svt.imm.memoire"
+  ],
+  "svt.angiotensine": [
+   "svt.reg.pression"
+  ],
+  "svt.angiotensine-vasoconstriction-et-secretion-d-ald": [
+   "svt.reg.pression"
+  ],
+  "svt.anomalie-chromosomique-et-phenotype-normal": [
+   "svt.gen.monohybridisme",
+   "svt.gen.anomalies"
+  ],
+  "svt.anomalie-chromosomique-formule-et-origine-meioti": [
+   "svt.gen.anomalies"
+  ],
+  "svt.anomalie-de-spermatogenese-traitement-hormonal": [
+   "svt.rep.gametogenese",
+   "svt.rep.contraception"
+  ],
+  "svt.anomalies-chromosomiques": [
+   "svt.gen.anomalies"
+  ],
+  "svt.anomalies-hereditaires": [
+   "svt.gen.genealogie"
+  ],
+  "svt.anticorps": [
+   "svt.imm.humorale"
+  ],
+  "svt.anticorps-anti-cellules-et-lymphocytes-t": [
+   "svt.imm.humorale",
+   "svt.imm.cellulaire",
+   "svt.reg.glycemie"
+  ],
+  "svt.anticorps-anti-recepteurs": [
+   "svt.imm.humorale"
+  ],
+  "svt.anticorps-anti-vih-chez-nouveau-ne-contamination": [
+   "svt.imm.humorale",
+   "svt.imm.dysfonctionnements"
+  ],
+  "svt.anticorps-structure-roles-et-serologie-typhoide": [
+   "svt.imm.humorale"
+  ],
+  "svt.appareil-genital-feminin": [
+   "svt.rep.appareils"
+  ],
+  "svt.aquifere-nappe-phreatique-et-gisement-de-petrole": [
+   "svt.geo.ressources",
+   "svt.geo.eaux"
+  ],
+  "svt.aquiferes": [
+   "svt.geo.eaux"
+  ],
+  "svt.arbre-genealogique-de-koumba": [
+   "svt.gen.genealogie"
+  ],
+  "svt.arbre-genealogique-et-mode-de-transmission": [
+   "svt.gen.genealogie"
+  ],
+  "svt.arc-reflexe": [
+   "svt.neu.reflexe"
+  ],
+  "svt.arc-reflexe-de-regulation-cardiaque-au-repos": [
+   "svt.neu.reflexe",
+   "svt.reg.coeur"
+  ],
+  "svt.arc-reflexe-et-plaque-motrice-ions-ca2": [
+   "svt.neu.reflexe",
+   "svt.neu.muscle"
+  ],
+  "svt.arc-reflexe-extension-et-flexion-localisee": [
+   "svt.neu.reflexe"
+  ],
+  "svt.asques-pre-reductionnels-et-post-reductionnels": [
+   "svt.gen.cycles"
+  ],
+  "svt.atp-hydrolyse-et-voies-de-regeneration-energetiq": [
+   "svt.neu.muscle"
+  ],
+  "svt.atrophie-gonadique-apres-ablation-hypophysaire": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.autofecondation-f1-echiquier-et-proportions": [
+   "svt.gen.monohybridisme",
+   "svt.rep.fecondation"
+  ],
+  "svt.autofecondation-f1-prevision-des-effectifs": [
+   "svt.gen.monohybridisme",
+   "svt.rep.fecondation"
+  ],
+  "svt.avortements-spontanes": [
+   "svt.gen.anomalies"
+  ],
+  "svt.barorecepteurs-du-sinus-carotidien-nerf-de-herin": [
+   "svt.reg.coeur",
+   "svt.reg.pression"
+  ],
+  "svt.bilan-o2-et-co2-origine-energetique-de-la-contra": [
+   "svt.neu.muscle"
+  ],
+  "svt.blocage-canaux-na-absence-de-potentiel-d-action": [
+   "svt.neu.potentiels"
+  ],
+  "svt.branches-motrices-vs-sensitives-experience-de-se": [
+   "svt.neu.reflexe"
+  ],
+  "svt.brassage-chromosomique-et-gametes": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.brassage-en-meiose-gametes-recombinants": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.brassage-en-prophase-i-schemas-meiotiques": [
+   "svt.gen.mitose-meiose"
+  ],
+  "svt.brassage-et-crossing-over": [
+   "svt.gen.linkage"
+  ],
+  "svt.brassage-interchromosomique": [
+   "svt.gen.dihybridisme"
+  ],
+  "svt.brassage-intrachromosomique": [
+   "svt.gen.linkage"
+  ],
+  "svt.calcitonine-thyroidienne-regulation-calcemique": [
+   "svt.reg.autres"
+  ],
+  "svt.calcul-de-distance-entre-points-d-enregistrement": [
+   "svt.neu.propagation"
+  ],
+  "svt.carte-a-trois-loci-distance-en-centimorgans": [
+   "svt.gen.linkage"
+  ],
+  "svt.carte-factorielle-de-trois-genes": [
+   "svt.gen.linkage"
+  ],
+  "svt.carte-factorielle-et-transmission-du-gene": [
+   "svt.gen.linkage"
+  ],
+  "svt.carte-genetique": [
+   "svt.gen.linkage"
+  ],
+  "svt.carte-genetique-avec-troisieme-locus-r": [
+   "svt.gen.linkage"
+  ],
+  "svt.carte-genetique-distances-x-et-y-en-cm": [
+   "svt.gen.linkage"
+  ],
+  "svt.cartes-factorielles": [
+   "svt.gen.linkage"
+  ],
+  "svt.cartes-genetiques": [
+   "svt.gen.linkage"
+  ],
+  "svt.cartographie-genetique": [
+   "svt.gen.linkage"
+  ],
+  "svt.cas-de-sterilite-et-fivete": [
+   "svt.rep.contraception"
+  ],
+  "svt.causes-de-la-sterilite": [
+   "svt.rep.contraception"
+  ],
+  "svt.causes-de-sterilite-et-traitements-associes": [
+   "svt.rep.contraception"
+  ],
+  "svt.cellule-effectrice-du-systeme-immunitaire": [
+   "svt.imm.humorale"
+  ],
+  "svt.cellule-en-meiose-gametes-et-proportions": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.monohybridisme"
+  ],
+  "svt.cellule-immunitaire-origine-et-role-des-anticorp": [
+   "svt.imm.humorale"
+  ],
+  "svt.cellules-a-et-b-en-fecondation": [
+   "svt.rep.fecondation"
+  ],
+  "svt.cellules-de-sertoli-et-leydig-cibles-des-gonadot": [
+   "svt.rep.hormones-homme"
+  ],
+  "svt.cellules-du-testicule-et-spermatogenese": [
+   "svt.rep.appareils",
+   "svt.rep.gametogenese"
+  ],
+  "svt.cellules-effectrices-lymphocytes-b-et-t": [
+   "svt.imm.humorale"
+  ],
+  "svt.cellules-et-du-pancreas-insuline-et-glucagon": [
+   "svt.reg.glycemie"
+  ],
+  "svt.cellules-germinales": [
+   "svt.rep.gametogenese"
+  ],
+  "svt.cellules-x-y-z-f-leydig-sertoli-follicule-ovocyt": [
+   "svt.rep.gametogenese",
+   "svt.rep.cycles"
+  ],
+  "svt.chaine-evenements-de-la-contraction-musculaire": [
+   "svt.neu.muscle"
+  ],
+  "svt.chaine-nerveuse-incomplete-experiences-a-b-c": [
+   "svt.neu.integration"
+  ],
+  "svt.chaine-neuronale-identification-et-trajet-de-l-i": [
+   "svt.neu.propagation",
+   "svt.neu.integration"
+  ],
+  "svt.choc-anaphylactique": [
+   "svt.imm.dysfonctionnements"
+  ],
+  "svt.chronaxie": [
+   "svt.neu.potentiels"
+  ],
+  "svt.circuit-nerveux-d-un-reflexe-monosynaptique": [
+   "svt.neu.synapse",
+   "svt.neu.reflexe",
+   "svt.neu.integration"
+  ],
+  "svt.circuit-neuronique": [
+   "svt.neu.integration"
+  ],
+  "svt.circuit-neuronique-nature-des-neurones": [
+   "svt.neu.integration"
+  ],
+  "svt.circuit-neuronique-potentiel-d-action-et-psp": [
+   "svt.neu.potentiels",
+   "svt.neu.integration"
+  ],
+  "svt.circuits-nerveux": [
+   "svt.neu.integration"
+  ],
+  "svt.cobaye-d1-immunite-secondaire-apres-primo-infect": [
+   "svt.imm.memoire"
+  ],
+  "svt.codage-du-message-nerveux-en-frequence": [
+   "svt.neu.propagation"
+  ],
+  "svt.communication-nerveuse": [
+   "svt.neu.integration"
+  ],
+  "svt.comparaison-de-l-excitabilite-de-deux-fibres": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.comparaison-de-l-information-genetique-des-cellu": [
+   "svt.gen.mitose-meiose"
+  ],
+  "svt.comparaison-des-coupes-uterines-selon-les-phases": [
+   "svt.rep.cycles"
+  ],
+  "svt.comparaison-des-cycles-reproducteurs-des-algues": [
+   "svt.gen.cycles"
+  ],
+  "svt.comparaison-des-reponses-humorale-et-cellulaire": [
+   "svt.imm.humorale",
+   "svt.imm.cellulaire"
+  ],
+  "svt.comparaison-des-reponses-specifiques": [
+   "svt.imm.humorale"
+  ],
+  "svt.comparaison-memoire-delai-et-effecteurs": [
+   "svt.imm.memoire"
+  ],
+  "svt.comparaison-muscle-cardiaque-et-squelettique": [
+   "svt.neu.muscle",
+   "svt.reg.coeur"
+  ],
+  "svt.comparaison-sujet-entraine-non-entraine": [
+   "svt.neu.muscle"
+  ],
+  "svt.comparaison-vaccination-et-serotherapie": [
+   "svt.imm.memoire"
+  ],
+  "svt.compatibilite-des-groupes-sanguins-dans-les-croi": [
+   "svt.gen.monohybridisme",
+   "svt.imm.soi"
+  ],
+  "svt.compatibilite-hypothese-et-resultats-experimenta": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.completion-du-tableau-d-enregistrements": [
+   "svt.neu.potentiels"
+  ],
+  "svt.completion-du-tableau-de-ddp": [
+   "svt.neu.potentiels"
+  ],
+  "svt.comportement-des-chromosomes-aux-etats-x2-et-x3": [
+   "svt.gen.mitose-meiose"
+  ],
+  "svt.comportement-des-chromosomes-lors-de-la-fecondat": [
+   "svt.gen.mitose-meiose",
+   "svt.rep.fecondation"
+  ],
+  "svt.condition-de-detection-du-pa-en-o4": [
+   "svt.neu.potentiels"
+  ],
+  "svt.conditions-de-l-ovulation": [
+   "svt.rep.cycles"
+  ],
+  "svt.conduction-nerveuse": [
+   "svt.neu.propagation"
+  ],
+  "svt.conjugaison-de-chlamydomonas-fusion-et-repos": [
+   "svt.gen.cycles"
+  ],
+  "svt.consequence-physiologique-de-la-longue-periode-r": [
+   "svt.neu.potentiels",
+   "svt.reg.coeur"
+  ],
+  "svt.consommation-d-o2-et-production-de-lactate-a-l-e": [
+   "svt.neu.synapse",
+   "svt.neu.muscle"
+  ],
+  "svt.continuite-axone-neurone-structure-b-et-a": [
+   "svt.neu.propagation"
+  ],
+  "svt.contraception": [
+   "svt.rep.contraception"
+  ],
+  "svt.contraception-a-base-hormonale-methodes-et-nivea": [
+   "svt.rep.contraception"
+  ],
+  "svt.contraception-hormonale": [
+   "svt.rep.contraception"
+  ],
+  "svt.contraction-en-anaerobiose-lactate": [
+   "svt.neu.muscle"
+  ],
+  "svt.contraction-musculaire": [
+   "svt.neu.muscle"
+  ],
+  "svt.controle-endocrinien-de-la-reproduction": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.controle-hypophysaire-des-gonades": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.cooperation-lymphocytes-t-et-b-dans-l-immunite": [
+   "svt.imm.cellulaire"
+  ],
+  "svt.corps-jaune-annotation-et-determinisme": [
+   "svt.rep.cycles"
+  ],
+  "svt.corps-jaune-legende-et-effets-hormonaux": [
+   "svt.rep.appareils",
+   "svt.rep.cycles"
+  ],
+  "svt.corps-jaunes-et-nombre-d-embryons": [
+   "svt.rep.cycles",
+   "svt.rep.fecondation"
+  ],
+  "svt.correspondance-figures-cytologiques-et-courbe-d-": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.adn"
+  ],
+  "svt.correspondance-resultats-adn-et-individus": [
+   "svt.gen.expression"
+  ],
+  "svt.coupe-de-testicule-et-d-ovaire-legendes-et-roles": [
+   "svt.rep.appareils"
+  ],
+  "svt.courbe-d-evolution-de-l-adn-lors-de-la-fecondati": [
+   "svt.rep.fecondation"
+  ],
+  "svt.courbe-de-lh-chez-a-b-et-c": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.courbe-de-quantite-d-adn-en-gametogenese": [
+   "svt.gen.adn",
+   "svt.rep.gametogenese"
+  ],
+  "svt.courbe-de-temperature-basale-et-ovulation": [
+   "svt.rep.cycles"
+  ],
+  "svt.courbe-de-temperature-et-cycle-sexuel": [
+   "svt.rep.cycles"
+  ],
+  "svt.courbe-intensite-amplitude-seuil-et-pa": [
+   "svt.neu.potentiels"
+  ],
+  "svt.courbes-d-anticorps-du-nourrisson-immunite-mater": [
+   "svt.imm.humorale"
+  ],
+  "svt.courbes-d-anticorps-vaccination-vs-infection-nat": [
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "svt.courbes-d-excitabilite-i-f-t": [
+   "svt.neu.potentiels"
+  ],
+  "svt.courbes-de-calcemie-hormones-p-et-t": [
+   "svt.rep.hormones-femme",
+   "svt.reg.autres"
+  ],
+  "svt.courbes-de-glycemie-identification-du-diabete": [
+   "svt.reg.glycemie"
+  ],
+  "svt.courbes-hormonales-paralleles-au-cycle": [
+   "svt.rep.cycles"
+  ],
+  "svt.courbes-intensite-reponse-neurone-et-muscle": [
+   "svt.neu.muscle"
+  ],
+  "svt.criteres-de-classement-des-chromosomes": [
+   "svt.gen.anomalies"
+  ],
+  "svt.croisement-de-f2-25-par-classe-phenotypique": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisement-de-grains-rides-et-violets": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisement-de-mais-dominance-et-epistasie": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisement-de-races-de-poules-proportions-f2": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisement-de-verification-confirmation-de-sidi": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisement-genetique": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisement-genetique-chez-la-drosophile": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisement-initial-et-dominance": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisement-mais-dominance-et-liaison-des-genes": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.croisement-monohybride": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisement-souris-dominance-et-independance-des-": [
+   "svt.gen.monohybridisme",
+   "svt.gen.dihybridisme"
+  ],
+  "svt.croisement-test-cross-genes-b-et-vg": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisements-de-verification-et-liaison-genetique": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.croisements-en-ruche-genotype-de-la-reine": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisements-et-echiquiers": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisements-genetiques": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.croisements-genetiques-chez-la-drosophile": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.crossing-over-et-gamete-recombinant": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.cycle-cellulaire": [
+   "svt.gen.adn",
+   "svt.imm.cellulaire"
+  ],
+  "svt.cycle-de-reproduction-chez-les-angiospermes": [
+   "svt.gen.cycles"
+  ],
+  "svt.cycle-de-vie-d-ectocarpus-gametes-et-alternance-": [
+   "svt.gen.monohybridisme",
+   "svt.gen.cycles"
+  ],
+  "svt.cycle-de-vie-des-angiospermes": [
+   "svt.gen.cycles"
+  ],
+  "svt.cycle-du-fucus-alternance-haplo-diplo": [
+   "svt.gen.cycles"
+  ],
+  "svt.cycle-menstruel": [
+   "svt.rep.cycles"
+  ],
+  "svt.cycle-menstruel-schema-hormonal-et-effet-de-ru48": [
+   "svt.rep.cycles",
+   "svt.rep.contraception"
+  ],
+  "svt.cycle-ovarien": [
+   "svt.rep.cycles"
+  ],
+  "svt.cycle-ovarien-hormones-et-structures": [
+   "svt.rep.cycles"
+  ],
+  "svt.cycle-sexuel-feminin": [
+   "svt.rep.cycles"
+  ],
+  "svt.daltonisme": [
+   "svt.gen.genealogie"
+  ],
+  "svt.daltonisme-allele-recessif-lie-a-l-x": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.daltonisme-lie-a-l-x-analyse-genealogique": [
+   "svt.gen.genealogie"
+  ],
+  "svt.debit-cardiaque-calcul-au-repos-et-a-l-effort": [
+   "svt.reg.coeur"
+  ],
+  "svt.delai-d-apparition-reponse-primaire-vs-secondair": [
+   "svt.imm.memoire"
+  ],
+  "svt.depolarisation": [
+   "svt.neu.potentiels"
+  ],
+  "svt.destruction-des-cellules-des-ilots-de-langerhans": [
+   "svt.reg.glycemie"
+  ],
+  "svt.determinisme-du-sexe": [
+   "svt.gen.lie-sexe"
+  ],
+  "svt.determinisme-du-sexe-chez-l-abeille-parthenogene": [
+   "svt.gen.lie-sexe"
+  ],
+  "svt.determinisme-hormonal-des-etapes": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.devenir-du-corps-jaune": [
+   "svt.rep.cycles"
+  ],
+  "svt.diabete": [
+   "svt.reg.glycemie"
+  ],
+  "svt.diabete-auto-immun-rat-bb-et-thymus": [
+   "svt.imm.cellulaire",
+   "svt.imm.dysfonctionnements",
+   "svt.reg.glycemie"
+  ],
+  "svt.diabete-de-type-1-origine-auto-immune": [
+   "svt.imm.dysfonctionnements",
+   "svt.reg.glycemie"
+  ],
+  "svt.diabete-de-type-i-vs-type-ii-recepteurs-et-insul": [
+   "svt.reg.glycemie"
+  ],
+  "svt.diabete-insulino-dependant-vs-resistant-a-l-insu": [
+   "svt.reg.glycemie"
+  ],
+  "svt.diabete-sucre-troubles-similaires-au-chien-depan": [
+   "svt.reg.glycemie"
+  ],
+  "svt.diagnostic-du-diabete-par-courbe-glycemique-post": [
+   "svt.reg.glycemie"
+  ],
+  "svt.diagnostic-prenatal": [
+   "svt.gen.anomalies"
+  ],
+  "svt.diagnostic-prenatal-definition-et-techniques": [
+   "svt.gen.anomalies"
+  ],
+  "svt.diametre-des-fibres-et-vitesse-de-conduction": [
+   "svt.neu.propagation"
+  ],
+  "svt.differences-pa-vs-psp-au-niveau-de-oa": [
+   "svt.neu.potentiels"
+  ],
+  "svt.differences-synapse-neuro-neuronique-plaque-motr": [
+   "svt.neu.synapse",
+   "svt.neu.muscle"
+  ],
+  "svt.dihybridisme-croisement-hambourg-leghorn": [
+   "svt.gen.monohybridisme",
+   "svt.gen.dihybridisme"
+  ],
+  "svt.discussion-des-hypotheses-de-transmission": [
+   "svt.neu.synapse"
+  ],
+  "svt.disparition-des-menstruations-et-grossesse": [
+   "svt.rep.cycles",
+   "svt.rep.fecondation"
+  ],
+  "svt.distance-8-cm-classes-parentales-et-recombinante": [
+   "svt.gen.linkage"
+  ],
+  "svt.distance-gene-centromere-chez-neurospora": [
+   "svt.gen.linkage",
+   "svt.gen.cycles"
+  ],
+  "svt.distance-gene-centromere-et-carte-factorielle": [
+   "svt.gen.linkage"
+  ],
+  "svt.distance-genetique-entre-genes-lies": [
+   "svt.gen.linkage"
+  ],
+  "svt.distance-genetique-recombinaison-b-et-vg": [
+   "svt.gen.linkage"
+  ],
+  "svt.diversite-des-anticorps-recombinaison-somatique": [
+   "svt.gen.linkage",
+   "svt.imm.humorale"
+  ],
+  "svt.dominance-et-phenotypes-parentaux": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.dominance-et-recessivite": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.dominance-incomplete-de-la-crete-en-rose": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.dominance-incomplete-genotypes-p1-et-p3": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.dosage-d-adn-cellules-germinales-x-y-z": [
+   "svt.gen.adn",
+   "svt.rep.gametogenese"
+  ],
+  "svt.dosage-de-l-adn": [
+   "svt.gen.adn"
+  ],
+  "svt.dosage-de-lh": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.dosage-du-sodium-role-renal-et-corticosurrenalie": [
+   "svt.reg.pression"
+  ],
+  "svt.dosage-hormonal-amenorrhee-et-gnrh": [
+   "svt.rep.hormones-femme",
+   "svt.rep.contraception"
+  ],
+  "svt.dosage-hormonal-x-et-y-datation-du-cycle": [
+   "svt.rep.cycles"
+  ],
+  "svt.dosage-p-et-t-variations-de-calcemie": [
+   "svt.reg.autres"
+  ],
+  "svt.dosages-hormonaux-urinaires-cycle-menstruel": [
+   "svt.rep.cycles"
+  ],
+  "svt.duree-de-propagation-et-vitesse-de-l-influx": [
+   "svt.neu.propagation"
+  ],
+  "svt.duree-du-cycle-et-courbe-de-h2": [
+   "svt.rep.cycles"
+  ],
+  "svt.duree-du-cycle-et-datation-ovulation-menstruatio": [
+   "svt.rep.cycles"
+  ],
+  "svt.duree-du-cycle-et-pic-thermique": [
+   "svt.rep.cycles"
+  ],
+  "svt.duree-et-hormones-du-cycle-ovarien": [
+   "svt.rep.cycles"
+  ],
+  "svt.ecg-et-tension-cardiaque-analyse-du-potentiel-d-": [
+   "svt.neu.potentiels",
+   "svt.reg.coeur"
+  ],
+  "svt.echiquier-de-croisement-f2": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.echiquier-f1-et-bilan-phenotypique": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.ecriture-de-genotypes-a-partir-de-donnees-geneal": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.effet-de-l-anatoxine": [
+   "svt.neu.synapse",
+   "svt.imm.memoire"
+  ],
+  "svt.effet-de-la-dilution-isotonique-sur-l-excitabili": [
+   "svt.neu.potentiels"
+  ],
+  "svt.effet-de-substances-chimiques-sur-la-synapse": [
+   "svt.neu.synapse"
+  ],
+  "svt.effet-des-corticosurrenales": [
+   "svt.reg.pression"
+  ],
+  "svt.effet-des-hormones-sur-myometre-et-endometre": [
+   "svt.rep.cycles"
+  ],
+  "svt.effet-des-substances-sur-la-transmission-nerveus": [
+   "svt.neu.synapse"
+  ],
+  "svt.effet-entero-insulinique-de-l-absorption-orale-d": [
+   "svt.reg.glycemie"
+  ],
+  "svt.effets-de-la-progesterone-et-des-strogenes-sur-l": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.effets-des-hormones-sur-l-uterus": [
+   "svt.rep.appareils"
+  ],
+  "svt.effets-des-substances-sur-les-synapses": [
+   "svt.neu.synapse"
+  ],
+  "svt.effets-du-sel-sur-l-organisme": [
+   "svt.reg.pression"
+  ],
+  "svt.electrophorese": [
+   "svt.gen.expression"
+  ],
+  "svt.electrophorese-adn-autosomal-vs-gonosomal-domina": [
+   "svt.gen.expression",
+   "svt.gen.monohybridisme",
+   "svt.gen.lie-sexe"
+  ],
+  "svt.electrophorese-adn-et-allele-de-la-maladie": [
+   "svt.gen.expression",
+   "svt.gen.monohybridisme"
+  ],
+  "svt.electrophorese-confirmation-de-l-hypothese": [
+   "svt.gen.expression"
+  ],
+  "svt.electrophorese-de-l-adn": [
+   "svt.gen.expression"
+  ],
+  "svt.electrophorese-deux-types-d-adn": [
+   "svt.gen.expression"
+  ],
+  "svt.electrophorese-et-conclusion-genetique": [
+   "svt.gen.expression"
+  ],
+  "svt.electrophorese-et-genotypes": [
+   "svt.gen.expression",
+   "svt.gen.monohybridisme"
+  ],
+  "svt.electrophorese-gene-non-autosomal": [
+   "svt.gen.expression",
+   "svt.gen.lie-sexe"
+  ],
+  "svt.electrophorese-heterozygote-ou-homozygote": [
+   "svt.gen.expression"
+  ],
+  "svt.electrophorese-maladie-dominante-liee-a-l-x": [
+   "svt.gen.expression"
+  ],
+  "svt.enchainement-des-evenements-jusqu-a-o3": [
+   "svt.neu.integration"
+  ],
+  "svt.endometre": [
+   "svt.rep.cycles"
+  ],
+  "svt.energie-de-la-contraction-musculaire-analyse-gaz": [
+   "svt.neu.muscle"
+  ],
+  "svt.enregistrement-avec-stimulations-simultanees": [
+   "svt.neu.potentiels"
+  ],
+  "svt.enregistrement-du-nerf-de-hering": [
+   "svt.reg.coeur"
+  ],
+  "svt.enregistrement-e1-potentiel-post-synaptique": [
+   "svt.neu.synapse"
+  ],
+  "svt.enregistrement-intracellulaire-vs-extracellulair": [
+   "svt.imm.cellulaire"
+  ],
+  "svt.enregistrements-electriques-d-un-arc-reflexe": [
+   "svt.neu.reflexe"
+  ],
+  "svt.enregistrements-o1-et-o2-pa-et-psp": [
+   "svt.neu.potentiels"
+  ],
+  "svt.enregistrements-o1-o4-types-de-neurones": [
+   "svt.neu.potentiels",
+   "svt.neu.integration"
+  ],
+  "svt.enregistrements-pre-et-post-synaptiques": [
+   "svt.neu.synapse"
+  ],
+  "svt.enzyme-de-restriction-compatibilite-des-extremit": [
+   "svt.gen.expression"
+  ],
+  "svt.enzyme-de-restriction-sites-complementaires-et-l": [
+   "svt.gen.expression"
+  ],
+  "svt.enzymes-de-l-acrosome": [
+   "svt.gen.expression"
+  ],
+  "svt.epistasie-et-genes-complementaires-couleur-des-b": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.etapes-de-la-conception-humaine": [
+   "svt.rep.fecondation"
+  ],
+  "svt.etapes-de-la-transmission-synaptique": [
+   "svt.neu.synapse"
+  ],
+  "svt.etapes-entre-fecondation-et-implantation": [
+   "svt.rep.fecondation"
+  ],
+  "svt.etat-des-femmes-a-b-c-a-partir-du-tableau-ovarie": [
+   "svt.rep.cycles"
+  ],
+  "svt.etats-de-la-cellule-lors-de-la-fecondation-quant": [
+   "svt.gen.adn",
+   "svt.rep.fecondation"
+  ],
+  "svt.evenements-e1-e2-e3-du-cycle": [
+   "svt.rep.cycles"
+  ],
+  "svt.evenements-e1-et-e2-ovulation-et-fecondation": [
+   "svt.rep.cycles",
+   "svt.rep.fecondation"
+  ],
+  "svt.evenements-entre-r1-et-r2": [
+   "svt.neu.potentiels"
+  ],
+  "svt.evolution-de-l-endometre-selon-les-phases": [
+   "svt.rep.cycles"
+  ],
+  "svt.evolution-de-la-progesterone-et-son-determinisme": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.evolution-des-structures-ovariennes-sur-28-jours": [
+   "svt.rep.cycles"
+  ],
+  "svt.evolution-et-comparaison-des-taux-hormonaux": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.evolution-folliculaire-follicule-primaire-a-corp": [
+   "svt.rep.cycles"
+  ],
+  "svt.evolution-folliculaire-selon-les-periodes-de-la-": [
+   "svt.rep.cycles"
+  ],
+  "svt.evolution-hormonale-sur-un-mois-precedent": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.excitabilite-des-fibres-nerveuses": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.excitabilite-nerveuse": [
+   "svt.neu.potentiels"
+  ],
+  "svt.experience-4-blocage-simultane-des-deux-nerfs-ca": [
+   "svt.reg.coeur"
+  ],
+  "svt.experience-b-deux-hypotheses-sur-blocage-synapti": [
+   "svt.neu.synapse"
+  ],
+  "svt.experience-c-confirmation-de-la-chaine-nerveuse": [
+   "svt.neu.integration"
+  ],
+  "svt.experience-proposee-role-des-corticosurrenales-s": [
+   "svt.neu.potentiels",
+   "svt.reg.pression"
+  ],
+  "svt.experiences-de-stimulation-neuronale": [
+   "svt.neu.potentiels"
+  ],
+  "svt.explication-de-l-etat-de-la-femme-c": [
+   "svt.gen.genealogie"
+  ],
+  "svt.extraits-placentaires-vs-hypophysaires": [
+   "svt.rep.hormones-femme",
+   "svt.rep.fecondation"
+  ],
+  "svt.extremites-cohesives-de-l-adn-recombinant": [
+   "svt.gen.linkage"
+  ],
+  "svt.f-tus-f-genotype-a-partir-de-l-electrophorese": [
+   "svt.gen.expression",
+   "svt.gen.monohybridisme"
+  ],
+  "svt.f2-et-crossing-over-echiquier": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.facilitation-et-inhibition-synaptiques-integrati": [
+   "svt.neu.synapse"
+  ],
+  "svt.famille-a-et-b-formes-x-et-y-de-la-maladie": [
+   "svt.gen.genealogie"
+  ],
+  "svt.fecondation": [
+   "svt.rep.fecondation"
+  ],
+  "svt.fecondation-chez-les-spermaphytes": [
+   "svt.rep.fecondation",
+   "svt.rep.plantes"
+  ],
+  "svt.fecondation-etapes-legendes-et-ordre-chronologiq": [
+   "svt.rep.appareils",
+   "svt.rep.fecondation"
+  ],
+  "svt.fecondation-evolution-de-la-quantite-d-adn": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.adn",
+   "svt.rep.fecondation"
+  ],
+  "svt.fecondation-in-vitro": [
+   "svt.rep.fecondation",
+   "svt.rep.contraception"
+  ],
+  "svt.fecondation-legendation-et-penetration": [
+   "svt.rep.fecondation"
+  ],
+  "svt.fecondation-nidation-et-hormones-urinaires": [
+   "svt.rep.hormones-femme",
+   "svt.rep.fecondation"
+  ],
+  "svt.femme-de-sidi-genotype-et-transmission-du-dalton": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.fenetre-de-fecondation": [
+   "svt.rep.fecondation"
+  ],
+  "svt.fermentation-lactique-en-anaerobiose": [
+   "svt.neu.muscle"
+  ],
+  "svt.fermentation-lactique-origine-de-l-acide-lactiqu": [
+   "svt.neu.muscle"
+  ],
+  "svt.figures-de-gametogenese-spermatogenese-et-ovogen": [
+   "svt.rep.gametogenese"
+  ],
+  "svt.fivete-indications-et-sterilite": [
+   "svt.rep.contraception"
+  ],
+  "svt.fixation-de-l-insuline-radioactive-sur-cellules-": [
+   "svt.reg.glycemie"
+  ],
+  "svt.fonction-endocrine-et-exocrine-du-pancreas": [
+   "svt.reg.glycemie"
+  ],
+  "svt.fonction-reproductrice": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.fonctionnement-des-testicules": [
+   "svt.rep.appareils"
+  ],
+  "svt.fonctions-des-anticorps": [
+   "svt.imm.humorale"
+  ],
+  "svt.fonctions-renales": [
+   "svt.reg.pression"
+  ],
+  "svt.fond-d-il-et-maladie-oculaire-hereditaire": [
+   "svt.gen.genealogie"
+  ],
+  "svt.formation-des-graines": [
+   "svt.rep.plantes"
+  ],
+  "svt.frequence-cardiaque-et-transplantation-cardiaque": [
+   "svt.reg.coeur"
+  ],
+  "svt.frequence-des-heterozygotes-dans-la-population": [
+   "svt.gen.genealogie"
+  ],
+  "svt.fsh-et-lh": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.fsh-et-lh-action-sur-cellules-testiculaires": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.fsh-et-spermatogenese": [
+   "svt.rep.gametogenese",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.fsh-identification-et-role": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.fuseau-neuromusculaire-enregistrements-n2-et-n3": [
+   "svt.neu.reflexe"
+  ],
+  "svt.fuseau-neuromusculaire-et-arc-reflexe": [
+   "svt.neu.reflexe"
+  ],
+  "svt.fuseau-neuromusculaire-synapses-f-a-et-f-b": [
+   "svt.neu.synapse",
+   "svt.neu.reflexe"
+  ],
+  "svt.gametes-de-f1-et-proportions-attendues": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.gametes-et-descendance-risques-genetiques": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.gametes-et-proportions-du-croisement-1": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.gametogenese": [
+   "svt.rep.gametogenese"
+  ],
+  "svt.gametogenese-etapes-en-testicule-et-ovaire": [
+   "svt.rep.appareils",
+   "svt.rep.gametogenese"
+  ],
+  "svt.gametogenese-etapes-lieux-et-produits-cellulaire": [
+   "svt.rep.gametogenese",
+   "svt.imm.cellulaire"
+  ],
+  "svt.garniture-chromosomique-des-cellules-gametiques-": [
+   "svt.rep.gametogenese",
+   "svt.rep.fecondation"
+  ],
+  "svt.gene-de-la-barbiche-heredite-liee-au-sexe": [
+   "svt.gen.lie-sexe",
+   "svt.gen.genealogie"
+  ],
+  "svt.gene-r-heredite-liee-au-sexe-chez-drosophile": [
+   "svt.gen.monohybridisme",
+   "svt.gen.lie-sexe",
+   "svt.gen.genealogie"
+  ],
+  "svt.genes-autosomiques": [
+   "svt.gen.lie-sexe"
+  ],
+  "svt.genes-lies-a-l-x-phenotypes-selon-le-sexe": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.genes-lies-ou-independants": [
+   "svt.gen.linkage"
+  ],
+  "svt.genes-lies-sur-un-chromosome-propositions-de-moh": [
+   "svt.gen.linkage"
+  ],
+  "svt.genes-sur-chromosomes-differents-independance-en": [
+   "svt.gen.monohybridisme",
+   "svt.gen.dihybridisme"
+  ],
+  "svt.genetique-des-anomalies-recessives-et-liees-au-s": [
+   "svt.gen.genealogie"
+  ],
+  "svt.genetique-des-drosophiles": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genetique-des-haploides-neurospora": [
+   "svt.gen.cycles"
+  ],
+  "svt.genetique-dihybride-deux-caracteres-independants": [
+   "svt.gen.dihybridisme"
+  ],
+  "svt.genetique-du-tabac-genotypes-et-proportions": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genetique-mendelienne": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genetique-moleculaire": [
+   "svt.gen.expression"
+  ],
+  "svt.genetique.caryotype-meiose": [
+   "svt.gen.anomalies"
+  ],
+  "svt.genetique.pedigree": [
+   "svt.gen.genealogie"
+  ],
+  "svt.genie-genetique-production-d-insuline-humaine": [
+   "svt.gen.expression",
+   "svt.reg.glycemie"
+  ],
+  "svt.genotype-d-un-garcon-e3-explication": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genotype-de-l-enfant-attendu-de-habi": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genotype-et-phenotype-definitions": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genotypes": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genotypes-de-m-et-n-expliquant-la-descendance": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genotypes-des-individus-d-un-arbre-genealogique": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.genotypes-et-explication-des-jumelles-discordant": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genotypes-et-probabilites-iii1-iii2": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.genotypes-i2-ii2-iii1-et-f-tus": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genotypes-iii4-et-iii5-jumeaux-monozygotes-ou-di": [
+   "svt.gen.monohybridisme",
+   "svt.gen.anomalies"
+  ],
+  "svt.genotypes-parents-et-f1": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genotypes-parents-et-f1-drosophiles-races-pures": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.genotypes-parents-gris-prune-et-noir-clair": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.geographie-geologique-de-la-mauritanie": [
+   "svt.geo.ressources"
+  ],
+  "svt.gisements-de-petrole": [
+   "svt.geo.ressources"
+  ],
+  "svt.glycemie-et-glycosurie-valeurs-normales": [
+   "svt.reg.glycemie"
+  ],
+  "svt.glycemie-glycosurie-et-animal-depancreate": [
+   "svt.reg.glycemie"
+  ],
+  "svt.goitre-endemique-apport-d-iode-et-role-thyroidie": [
+   "svt.reg.autres"
+  ],
+  "svt.graphe-de-h1-chez-une-femme-y": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.graphique-delai-distance-et-vitesse-de-propagati": [
+   "svt.neu.propagation"
+  ],
+  "svt.graphique-delai-en-fonction-de-la-distance": [
+   "svt.neu.propagation"
+  ],
+  "svt.graphique-des-hormones-h1-et-h2-strogenes-et-pro": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.greffe": [
+   "svt.imm.soi"
+  ],
+  "svt.greffe-et-rejet-types-et-courbes-de-survie": [
+   "svt.imm.soi"
+  ],
+  "svt.greffes-et-compatibilite": [
+   "svt.imm.soi"
+  ],
+  "svt.grenouille-decerebree": [
+   "svt.neu.reflexe"
+  ],
+  "svt.grossesse": [
+   "svt.rep.fecondation"
+  ],
+  "svt.grossesse-et-jumeaux": [
+   "svt.gen.anomalies",
+   "svt.rep.fecondation"
+  ],
+  "svt.grossesse-et-placenta": [
+   "svt.rep.fecondation"
+  ],
+  "svt.grossesse-gemellaire-un-corps-jaune-deux-embryon": [
+   "svt.rep.cycles",
+   "svt.rep.fecondation"
+  ],
+  "svt.groupes-sanguins-abo-attribution-parent-enfant": [
+   "svt.imm.soi"
+  ],
+  "svt.hcg-et-detection-de-grossesse": [
+   "svt.rep.fecondation"
+  ],
+  "svt.heredite": [
+   "svt.gen.genealogie"
+  ],
+  "svt.heredite-autosomale-ou-gonosomique": [
+   "svt.gen.lie-sexe",
+   "svt.gen.genealogie"
+  ],
+  "svt.heredite-chez-la-drosophile": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.heredite-chez-les-abeilles": [
+   "svt.gen.lie-sexe",
+   "svt.gen.genealogie"
+  ],
+  "svt.heredite-de-la-couleur-dominance-incomplete-et-h": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.heredite-de-la-taille-des-oreilles-dominance-inc": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.heredite-humaine-suite-du-sujet-muscle-immunite": [
+   "svt.gen.genealogie",
+   "svt.neu.muscle"
+  ],
+  "svt.heredite-liee-au-sexe": [
+   "svt.gen.lie-sexe",
+   "svt.gen.genealogie"
+  ],
+  "svt.heredite-mendelienne": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.histamine": [
+   "svt.imm.dysfonctionnements"
+  ],
+  "svt.histologie-des-testicules": [
+   "svt.rep.appareils"
+  ],
+  "svt.homeostasie": [
+   "svt.reg.pression"
+  ],
+  "svt.homeostasie-calcique": [
+   "svt.reg.pression",
+   "svt.reg.autres"
+  ],
+  "svt.hormone-hcg": [
+   "svt.rep.fecondation"
+  ],
+  "svt.hormone-intestinale-hypoglycemiante-effet-sur-gl": [
+   "svt.reg.glycemie"
+  ],
+  "svt.hormones": [
+   "svt.rep.hormones-femme",
+   "svt.reg.glycemie"
+  ],
+  "svt.hormones-de-la-grossesse": [
+   "svt.rep.fecondation"
+  ],
+  "svt.hormones-de-la-reproduction": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.hormones-declenchant-ovulation-et-menstruation": [
+   "svt.rep.cycles"
+  ],
+  "svt.hormones-du-cycle-sexuel-fsh-lh-strogenes-proges": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.hormones-et-leurs-fonctions": [
+   "svt.rep.hormones-femme",
+   "svt.reg.glycemie"
+  ],
+  "svt.hormones-et-leurs-roles": [
+   "svt.rep.hormones-femme",
+   "svt.reg.glycemie"
+  ],
+  "svt.hormones-ovariennes-h1-et-h2": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.hormones-parathyroidienne-et-thyroidienne": [
+   "svt.reg.autres"
+  ],
+  "svt.hormones-secretees-par-follicule-et-corps-jaune": [
+   "svt.rep.cycles"
+  ],
+  "svt.hormones-sexuelles": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.hormones-sexuelles-effet-sur-prostate-et-uterus": [
+   "svt.rep.appareils",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.hormones-urinaires-a-et-b-identification": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.hydrogeologie-de-la-mauritanie": [
+   "svt.geo.ressources",
+   "svt.geo.eaux"
+  ],
+  "svt.hypercalcemie-et-hypocalcemie-reponses-hormonale": [
+   "svt.reg.autres"
+  ],
+  "svt.hyperparathyroidie": [
+   "svt.reg.autres"
+  ],
+  "svt.hyperparathyroidie-et-demineralisation-osseuse": [
+   "svt.reg.autres"
+  ],
+  "svt.hypertension-renovasculaire": [
+   "svt.reg.pression"
+  ],
+  "svt.hypophyse-et-maturation-gonadique": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.hypophysectomie-et-caracteres-sexuels-secondaire": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.hypotheses-de-sterilite-chez-b-et-c": [
+   "svt.rep.contraception"
+  ],
+  "svt.hypotheses-sur-baisse-de-h1-apres-j18": [
+   "svt.rep.cycles"
+  ],
+  "svt.hypovolemie": [
+   "svt.reg.pression"
+  ],
+  "svt.identification-de-h1-h2-h3": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.identification-de-l-hormone-h1-lh": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.identification-des-hormones-a-et-b": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.identification-des-nerfs-sympathique-et-parasymp": [
+   "svt.reg.coeur"
+  ],
+  "svt.identification-des-phases-de-meiose-et-mitose": [
+   "svt.gen.mitose-meiose"
+  ],
+  "svt.identification-des-strogenes-et-progesterone-sur": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.igg-maternelles-origine-et-justification": [
+   "svt.imm.humorale"
+  ],
+  "svt.immunisation-du-lapin-par-injection-de-hcg": [
+   "svt.rep.fecondation"
+  ],
+  "svt.immunite-active-apres-anatoxine-memoire-a-long-t": [
+   "svt.neu.synapse",
+   "svt.imm.memoire"
+  ],
+  "svt.immunite-active-par-anatoxine-diphterique": [
+   "svt.neu.synapse",
+   "svt.imm.memoire"
+  ],
+  "svt.immunite-antituberculeuse-bcg-et-memoire-immunit": [
+   "svt.imm.humorale",
+   "svt.imm.cellulaire",
+   "svt.imm.memoire"
+  ],
+  "svt.immunite-contre-le-bacille-de-koch": [
+   "svt.imm.cellulaire"
+  ],
+  "svt.immunite-humorale-et-immunite-cellulaire": [
+   "svt.imm.humorale",
+   "svt.imm.cellulaire"
+  ],
+  "svt.immunite-specifique": [
+   "svt.imm.humorale",
+   "svt.imm.cellulaire"
+  ],
+  "svt.implantation-embryonnaire": [
+   "svt.rep.fecondation"
+  ],
+  "svt.inhibition-et-excitation-synaptique-x-y": [
+   "svt.neu.potentiels",
+   "svt.neu.synapse"
+  ],
+  "svt.injection-d-extraits-thyroidiens-traitement-de-l": [
+   "svt.rep.contraception",
+   "svt.reg.autres"
+  ],
+  "svt.injection-hormonale": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.inserion-d-un-gene-humain-dans-un-plasmide-bacte": [
+   "svt.gen.expression"
+  ],
+  "svt.insuline-et-glucagon-roles-et-facteurs-de-secret": [
+   "svt.reg.glycemie"
+  ],
+  "svt.insuline-radioactive-captation-musculaire": [
+   "svt.reg.glycemie"
+  ],
+  "svt.integration-neuronale-au-niveau-de-m": [
+   "svt.neu.integration"
+  ],
+  "svt.integration-synaptique": [
+   "svt.neu.synapse",
+   "svt.neu.integration"
+  ],
+  "svt.interactions-hormonales": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.interpretation-d-une-electrophorese-adn-a-bande-": [
+   "svt.gen.expression"
+  ],
+  "svt.interpretation-des-proportions-en-f2-et-test-cro": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.interpretation-serologique-contamination-materne": [
+   "svt.imm.humorale"
+  ],
+  "svt.interpretation-statistique-du-dihybridisme": [
+   "svt.gen.dihybridisme"
+  ],
+  "svt.jumeaux-et-chromosomes": [
+   "svt.gen.anomalies"
+  ],
+  "svt.jumeaux-vrais-ou-faux-justification": [
+   "svt.gen.anomalies"
+  ],
+  "svt.lactation": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.lactation-prolactine-strogenes-et-progesterone": [
+   "svt.rep.hormones-femme",
+   "svt.neu.muscle"
+  ],
+  "svt.legende-d-un-schema-immunitaire": [
+   "svt.rep.appareils",
+   "svt.imm.humorale"
+  ],
+  "svt.legende-des-formations-et-structures-de-l-ovaire": [
+   "svt.rep.appareils"
+  ],
+  "svt.liaison-genetique": [
+   "svt.gen.linkage"
+  ],
+  "svt.liaison-genetique-position-des-genes-n-et-b": [
+   "svt.gen.linkage"
+  ],
+  "svt.lieux-de-deroulement-des-reponses-specifiques": [
+   "svt.imm.humorale"
+  ],
+  "svt.linkage-et-distance-genetique": [
+   "svt.gen.linkage"
+  ],
+  "svt.linkage-et-ecart-a-l-independance": [
+   "svt.gen.dihybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.localisation-chromosomique-du-gene": [
+   "svt.gen.genealogie"
+  ],
+  "svt.localisation-d-un-gene-sur-autosome-ou-chromosom": [
+   "svt.gen.lie-sexe"
+  ],
+  "svt.localisation-des-genes": [
+   "svt.gen.genealogie"
+  ],
+  "svt.localisation-du-gene-responsable": [
+   "svt.gen.genealogie"
+  ],
+  "svt.loi-de-mendel": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.maintien-de-la-grossesse": [
+   "svt.rep.fecondation"
+  ],
+  "svt.maladie-auto-immune-classe-igg-et-paralysie-neon": [
+   "svt.imm.humorale",
+   "svt.imm.dysfonctionnements"
+  ],
+  "svt.maladie-de-gaucher": [
+   "svt.gen.genealogie"
+  ],
+  "svt.maladie-recessive-ou-dominante-autosomale-ou-lie": [
+   "svt.gen.lie-sexe"
+  ],
+  "svt.maladies-genetiques": [
+   "svt.gen.genealogie"
+  ],
+  "svt.maladies-hereditaires": [
+   "svt.gen.genealogie"
+  ],
+  "svt.mecanisme-synaptique-depolarisation-et-hyperpola": [
+   "svt.neu.potentiels",
+   "svt.neu.synapse"
+  ],
+  "svt.mecanismes-ioniques": [
+   "svt.neu.potentiels"
+  ],
+  "svt.meiose": [
+   "svt.gen.mitose-meiose"
+  ],
+  "svt.meiose-anormale-asque-post-reductionnel": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.anomalies",
+   "svt.gen.cycles"
+  ],
+  "svt.meiose-apres-conjugaison-formation-de-spores": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.cycles"
+  ],
+  "svt.meiose-et-fecondation-interets-genetiques": [
+   "svt.gen.mitose-meiose",
+   "svt.rep.fecondation"
+  ],
+  "svt.meiose-moment-dans-la-vie-et-role-en-gametogenes": [
+   "svt.gen.mitose-meiose",
+   "svt.rep.gametogenese"
+  ],
+  "svt.memoire-immunitaire": [
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "svt.memoire-immunitaire-comparaison-des-deux-voies": [
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "svt.menopause": [
+   "svt.rep.contraception"
+  ],
+  "svt.mere-saine-de-p2-information-genetique": [
+   "svt.gen.genealogie"
+  ],
+  "svt.message-nerveux": [
+   "svt.neu.propagation"
+  ],
+  "svt.methode-thermique-et-echec-de-contraception": [
+   "svt.rep.contraception"
+  ],
+  "svt.methode-thermique-et-methodes-contraceptives-alt": [
+   "svt.rep.contraception"
+  ],
+  "svt.methodes-contraceptives": [
+   "svt.rep.contraception"
+  ],
+  "svt.mode-d-action-des-neurotransmetteurs": [
+   "svt.neu.synapse"
+  ],
+  "svt.mode-d-action-du-vih-sur-les-lymphocytes-t": [
+   "svt.imm.cellulaire",
+   "svt.imm.dysfonctionnements"
+  ],
+  "svt.mode-d-action-sur-les-recepteurs-post-synaptique": [
+   "svt.neu.synapse"
+  ],
+  "svt.mode-de-transmission-dominant-lie-a-l-x": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.modele-clonal-de-la-reponse-immunitaire": [
+   "svt.imm.humorale"
+  ],
+  "svt.modifications-cellulaires-et-consequences-hormon": [
+   "svt.imm.cellulaire"
+  ],
+  "svt.modifications-de-l-endometre-au-cours-du-cycle": [
+   "svt.rep.cycles"
+  ],
+  "svt.modifications-histologiques-de-l-endometre": [
+   "svt.rep.cycles"
+  ],
+  "svt.moments-de-la-spermatogenese-et-de-l-ovogenese": [
+   "svt.rep.gametogenese"
+  ],
+  "svt.moments-du-deroulement-de-la-meiose-i-et-ii": [
+   "svt.gen.mitose-meiose"
+  ],
+  "svt.motoneurone-extenseur-vs-flechisseur": [
+   "svt.neu.reflexe"
+  ],
+  "svt.myasthenie": [
+   "svt.neu.synapse"
+  ],
+  "svt.myasthenie-anticorps-anti-recepteurs-a-acetylcho": [
+   "svt.neu.synapse",
+   "svt.imm.humorale"
+  ],
+  "svt.myasthenie-enregistrement-electrique-et-defaut-n": [
+   "svt.neu.synapse"
+  ],
+  "svt.myofibrilles-identification-des-etats-et-organit": [
+   "svt.neu.muscle"
+  ],
+  "svt.myothermie-chaleur-initiale-et-retardee": [
+   "svt.neu.muscle"
+  ],
+  "svt.nappes-phreatiques": [
+   "svt.geo.eaux"
+  ],
+  "svt.nature-de-la-synapse-n1-n2": [
+   "svt.neu.synapse"
+  ],
+  "svt.nature-des-synapses-et-potentiels-post-synaptiqu": [
+   "svt.neu.synapse"
+  ],
+  "svt.nature-des-synapses-s1-s2-et-s3": [
+   "svt.neu.synapse"
+  ],
+  "svt.nerf-pneumogastrique": [
+   "svt.reg.coeur"
+  ],
+  "svt.nerfs-cardiaques-a-et-b-pression-arterielle": [
+   "svt.reg.coeur",
+   "svt.reg.pression"
+  ],
+  "svt.nerfs-cardiaques-frequence-cardiaque-a-l-effort": [
+   "svt.reg.coeur"
+  ],
+  "svt.nerfs-sympathiques-et-pincement-carotidien": [
+   "svt.reg.pression"
+  ],
+  "svt.neurone-parties-a-b-c-et-organites": [
+   "svt.neu.integration"
+  ],
+  "svt.neurones-a-b-c-excitateur-inhibiteur-interneuron": [
+   "svt.neu.reflexe"
+  ],
+  "svt.neurotransmetteurs-excitateurs-aspartate-et-inhi": [
+   "svt.neu.synapse"
+  ],
+  "svt.neurotransmetteurs-x-y-z-lieu-et-effet": [
+   "svt.neu.synapse"
+  ],
+  "svt.nidation": [
+   "svt.rep.fecondation"
+  ],
+  "svt.niveau-piezometrique": [
+   "svt.geo.eaux"
+  ],
+  "svt.nombre-de-chromosomes-des-cellules-germinales": [
+   "svt.gen.mitose-meiose",
+   "svt.rep.gametogenese"
+  ],
+  "svt.nombre-de-chromosomes-des-elements-de-fecondatio": [
+   "svt.gen.mitose-meiose",
+   "svt.rep.fecondation"
+  ],
+  "svt.noradrenaline": [
+   "svt.neu.synapse"
+  ],
+  "svt.obtention-d-une-lignee-pure-par-selection": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.ordre-chronologique-des-etapes-a-b-c": [
+   "svt.rep.fecondation"
+  ],
+  "svt.ordre-d-utilisation-atp-phosphocreatine-et-glyco": [
+   "svt.neu.muscle",
+   "svt.reg.glycemie"
+  ],
+  "svt.organe-x-placenta-et-ses-effets": [
+   "svt.rep.fecondation"
+  ],
+  "svt.organes-lymphoides-lieu-des-reponses-specifiques": [
+   "svt.imm.humorale"
+  ],
+  "svt.organes-o1-o2-o3-de-la-reproduction": [
+   "svt.rep.appareils"
+  ],
+  "svt.origine-de-la-substance-s": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.ovariectomie": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.ovariectomie-et-dependance-uterine-aux-ovaires": [
+   "svt.rep.appareils",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.ovariectomie-et-hormones-hypophysaires": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.ovocyte-ii-structure-et-role-dans-la-fecondation": [
+   "svt.rep.gametogenese",
+   "svt.rep.fecondation"
+  ],
+  "svt.ovogenese": [
+   "svt.rep.gametogenese"
+  ],
+  "svt.ovogenese-stades-dans-l-oviducte": [
+   "svt.rep.gametogenese",
+   "svt.rep.cycles"
+  ],
+  "svt.ovulation-definition-et-structures": [
+   "svt.rep.cycles"
+  ],
+  "svt.ovulation-et-menstruation-dates": [
+   "svt.rep.cycles"
+  ],
+  "svt.ovulation-figures-et-moment-du-cycle": [
+   "svt.rep.cycles"
+  ],
+  "svt.ovulation-formule-chromosomique-n-23-et-meiose-i": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.anomalies",
+   "svt.rep.cycles"
+  ],
+  "svt.ovulation-menstruation-et-endometre": [
+   "svt.rep.cycles"
+  ],
+  "svt.ovulation-schema-et-hormones-hypophysaires": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.paleontologie-et-stratigraphie": [
+   "svt.geo.datation"
+  ],
+  "svt.pancreas-artificiel": [
+   "svt.reg.glycemie"
+  ],
+  "svt.pancreas-mixte-exocrine-et-endocrine": [
+   "svt.reg.glycemie"
+  ],
+  "svt.parabiose-et-puberte-precoce": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.parathormone-augmentation-de-la-calcemie": [
+   "svt.reg.autres"
+  ],
+  "svt.parathormone-et-calcitonine-relations-avec-le-ca": [
+   "svt.reg.autres"
+  ],
+  "svt.parathormone-et-thyrocalcitonine-effets-opposes": [
+   "svt.reg.autres"
+  ],
+  "svt.parathyroides-role-sur-la-calcemie": [
+   "svt.reg.autres"
+  ],
+  "svt.parties-de-neurones-detruites-a-b-c-d": [
+   "svt.neu.integration"
+  ],
+  "svt.penetration-du-spermatozoide": [
+   "svt.rep.fecondation"
+  ],
+  "svt.periode-de-fecondation-possible": [
+   "svt.rep.fecondation"
+  ],
+  "svt.periode-refractaire-absolue-et-relative": [
+   "svt.neu.potentiels"
+  ],
+  "svt.periode-refractaire-muscle-cardiaque-vs-squelett": [
+   "svt.neu.potentiels",
+   "svt.neu.muscle",
+   "svt.reg.coeur"
+  ],
+  "svt.periode-refractaire-stimulations-i1-et-i2": [
+   "svt.neu.potentiels"
+  ],
+  "svt.phase-effectrice-lymphocytes-t-et-macrophages": [
+   "svt.imm.cellulaire",
+   "svt.imm.non-specifique"
+  ],
+  "svt.phases-de-l-endometre-et-activite-du-myometre": [
+   "svt.rep.cycles"
+  ],
+  "svt.phases-de-la-fecondation-segments-du-graphique-a": [
+   "svt.rep.fecondation"
+  ],
+  "svt.phases-serologiques-convalescence-infection-mala": [
+   "svt.imm.humorale"
+  ],
+  "svt.phenomene-biologique-chez-les-angiospermes": [
+   "svt.gen.cycles"
+  ],
+  "svt.phenomenes-biologiques-de-reproduction": [
+   "svt.rep.fecondation"
+  ],
+  "svt.phenomenes-de-la-reproduction-humaine": [
+   "svt.rep.fecondation"
+  ],
+  "svt.phenomenes-de-la-reproduction-ordre-chronologiqu": [
+   "svt.rep.fecondation"
+  ],
+  "svt.phenomenes-electriques-dans-les-fibres-nerveuses": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.phenomenes-electriques-neuronaux": [
+   "svt.neu.potentiels"
+  ],
+  "svt.phenotypes-et-genotypes-des-enfants": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.phosphocreatine-regeneration-energetique-muscula": [
+   "svt.neu.muscle"
+  ],
+  "svt.physiologie-de-l-endometre": [
+   "svt.rep.cycles"
+  ],
+  "svt.physiologie-nerveuse": [
+   "svt.neu.integration"
+  ],
+  "svt.pic-de-lh-et-transformation-en-corps-jaune": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.pilule-abortive-utilisation-contraceptive-de-ru4": [
+   "svt.rep.contraception"
+  ],
+  "svt.plantes-monoiques-et-dioiques": [
+   "svt.rep.plantes"
+  ],
+  "svt.plasmide-recombinant-et-enzyme-de-restriction": [
+   "svt.gen.expression",
+   "svt.gen.linkage"
+  ],
+  "svt.plasmide-recombinant-schema-et-zones-de-ligation": [
+   "svt.gen.expression",
+   "svt.gen.linkage"
+  ],
+  "svt.plasmocytes-et-nature-des-immunoglobulines": [
+   "svt.imm.humorale"
+  ],
+  "svt.polysynodisme-du-nerf": [
+   "svt.neu.propagation"
+  ],
+  "svt.polysynodisme-du-nerf-vitesses-d-influx": [
+   "svt.neu.propagation"
+  ],
+  "svt.polysynodisme-et-amplitude-des-potentiels-d-acti": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.position-des-genes-sur-les-chromosomes": [
+   "svt.gen.linkage"
+  ],
+  "svt.position-relative-des-genes": [
+   "svt.gen.linkage"
+  ],
+  "svt.possibilite-d-un-frere-de-groupe-o": [
+   "svt.gen.genealogie"
+  ],
+  "svt.potentiel-d-action-milieux-et-poisons-ioniques": [
+   "svt.neu.potentiels"
+  ],
+  "svt.potentiel-d-action-propriete-tout-ou-rien": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.potentiel-d-action-seuil-et-intensite-critique": [
+   "svt.neu.potentiels"
+  ],
+  "svt.potentiel-d-action-vitesse-de-propagation": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.potentiel-de-recepteur": [
+   "svt.neu.potentiels"
+  ],
+  "svt.potentiel-de-recepteur-propriete-graduee": [
+   "svt.neu.potentiels"
+  ],
+  "svt.potentiel-de-repos": [
+   "svt.neu.potentiels"
+  ],
+  "svt.potentiel-de-repos-et-seuil-d-excitation": [
+   "svt.neu.potentiels"
+  ],
+  "svt.potentiel-local-et-potentiel-d-action": [
+   "svt.neu.potentiels"
+  ],
+  "svt.potentiels-d-action": [
+   "svt.neu.potentiels"
+  ],
+  "svt.potentiels-post-synaptiques-excitateurs-et-inhib": [
+   "svt.neu.synapse"
+  ],
+  "svt.pourcentage-de-gamete-parental-et-repartition": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.pourcentages-theoriques-par-couple-de-genes": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.ppse-et-ppsi": [
+   "svt.neu.synapse"
+  ],
+  "svt.precision-des-mouvements-oculaires-vs-pied": [
+   "svt.neu.integration"
+  ],
+  "svt.preparation-de-l-endometre-et-activite-sexuelle-": [
+   "svt.rep.cycles",
+   "svt.rep.fecondation"
+  ],
+  "svt.principe-du-test-immunologique-de-grossesse": [
+   "svt.rep.fecondation"
+  ],
+  "svt.probabilite-d-enfant-atteint-parents-normaux": [
+   "svt.gen.genealogie"
+  ],
+  "svt.probabilite-de-f-tus-sain": [
+   "svt.gen.genealogie"
+  ],
+  "svt.probabilite-de-grossesse-viable-apres-translocat": [
+   "svt.gen.genealogie",
+   "svt.rep.fecondation"
+  ],
+  "svt.probabilite-et-proportion-d-heterozygotes": [
+   "svt.gen.genealogie"
+  ],
+  "svt.probabilite-genetique": [
+   "svt.gen.genealogie"
+  ],
+  "svt.propagation-de-l-influx-nerveux": [
+   "svt.neu.propagation"
+  ],
+  "svt.propagation-de-l-influx-retard-et-vitesse-sur-ne": [
+   "svt.neu.propagation"
+  ],
+  "svt.propagation-et-transmission-zones-x-et-y": [
+   "svt.neu.propagation"
+  ],
+  "svt.propagation-sans-attenuation-d-amplitude-le-long": [
+   "svt.neu.propagation"
+  ],
+  "svt.proportions-phenotypiques-en-f2": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.propriete-du-message-nerveux-decremental-ou-non": [
+   "svt.neu.propagation"
+  ],
+  "svt.proprietes-de-la-fibre-nerveuse-seuil-tout-ou-ri": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.proprietes-de-la-fibre-tout-ou-rien-periode-refr": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.proprietes-des-fibres-nerveuses": [
+   "svt.neu.propagation"
+  ],
+  "svt.proprietes-electriques-des-neurones": [
+   "svt.neu.potentiels"
+  ],
+  "svt.proteine-x-des-plasmocytes-synthese-d-anticorps": [
+   "svt.gen.expression",
+   "svt.imm.humorale"
+  ],
+  "svt.raccourcissement-musculaire-et-consommation-de-g": [
+   "svt.neu.synapse",
+   "svt.reg.glycemie"
+  ],
+  "svt.race-pure-et-genotypes-du-tabac": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.raisonnement-genetique-sur-les-alleles-ia-ib-et-": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.reabsorption-renale-du-sodium-homeostasie": [
+   "svt.reg.pression"
+  ],
+  "svt.reaction-a-mediation-cellulaire": [
+   "svt.imm.cellulaire"
+  ],
+  "svt.reaction-allergique": [
+   "svt.imm.dysfonctionnements"
+  ],
+  "svt.recepteurs-de-z-sur-terminaisons-de-la-fibre-f": [
+   "svt.neu.synapse"
+  ],
+  "svt.recombinaison-genetique": [
+   "svt.gen.linkage"
+  ],
+  "svt.reconnaissance-des-formations-folliculaires-de-l": [
+   "svt.rep.appareils"
+  ],
+  "svt.reconstruction-d-une-chaine-nerveuse-par-experie": [
+   "svt.neu.integration"
+  ],
+  "svt.reflexe-barorecepteur-sinus-carotidien": [
+   "svt.neu.reflexe",
+   "svt.reg.pression"
+  ],
+  "svt.reflexe-correcteur": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexe-correcteur-de-l-hypertension-centre-bulb": [
+   "svt.neu.reflexe",
+   "svt.reg.pression"
+  ],
+  "svt.reflexe-de-regulation-de-la-pression-arterielle": [
+   "svt.neu.reflexe",
+   "svt.reg.pression"
+  ],
+  "svt.reflexe-inne": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexe-inne-et-arc-reflexe": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexe-myotatique": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexe-myotatique-coordination-des-antagonistes": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexe-myotatique-reponse-du-muscle-a-l-etireme": [
+   "svt.neu.reflexe",
+   "svt.neu.muscle"
+  ],
+  "svt.reflexe-nerveux": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexe-rotulien-arc-et-roles-des-racines": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexe-rotulien-et-cardiomoderateur-arcs-reflex": [
+   "svt.neu.reflexe",
+   "svt.reg.coeur"
+  ],
+  "svt.reflexe-rotulien-identification-et-arc-reflexe": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexe-tendineux": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexes-et-accoutumance": [
+   "svt.neu.synapse",
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexes-nerveux": [
+   "svt.neu.reflexe"
+  ],
+  "svt.reflexes-neuromusculaires": [
+   "svt.neu.reflexe"
+  ],
+  "svt.regulation-de-la-frequence-cardiaque": [
+   "svt.reg.coeur"
+  ],
+  "svt.regulation-de-la-glycemie": [
+   "svt.reg.glycemie"
+  ],
+  "svt.regulation-de-la-lh-par-l-stradiol": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.regulation-de-la-pression-arterielle-sympathique": [
+   "svt.reg.coeur",
+   "svt.reg.pression"
+  ],
+  "svt.regulation-de-la-pression-arterielle-systemes-ne": [
+   "svt.reg.pression"
+  ],
+  "svt.regulation-hormonale-de-la-fonction-reproductive": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.rejet-de-greffe": [
+   "svt.imm.soi"
+  ],
+  "svt.rejet-de-greffe-memoire-immunitaire": [
+   "svt.imm.soi",
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "svt.relation-hypophyse-caracteres-sexuels": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.relation-structure-fonction-des-fibres-nerveuses": [
+   "svt.neu.propagation"
+  ],
+  "svt.relations-entre-secretions-hormonales": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.repartition-phenotypique-en-f1-f1": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.repartition-phenotypique-sur-1000-descendants": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.reponse-a-la-stimulation-carotidienne": [
+   "svt.neu.potentiels"
+  ],
+  "svt.reponse-a-une-excitation-de-9-ma": [
+   "svt.neu.potentiels"
+  ],
+  "svt.reponse-immunitaire": [
+   "svt.imm.humorale"
+  ],
+  "svt.reponse-immunitaire-etape-de-sensibilisation": [
+   "svt.imm.humorale"
+  ],
+  "svt.reponse-immunitaire-humorale-anatoxine-tetanique": [
+   "svt.neu.synapse",
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "svt.reponse-immunitaire-specifique-lymphocytes-b-pla": [
+   "svt.imm.humorale"
+  ],
+  "svt.reponse-musculaire-a-l-exercice": [
+   "svt.neu.muscle"
+  ],
+  "svt.reponse-musculaire-a-la-stimulation": [
+   "svt.neu.potentiels",
+   "svt.neu.muscle"
+  ],
+  "svt.reponse-nerveuse": [
+   "svt.neu.integration"
+  ],
+  "svt.reponse-rapide-du-serum-anticorps-preformes": [
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "svt.reponses-immunitaires": [
+   "svt.imm.humorale"
+  ],
+  "svt.representation-de-l-electrophorese-f-tale": [
+   "svt.gen.expression"
+  ],
+  "svt.representation-des-reponses-a-i1-et-i7": [
+   "svt.neu.potentiels"
+  ],
+  "svt.representation-du-pa-a-distance-vitesse-40-m-s": [
+   "svt.neu.potentiels"
+  ],
+  "svt.reproduction-des-plantes": [
+   "svt.rep.plantes"
+  ],
+  "svt.reproduction-des-spermaphytes": [
+   "svt.rep.plantes"
+  ],
+  "svt.reseau-de-quatre-neurones-potentiels-et-types-ne": [
+   "svt.neu.integration"
+  ],
+  "svt.resultat-d-electrophorese-du-f-tus": [
+   "svt.gen.expression"
+  ],
+  "svt.retrocontrole-calcemique-hypophyse-et-thyroide": [
+   "svt.rep.hormones-femme",
+   "svt.reg.autres"
+  ],
+  "svt.retrocontrole-hypophyso-ovarien-en-grossesse": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme",
+   "svt.rep.fecondation"
+  ],
+  "svt.retrocontrole-hypothalamo-hypophyso-testiculaire": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.retrocontrole-sur-hypophyse-et-uterus": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.retrocontroles-du-cycle-ovarien": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.rheobase": [
+   "svt.neu.potentiels"
+  ],
+  "svt.rheobase-chronaxie-et-temps-utile": [
+   "svt.neu.potentiels"
+  ],
+  "svt.rheobase-et-chronaxie-evolution-de-l-excitabilit": [
+   "svt.neu.potentiels"
+  ],
+  "svt.risque-de-fille-malade-pour-le-f-tus-iii3": [
+   "svt.gen.genealogie"
+  ],
+  "svt.risque-genetique-pour-le-f-tus-de-fatou-enceinte": [
+   "svt.gen.genealogie",
+   "svt.rep.fecondation"
+  ],
+  "svt.risque-pour-le-f-tus-selon-le-sexe": [
+   "svt.gen.genealogie"
+  ],
+  "svt.risque-selon-le-sexe-pour-le-deuxieme-enfant-de-": [
+   "svt.gen.genealogie"
+  ],
+  "svt.roches-et-ressources-naturelles": [
+   "svt.geo.ressources"
+  ],
+  "svt.role-de-l-atp-dans-le-cycle-contractile": [
+   "svt.neu.muscle"
+  ],
+  "svt.role-de-l-insuline-dans-la-consommation-de-gluco": [
+   "svt.neu.synapse",
+   "svt.reg.glycemie"
+  ],
+  "svt.role-de-l-ovaire-dans-le-cycle-sexuel": [
+   "svt.rep.appareils",
+   "svt.rep.cycles"
+  ],
+  "svt.role-de-la-lh-follicule-tertiaire-a-follicule-de": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme"
+  ],
+  "svt.role-de-la-moelle-osseuse-lymphocytes-b": [
+   "svt.imm.humorale"
+  ],
+  "svt.role-de-la-progesterone-experiences-sur-guenon": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.role-de-la-thyroide-croissance-et-metabolisme": [
+   "svt.reg.autres"
+  ],
+  "svt.role-des-anticorps-dans-le-rejet-serum": [
+   "svt.imm.soi",
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "svt.role-des-canaux-ioniques": [
+   "svt.neu.potentiels"
+  ],
+  "svt.role-des-cellules-immunitaires": [
+   "svt.imm.humorale"
+  ],
+  "svt.role-des-hormones-digestives": [
+   "svt.reg.autres"
+  ],
+  "svt.role-des-ions-na-et-k-dans-le-potentiel-d-action": [
+   "svt.neu.potentiels"
+  ],
+  "svt.role-des-nerfs-cardiaques": [
+   "svt.reg.coeur"
+  ],
+  "svt.role-des-neurotransmetteurs-dans-la-transmission": [
+   "svt.neu.synapse"
+  ],
+  "svt.role-des-parathyroides": [
+   "svt.reg.autres"
+  ],
+  "svt.role-des-parathyroides-sur-le-calcium-plasmatiqu": [
+   "svt.reg.autres"
+  ],
+  "svt.role-des-racines-nerveuses": [
+   "svt.neu.reflexe"
+  ],
+  "svt.role-des-reins-dans-l-excretion-du-sodium": [
+   "svt.reg.pression"
+  ],
+  "svt.role-des-strogenes": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.role-du-ca2-dans-la-synapse": [
+   "svt.neu.synapse"
+  ],
+  "svt.role-du-calcium-dans-la-transmission-synaptique": [
+   "svt.neu.synapse",
+   "svt.reg.autres"
+  ],
+  "svt.role-du-corps-jaune-dans-le-maintien-de-la-gross": [
+   "svt.rep.cycles",
+   "svt.rep.fecondation"
+  ],
+  "svt.role-du-fuseau-neuromusculaire": [
+   "svt.neu.reflexe"
+  ],
+  "svt.role-du-nerf-de-hering": [
+   "svt.reg.coeur"
+  ],
+  "svt.role-du-neurone-postsynaptique-m": [
+   "svt.neu.synapse",
+   "svt.neu.integration"
+  ],
+  "svt.role-du-pancreas-et-du-rein-dans-la-regulation-g": [
+   "svt.reg.glycemie",
+   "svt.reg.pression"
+  ],
+  "svt.role-du-placenta": [
+   "svt.rep.fecondation"
+  ],
+  "svt.role-du-thymus-dans-l-immunite-a-mediation-cellu": [
+   "svt.imm.cellulaire"
+  ],
+  "svt.role-du-thymus-dans-la-maturation-des-lymphocyte": [
+   "svt.imm.cellulaire"
+  ],
+  "svt.role-hormonal-des-etapes-b-et-c": [
+   "svt.rep.hormones-femme"
+  ],
+  "svt.roles-des-lymphocytes-b-et-t": [
+   "svt.imm.humorale"
+  ],
+  "svt.roles-des-neurones-a-et-b-sur-le-neurone-c": [
+   "svt.neu.integration"
+  ],
+  "svt.roles-des-racines-anterieure-et-posterieure": [
+   "svt.neu.reflexe"
+  ],
+  "svt.ru486-hypotheses-de-mode-d-action-sur-recepteurs": [
+   "svt.rep.hormones-femme",
+   "svt.rep.contraception"
+  ],
+  "svt.schema-annote-du-follicule-ovulatoire": [
+   "svt.rep.cycles"
+  ],
+  "svt.schema-d-un-plasmide-recombinant": [
+   "svt.gen.expression",
+   "svt.gen.linkage"
+  ],
+  "svt.schema-d-une-meiose-anormale-expliquant-une-anom": [
+   "svt.gen.mitose-meiose",
+   "svt.gen.anomalies"
+  ],
+  "svt.schemas-de-regulation-sexuelle-male-et-femelle": [
+   "svt.rep.hormones-femme",
+   "svt.rep.hormones-homme"
+  ],
+  "svt.section-de-racine-nerveuse-et-potentiel-d-action": [
+   "svt.neu.potentiels"
+  ],
+  "svt.section-du-nerf-de-hering-consequences-sur-pa": [
+   "svt.neu.potentiels",
+   "svt.reg.coeur"
+  ],
+  "svt.sections-des-racines-potentiels-d-action-enregis": [
+   "svt.neu.potentiels"
+  ],
+  "svt.sections-nerveuses-et-maintien-du-reflexe": [
+   "svt.neu.reflexe"
+  ],
+  "svt.selection-du-phenotype-crete-rose-plumage-blanc": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.selection-genetique-pour-combiner-deux-avantages": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.selection-pour-stabiliser-un-phenotype-en-elevag": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.sens-unidirectionnel-de-la-synapse": [
+   "svt.neu.synapse"
+  ],
+  "svt.sequences-des-extremites-de-l-adn-humain-isole": [
+   "svt.gen.expression"
+  ],
+  "svt.seropositivite-vih": [
+   "svt.imm.dysfonctionnements"
+  ],
+  "svt.serotherapie-antidiphterique-reponse-immediate": [
+   "svt.imm.memoire"
+  ],
+  "svt.serotherapie-vs-vaccination": [
+   "svt.imm.memoire"
+  ],
+  "svt.serum-anti-insuline-diabete-passager-chez-le-lap": [
+   "svt.imm.memoire",
+   "svt.reg.glycemie"
+  ],
+  "svt.serum-antidiphterique-immunite-passive": [
+   "svt.imm.memoire"
+  ],
+  "svt.serum-therapeutique": [
+   "svt.imm.memoire"
+  ],
+  "svt.seuil-chronaxie-et-proprietes-d-excitabilite": [
+   "svt.neu.potentiels"
+  ],
+  "svt.seuil-et-loi-de-force-intensite-fibre-et-nerf": [
+   "svt.neu.potentiels"
+  ],
+  "svt.seuil-renal-de-reabsorption-du-glucose-glycosuri": [
+   "svt.neu.potentiels",
+   "svt.reg.glycemie",
+   "svt.reg.pression"
+  ],
+  "svt.sexe-et-phenotype-du-f-tus": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.sites-paratopiques-et-epitopiques": [
+   "svt.imm.humorale"
+  ],
+  "svt.sommation-de-potentiels-post-synaptiques": [
+   "svt.neu.synapse"
+  ],
+  "svt.sommation-stimulations-s1-et-s2": [
+   "svt.neu.potentiels",
+   "svt.neu.synapse"
+  ],
+  "svt.sommation-temporelle-et-spatiale": [
+   "svt.neu.synapse"
+  ],
+  "svt.sommation-temporelle-stimulations-rapprochees": [
+   "svt.neu.potentiels",
+   "svt.neu.synapse"
+  ],
+  "svt.source-d-energie-musculaire-atp-et-glycogene": [
+   "svt.neu.muscle",
+   "svt.reg.glycemie"
+  ],
+  "svt.sources-d-energie-musculaire": [
+   "svt.neu.muscle"
+  ],
+  "svt.spermatogenese": [
+   "svt.rep.gametogenese"
+  ],
+  "svt.spermatozoide-schema-et-adaptations-a-la-feconda": [
+   "svt.rep.fecondation"
+  ],
+  "svt.stabilisation-par-autofecondation-ou-croisement-": [
+   "svt.gen.monohybridisme",
+   "svt.rep.fecondation"
+  ],
+  "svt.stades-de-division-en-gametogenese": [
+   "svt.rep.gametogenese",
+   "svt.rep.cycles"
+  ],
+  "svt.sterilite-feminine": [
+   "svt.rep.contraception"
+  ],
+  "svt.sterilite-par-absence-d-ovulation-extraits-hypop": [
+   "svt.rep.cycles",
+   "svt.rep.hormones-femme",
+   "svt.rep.contraception"
+  ],
+  "svt.stimulation-centrale-vs-peripherique-propriete-d": [
+   "svt.neu.potentiels"
+  ],
+  "svt.stimulation-f1-enregistrements-et-synapses": [
+   "svt.gen.monohybridisme",
+   "svt.neu.potentiels",
+   "svt.neu.synapse"
+  ],
+  "svt.stimulation-i2-sur-b-hyperpolarisation-en-o2": [
+   "svt.neu.potentiels"
+  ],
+  "svt.stimulation-nerveuse": [
+   "svt.neu.potentiels"
+  ],
+  "svt.stimulation-s2-intensite-double-et-psp": [
+   "svt.neu.potentiels"
+  ],
+  "svt.stimulations-i1-et-i2-nature-des-reponses-electr": [
+   "svt.neu.potentiels"
+  ],
+  "svt.structure-c-fibre-nerveuse-et-courbe-d-excitabil": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.structure-des-anticorps": [
+   "svt.imm.humorale"
+  ],
+  "svt.structure-du-neurone-et-types-de-synapses": [
+   "svt.neu.synapse"
+  ],
+  "svt.structure-du-systeme-nerveux": [
+   "svt.neu.integration"
+  ],
+  "svt.structure-et-nature-des-anticorps-immunoglobulin": [
+   "svt.imm.humorale"
+  ],
+  "svt.structure-et-roles-des-anticorps-dans-la-neutral": [
+   "svt.imm.humorale"
+  ],
+  "svt.structure-histologique-du-testicule": [
+   "svt.rep.appareils"
+  ],
+  "svt.structures-de-la-fecondation-identification": [
+   "svt.rep.fecondation"
+  ],
+  "svt.structures-du-cycle-ovarien-titre-et-ordre": [
+   "svt.rep.cycles"
+  ],
+  "svt.structures-ovariennes": [
+   "svt.rep.cycles"
+  ],
+  "svt.structures-ovariennes-selon-l-age-f-tus-enfance-": [
+   "svt.rep.cycles"
+  ],
+  "svt.substance-s-hcg-et-etat-de-grossesse": [
+   "svt.rep.fecondation"
+  ],
+  "svt.substance-x-modulation-synaptique": [
+   "svt.neu.synapse"
+  ],
+  "svt.substances-synaptiques-excitation-ou-inhibition": [
+   "svt.neu.potentiels",
+   "svt.neu.synapse"
+  ],
+  "svt.substances-x-et-y-agoniste-et-antagoniste": [
+   "svt.neu.synapse",
+   "svt.neu.reflexe"
+  ],
+  "svt.substances-x-y-z-effets-excitateurs-ou-inhibiteu": [
+   "svt.neu.synapse"
+  ],
+  "svt.succession-des-evenements-de-la-synapse": [
+   "svt.neu.synapse"
+  ],
+  "svt.suivi-de-la-reponse-humorale-apres-anatoxine": [
+   "svt.neu.synapse",
+   "svt.imm.humorale",
+   "svt.imm.memoire"
+  ],
+  "svt.synapse": [
+   "svt.neu.synapse"
+  ],
+  "svt.synapse-cholinergique-effet-de-l-acetylcholine": [
+   "svt.neu.synapse"
+  ],
+  "svt.synapse-excitatrice-vs-inhibitrice": [
+   "svt.neu.synapse"
+  ],
+  "svt.synapse-gabaergique-inhibition-postsynaptique": [
+   "svt.neu.synapse"
+  ],
+  "svt.synapses": [
+   "svt.neu.synapse"
+  ],
+  "svt.synapses-axo-dendritique-et-axo-axonique": [
+   "svt.neu.synapse"
+  ],
+  "svt.synapses-chimiques": [
+   "svt.neu.synapse"
+  ],
+  "svt.synapses-enregistrements-o1-o2-o3": [
+   "svt.neu.potentiels",
+   "svt.neu.synapse"
+  ],
+  "svt.synapses-et-neurones": [
+   "svt.neu.synapse"
+  ],
+  "svt.synapses-excitatrices-et-inhibitrices-du-circuit": [
+   "svt.neu.synapse"
+  ],
+  "svt.synapses-n1-n2-n3-facilitation-et-occlusion": [
+   "svt.neu.synapse"
+  ],
+  "svt.synthese-de-l-adn": [
+   "svt.gen.adn"
+  ],
+  "svt.tableau-comparatif-des-deux-immunites-specifique": [
+   "svt.imm.humorale",
+   "svt.imm.cellulaire"
+  ],
+  "svt.tableau-comparatif-des-etapes-de-spermatogenese-": [
+   "svt.rep.gametogenese"
+  ],
+  "svt.tableau-comparatif-reflexe-rotulien-cardiomodera": [
+   "svt.neu.reflexe",
+   "svt.reg.coeur"
+  ],
+  "svt.temps-de-latence-l1-l2-l3-franchissement-synapti": [
+   "svt.neu.synapse"
+  ],
+  "svt.test-au-latex-agglutination-si-grossesse": [
+   "svt.rep.fecondation",
+   "svt.imm.soi"
+  ],
+  "svt.test-cross-et-linkage": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.test-cross-et-phenotypes-nouveaux": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.test-cross-et-proportions": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.test-cross-et-recombinaison-3-et-25": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.test-cross-liaison-genes-corps-et-il": [
+   "svt.gen.monohybridisme",
+   "svt.gen.linkage"
+  ],
+  "svt.test-d-hyperglycemie-provoquee-diabete-et-insuli": [
+   "svt.reg.glycemie"
+  ],
+  "svt.testicule-legendation-et-cellules-de-sertoli": [
+   "svt.rep.appareils",
+   "svt.rep.hormones-homme"
+  ],
+  "svt.testosterone-et-strogenes-action-sur-organes-gen": [
+   "svt.rep.hormones-homme"
+  ],
+  "svt.thyroxine-et-correction-des-effets-de-thyroidect": [
+   "svt.reg.autres"
+  ],
+  "svt.tnf-inhibition-de-la-secretion-de-testosterone": [
+   "svt.rep.hormones-homme"
+  ],
+  "svt.tolerance-immunitaire-greffe-in-utero": [
+   "svt.imm.soi",
+   "svt.imm.humorale"
+  ],
+  "svt.traces-t1-t4-potentiel-d-action-contraction-ener": [
+   "svt.neu.potentiels",
+   "svt.neu.muscle"
+  ],
+  "svt.traitements-hormonaux": [
+   "svt.rep.contraception"
+  ],
+  "svt.trajet-de-l-influx-dans-l-arc-reflexe": [
+   "svt.neu.propagation",
+   "svt.neu.reflexe"
+  ],
+  "svt.transformations-cytologiques-et-nucleaires": [
+   "svt.gen.mitose-meiose"
+  ],
+  "svt.transformations-post-fecondation": [
+   "svt.rep.fecondation"
+  ],
+  "svt.translocation-reciproque-5-10-gametes-possibles": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.transmission-des-alleles": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.transmission-des-genes": [
+   "svt.gen.genealogie"
+  ],
+  "svt.transmission-familiale-d-un-polymorphisme-enzyma": [
+   "svt.gen.monohybridisme",
+   "svt.gen.genealogie"
+  ],
+  "svt.transmission-genetique": [
+   "svt.gen.genealogie"
+  ],
+  "svt.transmission-hereditaire": [
+   "svt.gen.genealogie"
+  ],
+  "svt.transmission-materno-f-tale": [
+   "svt.rep.fecondation"
+  ],
+  "svt.transmission-synaptique-experience-1": [
+   "svt.neu.synapse"
+  ],
+  "svt.type-d-activite-reflexe-mise-en-evidence": [
+   "svt.neu.reflexe"
+  ],
+  "svt.types-de-fibres-musculaires": [
+   "svt.neu.muscle"
+  ],
+  "svt.types-de-gametes": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.types-de-synapses": [
+   "svt.neu.synapse"
+  ],
+  "svt.types-de-synapses-et-muscles-innerves": [
+   "svt.neu.synapse",
+   "svt.neu.muscle"
+  ],
+  "svt.ultrastructure-cellulaire": [
+   "svt.imm.cellulaire"
+  ],
+  "svt.ultrastructure-du-muscle-strie-etats-contracte-e": [
+   "svt.neu.muscle"
+  ],
+  "svt.unite-motrice-nombre-de-fibres-et-tension-develo": [
+   "svt.neu.muscle"
+  ],
+  "svt.vaccin-vs-serum-proprietes-et-mode-d-action": [
+   "svt.imm.memoire"
+  ],
+  "svt.vaccination": [
+   "svt.imm.memoire"
+  ],
+  "svt.vaccination-proprietes-et-applications": [
+   "svt.imm.memoire"
+  ],
+  "svt.vih-structure-du-virus-et-immunodeficience": [
+   "svt.imm.dysfonctionnements"
+  ],
+  "svt.vitesse-de-l-influx-et-potentiel-complexe": [
+   "svt.neu.propagation"
+  ],
+  "svt.vitesse-de-l-influx-sur-fibres-nerveuses-f1-et-f": [
+   "svt.neu.propagation"
+  ],
+  "svt.vitesse-de-propagation-calcul": [
+   "svt.neu.propagation"
+  ],
+  "svt.vitesse-de-propagation-experience-a-trois-electr": [
+   "svt.neu.potentiels",
+   "svt.neu.propagation"
+  ],
+  "svt.voie-nerveuse": [
+   "svt.neu.integration"
+  ],
+  "svt.voie-vagale-secretion-d-insuline-pancreatique": [
+   "svt.reg.glycemie"
+  ],
+  "svt.vol-nuptial-de-la-reine-genotypes-des-descendant": [
+   "svt.gen.monohybridisme"
+  ],
+  "svt.vrais-jumeaux-formule-chromosomique": [
+   "svt.gen.anomalies"
+  ]
+ },
+ "questions": {},
+ "ailleurs": [
+  "svt.apparition-d-un-courant-induit-loi-de-faraday",
+  "svt.bilan-des-forces-sur-la-tige-en-mouvement",
+  "svt.courant-induit-a-l-entree-dans-le-champ",
+  "svt.courant-induit-et-sens-du-courant",
+  "svt.determination-de-b-par-methode-graphique",
+  "svt.distance-minimale-d-pour-traverser-la-zone-de-ch",
+  "svt.equation-horaire-du-mouvement-sous-force-de-lapl",
+  "svt.equilibre-d-une-tige-sur-rails-inclines",
+  "svt.equilibre-sens-et-valeur-du-champ-magnetique",
+  "svt.f-e-m-induite-et-intensite-du-courant",
+  "svt.fem-induite-courant-variable-par-intervalles",
+  "svt.flux-magnetique-t-0-at",
+  "svt.force-de-laplace-et-equilibre-de-la-tige",
+  "svt.force-electromagnetique-et-puissance-dissipee",
+  "svt.force-electromagnetique-sur-une-tige-en-mouvemen",
+  "svt.forces-a-t-0-et-vitesse-limite-v1",
+  "svt.graphique-m-f-i-et-equation-de-la-droite",
+  "svt.induction-electromagnetique-courant-dans-un-circ",
+  "svt.intensite-du-courant-induit-en-regime-limite",
+  "svt.inventaire-des-forces-sur-une-tige-sur-rails-inc",
+  "svt.rails-inclines-angle-d-equilibre",
+  "svt.rails-verticaux-sens-de-b-et-intensite-minimale",
+  "svt.sens-du-champ-magnetique-et-deplacement-de-la-ti",
+  "svt.sens-du-courant-induit-regle-de-lenz",
+  "svt.vitesse-de-sortie-d-une-zone-de-champ-magnetique"
+ ]
+}
