@@ -932,7 +932,8 @@
   "incertitudes": [
    "fins de ligne coupées au bord droit du scan, notées [?] (barèmes de 1-3, B-1, 6, 2 de l'exercice 7, mots en fin de ligne)",
    "exercice 3 : mots effacés par le scan (« justifiant votre [?] », numéros des expériences dans la question 3-2)",
-   "exercice 1 : la question 2 de la partie B commence par « 2 -Ces » (découpée avec le 1)"
+   "exercice 1 : la question 2 de la partie B commence par « 2 -Ces » (découpée avec le 1)",
+   "fins et débuts de mots coupés aux bords du scan rétablis d'après le sens et la suite (barèmes, « absence », « œstrogènes », « environs », « autour », « apparenté », « réponse », « 1 et 2 », « sont », « O2 », « reçoivent », « elles », « les », « du », « de », « le ») ; la question 3 de l'exercice de génétique du premier sujet est barrée sur le scan"
   ],
   "relecteur": null
  },
