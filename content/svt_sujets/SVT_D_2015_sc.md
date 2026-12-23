@@ -10,9 +10,9 @@ pages: 3
 Le candidat traitera au choix l'un des deux sujets suivants :
 Premier Sujet
 Reproduction (6 pts)
-Le testicule produit de la testostérone de façon constante grâce à un système de régulation que l'on se propose d[?] découvrir en réalisant les expériences suivantes :
+Le testicule produit de la testostérone de façon constante grâce à un système de régulation que l'on se propose de découvrir en réalisant les expériences suivantes :
 Expérience 1
-On injecte des gonadostimulines à un animal mâle impubère ayant des cellules testiculaires inactives. Les conséquences de ces injections sur tr[?] types de cellules testiculaires sont consignées dans le tableau 1.
+On injecte des gonadostimulines à un animal mâle impubère ayant des cellules testiculaires inactives. Les conséquences de ces injections sur trois types de cellules testiculaires sont consignées dans le tableau 1.
 Tableau : Cellules testiculaires (Hormones hypophysaires) ; Injection de LH ; Injection de FSH / Spermatogonies ; inactives ; activées / Cellules de Sertoli ; Non développées ; Développées / Cellules de Leydig ; activées ; Inactives
 tableau 1
 1- Citer le rôle des cellules de Sertoli de Leydig. (1 pt)
@@ -39,11 +39,11 @@ Le potentiel d'action (ECG) et la tension développée(CG) par une cellule muscu
 ## Exercice 3 [Premier sujet, Glycémie] — Régulation du milieu intérieur
 Glycémie (4 pts)
 Le pancréas est une glande mixte. Pour justifier cette appellation, on propose le document 3.
-[?]-Légendez ce schéma. (1 pt)
-[?]-Précisez le rôle des structures 1 et 2. (1 pt)
-[?]-Pour comprendre le rôle du pancréas dans la régulation de la glycémie, [?]n réalise les expériences suivantes :
+1-Légendez ce schéma. (1 pt)
+2-Précisez le rôle des structures 1 et 2. (1 pt)
+3-Pour comprendre le rôle du pancréas dans la régulation de la glycémie, on réalise les expériences suivantes :
 Expérience 1 :
-[?]n injecte au temps t=30mn une substance X pancréatique et radioactive à un animal sain.
+On injecte au temps t=30mn une substance X pancréatique et radioactive à un animal sain.
 On mesure la glycémie chez cet animal et la radioactivité au niveau des cellules musculaires. (document 4)
 3-1-Quelle(s) information(s) pouvez-vous dégager de ce document ? (1 pt)
 Expérience 2 :
@@ -73,15 +73,15 @@ d- un allèle récessif autosomal ?
 ## Exercice 5 [Deuxième sujet, Physiologie] — Neurophysiologie ; Régulation du milieu intérieur
 Deuxième Sujet
 Physiologie (9 pts)
-[?]- On porte une stimulation électrique efficace sur un neurone sensitif N1 issu du fuseau neuromusculaire localisé [?]ans le muscle extenseur de la cuisse et on enregistre simultanément les activités [?]lectriques des corps cellulaires des motoneurones N2 et N3 (document7).
+A- On porte une stimulation électrique efficace sur un neurone sensitif N1 issu du fuseau neuromusculaire localisé dans le muscle extenseur de la cuisse et on enregistre simultanément les activités électriques des corps cellulaires des motoneurones N2 et N3 (document7).
 Les enregistrements obtenus sont indiqués sur le document 8.
 1-Identifiez les enregistrements obtenus en N2 et N3. (1 pt)
 En exploitant l'activité électrique du corps cellulaire du motoneurone N2 :
 2-précisez la nature de la synapse N1-N2 et indiquez le muscle innervé par N2. (1 pt)
-[?]. Précisez à quoi correspond le temps L indiqué sur le tracé. (0.5 pt)
-[?] En exploitant l'activité électrique du corps cellulaire du motoneurone N3, précisez le type du circuit neuronique [?]1 – N3. (1 pt)
-[?] D'après ce qui précède expliquez le mécanisme de coordination entre les muscles antagonistes au cours d'un [?]flexe myotatique. (1.5 pt)
-[?]- Le tableau 3 résume les différents éléments qui interviennent dans deux réflexes innés: le réflexe cardiaque [?]ardiomodérateur ou cardioaccélérateur) et le réflexe rotulien.
+3. Précisez à quoi correspond le temps L indiqué sur le tracé. (0.5 pt)
+4. En exploitant l'activité électrique du corps cellulaire du motoneurone N3, précisez le type du circuit neuronique N1 – N3. (1 pt)
+5. D'après ce qui précède expliquez le mécanisme de coordination entre les muscles antagonistes au cours d'un réflexe myotatique. (1.5 pt)
+B- Le tableau 3 résume les différents éléments qui interviennent dans deux réflexes innés: le réflexe cardiaque (cardiomodérateur ou cardioaccélérateur) et le réflexe rotulien.
 Tableau : ; Stimulus ; récepteur ; Conducteur sensitif ; Centre nerveux ; Conducteur moteur ; Effecteur / Réflexe rotulien ; ; ; ; ; ; / Réflexe cardioaccélérateur ; ; ; ; ; ; / Réflexe cardiomodérateur ; ; ; ; ; ;
 Tableau 3
 1- Donnez l'intérêt du réflexe cardiomodérateur. (0.5pt)

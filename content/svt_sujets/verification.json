@@ -1096,7 +1096,8 @@
   "incertitudes": [
    "exercice 1 : fins de ligne coupées par le scan (« se propose d[?] », « sur tr[?] types »)",
    "exercices 3 et 5 : bord gauche coupé, numéros de questions et premières lettres notés [?]",
-   "exercice 5 : le sujet dit « Complétez le tableau 2 » alors que le tableau des réflexes est numéroté 3 (tel quel dans le PDF)"
+   "exercice 5 : le sujet dit « Complétez le tableau 2 » alors que le tableau des réflexes est numéroté 3 (tel quel dans le PDF)",
+   "numéros et premières lettres coupés au bord gauche du scan rétablis d'après la suite des questions et le sens (1- à 3- de la glycémie ; A-, 3. à 5. et B- de la physiologie ; « on », « dans », « électriques », « N1 », « réflexe », « (cardiomodérateur », « de », « trois »)"
   ],
   "relecteur": null
  },
