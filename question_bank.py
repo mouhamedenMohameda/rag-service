@@ -173,7 +173,7 @@ _VERBS = (
 _DEG_RX = re.compile(r"\$?\s*(\d{1,2})\s*\^\s*\{?\s*\\(?:circ|degree)\s*\}?\s*\$?")
 _PART_LINE = re.compile(
     rf"^[ \t>#*_\-•]*(?:(?:Partie|PARTIE|partie)\s+(?P<pp>[A-D]|{_ROMAN})\b\s*[.)\-:]?|(?P<pr>{_ROMAN})\s*[.)\-–]"
-    r"|(?P<pl>[A-D])\s*[.)](?=[ \t*_]*(?:\d{1,2}\s*[.)°º]|$|(?:On|Soit|Dans|Le|La|Les|L'|Un|Une|Pour|[ÉE]tude|[ÉE]tant|Sur)\b))"
+    r"|(?P<pl>[A-D])\s*[.)](?=[ \t*_]*(?:\d{1,2}\s*[.)°º]|$|(?:On|Soit|Dans|Le|La|Les|L'|Un|Une|Pour|Chez|[ÉE]tude|[ÉE]tant|Sur)\b))"
     # « A- Les figures… », « B-Afin de… » (sujets de SVT) : lettre, tiret, majuscule.
     r"|(?P<ph>[A-D])[ \t]*[-–][ \t]*(?=[A-ZÀ-ÖØ-Þ]))"
     r"[ \t*_]*", re.M)
