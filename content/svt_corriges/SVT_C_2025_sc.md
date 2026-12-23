@@ -6,7 +6,7 @@ fichier:
 
 ## Exercice 1
 **1.** Arbre : I1 femme malade, I2 homme sain ; leurs enfants II1 (fille saine) et II2 (fils malade) ; II2 et II3 (femme saine) ont III1 (fille saine), III2 (garçon sain) et le fœtus f.
-- Hypothèse 1 (récessif autosomique) : possible, si I2 et II3 sont hétérozygotes ou si II3 est homozygote saine (les enfants de II2 sont alors sains et porteurs).
+- Hypothèse 1 (récessif autosomique) : possible, si I2 est hétérozygote (II2, m//m, a reçu un allèle m de chacun de ses parents) ; les enfants sains de II2 sont alors porteurs (N//m).
 - Hypothèse 2 (récessif lié à X) : possible : la mère I1 malade (Xm Xm) a un fils malade (II2), comme attendu ; sa fille II1, saine, est conductrice ; II2 transmet son Xm à sa fille III1, saine si sa mère lui donne XN.
 - Hypothèse 3 (dominant autosomique) : possible : chaque malade a un parent malade (II2 a sa mère I1 malade) ; I1 et II2 seraient hétérozygotes.
 - Hypothèse 4 (dominant lié à X) : exclue : le père malade II2 (XM Y) transmettrait son chromosome X, donc la maladie, à toutes ses filles ; or sa fille III1 est saine.
