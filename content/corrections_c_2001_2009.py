@@ -1616,3 +1616,351 @@ Donc à partir de $n = E(1 + 2\ln 10) + 1 = 6$.
     "(lambda In: all(0 <= (In - sum(Integral((log(x)/x)**k, (x, 1, E)).evalf(30) for k in range(m + 1))) <= exp(-m) for m in [0, 1, 3, 6]))(Integral(x/(x - log(x)), (x, 1, E)).evalf(30))",
     "floor(1 + 2*log(10)) + 1 == 6 and exp(5) >= 100 and exp(4) < 100",
 ])
+
+_add("bac-c-2006-sn-math-ex1", CON, r"""
+Illustration des données et réponses à certaines questions : la parabole $(P)$, les droites $(D) : y = 4$, $(\Delta) : y = 2$ et $(D') : y = -\dfrac{1}{2}$, le cercle de diamètre $[AB]$ et l'ellipse $(E)$ (figure du corrigé non reproduite).
+
+**1. a)** Soit $H'$ le projeté orthogonal de $M$ sur $(D)$ :
+
+- $M \in (P) \iff MF = MH'$ ;
+- $MH' = MH + HH' = MH + 2$ (les points $M$, $H$ et $H'$ sont alignés, $M$ étant d'ordonnée inférieure à $2$) $\iff MF = MH + 2$, c'est-à-dire $MF - MH = 2$.
+
+**b)** Le cercle de diamètre $[AB]$ a pour rayon $r = 2$. Le cercle de centre $M$ passant par $H$ a pour rayon $r' = MH$.
+
+$M$ est le centre du cercle $\mathscr{C}_{(M ; r')}$ et $F$ est le centre du cercle de diamètre $[AB]$.
+
+On a : $MF = MH + 2 \iff MF = r' + r \Rightarrow \mathscr{C}_{(M ; r')}$ et $\mathscr{C}_{[AB]}$ sont tangents (extérieurement).
+
+**2. a)** L'équation de $(P)$ :
+
+$$MF = MH' \iff MF^2 = MH'^2 \iff (0 - x)^2 + (2 - y)^2 = (x - x)^2 + (4 - y)^2 \iff x^2 + 4 - 4y + y^2 = 16 - 8y + y^2 \iff x^2 = 12 - 4y$$
+
+$\iff x^2 = 4(3 - y) = -4(y - 3)$.
+
+**b)** $(D_m) : y = mx + 2$ ; $(D_m) \cap (P) = \{S ; T\}$ où $(P) : y = \dfrac{12 - x^2}{4}$ ; $\Rightarrow \dfrac{12 - x^2}{4} = mx + 2 \iff x^2 + 4mx - 4 = 0$.
+
+$\Delta' = 4m^2 + 4 > 0$ :
+
+$$x_1 = -2m + 2\sqrt{m^2 + 1}\ ;\quad x_2 = -2m - 2\sqrt{m^2 + 1}$$
+
+$\Rightarrow y_1 = -2m^2 + 2m\sqrt{m^2 + 1} + 2$ ; $\quad y_2 = -2m^2 - 2m\sqrt{m^2 + 1} + 2$ ;
+
+$I = [S * T] \Rightarrow I(-2m ; -2m^2 + 2)$.
+
+On pose : $\begin{cases} x = -2m \\ y = -2m^2 + 2 \end{cases} \Rightarrow y = -2\left(\dfrac{x}{2}\right)^2 + 2 \iff y = -\dfrac{1}{2}x^2 + 2$.
+
+Donc $I$ appartient à une parabole $(P')$ d'équation $y = -\dfrac{1}{2}x^2 + 2$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**3.** $(E)$ : foyer $F(0 ; 2)$, $e = \dfrac{1}{3}$, directrice $(D) : y = 4$.
+
+**a)** Si $M \in (P) \cap (E)$ : $\begin{cases} MF = MH' \\ MF = \dfrac{1}{3}MH' \end{cases} \Rightarrow MH' = \dfrac{1}{3}MH' \iff \dfrac{2}{3}MH' = 0 \iff MH' = 0$ (impossible, car $M \notin (D)$).
+
+Donc $(P)$ et $(E)$ n'ont pas de points communs.
+
+**b)** Équation de $(E)$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$ :
+
+$$M \in (E) \iff MF = \dfrac{1}{3}MH' \iff MF^2 = \dfrac{1}{9}MH'^2 \iff x^2 + (2 - y)^2 = \dfrac{1}{9}(y - 4)^2 = \dfrac{1}{9}(y^2 - 8y + 16)$$
+
+$\iff 9x^2 + 36 - 36y + 9y^2 = y^2 - 8y + 16 \iff 9x^2 + 8\left(y^2 - \dfrac{7}{2}y\right) + 20 = 0 \iff 9x^2 + 8\left(y - \dfrac{7}{4}\right)^2 - \dfrac{9}{2} = 0$
+
+$$\iff 2x^2 + \dfrac{16}{9}\left(y - \dfrac{7}{4}\right)^2 = 1 \iff \dfrac{x^2}{\left(\frac{1}{\sqrt{2}}\right)^2} + \dfrac{\left(y - \frac{7}{4}\right)^2}{\left(\frac{3}{4}\right)^2} = 1.$$
+
+**c)** Détermination des éléments de $(E)$ :
+
+- $x = 0 \Rightarrow \left(y - \dfrac{7}{4}\right)^2 = \dfrac{9}{16} \iff y = \dfrac{5}{2}$ ou $y = 1$ $\Rightarrow$ les sommets de l'axe focal sont $B_1\left(0 ; \dfrac{5}{2}\right)$ et $B_2(0 ; 1)$ ;
+- $y = \dfrac{7}{4} \Rightarrow x^2 = \dfrac{1}{2} \iff x = \dfrac{1}{\sqrt{2}}$ ou $x = -\dfrac{1}{\sqrt{2}}$ $\Rightarrow$ les sommets du petit axe sont $A_1\left(\dfrac{1}{\sqrt{2}} ; \dfrac{7}{4}\right)$ et $A_2\left(-\dfrac{1}{\sqrt{2}} ; \dfrac{7}{4}\right)$.
+
+Le centre de $(E)$ est le point $O' = [B_1 * B_2] \Rightarrow O'\left(0 ; \dfrac{7}{4}\right)$ ;
+
+- le $2^{\text{e}}$ foyer $F'$ est le symétrique de $F$ par rapport à $O'$ : $\dfrac{x_{F'} + 0}{2} = 0 \Rightarrow x_{F'} = 0$ et $\dfrac{y_{F'} + 2}{2} = \dfrac{7}{4} \iff y_{F'} = \dfrac{3}{2} \Rightarrow F'\left(0 ; \dfrac{3}{2}\right)$ ;
+- la $2^{\text{e}}$ directrice : $(D') = S_{O'}\big((D)\big) \Rightarrow (D') : y = -\dfrac{1}{2}$.
+
+**d)** Tracé de $F'$, $(D')$ et $(E)$ : voir la figure.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 129-130). Coquilles du corrigé corrigées : en 1.a) il appelle H le projeté de M sur (D) (c'est H′, H étant sur Δ) ; "
+           "en 2.b) il écrit x₁ = (−4m + √(m² + 1))/4 au lieu de (−4m + 4√(m² + 1))/2 = −2m + 2√(m² + 1) (le résultat qu'il donne ensuite est juste) ; "
+           "en 3.b) il écrit 9x² + 8(y − 7y/4)² au lieu de 9x² + 8(y − 7/4)². La figure du corrigé étiquette D′ « y = 0,5 », le texte donne y = −1/2 (juste)."),
+   checks=[
+    "same(x**2 + ((12 - x**2)/4 - 2)**2, ((12 - x**2)/4 - 4)**2)",
+    "same((-2*x + 2*sqrt(x**2 + 1))**2 + 4*x*(-2*x + 2*sqrt(x**2 + 1)) - 4, 0) and same((-2*x - 2*sqrt(x**2 + 1))**2 + 4*x*(-2*x - 2*sqrt(x**2 + 1)) - 4, 0)",
+    "same(x*(-2*x) + 2, -(-2*x)**2/2 + 2)",
+    "simplify(9*x**2 + 9*(t - 2)**2 - (t - 4)**2 - (9*x**2 + 8*(t - Rational(7, 4))**2 - Rational(9, 2))) == 0",
+    "close(Rational(9, 16) - Rational(1, 2), Rational(1, 16)) and close(Rational(7, 4) - Rational(1, 4), Rational(3, 2)) and close(Rational(7, 4) - Rational(9, 16)/Rational(1, 4), -Rational(1, 2)) and close(Rational(7, 4) + Rational(9, 16)/Rational(1, 4), 4)",
+])
+
+_add("bac-c-2006-sn-math-ex2", SIM, r"""
+**1.** $f$ : $D \mapsto A$, $J \mapsto I$ ; $AI = DJ = \dfrac{1}{2}AB$.
+
+Il existe un antidéplacement unique $f$ qui transforme $D$ en $A$ et $J$ en $I$.
+
+$S_{(DB)} \circ t_{\overrightarrow{JK}}$ est un antidéplacement qui vérifie : $S_{(DB)} \circ t_{\overrightarrow{JK}}(D) = S_{(DB)}(C) = A$ ; $S_{(DB)} \circ t_{\overrightarrow{JK}}(J) = S_{(DB)}(K) = I$ $\Rightarrow f = S_{(DB)} \circ t_{\overrightarrow{JK}}$.
+
+**2. a)** $t_{\overrightarrow{JK}} = t_{\overrightarrow{JI} + \overrightarrow{IK}}$ ; $t_{\overrightarrow{JI}} \circ t_{\overrightarrow{IK}} = t_{\overrightarrow{JK}} = t_{\overrightarrow{IK}} \circ t_{\overrightarrow{JI}}$, et $t_{\overrightarrow{IK}} = S_{(DB)} \circ S_{(JI)}$ (les droites $(JI)$ et $(DB)$ sont parallèles et $\overrightarrow{IK}$ est le double du vecteur qui envoie $(JI)$ sur $(DB)$) $\Rightarrow$
+
+$$f = S_{(DB)} \circ t_{\overrightarrow{IK}} \circ t_{\overrightarrow{JI}} = S_{(DB)} \circ \big(S_{(DB)} \circ S_{(JI)}\big) \circ t_{\overrightarrow{JI}} \iff f = S_{(JI)} \circ t_{\overrightarrow{JI}}.$$
+
+Donc $f$ est une symétrie glissante de vecteur $\overrightarrow{JI}$ et d'axe $(JI)$.
+
+**b)** L'écriture complexe de $f$ est de la forme : $z' = a\bar{z} + b$ ; $a, b \in \mathbb{C}$ et $|a| = 1$.
+
+$z_A = 0$ ; $z_D = 2i$ ; $z_I = 1$ ; $z_J = i$ $\Rightarrow \begin{cases} 0 = -2ia + b \\ 1 = -ia + b \end{cases} \Rightarrow \begin{cases} a = -i \\ b = 2 \end{cases} \Rightarrow z' = -i\bar{z} + 2$.
+
+$f \circ f(M) = M''$ ; $f(M) = M'$ ;
+
+$f \circ f$ : $z'' = -i\overline{z'} + 2 = -i\,\overline{(-i\bar{z} + 2)} + 2 = -i(iz + 2) + 2 = z - 2i + 2$ $\Rightarrow f \circ f$ est une translation de vecteur d'affixe $2 - 2i$ $\Rightarrow f \circ f = t_{2\vec{u}}$, avec $\vec{u}$ d'affixe $1 - i$ : c'est le vecteur de la symétrie glissante.
+
+Son axe $\Delta$ contient les milieux des segments $[Mf(M)]$ : $N \in \Delta \Rightarrow z_N = \dfrac{z' + z}{2}$ ; $z = 0 \Rightarrow z_N = 1 \iff N(1 ; 0) \in \Delta$ ; $\vec{u}\begin{pmatrix} 1 \\ -1 \end{pmatrix}$ est un vecteur directeur de $\Delta$ ;
+
+donc $\Delta$ a pour équation $y = -x + b$ ; $N(1 ; 0) \in \Delta \Rightarrow 0 = -1 + b \iff b = 1 \iff \Delta : y = -x + 1$ (c'est la droite $(JI)$).
+
+**3.** $f(A) = S_{(DB)} \circ t_{\overrightarrow{JK}}(A) = S_{(DB)}(B) = B$.
+
+**4.** $g = S_{(AI)} \circ f$ ; $g$ est la composée de deux antidéplacements, donc $g$ est un déplacement.
+
+$g = S_{(AI)} \circ S_{(DB)} \circ t_{\overrightarrow{JK}} = r_{\left(B ; \frac{\pi}{2}\right)} \circ t_{\overrightarrow{JK}} \Rightarrow g$ est une rotation d'angle $\dfrac{\pi}{2}$. Or $g(O) = S_{(AI)}\big(f(O)\big) = S_{(AI)}(O') = O$, où $O' = f(O)$ a pour affixe $-i(1 - i) + 2 = 1 - i$ $\Rightarrow g = r_{\left(O ; \frac{\pi}{2}\right)}$.
+
+**5. a)** $S$ : $D \mapsto O$, $C \mapsto I$ $\Rightarrow k = \dfrac{OI}{DC} = \dfrac{1}{2}$ et $\theta = (\overrightarrow{DC}, \overrightarrow{OI}) = (\overrightarrow{DC}, \overrightarrow{DJ}) = -\dfrac{\pi}{2}\ [2\pi]$.
+
+**b)** $S\big((BC)\big)$ est la droite perpendiculaire à $(BC)$ passant par $S(C) = I$. Donc $S\big((BC)\big) = (AB)$ ; puis $S\big((DB)\big)$ est la perpendiculaire à $(DB)$ passant par $S(D) = O$, donc $S\big((DB)\big) = (AC)$ ;
+
+$B = (DB) \cap (BC) \Rightarrow S(B) = (AC) \cap (AB) \iff S(B) = A$.
+
+**c)** $S\big((AB)\big)$ est la perpendiculaire à $(AB)$ passant par $S(B) = A$, c'est-à-dire $(AD)$ ; $S\big((AD)\big)$ est la perpendiculaire à $(AD)$ passant par $S(D) = O$, c'est-à-dire $(JK)$. $A = (AB) \cap (AD) \Rightarrow S(A) = (AD) \cap (JK) = J$.
+
+**d)** $S$ : $\Omega \mapsto \Omega$, $D \mapsto O$, $C \mapsto I$, $A \mapsto J$, $B \mapsto A$ ;
+
+$(\overrightarrow{\Omega C}, \overrightarrow{\Omega I}) = -\dfrac{\pi}{2} = (\overrightarrow{BC}, \overrightarrow{BI})\ [\pi] \Rightarrow \Omega$, $I$, $C$ et $B$ sont cocycliques.
+
+**6. a)** $S \circ S = S''\left(\Omega ; \pi ; \dfrac{1}{4}\right) \iff S \circ S = h_{\left(\Omega ; -\frac{1}{4}\right)}$.
+
+**b)** $S \circ S(B) = S\big[S(B)\big] = S(A) = J \iff h(B) = J \Rightarrow \overrightarrow{\Omega J} = -\dfrac{1}{4}\overrightarrow{\Omega B} \iff 4\overrightarrow{\Omega J} + \overrightarrow{\Omega B} = \vec{0} \iff \Omega = \operatorname{bar}\{(B ; 1) ; (J ; 4)\}$.
+
+**7.** $S'$ : $B \mapsto B$, $C \mapsto E$ $\Rightarrow k' = \dfrac{BE}{BC} = 2$ et $\theta' = (\overrightarrow{BC}, \overrightarrow{BE}) = \dfrac{\pi}{2}\ [2\pi]$ ;
+
+$S \circ S'$ a pour rapport $\dfrac{1}{2} \times 2 = 1$ et pour angle $-\dfrac{\pi}{2} + \dfrac{\pi}{2} = 0$ $\Rightarrow S \circ S'$ est une translation ; $S \circ S'(B) = S(B) = A \Rightarrow S \circ S' = t_{\overrightarrow{BA}}$.
+
+$\left.\begin{aligned} S \circ S'(C) &= S\big(S'(C)\big) = S(E) \\ S \circ S'(C) &= t_{\overrightarrow{BA}}(C) = D \end{aligned}\right\} \Rightarrow S(E) = D \Rightarrow (\overrightarrow{\Omega E}, \overrightarrow{\Omega D}) = -\dfrac{\pi}{2}\ [2\pi]$ et $\Omega D = \dfrac{1}{2}\Omega E$,
+
+c'est-à-dire $\Omega E = 2\Omega D$ et $(\Omega E) \perp (\Omega D)$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 130). Erreurs du corrigé corrigées : en 6.b) il conclut Ω = bar{(B ; 1) ; (I ; 4)} au lieu de (J ; 4) (son calcul porte sur J) ; "
+           "en 7) il écrit (ΩE, ΩD) = π/2 et ΩD = 2ΩE, alors que S(E) = D donne (ΩE, ΩD) = −π/2 (angle de S) et ΩD = ΩE/2 ; "
+           "en 5.c) il justifie S(A) = J par « A = (AC) ∩ (DA) », remplacé par A = (AB) ∩ (AD). "
+           "Compléments : en 2.a) la décomposition t(IK) = S(DB)∘S(JI) que le corrigé utilise sans la dire, en 2.b) le lien axe = (JI), en 4) le calcul de g(O) = O, en 7) le rapport et l'angle de S∘S′. "
+           "Contrôlé dans le repère (A ; AI, AJ) : f(z) = −i z̄ + 2, S(z) = −(i/2)z + i, Ω = (2 + 4i)/5, E = −2."),
+   checks=[
+    "(lambda f: close(f(2*I), 0) and close(f(I), 1) and close(f(0), 2) and close(f(f(Rational(3, 7) + 2*I)), Rational(3, 7) + 2*I + 2 - 2*I))(lambda z: -I*conjugate(z) + 2)",
+    "(lambda f: close(conjugate(f(Rational(5, 3) - I/4)), I*(Rational(5, 3) - I/4) + 2) and close(conjugate(f(1 + I)), 1 + I))(lambda z: -I*conjugate(z) + 2)",
+    "(lambda S: close(S(2*I), 1 + I) and close(S(2 + 2*I), 1) and close(S(2), 0) and close(S(0), I) and close(S((2 + 4*I)/5), (2 + 4*I)/5))(lambda z: -I*z/2 + I)",
+    "close((1*2 + 4*I)/(1 + 4), (2 + 4*I)/5) and close(((2 + 4*I)/5 - I)/(2 - (2 + 4*I)/5), -Rational(1, 4)*(-1))",
+    "close(re(((2 + 2*I) - (2 + 4*I)/5)*conjugate(1 - (2 + 4*I)/5)), 0) and close(re((2 + 2*I - 2)*conjugate(1 - 2)), 0)",
+    "(lambda S: close(S(-2), 2*I) and close(((2*I) - (2 + 4*I)/5)/((-2) - (2 + 4*I)/5), -I/2))(lambda z: -I*z/2 + I)",
+])
+
+_add("bac-c-2006-sn-math-ex3", FN, r"""
+**Partie A**
+
+$f(x) = \begin{cases} \dfrac{e^x}{e^{2x} + 1} & ;\ x \geq 0 \\ \dfrac{-\ln(1 - x)}{2x} & ;\ x < 0 \end{cases}$
+
+**1.** Continuité de $f$ en $0$ :
+
+$\lim\limits_{x \to 0^+} f(x) = \dfrac{1}{2} = f(0)$ ; $\quad \lim\limits_{x \to 0^-} f(x) = \lim\limits_{x \to 0^-} \dfrac{1}{2} \cdot \dfrac{\ln(1 - x)}{-x} = \dfrac{1}{2} = f(0) \Rightarrow f$ est continue en $0$.
+
+**2.** $f$ est le rapport de fonctions dérivables sur $]-\infty ; 0[$ et $[0 ; +\infty[$ (dénominateurs non nuls), alors $f$ est dérivable sur $]-\infty ; 0[$ et sur $[0 ; +\infty[$.
+
+$$\lim_{x \to 0^+} \dfrac{f(x) - f(0)}{x} = \lim_{x \to 0^+} \dfrac{\frac{e^x}{e^{2x} + 1} - \frac{1}{2}}{x} = \lim_{x \to 0^+} \dfrac{2e^x - e^{2x} - 1}{2x(e^{2x} + 1)}$$
+
+$$\lim_{x \to 0^+} \dfrac{f(x) - f(0)}{x} = \lim_{x \to 0^+} \left[\dfrac{e^x - 1}{x} \cdot \dfrac{1}{2(e^{2x} + 1)} + \dfrac{e^x}{2(e^{2x} + 1)} \cdot \dfrac{1 - e^x}{x}\right] = \dfrac{1}{4} - \dfrac{1}{4} = 0 = f'_d(0).$$
+
+**3.** $h < 0$ ; $u(x) = \left(\dfrac{\ln(1 - h) + h}{h^2}\right)x^2 - \ln(1 - x) - x$, $x \in ]-\infty ; 0]$.
+
+**a)** $u(h) = 0$ ; $u(0) = 0$ ; $u$ est continue sur $[h ; 0]$ et dérivable sur $]h ; 0[$, alors il existe $c \in ]h ; 0[$ tel que : $u'(c) = 0$.
+
+$u'(x) = 2\left(\dfrac{\ln(1 - h) + h}{h^2}\right)x + \dfrac{1}{1 - x} - 1$ ;
+
+$u'(c) = 0 \Rightarrow 2\left(\dfrac{\ln(1 - h) + h}{h^2}\right)c = 1 - \dfrac{1}{1 - c} = \dfrac{-c}{1 - c} \Rightarrow \dfrac{\ln(1 - h) + h}{h^2} = \dfrac{1}{2(c - 1)}$ (car $c \neq 0$).
+
+**b)** $h \to 0^- \Rightarrow c \to 0^-$ ; $\lim\limits_{h \to 0^-} \dfrac{\ln(1 - h) + h}{h^2} = \lim\limits_{c \to 0^-} \dfrac{1}{2(c - 1)} = -\dfrac{1}{2}$.
+
+**c)** $\lim\limits_{x \to 0^-} \dfrac{f(x) - f(0)}{x} = \lim\limits_{x \to 0^-} \left(\dfrac{-\ln(1 - x)}{2x^2} - \dfrac{1}{2x}\right) = \lim\limits_{x \to 0^-} \dfrac{-\ln(1 - x) - x}{2x^2} = \lim\limits_{x \to 0^-} -\dfrac{1}{2}\left(\dfrac{\ln(1 - x) + x}{x^2}\right) = \dfrac{1}{4}$
+
+$\Rightarrow f$ est dérivable à gauche en $0$ et $f'_g(0) = \dfrac{1}{4}$.
+
+**d)** $f'_d(0) = 0$ et $f'_g(0) = \dfrac{1}{4} \Rightarrow f'_d(0) \neq f'_g(0) \Rightarrow f$ n'est pas dérivable en $0$.
+
+**4. a)** $x > 0$ : $f'(x) = \dfrac{-e^{3x} + e^x}{(e^{2x} + 1)^2} = \dfrac{e^x(1 - e^{2x})}{(e^{2x} + 1)^2} < 0$, $\forall x \in ]0 ; +\infty[$ $\Rightarrow f$ est décroissante sur $[0 ; +\infty[$.
+
+**b)** $x < 0$ : $f'(x) = \dfrac{\frac{2x}{1 - x} + 2\ln(1 - x)}{4x^2}$ ;
+
+$$f'(x) = \dfrac{1}{2x(1 - x)} + \dfrac{\ln(1 - x)}{2x^2} = \dfrac{x + (1 - x)\ln(1 - x)}{2x^2(1 - x)}.$$
+
+**c)** $x \leq 0$ ; $v(x) = x + (1 - x)\ln(1 - x)$ ; $v'(x) = 1 - \ln(1 - x) - 1 = -\ln(1 - x) < 0$, $\forall x < 0$ ; $v(0) = 0$ ; $\lim\limits_{x \to -\infty} v(x) = +\infty$.
+
+Tableau de variations :
+
+| $x$ | $-\infty$ | | $0$ |
+|---|---|---|---|
+| $v'(x)$ | | $-$ | |
+| $v(x)$ | $+\infty$ | $\searrow$ | $0$ |
+
+Le signe de $f'(x)$ lorsque $x < 0$ : d'après le tableau de variations de $v$ on a, $\forall x < 0$, $v(x) > 0$ et donc, $\forall x < 0$, $f'(x) = \dfrac{v(x)}{2x^2(1 - x)} > 0$.
+
+**d)** Tableau de variations :
+
+| $x$ | $-\infty$ | | $0$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f'(x)$ | | $+$ | ‖ | $-$ | |
+| $f(x)$ | $0$ | $\nearrow$ | $\dfrac{1}{2}$ | $\searrow$ | $0$ |
+
+- $\lim\limits_{x \to -\infty} f(x) = \lim\limits_{x \to -\infty} \dfrac{-\ln(1 - x)}{1 - x} \times \dfrac{1 - x}{2x} = 0$ ;
+- $\lim\limits_{x \to +\infty} f(x) = \lim\limits_{x \to +\infty} \dfrac{e^x}{e^{2x} + 1} = \lim\limits_{x \to +\infty} \dfrac{1}{e^x} = 0$.
+
+**5.** Représentation graphique : $(C_f)$ admet l'axe des abscisses pour asymptote en $-\infty$ et en $+\infty$, un point anguleux en $\left(0 ; \dfrac{1}{2}\right)$ (demi-tangente horizontale à droite, de coefficient directeur $\dfrac{1}{4}$ à gauche) (figure du corrigé non reproduite).
+
+**Partie B**
+
+**1.** $f$ est continue sur $[0 ; +\infty[$, donc $f$ admet des primitives sur $[0 ; +\infty[$.
+
+**2.** $x \in \left[\dfrac{\pi}{4} ; \dfrac{\pi}{2}\right[$ ; $G(x) = \displaystyle\int_0^{\ln(\tan x)} f(t)\,dt$.
+
+**a)** $G\left(\dfrac{\pi}{4}\right) = \displaystyle\int_0^0 f(t)\,dt = 0$.
+
+- $G'(x) = \big(\ln(\tan x)\big)' f\big(\ln(\tan x)\big) = \dfrac{1 + \tan^2 x}{\tan x} \times \dfrac{\tan x}{1 + \tan^2 x} = 1$.
+
+**b)** $G(x) = x + c$ et $G\left(\dfrac{\pi}{4}\right) = 0 \Rightarrow c = -\dfrac{\pi}{4} \Rightarrow G(x) = x - \dfrac{\pi}{4}$, $\forall x \in I = \left[\dfrac{\pi}{4} ; \dfrac{\pi}{2}\right[$.
+
+**c)** On pose $w(x) = \ln(\tan x)$, $x \in \left[\dfrac{\pi}{4} ; \dfrac{\pi}{2}\right[$ ; $w'(x) = \dfrac{1 + \tan^2 x}{\tan x} > 0$, $\forall x \in I$.
+
+| $x$ | $\dfrac{\pi}{4}$ | | $\dfrac{\pi}{2}$ |
+|---|---|---|---|
+| $w'(x)$ | | $+$ | |
+| $w(x)$ | $0$ | $\nearrow$ | $+\infty$ |
+
+$w$ réalise une bijection de $I$ sur $[0 ; +\infty[$, donc pour tout $\beta \in \mathbb{R}_+$, il existe $\alpha \in I$ ($\alpha$ unique) tel que $\beta = w(\alpha) \iff \beta = \ln(\tan\alpha)$.
+
+**d)** $A(\beta) = \displaystyle\int_0^\beta f(x)\,dx = G(\alpha) = \left(\alpha - \dfrac{\pi}{4}\right) \times 4\ \text{cm}^2$.
+
+$\lim\limits_{\beta \to +\infty} A(\beta) = \lim\limits_{\alpha \to \frac{\pi}{2}} \left(\alpha - \dfrac{\pi}{4}\right) \times 4\ \text{cm}^2 = \pi\ \text{cm}^2$.
+
+**Partie C**
+
+$g$ est la restriction de $f$ sur $[0 ; +\infty[$.
+
+**1. a)** $g$ est continue et strictement décroissante sur $[0 ; +\infty[$ (voir tableau de variations de $f$) $\Rightarrow g$ est une bijection de $[0 ; +\infty[$ sur $J = \left]0 ; \dfrac{1}{2}\right]$.
+
+**b)** $C_{g^{-1}}$ est l'image de $C_g$ par la symétrie orthogonale d'axe la droite $\Delta$ d'équation $y = x$ (voir figure).
+
+**c)** Détermination de $g^{-1}(x)$ : $g(x) = y \iff \dfrac{e^x}{e^{2x} + 1} = y \iff ye^{2x} + y = e^x \iff ye^{2x} - e^x + y = 0$ ; soit $X = e^x$ :
+
+$\iff yX^2 - X + y = 0 \Rightarrow \Delta = 1 - 4y^2 \Rightarrow X_1 = \dfrac{1 - \sqrt{1 - 4y^2}}{2y}$ ; $X_2 = \dfrac{1 + \sqrt{1 - 4y^2}}{2y}$.
+
+On a $0 \leq 1 - 4y^2 < 1$ et $X_1X_2 = 1$, alors $X_1 \leq 1 \leq X_2$ ; or $x \geq 0 \iff X = e^x \geq 1$ : on retient $X_2$, d'où $x = \ln\left(\dfrac{1 + \sqrt{1 - 4y^2}}{2y}\right) \geq 0$, donc
+
+$$g^{-1}(x) = \ln\left(\dfrac{1 + \sqrt{1 - 4x^2}}{2x}\right),\ \forall x \in \left]0 ; \dfrac{1}{2}\right].$$
+
+**2.** $h_n(x) = \displaystyle\int_1^{f(x)} t(\ln t)^n\,dt$ ;
+
+**a)** $h_1(x) = \displaystyle\int_1^{f(x)} t\ln t\,dt$ ; on pose : $\begin{cases} u'(t) = t \\ v(t) = \ln t \end{cases} \Rightarrow \begin{cases} u(t) = \dfrac{t^2}{2} \\ v'(t) = \dfrac{1}{t} \end{cases} \Rightarrow$
+
+$$h_1(x) = \left[\dfrac{1}{2}t^2\ln t\right]_1^{f(x)} - \int_1^{f(x)} \dfrac{1}{2}t\,dt = \left[\dfrac{1}{2}t^2\ln t\right]_1^{f(x)} - \left[\dfrac{1}{4}t^2\right]_1^{f(x)}$$
+
+$\Rightarrow h_1(x) = \dfrac{1}{2}\big(f(x)\big)^2\ln\big(f(x)\big) - \dfrac{\big(f(x)\big)^2}{4} + \dfrac{1}{4} \Rightarrow \lim\limits_{x \to -\infty} h_1(x) = \dfrac{1}{4}$ (car $\lim\limits_{x \to -\infty} f(x) = 0^+$ et $\lim\limits_{X \to 0^+} X^2\ln X = 0$).
+
+**b)** $n \geq 1$ ; en utilisant une intégration par parties : $h_{n+1}(x) = \displaystyle\int_1^{f(x)} t(\ln t)^{n+1}\,dt$ ; on pose :
+
+$\begin{cases} u'(t) = t \\ v(t) = (\ln t)^{n+1} \end{cases} \Rightarrow \begin{cases} u(t) = \dfrac{t^2}{2} \\ v'(t) = (n + 1)\dfrac{(\ln t)^n}{t} \end{cases}$
+
+$$h_{n+1}(x) = \left[\dfrac{1}{2}t^2(\ln t)^{n+1}\right]_1^{f(x)} - \int_1^{f(x)} \dfrac{1}{2}t^2(n + 1)\dfrac{(\ln t)^n}{t}\,dt = \dfrac{1}{2}f^2(x)\big(\ln f(x)\big)^{n+1} - \dfrac{n + 1}{2}\int_1^{f(x)} t(\ln t)^n\,dt$$
+
+$\iff h_{n+1}(x) = \dfrac{1}{2}f^2(x)\big(\ln f(x)\big)^{n+1} - \dfrac{n + 1}{2}h_n(x)$.
+
+$k_n(x) = \displaystyle\int_1^{f(x)} t^n\ln t\,dt$ ; on pose : $\begin{cases} u'(t) = t^n \\ v(t) = \ln t \end{cases} \Rightarrow \begin{cases} u(t) = \dfrac{t^{n+1}}{n + 1} \\ v'(t) = \dfrac{1}{t} \end{cases} \Rightarrow$
+
+$$k_n(x) = \left[\dfrac{t^{n+1}}{n + 1}\ln t\right]_1^{f(x)} - \int_1^{f(x)} \dfrac{t^n}{n + 1}\,dt \iff k_n(x) = \dfrac{1}{n + 1}\big[f(x)\big]^{n+1}\ln\big(f(x)\big) - \dfrac{1}{n + 1}\left[\dfrac{t^{n+1}}{n + 1}\right]_1^{f(x)}$$
+
+$\iff k_n(x) = \dfrac{1}{n + 1}\big[f(x)\big]^{n+1}\ln\big(f(x)\big) - \dfrac{1}{(n + 1)^2}\Big(\big[f(x)\big]^{n+1} - 1\Big)$.
+
+**c)** On démontre par récurrence que $h_n$ converge en $-\infty$ vers une limite non nulle $L_n$.
+
+On a : $\lim\limits_{x \to -\infty} h_1(x) = \dfrac{1}{4} \neq 0$.
+
+On suppose que $\lim\limits_{x \to -\infty} h_n(x) = L_n \neq 0$ ; alors, comme $\lim\limits_{x \to -\infty} f^2(x)\big(\ln f(x)\big)^{n+1} = 0$, $\lim\limits_{x \to -\infty} h_{n+1}(x) = -\dfrac{n + 1}{2}L_n \neq 0$.
+
+Conclusion : $h_n$ admet une limite finie $L_n \neq 0$.
+
+Démontrons que $L_n = (-1)^{n+1}\dfrac{n!}{2^{n+1}}$ ; on a : $L_{n+1} = -\dfrac{n + 1}{2}L_n \Rightarrow$
+
+$$L_2 = -\dfrac{2}{2}L_1,\quad L_3 = -\dfrac{3}{2}L_2,\quad \ldots,\quad L_{n-1} = -\dfrac{n - 1}{2}L_{n-2},\quad L_n = -\dfrac{n}{2}L_{n-1}$$
+
+En multipliant membre à membre : $L_n = (-1)^{n-1}\dfrac{n!}{2^{n-1}}L_1 = (-1)^{n+1}\dfrac{n!}{2^{n+1}}$, car $L_1 = \dfrac{1}{4}$.
+
+**d)** Comme $\lim\limits_{x \to -\infty} \big[f(x)\big]^{n+1}\ln\big(f(x)\big) = 0$ et $\lim\limits_{x \to -\infty} \big[f(x)\big]^{n+1} = 0$ : $\lim\limits_{x \to -\infty} k_n(x) = \dfrac{1}{(n + 1)^2}$.
+
+**Partie D**
+
+$t \in \left]0 ; \dfrac{\pi}{2}\right]$ ; $\Phi(t) = \dfrac{\frac{t^2}{\pi} - t}{\sin t}$ ; $\Phi(0) = -1$.
+
+**1.** $\Phi'$ est continue sur l'intervalle fermé $\left[0 ; \dfrac{\pi}{2}\right]$, alors $\Phi'$ est bornée, d'où il existe un réel $M$ tel que : $|\Phi'(t)| \leq M$, $\forall t \in \left[0 ; \dfrac{\pi}{2}\right]$.
+
+**2.** $I_n = \displaystyle\int_0^{\frac{\pi}{2}} \Phi(t)\sin\big((2n + 1)t\big)\,dt$.
+
+**a)** On pose : $\begin{cases} u'(t) = \sin\big((2n + 1)t\big) \\ v(t) = \Phi(t) \end{cases} \Rightarrow \begin{cases} u(t) = \dfrac{-1}{2n + 1}\cos\big((2n + 1)t\big) \\ v'(t) = \Phi'(t) \end{cases}$
+
+$$I_n = \left[\dfrac{-1}{2n + 1}\cos\big((2n + 1)t\big)\Phi(t)\right]_0^{\frac{\pi}{2}} + \dfrac{1}{2n + 1}\int_0^{\frac{\pi}{2}} \Phi'(t)\cos\big((2n + 1)t\big)\,dt$$
+
+$\Rightarrow I_n = \dfrac{-1}{2n + 1} + \dfrac{1}{2n + 1}\displaystyle\int_0^{\frac{\pi}{2}} \Phi'(t)\cos\big((2n + 1)t\big)\,dt$ (car $\cos\left((2n + 1)\dfrac{\pi}{2}\right) = 0$ et $\Phi(0) = -1$).
+
+**b)** $|I_n| \leq \dfrac{1}{2n + 1} + \dfrac{1}{2n + 1}\left|\displaystyle\int_0^{\frac{\pi}{2}} \Phi'(t)\cos\big((2n + 1)t\big)\,dt\right|$ ; $|\Phi'(t)| \leq M$ et $|\cos\big((2n + 1)t\big)| \leq 1$, d'où
+
+$$|I_n| \leq \dfrac{1}{2n + 1} + \dfrac{1}{2n + 1}\int_0^{\frac{\pi}{2}} M\,dt \iff |I_n| \leq \dfrac{1}{2n + 1}\left[1 + \dfrac{\pi}{2}M\right].$$
+
+$0 \leq \lim\limits_{n \to +\infty} |I_n| \leq \lim\limits_{n \to +\infty} \dfrac{1}{2n + 1}\left[1 + \dfrac{\pi}{2}M\right] = 0$ ; $\lim\limits_{n \to +\infty} |I_n| = 0 \Rightarrow \lim\limits_{n \to +\infty} I_n = 0$.
+
+**3.** $x \in \left]0 ; \dfrac{\pi}{2}\right]$ ; $n \geq 1$.
+
+**a)** $e^{i(2x)} \neq 1$, donc :
+
+$$\sum_{k=1}^{n} e^{i(2kx)} = e^{i(2x)}\dfrac{1 - \left(e^{i(2x)}\right)^n}{1 - e^{i(2x)}} = \dfrac{e^{i(2x)} - e^{i2(n+1)x}}{1 - e^{i(2x)}}\ ;\quad e^{i\alpha} - e^{i\beta} = 2i\sin\left(\dfrac{\alpha - \beta}{2}\right)e^{i\frac{\alpha + \beta}{2}} \Rightarrow$$
+
+$$\sum_{k=1}^{n} e^{i(2kx)} = \dfrac{2i\sin(-nx)e^{i(n+2)x}}{2i\sin(-x)e^{ix}} = \dfrac{\sin(nx)}{\sin x}e^{i(n+1)x}.$$
+
+**b)** $\displaystyle\sum_{k=1}^{n} \cos(2kx) = \operatorname{Re}\left[\sum_{k=1}^{n} e^{i2kx}\right]$ ;
+
+$$\sum_{k=1}^{n} \cos(2kx) = \dfrac{\sin(nx)}{\sin x}\cos\big((n + 1)x\big) = \dfrac{\sin\big((2n + 1)x\big) + \sin(-x)}{2\sin x}\ ;\quad \sum_{k=1}^{n} \cos(2kx) = \dfrac{\sin\big((2n + 1)x\big)}{2\sin x} - \dfrac{1}{2}.$$
+
+**4. a)** $\displaystyle\int_0^{\frac{\pi}{2}} \left(\dfrac{t^2}{\pi} - t\right)\cos(2kt)\,dt$ ; on pose :
+
+$\begin{cases} u(t) = \dfrac{t^2}{\pi} - t \\ v'(t) = \cos(2kt) \end{cases} \Rightarrow \begin{cases} u'(t) = \dfrac{2t}{\pi} - 1 \\ v(t) = \dfrac{1}{2k}\sin(2kt) \end{cases} \Rightarrow \displaystyle\int_0^{\frac{\pi}{2}} \left(\dfrac{t^2}{\pi} - t\right)\cos(2kt)\,dt = \left[\dfrac{1}{2k}\left(\dfrac{t^2}{\pi} - t\right)\sin(2kt)\right]_0^{\frac{\pi}{2}} - \dfrac{1}{2k}\int_0^{\frac{\pi}{2}} \left(\dfrac{2t}{\pi} - 1\right)\sin(2kt)\,dt$
+
+On pose : $\begin{cases} u(t) = \dfrac{2t}{\pi} - 1 \\ v'(t) = \sin(2kt) \end{cases} \Rightarrow \begin{cases} u'(t) = \dfrac{2}{\pi} \\ v(t) = \dfrac{-1}{2k}\cos(2kt) \end{cases} \Rightarrow$
+
+$$\int_0^{\frac{\pi}{2}} \left(\dfrac{t^2}{\pi} - t\right)\cos(2kt)\,dt = \left[\dfrac{1}{2k}\left(\dfrac{t^2}{\pi} - t\right)\sin(2kt)\right]_0^{\frac{\pi}{2}} - \dfrac{1}{2k}\left[\left[-\dfrac{1}{2k}\left(\dfrac{2t}{\pi} - 1\right)\cos(2kt)\right]_0^{\frac{\pi}{2}} - \int_0^{\frac{\pi}{2}} \dfrac{-1}{k\pi}\cos(2kt)\,dt\right]$$
+
+$$\int_0^{\frac{\pi}{2}} \left(\dfrac{t^2}{\pi} - t\right)\cos(2kt)\,dt = \dfrac{1}{4k^2} - \dfrac{1}{2k^2\pi}\left[\dfrac{1}{2k}\sin(2kt)\right]_0^{\frac{\pi}{2}} = \dfrac{1}{4k^2}.$$
+
+**b)** En sommant pour $k$ de $1$ à $n$ : $\displaystyle\int_0^{\frac{\pi}{2}} \left(\dfrac{t^2}{\pi} - t\right)\sum_{k=1}^{n} \cos(2kt)\,dt = \dfrac{1}{4}S_n \iff \int_0^{\frac{\pi}{2}} \left(\dfrac{t^2}{\pi} - t\right)\left[\dfrac{\sin\big((2n + 1)t\big)}{2\sin t} - \dfrac{1}{2}\right]dt = \dfrac{1}{4}S_n$
+
+$$\iff \dfrac{1}{2}\int_0^{\frac{\pi}{2}} \dfrac{\frac{t^2}{\pi} - t}{\sin t}\sin\big((2n + 1)t\big)\,dt - \dfrac{1}{2}\left[\dfrac{1}{3\pi}t^3 - \dfrac{1}{2}t^2\right]_0^{\frac{\pi}{2}} = \dfrac{1}{4}S_n$$
+
+$$\iff \dfrac{1}{2}I_n - \dfrac{1}{2} \times \left(-\dfrac{\pi^2}{12}\right) = \dfrac{1}{4}S_n \iff \dfrac{1}{2}I_n + \dfrac{\pi^2}{24} = \dfrac{1}{4}S_n \iff S_n = 2I_n + \dfrac{\pi^2}{6}.$$
+
+Donc $\lim\limits_{n \to +\infty} S_n = \lim\limits_{n \to +\infty} \left(2I_n + \dfrac{\pi^2}{6}\right) = \dfrac{\pi^2}{6}$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 131-134), conforme à l'énoncé corrigé (L_n = (−1)^(n+1) n!/2^(n+1), k_n avec ln f(x)). "
+           "Coquilles du corrigé corrigées : en A.3.c) il écrit −½·(ln(1 − x) + x)/(2x²) (un 2 de trop) ; en B.2.d) « ∫₀^β f = G(α) » est gardé ; en C.1.c) il note X₁ = ln(…) au lieu de x = ln X ; "
+           "en C.2.b) il écrit « x ≥ 1 » pour n ≥ 1 ; en C.2.c) « on suppose lim h_n ≠ l_n » pour lim h_n = L_n ≠ 0 ; en D.3.a) le dénominateur 2i sin(x)e^{ix} devient 2i sin(−x)e^{ix} ; "
+           "en D.4.b) l'étape « −½·(π² − 3π)/24 » est fausse : ∫₀^{π/2}(t²/π − t)dt = −π²/12, d'où le terme +π²/24 que le corrigé retrouve ensuite. "
+           "Compléments : en A.3.a) le théorème utilisé est celui de Rolle (u(h) = u(0) = 0), la dérivabilité de u est précisée ; justifications des limites en C.2.a), c), d) ; tracé décrit en A.5."),
+   checks=[
+    "lim(exp(x)/(exp(2*x) + 1), 0, Rational(1, 2)) and lim(-log(1 - x)/(2*x), 0, Rational(1, 2), '-')",
+    "lim((exp(x)/(exp(2*x) + 1) - Rational(1, 2))/x, 0, 0, '+') and lim((-log(1 - x)/(2*x) - Rational(1, 2))/x, 0, Rational(1, 4), '-')",
+    "lim((log(1 - x) + x)/x**2, 0, -Rational(1, 2), '-')",
+    "same(diff(exp(x)/(exp(2*x) + 1), x), exp(x)*(1 - exp(2*x))/(exp(2*x) + 1)**2)",
+    "same(diff(-log(1 - x)/(2*x), x), (x + (1 - x)*log(1 - x))/(2*x**2*(1 - x)))",
+    "same(diff(x + (1 - x)*log(1 - x), x), -log(1 - x)) and lim(x + (1 - x)*log(1 - x), -oo, oo) and lim(-log(1 - x)/(2*x), -oo, 0)",
+    "integ(exp(x)/(exp(2*x) + 1), 0, log(tan(pi/3)), pi/3 - pi/4) and integ(exp(x)/(exp(2*x) + 1), 0, oo, pi/4)",
+    "all(close((lambda y: exp(y)/(exp(2*y) + 1))(log((1 + sqrt(1 - 4*p**2))/(2*p))), p) and log((1 + sqrt(1 - 4*p**2))/(2*p)) >= 0 for p in [Rational(1, 10), Rational(3, 10), Rational(9, 20), Rational(1, 2)])",
+    "integ(x*log(x), 1, 0, Rational(1, 4)) and integ(x*log(x)**2, 1, 0, -Rational(1, 4)) and integ(x*log(x)**3, 1, 0, Rational(3, 8))",
+    "all(Rational((-1)**(k + 2)*factorial(k + 1), 2**(k + 2)) == -Rational(k + 1, 2)*Rational((-1)**(k + 1)*factorial(k), 2**(k + 1)) for k in range(1, 9)) and Rational(factorial(1), 2**2) == Rational(1, 4)",
+    "all(integ(x**k*log(x), 1, 0, Rational(1, (k + 1)**2)) for k in [1, 2, 5])",
+    "same(sum(cos(2*k*x) for k in range(1, 6)), sin(11*x)/(2*sin(x)) - Rational(1, 2))",
+    "all(integ((x**2/pi - x)*cos(2*k*x), 0, pi/2, Rational(1, 4*k**2)) for k in [1, 2, 3]) and integ(x**2/pi - x, 0, pi/2, -pi**2/12)",
+    "close(2*Integral((x**2/pi - x)/sin(x)*sin(7*x), (x, 0, pi/2)).evalf(30) + pi**2/6, 1 + Rational(1, 4) + Rational(1, 9))",
+])
