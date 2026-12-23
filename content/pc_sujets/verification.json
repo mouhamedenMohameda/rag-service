@@ -488,6 +488,28 @@
   ],
   "relecteur": null
  },
+ "PC_D_2009_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2009_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2009_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.908,
+  "mots_retrouves_ocr": 0.969,
+  "mots_exacts_ocr": 0.965,
+  "mots_compares": 578,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane, texte en gras) : t=150min, Ka=3,2.10^-4, C9H7O4H, HCl présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 47-48), texte saisi en gras avec filigrane de site",
+   "exercice 2 : formules imprimées en italique « PCl5 », « POCl3 », « HCl » avec l minuscule, lues PCl5, POCl3, HCl",
+   "coquilles du sujet gardées : « choisi.L'équivalence », « d' «Aspirine 500 »»",
+   "barème partiel du sujet gardé (2pt)"
+  ],
+  "relecteur": null
+ },
  "PC_D_2010_sc": {
   "date": "2026-12-23",
   "pdf": "PC_D_2010_sc_sujet.pdf",
