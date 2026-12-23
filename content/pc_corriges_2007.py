@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2007 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, OND, ORG, OSC  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, OND, OPT, ORG, OSC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -283,6 +283,214 @@ $e > 0$ : le courant induit circule dans le sens d'orientation choisi (figure 2)
 """, LAP, "fichier", chapitres=[IND], note="Compléments marqués : l'angle d'inclinaison en 3 (le fichier ne donne que le sens) et l'intensité de f en 4.3. Les schémas sont décrits en mots.")
 
 
+# ═══════════════════════════════ D 2007 — session complémentaire ═══════════════
+# Fichier PC_D_2007_sc_corrige.pdf : « Solution » des Annales 2005-2014 de l'IPN,
+# sans mention de restriction → corrigés transcrits.
+
+_add("bac-d-2007-sc-pc-ex1", r"""
+**Exercice 1**
+
+**1.** On dissout une masse m d'hydroxyde de sodium NaOH dans 200mL d'eau pure pour obtenir une solution $S_B$ de pH=13.6 à 25° C.
+
+**1.1.** Ecrire l'équation de dissolution de l'hydroxyde de sodium dans l'eau.
+
+**1.2.** Comparer les concentrations des ions $H_3O^+$ et $OH^-$ dans la solution $S_B$.
+
+**1.3.** Trouver la valeur de la concentration $C_B$ de la solution $S_B$ et en déduire la valeur de m.
+
+**1.4.** On prépare à partir de la solution $S_B$ une nouvelle solution $S'_B$ de volume V' = 60mL et de concentration $C'_B=10^{-1}$mol/L. Déterminer le volume V de la solution $S_B$ et le volume $V_e$ d'eau pure utilisés pour préparer la solution $S'_B$.
+
+**2.** On a tracé sur le document de la figure les courbes représentatives pH=f(t) obtenues en mesurant le pH au cours de l'addition progressive de la solution aqueuse $S'_B$ :
+
+• à 10mL d'une solution aqueuse d'un acide noté $A_1H$ (courbe 1).
+
+• à 10mL d'une solution aqueuse d'un acide noté $A_2H$ (courbe 2).
+
+*Figure : courbes (1) et (2), pH en fonction de v(mL) de 0 à 15, pH de 1 à 12, sauts vers 8 mL et 10 mL*
+
+*D'après la figure :* courbe (1) : $pH \approx 1$ au départ, saut vertical à $v = 8\ \text{mL}$ autour de $pH = 7$ ; courbe (2) : $pH \approx 2{,}5$ au départ, $pH \approx 4$ à $v = 5\ \text{mL}$, saut à $v = 10\ \text{mL}$ autour de $pH = 8{,}5$ ; palier final vers $pH = 12{,}5$ (lecture approchée).
+
+**2.1.** L'observation de ces deux courbes permet-elle de prévoir sans calcul, la force relative des acides étudiés ? Justifier.
+
+**2.2.** Calculer les concentrations $C_1$ et $C_2$ des acides $A_1H$ et $A_2H$.
+
+**2.3.** Trouver pour l'acide faible la valeur du pKa du couple correspondant.
+
+**2.4.** Le tableau ci-contre donne pour trois indicateurs colorés la zone de virage. Quel indicateur coloré parait le plus approprié à chaque dosage ?
+
+| L'indicateur coloré | Zone de virage |
+|---|---|
+| Le bleu de bromothymol | 6,2 – 7,6 |
+| L'hélianthine | 3,1 – 4,4 |
+| La phénophtaléine | 8 – 10 |
+""", r"""
+**1.1.** $NaOH \xrightarrow{H_2O} Na^+ + OH^-$
+
+**1.2.** $[H_3O^+] = 10^{-pH} = 10^{-13{,}6} \approx 2{,}5 \times 10^{-14}\ \text{mol/L}$ ; $[OH^-] = 10^{pH - 14} = 10^{-0{,}4} \approx 4 \times 10^{-1}\ \text{mol/L}$.
+
+$\dfrac{[OH^-]}{[H_3O^+]} = \dfrac{4 \times 10^{-1}}{2{,}5 \times 10^{-14}} = 1{,}6 \times 10^{13}$ : $[OH^-] \gg [H_3O^+]$.
+
+**1.3.** L'hydroxyde de sodium étant une base forte, $pH = 14 + \log C_B \Rightarrow C_B = 10^{pH - 14} = 4 \times 10^{-1}\ \text{mol/L}$.
+
+Masse d'hydroxyde de sodium : $C_B = \dfrac{n_B}{V} = \dfrac{m}{MV} \Rightarrow m = VMC_B = 0{,}2 \times 40 \times 4 \times 10^{-1} = 3{,}2\ \text{g}$.
+
+**1.4.** Au cours de la dilution, la quantité de base se conserve : $C_BV = C'_BV' \Rightarrow V = \dfrac{C'_BV'}{C_B} = \dfrac{10^{-1} \times 60}{4 \times 10^{-1}} = 15\ \text{mL}$.
+
+Volume d'eau à ajouter : $V' = V + V_e \Rightarrow V_e = V' - V = 60 - 15 = 45\ \text{mL}$.
+
+**2.1.** Oui.
+- La courbe (1) représente le dosage d'un acide fort par une base forte : sa première partie est presque rectiligne, elle présente un seul point d'inflexion (à l'équivalence), $pH_E = 7$ et le saut de pH est important. $A_1H$ est un acide fort.
+- La courbe (2) représente le dosage d'un acide faible par une base forte : sa première partie est incurvée, elle présente deux points d'inflexion (l'un à l'équivalence, l'autre à la demi-équivalence), $pH_E > 7$ et le saut de pH est moins important. $A_2H$ est un acide faible.
+
+**2.2.** D'après le graphe : $E_1$ ($V_{BE_1} = 8\ \text{mL}$ ; $pH_{E_1} = 7$) et $E_2$ ($V_{BE_2} = 10\ \text{mL}$ ; $pH_{E_2} = 8{,}5$).
+- Pour $A_1H$ : $C_1V = C'_BV_{BE_1} \Rightarrow C_1 = \dfrac{C'_BV_{BE_1}}{V} = \dfrac{10^{-1} \times 8}{10} = 8 \times 10^{-2}\ \text{mol/L}$.
+- Pour $A_2H$ : $C_2V = C'_BV_{BE_2} \Rightarrow C_2 = \dfrac{C'_BV_{BE_2}}{V} = \dfrac{10^{-1} \times 10}{10} = 10^{-1}\ \text{mol/L}$.
+
+**2.3.** Le pKa est l'ordonnée du point de la courbe (2) d'abscisse $\dfrac{V_{BE_2}}{2} = 5\ \text{mL}$ (demi-équivalence) : $pK_a \approx 4$.
+
+**2.4.** L'indicateur coloré approprié est celui dont la zone de virage contient le $pH_E$ : le bleu de bromothymol (6,2 – 7,6) pour $A_1H$ et la phénolphtaléine (8 – 10) pour $A_2H$.
+""", AB, "fichier")
+
+_add("bac-d-2007-sc-pc-ex2", r"""
+**Exercice 2**
+
+Dans un récipient on introduit 7,2g d'eau pure et 40,8g d'éthanoate de méthyléthyle : $CH_3-COO-CH(CH_3)-CH_3$. Le mélange est porté à la température de 100° C.
+
+**1.** Calculer le nombre de mole d'eau et d'ester utilisés.
+
+**2.1.** Ecrire l'équation bilan de la réaction qui se produit entre l'eau et l'ester et nommer les produits obtenus.
+
+**2.2.** L'augmentation de température favorise-t-elle l'hydrolyse ? L'estérification ? Justifier.
+
+**3.** A l'équilibre, la masse d'ester présent dans le mélange est de 24,48g. Déterminer :
+
+**3.1.** La composition molaire du mélange à l'équilibre.
+
+**3.2.** La constante d'équilibre K.
+
+**3.3.** Le rendement η de la réaction ( $η = \dfrac{n_{alcool(formé à l'équilibre)}}{n_{ester(initial)}}$ ).
+
+**4.** On ajoute au mélange précédent, en état d'équilibre, une masse m d'eau. Dans quel sens se déplace l'équilibre? On donne C=12g/mol; H=1g/mol; O=16g/mol.
+""", r"""
+**1.** $n_{eau} = \dfrac{m_{eau}}{M_{eau}} = \dfrac{7{,}2}{18} = 0{,}4\ \text{mol}$ ; $n_{ester} = \dfrac{m_{ester}}{M_{ester}} = \dfrac{40{,}8}{102} = 0{,}4\ \text{mol}$.
+
+**2.1.** L'équation de la réaction (hydrolyse de l'ester) :
+$$CH_3-COO-CH(CH_3)-CH_3 + H_2O \rightleftharpoons CH_3-COOH + CH_3-CH(OH)-CH_3$$
+Les produits sont l'acide éthanoïque et le propan-2-ol.
+
+**2.2.** L'augmentation de la température ne favorise aucune des deux réactions (elle ne déplace pas l'équilibre), car l'hydrolyse et l'estérification sont athermiques ; elle permet seulement d'atteindre plus vite l'état d'équilibre.
+
+**3.1.** $(n_{ester})_f = \dfrac{(m_{ester})_f}{M_{ester}} = \dfrac{24{,}48}{102} = 0{,}24\ \text{mol}$ ; $(n_{al})_f = (n_{ac})_f = 0{,}4 - 0{,}24 = 0{,}16\ \text{mol}$.
+
+Composition du mélange à l'équilibre : 0,16 mol d'alcool, 0,16 mol d'acide, 0,24 mol d'ester et 0,24 mol d'eau.
+
+**3.2.** $K = \dfrac{(n_{al})_f(n_{ac})_f}{(n_{ester})_f(n_{eau})_f} = \dfrac{0{,}16^2}{0{,}24^2} = \dfrac{4}{9} \approx 0{,}44$
+
+**3.3.** $\eta = \dfrac{(n_{al})_f}{(n_{ester})_0} = \dfrac{0{,}16}{0{,}4} = 0{,}4$, soit $\eta = 40\ \%$.
+
+**4.** Quand on ajoute une masse d'eau, l'équilibre se déplace dans le sens (1), celui de l'hydrolyse, pour diminuer la quantité d'eau ajoutée (loi de modération).
+""", ORG, "fichier", note="Justification de 2.2 complétée : la température n'influe que sur la vitesse (le fichier dit seulement qu'elle ne favorise aucune des deux réactions).")
+
+_add("bac-d-2007-sc-pc-ex3", r"""
+**Exercice 3**
+
+On donne $μ_0 = 4π.10^{-7}$ S.I et on néglige le champ magnétique terrestre.
+
+*Figure : i(mA) en fonction de t(ms) : dents de scie, montée linéaire de 0 à 2 mA entre 0 et 40 ms, retour à 0 à 50 ms, puis répétition*
+
+A l'intérieur d'un solénoïde S comportant n=20 spires par cm, on place une petite bobine b dont les caractéristiques sont :
+
+• nombre total de spire N=500.
+
+• surface d'une spire s=100cm².
+
+• résistance totale de la bobine R=10Ω.
+
+**1.** Le solénoïde S et la bobine b ont même axe et le circuit de la bobine est fermé.
+
+On fait passer dans le solénoïde S un courant dont l'intensité i varie de 0 à10A en 5s.
+
+Calculer :
+
+**1.1.** L'intensité moyenne du courant qui circule dans la bobine b entre les instants précédents.
+
+**1.2.** La quantité moyenne totale d'électricité qui a circuler dans la bobine b au cours de l'opération.
+
+**1.3.** Déterminer le sens du courant induit dans la bobine b au cours de l'opération précédente : faire le schéma (solénoïde S + bobine b) sur lequel indiquer les sens des courants.
+
+**2.** On fait passer maintenant dans le solénoïde S un courant dont l'intensité i varie comme l'indique la courbe.
+
+**2.1.** Ecrire l'expression de l'intensité i en fonction du temps dans les intervalles [0 ; 40ms] et [40ms ; 50ms].
+
+**2.2.** Donner l'expression de la force électromotrice induite dans les intervalles précédents et représenter sa variation en fonction du temps dans ces intervalles.
+""", r"""
+**1.1.** L'intensité moyenne du courant induit : $i_m = \dfrac{e_m}{R}$, avec $e_m = -\dfrac{\Delta\Phi}{\Delta t} = -\dfrac{\Phi_2 - \Phi_1}{\Delta t} = -\dfrac{\Phi_2}{\Delta t}$ ($\Phi_1 = 0$ car $I_1 = 0$).
+
+$\Phi = NBs\cos\theta$ avec $\theta = (\vec{n}, \vec{B}) = \pi$ (orientation choisie sur le schéma), d'où $\Phi_2 = -NBs = -Ns\mu_0nI$ ($n = 20$ spires/cm $= 2000$ spires/m).
+$$i_m = \frac{Ns\mu_0nI}{R\Delta t} = \frac{500 \times 100 \times 10^{-4} \times 4\pi \times 10^{-7} \times 2000 \times 10}{10 \times 5} = 2{,}51 \times 10^{-3}\ \text{A} = 2{,}51\ \text{mA}$$
+
+**1.2.** La quantité moyenne d'électricité : $q_m = i_m\Delta t = 2{,}51 \times 10^{-3} \times 5 = 12{,}6 \times 10^{-3}\ \text{C}$.
+
+**1.3.** La f.é.m. étant positive, le sens du courant induit est le sens d'orientation choisi sur la bobine b : il crée dans b un champ opposé à $\vec{B}$ (loi de Lenz), donc il circule dans b en sens inverse du courant du solénoïde.
+
+**2.1.** D'après la courbe :
+- si $t \in [0\ ;\ 40\ \text{ms}]$ : $i_1 = at$ avec $a = \dfrac{2 \times 10^{-3}}{40 \times 10^{-3}} = 5 \times 10^{-2}\ \text{A/s}$, soit $i_1 = 5 \times 10^{-2}\,t$ ;
+- si $t \in [40\ \text{ms}\ ;\ 50\ \text{ms}]$ : $i_2 = a't + b'$ avec $a' = -\dfrac{2 \times 10^{-3}}{10 \times 10^{-3}} = -2 \times 10^{-1}\ \text{A/s}$ et $b' = 10^{-2}\ \text{A}$, soit $i_2 = -2 \times 10^{-1}\,t + 10^{-2}$.
+
+**2.2.** $e = -\dfrac{d\Phi}{dt}$ or $\Phi = -NBs = -Ns\mu_0ni$, d'où $e = Ns\mu_0n\dfrac{di}{dt} = 12{,}56 \times 10^{-3}\dfrac{di}{dt}$.
+- Si $t \in [0\ ;\ 40\ \text{ms}]$ : $e_1 = 12{,}56 \times 10^{-3} \times 5 \times 10^{-2} = 6{,}28 \times 10^{-4}\ \text{V}$ ;
+- si $t \in [40\ \text{ms}\ ;\ 50\ \text{ms}]$ : $e_2 = 12{,}56 \times 10^{-3} \times (-2 \times 10^{-1}) = -25{,}1 \times 10^{-4}\ \text{V}$.
+
+Représentation : $e(t)$ est en créneaux, égale à $6{,}28 \times 10^{-4}\ \text{V}$ sur $[0\ ;\ 40\ \text{ms}]$ puis à $-25{,}1 \times 10^{-4}\ \text{V}$ sur $[40\ ;\ 50\ \text{ms}]$, et ainsi de suite à chaque période.
+""", IND, "fichier", chapitres=[LAP], note="Les schémas (sens des courants, courbe e = f(t)) sont décrits en mots.")
+
+_add("bac-d-2007-sc-pc-ex4", r"""
+**Exercice 4**
+
+**1.** Une Source S émettant une radiation monochromatique éclaire deux fentes $S_1$ et $S_2$ parallèles distantes de 3mm. On observe les interférences sur un écran E situé à 3m du plan des deux fentes.
+
+*Figure : fentes S1 et S2 distantes de 3mm, écran E à 3m, point O sur l'écran*
+
+Quelle est l'interfrange i si le milieu de la troisième frange brillante située au dessus de la frange centrale se trouve à la distance l=3,6mm du milieu de la troisième frange brillante située en dessous. Déduire la longueur d'onde de la radiation émise par la source S.
+
+**2.** La source S émet à présent deux radiations de longueur d'onde respective $λ_1$=0,48μm et $λ_2$=0,54μm m.
+
+**2.1.** Qu'observe-t-on sur l'écran E ?
+
+**2.2.** A quelle distance de la frange centrale observe-t-on la première coïncidence entre franges brillantes ?
+
+**3.** La source S émet de la lumière blanche.
+
+**3.1.** Qu'observe-t-on sur l'écran E?
+
+**3.2.** On place la fente d'un spectroscope dans le plan de l'écran E et parallèlement à la frange centrale et à 4mm de celle-ci.
+
+Quel est le nombre des franges brillantes observées en ce point et leurs longueurs d'ondes ?
+
+On rappelle que les limites du spectre visible sont [0,4μm ; 0, 8μm].
+""", r"""
+**1.** La distance entre le milieu de la troisième frange brillante d'un côté et le milieu de la troisième frange brillante de l'autre côté représente six interfranges : $l = 6i \Rightarrow i = \dfrac{l}{6} = \dfrac{3{,}6 \times 10^{-3}}{6} = 0{,}6\ \text{mm}$.
+
+Longueur d'onde : $i = \dfrac{\lambda D}{a} \Rightarrow \lambda = \dfrac{ia}{D} = \dfrac{0{,}6 \times 10^{-3} \times 3 \times 10^{-3}}{3} = 0{,}6 \times 10^{-6}\ \text{m}$.
+
+**2.1.** On observe deux systèmes de franges qui se superposent et dont les franges centrales coïncident. De part et d'autre de la frange centrale, d'autres coïncidences peuvent être observées.
+
+**2.2.** Il y a coïncidence entre franges brillantes si et seulement si
+$$x_1 = x_2 \Leftrightarrow \frac{k_1\lambda_1D}{a} = \frac{k_2\lambda_2D}{a} \Leftrightarrow k_1\lambda_1 = k_2\lambda_2 \Rightarrow \frac{k_1}{k_2} = \frac{\lambda_2}{\lambda_1} = \frac{0{,}54}{0{,}48} = \frac{9}{8}$$
+La première coïncidence est entre la 9e frange brillante pour $\lambda_1$ et la 8e frange brillante pour $\lambda_2$, à la distance
+$$x_1 = \frac{k_1\lambda_1D}{a} = \frac{9 \times 0{,}48 \times 10^{-6} \times 3}{3 \times 10^{-3}} = 4{,}32 \times 10^{-3}\ \text{m}$$
+
+**3.1.** On observe une frange centrale très blanche et, de part et d'autre de celle-ci, quelques franges irisées, puis l'écran paraît d'un blanc dit « d'ordre supérieur ».
+
+**3.2.** Au point M défini par $x = 4\ \text{mm}$, les franges brillantes sont caractérisées par :
+$$x = \frac{k\lambda D}{a} \Rightarrow \lambda = \frac{ax}{kD} = \frac{3 \times 10^{-3} \times 4 \times 10^{-3}}{3k} \quad \text{soit} \quad \lambda = \frac{4 \times 10^{-6}}{k}$$
+D'après les limites du spectre : $0{,}4 \times 10^{-6} \leq \dfrac{4 \times 10^{-6}}{k} \leq 0{,}8 \times 10^{-6} \Leftrightarrow 5 \leq k \leq 10$, donc $k \in \{5, 6, 7, 8, 9, 10\}$.
+
+On observe 6 franges brillantes au point M, de longueurs d'onde :
+$\lambda_1 = \dfrac{4 \times 10^{-6}}{5} = 0{,}8\ \mu\text{m}$ ; $\lambda_2 = \dfrac{4 \times 10^{-6}}{6} \approx 0{,}67\ \mu\text{m}$ ; $\lambda_3 = \dfrac{4 \times 10^{-6}}{7} \approx 0{,}57\ \mu\text{m}$ ; $\lambda_4 = \dfrac{4 \times 10^{-6}}{8} = 0{,}5\ \mu\text{m}$ ; $\lambda_5 = \dfrac{4 \times 10^{-6}}{9} \approx 0{,}44\ \mu\text{m}$ ; $\lambda_6 = \dfrac{4 \times 10^{-6}}{10} = 0{,}4\ \mu\text{m}$.
+""", OPT, "fichier")
+
+
 CHECKS = {
     "bac-d-2007-sn-pc-ex1": [
         "close(Rational(42, 14), 3) and close(14*3 + 18, 60) and close(Rational(2, 3)*Rational(3, 4), Rational(1, 2))",
@@ -300,5 +508,22 @@ CHECKS = {
         "close(Rational(1, 2)*Rational(1, 10)*Rational(8, 10), 4*10**-2) and close(4*10**-2/(10*10**-3), 4)",
         "abs(N(asin(Rational(4, 10))*180/pi) - Rational(236, 10)) < 0.05",
         "close(Rational(8, 10)*Rational(1, 10)*6, Rational(48, 100)) and close(Rational(48, 100)/3, Rational(16, 100)) and close(Rational(16, 100)*Rational(1, 10)*Rational(8, 10), Rational(128, 10000))",
+    ],
+    "bac-d-2007-sc-pc-ex1": [
+        "abs(N(10**(-Rational(4, 10))) - Rational(4, 10)) < 0.005 and close(Rational(2, 10)*40*Rational(4, 10), Rational(32, 10))",
+        "close(Rational(1, 10)*60/Rational(4, 10), 15) and close(Rational(1, 10)*8/10, 8*10**-2) and close(Rational(4, 10)/(Rational(25, 10)*10**-14), Rational(16, 10)*10**13)",
+    ],
+    "bac-d-2007-sc-pc-ex2": [
+        "close(Rational(72, 10)/18, Rational(4, 10)) and close(Rational(408, 10)/102, Rational(4, 10)) and close(Rational(2448, 100)/102, Rational(24, 100))",
+        "close(Rational(16, 100)**2/Rational(24, 100)**2, Rational(4, 9)) and close(Rational(16, 100)/Rational(4, 10), Rational(4, 10))",
+    ],
+    "bac-d-2007-sc-pc-ex3": [
+        "abs(N(500*100*10**-4*4*pi*10**-7*2000*10/(10*5)) - Rational(251, 100)*10**-3) < 10**-5 and abs(N(Rational(251, 100)*10**-3*5) - Rational(126, 10)*10**-3) < 10**-4",
+        "close(2*10**-3/(40*10**-3), 5*10**-2) and close(-2*10**-1*40*10**-3 + 10**-2, 2*10**-3)",
+        "abs(N(500*100*10**-4*4*pi*10**-7*2000) - Rational(1256, 100)*10**-3) < 10**-5 and abs(N(Rational(1256, 100)*10**-3*5*10**-2) - Rational(628, 100)*10**-4) < 10**-6",
+    ],
+    "bac-d-2007-sc-pc-ex4": [
+        "close(Rational(36, 10)/6, Rational(6, 10)) and close(Rational(6, 10)*10**-3*3*10**-3/3, Rational(6, 10)*10**-6) and close(Rational(54, 100)/Rational(48, 100), Rational(9, 8))",
+        "close(9*Rational(48, 100)*10**-6*3/(3*10**-3), Rational(432, 100)*10**-3) and close(3*10**-3*4*10**-3/3, 4*10**-6)",
     ],
 }
