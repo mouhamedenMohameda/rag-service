@@ -1,4 +1,25 @@
 {
+ "PC_C_2014_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2014_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2014_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.826,
+  "mots_retrouves_ocr": 0.963,
+  "mots_exacts_ocr": 0.919,
+  "mots_compares": 161,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (scan très granuleux) : néglige, 1.1, 1.2, 4,5pts présents",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercices 1 à 3 déjà corrigés dans content (pc_corriges_bacup) : renvois",
+   "exercice 4 incomplet dans le fichier : l'énoncé annonce une question 3 (induction) qui n'est pas dans les 2 pages du PDF, la fin du sujet manque",
+   "coefficient lu 8/4 (premier chiffre peu net)"
+  ],
+  "relecteur": null
+ },
  "PC_C_2014_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2014_sn_sujet.pdf",

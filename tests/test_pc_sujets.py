@@ -122,7 +122,8 @@ def test_remplace_la_pc_non_verifiee_de_la_meme_epreuve():
             "ennonce_complet": "texte OCR", "correction": "1) x", "validated_by_admin": True}
     done = pc_sujets.content_ids()
     ref = next((e for e in s["exercices"] if e["ref"]), None)
-    data = [dict(base, id=pc_sujets.exercise_id(s["serie"], s["annee"], s["session"], 1)),
+    libre = next(e for e in s["exercices"] if not e["ref"])  # un exercice non renvoyé vers content/
+    data = [dict(base, id=pc_sujets.exercise_id(s["serie"], s["annee"], s["session"], libre["numero"])),
             dict(base, id="bac-x-ocr-sans-numero"),
             dict(base, id="autre-annee", annee=s["annee"] - 30),
             {"id": "m", "matiere_id": "math", "filiere_id": s["serie"], "annee": s["annee"], "session": sess}]
