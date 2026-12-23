@@ -3300,3 +3300,286 @@ $$\mathcal{A}' = \dfrac{1}{2}\mathcal{A} = \dfrac{3\ln 3 - 2}{2}\ \text{u.a.} = 
     "racine(2*x - 1 - exp(x - 1) + log(4 - 2*x), -Rational(1, 10), 0) and racine(2*x - 1 - exp(x - 1) + log(4 - 2*x), Rational(8, 5), Rational(17, 10)) and close(2 - 1 - 1 + log(2), log(2))",
     "close((3*log(3) - 2)/2*4, 2*(3*log(3) - 2))",
 ])
+
+_add("bac-c-2003-sn-math-ex1", FN, r"""
+**1.** $f$ est la fonction définie par : $f(x) = \dfrac{1}{\ln x}$ ; $D_f = ]1 ; +\infty[$.
+
+- Limites aux bornes : $\lim\limits_{x \to 1^+} f(x) = +\infty$ ; $\lim\limits_{x \to +\infty} f(x) = 0$ ; $x = 1$ est asymptote verticale et $y = 0$ est asymptote horizontale.
+- Dérivée et sens de variation : $f'(x) = \dfrac{-\frac{1}{x}}{(\ln x)^2} = \dfrac{-1}{x(\ln x)^2} < 0$, $\forall x \in ]1 ; +\infty[$.
+- Tableau de variations :
+
+| $x$ | $1$ | | $+\infty$ |
+|---|---|---|---|
+| $f'(x)$ | | $-$ | |
+| $f(x)$ | $+\infty$ | $\searrow$ | $0$ |
+
+**2. a)** $\forall t > 1$ ; $0 < \ln t$ $\quad (1)$. On pose : $\varphi(t) = t - 1 - \ln t$ pour $t > 1$ ;
+
+$\varphi'(t) = 1 - \dfrac{1}{t} = \dfrac{t - 1}{t} > 0$ pour tout $t > 1$, d'où le tableau de variations de $\varphi$ :
+
+| $t$ | $1$ | | $+\infty$ |
+|---|---|---|---|
+| $\varphi'(t)$ | | $+$ | |
+| $\varphi(t)$ | $0$ | $\nearrow$ | $+\infty$ |
+
+Donc $\forall t > 1$ ; $\varphi(t) > 0$, d'où $\ln t < t - 1$ $\quad (2)$ ; de (1) et (2) on trouve : $\forall t > 1$ ; $0 < \ln t < t - 1$.
+
+D'après la double inégalité précédente on a : $\dfrac{1}{\ln t} > \dfrac{1}{t - 1}$ ; d'une part, et d'autre part en intégrant sur l'intervalle $[x ; 2x]$ tel que $x > 1$, on obtient :
+
+$$\int_x^{2x} \dfrac{1}{\ln t}\,dt > \int_x^{2x} \dfrac{1}{t - 1}\,dt\ ;\ \text{d'où}\ g_2(x) > \big[\ln(t - 1)\big]_x^{2x} \iff g_2(x) > \ln\dfrac{2x - 1}{x - 1}.$$
+
+**b)** On peut écrire $g_n(x) = \displaystyle\int_x^{2x} f(t)\,dt + \int_{2x}^{nx} f(t)\,dt$ ; d'où $g_n(x) = g_2(x) + \displaystyle\int_{2x}^{nx} f(t)\,dt$ ; $\forall n \geq 2$.
+
+Or $f$ est positive et puisque $nx \geq 2x$, $\forall n \geq 2$, on a alors : $\displaystyle\int_{2x}^{nx} f(t)\,dt \geq 0$, d'où $\forall n \geq 2$ ; $g_n(x) \geq g_2(x)$.
+
+On a : $g_n(x) \geq g_2(x) > \ln\dfrac{2x - 1}{x - 1}$ ; or $\lim\limits_{x \to 1^+} \ln\dfrac{2x - 1}{x - 1} = +\infty$ ; d'où $\lim\limits_{x \to 1^+} g_n(x) = +\infty$.
+
+**3. a)** $f$ étant décroissante sur tout intervalle de son domaine $D_f$, en particulier sur $[x ; nx]$ tel que $x > 1$ et $n \geq 2$, on a donc $\forall t \in [x ; nx]$ :
+
+$\dfrac{1}{\ln(nx)} \leq f(t) \leq \dfrac{1}{\ln(x)}$ ; en intégrant on a :
+
+$$\int_x^{nx} \dfrac{1}{\ln(nx)}\,dt \leq \int_x^{nx} f(t)\,dt \leq \int_x^{nx} \dfrac{1}{\ln(x)}\,dt \Rightarrow \dfrac{1}{\ln(nx)}\big[t\big]_x^{nx} \leq g_n(x) \leq \dfrac{1}{\ln(x)}\big[t\big]_x^{nx},$$
+
+d'où $\dfrac{(n - 1)x}{\ln(nx)} \leq g_n(x) \leq \dfrac{(n - 1)x}{\ln(x)}$.
+
+**b)** Comme $\lim\limits_{x \to +\infty} \dfrac{(n - 1)x}{\ln(nx)} = +\infty$, alors $\lim\limits_{x \to +\infty} g_n(x) = +\infty$ ; puis
+
+$$\lim_{x \to +\infty} \dfrac{\frac{(n - 1)x}{\ln(nx)}}{x} = \lim_{x \to +\infty} \dfrac{n - 1}{\ln(nx)} = 0\ \text{et}\ \lim_{x \to +\infty} \dfrac{\frac{(n - 1)x}{\ln(x)}}{x} = \lim_{x \to +\infty} \dfrac{n - 1}{\ln(x)} = 0,$$
+
+d'où $0 \leq \lim\limits_{x \to +\infty} \dfrac{g_n(x)}{x} \leq 0 \Rightarrow \lim\limits_{x \to +\infty} \dfrac{g_n(x)}{x} = 0$.
+
+**4. a)** $g_n(x) = \displaystyle\int_x^{nx} f(t)\,dt \Rightarrow g_n'(x) = nf(nx) - f(x) \Rightarrow g_n'(x) = n\dfrac{1}{\ln(nx)} - \dfrac{1}{\ln x}$ ; alors $\forall x > 1$ :
+
+$$g_n'(x) = \dfrac{n\ln(x) - \ln(nx)}{\ln(nx)\ln(x)}.$$
+
+Soit $g_n'(x) = 0 \Rightarrow n\ln(x) - \ln(nx) = 0$ ; $x > 1 \Rightarrow \ln(x^n) = \ln(nx) \Rightarrow x^n = nx$ ; $x > 1 \Rightarrow x^{n-1} = n \Rightarrow x = \sqrt[n-1]{n}$.
+
+Posons $x_n = n^{\frac{1}{n-1}}$ et $y_n = g_n\left(n^{\frac{1}{n-1}}\right)$ ; alors d'après 3.a) (avec $\ln x_n = \dfrac{\ln n}{n - 1}$ et $\ln(nx_n) = \dfrac{n\ln n}{n - 1}$) on obtient un encadrement de $y_n$ qui donne après calcul :
+
+$$\dfrac{(n - 1)^2n^{\frac{-n+2}{n-1}}}{\ln(n)} \leq y_n \leq \dfrac{(n - 1)^2n^{\frac{1}{n-1}}}{\ln(n)}.$$
+
+- Tableau de variations ($n\ln x - \ln(nx) = (n - 1)\ln x - \ln n$ est négatif pour $x < x_n$ et positif pour $x > x_n$) :
+
+| $x$ | $1$ | | $x_n$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $g_n'(x)$ | | $-$ | $0$ | $+$ | |
+| $g_n(x)$ | $+\infty$ | $\searrow$ | $y_n$ | $\nearrow$ | $+\infty$ |
+
+**b)** Le point $\Omega_2$ de $(C_2)$ en lequel la tangente à $(C_2)$ est parallèle à l'axe des abscisses a pour abscisse $x_2 = 2$ et pour ordonnée $y_2$ qui vérifie : $\dfrac{1}{\ln(2)} \leq y_2 \leq \dfrac{2}{\ln(2)}$, soit $1{,}44 \leq y_2 \leq 2{,}89$.
+
+On peut prendre la valeur moyenne $\dfrac{1}{2} \times \dfrac{3}{\ln(2)} \approx 2{,}16$ comme valeur approximative de cette ordonnée (la valeur exacte, $y_2 = \displaystyle\int_2^4 \dfrac{dt}{\ln t}$, est voisine de $1{,}92$).
+
+- L'allure de $C_2$ : asymptote verticale $x = 1$, minimum $\Omega_2$ en $x = 2$, branche parabolique de direction $(Ox)$ en $+\infty$ (figure du corrigé non reproduite).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 160-161). Erreurs du corrigé corrigées : en 4.b) il calcule « (1/2)(3/ln 2) ≈ (1/2)(30/6) = 2,5 » (ln 2 pris égal à 0,6) ; "
+           "(1/2)(3/ln 2) ≈ 2,16, et la valeur exacte de y₂ est ≈ 1,92 (précisée) ; en 1) il écrit f′(x) « > 0 » alors que −1/(x ln²x) < 0 (son tableau est juste) ; "
+           "le tableau de 4.a) a ses lignes g_n et g_n′ inversées ; en 3.a) il écrit g_n(t) pour g_n(x). Compléments : les valeurs de ln x_n et ln(n x_n) qui donnent l'encadrement de y_n, "
+           "le signe de g_n′ et l'allure de C₂ décrite. Contrôlé par le calcul."),
+   checks=[
+    "same(diff(1/log(x), x), -1/(x*log(x)**2))",
+    "all(0 < log(t0) < t0 - 1 for t0 in [Rational(11, 10), 2, 5]) and integ(1/(x - 1), 3, 6, log(Rational(5, 2)))",
+    "(lambda m, x0: Integral(1/log(x), (x, x0, m*x0)).evalf(30) >= (m - 1)*x0/log(m*x0) and Integral(1/log(x), (x, x0, m*x0)).evalf(30) <= (m - 1)*x0/log(x0))(3, Rational(5, 2))",
+    "same(3/log(3*x) - 1/log(x), (3*log(x) - log(3*x))/(log(3*x)*log(x)))",
+    "all(close(m*log(m**(Rational(1, m - 1))) - log(m*m**(Rational(1, m - 1))), 0) for m in [2, 3, 5])",
+    "all(close((m - 1)*m**(Rational(1, m - 1))/log(m*m**(Rational(1, m - 1))), (m - 1)**2*m**(Rational(2 - m, m - 1))/log(m)) and close((m - 1)*m**(Rational(1, m - 1))/log(m**(Rational(1, m - 1))), (m - 1)**2*m**(Rational(1, m - 1))/log(m)) for m in [2, 3, 5])",
+    "1/log(2) < Integral(1/log(x), (x, 2, 4)).evalf(20) < 2/log(2) and close(Integral(1/log(x), (x, 2, 4)).evalf(20), 1.9224, 1e-3) and close(3/(2*log(2)), 2.164, 1e-3)",
+])
+
+_add("bac-c-2003-sn-math-ex2", IN, r"""
+**1. a)** $W_n = \displaystyle\sum_{p=1}^{n} \dfrac{1}{p}$ ; on pose $\varphi(x) = \dfrac{1}{x}$ ; $x > 0$ ; $\varphi$ est décroissante sur $[p ; p + 1]$ où $p \in \mathbb{N}^*$.
+
+Donc $\forall p \in \mathbb{N}^*$, $\forall t \in [p ; p + 1]$ : $\varphi(p + 1) \leq \varphi(t) \leq \varphi(p)$ ; en intégrant on trouve :
+
+$$\dfrac{1}{p + 1}\int_p^{p+1} dt \leq \int_p^{p+1} \varphi(t)\,dt \leq \dfrac{1}{p}\int_p^{p+1} dt,$$
+
+d'où $\forall p \in \mathbb{N}^*$ ; $\dfrac{1}{p + 1} \leq \ln(p + 1) - \ln p \leq \dfrac{1}{p}$ $\quad (1)$.
+
+**b)** D'après (1) :
+
+$$\begin{cases} \dfrac{1}{2} \leq \ln(2) - \ln 1 \leq 1 \\ \dfrac{1}{3} \leq \ln(3) - \ln 2 \leq \dfrac{1}{2} \\ \ldots \\ \dfrac{1}{n + 1} \leq \ln(n + 1) - \ln n \leq \dfrac{1}{n} \end{cases}$$
+
+En additionnant membre à membre on trouve : $\displaystyle\sum_{p=2}^{n+1} \dfrac{1}{p} \leq \ln(n + 1) \leq \sum_{p=1}^{n} \dfrac{1}{p}$ ;
+
+on peut écrire : $-1 + \displaystyle\sum_{p=1}^{n} \dfrac{1}{p} + \dfrac{1}{n + 1} \leq \ln(n + 1) \leq \sum_{p=1}^{n} \dfrac{1}{p}$, d'où $-1 + W_n + \dfrac{1}{n + 1} \leq \ln(n + 1) \leq W_n$.
+
+On a d'une part : $\ln(n + 1) \leq W_n$ ; et d'autre part : $-1 + W_n + \dfrac{1}{n + 1} \leq \ln(n + 1)$, d'où $W_n + \dfrac{1}{n + 1} \leq 1 + \ln(n + 1)$ ; or $W_n \leq W_n + \dfrac{1}{n + 1} \Rightarrow W_n \leq 1 + \ln(n + 1)$.
+
+Donc $\forall n \in \mathbb{N}^*$ : $\ln(n + 1) \leq W_n \leq 1 + \ln(n + 1)$ $\quad (2)$.
+
+D'après (2) et puisque $\lim\limits_{n \to +\infty} \ln(n + 1) = +\infty$, on en déduit que : $\lim\limits_{n \to +\infty} W_n = +\infty$.
+
+**2. a)** On a : $0 \leq x \leq 1 \Rightarrow e^0 \leq e^x \leq e^1$, d'où $1 \leq e^x \Rightarrow 2 \leq 1 + e^x \Rightarrow \dfrac{1}{2} \geq \dfrac{1}{1 + e^x}$ ; d'autre part : $1 \leq e^x \Rightarrow 1 + e^x \leq 2e^x \Rightarrow \dfrac{1}{1 + e^x} \geq \dfrac{1}{2e^x} \Rightarrow \dfrac{1}{1 + e^x} \geq \dfrac{e^{-x}}{2}$.
+
+Donc $\forall x \in [0 ; 1]$ ; $\dfrac{e^{-x}}{2} \leq \dfrac{1}{1 + e^x} \leq \dfrac{1}{2}$ $\quad (3)$.
+
+**b)** Nous avons : $\displaystyle\int_0^1 e^{-nx}\,dx = \dfrac{-1}{n}\left[e^{-nx}\right]_0^1 = \dfrac{-e^{-n} + e^0}{n} = \dfrac{1 - e^{-n}}{n} = V_n$.
+
+On a (en multipliant (3) par $e^{-nx} > 0$) : $\dfrac{e^{-(n+1)x}}{2} \leq \dfrac{e^{-nx}}{1 + e^x} \leq \dfrac{e^{-nx}}{2}$ ; en intégrant on obtient : $\dfrac{1}{2}V_{n+1} \leq U_n \leq \dfrac{1}{2}V_n$.
+
+**c)** De b) on a $\dfrac{1}{2}\lim\limits_{n \to +\infty} V_{n+1} \leq \lim\limits_{n \to +\infty} U_n \leq \dfrac{1}{2}\lim\limits_{n \to +\infty} V_n$, et puisque $\lim\limits_{n \to +\infty} V_n = \lim\limits_{n \to +\infty} \dfrac{1 - e^{-n}}{n} = 0$, on en déduit que $\lim\limits_{n \to +\infty} U_n = 0$.
+
+D'autre part on a : $\dfrac{1}{2}nV_{n+1} \leq nU_n \leq \dfrac{1}{2}nV_n$ ; et puisque $\lim\limits_{n \to +\infty} nV_n = \lim\limits_{n \to +\infty} (1 - e^{-n}) = 1$ et $\lim\limits_{n \to +\infty} nV_{n+1} = \lim\limits_{n \to +\infty} \dfrac{n}{n + 1}(1 - e^{-n-1}) = 1$, alors $\lim\limits_{n \to +\infty} nU_n = \dfrac{1}{2}$.
+
+**3. a)** En remarquant que : $\forall p > 0$ (entier) $\Rightarrow p \geq 1 \Rightarrow \dfrac{1}{p} \leq 1 \Rightarrow \dfrac{e^{-p}}{p} \leq e^{-p}$, on peut écrire : $\displaystyle\sum_{p=1}^{n} \dfrac{e^{-p}}{p} \leq \sum_{p=1}^{n} e^{-p}$ ; or $\displaystyle\sum_{p=1}^{n} e^{-p}$ est la somme des $n$ premiers termes d'une suite géométrique de premier terme $e^{-1}$ et de raison $e^{-1}$. D'où :
+
+$$\sum_{p=1}^{n} e^{-p} = e^{-1}\dfrac{1 - (e^{-1})^n}{1 - e^{-1}} = \dfrac{e^{-1}}{1 - e^{-1}} - \dfrac{e^{-(n+1)}}{1 - e^{-1}} = \dfrac{1}{e - 1} - \dfrac{e^{-(n+1)}}{1 - e^{-1}} \leq \dfrac{1}{e - 1}.$$
+
+Donc $0 \leq \displaystyle\sum_{p=1}^{n} \dfrac{e^{-p}}{p} \leq \dfrac{1}{e - 1}$.
+
+**b)** On a : $V_n = \dfrac{1 - e^{-n}}{n}$ et $T_n = \displaystyle\sum_{p=1}^{n} V_p = \sum_{p=1}^{n} \dfrac{1}{p} - \sum_{p=1}^{n} \dfrac{e^{-p}}{p}$ ; d'où $T_n = W_n - \displaystyle\sum_{p=1}^{n} \dfrac{e^{-p}}{p}$ ; de la relation précédente, et comme $\lim\limits_{n \to +\infty} W_n = +\infty$, on en déduit que $\lim\limits_{n \to +\infty} T_n = +\infty$.
+
+D'après 3.a), en multipliant par $-1$ on obtient : $-\dfrac{1}{e - 1} \leq -\displaystyle\sum_{p=1}^{n} \dfrac{e^{-p}}{p} \leq 0$ ; d'où
+
+$W_n - \dfrac{1}{e - 1} \leq W_n - \displaystyle\sum_{p=1}^{n} \dfrac{e^{-p}}{p} \leq W_n \Rightarrow W_n - \dfrac{1}{e - 1} \leq T_n \leq W_n \Rightarrow \dfrac{W_n}{\ln(n)} - \dfrac{1}{(e - 1)\ln(n)} \leq \dfrac{T_n}{\ln(n)} \leq \dfrac{W_n}{\ln(n)}$ (pour $n \geq 2$).
+
+En utilisant (2) : $\forall n \geq 2$ ; $\ln(n + 1) \leq W_n \leq 1 + \ln(n + 1) \Rightarrow \dfrac{\ln(n + 1)}{\ln(n)} \leq \dfrac{W_n}{\ln(n)} \leq \dfrac{1}{\ln(n)} + \dfrac{\ln(n + 1)}{\ln(n)}$ ;
+
+or $\lim\limits_{n \to +\infty} \dfrac{\ln(n + 1)}{\ln(n)} = 1$, d'où $\lim\limits_{n \to +\infty} \dfrac{W_n}{\ln(n)} = 1$, puis $\lim\limits_{n \to +\infty} \dfrac{T_n}{\ln(n)} = 1$, d'après le théorème des gendarmes.
+
+**c)** On a $S_n = \displaystyle\sum_{p=1}^{n} U_p$ et $\dfrac{1}{2}V_{p+1} \leq U_p \leq \dfrac{1}{2}V_p$ ; d'où
+
+$$\dfrac{1}{2}\sum_{p=2}^{n+1} V_p \leq \sum_{p=1}^{n} U_p \leq \dfrac{1}{2}\sum_{p=1}^{n} V_p \Rightarrow \dfrac{1}{2}\big[T_{n+1} - V_1\big] \leq S_n \leq \dfrac{1}{2}T_n.$$
+
+Or $\lim\limits_{n \to +\infty} T_n = +\infty$ ; on en déduit que $\lim\limits_{n \to +\infty} S_n = +\infty$ (et même $\lim\limits_{n \to +\infty} \dfrac{S_n}{\ln n} = \dfrac{1}{2}$).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 161-162). Coquilles du corrigé corrigées : en 3.c) il écrit « ½V_{n−1} ≤ U_n » pour ½V_{n+1}, "
+           "« ½[Σ T_{n+1} − V₁] » puis « ½T_{n+1} ≤ S_n » (le −V₁ disparaît ; la conclusion reste juste) ; en 3.b) les quotients par ln n supposent n ≥ 2. "
+           "Complément : la limite de S_n/ln n en 3.c). Contrôlé par le calcul."),
+   checks=[
+    "all(Rational(1, k + 1) <= log(k + 1) - log(k) <= Rational(1, k) for k in [1, 2, 7])",
+    "all(log(m + 1) <= harmonic(m) <= 1 + log(m + 1) for m in [1, 5, 40])",
+    "all(exp(-x0)/2 <= 1/(1 + exp(x0)) <= Rational(1, 2) for x0 in [0, Rational(1, 3), 1])",
+    "integ(exp(-4*x), 0, 1, (1 - exp(-4))/4) and (lambda U: (1 - exp(-5))/10 <= U <= (1 - exp(-4))/8)(Integral(exp(-4*x)/(1 + exp(x)), (x, 0, 1)).evalf(30))",
+    "close(sum(exp(-k) for k in range(1, 9)), 1/(E - 1) - exp(-9)/(1 - exp(-1))) and sum(exp(-k)/k for k in range(1, 30)) <= 1/(E - 1)",
+    "close(500*Integral(exp(-500*x)/(1 + exp(x)), (x, 0, 1)).evalf(30), Rational(1, 2), 2e-3)",
+])
+
+_add("bac-c-2003-sn-math-ex3", CPLX, r"""
+**Partie A**
+
+**1.** Figure illustrant les données : le triangle $ABC$, les triangles $ACQ$, $BAR$, $CBP$ et les points $P'$, $Q'$, $R'$ (figure du corrigé non reproduite).
+
+**2. a)** Le triangle $P'CB$ est direct, rectangle isocèle en $P'$, donc $\begin{cases} (\overrightarrow{P'C}, \overrightarrow{P'B}) = \dfrac{\pi}{2}\ [2\pi] \\ P'C = P'B \end{cases} \Rightarrow \dfrac{p' - b}{p' - c} = e^{i\frac{\pi}{2}} \Rightarrow$
+
+$p' - b = i(p' - c) \Rightarrow (1 - i)p' = b - ic \Rightarrow p' = \dfrac{b - ic}{1 - i}$.
+
+De façon analogue en utilisant les triangles $Q'AC$ et $R'BA$, on obtient : $q' = \dfrac{c - ia}{1 - i}$ et $r' = \dfrac{a - ib}{1 - i}$.
+
+**b)** $p' + q' + r' = \dfrac{b - ic}{1 - i} + \dfrac{c - ia}{1 - i} + \dfrac{a - ib}{1 - i} = \dfrac{(1 - i)(a + b + c)}{1 - i} = a + b + c$.
+
+Le centre de gravité du triangle $ABC$ a pour affixe le nombre $\dfrac{a + b + c}{3}$ ; le centre de gravité du triangle $P'Q'R'$ a pour affixe le nombre $\dfrac{p' + q' + r'}{3}$. Puisque $a + b + c = p' + q' + r'$, alors les triangles $ABC$ et $P'Q'R'$ ont même centre de gravité $G$ d'affixe $g = \dfrac{a + b + c}{3}$.
+
+**3.** Le triangle $CBP$ est direct, rectangle isocèle en $C$, donc : $\begin{cases} (\overrightarrow{CB}, \overrightarrow{CP}) = \dfrac{\pi}{2}\ [2\pi] \\ CB = CP \end{cases} \Rightarrow \dfrac{p - c}{b - c} = e^{i\frac{\pi}{2}} \Rightarrow p - c = i(b - c) \Rightarrow p = ib + (1 - i)c$.
+
+- De façon analogue en utilisant les triangles $ACQ$ et $BAR$ rectangles et isocèles respectivement en $A$ et $B$, on obtient : $q = ic + (1 - i)a$ ; $r = ia + (1 - i)b$.
+
+Le centre de gravité du triangle $PQR$ a pour affixe le nombre $\dfrac{p + q + r}{3}$ et on a :
+
+$$\dfrac{p + q + r}{3} = \dfrac{ib + (1 - i)c + (1 - i)a + ia + (1 - i)b + ic}{3} = \dfrac{a + b + c}{3}.$$
+
+Donc les triangles $ABC$ et $PQR$ ont même centre de gravité $G$.
+
+**Partie B**
+
+**1. a)** Le triangle $CQA$ est direct, rectangle isocèle en $A$, d'où $\begin{cases} (\overrightarrow{CQ}, \overrightarrow{CA}) = \dfrac{\pi}{4}\ [2\pi] \\ \dfrac{CA}{CQ} = \dfrac{1}{\sqrt{2}} \end{cases}$
+
+Donc la similitude directe $s_1$ de centre $C$ transformant $Q$ en $A$ a pour angle $\dfrac{\pi}{4}$ et pour rapport $\dfrac{1}{\sqrt{2}}$ ; on obtient (triangle $CP'B$ rectangle isocèle en $P'$) : $\begin{cases} (\overrightarrow{CB}, \overrightarrow{CP'}) = \dfrac{\pi}{4}\ [2\pi] \\ \dfrac{CP'}{CB} = \dfrac{1}{\sqrt{2}} \end{cases} \Rightarrow s_1(B) = P'$.
+
+**b)** De façon analogue, en utilisant le triangle $AQ'Q$ direct, rectangle isocèle en $Q'$, on obtient : $\begin{cases} (\overrightarrow{AQ'}, \overrightarrow{AQ}) = \dfrac{\pi}{4}\ [2\pi] \\ \dfrac{AQ}{AQ'} = \sqrt{2} \end{cases}$
+
+Donc le rapport de la similitude $s_2$ de centre $A$ transformant $Q'$ en $Q$ est $\sqrt{2}$ et son angle est $\dfrac{\pi}{4}$.
+
+On a (triangle $AR'B$ rectangle isocèle en $R'$) $\begin{cases} (\overrightarrow{AR'}, \overrightarrow{AB}) = \dfrac{\pi}{4}\ [2\pi] \\ \dfrac{AB}{AR'} = \sqrt{2} \end{cases} \Rightarrow s_2(R') = B$.
+
+**2. a)** La composée $\sigma = s_1 \circ s_2$ de deux similitudes directes est une similitude directe dont le rapport est le produit des deux rapports et l'angle la somme des deux angles. Comme le rapport est égal à $1$, $\sigma$ est un déplacement ; comme son angle est $\dfrac{\pi}{2}$, on en déduit qu'il s'agit d'une rotation d'angle $\dfrac{\pi}{2}$.
+
+**b)** On a : $Q' \xrightarrow{s_2} Q \xrightarrow{s_1} A$ et $R' \xrightarrow{s_2} B \xrightarrow{s_1} P'$ $\Rightarrow \sigma : \begin{cases} Q' \mapsto A \\ R' \mapsto P' \end{cases}$ et comme $\sigma$ est une rotation d'angle $\dfrac{\pi}{2}$, alors :
+
+$$\begin{cases} P'A = R'Q' \\ (\overrightarrow{R'Q'}, \overrightarrow{P'A}) = \dfrac{\pi}{2}\ [2\pi] \end{cases}$$
+
+**c)** En utilisant les affixes, on a :
+
+$$\dfrac{a - p'}{q' - r'} = \dfrac{a - \frac{b - ic}{1 - i}}{\frac{c - ia}{1 - i} - \frac{a - ib}{1 - i}} = \dfrac{(1 - i)a - b + ic}{c - ia - a + ib} = \dfrac{(1 - i)a - b + ic}{-(1 + i)a + ib + c} = \dfrac{(1 - i)a - b + ic}{-i\big[(1 - i)a - b + ic\big]}$$
+
+$$\dfrac{a - p'}{q' - r'} = -\dfrac{1}{i} = i \Rightarrow \begin{cases} P'A = R'Q' \\ (\overrightarrow{R'Q'}, \overrightarrow{P'A}) = \dfrac{\pi}{2}\ [2\pi] \end{cases}$$
+
+**d)** On peut en déduire (par permutation circulaire) les relations suivantes :
+
+$$\begin{cases} R'B = Q'P' \\ (\overrightarrow{Q'P'}, \overrightarrow{R'B}) = \dfrac{\pi}{2}\ [2\pi] \end{cases} \text{et} \begin{cases} Q'C = P'R' \\ (\overrightarrow{P'R'}, \overrightarrow{Q'C}) = \dfrac{\pi}{2}\ [2\pi] \end{cases}$$
+
+**3. a)** Comme $P'A = R'Q'$, le point $A$ appartient au cercle de centre $P'$ et de rayon $R'Q'$ ; et comme $(\overrightarrow{R'Q'}, \overrightarrow{P'A}) = \dfrac{\pi}{2}\ [2\pi]$, le point $A$ appartient à la demi-droite d'origine $P'$ perpendiculaire à $(R'Q')$ et de vecteur directeur l'image de $\overrightarrow{R'Q'}$ par le quart de tour direct. L'intersection d'un cercle et d'une demi-droite dont l'origine est le centre de ce cercle est unique, d'où l'unicité du point $A$ (voir la figure du corrigé).
+
+**b)** Pour construire les points $B$ et $C$ à partir des points $A$, $P'$, $Q'$ et $R'$ : on remarque que le triangle $AR'B$ est direct, rectangle isocèle en $R'$, d'où $B$ est l'image de $A$ par la rotation de centre $R'$ et d'angle $-\dfrac{\pi}{2}$.
+
+Aussi le triangle $ACQ'$ est direct, rectangle isocèle en $Q'$, d'où $C$ est l'image de $A$ par la rotation de centre $Q'$ et d'angle $+\dfrac{\pi}{2}$.
+
+**c)** Étant donnés l'existence et l'unicité de $A$ à partir des points $P'$, $Q'$ et $R'$, et l'existence et l'unicité des points $B$ et $C$ à partir des points $A$, $P'$, $Q'$ et $R'$, on en déduit l'existence et l'unicité du triangle $ABC$ solution du problème à partir d'un triangle $P'Q'R'$ donné.
+
+**Partie C**
+
+**1.** Figure illustrant les données et répondant à certaines questions (figure du corrigé non reproduite).
+
+**2. a)** On considère la rotation $r\left(G ; \dfrac{2\pi}{3}\right)$ où $G$ est le centre de gravité du triangle $ABC$ ; $ABC$ est équilatéral direct, donc $r(B) = C$ et $r(C) = A$.
+
+Posons $P'' = r(P')$ ; la rotation $r$ transforme le triangle $BP'C$ direct, isocèle rectangle en $P'$, en un triangle $CP''A$ direct, isocèle rectangle en $P''$. Puisque $CQ'A$ est un triangle direct isocèle rectangle en $Q'$, alors $P''$ coïncide avec $Q'$, d'où $r(P') = Q'$. De la même façon on démontre que $r(Q') = R'$ ($r(C) = A$, $r(A) = B$).
+
+**b)** Les deux triangles $BPC$ et $CQA$ sont isométriques de même sens avec $r(B) = C$ et $r(C) = A$, alors $r(P) = Q$. De même, les deux triangles $CQA$ et $ARB$ sont isométriques de même sens avec $r(C) = A$ et $r(A) = B$, alors $r(Q) = R$.
+
+**c)** On montre de même que $r(R') = P'$ et $r(R) = P$ ; donc $r$ : $P' \mapsto Q' \mapsto R' \mapsto P'$ et $P \mapsto Q \mapsto R \mapsto P$.
+
+Chacun des deux triangles $P'Q'R'$ et $PQR$ est globalement invariant par $r\left(G ; \dfrac{2\pi}{3}\right)$, dont le centre est leur centre de gravité ; donc ces triangles sont équilatéraux.
+
+**3. a)** Calcul de $GP'$ : soit $A'$ le milieu de $[BC]$ ; puisque $P'B = P'C$, $P'$ est un point de la médiatrice de $[BC]$, donc les points $G$, $A'$, $P'$ sont alignés et $A' \in [GP']$ ; donc :
+
+$$GP' = GA' + A'P' = \dfrac{1}{3}AA' + A'B = \dfrac{1}{3} \times \dfrac{\sqrt{3}}{2}a + \dfrac{1}{2}a = \left(\dfrac{\sqrt{3}}{6} + \dfrac{1}{2}\right)a = \left(\dfrac{3 + \sqrt{3}}{6}\right)a.$$
+
+- Caractérisation de $\sigma_1$ : la similitude $\sigma_1$ de centre $G$ transforme $(B ; C ; A)$ en $(P' ; Q' ; R')$ ; le rapport de $\sigma_1$ est $k_1 = \dfrac{GP'}{GB}$ :
+
+$$k_1 = \dfrac{\frac{3 + \sqrt{3}}{6}a}{\frac{2}{3} \times \frac{\sqrt{3}}{2}a} = \dfrac{3 + \sqrt{3}}{2\sqrt{3}} \Rightarrow k_1 = \dfrac{1 + \sqrt{3}}{2}.$$
+
+- L'angle $\theta_1$ de $\sigma_1$ est : $\theta_1 = (\overrightarrow{GB}, \overrightarrow{GP'}) = (\overrightarrow{GB}, \overrightarrow{GA'}) = \dfrac{\pi}{3}$.
+
+**b)** Calcul de $GP$ : d'après le théorème de la médiane, et puisque $P'$ est le milieu de $[BP]$, on a :
+
+$$2GP'^2 = GP^2 + GB^2 - \dfrac{BP^2}{2} \Rightarrow GP^2 = 2 \times \left(\dfrac{3 + \sqrt{3}}{6}\right)^2a^2 - \left(\dfrac{\sqrt{3}}{3}\right)^2a^2 + \dfrac{2a^2}{2} \Rightarrow GP^2 = \dfrac{4 + \sqrt{3}}{3}a^2 \Rightarrow GP = a\sqrt{\dfrac{4 + \sqrt{3}}{3}}.$$
+
+- Caractérisation de $\sigma_2$ : la similitude directe $\sigma_2$ de centre $G$ transforme $(B ; C ; A)$ en $(P ; Q ; R)$ ; son rapport est
+
+$$k_2 = \dfrac{GP}{GB} = \dfrac{a\sqrt{\frac{4 + \sqrt{3}}{3}}}{\frac{2}{3} \times \frac{\sqrt{3}}{2}a} = \dfrac{a\sqrt{\frac{4 + \sqrt{3}}{3}}}{a\sqrt{\frac{1}{3}}} \Rightarrow k_2 = \sqrt{4 + \sqrt{3}}.$$
+
+- L'angle $\theta_2$ de $\sigma_2$ est $\theta_2 = (\overrightarrow{GB}, \overrightarrow{GP})$ ; d'après Al-Kashi :
+
+$$\cos\theta_2 = \dfrac{GB^2 + GP^2 - BP^2}{2\,GB \cdot GP} = \dfrac{\frac{1}{3}a^2 + \frac{4 + \sqrt{3}}{3}a^2 - 2a^2}{2 \times \frac{1}{\sqrt{3}}a \times a\sqrt{\frac{4 + \sqrt{3}}{3}}} = \dfrac{\frac{\sqrt{3} - 1}{3}}{\frac{2}{3}\sqrt{4 + \sqrt{3}}} \Rightarrow \cos\theta_2 = \dfrac{\sqrt{3} - 1}{2\sqrt{4 + \sqrt{3}}}.$$
+
+**c)** Aires des triangles $PQR$ et $P'Q'R'$ en fonction de celle du triangle $ABC$ :
+
+- puisque la similitude directe $\sigma_1$ de rapport $k_1 = \dfrac{1 + \sqrt{3}}{2}$ transforme le triangle $ABC$ en $P'Q'R'$, alors : $\text{Aire}(P'Q'R') = \left(\dfrac{1 + \sqrt{3}}{2}\right)^2\text{Aire}(ABC) = \dfrac{2 + \sqrt{3}}{2}\text{Aire}(ABC)$ ;
+- puisque la similitude directe $\sigma_2$ de rapport $k_2 = \sqrt{4 + \sqrt{3}}$ transforme le triangle $ABC$ en $PQR$, alors : $\text{Aire}(PQR) = \left(\sqrt{4 + \sqrt{3}}\right)^2\text{Aire}(ABC) = (4 + \sqrt{3})\,\text{Aire}(ABC)$.
+
+**4.** $f = \sigma_1 \circ r$ est la composée de deux similitudes directes, c'est une similitude directe.
+
+- $\sigma_1$ et $r$ ont même centre $G$, donc $G$ est le centre de $f$.
+- Le rapport de $f$ est celui de $\sigma_1$, donc il est égal à $\dfrac{1 + \sqrt{3}}{2}$.
+- L'angle $\theta$ de $f$ est la somme des angles de $\sigma_1$ et de $r$ : $\theta = \dfrac{\pi}{3} + \dfrac{2\pi}{3} = \pi$.
+
+On en déduit donc que $f$ est l'homothétie de centre $G$ et de rapport $k' = \dfrac{-1 - \sqrt{3}}{2}$.
+
+Images par $f$ des points demandés : $A \xrightarrow{r} B \xrightarrow{\sigma_1} P'$, $B \xrightarrow{r} C \xrightarrow{\sigma_1} Q'$, $C \xrightarrow{r} A \xrightarrow{\sigma_1} R'$, donc $f$ : $A \mapsto P'$, $B \mapsto Q'$, $C \mapsto R'$.
+
+$\text{Aire}(P'Q'R') = \left(\dfrac{-1 - \sqrt{3}}{2}\right)^2 \times \text{Aire}(ABC) = \dfrac{2 + \sqrt{3}}{2} \times \text{Aire}(ABC)$.
+
+On peut remarquer que :
+
+- pour une autre raison, $(P' ; Q' ; R')$ est un triangle équilatéral ;
+- $G$, $A$, $P'$ sont alignés ; $G$, $B$, $Q'$ sont alignés ; $G$, $C$, $R'$ sont alignés ;
+- $(AB) \parallel (P'Q')$, $(BC) \parallel (Q'R')$, $(AC) \parallel (P'R')$, car les triangles $ABC$ et $P'Q'R'$ sont homothétiques.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 162-166). Erreurs du corrigé corrigées : en C.3.b) il écrit cos θ₂ = (GB² + GP² − BP²)/(GB·GP) en oubliant le facteur 2 "
+           "d'Al-Kashi, d'où cos θ₂ = (√3 − 1)/√(4 + √3) au lieu de (√3 − 1)/(2√(4 + √3)) ≈ 0,153 ; en C.4) il donne Aire(P′Q′R′) = (2 + √3) Aire(ABC), "
+           "or ((1 + √3)/2)² = (2 + √3)/2. Coquilles : en B.1.b) le triangle « AQ′Q rectangle isocèle en A » l'est en Q′, et « S₂ transformant Q en Q′ » pour Q′ en Q. "
+           "Complément : en B.3.a) le sens de la demi-droite. Contrôlé sur un triangle quelconque et sur le triangle équilatéral A = 0, B = 1, C = e^{iπ/3}."),
+   checks=[
+    "(lambda a, b, c: close((b + I*(c - b) - b)/((b - I*c)/(1 - I) - c)*0 + ((b - I*c)/(1 - I) - b)/((b - I*c)/(1 - I) - c), I) and close((b - I*c)/(1 - I), (b + (I*b + (1 - I)*c))/2))(Rational(1, 5) + I/10, Rational(21, 10) + 3*I/10, Rational(9, 10) + 17*I/10)",
+    "(lambda a, b, c: close((b - I*c)/(1 - I) + (c - I*a)/(1 - I) + (a - I*b)/(1 - I), a + b + c) and close(I*b + (1 - I)*c + I*c + (1 - I)*a + I*a + (1 - I)*b, a + b + c))(Rational(1, 5) + I/10, Rational(21, 10) + 3*I/10, Rational(9, 10) + 17*I/10)",
+    "(lambda a, b, c: (lambda pp, qq, rr: close((a - pp)/(qq - rr), I) and close((b - qq)/(rr - pp), I) and close((c - rr)/(pp - qq), I) and close(rr - I*(a - rr), b) and close(qq + I*(a - qq), c))((b - I*c)/(1 - I), (c - I*a)/(1 - I), (a - I*b)/(1 - I)))(Rational(1, 5) + I/10, Rational(21, 10) + 3*I/10, Rational(9, 10) + 17*I/10)",
+    "(lambda a, b, c: (lambda q: close((a - c)/(q - c), exp(I*pi/4)/sqrt(2)) and close(c + (a - c)/(q - c)*(b - c), (b - I*c)/(1 - I)))(I*c + (1 - I)*a))(Rational(1, 5) + I/10, Rational(21, 10) + 3*I/10, Rational(9, 10) + 17*I/10)",
+    "(lambda c: (lambda g, pp, p: close(Abs(pp - g), (3 + sqrt(3))/6) and close((pp - g)/(1 - g), (1 + sqrt(3))/2*exp(I*pi/3)) and close(Abs(p - g)**2, (4 + sqrt(3))/3) and close(Abs((p - g)/(1 - g)), sqrt(4 + sqrt(3))) and close(cos(arg((p - g)/(1 - g))), (sqrt(3) - 1)/(2*sqrt(4 + sqrt(3)))))((1 + c)/3, (1 - I*c)/(1 - I), I + (1 - I)*c))(exp(I*pi/3))",
+    "close(((1 + sqrt(3))/2)**2, (2 + sqrt(3))/2) and (lambda c: (lambda g: close(g - (1 + sqrt(3))/2*(0 - g), (1 - I*c)/(1 - I)))((1 + c)/3))(exp(I*pi/3))",
+])
