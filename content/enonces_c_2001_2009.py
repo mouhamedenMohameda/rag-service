@@ -32,6 +32,222 @@ def _add(eid, chapitre, enonce, chapitres=None, note=""):
                     "enonce": enonce.strip(), "note": (note + " " + SRC).strip(), "replace_ocr": True}
 
 
+# ════════════════════ 2003 — session normale ════════════════════
+_add("bac-c-2003-sn-math-ex1", FN, r"""
+**Exercice 1 (4 points)**
+
+On considère la fonction $f$ définie sur l'intervalle $]1, +\infty[$ par : $f(x) = \dfrac{1}{\ln x}$ et soit $g_n$ la fonction définie, pour tout entier naturel $n \geq 2$, par : $g_n(x) = \displaystyle\int_x^{nx} f(t)\,dt$, $x > 1$, et soit $(C_n)$ la courbe représentative de $g_n$ dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**1.** Dresser le tableau de variations de $f$.
+
+**2. a)** Démontrer que : $\forall t > 1$, $0 < \ln t < t - 1$ ; en déduire que $g_2(x) \geq \ln\dfrac{2x - 1}{x - 1}$.
+
+**b)** Démontrer que : $\forall n \geq 2$, $g_n(x) \geq g_2(x)$ ; en déduire que $\displaystyle\lim_{x \to 1^+} g_n(x) = +\infty$.
+
+**3. a)** Démontrer que pour tout $x > 1$ on a : $\dfrac{(n - 1)x}{\ln(nx)} \leq g_n(x) \leq \dfrac{(n - 1)x}{\ln(x)}$.
+
+**b)** Calculer les limites suivantes : $\displaystyle\lim_{x \to +\infty} g_n(x)$ et $\displaystyle\lim_{x \to +\infty} \dfrac{g_n(x)}{x}$.
+
+**4. a)** Montrer que pour tout $x > 1$ on a : $g_n'(x) = \dfrac{n\ln(x) - \ln(nx)}{\ln(x)\ln(nx)}$ et dresser le tableau de variations de la fonction $g_n$.
+
+**b)** Construire l'allure de la courbe représentative $(C_2)$ de $g_2$ ; on donnera un encadrement de l'ordonnée du point $\Omega_2$ en lequel la tangente à $(C_2)$ est parallèle à l'axe des abscisses.
+""", chapitres=[IN])
+
+_add("bac-c-2003-sn-math-ex2", IN, r"""
+**Exercice 2 (5 points)**
+
+On définit la suite numérique $(U_n)$ pour tout $n \in \mathbb{N}^*$ par : $U_n = \displaystyle\int_0^1 \dfrac{e^{-nx}}{1 + e^x}\,dx$ et on pose $S_n = \displaystyle\sum_{p=1}^{n} U_p$. Le but de cet exercice est le calcul des limites suivantes : $\displaystyle\lim_{n \to +\infty} U_n$, $\displaystyle\lim_{n \to +\infty} nU_n$ et $\displaystyle\lim_{n \to +\infty} S_n$.
+
+**1.** Pour tout $n \in \mathbb{N}^*$ on pose $W_n = \displaystyle\sum_{p=1}^{n} \dfrac{1}{p}$.
+
+**a)** Démontrer que : $\forall p \in \mathbb{N}^*$, $\dfrac{1}{p + 1} \leq \ln(p + 1) - \ln(p) \leq \dfrac{1}{p}$ $\quad (1)$ (on pourra utiliser le fait que la fonction $x \mapsto \dfrac{1}{x}$ est décroissante sur l'intervalle $[p ; p + 1]$).
+
+**b)** En utilisant la relation $(1)$, démontrer que : $\forall n \in \mathbb{N}^*$, $\ln(n + 1) \leq W_n \leq 1 + \ln(n + 1)$ $\quad (2)$ ; en déduire $\displaystyle\lim_{n \to +\infty} W_n$.
+
+**2.** Soit $(V_n)$ la suite définie pour tout entier $n \in \mathbb{N}^*$ par : $V_n = \dfrac{1 - e^{-n}}{n}$ et on pose $T_n = \displaystyle\sum_{p=1}^{n} V_p$.
+
+**a)** Prouver que $\forall x \in [0 ; 1]$ : $\dfrac{e^{-x}}{2} \leq \dfrac{1}{1 + e^x} \leq \dfrac{1}{2}$ $\quad (3)$.
+
+**b)** Prouver que : $V_n = \displaystyle\int_0^1 e^{-nx}\,dx$ ; en déduire que : $\dfrac{1}{2}V_{n+1} \leq U_n \leq \dfrac{1}{2}V_n$.
+
+**c)** Déduire de ce qui précède $\displaystyle\lim_{n \to +\infty} U_n$ et $\displaystyle\lim_{n \to +\infty} nU_n$.
+
+**3. a)** En remarquant que : $\forall p > 0$, $\dfrac{e^{-p}}{p} \leq e^{-p}$, montrer que : $0 \leq \displaystyle\sum_{p=1}^{n} \dfrac{e^{-p}}{p} \leq \dfrac{1}{e - 1}$.
+
+**b)** En utilisant $(2)$, montrer que : $\displaystyle\lim_{n \to +\infty} T_n = +\infty$ puis calculer $\displaystyle\lim_{n \to +\infty} \dfrac{T_n}{\ln(n)}$.
+
+**c)** Que peut-on en déduire pour $\displaystyle\lim_{n \to +\infty} S_n$ ?
+""", chapitres=["Suites numériques"])
+
+_add("bac-c-2003-sn-math-ex3", CPLX, r"""
+**Problème (11 points)**
+
+On considère un triangle $ABC$ de sens direct et on construit à l'extérieur de ce triangle trois triangles $ACQ$, $BAR$ et $CBP$ rectangles et isocèles respectivement en $A$, $B$ et $C$. Soient $P'$, $Q'$ et $R'$ les milieux respectifs des segments $[BP]$, $[CQ]$ et $[AR]$. L'objectif de ce problème est l'étude de quelques propriétés de la configuration précédente.
+
+**Partie A**
+
+L'objectif de cette partie est de montrer que les triangles $ABC$, $PQR$ et $P'Q'R'$ ont le même centre de gravité. On considère le plan complexe muni du repère orthonormé $(O ; \vec{u}, \vec{v})$ et soient $a$, $b$, $c$, $p$, $q$, $r$, $p'$, $q'$ et $r'$ les affixes respectives des points $A$, $B$, $C$, $P$, $Q$, $R$, $P'$, $Q'$ et $R'$.
+
+**1.** Faire une construction illustrant les données précédentes.
+
+**2. a)** Montrer que $p' = \dfrac{b - ic}{1 - i}$ puis écrire $q'$ en fonction de $a$ et $c$ ; $r'$ en fonction de $a$ et $b$.
+
+**b)** Calculer $p' + q' + r'$ en fonction de $a$, $b$ et $c$ puis en déduire que les triangles $ABC$ et $P'Q'R'$ ont le même centre de gravité $G$ d'affixe $g$.
+
+**3.** Exprimer chacun des complexes $p$, $q$ et $r$ en fonction de $a$, $b$ et $c$ puis montrer que les triangles $ABC$ et $PQR$ ont le même centre de gravité $G$.
+
+**Partie B**
+
+L'objectif de cette partie est de construire le triangle $ABC$ à partir du triangle $P'Q'R'$.
+
+**1.** À l'aide de la configuration de la partie A :
+
+**a)** Déterminer le rapport et l'angle de la similitude directe $s_1$ de centre $C$ transformant $Q$ en $A$ et déterminer $s_1(B)$.
+
+**b)** Déterminer le rapport et l'angle de la similitude $s_2$ de centre $A$ transformant $Q'$ en $Q$ puis déterminer $s_2(R')$.
+
+**2. a)** Quelle est la nature de la transformation $\sigma = s_1 \circ s_2$ ?
+
+**b)** En utilisant la transformation $\sigma$, démontrer que : $P'A = R'Q'$ et $(\overrightarrow{R'Q'}, \overrightarrow{P'A}) = \dfrac{\pi}{2}\ [2\pi]$.
+
+**c)** Vérifier le résultat précédent en utilisant les affixes des points appropriés (voir partie A).
+
+**d)** Quelles sont les relations semblables que l'on peut en déduire ?
+
+**3.** Étant donné un triangle $P'Q'R'$ direct dont les angles sont aigus :
+
+**a)** Prouver l'unicité du point $A$ et le construire géométriquement.
+
+**b)** Construire les points $B$ et $C$ à partir des points $A$, $P'$, $Q'$ et $R'$ en justifiant les étapes de la construction.
+
+**c)** En déduire l'existence et l'unicité du triangle $ABC$ solution du problème à partir du triangle $P'Q'R'$ donné.
+
+**Partie C**
+
+L'objectif de cette partie est l'étude du cas particulier où le triangle $ABC$ est équilatéral.
+
+**1.** Construire les triangles $ABC$, $PQR$ et $P'Q'R'$ dans ce cas particulier.
+
+**2.** Dans cette question, on se propose de démontrer que les triangles $PQR$ et $P'Q'R'$ sont équilatéraux. Pour cela on considère la rotation $r\left(G, \dfrac{2\pi}{3}\right)$ où $G$ est le centre de gravité du triangle $ABC$.
+
+**a)** Déterminer $r(B)$ et $r(C)$ puis démontrer que $r(P') = Q'$ et $r(Q') = R'$.
+
+**b)** Justifier alors le fait que $r(P) = Q$ et $r(Q) = R$.
+
+**c)** Conclure.
+
+**3.** Soit $a$ la longueur du côté du triangle $ABC$. On considère les similitudes directes $\sigma_1$ et $\sigma_2$ de centre $G$ telles que : $\sigma_1$ transforme $(B, C, A)$ en $(P', Q', R')$ et $\sigma_2$ transforme $(B, C, A)$ en $(P, Q, R)$. Dans cette question, on se propose de caractériser les similitudes $\sigma_1$ et $\sigma_2$ puis de comparer les aires des triangles $ABC$, $PQR$ et $P'Q'R'$.
+
+**a)** Calculer $GP'$ en fonction de $a$ et déterminer le rapport $k_1$ et l'angle $\theta_1$ de la similitude directe $\sigma_1$.
+
+**b)** Calculer $GP$ en fonction de $a$ et déterminer le rapport $k_2$ de la similitude directe $\sigma_2$ et donner la valeur exacte de $\cos\theta_2$ où $\theta_2$ est l'angle de $\sigma_2$.
+
+**c)** Écrire les aires des triangles $PQR$ et $P'Q'R'$ en fonction de celle du triangle $ABC$.
+
+**4.** On pose $f = \sigma_1 \circ r$ ; préciser la nature et les éléments caractéristiques de $f$ et déterminer les images des points $A$, $B$ et $C$ par $f$. Que peut-on remarquer ?
+""", chapitres=[SIM])
+
+
+# ════════════════════ 2003 — session complémentaire ════════════════════
+_add("bac-c-2003-sc-math-ex1", CON, r"""
+**Exercice 1 (5 points)**
+
+Dans l'ensemble des nombres complexes $\mathbb{C}$, on considère l'équation $(E)$ d'inconnue $z$ telle que : $z^2 - (4\cos t)z + 4 + 5\sin^2 t = 0$ où $t \in [0 ; \pi[$ est un paramètre réel.
+
+**1.** Résoudre, dans $\mathbb{C}$, l'équation $(E)$ ; on notera $z_1$ et $z_2$ les solutions de $(E)$ avec $\operatorname{Im}(z_1) > 0$.
+
+**2.** Le plan complexe étant muni d'un repère orthonormé $(O ; \vec{u}, \vec{v})$, soient $M_1$ et $M_2$ les deux points d'affixes respectives $z_1$ et $z_2$.
+
+**a)** Démontrer que lorsque le paramètre $t$ décrit $[0 ; \pi[$, les points $M_1$ et $M_2$ décrivent une ellipse $\Gamma$ dont on donnera une équation cartésienne.
+
+**b)** Donner les éléments caractéristiques de la courbe $\Gamma$ puis la construire dans le repère $(O ; \vec{u}, \vec{v})$.
+
+**c)** Placer sur le graphique les points $M_1$ et $M_2$ pour $t = \dfrac{\pi}{6}$.
+
+**3.** Soit $f$ l'application du plan dans lui-même qui à tout point $M(x ; y)$ d'affixe $z$ associe le point $M'(x' ; y')$ d'affixe $z'$ tel que $z' = \dfrac{5z + \bar{z}}{4}$.
+
+**a)** Écrire $x'$ et $y'$ en fonction de $x$ et $y$.
+
+**b)** On pose $f(\Gamma) = \Gamma'$ ; donner une équation cartésienne de la courbe $\Gamma'$, vérifier que $\Gamma'$ est un cercle dont on donnera le centre et le rayon puis le construire dans le repère précédent.
+
+**c)** En déduire une méthode géométrique qui permet de construire l'ellipse $\Gamma$ point par point à partir de $\Gamma'$.
+""", chapitres=[CPLX])
+
+_add("bac-c-2003-sc-math-ex2", SIM, r"""
+**Exercice 2 (5 points)**
+
+Dans le plan orienté, on considère trois cercles $\Gamma_1$, $\Gamma_2$ et $\Gamma_3$ de même rayon et de centres respectifs $M$, $N$ et $P$. Ces trois cercles sont concourants en un point $K$ et se coupent deux à deux en $A$, $B$ et $C$ tels que :
+
+- $\Gamma_1$ et $\Gamma_2$ se coupent en $A$ et $K$ ;
+- $\Gamma_2$ et $\Gamma_3$ se coupent en $B$ et $K$ ;
+- $\Gamma_3$ et $\Gamma_1$ se coupent en $C$ et $K$.
+
+**1.** Faire une construction illustrant les données précédentes.
+
+**2.** On pose $r_1 = s_{(KB)} \circ s_{(KA)}$, $r_2 = s_{(KP)} \circ s_{(KC)}$ et $f = s_{(KB)} \circ s_{(KA)} \circ s_{(KC)}$.
+
+**a)** Déterminer la nature de chacune des transformations $r_1$ et $r_2$.
+
+**b)** Déterminer $r_1(M)$ et $r_2(M)$ ; que peut-on en déduire ?
+
+**c)** En déduire que $f$ est une réflexion dont on donnera l'axe.
+
+**3. a)** Montrer que $(\overrightarrow{KA}, \overrightarrow{KB}) = (\overrightarrow{KC}, \overrightarrow{KP})\ [\pi]$ et écrire (sans le démontrer) deux relations semblables.
+
+**b)** Vérifier que $(\overrightarrow{KA}, \overrightarrow{BC}) = \dfrac{\pi}{2}\ [\pi]$.
+
+**c)** En déduire que $K$ est l'orthocentre du triangle $ABC$.
+
+**4.** Soient $\Gamma_4$ et $\Gamma_5$ les deux cercles circonscrits respectivement aux triangles $ABC$ et $MNP$. Montrer que les cinq cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$, $\Gamma_4$ et $\Gamma_5$ sont de même rayon.
+""")
+
+_add("bac-c-2003-sc-math-ex3", FN, r"""
+**Problème (10 points)**
+
+On considère la fonction numérique $f_n$ définie sur $\mathbb{R}$ par : $f_n(x) = \big(2 + \sin(nx)\big)e^{1+nx}$ où $n \in \mathbb{N}^*$ et soit $(C_n)$ sa courbe représentative dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**Partie A : étude et représentation graphique de la fonction $f_1$**
+
+On considère la fonction numérique $f$ définie sur $\mathbb{R}$ par : $f(x) = f_1(x) = (2 + \sin x)e^{1+x}$.
+
+**1. a)** Démontrer que : $\forall x \in \mathbb{R}$, $\cos x + \sin x = \sqrt{2}\cos\left(x - \dfrac{\pi}{4}\right)$.
+
+**b)** En déduire que : $\forall x \in \mathbb{R}$, $f'(x) = \left(2 + \sqrt{2}\cos\left(x - \dfrac{\pi}{4}\right)\right)e^{1+x}$ et que $f$ est strictement croissante.
+
+**2. a)** Démontrer l'inégalité suivante : $\forall x \in \mathbb{R}$, $e^{1+x} \leq f(x) \leq 3e^{1+x}$ $\quad [1]$.
+
+**b)** À l'aide de $[1]$, calculer $\displaystyle\lim_{x \to -\infty} f(x)$, $\displaystyle\lim_{x \to +\infty} f(x)$ et $\displaystyle\lim_{x \to +\infty} \dfrac{f(x)}{x}$ et interpréter géométriquement.
+
+**3.** Dresser le tableau des variations de $f$ et montrer que $f$ réalise une bijection de $\mathbb{R}$ sur un intervalle que l'on déterminera.
+
+**4.** Montrer que : $\forall x \in \mathbb{R}$, $f''(x) = 2(1 + \cos x)e^{1+x}$.
+
+**5. a)** Montrer que la courbe $(C_1)$ est située entre deux courbes $\Gamma_1$ et $\Gamma_2$ représentatives de deux fonctions que l'on déterminera ($\Gamma_1$ au-dessus de $\Gamma_2$).
+
+**b)** Déterminer les points de contact de $(C_1)$ avec $\Gamma_1$ et $\Gamma_2$. Montrer que $(C_1)$ est tangente à $\Gamma_1$ et $\Gamma_2$ en leurs points de contact (on dit que deux courbes sont tangentes en un point si elles ont la même tangente en ce point).
+
+**6.** Construire, dans le même repère $(O ; \vec{\imath}, \vec{\jmath})$, les courbes $(C_1)$, $\Gamma_1$ et $\Gamma_2$ pour $x \in [-\pi ; \pi]$.
+
+**7.** Calculer l'aire du domaine limité par la courbe $(C_1)$, l'axe des abscisses et les droites d'équations respectives $x = 0$ et $x = 1$.
+
+**Partie B : calcul d'une intégrale**
+
+On pose : $A_n = \displaystyle\int_0^1 f_n(x)\,dx$.
+
+**1.** Démontrer que : $A_n = \dfrac{2}{n}e^{1+n} - \dfrac{2}{n}e + \displaystyle\int_0^1 \sin(nx)e^{1+nx}\,dx$.
+
+**2.** On pose : $I_n = \displaystyle\int_0^1 \sin(nx)e^{1+nx}\,dx$ et $J_n = \displaystyle\int_0^1 \cos(nx)e^{1+nx}\,dx$.
+
+**a)** En utilisant l'intégration par parties, montrer que : $I_n = \dfrac{\sin n}{n}e^{1+n} - J_n$ et $J_n = \dfrac{\cos n}{n}e^{1+n} - \dfrac{e}{n} + I_n$.
+
+**b)** En déduire $I_n$ et $J_n$ en fonction de $n$.
+
+**3. a)** Donner l'expression de $A_n$ en fonction de $n$.
+
+**b)** Calculer $A_1$ et comparer ce résultat avec celui de la question A.7).
+""", chapitres=[IN])
+
+
 # ════════════════════ 2004 — session normale ════════════════════
 _add("bac-c-2004-sn-math-ex1", SIM, r"""
 **Exercice 1 (5 points)**
