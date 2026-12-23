@@ -35,7 +35,6 @@ _Correction : le corrigé non officiel répond oui, par le complexe d'attaque me
 ## Exercice 3
 **II. 1.** Structure A : follicule mûr ; légende : 1 - cumulus oophorus ; 2 - cavité folliculaire (antrum) ; 3 - ovocyte I.
 Structure B : corps jaune ; légende : 4 - cellules lutéales.
-_Correction : dans le follicule mûr, juste avant l'ovulation, l'ovocyte achève la première division de méiose ; le légender « ovocyte I » reste accepté._
 
 **2.** Les transformations (de A à B) dans l'ordre : le follicule mûr (A) sécrète une forte dose d'œstradiol → rétrocontrôle positif sur le CHH → pic de LH → ovulation (éclatement du follicule mûr) → fermeture de la cavité folliculaire → lutéinisation des cellules folliculaires → formation du corps jaune (B).
 
