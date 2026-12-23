@@ -254,6 +254,28 @@
   ],
   "relecteur": null
  },
+ "PC_D_2015_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2015_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2015_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.92,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.964,
+  "mots_compares": 336,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : transversale, 3.3, C3H8O (indice 8), coefficient 7 présents",
+   "graduations et figure = descriptions"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "exercice 2 : numéro de la dernière question effacé au scan, marqué [?]",
+   "exercice 4 : lettres effacées (corde, Indiquer, Expliquer, transversale, Déterminer, longueur) relues d'après les lettres visibles",
+   "« 36, 36% » recopié tel quel (36,36 %)"
+  ],
+  "relecteur": null
+ },
  "PC_D_2015_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2015_sn_sujet.pdf",
