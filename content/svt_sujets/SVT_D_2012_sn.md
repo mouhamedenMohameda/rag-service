@@ -80,48 +80,48 @@ On porte sur la fibre nerveuse en S1S2 une stimulation électrique efficace et o
 4-Expliquez, schéma(s) à l'appui, le mécanisme et le mode de propagation du phénomène électrique sur cette fibre. (1pt)
 
 ## Exercice 6 [Deuxième sujet, Calcémie] — Régulation du milieu intérieur
-[?]lcémie (4pts)
-[?]es glandes parathyroïdes sont au nombre de quatre. Leur structure ne montre pas de canaux excréteurs, mais on [?]onstate qu'elles sont très richement irriguées par des vaisseaux sanguins. Les glandes parathyroïdes ne sécrètent [?]as de calcium.
-[?]xpérience 1
-[?]'ablation des quatre glandes parathyroïdes chez un chien provoque des crises tétaniques (contractions [?]rolongées) touchant tous les muscles et une diminution du taux sanguin de calcium ou calcémie.
-[?] - Interprétez cette expérience. (1pt)
-[?]xpérience 2
-[?]n injecte à un animal normal une substance isolée d'extraits parathyroïdiens et [?]n mesure l'évolution de la calcémie. Les résultats figurent sur le document 9.
-[?] - Analysez les résultats obtenus. Que peut-on déduire ? (1pt)
-[?] -Nommez la substance isolée d'extraits parathyroïdiens. (0.25pt)
-[?] - Citez trois arguments qui montrent que les parathyroïdes sont des glandes [?]ndocrines. (0.75pt)
-[?] -En se basant sur vos connaissances représentez le mécanisme de régulation de [?] calcémie. (1pt)
+Calcémie (4pts)
+Les glandes parathyroïdes sont au nombre de quatre. Leur structure ne montre pas de canaux excréteurs, mais on constate qu'elles sont très richement irriguées par des vaisseaux sanguins. Les glandes parathyroïdes ne sécrètent pas de calcium.
+Expérience 1
+L'ablation des quatre glandes parathyroïdes chez un chien provoque des crises tétaniques (contractions prolongées) touchant tous les muscles et une diminution du taux sanguin de calcium ou calcémie.
+1 - Interprétez cette expérience. (1pt)
+Expérience 2
+On injecte à un animal normal une substance isolée d'extraits parathyroïdiens et on mesure l'évolution de la calcémie. Les résultats figurent sur le document 9.
+2 - Analysez les résultats obtenus. Que peut-on déduire ? (1pt)
+3 -Nommez la substance isolée d'extraits parathyroïdiens. (0.25pt)
+4 - Citez trois arguments qui montrent que les parathyroïdes sont des glandes endocrines. (0.75pt)
+5 -En se basant sur vos connaissances représentez le mécanisme de régulation de la calcémie. (1pt)
 
 ## Exercice 7 [Deuxième sujet, Immunologie] — Immunologie
-[?]mmunologie (4pts)
-[?]'infection d'un organisme par une bactérie provoque un ensemble de réactions de défense dont l'une est la [?]roduction de molécules spécifiques : les anticorps.
-[?] - Nommez la cellule productrice d'anticorps et citez ses particularités. (0.75pt)
-[?] - Représentez, à l'aide d'un schéma légendé, une molécule d'anticorps. (1pt)
-[?] - Indiquez le(s) rôle(s) des anticorps. (0.75pt)
-[?] – On dispose de :
+Immunologie (4pts)
+L'infection d'un organisme par une bactérie provoque un ensemble de réactions de défense dont l'une est la production de molécules spécifiques : les anticorps.
+1 - Nommez la cellule productrice d'anticorps et citez ses particularités. (0.75pt)
+2 - Représentez, à l'aide d'un schéma légendé, une molécule d'anticorps. (1pt)
+3 - Indiquez le(s) rôle(s) des anticorps. (0.75pt)
+4 – On dispose de :
 — Souris A immunisée contre la toxine tétanique.
 — Souris B et C non immunisées.
 — Toxine tétanique (T), toxine diphtérique (D) et Bacille de Koch (BK).
-[?]n utilisant les souris et les substances qui conviennent parmi celles indiquées ci-dessus et en vous basant sur vos [?]onnaissances, décrivez (à l'aide de schémas), des expériences permettant de dégager chacune des notions [?]uivantes:
+En utilisant les souris et les substances qui conviennent parmi celles indiquées ci-dessus et en vous basant sur vos connaissances, décrivez (à l'aide de schémas), des expériences permettant de dégager chacune des notions suivantes:
 - La spécificité de la réponse immunitaire. (0.5pt)
 - La notion de RIMH. (0.5pt)
 - La mémoire immunitaire. (0.5pt)
 
 ## Exercice 8 [Deuxième sujet, Génétique] — Génétique classique et humaine
-[?]énétique (6pts)
-[?]n croise deux lignées pures de drosophiles :
+Génétique (6pts)
+On croise deux lignées pures de drosophiles :
 • Un mâle à corps gris et ailes normales.
 • Une femelle à corps noir et ailes anormales.
-[?]n F1 tous les mâles sont à corps noir et ailes anormales, alors que toutes les femelles sont à corps gris et ailes [?]ormales.
-[?] -Que pouvez-vous en déduire ? (1pt)
-[?] -Ecrivez les génotypes des parents et ceux de la F1. (1pt)
-[?]e croisement inverse donne en 1ère génération (F1) des drosophiles à corps gris et ailes normales, quelque soit le [?]exe, mais en 2ème génération (F2) :
-[?]outes les femelles sont à corps gris et ailes normales, mais les mâles sont repartis en 4 phénotypes tel que:
+En F1 tous les mâles sont à corps noir et ailes anormales, alors que toutes les femelles sont à corps gris et ailes normales.
+1 -Que pouvez-vous en déduire ? (1pt)
+2 -Ecrivez les génotypes des parents et ceux de la F1. (1pt)
+Le croisement inverse donne en 1ère génération (F1) des drosophiles à corps gris et ailes normales, quelque soit le sexe, mais en 2ème génération (F2) :
+Toutes les femelles sont à corps gris et ailes normales, mais les mâles sont repartis en 4 phénotypes tel que:
 •199 drosophiles à corps gris et ailes normales
 •28 drosophiles à corps noir et ailes normales.
 •32 drosophiles à corps gris et ailes anormales.
 •201 drosophiles à corps noir et ailes anormales.
-[?] – Expliquez ces résultats (2pts)
-[?] - Peut-on déterminer le sexe de l'individu de F2 à partir de son Phénotype ? (1pt)
-[?] - Donnez la disposition relative des gènes. (1pt)
+3 – Expliquez ces résultats (2pts)
+4 - Peut-on déterminer le sexe de l'individu de F2 à partir de son Phénotype ? (1pt)
+5 - Donnez la disposition relative des gènes. (1pt)
 NB : Utilisez les symboles: la couleur du corps (G/g) et la forme des ailes (N/n)

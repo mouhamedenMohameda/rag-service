@@ -959,7 +959,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "page 3 (exercices 6, 7 et 8) : bord gauche coupé par le scan ",
-   " numéros des questions et premières lettres notés [?]"
+   " numéros des questions et premières lettres notés [?]",
+   "numéros et premières lettres coupés au bord gauche de la page 3 rétablis d'après les fragments visibles, la suite des questions et le sens (1 à 5 pour la calcémie et la génétique, 1 à 4 pour l'immunologie)"
   ],
   "relecteur": null
  },
