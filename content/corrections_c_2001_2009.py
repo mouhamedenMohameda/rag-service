@@ -2277,3 +2277,307 @@ $\ln(n!) \geq \left(n + \dfrac{1}{2}\right)\ln(n) - n + \dfrac{\ln 2}{2} \iff \l
     "all(close((log(factorial(m)) - (m + Rational(1, 2))*log(m) + m) - (log(factorial(m + 1)) - (m + Rational(3, 2))*log(m + 1) + m + 1), (2*m + 1)*(-Rational(1, 2*m + 1) + log((1 + Rational(1, 2*m + 1))/(1 - Rational(1, 2*m + 1)))/2)) for m in [1, 2, 7])",
     "all(log(factorial(m)) - (m + Rational(1, 2))*log(m) + m >= log(2)/2 for m in [1, 2, 5, 20])",
 ])
+
+_add("bac-c-2005-sn-math-ex1", CPLX, r"""
+**1. a)** Soit $z_0 = ib$, $b \in \mathbb{R}$ ; $z_0$ est solution de $P(z) = 0$ $\iff (ib)^3 - (5 + 7i)(ib)^2 + (-6 + 26i)(ib) + 24 - 24i = 0$
+
+$\iff -ib^3 + 5b^2 + 7ib^2 - 6ib - 26b + 24 - 24i = 0 \iff 5b^2 - 26b + 24 + i(-b^3 + 7b^2 - 6b - 24) = 0$
+
+$$\iff \begin{cases} 5b^2 - 26b + 24 = 0 & (1) \\ -b^3 + 7b^2 - 6b - 24 = 0 & (2) \end{cases}$$
+
+La résolution de l'équation (1) donne : $b = 4$ ou $b = 1{,}2$ ; $b = 1{,}2$ ne vérifie pas (2) (à rejeter), et $b = 4$ la vérifie ($-64 + 112 - 24 - 24 = 0$). Donc $z_0 = 4i$.
+
+**b)** Tableau de Horner :
+
+| | $1$ | $-5 - 7i$ | $-6 + 26i$ | $24 - 24i$ |
+|---|---|---|---|---|
+| $4i$ | | $4i$ | $12 - 20i$ | $-24 + 24i$ |
+| | $1$ | $-5 - 3i$ | $6 + 6i$ | $0$ |
+
+$\Rightarrow P(z) = (z - 4i)\big(z^2 - (5 + 3i)z + 6 + 6i\big)$ ;
+
+$P(z) = 0 \iff z - 4i = 0 \iff z = 4i$, ou $z^2 - (5 + 3i)z + 6 + 6i = 0$ ;
+
+$\Delta = 25 - 9 + 30i - 24 - 24i = -8 + 6i = (1 + 3i)^2 \Rightarrow z = \dfrac{5 + 3i + 1 + 3i}{2} = 3 + 3i$ ou $z = \dfrac{5 + 3i - 1 - 3i}{2} = 2$
+
+$\Rightarrow S = \{4i ; 3 + 3i ; 2\}$.
+
+**2. a)** $|2| < |4i| < |3 + 3i|$ ($2 < 4 < 3\sqrt{2}$) : $z_A = 2$ ; $z_B = 4i$ ; $z_C = 3 + 3i$.
+
+$(\overrightarrow{OA}, \overrightarrow{OB}) = \arg\dfrac{4i}{2} = \arg 2i = \dfrac{\pi}{2}\ (\pi)$ ;
+
+$(\overrightarrow{CA}, \overrightarrow{CB}) = \arg\dfrac{4i - 3 - 3i}{2 - 3 - 3i} = \arg\dfrac{-3 + i}{-1 - 3i} = \arg(-i) = -\dfrac{\pi}{2}\ (2\pi)$.
+
+D'où $(\overrightarrow{OA}, \overrightarrow{OB}) = (\overrightarrow{CA}, \overrightarrow{CB})\ (\pi) \Rightarrow O$, $A$, $B$ et $C$ sont cocycliques (car $O$, $A$, $B$ et $C$ ne sont pas alignés).
+
+(Figure du corrigé non reproduite : les points $O$, $A$, $B$, $C$, $G$, le cercle $\Gamma$ et l'ellipse $\Gamma'$.)
+
+**b)** $z_G = \dfrac{5 \times 0 - 3z_A + 4z_C}{5 - 3 + 4} = \dfrac{-3 \times 2 + 4 \times (3 + 3i)}{6} \Rightarrow z_G = 1 + 2i$ ;
+
+- $\dfrac{z_A + z_B}{2} = \dfrac{2 + 4i}{2} = 1 + 2i = z_G \Rightarrow G = [A * B]$.
+
+**c)** $M \in \mathcal{C} \iff \dfrac{z - 2}{z - 4i} = 0$ ou $\arg\left(\dfrac{z - 2}{z - 4i}\right) = \dfrac{\pi}{2}\ (\pi)$ $\iff M = A$ ou $(\overrightarrow{MB}, \overrightarrow{MA}) = \dfrac{\pi}{2}\ (\pi)$ ;
+
+donc $\mathcal{C}$ est le cercle de diamètre $[AB]$ privé de $B$.
+
+**3. a)** $\varphi(M) = 6MG^2 + 5GO^2 - 3GA^2 + 4GC^2 = 6MG^2 + 5 \times 5 - 3 \times 5 + 4 \times 5 = 6MG^2 + 30$ (car $GO^2 = GA^2 = GC^2 = 5$) ;
+
+$M \in \Gamma_k \iff 6MG^2 + 30 = k \iff 6MG^2 = k - 30$ ;
+
+- si $k < 30$ : $\Gamma_k = \varnothing$ ;
+- si $k = 30$ : $\Gamma_k = \{G\}$ ;
+- si $k > 30$ : $\Gamma_k$ est le cercle de centre $G$ et de rayon $\sqrt{\dfrac{k - 30}{6}}$.
+
+**b)** $M \in \Gamma_{60} \iff MG^2 = 5 \iff MG = \sqrt{5}$ ; donc $\Gamma_{60}$ est le cercle de centre $G$ et de rayon $\sqrt{5}$ passant par les points $O$, $A$, $B$ et $C$ (voir figure).
+
+**4.** $f$ : $M(z) \mapsto M'(z')$ / $z' = \dfrac{3z - \bar{z}}{4}$ ; $\Gamma : (x - 1)^2 + (y - 2)^2 = 5$.
+
+**a)** $x' + iy' = \dfrac{3(x + iy) - (x - iy)}{4} \iff \begin{cases} x' = \dfrac{1}{2}x \\ y' = y \end{cases}$
+
+**b)** $\Gamma' = f(\Gamma)$ ; $M' \in \Gamma' \iff M(2x' ; y') \in \Gamma \iff (2x' - 1)^2 + (y' - 2)^2 = 5 \iff 4\left(x' - \dfrac{1}{2}\right)^2 + (y' - 2)^2 = 5$ ;
+
+donc $\Gamma'$ admet une équation de la forme : $4\left(x - \dfrac{1}{2}\right)^2 + (y - 2)^2 = 5$.
+
+**c)** Soit $\begin{cases} X = x - \dfrac{1}{2} \\ Y = y - 2 \end{cases}$ et $\Omega\left(\dfrac{1}{2} ; 2\right)$. Dans le repère $(\Omega ; \vec{u}, \vec{v})$, $\Gamma'$ a pour équation :
+
+$$4X^2 + Y^2 = 5 \iff \dfrac{X^2}{\left(\frac{\sqrt{5}}{2}\right)^2} + \dfrac{Y^2}{\left(\sqrt{5}\right)^2} = 1.$$
+
+Donc $\Gamma'$ est l'ellipse de centre $\Omega\left(\dfrac{1}{2} ; 2\right)$, d'axe focal parallèle à $(O ; \vec{v})$, de sommets :
+
+$$\left(\dfrac{1 + \sqrt{5}}{2} ; 2\right) ;\ \left(\dfrac{1 - \sqrt{5}}{2} ; 2\right) ;\ \left(\dfrac{1}{2} ; 2 + \sqrt{5}\right) ;\ \left(\dfrac{1}{2} ; 2 - \sqrt{5}\right)$$
+
+et d'excentricité $e = \dfrac{c}{a} = \dfrac{\sqrt{5 - \frac{5}{4}}}{\sqrt{5}} = \dfrac{\frac{\sqrt{15}}{2}}{\sqrt{5}} = \dfrac{\sqrt{3}}{2}$ ; elle passe par $O$ et $B$.
+
+**5.** Voir la figure.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 141-142). Erreur du corrigé corrigée : en 4.c) il donne l'excentricité e = c/b = 1/√2 ; "
+           "le demi-grand axe est a = √5 (axe vertical) et c = √(5 − 5/4) = √15/2, d'où e = c/a = √3/2. "
+           "Coquilles corrigées : dans le tableau de Horner il écrit « −20i + 12 » et « 24i − 24 » (ordre des termes) ; en 1.a) le rejet de b = 1,2 est justifié par l'équation (2) (complément). "
+           "Contrôlé par le calcul."),
+   checks=[
+    "(lambda P: close(P(4*I), 0) and close(P(3 + 3*I), 0) and close(P(2), 0))(lambda z: z**3 - (5 + 7*I)*z**2 + (-6 + 26*I)*z + 24 - 24*I)",
+    "close((-3 + I)/(-1 - 3*I), -I) and close((-3*2 + 4*(3 + 3*I))/6, 1 + 2*I)",
+    "(lambda g: close(Abs(g)**2, 5) and close(Abs(g - 2)**2, 5) and close(Abs(g - 3 - 3*I)**2, 5) and close(Abs(g - 4*I)**2, 5))(1 + 2*I)",
+    "(lambda z: close(5*Abs(z)**2 - 3*Abs(z - 2)**2 + 4*Abs(z - 3 - 3*I)**2, 6*Abs(z - 1 - 2*I)**2 + 30))(Rational(7, 3) - 5*I/4)",
+    "(lambda z: close((3*z - conjugate(z))/4, re(z)/2 + I*im(z)))(Rational(7, 3) - 5*I/4)",
+    "close(4*(0 - Rational(1, 2))**2 + (0 - 2)**2, 5) and close(sqrt(5 - Rational(5, 4))/sqrt(5), sqrt(3)/2)",
+])
+
+_add("bac-c-2005-sn-math-ex2", FN, r"""
+$n \in \mathbb{N}^*$ ; $f_n(x) = \dfrac{\ln x}{x^n}$ ; $x \in ]0 ; +\infty[$.
+
+**1.** $f_n'(x) = \dfrac{x^{n-1} - nx^{n-1}\ln x}{x^{2n}} = \dfrac{x^{n-1}(1 - n\ln x)}{x^{2n}}$ ; $f_n'(x) = \dfrac{1 - n\ln x}{x^{n+1}}$ ; $f_n'(x) = 0 \iff 1 - n\ln x = 0 \iff x = e^{\frac{1}{n}}$.
+
+- Limites aux bornes : $\lim\limits_{x \to 0^+} f_n(x) = -\infty$ ; $\lim\limits_{x \to +\infty} f_n(x) = 0$.
+
+- Tableau de variations :
+
+| $x$ | $0$ | | $e^{\frac{1}{n}}$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f_n'(x)$ | | $+$ | $0$ | $-$ | |
+| $f_n(x)$ | $-\infty$ | $\nearrow$ | $\dfrac{1}{ne}$ | $\searrow$ | $0$ |
+
+**2. a)** $C_{n+1} \cap C_n$ : $\begin{cases} y = f_{n+1}(x) = \dfrac{\ln x}{x^{n+1}} \\ y = f_n(x) = \dfrac{\ln x}{x^n} \end{cases} \iff \dfrac{\ln x}{x^{n+1}} = \dfrac{\ln x}{x^n} \iff \dfrac{\ln x}{x^{n+1}} - \dfrac{\ln x}{x^n} = 0 \iff \dfrac{(\ln x)(1 - x)}{x^{n+1}} = 0$
+
+$\iff x = 1$ ; $f_n(1) = 0$. Donc toutes les courbes $(C_n)$ passent par un point fixe $A(1 ; 0)$.
+
+$f_n'(1) = 1$ et $f_{n+1}'(1) = \lim\limits_{x \to 1} \dfrac{f_{n+1}(x) - f_{n+1}(1)}{x - 1} = \lim\limits_{x \to 1} \dfrac{\ln x}{x - 1} \times \dfrac{1}{x^{n+1}} = 1$
+
+$\Rightarrow \begin{cases} f_n'(1) = f_{n+1}'(1) = 1 \\ f_n(1) = f_{n+1}(1) = 0 \end{cases}$ Donc les courbes $(C_n)$ admettent la même tangente $y = x - 1$ en $A(1 ; 0)$.
+
+**b)** $f_{n+1}(x) - f_n(x) = \dfrac{(\ln x)(1 - x)}{x^{n+1}} \leq 0$ ($\ln x$ et $1 - x$ sont de signes contraires) $\Rightarrow C_n$ est au-dessus de $C_{n+1}$ (elles se coupent seulement en $A$).
+
+**c)** $M_n\left(e^{\frac{1}{n}} ; \dfrac{1}{ne}\right)$ ; on pose $X = e^{\frac{1}{n}}$ et $Y = \dfrac{1}{ne}$ $\Rightarrow \ln X = \dfrac{1}{n} \Rightarrow Y = \dfrac{\ln X}{e}$.
+
+Donc les points $M_n$ sont situés sur la branche de la courbe d'équation $y = \dfrac{\ln x}{e}$ correspondant à $x \in ]1 ; e]$.
+
+**3.** Représentation de $C_3$ : maximum $\dfrac{1}{3e}$ en $x = e^{\frac{1}{3}}$, tangente $y = x - 1$ en $A(1 ; 0)$, asymptotes $x = 0$ et $y = 0$ (figure du corrigé non reproduite).
+
+**4. a)** $f$ est décroissante sur $\left[e^{\frac{1}{3}} ; +\infty\right[$ ; $\forall k \geq 2$, $[k ; k + 1] \subset \left[e^{\frac{1}{3}} ; +\infty\right[$ $\Rightarrow \forall x \in [k ; k + 1]$, $f(k + 1) \leq f(x) \leq f(k)$ $\Rightarrow$
+
+$$\int_k^{k+1} f(k + 1)\,dx \leq \int_k^{k+1} f(x)\,dx \leq \int_k^{k+1} f(k)\,dx \iff f(k + 1) \leq \int_k^{k+1} f(x)\,dx \leq f(k).$$
+
+**b)** On a : $f(3) \leq \displaystyle\int_2^3 f(x)\,dx \leq f(2)$ ; $f(4) \leq \displaystyle\int_3^4 f(x)\,dx \leq f(3)$ ; $\ldots$ ; $f(n) \leq \displaystyle\int_{n-1}^{n} f(x)\,dx \leq f(n - 1)$.
+
+En additionnant membre à membre : $S_n - f(2) \leq \displaystyle\int_2^n f(x)\,dx \leq S_n - f(n)$
+
+$\iff S_n - \dfrac{\ln 2}{8} \leq \displaystyle\int_2^n f(x)\,dx \leq S_n - \dfrac{\ln n}{n^3}$, $\forall n \geq 2$ (pour $n = 2$ les trois membres sont nuls).
+
+**c)** $\displaystyle\int_2^n f(x)\,dx \leq S_n - \dfrac{\ln n}{n^3} \iff \int_2^n f(x)\,dx + \dfrac{\ln n}{n^3} \leq S_n$ ;
+
+- $S_n - \dfrac{\ln 2}{8} \leq \displaystyle\int_2^n f(x)\,dx \iff S_n \leq \int_2^n f(x)\,dx + \dfrac{\ln 2}{8}$ ;
+
+donc $\forall n \geq 2$, on a : $\displaystyle\int_2^n f(x)\,dx + \dfrac{\ln n}{n^3} \leq S_n \leq \int_2^n f(x)\,dx + \dfrac{\ln 2}{8}$.
+
+**d)** $\displaystyle\int_2^n f(x)\,dx = \int_2^n \dfrac{\ln x}{x^3}\,dx$ ; on pose : $\begin{cases} u(x) = \ln x \\ v'(x) = \dfrac{1}{x^3} \end{cases} \Rightarrow \begin{cases} u'(x) = \dfrac{1}{x} \\ v(x) = \dfrac{-1}{2x^2} \end{cases} \Rightarrow$
+
+$$\int_2^n f(x)\,dx = \left[\dfrac{-\ln x}{2x^2}\right]_2^n - \int_2^n \dfrac{-1}{2x^3}\,dx = \dfrac{-\ln n}{2n^2} + \dfrac{\ln 2}{8} + \dfrac{1}{2}\int_2^n \dfrac{1}{x^3}\,dx = \dfrac{-\ln n}{2n^2} + \dfrac{\ln 2}{8} - \dfrac{1}{4n^2} + \dfrac{1}{16}$$
+
+$\lim\limits_{n \to +\infty} \displaystyle\int_2^n f(x)\,dx = \dfrac{1 + 2\ln 2}{16}$ et $\lim\limits_{n \to +\infty} \dfrac{\ln n}{n^3} = 0$.
+
+$(S_n)$ est croissante ($S_{n+1} - S_n = f(n + 1) > 0$) et, comme $\displaystyle\int_2^n f(x)\,dx \leq \dfrac{1 + 2\ln 2}{16}$ ($f \geq 0$ sur $[2 ; +\infty[$, l'intégrale croît vers sa limite), elle est majorée par $\dfrac{1 + 2\ln 2}{16} + \dfrac{\ln 2}{8}$ : alors $(S_n)$ est convergente.
+
+**e)** Par passage à la limite dans c) : $\dfrac{1 + 2\ln 2}{16} \leq \lambda \leq \dfrac{1 + 2\ln 2}{16} + \dfrac{\ln 2}{8}$
+
+$$\iff \dfrac{2\ln e^{\frac{1}{2}} + 2\ln 2}{16} \leq \lambda \leq \dfrac{1 + 4\ln 2}{16} \iff \dfrac{\ln(2\sqrt{e})}{8} \leq \lambda \leq \dfrac{\ln(4\sqrt{e})}{8}.$$
+
+Les inégalités sont strictes : $f$ étant strictement décroissante sur $[2 ; +\infty[$, celles de a) sont strictes ; la suite $d_n = S_n - \displaystyle\int_2^n f(x)\,dx$ est donc strictement décroissante ($d_{n+1} - d_n = f(n + 1) - \int_n^{n+1} f < 0$), d'où $\lambda - \dfrac{1 + 2\ln 2}{16} = \lim d_n < d_2 = \dfrac{\ln 2}{8}$ ; et la suite $e_n = d_n - f(n)$ est strictement croissante ($e_{n+1} - e_n = f(n) - \int_n^{n+1} f > 0$), d'où $\lambda - \dfrac{1 + 2\ln 2}{16} = \lim e_n > e_2 = 0$.
+
+Donc $\dfrac{\ln(2\sqrt{e})}{8} < \lambda < \dfrac{\ln(4\sqrt{e})}{8}$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 142-143). Erreurs du corrigé corrigées : en 2.c) il conclut que les M_n sont sur la courbe « Y = 1/(nXⁿ) », "
+           "qui dépend encore de n ; de X = e^(1/n) on tire n = 1/ln X, d'où Y = (ln X)/e ; en 4.d) il justifie la convergence par « encadrée par 2 suites convergentes », "
+           "ce qui ne suffit pas : (S_n) est croissante et majorée. Coquilles : en 4.b) « ∫₂³ » et « ∀n ≥ 1 » pour ∫₂ⁿ et n ≥ 2 ; en 4.d) « −ln n/(2n³) » pour −ln n/(2n²). "
+           "Complément : en 4.e) le corrigé obtient des inégalités larges, l'énoncé les demande strictes ; la stricte inégalité est justifiée. λ ≈ 0,198."),
+   checks=[
+    "same(diff(log(x)/x**4, x), (1 - 4*log(x))/x**5) and close(log(exp(Rational(1, 4)))/exp(Rational(1, 4))**4, 1/(4*E))",
+    "same(log(x)/x**5 - log(x)/x**4, log(x)*(1 - x)/x**5) and close(diff(log(x)/x**6, x).subs(x, 1), 1)",
+    "all(close(1/(k*E), log(exp(Rational(1, k)))/E) for k in [1, 2, 5])",
+    "integ(log(x)/x**3, 2, 7, -log(7)/(2*49) + log(2)/8 - Rational(1, 4*49) + Rational(1, 16)) and integ(log(x)/x**3, 2, oo, (1 + 2*log(2))/16)",
+    "close(log(2*sqrt(E))/8, (1 + 2*log(2))/16) and close(log(4*sqrt(E))/8, (1 + 4*log(2))/16)",
+    "(lambda lam: (1 + 2*log(2))/16 < lam < (1 + 4*log(2))/16)(Sum(log(n)/n**3, (n, 2, oo)).evalf(20))",
+])
+
+_add("bac-c-2005-sn-math-ex3", SIM, r"""
+**Partie A**
+
+**1.** Figure illustrant les données : le carré $ABCD$, le point $M$ de $[AC]$, ses projetés $E$, $F$, $G$, $H$, les droites $(DM)$, $(CE)$, $(AF)$ concourantes en $P$, et le point $\Omega$ (figure du corrigé non reproduite).
+
+**2. a)** $h_1\big((AD)\big)$ est la droite passant par $F = h_1(A)$ et parallèle à $(AD)$, donc $h_1\big((AD)\big) = (CB)$.
+
+**b)** $h_2\big((BC)\big)$ est la droite passant par $E = h_2(C)$ et parallèle à $(BC)$ : $h_2\big((BC)\big) = (EG)$.
+
+**c)** $h_2 \circ h_1\big((AD)\big) = h_2\big((BC)\big) = (EG)$.
+
+**d)** $h_1 \circ h_2\big((DC)\big) = h_1\big((AB)\big) = (FH)$ ($h_2\big((DC)\big)$ est la parallèle à $(DC)$ passant par $E$, c'est-à-dire $(AB)$, et $h_1\big((AB)\big)$ est la parallèle à $(AB)$ passant par $F$, c'est-à-dire $(FH)$).
+
+**e)** $h_2 \circ h_1 = h_1 \circ h_2$ ($h_1$ et $h_2$ ont le même centre). Donc : $h_1 \circ h_2$ : $\begin{cases} (AD) \to (EG) \\ (DC) \to (FH) \end{cases} \Rightarrow h_1 \circ h_2\big((AD) \cap (DC)\big) = (EG) \cap (FH)$
+
+$\Rightarrow h_1 \circ h_2(D) = M$. Or $h_1 \circ h_2$ est une homothétie de centre $P$ ; alors $P \in (DM)$.
+
+Conclusion : les droites $(DM)$, $(CE)$ et $(AF)$ sont concourantes $\forall M \in [AC]$.
+
+**3. a)** $\overrightarrow{DE} = \overrightarrow{DA} + \overrightarrow{AE} \Rightarrow \varphi(\overrightarrow{DE}) = \varphi(\overrightarrow{DA}) + \varphi(\overrightarrow{AE}) = \overrightarrow{DC} + \overrightarrow{AH} = \overrightarrow{AB} + \overrightarrow{AH} = \overrightarrow{AF}$ ;
+
+$\varphi(\overrightarrow{DE}) = \overrightarrow{AF} \iff \begin{cases} \left\|\overrightarrow{DE}\right\| = \left\|\overrightarrow{AF}\right\| \\ (\overrightarrow{DE}, \overrightarrow{AF}) = \dfrac{\pi}{2}\ (2\pi) \end{cases} \Rightarrow (DE) \perp (AF)$.
+
+**b)** $\varphi(\overrightarrow{DF}) = \varphi(\overrightarrow{DC} + \overrightarrow{CF}) = \varphi(\overrightarrow{DC}) + \varphi(\overrightarrow{CF}) = \varphi(\overrightarrow{AB}) + \varphi(\overrightarrow{GM}) = \overrightarrow{AD} + \overrightarrow{GC} = \overrightarrow{EG} + \overrightarrow{GC} = \overrightarrow{EC}$ $\Rightarrow \varphi(\overrightarrow{DF}) = \overrightarrow{EC}$ ;
+
+- $\varphi(\overrightarrow{DM}) = \varphi(\overrightarrow{DG} + \overrightarrow{GM}) = \varphi(\overrightarrow{DG}) + \varphi(\overrightarrow{GM}) = \varphi(\overrightarrow{AE}) + \overrightarrow{GC} = \overrightarrow{AH} + \overrightarrow{GC} = \overrightarrow{EM} + \overrightarrow{MF} = \overrightarrow{EF}$ $\Rightarrow \varphi(\overrightarrow{DM}) = \overrightarrow{EF}$ ;
+
+- $\varphi(\overrightarrow{DF}) = \overrightarrow{EC} \Rightarrow (DF) \perp (EC)$ ;
+- $\varphi(\overrightarrow{DM}) = \overrightarrow{EF} \Rightarrow (DM) \perp (EF)$ ;
+- $(FA) \perp (DE) \Rightarrow (FA)$ est la hauteur issue de $F$ dans le triangle $FED$ ;
+- $(EC) \perp (DF) \Rightarrow (EC)$ est la hauteur issue de $E$ dans le triangle $FED$ ;
+- $(DM) \perp (EF) \Rightarrow (DM)$ est la hauteur issue de $D$ dans le triangle $FED$.
+
+Donc pour tout $M$ de $[AC]$, les droites $(FA)$, $(EC)$ et $(DM)$ sont les hauteurs issues de $F$, $E$ et $D$ du triangle $FED$ ; alors $(FA)$, $(EC)$ et $(DM)$ sont concourantes en un seul point, qui est l'orthocentre du triangle $FED$.
+
+**4.** On considère la réflexion $S_{(AC)}$ ; elle échange $B$ et $D$, $E$ et $H$, $F$ et $G$, et laisse fixes $A$, $C$ et $M$ ; on a :
+
+$$S_{(AC)} : \begin{cases} (DM) \to (BM) \\ (CE) \to (CH) \\ (AF) \to (AG) \end{cases}$$
+
+$(DM)$, $(CE)$ et $(AF)$ sont concourantes $\Rightarrow (BM)$, $(CH)$ et $(AG)$ sont concourantes.
+
+**Partie B**
+
+**1. a)** $\Omega \neq M$ et $\Omega \neq F$ ; donc il existe une unique similitude directe $s$ de centre $\Omega$ qui transforme $M$ en $F$.
+
+**b)** L'angle de $s$ : $(\overrightarrow{\Omega M}, \overrightarrow{\Omega F}) = -\dfrac{\pi}{2}\ (2\pi)$ (car $(DM) \perp (EF)$).
+
+$s$ : $\begin{cases} (EF) \to (DM) \\ (EM) \to (FM) \end{cases}$ (l'image de $(EF)$, qui passe par $\Omega$, est la perpendiculaire à $(EF)$ en $\Omega$, c'est-à-dire $(DM)$ ; l'image de $(EM)$ est la perpendiculaire à $(EM)$ passant par $s(M) = F$, c'est-à-dire $(FM)$) $\Rightarrow$
+
+$s\big((EF) \cap (EM)\big) = (DM) \cap (FM) \Rightarrow s(E) = M$.
+
+**2.** L'image du carré $AEMH$ est le carré $GMFC$, c'est-à-dire : $s$ : $\begin{cases} A \to G \\ E \to M \\ M \to F \\ H \to C \end{cases}$
+
+**3.** $s(M) = F \Rightarrow (\overrightarrow{\Omega M}, \overrightarrow{\Omega F}) = -\dfrac{\pi}{2}\ (2\pi) \Rightarrow \Omega \in \Gamma_1$ ;
+
+$s(E) = M \Rightarrow (\overrightarrow{\Omega E}, \overrightarrow{\Omega M}) = -\dfrac{\pi}{2}\ (2\pi) \Rightarrow \Omega \in \Gamma_2$ ;
+
+$s(A) = G \Rightarrow (\overrightarrow{\Omega A}, \overrightarrow{\Omega G}) = -\dfrac{\pi}{2}\ (2\pi) \Rightarrow \Omega \in \Gamma_3$ ;
+
+$s(H) = C \Rightarrow (\overrightarrow{\Omega H}, \overrightarrow{\Omega C}) = -\dfrac{\pi}{2}\ (2\pi) \Rightarrow \Omega \in \Gamma_4$.
+
+Donc $\forall M$ de $[AC]$, les cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ et $\Gamma_4$ sont concourants en $\Omega$.
+
+**4.** $S_{(AC)}$ : $\begin{cases} [FM] \to [GM] \\ [ME] \to [MH] \\ [GA] \to [FA] \\ [CH] \to [CE] \end{cases}$
+
+Donc les cercles de diamètres $[GM]$, $[MH]$, $[FA]$ et $[CE]$ restent concourants (en $S_{(AC)}(\Omega)$) quelle que soit la position de $M$ sur $[AC]$.
+
+**Partie C**
+
+**1.** Figure illustrant les données et répondant à certaines questions (figure du corrigé non reproduite).
+
+$O_2I = IO_1 = O_1J = JO_2 = \dfrac{1}{2}AB$ ; $\overrightarrow{O_2I} = \dfrac{1}{2}\overrightarrow{AB}$ et $\overrightarrow{IO_1} = \dfrac{1}{2}\overrightarrow{BC}$ ; $(AB) \perp (BC) \Rightarrow (O_2I) \perp (IO_1) \Rightarrow O_2IO_1J$ est un carré.
+
+$2^{\text{e}}$ méthode : on considère l'homothétie $h_{\left(M ; \frac{1}{2}\right)}$ ; on a $h$ : $\begin{cases} A \to O_2 \\ B \to I \\ C \to O_1 \\ D \to J \end{cases}$ ; $ABCD$ est un carré $\Rightarrow O_2IO_1J$ est un carré ; puis
+
+$$\text{Aire}(O_2IO_1J) = \dfrac{1}{4} \times \text{Aire}(ABCD) = \dfrac{a^2}{4},$$
+
+constante quelle que soit la position de $M$ sur $[AC]$.
+
+**2.** $h'_{\left(D ; \frac{1}{2}\right)}$ : $M \mapsto J$ ; donc si $M$ décrit $[AC]$ (privé de $A$ et $C$), alors le lieu géométrique du point $J$ est le segment $[A'C']$ privé de ses extrémités, avec $A' = [D * A]$ et $C' = [D * C]$.
+
+**3. a)** Soit $O = [A * C]$. La rotation $r_{\left(O ; \frac{\pi}{2}\right)}$ transforme $G$ en $H$ ($OG = OH$ et $(\overrightarrow{OG}, \overrightarrow{OH}) = \dfrac{\pi}{2}$) et la rotation $r'_{\left(S ; \frac{\pi}{2}\right)}$ transforme $G$ en $H$ ($SGTH$ est un carré direct) ; alors $S = O$ : $S$ est le centre du carré $ABCD$, fixe.
+
+**b)** Le centre du carré $SGTH$ est le milieu de $[GH]$, c'est-à-dire $J$ ($GH$ et $DM$ sont les diagonales du rectangle $DGMH$) ; donc $T = S_J(S)$, c'est-à-dire $T = h_{(O ; 2)}(J)$.
+
+Soit $A'' = S_{A'}(S)$ et $C'' = S_{C'}(S)$ ; alors le lieu géométrique de $T$ est le segment $[A''C'']$ (image de $[A'C']$ par $h_{(O ; 2)}$), privé de ses extrémités.
+
+**4. a)** $HG^2 = HM^2 + GM^2 = x^2 + (a - x)^2$ ; $\quad \text{Aire}(SGTH) = SG^2 = \left(\dfrac{HG}{\sqrt{2}}\right)^2 = \dfrac{1}{2}\big(x^2 + (a - x)^2\big)$.
+
+**b)** Le sommet $J$ du carré $O_2IO_1J$ est le centre du carré $SGTH$, et l'angle droit du carré $O_2IO_1J$ en $J$ découpe dans $SGTH$ une partie de même aire que le triangle $JSG$ (un quart du carré) :
+
+$$f(x) = \text{Aire}(JSG) = \dfrac{1}{4}\text{Aire}(SGTH) \iff f(x) = \dfrac{1}{8}\big(x^2 + (a - x)^2\big).$$
+
+**c)** $f'(x) = \dfrac{1}{8}\big(2x - 2(a - x)\big) = \dfrac{1}{8}(4x - 2a)$ ; $f'(x) = 0 \iff x = \dfrac{a}{2}$.
+
+- Tableau de variations :
+
+| $x$ | $0$ | | $\dfrac{a}{2}$ | | $a$ |
+|---|---|---|---|---|---|
+| $f'(x)$ | | $-$ | $0$ | $+$ | |
+| $f(x)$ | $\dfrac{a^2}{8}$ | $\searrow$ | $\dfrac{a^2}{16}$ | $\nearrow$ | $\dfrac{a^2}{8}$ |
+
+$f$ est minimale lorsque $x = \dfrac{a}{2}$, c'est-à-dire $M = [A * C]$.
+
+**Partie D**
+
+**1. a)** Figure illustrant les données et répondant à certaines questions (figure du corrigé non reproduite).
+
+Le foyer de $\mathcal{P}$ est le point $A$ ($H$ est le milieu de $[AD]$, et $D$ est le projeté de $H$ sur la directrice $(CD)$) ; $BA = BC = d\big(B ; (CD)\big) \Rightarrow B \in \mathcal{P}$.
+
+**b)** $MA + MB = 2MA = AC = \sqrt{2}\,a \Rightarrow M \in \mathcal{E}$ ; $(ME) \perp (AB)$ ($E$ est le milieu de $[AB]$, centre de $\mathcal{E}$) $\Rightarrow M$ est un sommet de $\mathcal{E}$.
+
+Le $2^{\text{e}}$ sommet du petit axe est le symétrique de $M$ par rapport à $(AB)$.
+
+Les sommets de l'axe focal sont les points d'intersection de la droite $(AB)$ avec le cercle de centre $E = [A * B]$ et de rayon $MA = \dfrac{a}{\sqrt{2}}$ (demi-grand axe) (voir figure).
+
+**2.** $(FH)$ = médiatrice de $[AD]$ $\Rightarrow (FH)$ est tangente à $\mathcal{P}$ en $H$.
+
+$(FH)$ passe par $M$ et est parallèle à $(AB)$ $\Rightarrow (FH)$ est tangente à $\mathcal{E}$ en $M$. Donc $(FH)$ est une tangente commune à $\mathcal{P}$ et à $\mathcal{E}$.
+
+**3. a)** Soit $A'$ le symétrique de $A$ par rapport à $\Delta$ ($A' \in (DC)$, car $A' = S_F(A)$ et $F$ est à mi-hauteur) $\Rightarrow \Delta$ = médiatrice de $[AA']$.
+
+Soit $A_0$ le point d'intersection de $\Delta$ avec la perpendiculaire en $A'$ à $(DC)$ ; on a $A_0A = A_0A'$ = distance de $A_0$ à $(DC)$, donc $A_0 \in \mathcal{P}$, alors $\Delta$ est tangente à $\mathcal{P}$ en $A_0$.
+
+**b)** $(ABA'C)$ est un parallélogramme $\Rightarrow (BA') \parallel (AC)$. D'autre part $(BN) \perp (DB)$ et $(AC) \perp (DB) \Rightarrow (BN) \parallel (AC) \Rightarrow (BA') \parallel (BN) \iff N \in (BA')$.
+
+De plus on a : $BA' = AC = a\sqrt{2}$ ; or $BA' = NB + NA'$ et $NA' = NA$ ; donc $NA + NB = a\sqrt{2} \Rightarrow N \in \mathcal{E}$.
+
+Encore : $\widehat{A'NF} = \widehat{FNA}$ car $\Delta$ = médiatrice de $[AA']$, et $\widehat{A_0NB} = \widehat{A'NF}$ (angles opposés par le sommet) $\Rightarrow \widehat{A_0NB} = \widehat{FNA}$ $\Rightarrow \Delta$ est la bissectrice extérieure de l'angle $(\overrightarrow{NA}, \overrightarrow{NB}) \Rightarrow \Delta$ est tangente à $\mathcal{E}$ en $N$.
+
+**c)** Voir la figure précédente.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 143-145). Erreur du corrigé corrigée : en B.4) il écrit [FM] → [GH] ; la réflexion d'axe (AC) envoie F sur G et fixe M, "
+           "donc [FM] → [GM], et le cercle concourant est celui de diamètre [GM] (vérifié : le cercle de diamètre [GH] ne passe pas par le point commun). "
+           "Coquilles : en A.4) « (AE) → (AG) » et « (SE) » pour (AF) → (AG) et (CE) ; en C.4.a) « (x² + (a − x))² » pour x² + (a − x)² ; le tableau de C.4.c) finit en « +∞ » au lieu de a. "
+           "Compléments : la justification des images de droites en A.2.d) et B.1.b), l'action de S(AC) en A.4), le centre J de SGTH et l'homothétie h(O ; 2) en C.3.b), "
+           "la justification de f(x) = ¼ Aire(SGTH) en C.4.b) (aire de la partie commune vérifiée par le calcul), les extrémités exclues des lieux en C.2) et C.3.b), le foyer A en D.1.a). "
+           "Contrôlé sur A = 0, B = 1, C = 1 + i, D = i, M = (m ; m)."),
+   checks=[
+    "(lambda m: close(I*(m - I), 1 + m*I) and close(I*(1 + m*I - I), 1 + I - m) and close(I*(m + m*I - I), 1 + m*I - m))(Rational(3, 10))",
+    "(lambda m: (lambda Om: close(arg((1 + m*I - Om)/(m + m*I - Om)), -pi/2) and close(Om + (1 + m*I - Om)/(m + m*I - Om)*(m - Om), m + m*I) and close(Om + (1 + m*I - Om)/(m + m*I - Om)*(0 - Om), m + I) and close(Om + (1 + m*I - Om)/(m + m*I - Om)*(m*I - Om), 1 + I))((lambda P: P.x + I*P.y)(Line(Point(0, 1), Point(m, m)).intersection(Line(Point(m, 0), Point(1, m)))[0])))(Rational(3, 10))",
+    "(lambda m: (lambda W: close(Abs(W - (m + I + m + m*I)/2), Abs(m + I - m - m*I)/2) and close(Abs(W - (m + m*I + m*I)/2), Abs(m + m*I - m*I)/2) and close(Abs(W - (1 + m*I)/2), Abs(1 + m*I)/2) and close(Abs(W - (1 + I + m)/2), Abs(1 + I - m)/2) and not close(Abs(W - (m + I + m*I)/2), Abs(m + I - m*I)/2))((lambda P: P.y + I*P.x)(Line(Point(0, 1), Point(m, m)).intersection(Line(Point(m, 0), Point(1, m)))[0])))(Rational(3, 10))",
+    "(lambda m: close(I*((m + I) - (1 + I)/2) + (1 + I)/2, m*I) and close(((m + I) + m*I)/2, (I + m + m*I)/2) and close((m + I) + m*I - (1 + I)/2, 2*(I + m + m*I)/2 - (1 + I)/2))(Rational(3, 10))",
+    "same((x**2 + (1 - x)**2)/8, ((x**2 + (1 - x)**2)/2)/4) and same(diff((x**2 + (1 - x)**2)/8, x), (4*x - 2)/8)",
+    "close(Abs(2 - Rational(3, 2)*I), 1 - (-Rational(3, 2))) and close(Abs(Rational(7, 6) + I/6) + Abs(Rational(7, 6) + I/6 - 1), sqrt(2)) and close(2 + (-Rational(3, 2))/2, Rational(5, 4))",
+])
