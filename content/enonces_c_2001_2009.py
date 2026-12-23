@@ -32,6 +32,248 @@ def _add(eid, chapitre, enonce, chapitres=None, note=""):
                     "enonce": enonce.strip(), "note": (note + " " + SRC).strip(), "replace_ocr": True}
 
 
+# ════════════════════ 2001 — session normale ════════════════════
+_add("bac-c-2001-sn-math-ex1", SIM, r"""
+**Exercice 1 (4 points)**
+
+Le plan complexe est muni d'un repère orthonormé $(O ; \vec{u}, \vec{v})$. Pour tout réel $\theta \in \left]0 ; \dfrac{\pi}{2}\right[$, on définit l'application $f_\theta$ du plan complexe dans lui-même qui, à tout point $M$ d'affixe $z$, associe le point $M'$ d'affixe $z'$ telle que : $z' = (1 - i\cos\theta)z - \cos\theta$.
+
+**1.** Montrer que $f_\theta$ est une similitude directe dont on précisera le rapport, en fonction de $\theta$, et le centre.
+
+**2.** Soit $\Omega$ le point d'affixe $i$ et soit $\alpha$ la mesure de l'angle de la similitude $f_\theta$ telle que $-\pi < \alpha \leq \pi$.
+
+**a)** Démontrer que si $M$ est un point distinct de $\Omega$, alors le triangle $\Omega MM'$ est rectangle et de sens indirect.
+
+**b)** Prouver que si $M$ est un point distinct de $\Omega$, alors $\dfrac{\Omega M}{\Omega M'} > \dfrac{1}{\sqrt{2}}$ ; en déduire que : $-\dfrac{\pi}{4} < \alpha < 0$.
+
+**3.** Soit $A$ un point du plan distinct de $\Omega$. Déterminer les ensembles de points suivants quand $\theta$ décrit $\left]0 ; \dfrac{\pi}{2}\right[$ :
+
+**a)** $\Gamma_1$ : l'ensemble des points $M$ tels que $f_\theta(A) = M$ ($\Gamma_1$ est l'ensemble des images de $A$) ;
+
+**b)** $\Gamma_2$ : l'ensemble des points $M$ tels que $f_\theta(M) = A$ ($\Gamma_2$ est l'ensemble des antécédents de $A$).
+
+**4.** Construire sur la même figure les ensembles $\Gamma_1$ et $\Gamma_2$ dans le cas particulier $A(1 ; 1)$.
+""", chapitres=[CPLX], note="L'application est notée $f_0$ (indice zéro) sur le scan ; c'est $f_\\theta$, qui dépend de $\\theta$ (question 1).")
+
+_add("bac-c-2001-sn-math-ex2", SIM, r"""
+**Exercice 2 (5 points)**
+
+Dans le plan orienté, on considère un losange $ABCD$ direct de centre $O$ tel que : $(\overrightarrow{AB} ; \overrightarrow{AD}) = \dfrac{\pi}{3}\ [2\pi]$ et soient les points $I$, $J$, $K$ et $L$ les milieux respectifs des segments $[AB]$, $[BC]$, $[CD]$ et $[DA]$ ; soit le point $P \in [OA]$ tel que le triangle $PBD$ soit rectangle en $P$. On considère les transformations suivantes :
+
+- $r_1$ : la rotation de centre $D$ et d'angle $-\dfrac{\pi}{3}$ ; $\quad r_2$ : la rotation de centre $B$ et d'angle $\dfrac{2\pi}{3}$ ;
+- $s_1$ : la réflexion d'axe $(BD)$ ; $\quad s_2$ : la réflexion d'axe $(BC)$ ; et $g = r_1 \circ s_2$.
+
+**1. a)** Placer les données précédentes sur une figure qui sera complétée au fur et à mesure (pour une meilleure construction, prendre $(AC)$ horizontale et $AB > 5$ cm).
+
+**b)** Déterminer les images des deux points $B$ et $C$ par : $r_1$, $r_2$ et $s_1$.
+
+**2. a)** Déterminer $g(B)$ et $g(C)$.
+
+**b)** Déterminer la nature de $g$ puis donner sa forme réduite.
+
+**3.** Soit $(E)$ l'ellipse de foyers $B$ et $C$ et passant par le point $O$, et soit $2a$ $(a > 0)$ la longueur du grand axe de $(E)$.
+
+**a)** Montrer que $K \in (E)$ et que $CP = 2a$.
+
+**b)** En déduire une construction géométrique (à justifier) des deux sommets de l'axe focal de $(E)$, puis de ses deux autres sommets ; construire $(E)$ sur la figure précédente.
+
+**4.** On pose $r_1(E) = E_1$ ; $r_2(E) = E_2$ ; $s_1(E) = E_3$ ; $g(E) = E_4$.
+
+**a)** En utilisant les questions précédentes, déterminer $(E_1)$, $(E_2)$, $(E_3)$ et $(E_4)$ ; quelle remarque peut-on tirer concernant ces quatre courbes ?
+
+**b)** Construire $E_1$ sur la figure précédente ; puis les points $(K_i)_{1 \leq i \leq 4}$ tels que : $r_1(K) = K_1$ ; $r_2(K) = K_2$ ; $s_1(K) = K_3$ ; $g(K) = K_4$. Quelle remarque peut-on en tirer ? Interpréter.
+""", chapitres=[CON])
+
+_add("bac-c-2001-sn-math-ex3", FN, r"""
+**Problème (11 points)**
+
+*On se propose dans ce problème d'étudier une famille de fonctions et quelques propriétés de leurs graphes.*
+
+**Partie A : fonction auxiliaire**
+
+Soit $g_m$ le trinôme défini pour tout $x$ réel par : $g_m(x) = x^2 + 2x - 2m$ où $m$ est un paramètre réel non nul.
+
+**1.** Discuter, suivant les valeurs de $m$, le nombre de solutions dans $\mathbb{R}$ de l'équation $g_m(x) = 0$.
+
+**2.** Dans le cas où l'équation $g_m(x) = 0$ admet deux solutions réelles distinctes $x'$ et $x''$ telles que $x' < x''$ ; montrer que si $m < 0$, alors $-2 < x' < x'' < 0$ ; et que si $m > 0$, alors $x' < -2 < 0 < x''$.
+
+*N.B. : dans la suite du problème, on suppose que $m > 0$, et on considère le plan rapporté au repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$, unité $1$ cm.*
+
+**Partie B : étude d'une famille de fonctions**
+
+Soit la fonction numérique $f_m$ définie par : $f_m(x) = x + m\ln\left|\dfrac{x + 2}{x}\right|$, où $\ln$ désigne la fonction logarithme népérien, et soit $(C_m)$ sa courbe représentative dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**1. a)** Déterminer l'ensemble de définition de $f_m$ puis calculer les limites de $f_m$ à ses bornes.
+
+**b)** Étudier, suivant les valeurs du paramètre réel strictement positif $m$, les variations de $f_m$.
+
+**2. a)** Prouver que toutes les courbes $(C_m)$ passent par un point fixe $I$ dont on déterminera les coordonnées, et que ce point est un centre de symétrie de toute courbe $(C_m)$.
+
+**b)** Déterminer les asymptotes à $(C_m)$ puis étudier la position relative de $(C_m)$ par rapport à son asymptote oblique $(\Delta)$.
+
+**c)** Tracer la courbe $(C_1)$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$ (les points d'inflexion et d'intersection avec les axes de coordonnées ne sont pas demandés).
+
+**Partie C : construction d'une courbe $(C_m)$ à partir de $(C_1)$**
+
+Soit $\varphi_m$ l'application du plan dans lui-même qui, à tout point $M(x ; y)$ d'affixe $z$, associe le point $M'(x' ; y')$ d'affixe $z'$ tel que : $z' = \dfrac{1}{2}\big[(1 + m) + (1 - m)i\big]z + \dfrac{1}{2}\big[(1 - m) + (1 - m)i\big]\bar{z}$ où $m \in \mathbb{R}_+^* \setminus \{1\}$ et $\bar{z}$ désigne le conjugué de $z$.
+
+**1. a)** Écrire $x'$ et $y'$ en fonction de $x$, $y$ et du paramètre $m$.
+
+**b)** Démontrer que l'ensemble des points invariants par $\varphi_m$ est la droite $(\Delta)$ d'équation $y = x$.
+
+**c)** Démontrer que si $M$ n'est pas un point de $(\Delta)$, alors la droite $(MM')$ est parallèle à une droite fixe $(\Delta')$ dont on donnera un vecteur directeur.
+
+**d)** Soit $M_0$ le projeté de $M$ sur $(\Delta)$ parallèlement à $(\Delta')$ ; exprimer $\overrightarrow{M_0M'}$ en fonction de $\overrightarrow{M_0M}$.
+
+**2. a)** Démontrer que $\varphi_m(C_1) = (C_m)$ ; en déduire une construction géométrique simple de $(C_m)$, point par point, à partir de $(C_1)$.
+
+**b)** Construire alors $(C_2)$ dans le même repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**Partie D : étude de la convergence d'une suite**
+
+Soit $\lambda$ un réel tel que $0 < \lambda < 1$ et $A(\lambda)$ l'aire du domaine délimité par $(C_m)$, $(C_{m+1})$ et les droites d'équations respectives $x = \lambda$ et $x = 1$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**1.** En utilisant une intégration par parties, calculer $A(\lambda)$ puis déterminer $\displaystyle\lim_{\lambda \to 0} A(\lambda)$.
+
+**2.** On considère la fonction $h$ définie pour tout réel strictement positif par : $h(x) = \ln\left(1 + \dfrac{2}{x}\right)$ et, pour tout entier naturel $n \geq 1$, on considère la suite $(S_n)_{n \in \mathbb{N}^*}$ de terme général : $S_n = \dfrac{1}{n}\displaystyle\sum_{p=1}^{n} h\left(\dfrac{p}{n}\right)$.
+
+**a)** Déterminer le sens de variation de $h$ sur $]0 ; 1]$ puis prouver que pour tout entier naturel $p$ vérifiant $1 \leq p \leq n - 1$ on a : $\dfrac{1}{n}h\left(\dfrac{p + 1}{n}\right) \leq \displaystyle\int_{\frac{p}{n}}^{\frac{p+1}{n}} h(x)\,dx \leq \dfrac{1}{n}h\left(\dfrac{p}{n}\right)$.
+
+**b)** En déduire que : $S_n - \dfrac{1}{n}h\left(\dfrac{1}{n}\right) \leq A\left(\dfrac{1}{n}\right) \leq S_n$ et que : $A\left(\dfrac{1}{n}\right) \leq S_n \leq A\left(\dfrac{1}{n}\right) + \dfrac{1}{n}h\left(\dfrac{1}{n}\right)$.
+
+**c)** Déduire de D.1) que : $\displaystyle\lim_{n \to +\infty} S_n = \ln\left(\dfrac{27}{4}\right)$.
+""", chapitres=[IN, "Suites numériques", CPLX])
+
+
+# ════════════════════ 2001 — session complémentaire ════════════════════
+_add("bac-c-2001-sc-math-ex1", CPLX, r"""
+**Exercice 1 (4 points) — uniquement pour les candidats de la série C**
+
+Pour tout nombre complexe $z$ on pose : $P(z) = z^4 - (2 + 6i)z^3 + (-12 + 9i)z^2 + (13 + 9i)z + 2 - 6i$.
+
+**1. a)** Calculer $P(i)$ et $P(2i)$.
+
+**b)** Déterminer les nombres complexes $a$ et $b$ tels que pour tout nombre complexe $z$ on a : $P(z) = (z^2 - 3iz - 2)(z^2 + az + b)$.
+
+**c)** Déterminer les nombres complexes $z_1$, $z_2$, $z_3$ et $z_4$ solutions de l'équation $P(z) = 0$ tels que : $|z_1| < |z_2| < |z_3| < |z_4|$.
+
+**2.** On écrit chacun des nombres $z_1$, $z_2$, $z_3$ et $z_4$ sur l'une des quatre faces d'un dé tétraédrique truqué. On lance ce dé et on admet que la probabilité pour que l'une de ces faces soit cachée est proportionnelle au carré du module du nombre complexe $z_k$ inscrit sur cette face, c'est-à-dire que : $p_k = t|z_k|^2$ ; $k \in \{1 ; 2 ; 3 ; 4\}$ où $t \in \mathbb{R}_+^*$.
+
+**a)** Démontrer que : $p_1 = \dfrac{1}{12}$.
+
+**b)** Calculer $p_2$, $p_3$ et $p_4$.
+
+**c)** Soit $X$ la variable aléatoire réelle qui, à chaque jet du tétraèdre, associe la somme des parties imaginaires des nombres inscrits sur les faces latérales de ce dé. Vérifier que $X$ prend exactement deux valeurs puis déterminer sa loi de probabilité.
+""", chapitres=["Probabilités"],
+     note="Le sujet a deux exercices 1 au choix selon la série : celui-ci (série C) et l'exercice 1 de la série TMGM (équations différentielles), repris à part.")
+
+_add("bac-c-2001-sc-math-ex2", "Équations différentielles", r"""
+**Exercice 1 (4 points) — uniquement pour les candidats de la série TMGM**
+
+**1.** Résoudre l'équation différentielle suivante : $(E)$ : $y'' - 4y' + 5y = 0$.
+
+**2.** On considère l'équation différentielle : $(E')$ : $y'' - 4y' + 5y = (-x + 1)e^x$.
+
+**a)** Déterminer les réels $a$ et $b$ tels que la fonction $g$ définie par $g(x) = (ax + b)e^x$ soit une solution de $(E')$.
+
+**b)** $h$ désignant une solution quelconque de l'équation différentielle $(E)$, montrer que la fonction $f$ telle que $f(x) = g(x) + h(x)$ est une solution de l'équation $(E')$.
+
+**3.** Déterminer, parmi les fonctions $f$ définies au 2.b), celle dont la courbe représentative dans un repère orthonormé passe par le point $A(0 ; 1)$ et admet en ce point une tangente parallèle à la droite d'équation $y + x = 0$.
+""", note="Exercice réservé à la série TMGM (le sujet donne au choix l'exercice 1 de la série C, repris à part).")
+
+_add("bac-c-2001-sc-math-ex3", IN, r"""
+**Exercice 2 (5 points)**
+
+Soit la fonction $f_n$ définie par : $\forall x \in \mathbb{R}$, $f_n(x) = x^ne^{1-x}$, où $n$ est un entier naturel non nul et $e$ est la base du logarithme népérien $\ln$.
+
+**1.** Dresser le tableau de variations de la fonction $f_1$ (le cas où $n = 1$).
+
+**2.** Pour tout entier naturel non nul $n$ on pose : $U_n = \displaystyle\int_0^1 f_n(x)\,dx$.
+
+**a)** En utilisant une intégration par parties, prouver que : $U_1 = e - 2$.
+
+**b)** Démontrer que : $\forall n \in \mathbb{N}^*$, $\dfrac{1}{n + 1} \leq U_n \leq \dfrac{e}{n + 1}$.
+
+**c)** Démontrer, en utilisant une intégration par parties, la relation de récurrence suivante : $\forall n \in \mathbb{N}^*$, $U_{n+1} = (n + 1)U_n - 1$.
+
+**3.** Pour tout entier naturel non nul $n$ on pose : $V_n = n!\,e - U_n$.
+
+**a)** Démontrer que : $\forall n \in \mathbb{N}^*$, $V_{n+1} = (n + 1)V_n + 1$.
+
+**b)** Démontrer par récurrence que : $\forall n \in \mathbb{N}^*$, $V_n \in \mathbb{N}$.
+
+**c)** Montrer que pour tout entier $n \geq 2$, le nombre $n!\,e = V_n + U_n$ n'est pas un entier naturel.
+
+**4.** Soient $p$ et $q$ deux entiers naturels strictement positifs.
+
+**a)** Prouver que pour tout entier naturel $n \geq q$, le nombre $\dfrac{n!\,p}{q}$ est un entier naturel.
+
+**b)** Prouver, en utilisant une démonstration par l'absurde, que le nombre $e$ n'est pas rationnel (pour cela on peut supposer que $e = \dfrac{p}{q}$ où $p, q \in \mathbb{N}^*$).
+""", chapitres=["Suites numériques", FN])
+
+_add("bac-c-2001-sc-math-ex4", SIM, r"""
+**Problème (11 points)**
+
+**Partie A**
+
+Dans le plan orienté, on considère le triangle direct $ABB'$ dont tous les angles sont aigus et on pose $(\overrightarrow{AB} ; \overrightarrow{AB'}) = \theta\ [2\pi]$. On construit à l'extérieur de ce triangle deux carrés $ABCD$ et $AB'C'D'$ de centres respectifs $O$ et $O'$, et soit $P$ et $Q$ les milieux respectifs de $[BB']$ et $[DD']$.
+
+**1. a)** Faire une figure illustrant les données précédentes.
+
+**b)** Prouver que $B'D = BD'$ et que $(B'D) \perp (BD')$ ; en déduire la nature du quadrilatère $OPO'Q$.
+
+**2.** Soit $I$ le point de concours des segments $[B'D]$ et $[BD']$.
+
+**a)** Prouver que les points $A$ et $I$ sont symétriques par rapport à la droite $(OO')$.
+
+**b)** En déduire que : $AQ = IP = \dfrac{BB'}{2}$ et $AP = IQ = \dfrac{DD'}{2}$.
+
+**3.** Les droites $(AQ)$ et $(BB')$ se coupent en $H$ et les droites $(AP)$ et $(DD')$ se coupent en $K$.
+
+**a)** Calculer les produits scalaires suivants : $\overrightarrow{AQ} \cdot \overrightarrow{BB'}$ et $\overrightarrow{AP} \cdot \overrightarrow{DD'}$ ; en déduire que les droites $(AQ)$ et $(AP)$ sont respectivement des hauteurs dans les triangles $ABB'$ et $ADD'$.
+
+**b)** Prouver que les six points $O$, $O'$, $P$, $Q$, $H$ et $K$ sont cocycliques.
+
+**Partie B**
+
+On suppose, dans la suite du problème, que $\theta \in \left]0 ; \dfrac{\pi}{2}\right[ \setminus \left\{\dfrac{\pi}{4}\right\}$ où $(\overrightarrow{AB} ; \overrightarrow{AB'}) = \theta\ [2\pi]$. Soient $\Gamma$ et $\Gamma'$ les deux cercles circonscrits respectivement aux carrés $ABCD$ et $AB'C'D'$. On considère la similitude directe $s$ de centre $I$ qui transforme $O$ en $O'$.
+
+**1. a)** Faire une nouvelle figure (pour une meilleure construction, prendre $\theta = 50°$ ; $AB' = 7$ cm ; $AB = 5$ cm) puis déterminer l'intersection des deux cercles $\Gamma$ et $\Gamma'$.
+
+**b)** Construire le point $A_1$ tel que $s(A) = A_1$ ; donner une justification de cette construction.
+
+**2.** Soit $M$ un point de $\Gamma$ distinct de $A$ et de $I$ ; on pose $s(M) = M_1$.
+
+**a)** Comparer les deux angles $(\overrightarrow{OI} ; \overrightarrow{OM})$ et $(\overrightarrow{O'I} ; \overrightarrow{O'M_1})$ ; puis démontrer que les points $A$, $M$ et $M_1$ sont alignés.
+
+**b)** Déduire de ce qui précède une construction simple de $M_1$ pour un point $M$ donné de $\Gamma$ distinct de $A$ et de $I$.
+
+**3.** Soient les points $A_1$, $B_1$, $C_1$ et $D_1$ les images respectives des points $A$, $B$, $C$ et $D$ par $s$ ; on pose : $[AB'] \cap [A_1B_1] = \{E\}$, $[B'C'] \cap [A_1D_1] = \{F\}$, $[C'D'] \cap [D_1C_1] = \{G\}$ et $[D'A] \cap [C_1B_1] = \{J\}$.
+
+**a)** Construire les points $B_1$, $C_1$ et $D_1$ ; en déduire une deuxième méthode de construction du point $A_1$ (le point $A_1$ a été construit au B.1.b).
+
+**b)** Montrer que le quadrilatère $A_1B_1C_1D_1$ est un carré de centre $O'$.
+
+**4.** Soit $r$ la rotation de centre $O'$ et d'angle $\dfrac{\pi}{2}$. Démontrer que $r(E) = F$ et $r(F) = G$ ; en déduire que le quadrilatère $EFGJ$ est un carré de centre $O'$.
+
+**Partie C**
+
+Dans cette partie on conserve la figure précédente (celle de la partie B). On désigne par $\alpha$ l'angle de la similitude $s$ définie dans la partie B. On pose : $\beta = (\overrightarrow{B_1A_1} ; \overrightarrow{AB'})\ [2\pi]$.
+
+**1. a)** Prouver que : $\alpha = -\theta - \dfrac{\pi}{2}\ [2\pi]$ $\quad (1)$ ; $\quad \alpha = \theta - \beta + \pi\ [2\pi]$ $\quad (2)$.
+
+**b)** En déduire que : $\beta = 2\theta - \dfrac{\pi}{2}\ [2\pi]$ $\quad (3)$.
+
+**2. a)** Démontrer que : $(\overrightarrow{O'B_1} ; \overrightarrow{O'A}) = \beta\ [2\pi]$.
+
+**b)** Pour quelles valeurs de $\beta$ l'octogone formé par les sommets des deux carrés $AB'C'D'$ et $A_1B_1C_1D_1$ est-il régulier ?
+
+**c)** En déduire les valeurs de l'angle $\theta = (\overrightarrow{AB} ; \overrightarrow{AB'})$ pour lesquelles l'octogone précédent est régulier.
+
+**3.** Calculer, dans la situation précédente C.2.c), l'aire du carré $EFGJ$ en fonction de $AB' = a$, longueur du côté du triangle $ABB'$.
+""")
+
+
 # ════════════════════ 2002 — session normale ════════════════════
 _add("bac-c-2002-sn-math-ex1", "Géométrie dans l'espace", r"""
 **Exercice 1 (4 points)**
