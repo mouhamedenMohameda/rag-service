@@ -1202,10 +1202,12 @@ D'où le lieu géométrique des centres des similitudes $s'$ est $\Gamma_3$.
 """, note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 119-120). Compléments : le centre I dans la liste des éléments de s en 4.c), "
            "et la précision « s(C) = B » en 6.b) (le centre de Γ₁ va sur celui de Γ₂). Résultats contrôlés sur la figure I = 0, A = i, B = −2, C = −i, D = 2."),
    checks=[
-    "close((-2 + 2*(-I))/3 - (-2), Rational(2, 3)*(-I - (-2)))",
-    "close(Abs(-2 - (-2 - 2*(-I))/(-1)*0 - (2*(-I) - (-2)))/Abs(-I - (2*(-I) - (-2))), 2)",
-    "close((2 - (-2))/(I - (-I)), -2*I)",
-    "close((-2) + 2*((-I) + (-I)*(I - (-I))*0 - (-2)), 2*(-I) + 2)",
+    "close(Abs((-2 - 2*I)/3 - (-2))/Abs((-2 - 2*I)/3 - (-I)), 2)",
+    "close(Abs((2 - 2*I) - (-2))/Abs((2 - 2*I) - (-I)), 2)",
+    "close(re((0 - (-2 - 2*I)/3)*conjugate(0 - (2 - 2*I))), 0)",
+    "close(-2*I*(-I), -2) and close(-2*I*I, 2)",
+    "close(-I*(-I) - 1, -2) and close(-I*I - 1, 0)",
+    "close(2*(-I*(1 + 3*I) - 1) + 2, -2*I*(1 + 3*I))",
 ])
 
 _add("bac-c-2007-sn-math-ex3", FN, r"""
@@ -1342,4 +1344,275 @@ Ce qui rend $I_n = -\ln\big(2(1 - \alpha)\big) + \displaystyle\sum_{k=1}^{n-1} \
     "same(diff(exp(x)/(exp(x) + 1), x), exp(x)/(exp(x) + 1) - (exp(x)/(exp(x) + 1))**2)",
     "(lambda a: close(Integral(exp(x)/(exp(x) + 1), (x, 0, a)).evalf(), -log(2*(1 - a)), 1e-10))(nsolve(log(x/(1 - x)) - x, x, 0.7))",
     "(lambda a: all(close(Integral((exp(x)/(exp(x) + 1))**(k + 1), (x, 0, a)).evalf() - Integral((exp(x)/(exp(x) + 1))**k, (x, 0, a)).evalf(), (Rational(1, 2**k) - a**k)/k, 1e-10) for k in [1, 2, 4]))(nsolve(log(x/(1 - x)) - x, x, 0.7))",
+])
+
+_add("bac-c-2007-sc-math-ex1", SIM, r"""
+**1. a)** Détermination des points cherchés (figure du corrigé non reproduite : le carré $ABCD$, le point $E$ et le cercle $\Gamma_1$ de centre $D$ passant par $A$).
+
+- $M \in \Gamma_1 \iff \left\|\overrightarrow{MA} - \overrightarrow{MB} + \overrightarrow{MC}\right\| = a \iff \left\|\overrightarrow{MD} + \underbrace{\overrightarrow{DA} - \overrightarrow{DB} + \overrightarrow{DC}}_{\vec{0}}\right\| = a \iff \left\|\overrightarrow{MD}\right\| = a \iff MD = a$
+$\iff M \in \mathscr{C}_{(D ; A)}$ : $\Gamma_1$ est le cercle de centre $D$ passant par $A$.
+
+- $M \in \Gamma_2 \iff MA^2 - MB^2 + MC^2 = a^2 \iff MD^2 + DA^2 - DB^2 + DC^2 = a^2 \iff MD^2 = a^2 \iff MD = a \iff M \in \mathscr{C}_{(D ; A)} \iff \Gamma_2 = \Gamma_1$.
+
+- $M \in \Gamma_3 \iff \left(\overrightarrow{MA} - \overrightarrow{MB} - \overrightarrow{MD}\right) \cdot \left(2\overrightarrow{MA} - 2\overrightarrow{MB} + \overrightarrow{MC}\right) = 0$.
+On a : $C = \operatorname{bar}\{(A ; -1) ; (B ; 1) ; (D ; 1)\}$, d'où $\overrightarrow{MA} - \overrightarrow{MB} - \overrightarrow{MD} = -\overrightarrow{MC}$ (car $\overrightarrow{CA} - \overrightarrow{CB} - \overrightarrow{CD} = \overrightarrow{BA} - \overrightarrow{CD} = \vec{0}$) ;
+$E = \operatorname{bar}\{(D ; 2) ; (C ; -1)\}$ et $D = \operatorname{bar}\{(A ; 2) ; (B ; -2) ; (C ; 2)\} \Rightarrow E = \operatorname{bar}\{(A ; 2) ; (B ; -2) ; (C ; 1)\} \Rightarrow 2\overrightarrow{MA} - 2\overrightarrow{MB} + \overrightarrow{MC} = \overrightarrow{ME}$.
+Donc $M \in \Gamma_3 \iff \overrightarrow{MC} \cdot \overrightarrow{ME} = 0 \iff M$ appartient au cercle de diamètre $[CE] \iff M \in \mathscr{C}_{(D ; A)} \iff \Gamma_3 = \Gamma_1$.
+
+- $M \in \Gamma_4 \iff \left\|\overrightarrow{MA} - \overrightarrow{MB} - \overrightarrow{ME}\right\| = \left\|\overrightarrow{MD} - \overrightarrow{MC}\right\|$. Or $ABDE$ est un parallélogramme ($\overrightarrow{AB} = \overrightarrow{ED}$) $\Rightarrow \overrightarrow{MA} - \overrightarrow{MB} - \overrightarrow{ME} = -\overrightarrow{MD}$, et $\overrightarrow{MD} - \overrightarrow{MC} = \overrightarrow{CD}$.
+$M \in \Gamma_4 \iff \left\|\overrightarrow{MD}\right\| = \left\|\overrightarrow{CD}\right\| \iff MD = CD = a \iff M \in \mathscr{C}_{(D ; A)} \iff \Gamma_4 = \Gamma_1$.
+
+**b)** On a : $\Gamma_1 = \Gamma_2 = \Gamma_3 = \Gamma_4$.
+
+**2.** $f_k$ : $M \mapsto M'$ tel que $\overrightarrow{MM'} = \overrightarrow{MA} - \overrightarrow{MB} + (1 - k)\overrightarrow{MC}$.
+
+**a)** $f_k$ est une translation $\iff$ le vecteur $\overrightarrow{MA} - \overrightarrow{MB} + (1 - k)\overrightarrow{MC}$ est constant, c'est-à-dire la somme des coefficients associés à $A$, $B$ et $C$ est nulle : $1 - 1 + 1 - k = 0 \iff k = 1$. Donc si $k = 1$, $f_k$ est la translation de vecteur $\overrightarrow{BA}$.
+
+**b)** $k \in \mathbb{R}^* \setminus \{1\}$ ; $M$ est invariant par $f_k \iff M' = M \iff \overrightarrow{MM'} = \vec{0} \iff \overrightarrow{MA} - \overrightarrow{MB} + (1 - k)\overrightarrow{MC} = \vec{0}$.
+
+Or il existe un unique point $\Omega_k$ tel que $\overrightarrow{\Omega_kA} - \overrightarrow{\Omega_kB} + (1 - k)\overrightarrow{\Omega_kC} = \vec{0}$, où $\Omega_k = \operatorname{bar}\{(A ; 1) ; (B ; -1) ; (C ; 1 - k)\}$ ; donc $M = \Omega_k$.
+
+Donc $f_k$ admet un unique point invariant $\Omega_k = \operatorname{bar}\{(A ; 1) ; (B ; -1) ; (C ; 1 - k)\}$. De plus :
+
+$$\overrightarrow{MM'} = \overrightarrow{MA} - \overrightarrow{MB} + (1 - k)\overrightarrow{MC} \iff \overrightarrow{M\Omega_k} + \overrightarrow{\Omega_kM'} = (1 - 1 + 1 - k)\overrightarrow{M\Omega_k} \iff \overrightarrow{\Omega_kM'} = (1 - k)\overrightarrow{M\Omega_k} - \overrightarrow{M\Omega_k} \iff \overrightarrow{\Omega_kM'} = k\overrightarrow{\Omega_kM}$$
+
+$\iff M' = h_{(\Omega_k ; k)}(M) \Rightarrow f_k$ est l'homothétie de centre $\Omega_k$ et de rapport $k$.
+
+**c)** $\Omega_k = \operatorname{bar}\{(A ; 1) ; (B ; -1) ; (C ; 1 - k)\} \Rightarrow \overrightarrow{C\Omega_k} = \dfrac{1}{1 - k}\left(\overrightarrow{CA} - \overrightarrow{CB}\right) \iff \overrightarrow{C\Omega_k} = \dfrac{1}{1 - k}\overrightarrow{BA}$ :
+
+$\Omega_k$ appartient à la droite passant par $C$ et parallèle à $(AB)$ $\iff \Omega_k \in (CD)$.
+
+Donc le lieu géométrique des points $\Omega_k$ est la droite $(CD)$ privée de $C$ et $D$ lorsque $k$ décrit $\mathbb{R}^* \setminus \{1\}$ ($\Omega_k = D \iff \dfrac{1}{1 - k} = 1 \iff k = 0$, et $\dfrac{1}{1 - k} \neq 0$).
+
+**d)** $k = \dfrac{1}{2} \Rightarrow \Omega_{\frac{1}{2}} = \operatorname{bar}\left\{(A ; 1) ; (B ; -1) ; \left(C ; \dfrac{1}{2}\right)\right\} \Rightarrow M' = h_{\left(\Omega ; \frac{1}{2}\right)}(M)$, avec $\overrightarrow{C\Omega_{\frac{1}{2}}} = \dfrac{1}{1 - \frac{1}{2}}\overrightarrow{BA} = 2\overrightarrow{BA} = 2\overrightarrow{CD} \Rightarrow \Omega_{\frac{1}{2}} = E$.
+
+Soit $I = [M * M']$ (milieu de $[MM']$) ; $\overrightarrow{EM'} = \dfrac{1}{2}\overrightarrow{EM} \iff \overrightarrow{EI} = \dfrac{3}{4}\overrightarrow{EM} \iff I = h_{\left(E ; \frac{3}{4}\right)}(M) = h_1(M)$ ; or $\overrightarrow{DG} = \dfrac{2}{3}\overrightarrow{DI} \iff G = h_{\left(D ; \frac{2}{3}\right)}(I) = h_2(I) \Rightarrow G = h_2 \circ h_1(M)$.
+
+Le lieu géométrique des points $G$ est donc l'image de $\Gamma$ par $h_2 \circ h_1$ : c'est un cercle de rayon $\dfrac{2}{3} \times \dfrac{3}{4} \times a = \dfrac{a}{2}$, de centre le point $D'$ tel que $\overrightarrow{DD'} = \dfrac{1}{6}\overrightarrow{DE}$ (voir figure).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 124-125). Coquilles du corrigé corrigées : en 1.a) le parallélogramme est ABDE (le corrigé écrit « AEBD ») ; "
+           "en 2.b) le corrigé termine par « ΩM′ = k MΩ », il faut ΩM′ = −k MΩ = k ΩM. Le corrigé écrit en 1.a) « C = bar{(A ; 1) ; (B ; 1) ; (D ; −1)} », poids faux : "
+           "on a A − B − D = −C, d'où MA − MB − MD = −MC, justifié ici. Complément : en 2.d) le corrigé ne donne que le rayon a/2 ; le centre D′ (DD′ = DE/6, image de D par h₂∘h₁) est ajouté. "
+           "Résultats contrôlés sur le carré A = 0, B = 1, C = 1 + i, D = i, E = −1 + i."),
+   checks=[
+    "close(0 - 1 + (1 + I), I)",
+    "close(2*0 - 2*1 + (1 + I), -1 + I) and close(2*I - (1 + I), -1 + I)",
+    "close(1 + (-1 + I) - 0, I)",
+    "close(1 + 2*(0 - 1), -1 + I - I) and close((1 + I) + 2*(0 - 1), -1 + I)",
+    "close(Abs(-1 + I - I), 1) and close(Abs((1 + I) - I), 1)",
+    "(lambda m: close(m + (0 - m) - (1 - m) + Rational(1, 2)*((1 + I) - m), (-1 + I) + Rational(1, 2)*(m - (-1 + I))))(Rational(3, 7) - 2*I)",
+    "(lambda h1D: close(I + Rational(2, 3)*(h1D - I), I + (-1 + I - I)/6))((-1 + I) + Rational(3, 4)*(I - (-1 + I)))",
+])
+
+_add("bac-c-2007-sc-math-ex2", SIM, r"""
+**1. a)** Figure illustrant les données et répondant à certaines questions : le carré $ABCD$, les milieux $I$, $J$, $K$, $L$, le cercle de diamètre $[AB]$, l'arc du cercle de centre $C$ passant par $B$ et $D$, et le point $F$ (figure du corrigé non reproduite).
+
+**b)** $AI = \dfrac{a}{2}$ ; $OK = \dfrac{a}{2} \Rightarrow AI = OK$ et $\overrightarrow{AI} \neq \overrightarrow{OK}$ $\Rightarrow$ il existe une unique rotation $r$ telle que : $r(A) = O$ et $r(I) = K$.
+
+**c)** $(\overrightarrow{AI}, \overrightarrow{OK}) = \left(\dfrac{1}{2}\overrightarrow{AB}, \dfrac{1}{2}\overrightarrow{AD}\right) = (\overrightarrow{AB}, \overrightarrow{AD}) = \dfrac{\pi}{2}\ (2\pi)$, d'où $\dfrac{\pi}{2}$ est un angle de $r$.
+
+Le centre de $r$ est le point d'intersection des médiatrices des segments $[AO]$ et $[IK]$, c'est-à-dire le point $L$ $\Rightarrow r = r_{\left(L ; \frac{\pi}{2}\right)}$.
+
+**2. a)** $S_{(OJ)} \circ S_{(LI)} = r_{\left(L ; 2(\overrightarrow{LI}, \overrightarrow{OJ})\right)} = r_{\left(L ; \frac{\pi}{2}\right)}$ ; $\quad S_{(DA)} \circ S_{(LK)} = r_{\left(L ; 2(\overrightarrow{LK}, \overrightarrow{DA})\right)} = r_{\left(L ; \frac{\pi}{2}\right)}$
+
+$\Rightarrow S_{(OJ)} \circ S_{(LI)} = S_{(DA)} \circ S_{(LK)} = r$.
+
+**b)** $g = S_{(OJ)} \circ S_{(LI)} \circ S_{(LK)} = r \circ S_{(LK)} = S_{(DA)} \circ S_{(LK)} \circ S_{(LK)} = S_{(DA)}$ $\Rightarrow g$ est la réflexion d'axe $(DA)$.
+
+**3. a)** $O \neq C$ et $I \neq B$, donc il existe une unique similitude directe $s_1$ telle que : $s_1(O) = I$ et $s_1(C) = B$.
+
+**b)** Le rapport de $s_1$ est : $\dfrac{IB}{OC} = \dfrac{\frac{1}{2}AB}{\frac{1}{2}AC} = \dfrac{AB}{AC} = \dfrac{1}{\sqrt{2}}$.
+
+L'angle de $s_1$ : $(\overrightarrow{OC}, \overrightarrow{IB}) = (\overrightarrow{AO}, \overrightarrow{AI}) = -\dfrac{\pi}{4}\ (2\pi)$.
+
+**c)** On a : $\begin{cases} \dfrac{AI}{AO} = \dfrac{1}{\sqrt{2}} \\ (\overrightarrow{AO}, \overrightarrow{AI}) = -\dfrac{\pi}{4}\ (2\pi) \end{cases} \Rightarrow A$ est le centre d'une similitude directe d'angle $-\dfrac{\pi}{4}$ et de rapport $\dfrac{1}{\sqrt{2}}$ qui transforme $O$ en $I$ ; cette similitude directe est $s_1$ (même rapport, même angle et même image de $O$), donc $A$ est le centre de $s_1$, c'est-à-dire $s_1(A) = A$.
+
+**4. a)** Le rapport de $s_2$ : $\dfrac{OD}{AB} = \dfrac{\sqrt{2}}{2}$ ; l'angle de $s_2$ : $(\overrightarrow{AB}, \overrightarrow{OD}) = (\overrightarrow{OJ}, \overrightarrow{OD}) = \dfrac{3\pi}{4}\ (2\pi)$.
+
+**b)** Le centre $T$ de $s_2$ vérifie $s_2(B) = D$, donc $(\overrightarrow{TB}, \overrightarrow{TD}) = \dfrac{3\pi}{4}$ et $2(\overrightarrow{TB}, \overrightarrow{TD}) = \dfrac{3\pi}{2} = -\dfrac{\pi}{2}\ (2\pi)$ $\Rightarrow (\overrightarrow{CB}, \overrightarrow{CD}) = 2(\overrightarrow{TB}, \overrightarrow{TD})\ (2\pi)$ $\Rightarrow$ $T$ appartient au cercle de centre $C$ passant par $B$ et $D$, c'est-à-dire $(C_1)$.
+
+- De même $s_2(A) = O$, donc $2(\overrightarrow{TA}, \overrightarrow{TO}) = -\dfrac{\pi}{2}\ (2\pi) \Rightarrow (\overrightarrow{IA}, \overrightarrow{IO}) = 2(\overrightarrow{TA}, \overrightarrow{TO}) \Rightarrow$ $T$ appartient au cercle de centre $I$ passant par $A$ et $O$, c'est-à-dire le cercle $(C_2)$ de diamètre $[AB]$.
+
+**5.** $h = s_2 \circ s_1^{-1}$ ; $s_1(M) = M'$ et $s_2(M) = M''$.
+
+**a)** $h$ est la composée de deux similitudes directes dont le produit des deux rapports est $1$ ($\sqrt{2} \times \dfrac{\sqrt{2}}{2}$) et la somme des deux angles est $\pi$ ($\dfrac{\pi}{4} + \dfrac{3\pi}{4}$), d'où $h$ est une symétrie centrale.
+
+$h(A) = s_2\big(s_1^{-1}(A)\big) = s_2(A) = O$ $\Rightarrow$ le centre de $h$ est le milieu du segment $[AO]$ ; donc $F$ est le milieu du segment $[AO]$.
+
+$h(M') = s_2 \circ s_1^{-1}(M') = s_2(M) = M'' \Rightarrow F = [M' * M'']$ et encore $F = [A * O]$ $\Rightarrow$ les diagonales $[M'M'']$ et $[AO]$ du quadrilatère $AM'OM''$ ont même milieu $F$, donc $AM'OM''$ est un parallélogramme.
+
+**b)** $AIOL$ est un carré de centre $F$, donc $F$ est aussi le milieu de $[IL]$ et $h(I) = L$. Or $h(I) = L \iff s_2 \circ s_1^{-1}(I) = L \iff s_2(O) = L$ (car $s_1(O) = I$).
+
+**c)** $2(\overrightarrow{TA}, \overrightarrow{TL}) = 2(\overrightarrow{TA}, \overrightarrow{TO}) + 2(\overrightarrow{TO}, \overrightarrow{TL})\ (2\pi) = 2(\overrightarrow{BA}, \overrightarrow{BO}) + 2 \times \dfrac{3\pi}{4}\ (2\pi) = -\dfrac{\pi}{2} + \dfrac{3\pi}{2} = \pi\ (2\pi)$
+
+($T$, $A$, $B$, $O$ sont sur le cercle de diamètre $[AB]$, et $(\overrightarrow{TO}, \overrightarrow{TL}) = \dfrac{3\pi}{4}$ car $s_2(O) = L$).
+
+- $2(\overrightarrow{FA}, \overrightarrow{FL}) = \pi\ (2\pi) \Rightarrow 2(\overrightarrow{TA}, \overrightarrow{TL}) = 2(\overrightarrow{FA}, \overrightarrow{FL})\ (2\pi)$ $\Rightarrow$ les points $A$, $F$, $T$ et $L$ sont cocycliques.
+
+**6. a)**
+
+- Si $M = A \Rightarrow \begin{cases} M' = A \\ M'' = O \end{cases}$
+
+- Si $M = F \Rightarrow \begin{cases} M' = [A * I] \\ M'' = [O * L] \end{cases}$ (milieux de $[AI]$ et de $[OL]$)
+
+- Si $M = T \Rightarrow \begin{cases} M' = S_F(T) \\ M'' = T \end{cases}$
+
+- Si $M = L \Rightarrow \begin{cases} M' = F \\ M'' = F \end{cases}$
+
+**b)** On a : $s_1(M) = M' \Rightarrow \begin{cases} AM' = \dfrac{1}{\sqrt{2}}AM \\ (\overrightarrow{AM}, \overrightarrow{AM'}) = -\dfrac{\pi}{4}\ (2\pi) \end{cases}$
+
+Le triangle $AMM'$ est rectangle isocèle en $M'$, car :
+
+$$MM'^2 = AM^2 + AM'^2 - 2AM \cdot AM'\cos(\overrightarrow{AM}, \overrightarrow{AM'}) = AM^2 + \dfrac{1}{2}AM^2 - 2\dfrac{AM^2}{\sqrt{2}} \cdot \dfrac{1}{\sqrt{2}} = \dfrac{1}{2}AM^2 \Rightarrow MM' = \dfrac{1}{\sqrt{2}}AM \Rightarrow MM' = AM'$$
+
+et $AM'^2 + MM'^2 = \dfrac{1}{2}AM^2 + \dfrac{1}{2}AM^2 = AM^2$. Le triangle $AMM'$ est isocèle en $M'$ et rectangle.
+
+Donc $(\overrightarrow{MM'}, \overrightarrow{MA}) = -\dfrac{\pi}{4}\ (2\pi)$ ; d'autre part :
+
+$$(\overrightarrow{MM'}, \overrightarrow{MF}) = (\overrightarrow{MM'}, \overrightarrow{MA}) + (\overrightarrow{MA}, \overrightarrow{MF})\ (\pi) \Rightarrow (\overrightarrow{MM'}, \overrightarrow{MF}) = -\dfrac{\pi}{4} + (\overrightarrow{MA}, \overrightarrow{MF})\ (\pi).$$
+
+**c)** $M'$, $M''$ et $F$ sont alignés car $F = [M' * M'']$ ; donc $M$, $M'$ et $M''$ sont alignés $\iff (\overrightarrow{MM'}, \overrightarrow{MF}) = 0\ (\pi) \iff (\overrightarrow{MA}, \overrightarrow{MF}) = \dfrac{\pi}{4}\ (\pi) \iff$ $M$ appartient au cercle circonscrit au triangle $AFL$ (car $(\overrightarrow{LA}, \overrightarrow{LF}) = \dfrac{\pi}{4}\ (\pi)$), c'est-à-dire le cercle de diamètre $[AL]$ (le triangle $AFL$ est rectangle en $F$).
+
+Les points $A$, $L$, $F$ et $T$ de ce cercle conviennent aussi (d'après 6.a), les trois points sont alignés ou deux d'entre eux sont confondus) : $\Gamma$ est le cercle de diamètre $[AL]$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 125-126). Coquilles du corrigé corrigées : en 3.a) le corrigé note la similitude S₁ (s₁ dans l'énoncé) ; "
+           "en 6.a) il écrit « M′ = B′ = [A∗I] » (B′ ne désigne rien) ; en 5.b) il passe de h(I) = L à s₂(O) = L sans justifier h(I) = L. "
+           "Compléments : la justification de h(I) = L (F milieu de [IL]) en 5.b), la raison pour laquelle T, A, B, O sont cocycliques en 5.c), "
+           "et la dernière phrase de 6.c) (les quatre points exclus en 6.b) sont aussi sur Γ). "
+           "Contrôlé sur A = 0, B = 1, C = 1 + i, D = i : s₁(z) = (1 − i)z/2, s₂(z) = (−1 + i)z/2 + (1 + i)/2, T = (1 + 2i)/5, F = (1 + i)/4."),
+   checks=[
+    "close(I/2 + I*(0 - I/2), (1 + I)/2) and close(I/2 + I*(Rational(1, 2) - I/2), Rational(1, 2) + I)",
+    "close((1 - I)/2*(1 + I)/2, Rational(1, 2)) and close((1 - I)/2*(1 + I), 1)",
+    "close(Abs((-1 + I)/2), sqrt(2)/2) and close(arg((-1 + I)/2), 3*pi/4) and close(arg((1 - I)/2), -pi/4)",
+    "close(((1 + I)/2)/(1 - (-1 + I)/2), (1 + 2*I)/5) and close(Abs((1 + 2*I)/5 - (1 + I)), 1) and close(Abs((1 + 2*I)/5 - Rational(1, 2)), Rational(1, 2))",
+    "close((-1 + I)/2*((1 + I)/2) + (1 + I)/2, I/2)",
+    "(lambda s1, s2: close(s1((1 + I)/4), Rational(1, 4)) and close(s2((1 + I)/4), Rational(1, 4) + I/2) and close(s1(I/2), (1 + I)/4) and close(s2(I/2), (1 + I)/4))(lambda z: (1 - I)/2*z, lambda z: (-1 + I)/2*z + (1 + I)/2)",
+    "close(Abs((1 + 2*I)/5 - I/4), Rational(1, 4)) and close(Abs((1 + I)/4 - I/4), Rational(1, 4))",
+    "(lambda m: close(im(((1 - I)/2*m - m)*conjugate((-1 + I)/2*m + (1 + I)/2 - m)), 0))(I/4 + exp(I*Rational(7, 10))/4)",
+])
+
+_add("bac-c-2007-sc-math-ex3", FN, r"""
+**Partie A**
+
+**1. a)** $f_1(x) = x - \ln x$.
+
+- $D_{f_1} = ]0 ; +\infty[$
+- Limite à droite de $0$ : $\lim\limits_{x \to 0^+} f_1(x) = +\infty \Rightarrow x = 0$ est une asymptote verticale.
+
+**b)** $\lim\limits_{x \to +\infty} f_1(x) = +\infty$ ; $\lim\limits_{x \to +\infty} \dfrac{f_1(x)}{x} = 1$ ;
+
+- $\lim\limits_{x \to +\infty} \big(f_1(x) - x\big) = \lim\limits_{x \to +\infty} (-\ln x) = -\infty \Rightarrow$ la courbe $C_1$ admet une branche parabolique de direction $y = x$ au voisinage de $+\infty$.
+
+**c)** $f_1'(x) = 1 - \dfrac{1}{x} = \dfrac{x - 1}{x}$.
+
+- Tableau de variations :
+
+| $x$ | $0$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f_1'(x)$ | | $-$ | $0$ | $+$ | |
+| $f_1(x)$ | $+\infty$ | $\searrow$ | $1$ | $\nearrow$ | $+\infty$ |
+
+**d)** Représentation graphique de $C_1$ : asymptote $x = 0$, minimum $1$ en $x = 1$, branche parabolique de direction $y = x$ (figure du corrigé non reproduite, qui porte aussi $C_2$).
+
+**2. a)** $f_n'(x) = 1 - \dfrac{n}{x} = \dfrac{x - n}{x}$.
+
+Tableau de variations :
+
+| $x$ | $0$ | | $n$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f_n'(x)$ | | $-$ | $0$ | $+$ | |
+| $f_n(x)$ | $+\infty$ | $\searrow$ | $n(1 - \ln n)$ | $\nearrow$ | $+\infty$ |
+
+**b)** $M(x ; y)$ appartient à $C_n$ et à $C_{n+1} \iff f_{n+1}(x) = f_n(x) \iff x - (n + 1)\ln x = x - n\ln x \iff (n + 1 - n)\ln x = 0 \iff \ln x = 0 \iff x = 1$, d'où $f_n(1) = 1$ : donc le point $(1 ; 1)$ est le seul point commun à toutes les courbes $(C_n)$.
+
+$f_{n+1}(x) - f_n(x) = -\ln x$ :
+
+| $x$ | $0$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f_{n+1}(x) - f_n(x)$ | | $+$ | $0$ | $-$ | |
+| Position relative | | $C_{n+1}$ au-dessus de $C_n$ | point commun | $C_n$ au-dessus de $C_{n+1}$ | |
+
+**c)** Soit $T_n$ la tangente à $(C_n)$ en $x_0 = e$ :
+
+$$T_n : y = f_n'(e)(x - e) + f_n(e) = \dfrac{e - n}{e}(x - e) + e - n \iff y = \dfrac{e - n}{e}x - e + n + e - n \iff y = \left(\dfrac{e - n}{e}\right)x$$
+
+$\Rightarrow T_n$ passe par l'origine $O$ du repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**3. a)** $f_n(x) - f_0(x) = x - n\ln x - x = -n\ln x = n(x - \ln x - x)$, donc $f_n(x) - f_0(x) = n\big(f_1(x) - f_0(x)\big)$.
+
+**b)** $\overrightarrow{M_0M_n} = (x - x)\vec{\imath} + \big(f_n(x) - f_0(x)\big)\vec{\jmath} = (x - x)\vec{\imath} + n\big(f_1(x) - f_0(x)\big)\vec{\jmath} = n\Big((x - x)\vec{\imath} + \big(f_1(x) - f_0(x)\big)\vec{\jmath}\Big) = n\overrightarrow{M_0M_1}$.
+
+**c)** $M_n = h_{(M_0 ; n)}(M_1)$ : donc à partir d'un point $M_0$ de $C_0$ (la droite $y = x$) et du point $M_1$ de $C_1$ de même abscisse, on peut construire le point $M_n$ de $C_n$ comme étant l'image de $M_1$ par l'homothétie de centre $M_0$ et de rapport $n$ (voir figure : pour $C_2$, $M_2$ est le symétrique de $M_0$ par rapport à $M_1$).
+
+**Partie B**
+
+**1. a)** $\forall x \in ]0 ; +\infty[$, $f_1(x) \geq 1 \neq 0$ (A.1.c) et $g(0) = 0 \Rightarrow D_g = [0 ; +\infty[$.
+
+**b)** Pour $x \in ]0 ; +\infty[$, $g$ représente le rapport de deux fonctions $x \mapsto x$ et $x \mapsto f_1(x)$ qui sont continues sur $]0 ; +\infty[$ (le dénominateur ne s'annule pas), donc $g$ est continue sur cet intervalle. En plus on a :
+
+$$\lim\limits_{x \to 0^+} g(x) = \lim\limits_{x \to 0^+} \dfrac{x}{x - \ln x} = 0 = g(0) \Rightarrow g \text{ est continue en } x_0 = 0.$$
+
+Conclusion : $g$ est continue sur $[0 ; +\infty[$.
+
+**2. a)** $\lim\limits_{x \to +\infty} g(x) = \lim\limits_{x \to +\infty} \dfrac{x}{x\left(1 - \frac{\ln x}{x}\right)} = \lim\limits_{x \to +\infty} \dfrac{1}{1 - \frac{\ln x}{x}} = 1$, d'où $y = 1$ est une asymptote horizontale de $\Gamma$.
+
+**b)** $\lim\limits_{x \to 0^+} \dfrac{g(x)}{x} = \lim\limits_{x \to 0^+} \dfrac{1}{x - \ln x} = 0 \Rightarrow g$ est dérivable à droite de $x_0 = 0$ et la courbe $\Gamma$ admet une demi-tangente horizontale en $x_0 = 0$.
+
+**3. a)** $g'(x) = \dfrac{x - \ln x - x\left(1 - \frac{1}{x}\right)}{(x - \ln x)^2} \iff g'(x) = \dfrac{1 - \ln x}{(x - \ln x)^2}$.
+
+**b)** Tableau de variations :
+
+| $x$ | $0$ | | $e$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $g'(x)$ | | $+$ | $0$ | $-$ | |
+| $g(x)$ | $0$ | $\nearrow$ | $\dfrac{e}{e - 1}$ | $\searrow$ | $1$ |
+
+Représentation graphique de $g$ : demi-tangente horizontale à l'origine, maximum $\dfrac{e}{e - 1}$ en $x = e$, asymptote $y = 1$ (figure du corrigé non reproduite).
+
+**4.** $1 \leq x \leq e \Rightarrow 1 \leq g(x) \leq \dfrac{e}{e - 1}$ ($g$ croissante sur $[1 ; e]$, $g(1) = 1$) $\iff \dfrac{e - 1}{e} \leq \dfrac{1}{g(x)} \leq 1$
+
+$\iff 1 - \dfrac{1}{e} \leq \dfrac{x - \ln x}{x} \leq 1 \iff 1 - \dfrac{1}{e} \leq 1 - \dfrac{\ln x}{x} \leq 1 \iff -\dfrac{1}{e} \leq -\dfrac{\ln x}{x} \leq 0 \iff 0 \leq \dfrac{\ln x}{x} \leq \dfrac{1}{e}$.
+
+**5. a)** $U_0 = \displaystyle\int_1^e dx = \big[x\big]_1^e = e - 1$ ; $\quad U_1 = \displaystyle\int_1^e \dfrac{\ln x}{x}\,dx = \left[\dfrac{1}{2}(\ln x)^2\right]_1^e = \dfrac{1}{2}$.
+
+**b)** $\forall x \in [1 ; e]$, $\left(\dfrac{\ln x}{x}\right)^n \geq 0 \Rightarrow U_n \geq 0$.
+
+$U_{n+1} - U_n = \displaystyle\int_1^e \left(\dfrac{\ln x}{x}\right)^n\left(\dfrac{\ln x}{x} - 1\right)dx$ ; $\dfrac{\ln x}{x} \leq \dfrac{1}{e} \leq 1 \Rightarrow \dfrac{\ln x}{x} - 1 \leq 0 \Rightarrow U_{n+1} - U_n \leq 0$.
+
+- $(U_n)$ est décroissante et minorée par $0$ ; alors $(U_n)$ est convergente.
+
+**c)** On a : $0 \leq \dfrac{\ln x}{x} \leq \dfrac{1}{e} \Rightarrow 0 \leq \displaystyle\int_1^e \left(\dfrac{\ln x}{x}\right)^n dx \leq \dfrac{1}{e^n}\int_1^e dx \iff 0 \leq U_n \leq \dfrac{e - 1}{e^n}$ ; or $\lim\limits_{n \to +\infty} \dfrac{e - 1}{e^n} = 0 \Rightarrow \lim\limits_{n \to +\infty} U_n = 0$.
+
+**6. a)** $S_n = \displaystyle\int_1^e \left(1 + \left(\dfrac{\ln x}{x}\right) + \left(\dfrac{\ln x}{x}\right)^2 + \cdots + \left(\dfrac{\ln x}{x}\right)^n\right)dx \iff S_n = \int_1^e \dfrac{1 - \left(\frac{\ln x}{x}\right)^{n+1}}{1 - \frac{\ln x}{x}}\,dx$
+
+(car c'est la somme des termes d'une suite géométrique de raison $\dfrac{\ln x}{x} \neq 1$).
+
+**b)** $I - S_n = \displaystyle\int_1^e \left(\dfrac{x}{x - \ln x} - \dfrac{x - x\left(\frac{\ln x}{x}\right)^{n+1}}{x - \ln x}\right)dx = \int_1^e \dfrac{x\left(\frac{\ln x}{x}\right)^{n+1}}{x - \ln x}\,dx$.
+
+**c)** $1 \leq g(x) \leq \dfrac{e}{e - 1}$ et $0 \leq \left(\dfrac{\ln x}{x}\right)^{n+1} \leq \dfrac{1}{e^{n+1}} \Rightarrow 0 \leq g(x)\left(\dfrac{\ln x}{x}\right)^{n+1} \leq \dfrac{1}{(e - 1)e^n}$
+
+$\Rightarrow 0 \leq \displaystyle\int_1^e g(x)\left(\dfrac{\ln x}{x}\right)^{n+1} dx \leq \dfrac{1}{(e - 1)e^n}\int_1^e dx \iff 0 \leq I - S_n \leq \dfrac{1}{e^n} \leq \dfrac{1}{e^{n-1}}$ ; $\lim\limits_{n \to +\infty} \dfrac{1}{e^{n-1}} = 0 \Rightarrow \lim\limits_{n \to +\infty} S_n = I$.
+
+**d)** $I - S_n \geq 0 \iff I \geq S_n \iff S_n \leq I \quad (1)$
+
+Or $I - S_n \leq \dfrac{1}{e^n} \leq \dfrac{1}{e^{n-1}} \iff I \leq S_n + \dfrac{1}{e^{n-1}} \quad (2)$
+
+De (1) et (2) on a : $S_n \leq I \leq S_n + \dfrac{1}{e^{n-1}}$.
+
+**e)** $S_n$ est une valeur approchée de $I$ à $10^{-2}$ près dès que $\dfrac{1}{e^{n-1}} \leq 10^{-2} \iff e^{n-1} \geq 100 \iff n - 1 \geq \ln 10^2 \iff n \geq 1 + 2\ln 10$ ($\approx 5{,}6$).
+
+Donc à partir de $n = E(1 + 2\ln 10) + 1 = 6$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 126-128). Coquilles du corrigé corrigées : en A.1.c) et A.2.a) la ligne des valeurs des tableaux est titrée f′ au lieu de f ; "
+           "en B.1.b) la conclusion « g est continue sur ]0 ; +∞[ » devient [0 ; +∞[ (c'est ce que la question demande et ce que le calcul en 0 vient de montrer). "
+           "Compléments : en A.3.c) la remarque sur C₂ (M₂ symétrique de M₀ par rapport à M₁) et en B.6.e) la valeur n = 6 ; "
+           "l'énoncé de 6.c) (borne 1/e^(n−1)) est celui relu sur le sujet."),
+   checks=[
+    "lim(x - log(x), 0, oo) and lim((x - log(x))/x, oo, 1) and lim(-log(x), oo, -oo)",
+    "same(diff(x - 5*log(x), x), (x - 5)/x) and close(5 - 5*log(5), 5*(1 - log(5)))",
+    "same((x - 4*log(x)) - (x - 3*log(x)), -log(x))",
+    "same(diff(x - 3*log(x), x).subs(x, E)*(x - E) + (E - 3), (E - 3)/E*x)",
+    "same((x - 7*log(x)) - x, 7*((x - log(x)) - x))",
+    "same(diff(x/(x - log(x)), x), (1 - log(x))/(x - log(x))**2) and close(E/(E - log(E)), E/(E - 1))",
+    "lim(x/(x - log(x)), oo, 1) and lim(1/(x - log(x)), 0, 0)",
+    "integ(1, 1, E, E - 1) and integ(log(x)/x, 1, E, Rational(1, 2))",
+    "(lambda In: all(0 <= (In - sum(Integral((log(x)/x)**k, (x, 1, E)).evalf(30) for k in range(m + 1))) <= exp(-m) for m in [0, 1, 3, 6]))(Integral(x/(x - log(x)), (x, 1, E)).evalf(30))",
+    "floor(1 + 2*log(10)) + 1 == 6 and exp(5) >= 100 and exp(4) < 100",
 ])
