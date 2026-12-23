@@ -1,4 +1,28 @@
 {
+ "PC_C_2008_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2008_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2008_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.914,
+  "mots_retrouves_ocr": 0.966,
+  "mots_exacts_ocr": 0.964,
+  "mots_compares": 582,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,6 de l'axe du graphe, 0.5pt, G=6,67.10^-11, 5,98.10^24 présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 2 : « 1L'acide nitrique » imprimé sans espace (numéro 1 collé), espace ajoutée",
+   "pH imprimé « pH=l,5 » (lettre l), lu 1,5",
+   "exercice 5 : la fréquence de résonance (vers 90 Hz) et les axes de la fig3 sont lus approximativement sur un scan peu net, seulement dans la description de figure",
+   "coquilles du sujet gardées : « obtient-t-on », « dinitrophénilhydrazine », « cela?' », « crée », « dévient », « 4.3Déterminer », « ou k »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
  "PC_C_2009_sc": {
   "date": "2026-12-23",
   "pdf": "PC_C_2009_sc_sujet.pdf",
