@@ -3,6 +3,7 @@ des sujets vérifiés, réponses servies.
 
 Lancer depuis rag-service/ :  python -m pytest -q tests/test_svt_corriges.py
 """
+import re
 import sys
 from pathlib import Path
 
@@ -40,7 +41,11 @@ def test_corrige_rattache_au_sujet(path):
         for k, t in ans:
             assert t.strip(), f"exercice {num} {k} : réponse vide"
             # clé du sujet, ou sous-question qu'il ne découpe pas (« 2-À quelle date : a- … »)
-            assert k in keys or any(k.startswith(p + ".") for p in keys), f"exercice {num} : {k} absent du sujet {sorted(keys)}"
+            # (ou numéro présent dans le sujet que le découpage ne reconnaît pas : « 5- faites… »)
+            last = k.split(".")[-1]
+            in_text = bool(re.search(rf"(?m)^\s*{re.escape(last)}\s*[-.)]", exos[num]["enonce"]))
+            assert k in keys or any(k.startswith(p + ".") for p in keys) or in_text, \
+                f"exercice {num} : {k} absent du sujet {sorted(keys)}"
         assert "[?]" not in ce["texte"] or ce["source"] != "redige"
 
 
