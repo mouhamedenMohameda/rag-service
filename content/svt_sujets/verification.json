@@ -1063,7 +1063,8 @@
    "exercice 4 : bord gauche coupé à la page 2, numéros des questions 1 à 4 et premières lettres notés [?] ",
    " fins de ligne coupées à droite ([?])",
    "exercice 1 : dernière colonne du tableau 1 coupée (« 25 Av[?] »)",
-   "exercice 7 : colonne III1 du tableau 5 coupée au bord du scan"
+   "exercice 7 : colonne III1 du tableau 5 coupée au bord du scan",
+   "exercice 4 : numéros 1- à 4-, B- et a-, b- coupés au bord du scan, déduits de l'ordre des questions et repris du corrigé non officiel (SVT_D_2014_sn_corrige_nonofficiel.pdf, 23/12/2026)"
   ],
   "relecteur": null
  },
