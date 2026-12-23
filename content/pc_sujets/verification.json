@@ -1,4 +1,25 @@
 {
+ "PC_C_2018_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2018_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2018_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.917,
+  "mots_retrouves_ocr": 0.979,
+  "mots_exacts_ocr": 0.972,
+  "mots_compares": 567,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : Mathématiques, 0,55, 2,1, 0,7, 11,1, 30°, indices 01/02 présents",
+   "Baccalauréat = logo",
+   "autres mots absents = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "puces (flèches) de la question 1 de l'exercice 5 rendues par •",
+   "valeurs des graduations de la Fig1 non transcrites (graphique)"
+  ],
+  "relecteur": null
+ },
  "PC_C_2018_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2018_sn_sujet.pdf",
