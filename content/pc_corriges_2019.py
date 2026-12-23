@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2019 --apply
 """
 
-from pc_chapitres import AB, CIN, LAP, MCU, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, MCU, OPT, ORG, PHOTO  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -260,6 +260,222 @@ $$d = 2(0{,}8 + 1{,}34) \times 10^{-2} \approx 4{,}3 \times 10^{-2}\ \text{m}$$
 """, MCU, "fichier", chapitres=[LAP], note="Le fichier arrondit les coefficients (1,3 et 0,26) et écrit d = 4,25 cm ; le calcul donne d = 4,28 cm ≈ 4,3 cm.")
 
 
+# ═══════════════════════════════ D 2019 — session complémentaire ═══════════════
+# Fichier PC_D_2019_sc_corrige.pdf (corrigé de la session complémentaire 2019,
+# scan), sans mention de restriction → corrigés transcrits.
+
+_add("bac-d-2019-sc-pc-ex1", r"""
+EXERCICE 1 (4,5pts)
+
+**1.** Donner les formules semi-développées des composés suivants et préciser leurs fonctions :
+
+(A) : 3-méthyl-butanal; (B) : Chlorure de propanoyle ; (C) : Acide 2-méthyl-butanoïque (D) : Anhydride éthanoïque; (E) : Butan-2-ol.
+
+**2.** Parmi les molécules précédentes, y a-t-il des molécules chirales ? Préciser lesquelles. Justifier.
+
+Donner les deux énantiomères de l'une de ces molécules si elles existent.
+
+**3.** L'oxydation ménagée du composé A avec du dichromate de potassium $(Cr_2O_7^{2-} + 2K^+)$ conduit à un corps organique qui jaunit avec le bleu de bromothymol. Ecrire les équations électroniques correspondantes, en déduire l'équation bilan et préciser le nom du composé organique obtenu. On donne : $Cr_2O_7^{2-}/Cr^{3+}$
+
+**4.** On fait réagir une mole du composé B avec une mole d'un alcool R-OH pour obtenir un composé organique F.
+
+**4.1.** Ecrire l'équation de cette réaction.
+
+**4.2.** Cette réaction est limitée. L'affirmation précédente est-elle exacte ? Justifier
+
+**4.3.** Donner la formule semi-développée du composé F et son nom si sa masse obtenue est $m_F=102g$.
+
+En déduire la formule-développée et le nom de l'alcool.
+
+On donne : Les masses molaires atomiques : $M_H=1g.mol^{-1}$ ; $M_C=12g.mol^{-1}$ ; $M_O=16g.mol^{-1}$
+""", r"""
+**1.** Formules semi-développées et fonctions :
+- (A) : $CH_3-CH(CH_3)-CH_2-CHO$ (aldéhyde) ;
+- (B) : $CH_3-CH_2-COCl$ (chlorure d'acyle ou d'acide) ;
+- (C) : $CH_3-CH_2-CH(CH_3)-COOH$ (acide carboxylique) ;
+- (D) : $CH_3-CO-O-CO-CH_3$ (anhydride d'acide) ;
+- (E) : $CH_3-CH_2-CH(OH)-CH_3$ (alcool).
+
+**2.** Oui, les molécules C et E sont chirales, car chacune possède un carbone asymétrique : il s'agit du carbone n° 2 dans chaque molécule.
+
+Les deux énantiomères du butan-2-ol (E) : le carbone asymétrique porte $H$, $OH$, $CH_3$ et $C_2H_5$, disposés dans l'espace en deux configurations images l'une de l'autre dans un miroir et non superposables (de même pour C, dont le carbone asymétrique porte $H$, $COOH$, $CH_3$ et $C_2H_5$).
+
+**3.** Le corps obtenu jaunit le BBT : c'est un acide carboxylique. Les demi-équations :
+$$CH_3-CH(CH_3)-CH_2-CHO + H_2O \rightarrow CH_3-CH(CH_3)-CH_2-COOH + 2H^+ + 2e^-$$
+$$Cr_2O_7^{2-} + 14H^+ + 6e^- \rightarrow 2Cr^{3+} + 7H_2O$$
+D'où l'équation bilan :
+$$Cr_2O_7^{2-} + 3CH_3-CH(CH_3)-CH_2-CHO + 8H^+ \rightarrow 3CH_3-CH(CH_3)-CH_2-COOH + 2Cr^{3+} + 4H_2O$$
+ou bien
+$$Cr_2O_7^{2-} + 3CH_3-CH(CH_3)-CH_2-CHO + 8H_3O^+ \rightarrow 3CH_3-CH(CH_3)-CH_2-COOH + 2Cr^{3+} + 12H_2O$$
+Le composé obtenu est l'acide 3-méthylbutanoïque.
+
+**4.1.** $CH_3-CH_2-COCl + R-OH \rightarrow CH_3-CH_2-COOR + HCl$
+
+**4.2.** L'affirmation est fausse, car l'estérification par les dérivés d'acide (ici le chlorure d'acide) est totale.
+
+**4.3.** D'après l'équation, $\dfrac{n_B}{1} = \dfrac{n_F}{1} \Leftrightarrow n_F = n_B = 1\ \text{mol}$, d'où $M_F = \dfrac{m_F}{n_F} = 102\ \text{g/mol}$.
+
+Avec $R = C_nH_{2n+1}$ : $M_F = 14n + 74 = 102 \Rightarrow n = 2$.
+
+D'où la formule semi-développée de F : $CH_3-CH_2-COO-CH_2-CH_3$ ; il s'agit du propanoate d'éthyle. L'alcool est l'éthanol, de formule semi-développée $CH_3-CH_2OH$.
+""", ORG, "fichier", note="Les énantiomères, dessinés en perspective dans le fichier, sont décrits en mots.")
+
+_add("bac-d-2019-sc-pc-ex2", r"""
+EXERCICE 2(4,5pts)
+
+Toutes les solutions sont utilisées à 25°C et $K_e=10^{-14}$.
+
+On dispose d'une solution aqueuse $S_B$ d'une base B de concentration molaire $C_B$ et d'une solution aqueuse $S_A$ d'acide chlorhydrique de concentration molaire $C_A$.
+
+On réalise le dosage d'un volume $V_B=30cm^3$ de la solution $S_B$ par la solution $S_A$ et on suit l'évolution du pH au cours du dosage à l'aide d'un pH-mètre préalablement étalonné.
+
+**1.** Le dispositif nécessaire à ce dosage est représenté sur la figure 1. Attribuer à chaque nombre sur la figure le nom correspondant.
+
+**2.** Les résultats du dosage ont permis de tracer la courbe de la figure 2.
+
+*D'après la figure 2 :* $pH$ en fonction de $V_A$ (mL) ; $pH = 11{,}9$ pour $V_A = 0$ ; $pH = 10{,}8$ pour $V_A = 7{,}5\ \text{mL}$ ; saut de pH à l'équivalence pour $V_A = 15\ \text{mL}$.
+
+**2.1.** Justifier que B est une base faible et déterminer son $pK_A$.
+
+**2.2.** Montrer que $C_B$ est égale à $10^{-1}mol.L^{-1}$.
+
+**2.3.** Déterminer la valeur de $C_A$.
+
+**3.** Ecrire l'équation de la réaction du dosage.
+
+**4.** Calculer la valeur du $pH_E$ du mélange réactionnel à l'équivalence.
+
+**5.** Le volume $V_B=30mL$ de la solution $S_B$ a été obtenu par dissolution d'une masse m=0,135g de la base B. Déterminer la formule semi-développée de cette base s'il s'agit d'une amine primaire et préciser son nom.
+""", r"""
+**1.** Attribution des noms : ① burette graduée ; ② pH-mètre ; ③ solution basique $S_B$ ; ④ barreau aimanté ; ⑤ agitateur magnétique.
+
+**2.1.** La base est faible car la 1$^{re}$ partie de la courbe est incurvée (la courbe présente deux points d'inflexion) et la chute du pH à l'équivalence n'est pas importante.
+
+Le $pK_A$ est l'ordonnée du point d'abscisse $\dfrac{V_{AE}}{2} = 7{,}5\ \text{mL}$ : d'après la courbe, $pK_A = 10{,}8$.
+
+**2.2.** Pour une base faible, $pH = \dfrac{1}{2}(pK_A + 14 + \log C_B)$, soit $pK_A = 2pH - 14 - \log C_B$ :
+$$\log C_B = 2pH - pK_A - 14 \Leftrightarrow C_B = 10^{2pH - pK_A - 14} = 10^{2 \times 11{,}9 - 10{,}8 - 14} = 10^{-1}\ \text{mol/L}$$
+
+**2.3.** À l'équivalence $n_A = n_B \Leftrightarrow C_A V_{AE} = C_B V_B \Rightarrow C_A = \dfrac{C_B V_B}{V_{AE}} = \dfrac{10^{-1} \times 30}{15} = 2 \times 10^{-1}\ \text{mol/L}$
+
+**3.** $B + H_3O^+ \rightarrow BH^+ + H_2O$
+
+**4.** À l'équivalence, la solution contient l'acide faible $BH^+$ :
+$$pH_E = \frac{1}{2}(pK_A - \log C) \quad \text{avec} \quad C = \frac{C_B V_B}{V_{AE} + V_B} = \frac{10^{-1} \times 30}{45} = \frac{2}{3} \times 10^{-1}\ \text{mol/L}$$
+d'où $pH_E = 5{,}985 \approx 6$.
+
+**5.** $C_B = \dfrac{n}{V} = \dfrac{m}{MV} \Rightarrow M = \dfrac{m}{C_B V} = \dfrac{0{,}135}{10^{-1} \times 30 \times 10^{-3}} = 45\ \text{g/mol}$.
+
+La formule brute de l'amine est $C_nH_{2n+3}N$ : $M = 14n + 17 = 45 \Rightarrow n = 2$, d'où la formule brute $C_2H_7N$ et la formule semi-développée $CH_3-CH_2-NH_2$ : l'éthylamine (éthanamine, amine primaire).
+""", AB, "fichier")
+
+_add("bac-d-2019-sc-pc-ex3", r"""
+EXERCICE 3(5,5pts)
+
+[?] tige conductrice MN placée sur deux rails métalliques parallèles disposés dans un plan horizontal est déplacée dans le [?] des rails en restant perpendiculaire aux rails à la vitesse constante V=5m/s.
+
+[?]nsemble est placé dans un champ magnétique uniforme $\vec{B}$ qui reste toujours [?]pendiculaire au plan des rails (voir figure).
+
+[?]ur déplacer cette tige MN, il faut appliquer une force $\vec{F}$ sur celle-ci.
+
+Un conducteur ohmique de résistance $R=5\Omega$ relie les deux rails.
+
+[?]n néglige la résistance des rails et de la tige devant la résistance R).
+
+**1.** Donner l'expression du flux magnétique à travers le circuit MNCAM à un instant t quelconque?
+
+**2.** Déterminer la valeur de la f.e.m induite dans le circuit.
+
+**3.** Quels sont le sens et l'intensité du courant induit qui circule dans la tige.
+
+2.. Déterminer après une étude dynamique du mouvement de la tige, les caractéristiques de la force $\vec{F}$ appliquée.
+
+Les frottements sont supposés négligeables.
+
+3..On supprime la force $\vec{F}$, de quel angle $\alpha$ faut-il incliner les rails par rapport à l'horizontale pour que la tige garde la même vitesse sur les rails.
+
+On donne : masse de la tige m=40g, B=2T, l=20cm et g=10m/s².
+""", r"""
+**1.1.** Expression du flux (orientation choisie sur la figure, $\theta = \pi$ entre $\vec{B}$ et la normale au circuit) : la surface du circuit vaut $S_0 - x\,l$ avec $x = V\,t$, d'où
+$$\Phi = (S_0 - x\,l)\,B\cos\theta = -S_0B + V\,l\,B\,t$$
+
+**1.2.** La f.é.m. induite :
+$$e = -\frac{d\Phi}{dt} = -V\,l\,B = -5 \times 0{,}2 \times 2 = -2\ \text{V}$$
+
+**1.3.** Intensité : $i = \dfrac{e}{R} = \dfrac{-2}{5}$, soit $i = -0{,}4\ \text{A}$ (intensité $0{,}4\ \text{A}$).
+
+Sens de $i$ : comme $e < 0$, le sens de $i$ est le sens contraire du sens choisi, c'est-à-dire de M vers N dans la tige.
+
+**2.** La tige se déplace à vitesse constante : $\sum \vec{F} = \vec{0} \Leftrightarrow \vec{F} + \vec{f} + \vec{P} + \vec{R} = \vec{0}$ avec $\vec{P} + \vec{R} = \vec{0}$, donc $\vec{F} + \vec{f} = \vec{0} \Rightarrow \vec{F} = -\vec{f}$ ($\vec{f}$ : force de Laplace).
+
+Caractéristiques de la force $\vec{F}$ qui déplace la tige :
+- point d'application : milieu de la tige ;
+- direction : parallèle aux rails (horizontale) ;
+- sens : celui de $\vec{V}$ ;
+- intensité : $F = f = i\,l\,B = 0{,}4 \times 0{,}2 \times 2 = 16 \times 10^{-2}\ \text{N}$.
+
+**3.** Sans $\vec{F}$, la vitesse reste constante si $\sum \vec{F} = \vec{0} \Leftrightarrow \vec{f} + \vec{P} + \vec{R} = \vec{0}$. Par projection suivant la ligne de plus grande pente : $mg\sin\alpha - f = 0$, d'où
+$$\sin\alpha = \frac{f}{mg} = \frac{0{,}16}{0{,}04 \times 10} = 0{,}4 \Rightarrow \alpha = 23{,}58°$$
+""", IND, "fichier", chapitres=[LAP], note="La question 1.2, illisible dans le scan, est refaite par le calcul (e = -VlB = -2 V, cohérent avec i = -0,4 A du fichier).")
+
+_add("bac-d-2019-sc-pc-ex4", r"""
+EXERCICE 4(5,5pts)
+
+Dans cet exercice on utilise la « dualité » de la lumière qui est considérée tour à tour comme onde ou corpuscule.
+
+**1.** L'aspect ondulatoire
+
+On désire retrouver la longueur d'onde d'une source laser He-Ne du laboratoire d'un lycée avec le dispositif interférentiel des fentes de Young. Dans ce dispositif la source laser S éclaire deux fentes secondaires $S_1$ et $S_2$ distantes de a=2mm. La source S est située sur la médiatrice de $S_1S_2$. L'écran d'observation E est parallèle au plan $S_1S_2$ et situé à une distance D=2m de ce plan (figure 1).
+
+**1.1.** Qu'observe-t-on sur l'écran dans la région commune aux deux faisceaux ?
+
+**1.2.** Définir l'interfrange i et calculer sa valeur si la distance correspondante à 3 interfranges est d = 1,5 mm. Préciser la nature des franges dont les milieux sont situés aux points d'abscisses respectives $x_1=1mm$ et $x_2=1{,}75mm$.
+
+**1.3.** Rappeler l'expression de l'interfrange i puis calculer la longueur d'onde $\lambda$ du laser He-Ne de ce laboratoire.
+
+**2.** L'aspect corpusculaire
+
+On éclaire une cellule photoélectrique par des radiations lumineuses de longueur d'onde $\lambda=0{,}6\mu m$ comme l'indique la figure 2.
+
+Le travail d'extraction du métal constituant la cathode de la cellule est $W_0 = 1{,}875$ eV.
+
+**2.1.** Définir l'effet photoélectrique.
+
+**2.2.** Définir la longueur d'onde seuil $\lambda_0$ de la cathode. Déterminer sa valeur. Comparer $\lambda_0$ avec la longueur d'onde $\lambda$ des radiations éclairant la cellule. Conclure.
+
+**2.3.** Déterminer, l'énergie cinétique maximale de sortie d'un électron extrait de la cathode de la cellule et en déduire sa vitesse.
+
+**2.4.** Définir le potentiel d'arrêt et calculer sa valeur.
+
+Données : $m_e = 9{,}1.10^{-31}$ kg ; Constante de Planck : $h = 6{,}62.10^{-34}$ J.s ; Célérité de la lumière: $c = 3.10^8 m.s^{-1}$ ; $1 eV = 1{,}6.10^{-19}$ J
+""", r"""
+**1.1.** Lorsque la source émet une lumière monochromatique, on observe dans la zone commune aux deux faisceaux un système de franges alternativement brillantes et sombres.
+
+**1.2.** L'interfrange $i$ est la distance séparant les milieux de deux franges consécutives de même nature.
+
+Calcul de $i$ : $d = 3i \Rightarrow i = \dfrac{d}{3} = 0{,}5 \times 10^{-3}\ \text{m}$.
+
+Nature des franges : $\dfrac{x_1}{i} = \dfrac{1}{0{,}5} = 2 = k$ entier, et $\dfrac{x_2}{i} = \dfrac{1{,}75}{0{,}5} = 3{,}5 = \dfrac{2k + 1}{2}$ : $x_1$ est le milieu d'une frange brillante et $x_2$ est le milieu d'une frange obscure.
+
+**1.3.** $i = \dfrac{\lambda D}{a} \Rightarrow \lambda = \dfrac{a\,i}{D} = \dfrac{2 \times 10^{-3} \times 0{,}5 \times 10^{-3}}{2} = 0{,}5\ \mu\text{m}$
+
+**2.1.** L'effet photoélectrique est l'émission d'électrons par des métaux convenablement éclairés.
+
+**2.2.** La longueur d'onde seuil $\lambda_0$ est la longueur d'onde de l'énergie minimale (énergie d'extraction) à fournir au métal pour lui arracher des électrons :
+$$W_0 = \frac{hc}{\lambda_0} \Rightarrow \lambda_0 = \frac{hc}{W_0} = \frac{6{,}62 \times 10^{-34} \times 3 \times 10^8}{1{,}875 \times 1{,}6 \times 10^{-19}} = 0{,}662\ \mu\text{m}$$
+Comparaison : $\lambda_0 > \lambda$ ; conclusion : il y a effet photoélectrique.
+
+**2.3.** $E_C = h\nu - W_0 = \dfrac{hc}{\lambda} - W_0 = 0{,}31 \times 10^{-19}\ \text{J}$.
+
+Déduction de la vitesse : $E_C = \dfrac{1}{2}mv_C^2 \Rightarrow v_C = \sqrt{\dfrac{2E_C}{m}} = 2{,}6 \times 10^5\ \text{m/s}$.
+
+**2.4.** Le potentiel d'arrêt $U_0$ est la valeur de la tension $U_{AC}$ qui permet aux électrons d'être arrêtés au niveau de l'anode :
+$$E_{cA} - E_{cC} = q(V_C - V_A) = -e(V_C - V_A) = eU_{AC}$$
+Les électrons les plus rapides s'arrêtent juste en A ($E_{cA} = 0$) :
+$$U_0 = -\frac{mv_C^2}{2e} = -\frac{E_C}{e} = -0{,}19375 \approx -0{,}2\ \text{V}$$
+""", OPT, "fichier", chapitres=[PHOTO])
+
+
 CHECKS = {
     "bac-d-2019-sn-pc-ex1": [
         "close(Rational(1, 10)*50/100, 5*10**-2) and close(2*10**-2*100/50, 4*10**-2)",
@@ -281,5 +497,26 @@ CHECKS = {
         "abs(N(asin(Rational(1, 100)/Rational(5, 100))*180/pi) - Rational(1153, 100)) < 0.01",
         "abs(N(sqrt(Rational(16, 10)*10**-19*Rational(25, 10)*10**4*Rational(2, 10)/(6*Rational(167, 100)*10**-27*Rational(1, 2)))) - 3996*10**2) < 100",
         "abs(N(2*(Rational(8, 1000) + Rational(2, 10)/4*tan(pi/12))) - Rational(428, 10000)) < 0.00001",
+    ],
+    "bac-d-2019-sc-pc-ex1": [
+        "close(3*12 + 6 + 2*16 + 14*2, 102)",
+    ],
+    "bac-d-2019-sc-pc-ex2": [
+        "close(2*Rational(119, 10) - Rational(108, 10) - 14, -1)",
+        "close(Rational(1, 10)*30/15, Rational(2, 10))",
+        "abs(N((Rational(108, 10) - log(Rational(2, 30), 10))/2) - Rational(5985, 1000)) < 0.005",
+        "close(Rational(135, 1000)/(Rational(1, 10)*30*10**-3), 45) and close(14*2 + 17, 45)",
+    ],
+    "bac-d-2019-sc-pc-ex3": [
+        "close(5*Rational(2, 10)*2, 2) and close(Rational(2, 5), Rational(4, 10))",
+        "close(Rational(4, 10)*Rational(2, 10)*2, Rational(16, 100))",
+        "abs(N(asin(Rational(16, 100)/(Rational(4, 100)*10))*180/pi) - Rational(2358, 100)) < 0.01",
+    ],
+    "bac-d-2019-sc-pc-ex4": [
+        "close(Rational(15, 10)/3, Rational(5, 10)) and close(2*10**-3*Rational(5, 10)*10**-3/2, Rational(5, 10)*10**-6)",
+        "abs(N(Rational(662, 100)*10**-34*3*10**8/(Rational(1875, 1000)*Rational(16, 10)*10**-19)) - Rational(662, 1000)*10**-6) < 10**-9",
+        "abs(N(Rational(662, 100)*10**-34*3*10**8/(Rational(6, 10)*10**-6) - Rational(1875, 1000)*Rational(16, 10)*10**-19) - Rational(31, 100)*10**-19) < 10**-22",
+        "abs(N(sqrt(2*Rational(31, 100)*10**-19/(Rational(91, 10)*10**-31))) - Rational(26, 10)*10**5) < 2000",
+        "abs(N(Rational(31, 100)*10**-19/(Rational(16, 10)*10**-19)) - Rational(19375, 100000)) < 0.0001",
     ],
 }
