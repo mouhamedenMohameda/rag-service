@@ -32,6 +32,284 @@ def _add(eid, chapitre, enonce, chapitres=None, note=""):
                     "enonce": enonce.strip(), "note": (note + " " + SRC).strip(), "replace_ocr": True}
 
 
+# ════════════════════ 2005 — session normale ════════════════════
+_add("bac-c-2005-sn-math-ex1", CPLX, r"""
+**Exercice 1 (4 points)**
+
+Le plan complexe est muni d'un repère orthonormé $(O ; \vec{u}, \vec{v})$.
+
+**1.** On pose : $P(z) = z^3 - (5 + 7i)z^2 + (-6 + 26i)z + 24 - 24i$ où $z$ est un nombre complexe.
+
+**a)** Montrer que l'équation $P(z) = 0$ admet une solution imaginaire pure.
+
+**b)** Résoudre, dans l'ensemble des nombres complexes, l'équation $P(z) = 0$.
+
+**2.** Soient les points $A$, $B$ et $C$ images des solutions de l'équation $P(z) = 0$ avec $|z_A| < |z_B| < |z_C|$.
+
+**a)** Placer les points $A$, $B$ et $C$. Montrer que les points $O$, $A$, $B$ et $C$ sont cocycliques.
+
+**b)** Calculer l'affixe du point $G$ barycentre du système $\{(O ; 5), (A ; -3), (C ; 4)\}$. Vérifier que $G$ est le milieu de $[AB]$.
+
+**c)** Déterminer et représenter l'ensemble $\mathcal{C}$ des points $M$ d'affixe $z$ tels que le nombre $\dfrac{z - 2}{z - 4i}$ soit imaginaire pur.
+
+**3.** Pour tout point $M$ du plan on pose $\varphi(M) = 5MO^2 - 3MA^2 + 4MC^2$ et $\Gamma_k$ l'ensemble des points $M$ tels que $\varphi(M) = k$ où $k$ est un réel.
+
+**a)** Discuter, suivant les valeurs de $k$, la nature de $\Gamma_k$.
+
+**b)** Reconnaître et construire $\Gamma_{60}$.
+
+**4.** Soit $f$ l'application qui à tout point $M(x, y)$ d'affixe $z$ associe le point $M'(x', y')$ d'affixe $z'$ tel que : $z' = \dfrac{3z - \bar{z}}{4}$ ($\bar{z}$ est le conjugué de $z$) et soit $\Gamma$ le cercle d'équation $(x - 1)^2 + (y - 2)^2 = 5$.
+
+**a)** Écrire $x'$ et $y'$ en fonction de $x$ et $y$.
+
+**b)** Donner une équation cartésienne de l'ensemble $\Gamma'$ image du cercle $\Gamma$ par l'application $f$.
+
+**c)** Montrer que $\Gamma'$ est une ellipse dont on déterminera le centre, les sommets et l'excentricité.
+
+**5.** Représenter $\Gamma$ et $\Gamma'$ sur la figure précédente.
+""", chapitres=[CON], note="En 3.b), l'indice imprimé en petit est lu 60 : $\\Gamma_{60}$ est le cercle $\\Gamma$ de la question 4 (centre $G$, rayon $\\sqrt{5}$), ce qui le confirme.")
+
+_add("bac-c-2005-sn-math-ex2", FN, r"""
+**Exercice 2 (6 points)**
+
+Soit $n \in \mathbb{N}^*$ et soit $f_n$ la fonction numérique définie pour tout $x$ de $]0, +\infty[$ par : $f_n(x) = \dfrac{\ln x}{x^n}$. On désigne par $(C_n)$ sa courbe représentative dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$ d'unité $5$ cm.
+
+**1.** Dresser le tableau de variation de $f_n$.
+
+**2. a)** Montrer que toutes les courbes $(C_n)$ passent par un point fixe $A$, dont on déterminera les coordonnées, et que ces courbes $(C_n)$ admettent la même tangente en $A$.
+
+**b)** Étudier la position relative de $(C_n)$ et $(C_{n+1})$.
+
+**c)** Soit $M_n$ le point de $(C_n)$ en lequel la tangente est horizontale. Montrer que tous les points $M_n$ sont situés sur une branche d'une courbe dont on donnera une équation.
+
+**3.** Tracer $(C_3)$.
+
+**4.** Dans cette question on pose : $f = f_3$ et pour tout $n \geq 2$ : $S_n = \displaystyle\sum_{k=2}^{n} f(k) = \dfrac{\ln 2}{2^3} + \dfrac{\ln 3}{3^3} + \cdots + \dfrac{\ln n}{n^3}$.
+
+**a)** Montrer que pour tout $k \geq 2$ on a : $f(k + 1) \leq \displaystyle\int_k^{k+1} f(x)\,dx \leq f(k)$.
+
+**b)** Montrer que pour tout $n \geq 2$ on a : $S_n - \dfrac{\ln 2}{8} \leq \displaystyle\int_2^n f(x)\,dx \leq S_n - \dfrac{\ln n}{n^3}$.
+
+**c)** En déduire que pour tout $n \geq 2$ on a : $\displaystyle\int_2^n f(x)\,dx + \dfrac{\ln n}{n^3} \leq S_n \leq \int_2^n f(x)\,dx + \dfrac{\ln 2}{8}$.
+
+**d)** Calculer $\displaystyle\int_2^n f(x)\,dx$ ; en déduire que la suite $(S_n)$ est convergente.
+
+**e)** On pose $\displaystyle\lim_{n \to +\infty} S_n = \lambda$ ; montrer que $\dfrac{\ln(2\sqrt{e})}{8} < \lambda < \dfrac{\ln(4\sqrt{e})}{8}$.
+""", chapitres=[IN, "Suites numériques"], note="En 3., l'indice de la courbe à tracer est imprimé en petit : lu 3 (cohérent avec la question 4, où $f = f_3$).")
+
+_add("bac-c-2005-sn-math-ex3", SIM, r"""
+**Problème (10 points)**
+
+Dans le plan orienté, on considère un carré direct $ABCD$ de côté $a$. Soit $M$ un point variable du segment $[AC]$. Soient $E$, $F$, $G$ et $H$ les projetés orthogonaux respectifs de $M$ sur $[AB]$, $[BC]$, $[CD]$ et $[DA]$. Dans tout le problème, $M$ est distinct de $A$ et de $C$. L'objectif de ce problème est l'étude de quelques propriétés de la configuration précédente.
+
+**Partie A**
+
+Dans cette partie, on se propose de démontrer par deux méthodes que lorsque le point $M$ varie sur $[AC]$, les droites $(DM)$, $(CE)$ et $(AF)$ d'une part et les droites $(BM)$, $(CH)$ et $(AG)$ d'autre part restent concourantes.
+
+**1.** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure (on pourra prendre $AB = 8$ cm et la droite $(AB)$ horizontale).
+
+**2. Utilisation d'homothéties.** Pour une position donnée du point $M$ sur $[AC]$, on désigne par $P$ le point d'intersection des droites $(AF)$ et $(CE)$. On considère deux homothéties $h_1$ et $h_2$ de même centre $P$ telles que $h_1$ transforme $A$ en $F$ et $h_2$ transforme $C$ en $E$.
+
+**a)** Déterminer l'image de la droite $(AD)$ par $h_1$.
+
+**b)** Déterminer l'image de la droite $(BC)$ par $h_2$.
+
+**c)** En déduire l'image de la droite $(AD)$ par $h_2 \circ h_1$.
+
+**d)** Déterminer l'image de la droite $(DC)$ par $h_1 \circ h_2$.
+
+**e)** En déduire que, quelle que soit la position de $M$ sur $[AC]$, les droites $(DM)$, $(CE)$ et $(AF)$ restent concourantes.
+
+**3. Utilisation d'une rotation vectorielle.** On considère la rotation vectorielle $\varphi$ d'angle $\dfrac{\pi}{2}$.
+
+**a)** Prouver que $\varphi(\overrightarrow{DE}) = \overrightarrow{AF}$. En déduire que les droites $(DE)$ et $(AF)$ sont perpendiculaires.
+
+**b)** Trouver $\varphi(\overrightarrow{DF})$ et $\varphi(\overrightarrow{DM})$. En déduire que, quelle que soit la position de $M$ sur $[AC]$, les droites $(DM)$, $(CE)$ et $(AF)$ sont concourantes.
+
+**4.** Déduire de ce qui précède, en utilisant une réflexion appropriée, que quelle que soit la position de $M$ sur $[AC]$, les droites $(BM)$, $(CH)$ et $(AG)$ restent concourantes.
+
+**Partie B**
+
+Soient $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ et $\Gamma_4$ les cercles de diamètres respectifs $[FM]$, $[ME]$, $[GA]$ et $[CH]$. On se propose dans cette partie de démontrer que lorsque le point $M$ varie sur $[AC]$, les cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ et $\Gamma_4$ restent concourants.
+
+**1.** Pour une position donnée du point $M$ sur $[AC]$, on désigne par $\Omega$ le point d'intersection de $(DM)$ et $(EF)$.
+
+**a)** Prouver qu'il existe une unique similitude directe $s$ de centre $\Omega$ qui transforme $M$ en $F$.
+
+**b)** Déterminer l'angle de $s$ et montrer que $s(E) = M$.
+
+**2.** Déterminer l'image du carré $AEMH$ par la similitude $s$.
+
+**3.** En déduire que lorsque le point $M$ varie sur $[AC]$, les cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ et $\Gamma_4$ restent concourants.
+
+**4.** Sur la figure précédente, déduire un ensemble de quatre autres cercles qui possèdent la même propriété.
+
+**Partie C**
+
+Dans cette partie on se propose d'étudier un ensemble de carrés.
+
+**1.** Sur une nouvelle figure placer les points $O_1$, $O_2$, $I$ et $J$ milieux respectifs des segments $[CM]$, $[AM]$, $[BM]$ et $[DM]$. Montrer que le quadrilatère $O_1JO_2I$ est un carré et que son aire est constante quelle que soit la position de $M$ sur $[AC]$.
+
+**2.** Déterminer le lieu géométrique du point $J$ lorsque $M$ varie sur $[AC]$.
+
+**3.** On considère les deux points $S$ et $T$ tels que le quadrilatère $SGTH$ soit un carré direct.
+
+**a)** Montrer que lorsque $M$ varie sur $[AC]$, le point $S$ reste fixe, puis le placer sur la figure.
+
+**b)** Déterminer et représenter le lieu géométrique du point $T$ lorsque $M$ varie sur $[AC]$.
+
+**4.** On pose $AE = x$ avec $0 < x < a$. Soit $f(x)$ l'aire de la partie délimitée par les deux carrés $O_1JO_2I$ et $SGTH$.
+
+**a)** Calculer l'aire du carré $SGTH$ en fonction de $x$ et $a$.
+
+**b)** Écrire $f(x)$ en fonction de $x$ et $a$.
+
+**c)** Quelle est la position du point $M$ pour laquelle la surface commune $f(x)$ est minimale ?
+
+**Partie D**
+
+Dans cette partie on considère que le point $M$ est fixé au centre du carré $ABCD$. On se propose d'étudier deux tangentes communes à deux coniques : la parabole $\mathcal{P}$ de sommet $H$ et de directrice $(CD)$ et l'ellipse $\mathcal{E}$ de foyers $A$ et $B$ et de longueur du grand axe $a\sqrt{2}$.
+
+**1. a)** Faire une nouvelle figure, déterminer le foyer de $\mathcal{P}$ et montrer que $B$ appartient à $\mathcal{P}$.
+
+**b)** Montrer que $M$ est un sommet de l'ellipse $\mathcal{E}$. Construire les autres sommets et justifier la construction.
+
+**2.** Montrer que la droite $(FH)$ est une tangente commune à $\mathcal{P}$ et $\mathcal{E}$.
+
+**3.** Soient $(\Delta)$ la droite passant par $F$ et orthogonale à $(AF)$ et $(\Delta')$ la droite passant par $B$ et orthogonale à $(BD)$, et soit $N$ le point d'intersection de $(\Delta)$ et $(\Delta')$.
+
+**a)** Montrer que $(\Delta)$ est une tangente à $\mathcal{P}$ et déterminer leur point de contact.
+
+**b)** Montrer que $(\Delta)$ est la tangente à $\mathcal{E}$ en $N$.
+
+**c)** Représenter $\mathcal{E}$ et $\mathcal{P}$ sur la figure.
+""", chapitres=[CON])
+
+
+# ════════════════════ 2005 — session complémentaire ════════════════════
+_add("bac-c-2005-sc-math-ex1", CPLX, r"""
+**Exercice 1 (4 points)**
+
+Dans l'ensemble des nombres complexes, on considère l'équation $(E)$ d'inconnue $z$ : $z^2 - 2z + 1 - e^{2i\theta} = 0$ où $\theta$ est un paramètre réel appartenant à $[0, 2\pi[$.
+
+**1. a)** Résoudre l'équation $(E)$ ; on note $z_1$ et $z_2$ ses deux solutions.
+
+**b)** Discuter suivant les valeurs du paramètre $\theta$ le module et un argument de $z_1$ et de $z_2$.
+
+**2.** On considère le plan complexe muni d'un repère orthonormé $(O ; \vec{u}, \vec{v})$ et soient $M_1$ et $M_2$ les deux points d'affixes respectives $z_1$ et $z_2$.
+
+**a)** Montrer que lorsque $\theta$ décrit $[0, 2\pi[$ alors les points $M_1$ et $M_2$ décrivent un cercle $\Gamma$ de centre $A(1, 0)$ dont on déterminera le rayon, et que la droite $(M_1M_2)$ passe par un point fixe que l'on déterminera.
+
+**b)** Représenter $M_1$ et $M_2$ sur $\Gamma$ dans le cas où $\theta = \dfrac{\pi}{3}$.
+
+**3.** Pour tout entier naturel $n$ tel que $n \geq 2$, on considère l'équation $(E_n)$ d'inconnue complexe $z$ : $(z - 1)^n - e^{2i\theta} = 0$ où $\theta$ est un paramètre réel appartenant à $[0, 2\pi[$.
+
+**a)** Déterminer les nombres $(z_k)$ solutions de l'équation $(E_n)$.
+
+**b)** Montrer que $z_0 + z_1 + \cdots + z_{n-1} = n$.
+
+**c)** Montrer que les points $M_k$ d'affixes $z_k$ appartiennent au cercle $\Gamma$.
+
+**d)** On pose $S_n = M_0M_1 + M_1M_2 + \cdots + M_{n-1}M_n$. Calculer $S_n$ en fonction de $\theta$ et $n$, puis montrer que $\displaystyle\lim_{n \to +\infty} S_n = 2\pi$ ; interpréter cette limite.
+""")
+
+_add("bac-c-2005-sc-math-ex2", SIM, r"""
+**Exercice 2 (5 points)**
+
+Dans le plan orienté, on considère un triangle direct $ABC$ rectangle et isocèle en $A$. Les points $I$, $J$ et $K$ sont les milieux respectifs de $[BC]$, $[AC]$ et $[AB]$. Le point $D$ est l'image du point $K$ par la réflexion d'axe $(AC)$.
+
+**1. a)** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure.
+
+**b)** Soit $r$ la rotation de centre $A$ et d'angle $\dfrac{\pi}{2}$ ; déterminer $r(B)$ et $r(J)$. En déduire que $(BJ)$ et $(CD)$ sont perpendiculaires.
+
+**c)** Soit $s$ la similitude directe de centre $A$, d'angle $\dfrac{\pi}{2}$ et de rapport $\dfrac{1}{2}$ ; déterminer $s(B)$ et $s(C)$. En déduire que $(BC)$ et $(DJ)$ sont perpendiculaires.
+
+**d)** Déduire de ce qui précède que $J$ est l'orthocentre du triangle $BCD$.
+
+**2.** Soit $F$ le point d'intersection des droites $(BJ)$ et $(CD)$. Montrer que les points $A$, $D$, $F$ et $J$ sont cocycliques et que les points $A$, $B$, $C$ et $F$ le sont aussi.
+
+**3.** On considère le cercle $\Gamma_1$ circonscrit au triangle $ABC$. Pour tout point $M$ du plan, on pose $s(M) = M'$. Déterminer le lieu géométrique du point $M'$ lorsque $M$ décrit $\Gamma_1$.
+
+**4.** Pour tout point $M$ du plan distinct de $A$, on désigne par $N$ le milieu du segment $[MM']$.
+
+**a)** Calculer $\dfrac{AN}{AM}$ et montrer que l'angle $(\overrightarrow{AM}, \overrightarrow{AN})$ a une mesure constante $\alpha$ lorsque $M$ varie.
+
+**b)** Vérifier que $\cos\alpha = \dfrac{2\sqrt{5}}{5}$.
+
+**c)** En déduire que le point $N$ est l'image du point $M$ par une similitude directe $\sigma$ que l'on caractérisera.
+
+**d)** Déterminer et construire, sur la figure précédente, le lieu géométrique $\Gamma$ de $N$ lorsque $M$ décrit $\Gamma_1$.
+""")
+
+_add("bac-c-2005-sc-math-ex3", FN, r"""
+**Problème (11 points)**
+
+**Partie A**
+
+Pour tout entier naturel non nul $n$ et pour tout réel $x$ on pose : $S_n(x) = 1 - x + x^2 + \cdots + (-1)^nx^n$.
+
+**1. a)** Donner une primitive de la fonction $S_n$ sur $\mathbb{R}$.
+
+**b)** Démontrer que pour tout $x \neq -1$ et $n \geq 2$ on a : $S_{n-1}(x) = \dfrac{1}{1 + x} - \dfrac{(-1)^nx^n}{1 + x}$ $\quad [1]$.
+
+**2. a)** En déduire que : $\forall x > -1$, $\forall n \geq 2$ : $\ln(1 + x) = x - \dfrac{1}{2}x^2 + \cdots + \dfrac{(-1)^{n-1}}{n}x^n + (-1)^n\displaystyle\int_0^x \dfrac{t^n}{1 + t}\,dt$ $\quad [2]$.
+
+**b)** Déduire de $[2]$ que :
+
+$\forall x > 0$ : $x - \dfrac{1}{2}x^2 \leq \ln(1 + x) \leq x - \dfrac{1}{2}x^2 + \dfrac{1}{3}x^3$ $\quad [3]$ ;
+
+$\forall x \in ]-1, 0[$ : $x - \dfrac{1}{2}x^2 + \dfrac{1}{3}x^3 \leq \ln(1 + x) \leq x - \dfrac{1}{2}x^2$ $\quad [4]$.
+
+**c)** En utilisant $[3]$ et $[4]$, démontrer que : $\displaystyle\lim_{x \to 0} \dfrac{\ln(1 + x) - x}{x^2} = -\dfrac{1}{2}$.
+
+**Partie B**
+
+On considère la fonction numérique $f$ définie par : $f(x) = \dfrac{\ln(1 + x)}{x}$ pour $x \in ]-1, 0[ \cup ]0, +\infty[$ et $f(0) = 1$.
+
+**1. a)** Montrer que $f$ est continue au point d'abscisse $x_0 = 0$.
+
+**b)** Montrer que $f$ est dérivable en $x_0 = 0$ puis calculer $f'(0)$ (on pourra utiliser A.2.c)).
+
+**2.** Soit la fonction numérique $u$ définie par : $u(x) = x - (x + 1)\ln(x + 1)$.
+
+**a)** Étudier les variations de $u$ et montrer que : $\forall x > -1$, $u(x) \leq 0$.
+
+**b)** Vérifier que : $\forall x \in ]-1, 0[ \cup ]0, +\infty[$, $f'(x) = \dfrac{u(x)}{x^2(x + 1)}$.
+
+**c)** Dresser le tableau de variation de $f$.
+
+**Partie C**
+
+On considère la fonction numérique $g$ définie par : $g(x) = f\left(\dfrac{1}{x}\right) = x\ln\left(\dfrac{1 + x}{x}\right)$ pour $x \neq 0$ et $g(0) = 0$, et soit $(C)$ sa courbe représentative dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**1. a)** Montrer que $g$ est définie sur $D = ]-\infty, -1[ \cup [0, +\infty[$.
+
+**b)** Étudier la continuité et la dérivabilité de $g$ à droite du point d'abscisse $x_0 = 0$.
+
+**2. a)** Calculer $g'(x)$ puis vérifier que $g$ est croissante sur $D$.
+
+**b)** Du tableau de variation de $f$, déduire celui de $g$.
+
+**c)** Construire la courbe $(C)$.
+
+**3.** On considère la transformation $\sigma$ du plan dans lui-même qui associe à tout point $M(x, y)$ le point $M'(x', y')$ tel que : $x' = -x - 1$ et $y' = y$. On pose $\sigma(C) = (C')$ et soit $h$ la fonction numérique dont la courbe représentative est $(C')$ dans le repère précédent.
+
+**a)** Déterminer l'expression de $h(x)$ et vérifier que $h(x) = g(-x - 1)$.
+
+**b)** Du tableau de variation de $g$, déduire celui de $h$.
+
+**c)** Vérifier que $\sigma$ est la réflexion d'axe $\Delta$ d'équation $x = -\dfrac{1}{2}$. En déduire la construction de $(C')$ à partir de $(C)$ dans le repère précédent.
+
+**4.** Pour tout entier naturel $n \geq 2$ on pose $U_n = \left(1 + \dfrac{1}{n}\right)^n$ ; $V_n = \left(1 + \dfrac{1}{n}\right)^{n+1}$.
+
+**a)** Montrer que pour tout $n \geq 2$ : $g(n) \leq 1 \leq h(n)$ ; en déduire que $U_n \leq e \leq V_n$.
+
+**b)** Montrer que pour tout $n \geq 2$ : $1 \leq \dfrac{e}{U_n} \leq 1 + \dfrac{1}{n}$ ; en déduire $\displaystyle\lim_{n \to +\infty} U_n$.
+
+**c)** Montrer que les suites $(U_n)$ et $(V_n)$ sont adjacentes.
+""", chapitres=["Suites numériques"], note="En A.2.a), la borne supérieure de l'intégrale (pâle) est lue $x$, la seule cohérente avec l'égalité.")
+
+
 # ════════════════════ 2006 — session normale ════════════════════
 _add("bac-c-2006-sn-math-ex1", CON, r"""
 **Exercice 1 (4 points)**
