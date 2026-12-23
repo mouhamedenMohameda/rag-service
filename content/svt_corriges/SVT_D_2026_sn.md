@@ -27,7 +27,7 @@ sans_reponse: exercice 2, questions 1, 2, 3, 4-b et 5 (structures S2 et S3 et ce
 
 **c)** Au jour de l'ovulation, l'endomètre est épais (fin de la phase proliférative), bien vascularisé, avec des glandes en tubes allongés.
 
-**d)** L'ovulation ayant eu lieu le 19 juin (14e jour d'un cycle de 28 jours), le cycle a commencé vers le 5 juin : le 5 juin, l'ovaire présente des follicules en croissance (follicules cavitaires) ; le 22 juin, il présente un corps jaune.
+**d)** L'ovulation ayant eu lieu le 19 juin (14e jour d'un cycle de 28 jours), le cycle a commencé vers le 6 juin. Le 5 juin (fin du cycle précédent, début des règles) : corps jaune du cycle précédent en régression et follicules qui commencent leur croissance. Le 22 juin (phase lutéale) : corps jaune.
 
 **6.** La cellule X est un spermatozoïde. Particularités : un flagelle et de nombreuses mitochondries (mobilité, énergie) ; un acrosome riche en enzymes (franchissement de la corona radiata et de la zone pellucide).
 

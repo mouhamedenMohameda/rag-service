@@ -41,7 +41,7 @@ fichier:
 **6.** Fibre F : pour une durée de 9 ms, l'intensité liminaire est d'environ 6,5 mA (entre 8 ms pour 7 mA et 10 ms pour 6 mA) ; 9 mA est supérieure : on obtient un potentiel d'action. Fibre F' : pour 9 ms, l'intensité liminaire est de 13 mA ; 9 mA est inférieure : la stimulation est infraliminaire : pas de potentiel d'action.
 
 ## Exercice 3
-**1.** L'enfant E2 ne possède que l'ADN B, alors que le parent P2 (sain) ne possède que l'ADN A, et le parent P1 (sain) possède A et B. B ne peut pas être l'allèle normal seul responsable du phénotype sain de P2 : A est l'allèle normal et B l'allèle responsable de la maladie (E2, qui ne possède que B, est malade).
+**1.** Le parent P2 est sain et ne possède que l'ADN A : A est l'allèle normal. L'allèle responsable de la maladie est donc B (P1, sain, possède A et B ; E2 ne possède que B).
 
 **2.** a- P1 possède A et B et il est sain : l'allèle B de la maladie ne s'exprime pas en présence de A : il est récessif. b- E2 ne possède que l'allèle B. Si le gène était autosomal, E2 aurait reçu un allèle de chacun de ses parents ; or P2 ne possède pas B : c'est impossible. E2 et P2 n'ont qu'un allèle parce qu'ils n'ont qu'un chromosome X : la maladie est liée au chromosome X (récessive) ; P2 est le père (XA Y), P1 la mère (XA XB), conductrice.
 
@@ -51,4 +51,4 @@ fichier:
 
 **4.** a- E3 est un garçon qui possède à la fois A et B : il a deux chromosomes X : XA XB Y (47, XXY) ; il est sain (porteur de l'allèle normal A).
 
-**4. b-** Ce garçon est issu d'une gamète anormal, à la suite d'une non-disjonction : soit chez la mère (XA XB), non-disjonction des deux chromosomes X en anaphase I de la méiose : ovule XA XB fécondé par un spermatozoïde Y ; soit chez le père (XA Y), non-disjonction des chromosomes X et Y en anaphase I : spermatozoïde XA Y fécondant un ovule XB. C'est un syndrome de Klinefelter.
+**4. b-** Ce garçon est issu d'un gamète anormal, à la suite d'une non-disjonction : soit chez la mère (XA XB), non-disjonction des deux chromosomes X en anaphase I de la méiose : ovule XA XB fécondé par un spermatozoïde Y ; soit chez le père (XA Y), non-disjonction des chromosomes X et Y en anaphase I : spermatozoïde XA Y fécondant un ovule XB. C'est un syndrome de Klinefelter.

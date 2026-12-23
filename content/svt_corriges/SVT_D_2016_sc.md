@@ -49,7 +49,7 @@ fichier:
 **2.** Chez l'abeille, le sexe dépend du nombre de lots de chromosomes : un ovule fécondé (diploïde, 32 chromosomes) donne une femelle ; un ovule non fécondé (haploïde, 16 chromosomes) donne un mâle. Il n'y a pas de chromosomes sexuels : c'est l'haplodiploïdie. C'est la reine qui détermine le sexe en libérant ou non des spermatozoïdes de sa spermathèque au moment de la ponte.
 
 **3.** a- La reine dorée de race pure est D//D et donne des ovules D ; le mâle noir est haploïde (N). Les femelles de F1 (ovules fécondés) sont D//N : elles ont une couleur intermédiaire : les allèles D (doré) et N (noir) sont codominants. Les mâles de F1, issus d'ovules non fécondés, ne reçoivent que le chromosome maternel : ils sont D (dorés).
-b- La reine F1 (D//N) produit, par méiose, des ovules D (1/2) et N (1/2) ; le mâle noir donne des spermatozoïdes N (le mâle forme ses gamètes sans réduction). Les ovules fécondés donnent des femelles D//N (intermédiaires, 1/4 de la descendance) et N//N (noires, 1/4) ; les ovules non fécondés donnent des mâles D (dorés, 1/4) et N (noirs, 1/4).
+b- La reine F1 (D//N) produit, par méiose, des ovules D (1/2) et N (1/2) ; le mâle noir donne des spermatozoïdes N (le mâle forme ses gamètes sans réduction). Les ovules fécondés donnent des femelles D//N (intermédiaires) et N//N (noires), à 1/2 chacune ; les ovules non fécondés donnent des mâles D (dorés) et N (noirs), à 1/2 chacun.
 c- Le phénotype intermédiaire n'apparaît jamais chez les mâles : un mâle est haploïde, il ne possède qu'un seul allèle du gène et ne peut pas être hétérozygote D//N.
 
 **4.** La reine dorée de race pure (D//D) donne des ovules D : les mâles, tous dorés, sont normaux. Les ouvrières dorées (D//D) proviennent d'ovules fécondés par des spermatozoïdes de mâles dorés, et les ouvrières intermédiaires (D//N) d'ovules fécondés par des spermatozoïdes de mâles noirs. Au cours du vol nuptial, la reine a donc été fécondée par plusieurs mâles, dorés et noirs, dont elle conserve les spermatozoïdes dans sa spermathèque.
@@ -94,7 +94,7 @@ c- Le phénotype intermédiaire n'apparaît jamais chez les mâles : un mâle es
 
 ## Exercice 7
 **1.a.** Pascal est atteint alors que ses parents D et E sont sains : l'allèle de la maladie est récessif (m), l'allèle normal (N) dominant.
-**1.b.** Si l'allèle était porté par Y, le père E, sain, aurait un fils sain ; s'il était porté par X, la mère D serait conductrice et la maladie serait possible ; le pedigree seul ne permet pas de trancher entre autosomal et porté par X : la mesure de l'activité enzymatique (question 2) répond.
+**1.b.** L'allèle n'est pas porté par Y : le père E est sain alors que son fils Pascal est atteint. Il peut être autosomal (D et E hétérozygotes) ou porté par X (mère D conductrice) : le pedigree seul ne permet pas de trancher ; la mesure de l'activité enzymatique (question 2) répond.
 
 **2.a.** Les individus sains ont soit 100 % d'activité (A, C, F), soit 50 % (B, D, E) ; Pascal, malade, a 0 %. Les individus à 50 % sont hétérozygotes N//m : un seul allèle fonctionnel produit la moitié de l'enzyme, ce qui suffit à un phénotype sain (l'allèle m est récessif). Le père E de Pascal, un homme, est hétérozygote : il possède deux exemplaires du gène ; le gène n'est donc pas porté par X : il est autosomal. Le déficit enzymatique (maladie de Gaucher) n'apparaît que chez les homozygotes m//m.
 

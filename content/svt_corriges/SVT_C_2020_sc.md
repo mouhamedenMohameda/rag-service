@@ -39,10 +39,10 @@ Tableau complété (d'après les schémas, 2n = 6 : deux paires d'autosomes et l
 
 **3.** Parents : (G V)//(G V) [gris, vestigial] et (e r)//(e r) [ébène, enroulé]. F1 : (G V)//(e r) [gris, vestigial].
 
-**4.** Femelle F1 : gamètes parentaux (G V) et (e r), 47,5 % chacun ; gamètes recombinés (G r) et (e V), 5 % chacun (voir 5). Mâle F1 : pas de crossing-over : (G V) 50 % et (e r) 50 %. Tableau de rencontre des gamètes :
-- avec le gamète mâle (G V) : (G V)//(G V), (e r)//(G V), (G r)//(G V), (e V)//(G V) : tous [gris, vestigial] : 23,75 % + 23,75 % + 2,5 % + 2,5 % = 50 % ;
-- avec le gamète mâle (e r) : (G V)//(e r) [gris, vestigial] 23,75 % ; (e r)//(e r) [ébène, enroulé] 23,75 % ; (G r)//(e r) [gris, enroulé] 2,5 % ; (e V)//(e r) [ébène, vestigial] 2,5 %.
-Total : [gris, vestigial] 73,75 % ; [ébène, enroulé] 23,75 % ; [gris, enroulé] 2,5 % ; [ébène, vestigial] 2,5 %, ce qui correspond aux résultats (environ 310, 100, 10 et 10 sur 420).
+**4.** Femelle F1 : gamètes parentaux (G V) et (e r), 45 % chacun ; gamètes recombinés (G r) et (e V), 5 % chacun (10 % de recombinés, voir 5). Mâle F1 : pas de crossing-over : (G V) 50 % et (e r) 50 %. Tableau de rencontre des gamètes :
+- avec le gamète mâle (G V) : (G V)//(G V), (e r)//(G V), (G r)//(G V), (e V)//(G V) : tous [gris, vestigial] : 22,5 % + 22,5 % + 2,5 % + 2,5 % = 50 % ;
+- avec le gamète mâle (e r) : (G V)//(e r) [gris, vestigial] 22,5 % ; (e r)//(e r) [ébène, enroulé] 22,5 % ; (G r)//(e r) [gris, enroulé] 2,5 % ; (e V)//(e r) [ébène, vestigial] 2,5 %.
+Total : [gris, vestigial] 72,5 % ; [ébène, enroulé] 22,5 % ; [gris, enroulé] 2,5 % ; [ébène, vestigial] 2,5 %, soit environ 305, 95, 10 et 10 sur 420, ce qui correspond aux résultats (300, 99, 10 et 11).
 
 **5.** Les recombinés [gris, enroulé] et [ébène, vestigial] ne viennent que des gamètes recombinés de la femelle associés au gamète mâle (e r) : (10 + 11) / 420 = 5 % des descendants, soit 10 % de gamètes recombinés chez la femelle. Carte factorielle : les gènes (G, e) et (V, r) sont sur le même chromosome, distants de 10 centimorgans.
 

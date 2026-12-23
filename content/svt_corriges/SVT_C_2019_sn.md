@@ -43,9 +43,9 @@ fichier:
 ## Exercice 3
 **1.** Les tracés a (en O1, sur la fibre A) et b (en O2, sur la fibre B) sont deux potentiels d'action de même forme et de même amplitude (de −70 à +30 mV) ; b apparaît après a. Le tracé b montre que le message nerveux est passé de la fibre A à la fibre B à travers la synapse : la synapse est excitatrice ; le potentiel postsynaptique a atteint le seuil et a fait naître un potentiel d'action dans la fibre B.
 
-**2.1.** D'après le document 2, le décalage entre les débuts (ou les sommets) des tracés a et b est d'environ 0,7 ms (lecture approximative : sommet de a vers 0,9-1 ms, sommet de b vers 1,6 ms) : c'est la durée de la propagation de l'influx entre O1 et O2.
+**2.1.** D'après le document 2, le sommet du tracé a se situe vers 0,95 ms et celui du tracé b vers 1,65 ms : la durée de la propagation entre O1 et O2 est d'environ 0,7 ms.
 
-**2.2.** À 10 m/s, l'influx parcourt 13 mm en t = d / v = 13 × 10⁻³ / 10 = 1,3 ms, sans compter le passage de la synapse. Le temps mesuré entre O1 et O2 doit donc être supérieur au seul temps de conduction : la différence correspond au délai synaptique (environ 0,5 ms), temps de la libération du neurotransmetteur, de sa diffusion dans la fente et de son action sur la membrane postsynaptique. (Avec la lecture d'environ 0,7 ms, le temps paraît plus court que la seule conduction : les graduations du document sont peu lisibles sur le scan et cette valeur est à vérifier.)
+**2.2.** Non. À 10 m/s, l'influx mettrait t = d / v = 13 × 10⁻³ / 10 = 1,3 ms pour la seule conduction sur 13 mm ; il faut y ajouter le délai synaptique (environ 0,5 ms : libération du neurotransmetteur, diffusion dans la fente, action sur la membrane postsynaptique) : on attendrait au moins 1,8 ms. Le temps mesuré (0,7 ms) est plus court : il n'est pas compatible avec une vitesse de 10 m/s (il correspondrait à 13 / 0,7 ≈ 19 m/s, sans même compter le délai synaptique).
 
 **3.1.** En O1 : un potentiel d'action (la conduction dans la fibre A ne dépend pas du Ca²⁺). En O2 : rien (potentiel de repos) : sans Ca²⁺ dans le milieu, l'arrivée du potentiel d'action à la terminaison présynaptique ne provoque pas d'entrée de Ca²⁺, donc pas d'exocytose du neurotransmetteur : la transmission synaptique est bloquée.
 
