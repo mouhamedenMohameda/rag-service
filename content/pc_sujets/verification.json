@@ -1,4 +1,44 @@
 {
+ "PC_C_2002_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2002_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2002_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.898,
+  "mots_retrouves_ocr": 0.965,
+  "mots_exacts_ocr": 0.953,
+  "mots_compares": 747,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableaux des exercices 1 et 5 relus cellule par cellule sur gros plan",
+   "nombres absents de l'OCR (11,4",
+   "3,2",
+   "0,2s/Cm",
+   "exposants -19 et -27) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 1 : les volumes de O2 du tableau sont imprimés sur deux lignes (1,5/6",
+   "2,7/4",
+   "3,6/5",
+   "4,4/2",
+   "5,5/6), lus 1,56",
+   "2,74",
+   "3,65",
+   "4,42",
+   "5,56",
+   "la valeur initiale [H2O2]=6.10^-2 aussi coupée sur trois lignes",
+   "exercice 3 : la valeur de B est imprimée « B = 0,T » sans chiffre après la virgule, gardée telle quelle",
+   "exercice 3 question 3-1 : le barème est caché par l'oscillogramme, lu « (1, » puis [?]",
+   "exercice 3 : l'oscillogramme n'a pas de graduations chiffrées, seul le quadrillage",
+   "exercice 1 : la question 1 parle de « réaction naturelle » et la question 2 de « une telle décomposition » sans que le mot décomposition soit écrit avant, gardé",
+   "coquilles du sujet gardées : « ordonnés », « démi-réaction », « est-ce que la réaction », « Ecrie », « ou règne », « horizontal » (vitesse), « carré », « ci-dessus » pour un tableau placé à côté",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
  "PC_C_2003_sc": {
   "date": "2026-12-23",
   "pdf": "PC_C_2003_sc_sujet.pdf",
