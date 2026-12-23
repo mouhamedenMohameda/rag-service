@@ -60,8 +60,8 @@ Celles-ci proviennent respectivement des cellules mères a0 et b0 qui possèdent
 Chaque cellule mère a0 donne 8 cellules a à 32 chromosomes.
 Chaque cellule mère b0 donne 64 cellules b a 32 chromosomes.
 2.1. Sachant que la cellule de type z, qui [?]ésulte de [?]'union d'une [?]ellule a avec [?]ne cellule b, [?]edonnent [?]irectement, [?]n se développant, [?]n Fucus, établir [?]ous forme d'un schéma le cycle de développement de [?]ette algue. Faire figurer les principaux événements. (2 pts)
-[?].2. Comment qualifier ce type de cycle ? La réponse sera justifiée. (0,5 pt)
-[?]. 3. Comparez les deux types de cycles. (1 pt)
+2.2. Comment qualifier ce type de cycle ? La réponse sera justifiée. (0,5 pt)
+2.3. Comparez les deux types de cycles. (1 pt)
 
 ## Exercice 5 [Deuxième sujet, Immunologie] — Immunologie
 Immunologie (8 points)

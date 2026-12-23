@@ -601,7 +601,7 @@
   ],
   "tableaux_relus": true,
   "incertitudes": [
-   "débuts de lignes coupés au bord gauche du scan pour la question 2.1 du Fucus et les numéros 2.2 et 2.3, marqués [?]",
+   "débuts de lignes coupés au bord gauche du scan pour la question 2.1 du Fucus, marqués [?] ; numéros 2.2 et 2.3 (seuls « .2. » et « 3. » visibles) rétablis d'après la suite 2.1, 2.2, 2.3",
    "courbes du document 5 et figures des documents 1 à 3 et 6 à 11 non transcrites"
   ],
   "relecteur": null
