@@ -3109,3 +3109,194 @@ $$\Gamma \cap C_n = \left\{\left(e^{-1} ; 0\right) ; (1 ; 1) ; \left(e^{-\left(1
     "same(diff((1 + log(x))*exp(-log(x)/(1 + log(x))), x), log(x)/(x*(1 + log(x)))*exp(-log(x)/(1 + log(x))))",
     "close(((1 + log(x))*exp(-log(x)/(1 + log(x)))).subs(x, exp(-1) - Rational(1, 10**6)), 0, 1e-6) and close(((1 + log(x))*exp(-log(x)/(1 + log(x)))).subs(x, 1), 1)",
 ])
+
+_add("bac-c-2004-sc-math-ex2", SIM, r"""
+**1. a)** Figure illustrant les données et répondant à certaines questions : le triangle $ABC$, le point $D$, le cercle $(F)$, la droite $(G)$ et leurs images par $s^{-1}$ (figure du corrigé non reproduite).
+
+**b)** $D = \operatorname{bar}\{(A ; -1) ; (B ; -2) ; (C ; 2)\} \iff \overrightarrow{AD} = 2\overrightarrow{AB} - 2\overrightarrow{AC}$
+
+$\iff -\overrightarrow{DA} - 2\overrightarrow{DB} + 2\overrightarrow{DC} = \vec{0} \iff -\overrightarrow{DA} + 2\overrightarrow{BC} = \vec{0}$
+
+$\iff \overrightarrow{DA} = 2\overrightarrow{BC}$ : $\overrightarrow{DA}$ et $\overrightarrow{BC}$ sont colinéaires, d'où $(BC) \parallel (AD)$.
+
+**c)** $\overrightarrow{BA} \cdot \overrightarrow{BD} = \overrightarrow{BA} \cdot (\overrightarrow{BA} - 2\overrightarrow{BC}) = BA^2 - 2BA \times BC\cos\dfrac{\pi}{3} = a^2 - a^2 = 0$ (car $\overrightarrow{BD} = \overrightarrow{BA} + \overrightarrow{AD} = \overrightarrow{BA} - 2\overrightarrow{BC}$)
+
+$\Rightarrow ABD$ est rectangle en $B$.
+
+**2. a)** $f(A) = -0 - 2AB^2 + 2AC^2 = -2a^2 + 2a^2 = 0$, donc $A \in (F)$.
+
+**b)** $f(M)$ est une fonction scalaire de Leibniz avec $D = \operatorname{bar}\{(A ; -1) ; (B ; -2) ; (C ; 2)\}$ :
+
+$f(M) = (-1 - 2 + 2)MD^2 + f(D) = -MD^2 + f(D)$.
+
+Comme $D = \operatorname{bar}\{(A ; -1) ; (B ; -2) ; (C ; 2)\}$ :
+
+$$f(D) = \dfrac{(-1)(-2)AB^2 + (-1)(2)AC^2 + (-2)(2)BC^2}{-1} = \dfrac{2AB^2 - 2AC^2 - 4BC^2}{-1} = 4a^2 \Rightarrow f(M) = -MD^2 + 4a^2.$$
+
+**c)** $f(M) = 0 \iff MD = 2a = DA$, donc $(F)$ est le cercle de centre $D$ passant par $A$.
+
+**3. a)** $g(M) = a^2 \iff 2\overrightarrow{MA} \cdot \overrightarrow{DB} = 0 \iff \overrightarrow{MA} \cdot \overrightarrow{DB} = 0$.
+
+D'où $(G)$ est la perpendiculaire à $(BD)$ passant par $A$, qui est la droite $(AB)$ (car $(AB) \perp (BD)$).
+
+**b)** Comme $E \in (F) \Rightarrow DE = DA$ ; or $(DB) \perp (AE)$ (car $E \in (G)$), donc $(DB)$ est la médiatrice de $[AE]$ (et la bissectrice de l'angle $\widehat{ADE}$). Or
+
+$$(\overrightarrow{DB}, \overrightarrow{DA}) = (\overrightarrow{DB}, \overrightarrow{BC}) = (\overrightarrow{BD}, \overrightarrow{BC}) + \pi = -\dfrac{\pi}{2} - \dfrac{\pi}{3} + \pi = \dfrac{\pi}{6} \Rightarrow (\overrightarrow{DE}, \overrightarrow{DA}) = 2(\overrightarrow{DB}, \overrightarrow{DA}) = \dfrac{\pi}{3}$$
+
+$\Rightarrow$ le triangle $ADE$ (isocèle en $D$, d'angle $\dfrac{\pi}{3}$) est équilatéral.
+
+**c)** Comme $E \in (G)$, $(BD) \perp (AB)$ et $E \in (F)$, donc $B$ est le milieu de $[EA]$. Or $BA = BC$, d'où $BA = BC = BE$ : $C$ est sur le cercle de diamètre $[AE]$, donc le triangle $ACE$ est rectangle en $C$.
+
+**4. a)** L'angle de $s$ est : $(\overrightarrow{AB}, \overrightarrow{AD}) = (\overrightarrow{AB}, \overrightarrow{CB}) = (\overrightarrow{BA}, \overrightarrow{BC}) = -\dfrac{\pi}{3}$.
+
+Le rapport de $s$ est : $\dfrac{AD}{AB} = \dfrac{2BC}{BC} = 2$.
+
+**b)** Comme $s$ : $\begin{cases} A \mapsto A \\ B \mapsto D \\ C \mapsto C' \end{cases}$ et $ABC$ est équilatéral direct, d'où $ADC'$ est équilatéral direct.
+
+Or $ADE$ est équilatéral direct ($(\overrightarrow{AD}, \overrightarrow{AE}) = \dfrac{\pi}{3}$), donc $C' = E$ : l'image du triangle $ABC$ par $s$ est le triangle $ADE$.
+
+**c)** Comme $s^{-1}$ : $\begin{cases} A \mapsto A \\ D \mapsto B \\ E \mapsto C \end{cases}$
+
+$(F') = s^{-1}\big((F)\big)$ est le cercle de centre $B$ passant par $A$, et $(G') = s^{-1}\big((G)\big)$ est la droite $(AC)$ (image de la droite $(AE) = (G)$).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 156-157 ; l'exercice 1 de ce sujet, de géométrie dans l'espace, n'est pas encore dans la base). "
+           "Compléments : en 3.b) le passage de (DB, DA) = π/6 à (DE, DA) = π/3, que le corrigé saute ; en 3.c) la raison pour laquelle C est sur le cercle de diamètre [AE] ; "
+           "en 4.b) le sens direct de ADE. Contrôlé sur A = 0, B = 1, C = e^{iπ/3} : D = 1 − i√3, E = 2."),
+   checks=[
+    "(lambda C: close((0 + 2 - 2*C)/(-1)*(-1), 2 - 2*C) and close(2 - 2*C, 1 - I*sqrt(3)))(exp(I*pi/3))",
+    "close(re((0 - 1)*conjugate(1 - I*sqrt(3) - 1)), 0) and close(im((0 - (1 - I*sqrt(3)))/(exp(I*pi/3) - 1)), 0)",
+    "(lambda M, C: close(-Abs(M)**2 - 2*Abs(M - 1)**2 + 2*Abs(M - C)**2, -Abs(M - 1 + I*sqrt(3))**2 + 4))(Rational(3, 10) + 7*I/10, exp(I*pi/3))",
+    "close(Abs(2 - (1 - I*sqrt(3))), 2) and close(Abs(2), 2) and close(arg((0 - (1 - I*sqrt(3)))/(2 - (1 - I*sqrt(3)))), pi/3)",
+    "(lambda C: close(re((0 - C)*conjugate(2 - C)), 0) and close((1 - I*sqrt(3))*C, 2) and close(Abs(1 - I*sqrt(3)), 2) and close(arg(1 - I*sqrt(3)), -pi/3))(exp(I*pi/3))",
+])
+
+_add("bac-c-2004-sc-math-ex3", FN, r"""
+**Partie I**
+
+**1. a)** Étude des variations de $f$ :
+
+- $D_f = ]-\infty ; +\infty[$ ;
+- limites aux bornes de $D_f$ : $\lim\limits_{x \to -\infty} f(x) = -\infty - 0 = -\infty$ ; $\lim\limits_{x \to +\infty} f(x) = \lim\limits_{x \to +\infty} \left[x\left(1 - \left(\dfrac{e^x}{x}\right)e^{-1}\right)\right] = (+\infty)(-\infty) = -\infty$ ;
+- dérivée de $f$ : $f'(x) = 1 - e^{x-1}$ ; $f'(x) = 0 \iff x - 1 = \ln 1 = 0 \iff x = 1$.
+
+Tableau de variations :
+
+| $x$ | $-\infty$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f'(x)$ | | $+$ | $0$ | $-$ | |
+| $f(x)$ | $-\infty$ | $\nearrow$ | $0$ | $\searrow$ | $-\infty$ |
+
+**b)** $\lim\limits_{x \to -\infty} \big(f(x) - x\big) = -\lim\limits_{x \to -\infty} e^{x-1} = 0 \Rightarrow \Delta$ est une asymptote à $(C)$ ; $f(x) - x = -e^{x-1} < 0$, donc $(C)$ est au-dessous de $\Delta$.
+
+**c)** Représentation graphique de $(C)$ et de $(\Delta)$ (figure du corrigé non reproduite, qui porte aussi $(\Delta_1)$, la partie $P$ et la courbe $(\Gamma)$).
+
+**2. a)** $f(x) - (x - 3) = -e^{x-1} + 3$ ; $-e^{x-1} + 3 = 0 \iff x - 1 = \ln 3 \iff x = 1 + \ln 3$.
+
+| $x$ | $-\infty$ | | $1 + \ln 3$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f(x) - (x - 3)$ | | $+$ | $0$ | $-$ | |
+| Position relative | | $(C)$ au-dessus de $(\Delta_1)$ | | $(\Delta_1)$ au-dessus de $(C)$ | |
+
+**b)** $\mathcal{A} = \displaystyle\int_1^{1+\ln 3} \big(f(x) - (x - 3)\big)dx = \int_1^{1+\ln 3} (-e^{x-1} + 3)\,dx = \left[-e^{x-1} + 3x\right]_1^{1+\ln 3} = [-3 + 3 + 3\ln 3] - [-1 + 3]$
+
+$= 3\ln 3 - 2$ u.a. $= 4(3\ln 3 - 2)$ cm² $\approx 5{,}18$ cm².
+
+**Partie II**
+
+**1.** Comme $-\dfrac{1}{2}(1 + i) \in \mathbb{C}^* \setminus \{1\}$, donc $s$ est une similitude directe de centre le point d'affixe :
+
+$$\dfrac{2}{1 + \frac{1}{2}(1 + i)} = \dfrac{4}{3 + i} = \dfrac{2}{5}(3 - i) ;$$
+
+or $-\dfrac{1}{2}(1 + i) = -\dfrac{1}{2}\left(\sqrt{2}e^{i\frac{\pi}{4}}\right) = \dfrac{\sqrt{2}}{2}e^{i\left(\frac{\pi}{4} - \pi\right)} = \dfrac{\sqrt{2}}{2}e^{-i\frac{3\pi}{4}}$, d'où le rapport de $s$ est $\dfrac{\sqrt{2}}{2}$ et son angle est $-\dfrac{3\pi}{4}\ (2\pi)$.
+
+**2.** $z' = -\dfrac{1}{2}(1 + i)z + 2 \iff x' + iy' = -\dfrac{1}{2}(1 + i)(x + iy) + 2 = -\dfrac{1}{2}(x + iy + ix - y) + 2 \iff$
+
+$$\begin{cases} x' = -\dfrac{1}{2}x + \dfrac{1}{2}y + 2 \\ y' = -\dfrac{1}{2}x - \dfrac{1}{2}y \end{cases} \Rightarrow x' + y' = -x + 2 \iff x = 2 - x' - y' ;$$
+
+or $2y' = -x - y$, d'où $y = -x - 2y' = -2 + x' + y' - 2y' \Rightarrow y = -2 + x' - y'$.
+
+Donc on a : $\begin{cases} x = 2 - x' - y' \\ y = -2 + x' - y' \end{cases}$
+
+**3.** $s\big((\Delta_0)\big)$ a pour équation : $2 - x' - y' = 1$, qui est $y' = 1 - x'$, ou $y = -x + 1$ ;
+
+$s\big((\Delta_1)\big)$ a pour équation : $-2 + x' - y' = 2 - x' - y' - 3$, qui est $x' = \dfrac{1}{2}$, ou $x = \dfrac{1}{2}$.
+
+**4. a)** $M(x ; y) \in (C) \iff y = x - e^{x-1} \Rightarrow -2 + x' - y' = 2 - x' - y' - e^{1 - x' - y'}$, d'où :
+
+$e^{1 - x' - y'} = 4 - 2x'$. Donc $4 - 2x' > 0$, d'où $x' < 2$ ; et $1 - x' - y' = \ln(4 - 2x')$, donc $y' = 1 - x' - \ln(4 - 2x')$ : d'où $x' < 2$ et $M' \in (\Gamma)$.
+
+**b)** $M'(x' ; y') \in (\Gamma) \iff y' = 1 - x' - \ln(4 - 2x')$ avec $x' < 2$. Soit $M(x ; y) = s^{-1}(M')$ ; en remplaçant $x' = -\dfrac{1}{2}x + \dfrac{1}{2}y + 2$ et $y' = -\dfrac{1}{2}x - \dfrac{1}{2}y$ (d'où $4 - 2x' = x - y$) :
+
+$$-\dfrac{1}{2}x - \dfrac{1}{2}y = 1 + \dfrac{1}{2}x - \dfrac{1}{2}y - 2 - \ln(x - y) \Rightarrow \ln(x - y) = x - 1,$$
+
+d'où $x - y = e^{x-1} \Rightarrow y = x - e^{x-1}$. Donc $M(x ; y) \in (C)$ et $s(M) = M'$.
+
+**c)** D'après l'étude faite en 4.a) et 4.b), on a : $s\big((C)\big) = (\Gamma)$.
+
+**Partie III**
+
+**1.** $\lim\limits_{x \to -\infty} g(x) = +\infty - \infty$ (F.I.) ; soit $X = 4 - 2x$ $\Rightarrow \begin{cases} X \to +\infty \\ x = 2 - \dfrac{1}{2}X \end{cases}$ alors
+
+$$\lim_{x \to -\infty} g(x) = \lim_{X \to +\infty} \left[-1 + \dfrac{1}{2}X - \ln X\right] = \lim_{X \to +\infty} \left[-1 + X\left(\dfrac{1}{2} - \dfrac{\ln X}{X}\right)\right] = +\infty.$$
+
+- $\lim\limits_{x \to 2^-} g(x) = +\infty$ (car $\ln(4 - 2x) \to -\infty$).
+
+$g'(x) = -1 - \left(\dfrac{-2}{4 - 2x}\right) = -1 + \dfrac{2}{4 - 2x} = \dfrac{2x - 2}{4 - 2x}$.
+
+- Tableau de variations de $g$ :
+
+| $x$ | $-\infty$ | | $1$ | | $2$ |
+|---|---|---|---|---|---|
+| $g'(x)$ | | $-$ | $0$ | $+$ | ‖ |
+| $g(x)$ | $+\infty$ | $\searrow$ | $-\ln 2$ | $\nearrow$ | $+\infty$ ‖ |
+
+**2.** $h'(x) = 2 - e^{x-1} + \dfrac{-2}{4 - 2x} = 2 - e^{x-1} - \dfrac{1}{2 - x} = 2 - e^{x-1} + \dfrac{1}{x - 2}$ ;
+
+$h''(x) = -e^{x-1} + \left(\dfrac{-1}{(x - 2)^2}\right) = -e^{x-1} - \dfrac{1}{(x - 2)^2}$.
+
+**3. a)** Comme $\forall x \in ]-\infty ; 2[$, $h''(x) < 0$ $\Rightarrow h'$ est strictement décroissante sur $]-\infty ; 2[$. $h'(1) = 2 - 1 - 1 = 0$.
+
+**b)** Donc $h'(x) > 0$ sur $]-\infty ; 1[$ et $h'(x) < 0$ sur $]1 ; 2[$. Tableau de variations de $h$ :
+
+| $x$ | $-\infty$ | | $1$ | | $2$ |
+|---|---|---|---|---|---|
+| $h'(x)$ | | $+$ | $0$ | $-$ | ‖ |
+| $h(x)$ | $-\infty$ | $\nearrow$ | $\ln 2$ | $\searrow$ | $-\infty$ ‖ |
+
+$\lim\limits_{x \to -\infty} h(x) = \lim\limits_{x \to -\infty} (f - g) = -\infty - \infty = -\infty$ ; $\quad \lim\limits_{x \to 2^-} h(x) = \lim\limits_{x \to 2^-} (f - g) = f(2) - \infty = -\infty$ ; $\quad h(1) = f(1) - g(1) = \ln 2$.
+
+*Les questions suivantes ne sont pas traitées par le corrigé officiel ; elles sont rédigées ici comme complément, dans le même style.*
+
+**c)** $h$ est continue et strictement croissante sur $]-\infty ; 1]$ à valeurs dans $]-\infty ; \ln 2]$, qui contient $0$ : l'équation $h(x) = 0$ admet une unique solution $\alpha$ dans $]-\infty ; 1]$ ; de même, $h$ est continue et strictement décroissante sur $[1 ; 2[$ à valeurs dans $]-\infty ; \ln 2]$ : une unique solution $\beta$ dans $[1 ; 2[$. Donc $h(x) = 0$ admet exactement deux solutions $\alpha < \beta$.
+
+De plus $h(-0{,}1) \approx -0{,}098 < 0$ et $h(0) = -1 - e^{-1} + \ln 4 \approx 0{,}018 > 0$ $\Rightarrow -0{,}1 < \alpha < 0$ ;
+
+$h(1{,}6) \approx 0{,}155 > 0$ et $h(1{,}7) \approx -0{,}125 < 0$ $\Rightarrow 1{,}6 < \beta < 1{,}7$.
+
+**d)** $h = f - g$ :
+
+| $x$ | $-\infty$ | | $\alpha$ | | $\beta$ | | $2$ |
+|---|---|---|---|---|---|---|---|
+| $h(x)$ | | $-$ | $0$ | $+$ | $0$ | $-$ | ‖ |
+| Position | | $(\Gamma)$ au-dessus de $(C)$ | | $(C)$ au-dessus de $(\Gamma)$ | | $(\Gamma)$ au-dessus de $(C)$ | |
+
+**4.** Représentation graphique de $(\Gamma)$ : $(\Gamma) = s\big((C)\big)$ ; asymptote verticale $x = 2$, minimum $-\ln 2$ en $x = 1$, branche parabolique en $-\infty$ ; elle coupe $(C)$ aux points d'abscisses $\alpha$ et $\beta$ (figure du corrigé non reproduite).
+
+**5.** $s$ est une similitude de rapport $\dfrac{\sqrt{2}}{2}$ ; elle multiplie les aires par $\left(\dfrac{\sqrt{2}}{2}\right)^2 = \dfrac{1}{2}$. La partie $P$ est transformée en $P'$ (délimitée par $(\Gamma) = s(C)$, $y = -x + 1$ et $x = \dfrac{1}{2}$, images de $(\Delta_0)$ et $(\Delta_1)$), donc
+
+$$\mathcal{A}' = \dfrac{1}{2}\mathcal{A} = \dfrac{3\ln 3 - 2}{2}\ \text{u.a.} = 2(3\ln 3 - 2)\ \text{cm}^2 \approx 2{,}59\ \text{cm}^2.$$
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 157-159). Le corrigé s'arrête à III.3.b) : les questions III.3.c), 3.d), 4) et 5) sont rédigées en complément, "
+           "dans le même style, et contrôlées par le calcul (α ≈ −0,016 ; β ≈ 1,660). Coquilles du corrigé corrigées : le tableau de I.2.a) commence en « +∞ » au lieu de −∞ ; "
+           "en I.2.b) l'aire est donnée sans unité (ajouté : 4(3 ln 3 − 2) cm², unité 2 cm) ; en II.4.b) « S(M = M′ » ; le tableau de h en III.3.b) est donné sans les valeurs α et β "
+           "qui ne sont introduites qu'en 3.c)."),
+   checks=[
+    "same(diff(x - exp(x - 1), x), 1 - exp(x - 1)) and lim(x - exp(x - 1) - x, -oo, 0) and lim(x - exp(x - 1), oo, -oo)",
+    "integ(3 - exp(x - 1), 1, 1 + log(3), 3*log(3) - 2)",
+    "close(2/(1 + (1 + I)/2), 2*(3 - I)/5) and close(Abs(-(1 + I)/2), sqrt(2)/2) and close(arg(-(1 + I)/2), -3*pi/4)",
+    "(lambda z: close(-(1 + I)/2*z + 2, (-re(z)/2 + im(z)/2 + 2) + I*(-re(z)/2 - im(z)/2)) and close(re(z), 2 - re(-(1 + I)/2*z + 2) - im(-(1 + I)/2*z + 2)) and close(im(z), -2 + re(-(1 + I)/2*z + 2) - im(-(1 + I)/2*z + 2)))(Rational(3, 7) - 5*I/4)",
+    "(lambda w: close(im(w), 1 - re(w)))(-(1 + I)/2*(1 + I*Rational(5, 3)) + 2) and (lambda w: close(re(w), Rational(1, 2)))(-(1 + I)/2*(Rational(7, 3) + I*(Rational(7, 3) - 3)) + 2)",
+    "(lambda t: (lambda w: close(im(w), 1 - re(w) - log(4 - 2*re(w))) and re(w) < 2)(-(1 + I)/2*(t + I*(t - exp(t - 1))) + 2))(Rational(3, 2))",
+    "same(diff(1 - x - log(4 - 2*x), x), (2*x - 2)/(4 - 2*x)) and lim(1 - x - log(4 - 2*x), -oo, oo) and lim(1 - x - log(4 - 2*x), 2, oo, '-') and close(1 - 1 - log(2), -log(2))",
+    "same(diff(2*x - 1 - exp(x - 1) + log(4 - 2*x), x), 2 - exp(x - 1) + 1/(x - 2)) and same(diff(2*x - 1 - exp(x - 1) + log(4 - 2*x), x, 2), -exp(x - 1) - 1/(x - 2)**2)",
+    "racine(2*x - 1 - exp(x - 1) + log(4 - 2*x), -Rational(1, 10), 0) and racine(2*x - 1 - exp(x - 1) + log(4 - 2*x), Rational(8, 5), Rational(17, 10)) and close(2 - 1 - 1 + log(2), log(2))",
+    "close((3*log(3) - 2)/2*4, 2*(3*log(3) - 2))",
+])
