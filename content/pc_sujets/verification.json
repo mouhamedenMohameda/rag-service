@@ -1,4 +1,30 @@
 {
+ "PC_C_2010_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2010_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2010_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.829,
+  "mots_retrouves_ocr": 0.977,
+  "mots_exacts_ocr": 0.95,
+  "mots_compares": 644,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 1,77V (imprimé « l,77V »), 2.8, 2.9, numéros atomiques 81 et 83 du tableau, 6 de l'axe du graphe présents",
+   "accord OCR plus bas à cause des formules en image et des titres en police décorative",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (4 pages, texte saisi)",
+   "exercice 1 : formules imprimées avec la lettre O remplacée par le chiffre 0 (« H20 », « H30+ ») et « l2 » pour I2, lues H2O, H3O+, I2",
+   "exercice 3 : rayon imprimé « r=l cm » (lettre l), gardé",
+   "exercice 4 : numérotation du sujet gardée (2.1 à 2.3, puis « 2 Soit », 2.7 à 2.10)",
+   "exercice 5 : « 2 A l'équilibre » puis 1.1 à 1.4, gardé",
+   "coquilles du sujet gardées : « pectrophotomètre », « crée », « postions », « ci desous », « (0,i) »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
  "PC_C_2010_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2010_sn_sujet.pdf",
