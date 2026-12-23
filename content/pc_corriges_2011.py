@@ -253,7 +253,7 @@ $$\frac{mV_0^2}{2} - 0 = 2eU \Rightarrow V_0 = \sqrt{\frac{4eU}{m}} = \sqrt{\fra
 
 $$R = \frac{mV_0}{qB} = \frac{m}{2eB}\sqrt{\frac{4eU}{m}} \quad \text{soit} \quad R = \frac{1}{B}\sqrt{\frac{mU}{e}} = \frac{1}{0{,}2}\sqrt{\frac{24 \times 1{,}67 \times 10^{-27} \times 5000}{1{,}6 \times 10^{-19}}} = 17{,}7 \times 10^{-2}\ \text{m}$$
 
-**2.3.** Les ions sortent par le côté opposé, après avoir parcouru la largeur $a$ du champ : $\sin\alpha = \dfrac{a}{R} = \dfrac{5 \times 10^{-2}}{17{,}7 \times 10^{-2}} = 0{,}2825 \Rightarrow \alpha = 16{,}4°$.
+**2.3.** Les ions sortent par le côté opposé, après avoir parcouru la largeur $a$ du champ : $\sin\alpha = \dfrac{a}{R} = \dfrac{5 \times 10^{-2}}{17{,}7 \times 10^{-2}} \approx 0{,}28 \Rightarrow \alpha = 16{,}4°$.
 
 **3.** Si les ions sortent par O' après un quart de cercle de rayon $AO = \dfrac{a}{2}$ :
 $$\frac{a}{2} = \frac{1}{B}\sqrt{\frac{mU'}{e}} \Rightarrow U' = \frac{\left(\frac{a}{2}\right)^2B^2e}{m} = \frac{(2{,}5 \times 10^{-2})^2 \times 0{,}2^2 \times 1{,}6 \times 10^{-19}}{24 \times 1{,}67 \times 10^{-27}} = 99{,}8\ \text{V}$$
