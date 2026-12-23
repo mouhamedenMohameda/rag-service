@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2005 --apply
 """
 
-from pc_chapitres import AB, CH, IND, LAP, MCU, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, OND, ORG  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -264,6 +264,246 @@ Le signe moins indique que le courant circule dans le sens contraire du sens pos
 """, LAP, "bacup", chapitres=[IND], note="Le fichier du site ne traite pas l'exercice 4 : corrigé entièrement rédigé par BacUp, sans corrigé à comparer. Les sens qui dépendent du schéma sont donnés par rapport à l'orientation choisie.")
 
 
+# ═══════════════════════════════ D 2005 — session complémentaire ═══════════════
+# Fichier PC_D_2005_sc_corrige.pdf : « Solution » des Annales 2005-2014 de l'IPN,
+# sans mention de restriction → corrigés transcrits.
+
+_add("bac-d-2005-sc-pc-ex1", r"""
+**Exercice 1**
+
+**1.** On mélange 36g de propan-l-ol et 36g d'acide éthanoïque.
+
+**1.1.** Ecrire l'équation de la réaction en précisant son nom.
+
+Calculer les nombres de mole $n_1$ d'alcool et $n_2$ d'acide mis en présence initialement.
+
+**2.** On suit l'évolution de la composition du mélange, on détermine à divers instants le nombre de moles n d'acide éthanoïque restant. Les résultats sont traduits par la courbe ci-contre
+
+*Figure : courbe n(mol) en fonction de t, décroissante, graduations 0,2 ; 0,4 ; 0,6 en ordonnée et 0 à 80 en abscisse, unité du temps peu lisible*
+
+*D'après la courbe :* $n$ (mol) d'acide restant en fonction de $t$ (min) ; $n = 0{,}6$ à $t = 0$, $n \approx 0{,}4$ vers $t = 10\ \text{min}$, puis $n$ tend vers $0{,}2\ \text{mol}$ ; la tangente à $t = 30\ \text{min}$ passe par les points ($0$ ; $0{,}4$) et ($60$ ; $0{,}13$) (lecture approchée).
+
+**2.1.** Quelle est la composition molaire du mélange à l'équilibre ?
+
+**2.2.** En déduire la valeur K de la constante d'équilibre.
+
+**3.** Calculer la vitesse instantanée de formation de l'ester à l'instant t=30mn.
+
+**4.** Calculer le temps de demi-réaction.
+
+**5.** On voudrait obtenir 0,56mol d'ester. Dans ce but on ajoute x mole de propan-1-ol au mélange précédemment en équilibre.
+
+**5.1.** Calculer x
+
+**5.2.** A partir de l'équilibre précédent, on élimine tout l'eau à mesure qu'il se forme. Quelle est la composition du mélange final ?
+""", r"""
+**1.1.** $CH_3-CH_2-CH_2OH + CH_3-COOH \rightleftharpoons CH_3-COO-CH_2-CH_2-CH_3 + H_2O$ : c'est une estérification (l'ester formé est l'éthanoate de propyle).
+
+$n_1(CH_3-CH_2-CH_2OH) = \dfrac{m}{M} = \dfrac{36}{60} = 0{,}6\ \text{mol}$ ; $n_2(CH_3-COOH) = \dfrac{m}{M} = \dfrac{36}{60} = 0{,}6\ \text{mol}$.
+
+**2.1.** À l'équilibre (palier de la courbe) : $n_{ac} = 0{,}2\ \text{mol}$, $n_{al} = 0{,}2\ \text{mol}$, $n_{es} = 0{,}4\ \text{mol}$ et $n_{eau} = 0{,}4\ \text{mol}$.
+
+**2.2.** La constante d'équilibre :
+$$K = \frac{[C_5H_{10}O_2][H_2O]}{[C_3H_8O][C_2H_4O_2]} = \frac{0{,}4^2}{0{,}2^2} = 4$$
+
+**3.** $n_{es} = 0{,}6 - n_{ac}$, donc $V_E = \dfrac{dn_{es}}{dt} = -\dfrac{dn_{ac}}{dt}$. De la courbe, on choisit les points ($0$ ; $0{,}4$) et ($60$ ; $0{,}13$) de la tangente à $t = 30\ \text{min}$ :
+$$V_E = -\frac{n_2 - n_1}{t_2 - t_1} = -\frac{0{,}13 - 0{,}4}{60 - 0} = 4{,}5 \times 10^{-3}\ \text{mol/min}$$
+
+**4.** À $t_{1/2}$, $n_{es} = \dfrac{0{,}4}{2} = 0{,}2\ \text{mol}$, donc $n_{ac} = 0{,}4\ \text{mol}$ : d'après la courbe, $t_{1/2} \approx 10\ \text{min}$.
+
+**5.1.**
+
+| | alcool | acide | ester | eau |
+|---|---|---|---|---|
+| départ | $0{,}2 + x$ | $0{,}2$ | $0{,}4$ | $0{,}4$ |
+| équilibre | $0{,}2 + x - 0{,}16$ | $0{,}2 - 0{,}16$ | $0{,}56$ | $0{,}56$ |
+
+$$K = \frac{0{,}56^2}{(0{,}2 + x - 0{,}16)(0{,}2 - 0{,}16)} = 4 \Rightarrow 0{,}04 + x = \frac{0{,}56^2}{4 \times 0{,}04} = 1{,}96 \Rightarrow x = 1{,}92\ \text{mol}$$
+
+**5.2.** Si on élimine l'eau à mesure qu'elle se forme, l'équilibre se déplace dans le sens 1 (estérification) jusqu'à disparition du réactif limitant, l'acide. Composition du mélange à la fin de la réaction : $n_{es} = 0{,}6\ \text{mol}$, $n_{eau} = 0$, $n_{al} = 1{,}92\ \text{mol}$, $n_{ac} = 0$.
+""", ORG, "fichier", chapitres=[CIN], note="Écart corrigé en 3 : (0,4 − 0,13)/60 = 4,5.10^-3 mol/min (le fichier écrit 1,44.10^-3).")
+
+_add("bac-d-2005-sc-pc-ex2", r"""
+**Exercice 2**
+
+Les solutions sont prises à 25C°
+
+**1.** On verse dans un becher un volume $V_B = 20mL$ d'une solution aqueuse $S_B$ d'une amine primaire B à chaine linéaire de formule $R-NH_2$ et de concentration $C_B$ . On dose cette solution B par une solution aqueuse $S_a$ d'acide chlorhydrique de concentration $C_A = 2.10^{-1} mol/L$ .
+
+On constate que lorsqu'on verse un volume $V_A = 20mL$ de la solution $S_a$ le pH-mètre indique la valeur pH = 10,5 et lorsqu'on verse le volume $V_A = 40mL$ de la solution $S_a$ on réalise l'équivalence acido-basique.
+
+**1.1.** Ecrire l'équation de la réaction de l'amine $R-NH_2$ avec l'eau
+
+**1.2.** Ecrire l'équation de la réaction lors du dosage.
+
+**1.3.** Calculer la concentration $C_B$ de la solution $S_B$ .
+
+**1.4.** Préciser la valeur $p_{Ka}$ couple $R-NH_3^+/R-NH_2$
+
+**1.5.** Faire le bilan qualitatif et quantitatif du mélange lorsqu'on a versé le volume $V_A = 20mL$ .
+
+**2.** La réaction entre l'acide propanoïque et le chlorure de thionyle produit un composé organique D et deux autres gaz.
+
+Le composé D réagit avec l'amine pour donner un composé organique E et du chlorure d'alkyl ammonium.
+
+**2.1.** Préciser le nom et la fonction du composé D.
+
+**2.2.** Ecrire l'équation de la réaction entre D et B et déterminer la formule semi développée du composé sachant que sa masse molaire moléculaire est M=115g/mol.
+
+Préciser le nom et la fonction du composé E.
+
+Déterminer la formule semi développée et le nom de l'amine B. Donner les noms et les classes des amines ayant la même formule brute que l'amine B.
+""", r"""
+**1.1.** $R-NH_2 + H_2O \rightleftharpoons R-NH_3^+ + OH^-$
+
+**1.2.** L'équation-bilan de la réaction du dosage : $R-NH_2 + H_3O^+ \rightarrow R-NH_3^+ + H_2O$
+
+**1.3.** À l'équivalence : $C_AV_{Aéq} = C_BV_B \Rightarrow C_B = \dfrac{C_AV_{Aéq}}{V_B} = \dfrac{2 \times 10^{-1} \times 40}{20} = 4 \times 10^{-1}\ \text{mol/L}$.
+
+**1.4.** Pour $V_A = 20\ \text{mL} = \dfrac{V_{AE}}{2}$, on est à la demi-équivalence : $pK_a = pH = 10{,}5$ (la solution est tampon).
+
+**1.5.** Les espèces chimiques : $R-NH_2$, $H_3O^+$, $R-NH_3^+$, $H_2O$, $OH^-$, $Cl^-$ ($V_S = 40\ \text{mL}$).
+- $[H_3O^+] = 10^{-pH} = 10^{-10{,}5} = 3{,}16 \times 10^{-11}\ \text{mol/L}$ ; $[OH^-] = 10^{pH - 14} = 3{,}16 \times 10^{-4}\ \text{mol/L}$ ;
+- $[Cl^-] = \dfrac{C_AV_A}{V_S} = \dfrac{2 \times 10^{-1} \times 20}{40} = 10^{-1}\ \text{mol/L}$ ;
+- électroneutralité : $[R-NH_3^+] + [H_3O^+] = [Cl^-] + [OH^-] \Rightarrow [R-NH_3^+] \approx [Cl^-] = 0{,}1\ \text{mol/L}$ ;
+- conservation de la matière : $[R-NH_2] = \dfrac{C_BV_B}{V_A + V_B} - [R-NH_3^+] = 0{,}2 - 0{,}1 = 0{,}1\ \text{mol/L}$.
+
+**2.** $CH_3-CH_2-COOH + SOCl_2 \rightarrow CH_3-CH_2-COCl + HCl + SO_2$
+
+$CH_3-CH_2-COCl + 2R-NH_2 \rightarrow CH_3-CH_2-CO-NH-R + (R-NH_3^+ + Cl^-)$
+
+**2.1.** D : $CH_3-CH_2-COCl$, chlorure de propanoyle (fonction chlorure d'acyle).
+
+**2.2.** E : $CH_3-CH_2-CO-NH-C_nH_{2n+1}$ ; $M_E = 29 + 28 + 15 + 14n + 1 = 73 + 14n = 115 \Rightarrow n = \dfrac{42}{14} = 3$.
+
+E : $CH_3-CH_2-CO-NH-CH_2-CH_2-CH_3$, N-propylpropanamide (fonction amide).
+
+La formule semi-développée de B (amine primaire à chaîne linéaire) : $CH_3-CH_2-CH_2-NH_2$, propan-1-amine.
+
+Les amines de même formule brute $C_3H_9N$ :
+- $CH_3-CH(NH_2)-CH_3$ : propan-2-amine (amine primaire) ;
+- $CH_3-CH_2-CH_2-NH_2$ : propan-1-amine (amine primaire) ;
+- $CH_3-CH_2-NH-CH_3$ : N-méthyléthanamine (amine secondaire) ;
+- $(CH_3)_3N$ : N,N-diméthylméthanamine ou triméthylamine (amine tertiaire).
+""", AB, "fichier", chapitres=[ORG], note="Coquille de l'annale corrigée dans l'énoncé (« de de »). Nom corrigé : CH3-CH2-NH-CH3 est la N-méthyléthanamine (le fichier écrit N-méthylpropanamine).")
+
+_add("bac-d-2005-sc-pc-ex3", r"""
+**Exercice 3**
+
+Dans tout l'exercice le poids de l'électron sera négligeable devant les autres forces appliquées.
+
+*Figure : cathode C, anode A percée en O'*
+
+**1.** Un faisceau d'électrons est émis sans vitesse par une cathode C et accéléré par une anode A à l'aide d'une différence de potentiel $U_0 = V_A - V_C = 300 V$
+
+**1.1.** Déterminer l'orientation du champ $\vec{E}$ régnant entre C et A et calculer sa valeur si AC=do=3cm.
+
+**1.2.** calculer la vitesse $V_o$ de l'électron lorsqu'il arrive en A. son accélération et ladurée du mouvement entre C et A. On donne : $e = 1,6.10^{-19}C$ , $m = 9,1.10^{-31}kg$ .
+
+Les électrons décrivent un mouvement rectiligne uniforme entre les points O' et. O.
+
+*Figure : C, A, O', O, plaques P1 (+) et P2 (−) de longueur ℓ, axes x et y*
+
+**2.1.** En O les électrons pénètrent avec la vitesse $V_o$ dans une zone où règne un champ électrique dû à une tension U existant entre des plaques P1 et p2 de longueur l et distantes de d.
+
+**2.1.1.** Déterminer l'équation de la trajectoire de l'électron entre les plaques et préciser sa nature.
+
+**2.1.2.** Déterminer la valeur de la déviation angulaire électrique α .
+
+on donne : U = 50V, ℓ =10cm, d = 4cm.
+
+*Figure : C, A, O', O, zone carrée MNPQ de champ magnétique*
+
+**2.2.** On remplace le champ électrique E par un champ magnétique B crée dans une zone carrée MNPQ de coté a=6cm. Les électrons pénètrent dans cette zone au point O avec la même vitesse $V_o$ .
+
+**2.2.1.** Déterminer la nature du mouvement de l'électron dans le champ Magnétique $\vec{B}$ et donner l'expression du rayon de la trajectoire en fonction de e, m ,B et $U_0$ .
+
+**2.2.2.** Déterminer la valeur de la déviation angulaire magnétique α' si les électrons sortent entre P et N. On donne: B = 1,5.10-4T.
+
+**2.2.3.** Quelle est la valeur minimale à donner au champ magnétique $\vec{B}$ pour que l'électron décrit un demi cercle.
+""", r"""
+**1.1.** Le champ $\vec{E}$ est dirigé de l'anode A vers la cathode C (du potentiel le plus élevé vers le plus bas) ; sa valeur : $E = \dfrac{U_0}{d_0} = \dfrac{300}{3 \times 10^{-2}} = 10^4\ \text{V/m}$.
+
+**1.2.** Théorème de l'énergie cinétique : $\dfrac{1}{2}mV_0^2 = eU_0 \Rightarrow V_0 = \sqrt{\dfrac{2eU_0}{m}} = \sqrt{\dfrac{2 \times 1{,}6 \times 10^{-19} \times 300}{9{,}1 \times 10^{-31}}} \approx 1{,}03 \times 10^7\ \text{m/s}$.
+
+L'accélération : $\sum \vec{F} = m\vec{a} \Rightarrow a = \dfrac{F}{m} = \dfrac{eE}{m} = \dfrac{1{,}6 \times 10^{-19} \times 10^4}{9{,}1 \times 10^{-31}} \approx 1{,}76 \times 10^{15}\ \text{m/s}^2$.
+
+La durée : $d_0 = \dfrac{1}{2}at^2 \Rightarrow t = \sqrt{\dfrac{2d_0}{a}} \approx 5{,}8 \times 10^{-9}\ \text{s}$.
+
+**2.1.1.** Entre les plaques, l'électron (charge $-e$) est soumis à $\vec{F}_e = -e\vec{E}$, dirigée vers la plaque positive $P_1$ (axe $Oy$) :
+- $a_x = 0 \Rightarrow x = V_0t$ (1) ;
+- $a_y = \dfrac{eE}{m} \Rightarrow y = \dfrac{1}{2}\dfrac{eE}{m}t^2$ (2), avec $E = \dfrac{U}{d}$.
+
+De (1), $t = \dfrac{x}{V_0}$ ; on remplace dans (2) : $y = \dfrac{eU}{2mdV_0^2}x^2$. La trajectoire est un arc de parabole.
+
+**2.1.2.** À la sortie des plaques ($x = l$), la tangente à la trajectoire donne la déviation : $\tan\alpha = \left(\dfrac{dy}{dx}\right)_{x = l} = \dfrac{eUl}{mdV_0^2}$ ; avec $mV_0^2 = 2eU_0$ :
+$$\tan\alpha = \frac{Ul}{2dU_0} = \frac{50 \times 0{,}1}{2 \times 0{,}04 \times 300} \approx 0{,}21 \Rightarrow \alpha \approx 0{,}205\ \text{rad} \approx 11{,}8°$$
+
+**2.2.1.** $\sum \vec{F} = m\vec{a} \Rightarrow -e\vec{V} \wedge \vec{B} = m\vec{a}$ : $\vec{a}$ est perpendiculaire à $\vec{V}$ (accélération normale).
+- $a_t = \dfrac{dV}{dt} = 0 \Rightarrow V = cste = V_0$ : le mouvement est uniforme.
+- $a_n = \dfrac{V_0^2}{R} = \dfrac{eV_0B}{m} \Rightarrow R = \dfrac{mV_0}{eB} = cste$ : le mouvement est circulaire.
+
+$$R = \frac{m}{eB}\sqrt{\frac{2eU_0}{m}} = \frac{1}{B}\sqrt{\frac{2mU_0}{e}}$$
+
+**2.2.2.** Les électrons sortent entre P et N, après avoir traversé la largeur $a$ du champ : $\sin\alpha' = \dfrac{a}{R} = Ba\sqrt{\dfrac{e}{2mU_0}}$.
+
+A.N. : $R = \dfrac{1}{1{,}5 \times 10^{-4}}\sqrt{\dfrac{2 \times 9{,}1 \times 10^{-31} \times 300}{1{,}6 \times 10^{-19}}} \approx 0{,}389\ \text{m}$ ; $\sin\alpha' = \dfrac{0{,}06}{0{,}389} \approx 0{,}154 \Rightarrow \alpha' \approx 8{,}9°$.
+
+**2.2.3.** Pour que l'électron décrive un demi-cercle dans le champ (il ressort par le côté d'entrée, O étant au milieu de ce côté), il faut $2R \leq \dfrac{a}{2}$, soit $R \leq \dfrac{a}{4}$ :
+$$\frac{1}{B}\sqrt{\frac{2mU_0}{e}} \leq \frac{a}{4} \Rightarrow B \geq \frac{4}{a}\sqrt{\frac{2mU_0}{e}} \Rightarrow B_{min} = \frac{4}{0{,}06}\sqrt{\frac{2 \times 9{,}1 \times 10^{-31} \times 300}{1{,}6 \times 10^{-19}}} \approx 3{,}89 \times 10^{-3}\ \text{T}$$
+""", MCU, "fichier", chapitres=[LAP], note="Écarts corrigés : en 1.1 le fichier divise par 2.10^-2 m (AC = 3 cm, le résultat 10^4 V/m est le bon) ; en 1.2 a ≈ 1,76.10^15 m/s² et t ≈ 5,8.10^-9 s (le fichier arrondit à 5.10^-9 s) ; en 2.1.2 tan α = Ul/(2dU0) ≈ 0,21, α ≈ 0,205 rad (le fichier donne 0,22) ; en 2.2.2 sin α' ≈ 0,154, α' ≈ 8,9° (le fichier donne 8,7°).")
+
+_add("bac-d-2005-sc-pc-ex4", r"""
+**Exercice 4**
+
+On fixe l'une des extrémités d'une corde à une lame vibrant sinusoïdalement à une fréquence N=100Hz. L'autre extrémité de la corde est liée à un dispositif d'amortissement qui absorbe l'énergie et empêche la réflexion des ondes.
+
+**1.** Un point M de la corde situé à 2m de l'extrémité de la lame reçoit l'onde progressive 0,1s après le début du mouvement de la lame. Déduire la célérité de l'onde produite.
+
+**2.** A l'instant t=0s la lame part de sa position d'équilibre dans le sens positif. Sachant que l'amplitude des vibrations est a=5mm déterminer l'équation horaire de la source S.
+
+**3.** Déterminer l'équation horaire du mouvement d'un point M situé à une distance x de la source S.
+
+**4.** Représenter la forme de la corde à l'instant t=0,025s.
+
+**5.** On retire la corde et on fixe à l'extrémité de la lame une fourche munie de deux pointes qui trempent légèrement en $S_1$ et $S_2$ à la surface de l'eau d'une large cuve de faible profondeur.
+
+La célérité de propagation des ondes à la surface de l'eau est C = 2 m/s.
+
+**5.1.** Déterminer l'équation horaire du mouvement d'un point M de la surface de l'eau situé à $d_1 = 10cm$ de $S_1$ et à $d_2 = 20cm$ de $S_2$
+
+**5.2.** La distance entre S1 et S2 étant d=8cm déterminer le nombre de franges d'amplitude maximale entre $S_1$ et $S_2$
+""", r"""
+**1.** $C = \dfrac{x}{\theta} = \dfrac{2}{0{,}1} = 20\ \text{m/s}$
+
+**2.** $y_S = a\cos(\omega t + \varphi)$ et $V = -a\omega\sin(\omega t + \varphi)$. À $t = 0$ : $y = a\cos\varphi = 0$ et $V_0 = -a\omega\sin\varphi > 0$, donc $\varphi = -\dfrac{\pi}{2}$.
+$$y_S = 5 \times 10^{-3}\cos\left(200\pi t - \frac{\pi}{2}\right)$$
+
+**3.** $y_M(t) = y_S(t - \theta')$ avec $\theta' = \dfrac{x}{C}$ (pour $t \geq \theta'$) :
+$$y_M = 5 \times 10^{-3}\cos\left(200\pi t - \frac{2\pi x}{\lambda} - \frac{\pi}{2}\right)$$
+
+**4.** $\lambda = \dfrac{C}{N} = \dfrac{20}{100} = 0{,}2\ \text{m}$. À $t = 0{,}025\ \text{s}$, la distance parcourue par l'onde est $X = Ct = 20 \times 0{,}025 = 0{,}5\ \text{m}$, soit $\dfrac{X}{\lambda} = 2{,}5$ : l'onde s'étend sur $2{,}5\lambda$. Pour $0 \leq x \leq 0{,}5\ \text{m}$ :
+$$y = a\cos\left(200\pi \times 0{,}025 - \frac{2\pi x}{\lambda} - \frac{\pi}{2}\right) = a\cos\left(\frac{\pi}{2} - \frac{2\pi x}{\lambda}\right)$$
+
+| x | 0 | λ/4 | λ/2 | 3λ/4 | λ |
+|---|---|---|---|---|---|
+| y | 0 | a | 0 | −a | 0 |
+
+La corde a la forme d'une sinusoïde d'amplitude 5 mm et de période spatiale 20 cm, de O jusqu'à $x = 0{,}5\ \text{m}$ ; au-delà, elle est encore au repos.
+
+**5.1.** $y_M = y_1 + y_2$, avec
+$$y_1 = a\cos\left(200\pi t - \frac{2\pi d_1}{\lambda} - \frac{\pi}{2}\right) \qquad y_2 = a\cos\left(200\pi t - \frac{2\pi d_2}{\lambda} - \frac{\pi}{2}\right)$$
+Avec $\cos p + \cos q = 2\cos\dfrac{p + q}{2}\cos\dfrac{p - q}{2}$ :
+$$y_M = 2a\cos\left(\frac{\pi(d_2 - d_1)}{\lambda}\right)\cos\left(200\pi t - \frac{\pi(d_1 + d_2)}{\lambda} - \frac{\pi}{2}\right)$$
+Ici $\lambda = \dfrac{C}{N} = \dfrac{2}{100} = 0{,}02\ \text{m}$ ; $\dfrac{\pi(d_2 - d_1)}{\lambda} = 5\pi$ et $\dfrac{\pi(d_1 + d_2)}{\lambda} = 15\pi$, d'où
+$$y_M = -10^{-2}\cos\left(200\pi t - \frac{3\pi}{2}\right) = 10^{-2}\cos\left(200\pi t - \frac{\pi}{2}\right)$$
+
+**5.2.** Les points d'amplitude maximale vérifient $\delta = d_2 - d_1 = K\lambda$, avec $-S_1S_2 \leq \delta \leq S_1S_2$ :
+$$-\frac{d}{\lambda} \leq K \leq \frac{d}{\lambda} \Rightarrow -\frac{8}{2} \leq K \leq \frac{8}{2} \Rightarrow -4 \leq K \leq 4$$
+$K \in \{-4, -3, -2, -1, 0, 1, 2, 3, 4\}$ : il y a 9 franges d'amplitude maximale sur $S_1S_2$ (les valeurs $K = \pm 4$ correspondent aux sources elles-mêmes, donc 7 franges strictement entre $S_1$ et $S_2$).
+""", OND, "fichier", note="La courbe du fichier est décrite par son tableau de valeurs ; en 4 la distance est 20 × 0,025 = 0,5 m (le fichier écrit 20.0,02). Précision ajoutée en 5.2 sur les franges passant par les sources.")
+
+
 CHECKS = {
     "bac-d-2005-sn-pc-ex1": [
         "abs(N(10**(-Rational(31, 10))) - Rational(794, 100)*10**-4) < 10**-6 and abs(N((Rational(794, 100)*10**-4)**2/(10**-2 - Rational(794, 100)*10**-4)) - Rational(685, 100)*10**-5) < 10**-7",
@@ -281,5 +521,24 @@ CHECKS = {
     "bac-d-2005-sn-pc-ex4": [
         "close(Rational(15, 10)/1, Rational(15, 10)) and close(Rational(15, 10)*Rational(2, 10), Rational(3, 10)) and close(Rational(3, 10)/Rational(3, 100), 10)",
         "close(Rational(2, 10)*1, Rational(2, 10)) and close(Rational(2, 10)*Rational(2, 10), Rational(4, 100)) and close(Rational(2, 10)*Rational(4, 10), Rational(8, 100))",
+    ],
+    "bac-d-2005-sc-pc-ex1": [
+        "close(Rational(36, 60), Rational(6, 10)) and close(Rational(4, 10)**2/Rational(2, 10)**2, 4) and close((Rational(4, 10) - Rational(13, 100))/60, Rational(45, 10)*10**-3)",
+        "close(Rational(56, 100)**2/(4*Rational(4, 100)), Rational(196, 100)) and close(Rational(196, 100) - Rational(4, 100), Rational(192, 100))",
+    ],
+    "bac-d-2005-sc-pc-ex2": [
+        "close(2*10**-1*40/20, 4*10**-1) and close(2*10**-1*20/40, 10**-1) and close(4*10**-1*20/40 - Rational(1, 10), Rational(1, 10))",
+        "abs(N(10**(-Rational(105, 10))) - Rational(316, 100)*10**-11) < 10**-13 and close(Rational(42, 14), 3) and close(73 + 14*3, 115)",
+    ],
+    "bac-d-2005-sc-pc-ex3": [
+        "close(300/(3*Rational(1, 100)), 10**4) and abs(N(sqrt(2*Rational(16, 10)*10**-19*300/(Rational(91, 10)*10**-31))) - Rational(103, 100)*10**7) < 10**5",
+        "abs(N(Rational(16, 10)*10**-19*10**4/(Rational(91, 10)*10**-31)) - Rational(176, 100)*10**15) < 10**13 and abs(N(sqrt(2*3*Rational(1, 100)*Rational(91, 10)*10**-31/(Rational(16, 10)*10**-19*10**4))) - Rational(58, 10)*10**-9) < 10**-10",
+        "abs(N(Rational(50, 1)*Rational(1, 10)/(2*Rational(4, 100)*300)) - Rational(21, 100)) < 0.005 and abs(N(atan(Rational(5, 24))) - Rational(205, 1000)) < 0.001",
+        "abs(N(sqrt(2*Rational(91, 10)*10**-31*300/(Rational(16, 10)*10**-19))/(Rational(15, 10)*10**-4)) - Rational(389, 1000)) < 0.001",
+        "abs(N(asin(Rational(6, 100)/Rational(389, 1000))*180/pi) - Rational(89, 10)) < 0.05 and abs(N(4/Rational(6, 100)*sqrt(2*Rational(91, 10)*10**-31*300/(Rational(16, 10)*10**-19))) - Rational(389, 100)*10**-3) < 10**-5",
+    ],
+    "bac-d-2005-sc-pc-ex4": [
+        "close(2/Rational(1, 10), 20) and close(Rational(20, 100), Rational(1, 5)) and close(20*Rational(25, 1000), Rational(1, 2))",
+        "close(pi*(Rational(2, 10) - Rational(1, 10))/Rational(2, 100), 5*pi) and close(pi*(Rational(3, 10))/Rational(2, 100), 15*pi) and close(8/2, 4)",
     ],
 }
