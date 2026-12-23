@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2021 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, OPT, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, OPT, ORG, OSC, RLC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -387,6 +387,280 @@ $0{,}4 \leq \lambda \leq 0{,}8\ \mu\text{m}$ donne $5 \leq k \leq 9{,}5$, soit $
 | $\lambda$ (µm) | 0,727 | 0,615 | 0,533 | 0,471 | 0,421 |
 """, OPT, "bacup", note="Résultats conformes au fichier corrigé du site.")
 
+# ═══════════════════════════════ C 2021 — session normale ═════════════════════
+# Fichier PC_C_2021_sn_corrige.pdf : « projet de corrigé » officiel avec barème,
+# sans restriction d'auteur → corrigés transcrits, erreurs corrigées en note.
+
+_add("bac-c-2021-sn-pc-ex1", r"""
+**Exercice 1 (4pts)**
+
+**1.**
+
+**1.1.** Citer deux facteurs cinétiques et préciser leur influence sur l'évolution d'une réaction chimique.
+
+**1.2.** Généralement la vitesse d'une réaction chimique diminue au cours du temps. Dire pourquoi.
+
+**2.** On étudie expérimentalement la cinétique de la réaction d'oxydation de l'ion iodure $I^-$ par l'ion peroxodisulfate $S_2O_8^{2-}$
+
+On donne $E^0_{S_2O_8^{2-}/SO_4^{2-}} = 2{,}1V$ et $E^0_{I_2/I^-} = 0{,}6V$
+
+| Expérience n° | 1 | 2 |
+|---|---|---|
+| $[S_2O_8^{2-}]$ | $10^{-2}mol/L$ | $10^{-2}mol/L$ |
+| $[I^-]_0$ | $4.10^{-2}mol/L$ | $4.10^{-2}mol/L$ |
+| température | 20°C | 30°C |
+
+*D'après la figure :* $[S_2O_8^{2-}]$ en $10^{-3}\ \text{mol/L}$ en fonction de $t$ (s) ; les deux courbes partent de $10$ ; la courbe (a) décroît plus vite que la courbe (b) ; sur la courbe (a), $[S_2O_8^{2-}] \approx 6$ à $t = 25\ \text{s}$ ; la tangente à la courbe (b) à $t = 75\ \text{s}$ passe par les points ($0$ ; $8$) et ($175$ ; $0$) (lecture approchée).
+
+**2.1.** Ecrire les demi-équations et l'équation bilan de cette réaction.
+
+**2.2.** Le dosage du diode formé lors de deux expériences, dont les conditions initiales sont consignées dans le tableau, a permis de tracer les courbes de la figure. En utilisant la courbe (b), calculer la vitesse instantanée de disparition de l'ion peroxodisulfate à t=75s. Déduire la vitesse de formation de l'ion $SO_4^{2-}$ à cet instant.
+
+**2.3.** Identifier la courbe correspondante à chaque expérience.
+
+2.4.. Les mesures nécessaires à l'établissement de ses courbes ont été effectuées après avoir plongé l'échantillon à doser dans de l'eau glacée. Expliquer.
+
+**2.5.** Déterminer la composition du mélange à t=25s pour la courbe (a).
+
+""", r"""
+**1.1.** Deux facteurs cinétiques : la température et la concentration des réactifs (on peut citer aussi le catalyseur). Une augmentation de la température ou de la concentration augmente la vitesse de la réaction, une diminution la diminue ; un catalyseur accélère la réaction.
+
+**1.2.** La vitesse diminue au cours du temps à cause de la diminution des concentrations des réactifs.
+
+**2.1.** Les demi-équations : $2I^- \rightarrow 2e^- + I_2$ et $S_2O_8^{2-} + 2e^- \rightarrow 2SO_4^{2-}$.
+
+L'équation bilan : $2I^- + S_2O_8^{2-} \rightarrow 2SO_4^{2-} + I_2$
+
+**2.2.** La vitesse de disparition correspond à l'opposé du coefficient directeur de la tangente à la courbe (b) au point d'abscisse $t = 75\ \text{s}$ :
+$$V_d(S_2O_8^{2-}) = -\frac{[S_2O_8^{2-}]_2 - [S_2O_8^{2-}]_1}{t_2 - t_1} = -\frac{0 - 8 \times 10^{-3}}{175 - 0} \approx 4{,}6 \times 10^{-5}\ \text{mol.L}^{-1}.\text{s}^{-1}$$
+Vitesse de formation de $SO_4^{2-}$ : $\dfrac{V_d(S_2O_8^{2-})}{1} = \dfrac{V_f(SO_4^{2-})}{2} \Rightarrow V_f(SO_4^{2-}) = 2V_d(S_2O_8^{2-}) \approx 9{,}2 \times 10^{-5}\ \text{mol.L}^{-1}.\text{s}^{-1}$.
+
+**2.3.** La courbe (a) correspond à l'expérience 2, où la température est plus élevée (réaction plus rapide) ; la courbe (b) correspond à l'expérience 1, où la température est plus basse.
+
+**2.4.** On plonge l'échantillon à doser dans de l'eau glacée pour stopper (bloquer) la réaction : la température est un facteur cinétique.
+
+**2.5.** D'après le graphe, à $t = 25\ \text{s}$ (courbe a) : $[S_2O_8^{2-}]_r = 6 \times 10^{-3}\ \text{mol/L}$, donc $[S_2O_8^{2-}]_d = [S_2O_8^{2-}]_0 - [S_2O_8^{2-}]_r = 4 \times 10^{-3}\ \text{mol/L}$.
+- $\dfrac{[S_2O_8^{2-}]_d}{1} = \dfrac{[I^-]_d}{2} \Rightarrow [I^-]_d = 8 \times 10^{-3}\ \text{mol/L}$, d'où $[I^-]_r = [I^-]_0 - [I^-]_d = 3{,}2 \times 10^{-2}\ \text{mol/L}$ ;
+- $[SO_4^{2-}]_f = 2[S_2O_8^{2-}]_d = 8 \times 10^{-3}\ \text{mol/L}$ ;
+- $[I_2]_f = [S_2O_8^{2-}]_d = 4 \times 10^{-3}\ \text{mol/L}$.
+
+Composition à $t = 25\ \text{s}$ : $[S_2O_8^{2-}] = 6 \times 10^{-3}$, $[I^-] = 3{,}2 \times 10^{-2}$, $[SO_4^{2-}] = 8 \times 10^{-3}$ et $[I_2] = 4 \times 10^{-3}\ \text{mol/L}$.
+""", CIN, "fichier")
+
+_add("bac-c-2021-sn-pc-ex2", r"""
+**Exercice 2 (3pts)**
+
+Les résultats du dosage de 3 solutions basiques A, B et C par une solution d'acide chlorhydrique de concentration molaire $C_A = 10^{-2}$ mol/L ; sont consignés dans le tableau suivant :
+
+| Volume d'acide versé | 0 | 5 | 9,5 | 10 | 10,5 | 15 |
+|---|---|---|---|---|---|---|
+| pH de la solution A | 12 | 11,5 | 10,4 | 7 | 3,6 | 2,7 |
+| pH de la solution B | 10,6 | 9,2 | 7,4 | 5,75 | 3,6 | 2,7 |
+| pH de la solution C | 11,3 | 10,6 | 9,6 | 6,4 | 3,6 | 2,7 |
+
+Données :
+
+- A, B et C sont respectivement des solutions de soude, d'ammoniac et de méthylamine de même concentration $C_B=10^{-2}mol/L$.
+
+- Le volume dosé pour chacune des 3 solutions basiques est de $10cm^3$.
+
+**1.** La comparaison des valeurs initiales des pH des solutions basiques permet-elle de comparer la force relative des bases étudiées ? Justifier la réponse.
+
+**2.1.** Définir l'équivalence acido-basique. Préciser le volume d'acide chlorhydrique versé dans chacune des 3 solutions basiques à l'équivalence?
+
+**2.2.** La comparaison des valeurs des pH aux points d'équivalence dans les 3 dosages confirme-t-elle la réponse à la $1^{ère}$ question ? Justifier.
+
+**2.3.** Comparer les valeurs des pH des 3 mélanges après l'équivalence et à volume égal versé. Expliquer ce résultat.
+
+**2.4.** Déterminer à partir du tableau les valeurs des pKa des couples acide/base: $NH_4^+/NH_3$ et $CH_3NH_3^+/CH_3NH_2$
+
+""", r"""
+**1.** Oui : pour des solutions basiques de même concentration, la plus basique est celle dont le pH est le plus élevé. Donc la solution A est la plus basique, puis la solution C et enfin la solution B.
+
+**2.1.** L'équivalence acido-basique correspond à la disparition du dosé, c'est-à-dire $n_A = n_B \Leftrightarrow C_AV_{Aéq} = C_BV_B$, soit $V_{Aéq} = \dfrac{C_BV_B}{C_A} = 10\ \text{cm}^3$ pour les trois solutions.
+
+**2.2.** Oui. Lors du dosage d'une base forte par un acide fort, $pH_{éq} = 7$, alors qu'à l'équivalence lors du dosage d'une base faible par un acide fort, le milieu est acide ($pH_{éq} < 7$). Or pour des solutions acides de même concentration, l'acide le plus fort est celui dont le pH est le moins élevé, et l'acide faible le plus fort correspond à la base conjuguée la plus faible : $pH_{éqB} < pH_{éqC}$. D'où la solution A est la plus basique, puis la solution C et enfin la solution B.
+
+**2.3.** Après l'équivalence, les pH sont les mêmes, car le pH est fixé par l'excès d'acide fort :
+$$pH = -\log\left(\frac{C_AV_A - C_AV_{AE}}{V_A + V_B}\right)$$
+et $V_A$, $V_B$ et $V_{AE}$ sont les mêmes pour les trois expériences.
+
+**2.4.** Le pKa est égal au pH à la demi-équivalence ($V_A = 5\ \text{cm}^3$), d'où : $pK_a(NH_4^+/NH_3) = 9{,}2$ et $pK_a(CH_3NH_3^+/CH_3NH_2) = 10{,}6$.
+""", AB, "fichier")
+
+_add("bac-c-2021-sn-pc-ex3", r"""
+**Exercice 3 (4pts)**
+
+On donne $g=10m/s^2$
+
+On suspend à l'extrémité inferieure d'un ressort de masse négligeable à spires non jointives et de coefficient de raideur K un solide S de masse m=100g (voir fig1).
+
+A l'équilibre le ressort est allongé de 10cm.
+
+**1.** Calculer la raideur K du ressort.
+
+**2.** Le pendule élastique précédant est maintenant placé sur un plan horizontal et la masse peut se déplacer sans frottement le long de l'axe horizontal X'X (fig2).
+
+A la date t=0, le solide S étant en position d'équilibre, on lui communique une vitesse $\vec{V}_0$ de valeur $V_0= 0{,}4m/s$ dirigée suivant l'axe du ressort comme l'indique la figure.
+
+**2.1.** Etablir l'équation différentielle du mouvement du centre d'inertie G du solide S.
+
+**2.2.** Déterminer l'équation horaire du mouvement de G.
+
+**3.** On prendra l'énergie potentielle de pesanteur du système nulle sur le plan horizontal passant par G. Exprimer, à la date t, l'énergie mécanique totale E du système (ressort ; solide ; terre) en fonction de K, m, x et V puis en fonction de K et de l'élongation maximale $x_m$.
+
+**4.** La figure 3, représente les courbes $C_1$ et $C_2$ des variat[?]s des énergies cinétique $E_C$ et potentielle $E_P$ en fonction du temps.
+
+*D'après la figure 3 :* énergies en $10^{-3}\ \text{J}$ ; les courbes $C_1$ et $C_2$ oscillent entre $0$ et $8$ ; à $t = 0$, $C_1$ vaut $0$ et $C_2$ vaut $8$ ; graduation de l'axe des temps : $\dfrac{\pi}{20}\ \text{s}$.
+
+**4.1.** Identifier la courbe représentative de chaque énergie.
+
+**4.2.** En utilisant les courbes de la figure 3, retrouver les valeurs de la constante de raideur K du ressort utilisé et de la masse m du solide S.
+
+""", r"""
+**1.** $\sum \vec{F} = \vec{0} \Leftrightarrow \vec{P} + \vec{T} = \vec{0}$ ; en projetant suivant la verticale : $P - T = 0 \Leftrightarrow K\Delta l = mg$, donc $K = \dfrac{mg}{\Delta l} = \dfrac{0{,}1 \times 10}{0{,}1} = 10\ \text{N/m}$.
+
+**2.1.** $\sum \vec{F} = m\vec{a} \Leftrightarrow \vec{P} + \vec{T} + \vec{R} = m\vec{a}$ ; en projetant suivant l'axe $Ox$ : $-T = ma \Leftrightarrow -Kx = ma$, d'où
+$$\frac{d^2x}{dt^2} + \frac{K}{m}x = 0$$
+C'est l'équation différentielle caractérisant un mouvement rectiligne sinusoïdal de pulsation $\omega = \sqrt{\dfrac{K}{m}}$.
+
+**2.2.** L'équation horaire du mouvement : $x = x_m\cos(\omega t + \varphi)$, avec $\omega = \sqrt{\dfrac{K}{m}} = \sqrt{\dfrac{10}{0{,}1}} = 10\ \text{rad/s}$.
+
+Conditions initiales : $x_0 = x_m\cos\varphi$ (1) et $V_0 = -x_m\omega\sin\varphi$ (2). Avec $V_0^2 = \omega^2(x_m^2 - x_0^2)$ et $x_0 = 0$ : $x_m = \left|\dfrac{V_0}{\omega}\right| = 4 \times 10^{-2}\ \text{m}$.
+
+D'après (1), $\cos\varphi = \dfrac{x_0}{x_m} = 0$ ; $\vec{V}_0$ étant orienté dans le sens négatif de l'axe (figure), $V_0 < 0$, d'où $\varphi = \dfrac{\pi}{2}$.
+
+L'équation horaire : $x = 4 \times 10^{-2}\cos\left(10t + \dfrac{\pi}{2}\right)$ (en m).
+
+**3.** $E_m = E_c + E_{pp} + E_{pe}$ ; or $E_{pp} = 0$, $E_c = \dfrac{1}{2}mV^2$ et $E_{pe} = \dfrac{1}{2}Kx^2$, soit $E_m = \dfrac{1}{2}mV^2 + \dfrac{1}{2}Kx^2$.
+
+En fonction de K et $x_m$ : avec $x = x_m\cos(\omega t + \varphi)$, $V = -x_m\omega\sin(\omega t + \varphi)$ et $m\omega^2 = K$,
+$$E_m = \frac{1}{2}Kx_m^2[\cos^2(\omega t + \varphi) + \sin^2(\omega t + \varphi)] = \frac{1}{2}Kx_m^2$$
+
+**4.1.** À $t = 0$, $x_0 = 0 \Rightarrow E_p = 0$ et $V_0 \neq 0$ : la courbe $C_1$ (nulle à $t = 0$) correspond à $E_p$ et la courbe $C_2$ à $E_c$.
+
+**4.2.** $E_{Pmax} = \dfrac{1}{2}Kx_m^2 \Rightarrow K = \dfrac{2E_{Pmax}}{x_m^2} = \dfrac{2 \times 8 \times 10^{-3}}{(4 \times 10^{-2})^2} = 10\ \text{N/m}$
+
+$E_{Cmax} = \dfrac{1}{2}mV_m^2 \Rightarrow m = \dfrac{2E_{Cmax}}{V_m^2} = \dfrac{2 \times 8 \times 10^{-3}}{0{,}4^2} = 0{,}1\ \text{kg}$
+""", OSC, "fichier", note="Le sens de V0, dessiné sur la figure, est repris du fichier (V0 < 0).")
+
+_add("bac-c-2021-sn-pc-ex4", r"""
+**Exercice 4 (4,5pts)**
+
+**1.** On considère une bobine (B) dont les caractéristiques sont : rayon de la spire r=20 cm; longueur de la bobine $l$=53cm; nombre de spires N=200 spires.
+
+Etablir la formule donnant l'inductance L de cette bobine en fonction de $\mu_0$, r, $l$, et N puis calculer sa valeur. On prendra $\pi^2$=10 et $\mu_0= 4\pi.10^{-7}$ S.I.
+
+**2.** On veut déterminer expérimentalement les valeurs de l'inductance L et de la résistance r de la bobine (B). Pour cela on réalise un circuit électrique comportant, montés en série la bobine (B), un conducteur ohmique de résistance $R = 110\Omega$, un générateur idéal de tension continue E = 6 V et un interrupteur K. (voir figure 1)
+
+A l'instant t = 0, on ferme l'interrupteur K et à l'aide d'un dispositif approprié, on enregistre l'évolution au cours du temps de l'intensité i(t) du courant électrique traversant le circuit.
+
+La courbe obtenue est représentée sur la figure 2.
+
+**2.1.** Donner les expressions des tensions $u_R(t)$ et $u_B(t)$, respectivement aux bornes du conducteur ohmique et aux bornes de la bobine, en fonction de R, r, L et $i(t)$.
+
+**2.2.** En appliquant la loi des mailles, montrer que l'équation différentielle régissant l'évolution de l'intensité $i(t)$, s'écrit sous la forme : $\dfrac{di(t)}{dt}+\dfrac{\alpha}{L}i(t)=\dfrac{E}{L}$ ; où $\alpha$ est une constante positive que l'on exprimera en fonction de R et r.
+
+**2.3.** Sachant que l'équation différentielle précédente admet une solution de la forme : $i(t)=I_0(1-e^{-\frac{t}{\tau}})$, montrer que : $I_0=\dfrac{E}{R+r}$ et $\tau=\dfrac{L}{R+r}$.
+
+**3.** Exploitation de la courbe
+
+*D'après la figure 2 :* $i$ en $10^{-2}\ \text{A}$, $t$ en ms ; la courbe part de $0$, croît sans saut et tend vers $5$ ; la tangente à l'origine coupe l'asymptote à $t = 0{,}1\ \text{ms}$.
+
+**3.1.** Préciser, en le justifiant, si l'établissement du courant électrique dans le circuit est instantané.
+
+**3.2.** Déterminer graphiquement les valeurs de $I_0$ et de $\tau$. En déduire alors les valeurs de r et L.
+
+""", r"""
+**1.** $L = \dfrac{\Phi}{i} = \dfrac{NSB}{i} = \dfrac{NS\mu_0\frac{N}{l}i}{i} = \dfrac{N^2S\mu_0}{l}$ avec $S = \pi r^2$ :
+$$L = \frac{200^2 \times \pi \times 0{,}2^2 \times 4\pi \times 10^{-7}}{0{,}53} \approx 1{,}2 \times 10^{-2}\ \text{H}$$
+
+**2.1.** $u_R(t) = Ri(t)$ et $u_B(t) = ri(t) + L\dfrac{di(t)}{dt}$.
+
+**2.2.** Loi des mailles : $u_R(t) + u_B(t) = E \Rightarrow (R + r)i(t) + L\dfrac{di(t)}{dt} = E$, d'où
+$$\frac{di(t)}{dt} + \frac{R + r}{L}i(t) = \frac{E}{L} \quad \text{avec} \quad \alpha = R + r$$
+
+**2.3.** Avec $i(t) = I_0(1 - e^{-t/\tau})$ : $\dfrac{di}{dt} = \dfrac{I_0}{\tau}e^{-t/\tau}$. En remplaçant :
+$$\frac{I_0}{\tau}e^{-t/\tau} + \frac{R + r}{L}I_0(1 - e^{-t/\tau}) = \frac{E}{L} \Leftrightarrow I_0e^{-t/\tau}\left(\frac{1}{\tau} - \frac{R + r}{L}\right) + I_0\frac{R + r}{L} = \frac{E}{L}$$
+Cette égalité est vraie quel que soit t, donc $\dfrac{1}{\tau} - \dfrac{R + r}{L} = 0 \Rightarrow \tau = \dfrac{L}{R + r}$, et $I_0\dfrac{R + r}{L} = \dfrac{E}{L} \Rightarrow I_0 = \dfrac{E}{R + r}$.
+
+**3.1.** Non : l'établissement du courant n'est pas instantané, la bobine tend à s'opposer à l'établissement du courant (la courbe croît progressivement).
+
+**3.2.** Graphiquement, $I_0 = 5 \times 10^{-2}\ \text{A}$ et $\tau = 10^{-4}\ \text{s}$.
+
+Déduction de r et L : $I_0 = \dfrac{E}{R + r} \Rightarrow r = \dfrac{E}{I_0} - R = \dfrac{6}{5 \times 10^{-2}} - 110 = 10\ \Omega$ ; $\tau = \dfrac{L}{R + r} \Rightarrow L = \tau(R + r) = 10^{-4} \times 120 = 0{,}012\ \text{H}$.
+""", IND, "fichier", chapitres=[RLC])
+
+_add("bac-c-2021-sn-pc-ex5", r"""
+**Exercice 5 (4,5pts)**
+
+On monte en série, un résistor de résistance $R_1=10\Omega$, une bobine d'inductance L= 0,6 H et de résistance R et un condensateur de capacité C.
+
+On applique entre les bornes A et M du dipôle ainsi obtenu une tension alternative sinusoïdale $u(t) = U_m \sin(2\pi Nt)$ de fréquence N réglable.
+
+On relie la voie I, la voie II et la masse d'un oscilloscope bicourbe respectivement aux points A, B et M du circuit (fig1).
+
+Pour une fréquence $N=N_1$ de la tension d'alimentation, on obtient sur l'écran de l'oscilloscope les deux courbes I et II de la fig2.
+
+Echelle :
+
+1cm sur l'axe des abscisses représente $10^{-3}$s.
+
+1cm sur l'axe des ordonnées représente 2V pour la courbe I.
+
+1cm sur l'axe des ordonnées représente 1V pour la courbe II.
+
+**1.** Déduire à partir des courbes de la figure 2.
+
+*D'après la figure 2 :* une période occupe $6\ \text{cm}$ ; la courbe I a une amplitude de $2\ \text{cm}$, la courbe II une amplitude de $1\ \text{cm}$ ; la courbe II (voie II) est en avance de $1\ \text{cm}$ sur la courbe I.
+
+**1.1.** La fréquence $N_1$ de la tension d'alimentation.
+
+**1.2.** Les valeurs maximales $U_m$ et $U_{BMm}$ respectivement des tensions de l'alimentation et aux bornes du résistor.
+
+**1.3.** Le déphasage $\varphi$ de la tension instantanée $u_{BM}(t)$ par rapport à la tension d'alimentation.
+
+**2.** Déterminer l'intensité instantanée i(t) du courant qui circule dans le circuit, en précisant sa valeur maximale, sa fréquence et sa phase.
+
+**3.** Déterminer les valeurs de la résistance R et de la capacité C.
+
+**4.** On ajuste la fréquence N à une nouvelle valeur $N_2$ et on relève la tension maximale :
+
+entre A et B :$U_{ABm}=2V$, entre B et M :$U_{BMm}=2V$ et entre A et M :$U_{AMm}=4V$.
+
+**4.1.** Montrer que dans ses conditions le circuit est en résonance d'intensité. Calculer alors l'intensité efficace $I_0$ du courant.
+
+**4.2.** Déterminer la fréquence $N_2$ de la tension excitatrice.
+
+**4.3.** Calculer le coefficient de surtension du circuit.
+
+""", r"""
+**1.1.** D'après le graphe, $T = 6 \times 10^{-3}\ \text{s}$, d'où $N_1 = \dfrac{1}{T} = \dfrac{10^3}{6} \approx 166{,}7\ \text{Hz}$.
+
+**1.2.** $U_m = 2 \times 2\ \text{V} = 4\ \text{V}$ et $U_{BMm} = 1 \times 1\ \text{V} = 1\ \text{V}$.
+
+**1.3.** Le décalage horaire entre les deux courbes est $\Delta t = 10^{-3}\ \text{s}$ : $\varphi = \omega\Delta t = \dfrac{2\pi\Delta t}{T} = \dfrac{\pi}{3}$ ; $u_{BM}$ (donc l'intensité) est en avance sur la tension d'alimentation.
+
+**2.** $i(t) = I_m\sin(2\pi N_1t + \varphi)$ avec $I_m = \dfrac{U_{BMm}}{R_1} = 10^{-1}\ \text{A}$ :
+$$i(t) = 10^{-1}\sin\left(\frac{10^3\pi}{3}t + \frac{\pi}{3}\right)$$
+L'intensité a pour valeur maximale $0{,}1\ \text{A}$, pour fréquence $N_1 \approx 166{,}7\ \text{Hz}$ et pour phase $\dfrac{\pi}{3}$.
+
+**3.** Calcul de R : $\cos\varphi = \dfrac{R + R_1}{Z}$ avec $Z = \dfrac{U_m}{I_m} = 40\ \Omega$, d'où $R = \dfrac{U_m\cos\varphi}{I_m} - R_1 = 40 \times 0{,}5 - 10 = 10\ \Omega$.
+
+Calcul de C : $Z = \sqrt{(R + R_1)^2 + \left(L\omega - \dfrac{1}{C\omega}\right)^2}$. L'intensité étant en avance sur la tension, le circuit est capacitif ($\dfrac{1}{C\omega} > L\omega$) :
+$$\frac{1}{C\omega} = L\omega + \sqrt{Z^2 - (R + R_1)^2} \Rightarrow C = \frac{1}{\omega\left(L\omega + \sqrt{Z^2 - (R + R_1)^2}\right)}$$
+A.N. : $\omega = \dfrac{10^3\pi}{3} \approx 1047\ \text{rad/s}$, $L\omega \approx 628{,}3\ \Omega$, $\sqrt{40^2 - 20^2} \approx 34{,}6\ \Omega$, d'où $C \approx 1{,}44 \times 10^{-6}\ \text{F}$.
+
+**4.1.** $\vec{U}_{AMm} = \vec{U}_{ABm} + \vec{U}_{BMm}$, donc $U_{AMm}^2 = U_{ABm}^2 + U_{BMm}^2 + 2U_{ABm}U_{BMm}\cos\varphi$, d'où
+$$\cos\varphi = \frac{U_{AMm}^2 - U_{ABm}^2 - U_{BMm}^2}{2U_{ABm}U_{BMm}} = \frac{16 - 4 - 4}{8} = 1 \Rightarrow \varphi = 0$$
+Les tensions sont en phase : c'est la résonance d'intensité. Calcul de $I_0$ : $I_0 = \dfrac{U_{AMm}}{\sqrt{2}(R + R_1)} = \dfrac{4}{\sqrt{2} \times 20} \approx 0{,}14\ \text{A}$.
+
+**4.2.** $N_2 = \dfrac{1}{2\pi\sqrt{LC}} = \dfrac{1}{2\pi\sqrt{0{,}6 \times 1{,}44 \times 10^{-6}}} \approx 171\ \text{Hz}$
+
+**4.3.** Le coefficient de surtension : $Q = \dfrac{L\omega_0}{R + R_1} = \dfrac{1}{R + R_1}\sqrt{\dfrac{L}{C}} \approx 32$.
+""", RLC, "fichier", note="Écart corrigé en 3 : avec 1/(Cω) = Lω + √(Z² − (R + R1)²), formule du fichier, on trouve C ≈ 1,44.10^-6 F (le fichier donne 1,6.10^-6 F), d'où N2 ≈ 171 Hz et Q ≈ 32 (le fichier : 162,5 Hz et 30,6).")
+
+
 CHECKS = {
     "bac-d-2021-sn-pc-ex1": [
         "close((8 - Rational(125, 100))*10**-3/150, Rational(45, 10)*10**-5)",
@@ -418,5 +692,23 @@ CHECKS = {
         "close(Rational(72, 100)*10**-6*Rational(3, 2)/(3*10**-3), Rational(36, 100)*10**-3)",
         "close(9*Rational(48, 100)*10**-6*Rational(3, 2)/(3*10**-3), Rational(216, 100)*10**-3)",
         "abs(N(Rational(8, 11)) - Rational(727, 1000)) < 0.0005 and abs(N(Rational(8, 19)) - Rational(421, 1000)) < 0.0005",
+    ],
+    "bac-c-2021-sn-pc-ex1": [
+        "abs(N(8*10**-3/175) - Rational(46, 10)*10**-6*10) < 10**-6 and abs(N(2*8*10**-3/175) - Rational(92, 10)*10**-5) < 10**-6",
+        "close(10**-2 - 6*10**-3, 4*10**-3) and close(4*10**-2 - 2*4*10**-3, Rational(32, 10)*10**-2)",
+    ],
+    "bac-c-2021-sn-pc-ex3": [
+        "close(Rational(1, 10)*10/Rational(1, 10), 10) and close(sqrt(10/Rational(1, 10)), 10) and close(Rational(4, 10)/10, 4*10**-2)",
+        "close(2*8*10**-3/(4*10**-2)**2, 10) and close(2*8*10**-3/Rational(4, 10)**2, Rational(1, 10))",
+    ],
+    "bac-c-2021-sn-pc-ex4": [
+        "abs(N(200**2*pi*Rational(2, 10)**2*4*pi*10**-7/Rational(53, 100)) - Rational(12, 1000)) < 0.0003",
+        "close(6/(5*10**-2) - 110, 10) and close(10**-4*120, Rational(12, 1000))",
+    ],
+    "bac-c-2021-sn-pc-ex5": [
+        "abs(N(Rational(1000, 6)) - Rational(1667, 10)) < 0.05 and close(2*pi*Rational(1, 6), pi/3) and close(40*Rational(1, 2) - 10, 10)",
+        "abs(N(1/((1000*pi/3)*(Rational(6, 10)*1000*pi/3 + sqrt(1200)))) - Rational(144, 100)*10**-6) < 10**-8",
+        "close(Rational(16 - 4 - 4, 8), 1) and abs(N(4/(sqrt(2)*20)) - Rational(14, 100)) < 0.002",
+        "abs(N(1/(2*pi*sqrt(Rational(6, 10)*Rational(144, 100)*10**-6))) - 171) < 1 and abs(N(sqrt(Rational(6, 10)/(Rational(144, 100)*10**-6))/20) - 32) < 0.5",
     ],
 }
