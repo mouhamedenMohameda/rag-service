@@ -674,6 +674,31 @@
   ],
   "relecteur": null
  },
+ "PC_D_2006_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2006_sn_corrige.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2006_sn_corrige.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.829,
+  "mots_retrouves_ocr": 0.958,
+  "mots_exacts_ocr": 0.944,
+  "mots_compares": 568,
+  "ecarts_relus": [
+   "nombres absents de l'OCR relus sur gros plan : 75mL, 2,1V, r=1,3m, N=1000, μ0=4π.10^-7, 0,5T présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "le fichier du sujet de cette épreuve manque sur le serveur : l'énoncé est lu sur les pages 1-2 du fichier corrigé (recueil Annales 2005-2014, pages 15-16), le corrigé commence page 3",
+   "texte saisi avec un filigrane de site en diagonale, mots couverts relus à fort agrandissement",
+   "exercice 2, couple de l'éthylamine : l'indice de H est imprimé flou (5 ou 6)",
+   "5 retenu car le texte nomme l'éthylamine et la question 6 écrit CH3CH2NH3+",
+   "C1 et C2 désignent d'autres grandeurs dans l'exercice 1 et dans l'exercice 2, comme dans le sujet",
+   "coquilles du sujet gardées : « dévient », « en suite », « au tour », « nombre totale », « différence de potentielle », « l'axe Δ soit »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2007_sc": {
   "date": "2026-12-23",
   "pdf": "PC_D_2007_sc_sujet.pdf",
