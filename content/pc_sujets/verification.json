@@ -1,4 +1,26 @@
 {
+ "PC_C_2016_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2016_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2016_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.898,
+  "mots_retrouves_ocr": 0.986,
+  "mots_exacts_ocr": 0.968,
+  "mots_compares": 784,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : noms, obtient, 65%, 1.2, 40rad/s présents",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 4 question 5.1 : un mot effacé après « l'équation de la » marqué [?]",
+   "exercice 5 question 2.4.2 : indice de Z illisible marqué [?]",
+   "« déphase », « Quelle est des deux tensions » et « Lorsque que » sont des coquilles du sujet, gardées",
+   "exercice 3 identique à l'exercice 3 de D 2016 SN (même énoncé, plus la question 2.3.3)"
+  ],
+  "relecteur": null
+ },
  "PC_C_2017_sc": {
   "date": "2026-12-23",
   "pdf": "PC_C_2017_sc_sujet.pdf",
