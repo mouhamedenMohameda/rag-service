@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2019 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, MCU, OPT, ORG, OSC, PHOTO, RLC  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, OPT, ORG, OSC, PHOTO, RLC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -614,7 +614,7 @@ $$V_0 = \sqrt{\frac{2qU_0}{m}} = \sqrt{\frac{2eU_0}{6m_p}} = \sqrt{\frac{2 \time
 - On projette sur la tangente : $0 = ma_t$ ; l'accélération tangentielle est nulle, $a_t = \dfrac{dV}{dt} = 0 \Rightarrow V = cste$ : le mouvement est uniforme.
 - En projetant sur la normale : $qV_0B = \dfrac{mV_0^2}{r} \Rightarrow r = \dfrac{mV_0}{qB} = \dfrac{6m_pV_0}{eB}$.
 
-A.N. : $r = \dfrac{6 \times 1{,}67 \times 10^{-27} \times 2 \times 10^5}{1{,}6 \times 10^{-19} \times 0{,}25} \approx 5 \times 10^{-2}\ \text{m}$.
+Application numérique : $r = \dfrac{6 \times 1{,}67 \times 10^{-27} \times 2 \times 10^5}{1{,}6 \times 10^{-19} \times 0{,}25} \approx 5 \times 10^{-2}\ \text{m}$.
 
 **2.3.** La déviation angulaire $\alpha$ est l'angle entre $\vec{V}_0$ (en O) et la vitesse de sortie $\vec{V}_S$ (en S). Calcul : $\sin\alpha = \dfrac{l}{r} = \dfrac{10^{-2}}{5 \times 10^{-2}} = 0{,}2 \Rightarrow \alpha \approx 11{,}5°$.
 
@@ -629,7 +629,7 @@ $$y = \frac{F}{2mV_0^2\cos^2\alpha}x^2 - x\tan\alpha = \frac{eE}{12m_pV_0^2\cos^
 
 **3.3.** L'ion sort par le point S ($x = l'$, $y = 0$) :
 $$0 = \frac{eE}{12m_pV_0^2\cos^2\alpha}l'^2 - l'\tan\alpha \Leftrightarrow \frac{eEl'}{12m_pV_0^2\cos^2\alpha} = \tan\alpha \Rightarrow V_0 = \sqrt{\frac{eEl'}{6m_p\sin 2\alpha}}$$
-A.N. : $V_0 = \sqrt{\dfrac{1{,}6 \times 10^{-19} \times 2{,}5 \times 10^4 \times 0{,}2}{6 \times 1{,}67 \times 10^{-27} \times \sin 30°}} \approx 4 \times 10^5\ \text{m/s}$.
+Application numérique : $V_0 = \sqrt{\dfrac{1{,}6 \times 10^{-19} \times 2{,}5 \times 10^4 \times 0{,}2}{6 \times 1{,}67 \times 10^{-27} \times \sin 30°}} \approx 4 \times 10^5\ \text{m/s}$.
 
 **3.4.** L'ordonnée du point S' le plus bas de la trajectoire ($V_y = 0$), d'après la relation indépendante du temps $-V_{0y}^2 = 2a_y(y_{S'} - y_0)$ :
 $$y_{S'} = -\frac{V_0^2\sin^2\alpha}{2\frac{F}{m}} = -\frac{6m_pV_0^2\sin^2\alpha}{2eE} = -\frac{6 \times 1{,}67 \times 10^{-27} \times (4 \times 10^5)^2 \times \sin^2 15°}{2 \times 1{,}6 \times 10^{-19} \times 2{,}5 \times 10^4} \approx -1{,}34 \times 10^{-2}\ \text{m}$$
@@ -726,6 +726,277 @@ La largeur de la bande passante : $\Delta f = \dfrac{f_0}{Q} = \dfrac{148}{7{,}7
 """, RLC, "fichier", note="Le schéma du montage est décrit en mots. Le fichier donne L = 0,187 H ; le calcul donne 0,19 H. Les données de l'énoncé ne sont pas cohérentes entre elles : avec R + r = 407,5 Ω et C = 6,1 µF, la formule Q = 1/((R + r)Cω0) donnerait 0,43 ; on suit le corrigé officiel, Q = UC/U0 = 7,7.")
 
 
+# ═══════════════════════════════ C 2019 — session complémentaire ══════════════
+# Fichier PC_C_2019_sc_corrige.pdf : corrigé de la session complémentaire 2019,
+# sans restriction d'usage, qui s'arrête à l'exercice 4 → ex1-4 transcrits,
+# ex5 absent du fichier → corrigé BacUp.
+
+_add("bac-c-2019-sc-pc-ex1", r"""
+EXERCICE 1(3,5pts)
+
+On introduit dans un ballon 0,9 mol de propan-1-ol et n moles d'acide méthanoïque et quelques gouttes d'acide sulfurique concentré.
+
+Le mélange ainsi obtenu est reparti équitablement en 10 tubes à essais numérotés de 1 à 10.
+
+A l'instant de date t = 0s, on place les tubes à essais dans un bain-marie à 80°C.
+
+L'analyse de ces mélanges réactionnels au cours du temps permet de tracer la courbe de la figure ci-contre représentant l'évolution de la quantité de matière d'eau formée en fonction du temps.
+
+*D'après la courbe :* $n_{eau}$ (mol) dans un tube en fonction de $t$ (min) ; la courbe part de l'origine et tend vers $0{,}06\ \text{mol}$ ; la tangente tracée au point d'abscisse $t = 40\ \text{min}$ coupe l'axe des ordonnées vers $0{,}047\ \text{mol}$ (lecture approchée).
+
+**1.** Ecrire l'équation chimique qui symbolise cette réaction en utilisant les formules semi-développées. Donner le nom de cette réaction et préciser le nom du produit organique obtenu.
+
+**2.1.** Montrer que l'avancement final dans le mélange initial lorsque l'équilibre dynamique est atteint, a pour valeur $x_f = 0{,}6mol$.
+
+**2.2.** Donner l'expression de la constante d'équilibre K en fonction de $x_f$ et n. Calculer n si K = 4.
+
+**3.** Calculer la vitesse de formation de l'eau à l'instant t=40min, en déduire la vitesse de la réaction à cet instant.
+
+""", r"""
+**1.** L'équation de la réaction :
+$$HCOOH + CH_3-CH_2-CH_2OH \rightleftharpoons HCOO-CH_2-CH_2-CH_3 + H_2O$$
+La réaction est une estérification. L'ester est le méthanoate de propyle.
+
+**2.1.** Comme pour chaque tube $x_f = 0{,}06\ \text{mol}$ et que le mélange initial a été divisé en 10 tubes, l'avancement final dans le mélange initial serait $x_f = 10 \times 0{,}06 = 0{,}6\ \text{mol}$.
+
+**2.2.** L'expression de la constante d'équilibre :
+
+| État | Avancement | $HCOOH$ | $C_3H_7OH$ | $HCOOC_3H_7$ | $H_2O$ |
+|---|---|---|---|---|---|
+| initial | 0 | $n$ | $0{,}9$ | 0 | 0 |
+| final | $x_f$ | $n - x_f$ | $0{,}9 - x_f$ | $x_f$ | $x_f$ |
+
+$$K = \frac{(n_E)_{éq}(n_{eau})_{éq}}{(n_{ac})_{éq}(n_{al})_{éq}} = \frac{x_f^2}{(0{,}9 - x_f)(n - x_f)} \Rightarrow n = \frac{x_f^2}{K(0{,}9 - x_f)} + x_f = \frac{0{,}36}{4 \times 0{,}3} + 0{,}6 = 0{,}9\ \text{mol}$$
+
+**3.** La vitesse de formation de l'eau à $t = 40\ \text{min}$ est le coefficient directeur de la tangente à la courbe en ce point : $V_f(40) = \dfrac{n_2 - n_1}{t_2 - t_1} = 2{,}5 \times 10^{-4}\ \text{mol/min}$.
+
+La vitesse de la réaction : $V = \dfrac{V_f}{1} \Rightarrow V = V_f = 2{,}5 \times 10^{-4}\ \text{mol/min}$.
+""", ORG, "fichier", chapitres=[CIN])
+
+_add("bac-c-2019-sc-pc-ex2", r"""
+EXERCICE 2(3,5pts)
+
+Toutes les solutions sont utilisées à 25°C où $K_e=10^{-14}$.
+
+On dispose d'une solution aqueuse $S_B$ d'une base B de concentration molaire $C_B$ et d'une solution aqueuse $S_A$ d'acide chlorhydrique de concentration molaire $C_A$.
+
+On réalise le dosage d'un volume $V_B=30cm^3$ de la solution $S_B$ par la solution $S_A$ et on suit l'évolution du pH au cours du dosage à l'aide d'un pH-mètre préalablement étalonné.
+
+**1.** Le dispositif nécessaire à ce dosage est représenté sur la figure1. Attribuer à chaque nombre sur la figure le nom correspondant.
+
+**2.** Les résultats du dosage ont permis de tracer la courbe de la figure 2.
+
+*D'après la figure 2 :* $pH = 11{,}9$ pour $V_A = 0$ ; $pH = 10{,}8$ pour $V_A = 7{,}5\ \text{mL}$ ; point d'équivalence E pour $V_{AE} = 15\ \text{mL}$.
+
+**2.1.** Justifier que B est une base faible et déterminer son $pK_A$.
+
+**2.2.** Montrer que $C_B$ est égale à $10^{-1}mol.L^{-1}$.
+
+**2.3.** Déterminer la valeur de $C_A$.
+
+**3.** Ecrire l'équation de la réaction du dosage.
+
+**4.** Calculer la valeur du $pH_E$ du mélange réactionnel à l'équivalence.
+
+""", r"""
+**1.** Attribution des noms : ① burette graduée ; ② pH-mètre ; ③ solution basique $S_B$ ; ④ barreau aimanté ; ⑤ agitateur magnétique.
+
+**2.1.** La base est faible car la première partie de la courbe est incurvée (la courbe présente deux points d'inflexion) et la chute du pH n'est pas importante.
+
+Le $pK_A$ est l'ordonnée du point d'abscisse $\dfrac{V_{AE}}{2} = 7{,}5\ \text{mL}$ (demi-équivalence) ; d'après la courbe, $pK_A = 10{,}8$.
+
+**2.2.** Calcul de $C_B$ : pour une base faible, $pH = \dfrac{1}{2}(pK_e + pK_A + \log C_B)$, donc
+$$\log C_B = 2pH - 14 - pK_A \Rightarrow C_B = 10^{2pH - pK_A - 14} = 10^{2 \times 11{,}9 - 10{,}8 - 14} = 10^{-1}\ \text{mol/L}$$
+
+**2.3.** Calcul de $C_A$ : à l'équivalence, $n_A = n_B \Leftrightarrow C_AV_{AE} = C_BV_B \Rightarrow C_A = \dfrac{C_BV_B}{V_{AE}} = \dfrac{10^{-1} \times 30}{15} = 2 \times 10^{-1}\ \text{mol/L}$.
+
+**3.** L'équation de la réaction du dosage : $B + H_3O^+ \rightarrow BH^+ + H_2O$.
+
+**4.** Calcul de $pH_E$ : à l'équivalence, la solution contient l'acide faible $BH^+$ à la concentration $C = \dfrac{C_BV_B}{V_{AE} + V_B} = \dfrac{10^{-1} \times 30}{45} = \dfrac{2}{3} \times 10^{-1}\ \text{mol/L}$, d'où
+$$pH_E = \frac{1}{2}(pK_A - \log C) \approx 5{,}99 \approx 6$$
+""", AB, "fichier", note="Le fichier donne pHE = 5,985 ≈ 6 ; le calcul donne 5,988, soit 5,99 ≈ 6.")
+
+_add("bac-c-2019-sc-pc-ex3", r"""
+EXERCICE 3(4pts)
+
+Dans cet exercice on utilise la « dualité » de la lumière qui est considérée tour à tour comme onde ou corpuscule.
+
+**1.** L'aspect ondulatoire
+
+On désire retrouver la longueur d'onde d'une source laser He-Ne du laboratoire d'un lycée avec le dispositif interférentiel des fentes de Young. Dans ce dispositif la source laser S éclaire deux fentes secondaires $S_1$ et $S_2$ distantes de a=2mm. La source S est située sur la médiatrice de $S_1S_2$. L'écran d'observation E est parallèle au plan $S_1S_2$ et situé à une distance D=2m de ce plan (voir fig1).
+
+**1.1.** Qu'observe-t-on sur l'écran dans la région commune aux deux faisceaux ?
+
+**1.2.** Définir l'interfrange i et calculer sa valeur si la distance correspondante à 3 interfranges est d = 1,5 mm.
+
+Préciser la nature des franges dont les milieux sont situés aux points d'abscisses respectives $x_1=1mm$ et $x_2=1{,}75mm$.
+
+**1.3.** Calculer, la longueur d'onde $\lambda$ du laser He-Ne de ce laboratoire.
+
+**2.** L'aspect corpusculaire
+
+On éclaire une cellule photoélectrique par des radiations lumineuses de longueur d'onde $\lambda= 0{,}6\mu m$ (voir fig2).
+
+Le travail d'extraction du métal constituant la cathode de la cellule est $W_0 = 1{,}875$ eV.
+
+**2.1.** Définir l'effet photoélectrique.
+
+**2.2.** Définir la longueur d'onde seuil $\lambda_0$ de la cathode. Déterminer sa valeur. Comparer $\lambda_0$ avec la longueur d'onde $\lambda$ des radiations éclairant la cellule. Conclure.
+
+**2.3.** Déterminer, l'énergie cinétique maximale de sortie d'un électron extrait de la cathode de la cellule et calculer sa vitesse.
+
+**2.4.** Définir le potentiel d'arrêt et calculer sa valeur.
+
+Données : $m_{e^-} = 9{,}1.10^{-31}$ kg ; Constante de Planck : $h = 6{,}62.10^{-34}$ J.s ; Célérité de la lumière: $c = 3.10^8 m.s^{-1}$ ; $1 eV = 1{,}6.10^{-19}$ J
+
+""", r"""
+**1.1.** La source émettant une lumière monochromatique, on observe dans la zone commune aux deux faisceaux un système de franges alternativement brillantes et sombres (franges d'interférence).
+
+**1.2.** L'interfrange i est la distance séparant les milieux de deux franges consécutives de même nature.
+
+Calcul : $d = 3i \Rightarrow i = \dfrac{d}{3} = \dfrac{1{,}5}{3} = 0{,}5\ \text{mm} = 0{,}5 \times 10^{-3}\ \text{m}$.
+
+Nature des franges : $\dfrac{x_1}{i} = \dfrac{1}{0{,}5} = 2 = k$ (entier) et $\dfrac{x_2}{i} = \dfrac{1{,}75}{0{,}5} = 3{,}5 = \dfrac{2k + 1}{2}$ ; donc $x_1$ est le milieu d'une frange brillante et $x_2$ le milieu d'une frange obscure.
+
+**1.3.** Calcul de $\lambda$ : $i = \dfrac{\lambda D}{a} \Rightarrow \lambda = \dfrac{ai}{D} = \dfrac{2 \times 10^{-3} \times 0{,}5 \times 10^{-3}}{2} = 0{,}5\ \mu\text{m}$.
+
+**2.1.** L'effet photoélectrique est l'émission d'électrons par un métal convenablement éclairé.
+
+**2.2.** La longueur d'onde seuil $\lambda_0$ est la longueur d'onde de la radiation dont l'énergie du photon est l'énergie minimale (travail d'extraction) à fournir au métal pour lui arracher des électrons.
+
+Calcul : $W_0 = \dfrac{hc}{\lambda_0} \Rightarrow \lambda_0 = \dfrac{hc}{W_0} = \dfrac{6{,}62 \times 10^{-34} \times 3 \times 10^8}{1{,}875 \times 1{,}6 \times 10^{-19}} = 0{,}662\ \mu\text{m}$.
+
+Comparaison : $\lambda_0 > \lambda$ ; conclusion : il y a effet photoélectrique.
+
+**2.3.** L'énergie cinétique maximale : $E_C = h\nu - W_0 = \dfrac{hc}{\lambda} - W_0 = 3{,}31 \times 10^{-19} - 3 \times 10^{-19} = 0{,}31 \times 10^{-19}\ \text{J}$.
+
+Déduction de la vitesse : $E_C = \dfrac{1}{2}mv_C^2 \Rightarrow v_C = \sqrt{\dfrac{2E_C}{m}} = \sqrt{\dfrac{2 \times 0{,}31 \times 10^{-19}}{9{,}1 \times 10^{-31}}} \approx 2{,}6 \times 10^5\ \text{m/s}$.
+
+**2.4.** Le potentiel d'arrêt $U_0$ est la valeur de la tension $U_{AC}$ qui permet aux électrons d'être arrêtés au niveau de l'anode.
+
+Théorème de l'énergie cinétique entre la cathode et l'anode : $E_{cA} - E_{cC} = q(V_C - V_A) = -e(V_C - V_A) = e(V_A - V_C) = eU_{AC}$, donc $U_{AC} = \dfrac{m}{2e}(v^2 - v_C^2)$. Les électrons sont arrêtés ($v = 0$) pour
+$$U_0 = \frac{m}{2e}(0^2 - v_C^2) = -\frac{E_C}{e} = -\frac{0{,}31 \times 10^{-19}}{1{,}6 \times 10^{-19}} \approx -0{,}19\ \text{V}$$
+""", OPT, "fichier", chapitres=[PHOTO])
+
+_add("bac-c-2019-sc-pc-ex4", r"""
+EXERCICE 4(4,5pts)
+
+La résistance de l'air est négligeable, $g=10m/s^2$.
+
+**1.** Un solide S, supposé ponctuel de masse m=0,2kg glisse le long de la ligne de plus grande pente AB d'un plan incliné d'un angle $\alpha=10°$ par rapport au plan horizontal. Le solide est abandonné sans vitesse au sommet A du plan incliné.
+
+A l'aide d'un chronomètre électronique, on mesure les durées $\theta$ des différents parcours sur le plan incliné.
+
+Les résultats sont indiqués dans le tableau :
+
+| Distances parcourues en m | $AA_1=0{,}2$ | $A_1A_2=0{,}4$ | $A_2A_3=1$ | $A_3A_4=1{,}6$ | $A_4A_5=2$ |
+|---|---|---|---|---|---|
+| Durée du parcours en s | $\theta_1=0{,}63$ | $\theta_2=0{,}89$ | $\theta_3=1{,}42$ | $\theta_4=1{,}79$ | $\theta_5=2$ |
+
+**1.1.** Sachant que la représentation $d=f(\theta^2)$ donne une droite montrer que l'affirmation « le mouvement rectiligne de S est uniformément accéléré » est exacte. Quelle valeur peut-on alors adopter pour l'accélération expérimentale $a_1$ de S ?
+
+**1.2.** Les frottements étant supposés négligeables, exprimer littéralement puis calculer l'accélération théorique $a_2$ du mouvement du solide S. L'hypothèse est-elle vérifiée ? Si non, en déduire l'intensité de la force de frottement f exercée par le plan P sur le solide S.
+
+**2.** Le solide arrive au point O considéré comme origine de l'axe X'X avec une vitesse $V_0$ à la date t=0. La vitesse de S à un instant t est liée à l'abscisse X de S par la relation $V^2 = 2X+1$.
+
+**2.1.** En appliquant le théorème de l'énergie cinétique au solide entre le point O et un point M d'abscisse X, établir l'expression de $V^2$ en fonction de X, f, m, g, $\alpha$ et $V_0$.
+
+**2.2.** Retrouver la valeur de la force de frottement f et déterminer la valeur de la vitesse $V_0$.
+
+**3.** Le plan P est raccordé en B à un autre plan P' incliné d'un angle $\alpha' =20°$ par rapport au plan horizontal (voir fig). Le solide S quitte le plan P au point B d'abscisse $X_B=1{,}5m$.
+
+**3.1.** Dans le repère $(B;\vec{i};\vec{j})$ établir en fonction de $V_B$ ; $\alpha$ et g l'expression de l'équation de la trajectoire de S entre l'instant origine où il quitte P et l'instant où il rencontre P'.
+
+**3.2.** Déterminer numériquement la distance d=BI entre le point B et le point d'impact I du solide sur le plan P'.
+
+""", r"""
+**1.1.** Nature du mouvement : l'équation de la droite est de la forme $d = p\theta^2$, avec p le coefficient directeur de la droite. D'après le tableau (distances comptées depuis A) :
+$$p = \frac{d_1}{\theta_1^2} = \frac{d_2}{\theta_2^2} = \frac{d_3}{\theta_3^2} = \frac{d_4}{\theta_4^2} = \frac{d_5}{\theta_5^2} \approx 0{,}5\ \text{m/s}^2$$
+Le mouvement est rectiligne uniformément varié, d'équation $d = \dfrac{1}{2}a_1t^2$, d'où $a_1 = 2p = 1\ \text{m/s}^2$.
+
+**1.2.** Expression de $a_2$ si les frottements sont négligeables : $\sum \vec{F} = m\vec{a}_2 \Leftrightarrow \vec{P} + \vec{R} = m\vec{a}_2$. On projette suivant X'X : $mg\sin\alpha = ma_2 \Leftrightarrow a_2 = g\sin\alpha = 10 \times \sin 10° \approx 1{,}74\ \text{m/s}^2$.
+
+Comme $a_1 \neq a_2$, l'hypothèse n'est pas vérifiée : il y a une force de frottement f, telle que $f = m(a_2 - a_1) = 0{,}2 \times (1{,}74 - 1) \approx 0{,}15\ \text{N}$.
+
+**2.1.** L'expression de $V^2$ (théorème de l'énergie cinétique entre O et M) :
+$$\Delta E_C = \sum W_{\vec{F}} \Leftrightarrow \frac{1}{2}mV^2 - \frac{1}{2}mV_0^2 = mgX\sin\alpha - fX \Rightarrow V^2 = 2X\left(g\sin\alpha - \frac{f}{m}\right) + V_0^2$$
+
+**2.2.** Par identification avec l'expression $V^2 = 2X + 1$, on obtient :
+- $g\sin\alpha - \dfrac{f}{m} = 1 \Leftrightarrow f = m(g\sin\alpha - 1) \approx 0{,}15\ \text{N}$ ;
+- $V_0^2 = 1 \Rightarrow V_0 = 1\ \text{m/s}$.
+
+**3.1.** Étude du mouvement après B. Au point B, $V_B^2 = 2X_B + 1 = 2 \times 1{,}5 + 1 = 4 \Rightarrow V_B = 2\ \text{m/s}$.
+
+Conditions initiales (axe $\vec{j}$ orienté vers le bas) : $x_0 = 0$, $y_0 = 0$ ; $V_{Bx} = V_B\cos\alpha$, $V_{By} = V_B\sin\alpha$.
+
+En appliquant la R.F.D. : $\sum \vec{F}_{ext} = m\vec{a} \Leftrightarrow \vec{P} = m\vec{a} \Rightarrow \vec{a} = \vec{g}$ :
+$$a_x = 0,\ a_y = g \ ; \quad V_x = V_B\cos\alpha,\ V_y = gt + V_B\sin\alpha \ ; \quad x = (V_B\cos\alpha)t \ (1),\ y = \frac{1}{2}gt^2 + (V_B\sin\alpha)t \ (2)$$
+L'équation de la trajectoire : (1) donne $t = \dfrac{x}{V_B\cos\alpha}$ ; en remplaçant dans (2), on trouve :
+$$y = \frac{g}{2V_B^2\cos^2\alpha}x^2 + x\tan\alpha \quad (3)$$
+
+**3.2.** Les coordonnées du point I sont liées par la relation $\tan\alpha' = \dfrac{y_I}{x_I} \Rightarrow y_I = x_I\tan\alpha'$, avec $x_I = BI\cos\alpha'$. En remplaçant dans (3), il vient :
+$$\tan\alpha' = \frac{gBI\cos\alpha'}{2V_B^2\cos^2\alpha} + \tan\alpha \Rightarrow BI = \frac{2V_B^2\cos^2\alpha(\tan\alpha' - \tan\alpha)}{g\cos\alpha'} = \frac{2 \times 4 \times \cos^2 10° \times (\tan 20° - \tan 10°)}{10 \times \cos 20°} \approx 0{,}155\ \text{m}$$
+""", CH, "fichier", chapitres=[MCU], note="Le tableau de l'énoncé note les distances AA1, A1A2… mais ce sont les distances depuis A (AA1 = 0,2 ; AA2 = 0,4 ; … ; AA5 = 2 m), seules compatibles avec d/θ² ≈ 0,5. Le fichier arrondit a2 à 1,7 m/s² et trouve f = 0,14 N ; avec a2 = 1,74 m/s², f ≈ 0,15 N. Le fichier donne BI = 0,149 m ; le calcul donne 0,155 m. Le titre « après C » du fichier est corrigé en « après B ».")
+
+_add("bac-c-2019-sc-pc-ex5", r"""
+EXERCICE 5(4,5pts)
+
+On déplace un barreau aimanté devant la face A d'une bobine branchée au bornes d'un résistor de résistance R comme le montre la figure 1.
+
+**1.** Lors du déplacement de l'aimant, le voltmètre indique une tension $U_{DC}$ positive.
+
+*D'après la figure 1 :* la borne A de la bobine (côté aimant, pôle N face à A) est reliée à D, la borne B à C ; le résistor R est entre C et D, le voltmètre à ses bornes.
+
+**1.1.** Préciser le signe de la f.e.m $e=V_A - V_B$.
+
+**1.2.** En déduire le sens du courant électrique induit dans la bobine.
+
+**1.3.** Représenter les champs $\vec{b}$ induit et $\vec{B}$ inducteur à l'intérieur de la bobine.
+
+**2.** On fait circuler dans la bobine d'inductance L et de résistance négligeable un courant variable pour déterminer expérimentalement son inductance L. Pour cela on utilise le schéma de la figure 2 :
+
+**2.1.** On visualise les tensions $u_{AM}$ sur la voie $Y_1$ et $u_{BM}$ sur la voie $Y_2$ d'un oscilloscope; on obtient sur l'écran les courbes de la figure 3.
+
+*D'après la figure 3 :* une courbe triangulaire, nulle à $t = 0$, qui monte jusqu'à $2$ div à $t = 10\ \text{ms}$, descend jusqu'à $-2$ div à $t = 30\ \text{ms}$ (période $40\ \text{ms}$) ; une courbe en créneaux à $-1$ div sur $[0 ; 10\ \text{ms}]$ et à $+1$ div sur $[10 ; 30\ \text{ms}]$ (lecture approchée).
+
+**2.1.1.** Associer chaque courbe à la tension qui lui correspond.
+
+**2.1.2.** Exprimer $u_{BM}$ en fonction de $u_{AM}$.
+
+**2.1.3.** En utilisant l'intervalle de temps [0 ; 20ms], déduire la valeur de l'inductance L de la bobine si $R=200\Omega$.
+
+**2.2.** Trouver sur le même intervalle de temps l'expression de i(t) et en déduire la valeur de la f.e.m d'auto-induction e sur cet intervalle.
+
+fig3 : sensibilité horizontale: 10ms/div ; sensibilité verticale: 1V/div pour la voie Y1 ; 0,1V/div pour la voie Y2
+
+""", r"""
+**1.1.** Les bornes A et B de la bobine sont reliées aux points D et C par des fils de connexion : $V_A = V_D$ et $V_B = V_C$. Donc $e = V_A - V_B = V_D - V_C = U_{DC} > 0$ : la f.é.m. est positive, A est le pôle positif de la bobine qui joue le rôle de générateur.
+
+**1.2.** Dans le résistor, le courant circule du potentiel le plus élevé vers le moins élevé, de D vers C. Le courant induit sort donc de la bobine par A et y entre par B : dans la bobine, il circule de B vers A.
+
+**1.3.** Le champ inducteur $\vec{B}$ : les lignes de champ sortent par le pôle nord de l'aimant, qui est face à A ; à l'intérieur de la bobine, $\vec{B}$ est dirigé de A vers B.
+
+Le champ induit $\vec{b}$ s'oppose, d'après la loi de Lenz, à la variation du flux qui lui donne naissance :
+- si l'aimant s'approche de la face A, le flux augmente et $\vec{b}$ est de sens contraire à $\vec{B}$ (dirigé de B vers A) ;
+- si l'aimant s'éloigne, le flux diminue et $\vec{b}$ a le même sens que $\vec{B}$ (dirigé de A vers B).
+
+Le sens de $\vec{b}$ est aussi celui donné par la règle de la main droite appliquée au courant induit (de B vers A dans les spires).
+
+**2.1.1.** La voie $Y_1$ visualise $u_{AM} = Ri$, image de l'intensité ; i varie linéairement : c'est la courbe triangulaire. La voie $Y_2$ visualise $u_{BM}$, proportionnelle à $\dfrac{di}{dt}$, constante par morceaux : c'est la courbe en créneaux.
+
+**2.1.2.** Avec le courant i orienté de A vers M dans le résistor puis de M vers B dans la bobine (de résistance négligeable) :
+$$u_{AM} = Ri \ ; \quad u_{MB} = L\frac{di}{dt} \Rightarrow u_{BM} = -L\frac{di}{dt} = -\frac{L}{R}\frac{du_{AM}}{dt}$$
+
+**2.1.3.** Sur $[0 ; 10\ \text{ms}]$, $u_{AM}$ passe de 0 à $2\ \text{div} \times 1\ \text{V/div} = 2\ \text{V}$ : $\dfrac{du_{AM}}{dt} = \dfrac{2}{10 \times 10^{-3}} = 200\ \text{V/s}$, et $u_{BM} = -1\ \text{div} \times 0{,}1\ \text{V/div} = -0{,}1\ \text{V}$. D'où
+$$L = -\frac{Ru_{BM}}{\frac{du_{AM}}{dt}} = -\frac{200 \times (-0{,}1)}{200} = 0{,}1\ \text{H}$$
+On trouve la même valeur sur $[10 ; 30\ \text{ms}]$ : $\dfrac{du_{AM}}{dt} = \dfrac{-4}{20 \times 10^{-3}} = -200\ \text{V/s}$ et $u_{BM} = +0{,}1\ \text{V}$.
+
+**2.2.** Sur $[0 ; 10\ \text{ms}]$ : $u_{AM} = 200t$, d'où $i(t) = \dfrac{u_{AM}}{R} = \dfrac{200t}{200} = t$ (i en A, t en s). La f.é.m. d'auto-induction : $e = -L\dfrac{di}{dt} = -0{,}1 \times 1 = -0{,}1\ \text{V}$.
+
+Sur $[10 ; 20\ \text{ms}]$ (portion descendante) : $u_{AM} = -200t + 4$, d'où $i(t) = -t + 0{,}02$ et $e = -L\dfrac{di}{dt} = +0{,}1\ \text{V}$.
+""", IND, "bacup", note="Corrigé BacUp : le fichier s'arrête à l'exercice 4. Le sens de déplacement de l'aimant n'est pas précisé par l'énoncé : les deux cas sont traités en 1.3. Sur la figure 3, la tension triangulaire change de pente à t = 10 ms ; l'intervalle [0 ; 20 ms] de l'énoncé est donc traité en deux portions.")
+
+
 CHECKS = {
     "bac-d-2019-sn-pc-ex1": [
         "close(Rational(1, 10)*50/100, 5*10**-2) and close(2*10**-2*100/50, 4*10**-2)",
@@ -789,5 +1060,26 @@ CHECKS = {
     "bac-c-2019-sn-pc-ex5": [
         "close(Rational(15, 2), Rational(75, 10)) and abs(N(1/(4*pi**2*148**2*Rational(61, 10)*10**-6)) - Rational(19, 100)) < 0.002",
         "abs(N(2/Rational(4075, 10)) - 5*10**-3) < 10**-4 and close(Rational(154, 10)/2, Rational(77, 10)) and abs(N(148/Rational(77, 10)) - Rational(192, 10)) < 0.05",
+    ],
+    "bac-c-2019-sc-pc-ex1": [
+        "close(10*Rational(6, 100), Rational(6, 10)) and close(Rational(36, 100)/(4*Rational(3, 10)) + Rational(6, 10), Rational(9, 10)) and close(Rational(36, 100)/(Rational(3, 10)*Rational(3, 10)), 4)",
+    ],
+    "bac-c-2019-sc-pc-ex2": [
+        "close(10**(2*Rational(119, 10) - Rational(108, 10) - 14), Rational(1, 10)) and close(Rational(1, 10)*30/15, Rational(2, 10))",
+        "abs(N(Rational(1, 2)*(Rational(108, 10) - log(Rational(1, 10)*30/45, 10))) - Rational(599, 100)) < 0.005",
+    ],
+    "bac-c-2019-sc-pc-ex3": [
+        "close(Rational(15, 10)/3, Rational(1, 2)) and close(1/Rational(1, 2), 2) and close(Rational(175, 100)/Rational(1, 2), Rational(7, 2)) and close(2*10**-3*Rational(5, 10)*10**-3/2, Rational(5, 10)*10**-6)",
+        "abs(N(Rational(662, 100)*10**-34*3*10**8/(Rational(1875, 1000)*Rational(16, 10)*10**-19)) - Rational(662, 1000)*10**-6) < 10**-9",
+        "abs(N(Rational(662, 100)*10**-34*3*10**8/(Rational(6, 10)*10**-6) - 3*10**-19) - Rational(31, 100)*10**-19) < 10**-22 and abs(N(sqrt(2*Rational(31, 100)*10**-19/(Rational(91, 10)*10**-31))) - Rational(26, 10)*10**5) < 2000 and abs(N(Rational(31, 100)/Rational(16, 10)) - Rational(19, 100)) < 0.005",
+    ],
+    "bac-c-2019-sc-pc-ex4": [
+        "abs(N(Rational(2, 10)/Rational(63, 100)**2) - Rational(1, 2)) < 0.01 and abs(N(Rational(16, 10)/Rational(179, 100)**2) - Rational(1, 2)) < 0.01 and close(2/Rational(2, 1)**2, Rational(1, 2))",
+        "abs(N(10*sin(pi/18)) - Rational(174, 100)) < 0.005 and abs(N(Rational(2, 10)*(10*sin(pi/18) - 1)) - Rational(15, 100)) < 0.005 and close(sqrt(2*Rational(15, 10) + 1), 2)",
+        "abs(N(2*4*cos(pi/18)**2*(tan(pi/9) - tan(pi/18))/(10*cos(pi/9))) - Rational(155, 1000)) < 0.001",
+    ],
+    "bac-c-2019-sc-pc-ex5": [
+        "close(2/(10*Rational(1, 1000)), 200) and close(-200*Rational(-1, 10)/200, Rational(1, 10)) and close(-4/(20*Rational(1, 1000)), -200)",
+        "close(200*Rational(1, 100)/200, Rational(1, 100)) and close(-Rational(1, 10)*1, -Rational(1, 10))",
     ],
 }
