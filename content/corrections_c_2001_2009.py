@@ -547,3 +547,271 @@ Donc $S = \left((1 + \sqrt{3})\ln\left(\dfrac{(1 + \sqrt{3})^2}{4}\right) - \ln 
     "integ(2/(1 + (x - 1)**2), 2, 1 + sqrt(3), pi/6)",
     "integ(-log((x**2 - 2*x + 2)/x**2), 2, 1 + sqrt(3), (1 + sqrt(3))*log((1 + sqrt(3))**2/4) - log(2) - pi/6)",
 ])
+
+_add("bac-c-2008-sn-math-ex1", FN, r"""
+$f(x) = x + \dfrac{1}{e^x + 1}$ ; $x \in \mathbb{R}$.
+
+**1. a)** Étude de $f$.
+
+- $D_f = \mathbb{R}$.
+- Limites aux bornes : $\lim\limits_{x \to -\infty} f(x) = -\infty$ ; $\lim\limits_{x \to +\infty} f(x) = +\infty$.
+- Dérivée et sens de variation : $f'(x) = 1 - \dfrac{e^x}{(e^x + 1)^2} = \dfrac{(e^x + 1)^2 - e^x}{(e^x + 1)^2} = \dfrac{e^{2x} + e^x + 1}{(e^x + 1)^2} > 0$.
+- Tableau de variations :
+
+| $x$ | $-\infty$ | | $+\infty$ |
+|---|---|---|---|
+| $f'(x)$ | | $+$ | |
+| $f(x)$ | $-\infty$ | $\nearrow$ | $+\infty$ |
+
+**b)** D'après le tableau de variation de $f$ : $f$ est continue et strictement croissante de $\mathbb{R}$ vers $\mathbb{R}$, alors $f$ réalise une bijection de $\mathbb{R}$ sur $J = \mathbb{R}$.
+
+**2. a)** $\lim\limits_{x \to -\infty} \big(f(x) - (x + 1)\big) = \lim\limits_{x \to -\infty} \left(\dfrac{1}{e^x + 1} - 1\right) = 1 - 1 = 0$. Donc la droite $D$ d'équation $y = x + 1$ est une asymptote oblique de $(C)$ en $-\infty$.
+
+**b)** $\lim\limits_{x \to +\infty} \big(f(x) - x\big) = \lim\limits_{x \to +\infty} \dfrac{1}{e^x + 1} = 0 \Rightarrow$ la droite $D'$ d'équation $y = x$ est une asymptote oblique de $(C)$ en $+\infty$.
+
+**c)** $f(x) - x = \dfrac{1}{e^x + 1} > 0 \Rightarrow x < f(x)$ ;
+
+$f(x) - (x + 1) = \dfrac{1}{e^x + 1} - 1 = \dfrac{-e^x}{e^x + 1} < 0 \Rightarrow f(x) < x + 1$ ;
+
+$\Rightarrow x \leq f(x) \leq x + 1$. Donc $(C)$ est au-dessus de $D'$ et au-dessous de $D$, c'est-à-dire $(C)$ est située entre $D$ et $D'$.
+
+**d)** $f(-x) + f(x) = -x + \dfrac{1}{e^{-x} + 1} + x + \dfrac{1}{e^x + 1} = \dfrac{1}{e^{-x} + 1} + \dfrac{1}{e^x + 1} = \dfrac{e^x}{1 + e^x} + \dfrac{1}{e^x + 1} = \dfrac{1 + e^x}{1 + e^x} = 1$
+
+$\Rightarrow (C)$ admet un centre de symétrie : $\Omega\left(0 ; \dfrac{1}{2}\right)$.
+
+**e)** $f(-0{,}7) \times f(-0{,}6) < 0$ par le calcul ($f(-0{,}7) \approx -0{,}03$ et $f(-0{,}6) \approx 0{,}05$) ; d'où $(C)$ coupe l'axe des abscisses en un point $A$ d'abscisse $x_0$ où $-0{,}7 < x_0 < -0{,}6$.
+
+**3.** Représentation graphique de $(C)$ : la courbe, croissante, est comprise entre les droites $y = x + 1$ et $y = x$, passe par $\Omega\left(0 ; \dfrac{1}{2}\right)$ et par $A$ (figure du corrigé non reproduite).
+""", note="Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 108). Complément : les valeurs approchées de f(−0,7) et f(−0,6).",
+   checks=[
+    "same(diff(x + 1/(exp(x) + 1), x), (exp(2*x) + exp(x) + 1)/(exp(x) + 1)**2)",
+    "same(1/(exp(-x) + 1) + 1/(exp(x) + 1), 1)",
+    "racine(x + 1/(exp(x) + 1), -0.7, -0.6)",
+])
+
+_add("bac-c-2008-sn-math-ex2", IN, r"""
+$\forall n \in \mathbb{N}^*$, $U_n = \displaystyle\int_1^e x^3(\ln x)^n\,dx$.
+
+**1. a)** $U_1 = \displaystyle\int_1^e x^3\ln x\,dx$ ; on pose $u'(x) = x^3$, $v(x) = \ln x \Rightarrow u(x) = \dfrac{1}{4}x^4$, $v'(x) = \dfrac{1}{x}$ :
+
+$$U_1 = \left[\dfrac{x^4}{4}\ln x\right]_1^e - \int_1^e \dfrac{x^4}{4} \times \dfrac{1}{x}\,dx = \dfrac{e^4}{4} - \dfrac{1}{4}\int_1^e x^3\,dx = \dfrac{e^4}{4} - \dfrac{e^4}{16} + \dfrac{1}{16} \Rightarrow U_1 = \dfrac{3e^4 + 1}{16}.$$
+
+**b)** $U_{n+1} - U_n = \displaystyle\int_1^e x^3(\ln x)^{n+1}\,dx - \int_1^e x^3(\ln x)^n\,dx = \int_1^e x^3(\ln x)^n(\ln x - 1)\,dx$.
+
+On a : $1 \leq x \leq e \Rightarrow 0 \leq \ln x \leq 1 \Rightarrow \ln x - 1 \leq 0 \Rightarrow x^3(\ln x)^n(\ln x - 1) \leq 0 \Rightarrow \displaystyle\int_1^e x^3(\ln x)^n(\ln x - 1)\,dx \leq 0 \iff U_{n+1} - U_n \leq 0 \iff (U_n)$ est décroissante.
+
+D'autre part : $1 \leq x \leq e \Rightarrow 0 \leq \ln x \leq 1 \Rightarrow x^3(\ln x)^n \geq 0 \Rightarrow U_n = \displaystyle\int_1^e x^3(\ln x)^n\,dx \geq 0$.
+
+$(U_n)$ est décroissante et minorée par $0$ ; on peut en déduire que $(U_n)$ est convergente.
+
+**2. a)** $U_n = \displaystyle\int_1^e x^3(\ln x)^n\,dx$ ; on pose $u'(x) = x^3$, $v(x) = (\ln x)^n \Rightarrow u(x) = \dfrac{1}{4}x^4$, $v'(x) = \dfrac{n(\ln x)^{n-1}}{x}$ :
+
+$$U_n = \left[\dfrac{x^4}{4}(\ln x)^n\right]_1^e - \dfrac{n}{4}\int_1^e x^3(\ln x)^{n-1}\,dx \Rightarrow U_n = \dfrac{e^4}{4} - \dfrac{n}{4}U_{n-1} \iff 4U_n = e^4 - nU_{n-1} \iff 4U_n + nU_{n-1} = e^4.$$
+
+**b)** $4U_2 + 2U_1 = e^4 \iff U_2 = \dfrac{e^4 - 2U_1}{4} \iff U_2 = \dfrac{e^4 - \frac{3e^4 + 1}{8}}{4} = \dfrac{5e^4 - 1}{32}$.
+
+$4U_3 + 3U_2 = e^4 \iff U_3 = \dfrac{e^4 - 3U_2}{4} \iff U_3 = \dfrac{e^4 - \frac{15e^4 - 3}{32}}{4} = \dfrac{17e^4 + 3}{128}$.
+
+**3. a)** $U_n \leq U_{n-1}$ car $(U_n)$ est décroissante $\Rightarrow nU_n \leq nU_{n-1} \iff 4U_n + nU_n \leq 4U_n + nU_{n-1} \iff (4 + n)U_n \leq e^4 \iff U_n \leq \dfrac{e^4}{4 + n}$ $\quad (1)$.
+
+- $4U_{n+1} + (n + 1)U_n = e^4$ ; $U_{n+1} \leq U_n \iff 4U_{n+1} \leq 4U_n \iff 4U_{n+1} + (n + 1)U_n \leq 4U_n + (n + 1)U_n \iff e^4 \leq (n + 5)U_n \iff \dfrac{e^4}{n + 5} \leq U_n$ $\quad (2)$.
+
+De (1) et (2) on a : $\forall n \in \mathbb{N}^*$, $\dfrac{e^4}{n + 5} \leq U_n \leq \dfrac{e^4}{4 + n}$.
+
+**b)** $\lim\limits_{n \to +\infty} \dfrac{e^4}{n + 5} = \lim\limits_{n \to +\infty} \dfrac{e^4}{n + 4} = 0 \Rightarrow \lim\limits_{n \to +\infty} U_n = 0$.
+
+On a : $\dfrac{ne^4}{n + 5} \leq nU_n \leq \dfrac{ne^4}{4 + n}$ ; $\lim\limits_{n \to +\infty} \dfrac{ne^4}{n + 5} = \lim\limits_{n \to +\infty} \dfrac{ne^4}{n + 4} = e^4 \Rightarrow \lim\limits_{n \to +\infty} nU_n = e^4$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 108-109). Coquille du corrigé corrigée : en 2.a) l'intégrale restante est écrite avec x au lieu de x³. "
+           "Pour n = 1, l'inégalité (1) utilise U₀ = ∫₁ᵉ x³ dx = (e⁴ − 1)/4 ; elle se vérifie directement : U₁ = (3e⁴ + 1)/16 ≤ e⁴/5."),
+   checks=[
+    "integ(x**3*log(x), 1, E, (3*E**4 + 1)/16)",
+    "integ(x**3*log(x)**2, 1, E, (5*E**4 - 1)/32)",
+    "integ(x**3*log(x)**3, 1, E, (17*E**4 + 3)/128)",
+    "all(E**4/(k + 5) <= Integral(x**3*log(x)**k, (x, 1, E)).evalf() <= E**4/(k + 4) for k in [1, 2, 3, 10])",
+])
+
+_add("bac-c-2008-sn-math-ex3", CPLX, r"""
+$P(z) = z^3 - (5 + 6i)z^2 + (-4 + 14i)z + 8 - 8i$.
+
+**1. a)** $P(1) = 1 - 5 - 6i - 4 + 14i + 8 - 8i = 9 - 9 + 14i - 14i = 0$.
+
+**b)** Le tableau suivant (schéma de Horner) donne les coefficients cherchés :
+
+| | $1$ | $-5 - 6i$ | $-4 + 14i$ | $8 - 8i$ |
+|---|---|---|---|---|
+| $1$ | | $1$ | $-4 - 6i$ | $-8 + 8i$ |
+| | $1$ | $-4 - 6i$ | $-8 + 8i$ | $0$ |
+
+Donc $P(z) = (z - 1)\big(z^2 - (4 + 6i)z - 8 + 8i\big)$.
+
+$P(z) = 0 \iff (z - 1)\big(z^2 - (4 + 6i)z - 8 + 8i\big) = 0 \iff z - 1 = 0 \iff z = 1$ ou $z^2 - (4 + 6i)z - 8 + 8i = 0$ ;
+
+$\Delta = (4 + 6i)^2 - 4(-8 + 8i) = 16 + 48i - 36 + 32 - 32i = 12 + 16i = (4 + 2i)^2$ ;
+
+$z_1 = \dfrac{4 + 6i - 4 - 2i}{2} = \dfrac{4i}{2} = 2i$ ; $\quad z_2 = \dfrac{4 + 6i + 4 + 2i}{2} = 4 + 4i$.
+
+$S = \{1 ; 2i ; 4 + 4i\}$.
+
+**2. a)** $z_G = \dfrac{2z_A - 2z_B - z_C}{2 - 2 - 1} \iff 2z_A - 2z_B - z_C = -z_G \iff 2(2i) - 2(1) - z_C = -6 \iff z_C = 4 + 4i$.
+
+$\dfrac{z_C - z_A}{z_B - z_A} = \dfrac{4 + 4i - 2i}{1 - 2i} = \dfrac{4 + 2i}{1 - 2i} = \dfrac{2i(1 - 2i)}{1 - 2i} = 2i \Rightarrow \arg\left(\dfrac{z_C - z_A}{z_B - z_A}\right) = \arg(2i) = \dfrac{\pi}{2}\ [2\pi]$
+
+$\Rightarrow$ le triangle $ABC$ est rectangle en $A$. (Figure : $A(0 ; 2)$, $B(1 ; 0)$, $C(4 ; 4)$, $G(6 ; 0)$.)
+
+**b)** $M \in \Gamma_1 \iff 2MA^2 - 2MB^2 - MC^2 = -10$ ; or, $G$ étant le barycentre de $\{(A, 2), (B, -2), (C, -1)\}$ (somme des coefficients $-1$) :
+
+$2MA^2 - 2MB^2 - MC^2 = -MG^2 + 2GA^2 - 2GB^2 - GC^2$.
+
+$GA^2 = |z_G - z_A|^2 = |6 - 2i|^2 = 36 + 4 = 40$ ; $GB^2 = |z_G - z_B|^2 = |6 - 1|^2 = 25$ ; $GC^2 = |z_G - z_C|^2 = |6 - 4 - 4i|^2 = |2 - 4i|^2 = 20$ ;
+
+$2MA^2 - 2MB^2 - MC^2 = -MG^2 + 10$.
+
+$M \in \Gamma_1 \iff -MG^2 + 10 = -10 \iff MG^2 = 20 \iff MG = 2\sqrt{5}$.
+
+Donc $\Gamma_1$ est le cercle de centre $G$ passant par $C$ (de rayon $2\sqrt{5}$).
+
+$M \in \Gamma_2 \iff MA^2 - MB^2 = -5 \iff \overrightarrow{MA}^2 - \overrightarrow{MB}^2 = -5 \iff (\overrightarrow{MA} - \overrightarrow{MB}) \cdot (\overrightarrow{MA} + \overrightarrow{MB}) = -5 \iff 2\overrightarrow{MI} \cdot \overrightarrow{BA} = -5$ avec $I$ milieu de $[AB]$ $\iff \overrightarrow{MI} \cdot \overrightarrow{BA} = -\dfrac{5}{2}$.
+
+$\Gamma_2$ est donc une droite perpendiculaire à $(AB)$ ; comme $CA^2 - CB^2 = 20 - 25 = -5$, $C \in \Gamma_2$. Donc $\Gamma_2$ est la droite passant par $C$ et perpendiculaire à $(AB)$, c'est-à-dire $(AC)$.
+
+**c)** $\overrightarrow{AC}\begin{pmatrix} 4 \\ 2 \end{pmatrix}$ ; $\overrightarrow{GC}\begin{pmatrix} -2 \\ 4 \end{pmatrix}$ ; $\overrightarrow{AC} \cdot \overrightarrow{GC} = -8 + 8 = 0 \Rightarrow (AC) \perp (GC)$.
+
+Donc $\Gamma_1$ et $\Gamma_2$ sont tangents en $C$ ; c'est-à-dire $\Gamma_2$ est la tangente à $\Gamma_1$ en $C$.
+""", note="Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 109-110). Complément : la vérification C ∈ Γ₂ (CA² − CB² = −5), que le corrigé affirme sans la faire.",
+   checks=[
+    "close(abs(4 + 2*I - 2*I*(1 - 2*I)), 0)",
+    "close(2*abs(6 - 2*I)**2 - 2*abs(6 - 1)**2 - abs(6 - 4 - 4*I)**2, 10)",
+    "close(abs(4 + 4*I - 2*I)**2 - abs(4 + 4*I - 1)**2, -5)",
+    "close(re((4 + 4*I - 2*I)*conjugate(4 + 4*I - 6)), 0)",
+])
+
+_add("bac-c-2008-sn-math-ex4", FN, r"""
+**1)** Étude des variations de $u$.
+
+- $D_u = ]1 ; +\infty[$.
+- Limites aux bornes de $D_u$ : $\lim\limits_{x \to 1^+} u(x) = \dfrac{1}{0^+} = +\infty$ ; $\lim\limits_{x \to +\infty} u(x) = 0$.
+- Dérivée et sens de variation : $u'(x) = \dfrac{-\frac{1}{x}}{(\ln x)^2} = \dfrac{-1}{x\ln^2 x} < 0$, $\forall x \in D_u$.
+- Tableau de variations :
+
+| $x$ | $1$ | | $+\infty$ |
+|---|---|---|---|
+| $u'(x)$ | | $-$ | |
+| $u(x)$ | $+\infty$ | $\searrow$ | $0$ |
+
+**2)** $f(x) = e^{u(x)} = e^{\frac{1}{\ln x}}$ ; $x \in ]1 ; +\infty[$ ;
+
+$f'(x) = u'(x)e^{u(x)} < 0$ car $u'(x) < 0 \Rightarrow f$ est strictement décroissante sur $]1 ; +\infty[$.
+
+$\lim\limits_{x \to 1^+} f(x) = +\infty$ ; $\lim\limits_{x \to +\infty} f(x) = e^0 = 1$.
+
+| $x$ | $1$ | | $+\infty$ |
+|---|---|---|---|
+| $f'(x)$ | | $-$ | |
+| $f(x)$ | $+\infty$ | $\searrow$ | $1$ |
+
+**3)** $\forall n \in \mathbb{N}^*$, $F_n(x) = \displaystyle\int_x^{x+n} f(t)\,dt$ ; $x > 1$.
+
+**a)** $x \in ]1 ; +\infty[$ ; on a $x \leq t \leq x + n$ et $f$ est décroissante $\Rightarrow f(x + n) \leq f(t) \leq f(x) \iff \displaystyle\int_x^{x+n} f(x + n)\,dt \leq \int_x^{x+n} f(t)\,dt \leq \int_x^{x+n} f(x)\,dt$
+
+$\iff f(x + n)\big[t\big]_x^{x+n} \leq F_n(x) \leq f(x)\big[t\big]_x^{x+n} \iff nf(x + n) \leq F_n(x) \leq nf(x)$.
+
+$\lim\limits_{x \to +\infty} nf(x + n) = n \times 1 = n$ ; $\lim\limits_{x \to +\infty} nf(x) = n \times 1 = n \Rightarrow \lim\limits_{x \to +\infty} F_n(x) = n$.
+
+**b)** Soit $v(x) = e^x - 1 - x$, $\forall x > 0$ ; on a $v'(x) = e^x - 1 > 0$, $\forall x > 0$.
+
+| $x$ | $0$ | | $+\infty$ |
+|---|---|---|---|
+| $v'(x)$ | | $+$ | |
+| $v(x)$ | $0$ | $\nearrow$ | $+\infty$ |
+
+D'après le tableau de variations de $v$ on a : $\forall x > 0$, $v(x) > 0 \iff e^x - 1 - x > 0 \iff e^x > 1 + x$.
+
+On pose $t = 1 + x \iff x = t - 1$. On a donc : $e^{t-1} > t \Rightarrow t - 1 > \ln t$ ;
+
+$x > 0 \Rightarrow x + 1 > 1 \iff t > 1 \iff \ln t > 0$. Donc : $t - 1 > \ln t > 0 \iff 0 < \ln t < t - 1$.
+
+**c)** $\ln t < t - 1 \Rightarrow \dfrac{1}{\ln t} > \dfrac{1}{t - 1} \Rightarrow e^{\frac{1}{\ln t}} > e^{\frac{1}{t-1}} > 1 + \dfrac{1}{t - 1} \Rightarrow \displaystyle\int_x^{x+n} e^{\frac{1}{\ln t}}\,dt > \int_x^{x+n}\left(1 + \dfrac{1}{t - 1}\right)dt$
+
+$\iff F_n(x) > \big[t + \ln(t - 1)\big]_x^{x+n} \iff F_n(x) > x + n + \ln(x + n - 1) - x - \ln(x - 1) \iff F_n(x) > n + \ln\left(\dfrac{x + n - 1}{x - 1}\right)$
+
+$\iff F_n(x) - n > \ln\left(\dfrac{x + n - 1}{x - 1}\right)$.
+
+$\lim\limits_{x \to 1^+} \ln\left(\dfrac{x + n - 1}{x - 1}\right) = +\infty \Rightarrow \lim\limits_{x \to 1^+} F_n(x) = +\infty$.
+
+**d)** $F_n'(x) = f(x + n) - f(x) < 0$ ($f$ strictement décroissante).
+
+| $x$ | $1$ | | $+\infty$ |
+|---|---|---|---|
+| $F_n'(x)$ | | $-$ | |
+| $F_n(x)$ | $+\infty$ | $\searrow$ | $n$ |
+
+**e)** Une allure de $F_1$ : la courbe décroît de $+\infty$ (asymptote $x = 1$) vers l'asymptote horizontale $y = 1$ ; elle passe par un point proche de $(2 ; 2)$ (figure du corrigé non reproduite).
+""", note="Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 110-111). Coquille du corrigé corrigée : le tableau de variation de u commence à −∞ au lieu de 1.",
+   checks=[
+    "same(diff(1/log(x), x).subs(x, x + 2), (-1/(x*log(x)**2)).subs(x, x + 2))",
+    "all(Integral(exp(1/log(x)), (x, v, v + 1)).evalf() > 1 + log(v/(v - 1)) for v in [1.1, 2, 5])",
+    "all(exp(1/log(v + 1)) <= Integral(exp(1/log(x)), (x, v, v + 1)).evalf() <= exp(1/log(v)) for v in [1.5, 3])",
+])
+
+_add("bac-c-2008-sn-math-ex5", SIM, r"""
+**1. a)** Figure illustrant les données et répondant à certaines questions : le triangle $ABE$, le carré $AEFG$, les milieux $I$, $O$, $C$, le point $J$, le centre $\Omega$ de $s$ et les cercles des questions 3 et 4 (figure du corrigé non reproduite ; avec $(AB)$ horizontale, $E$ est au-dessus de $A$ et le carré $AEFG$ est à gauche de $(AE)$).
+
+**b)** $AE = BA \neq 0$ et $\overrightarrow{AE} \neq \overrightarrow{BA}$, donc il existe une unique rotation $r$ telle que $r(A) = B$ et $r(E) = A$.
+
+**c)** L'angle de $r$ est $\alpha$ tel que $\alpha = (\overrightarrow{AE}, \overrightarrow{BA}) = (\overrightarrow{AE}, \overrightarrow{AG}) = \dfrac{\pi}{2}\ [2\pi]$.
+
+Le centre de $r$ est le point d'intersection des médiatrices des segments $[AB]$ et $[AE]$, c'est-à-dire le point $O$.
+
+**d)** $r(I)$ est le symétrique de $C$ par rapport à $O$, et $r(J) = C$.
+
+**2. a)** $C \neq A$ et $A \neq B$, donc il existe une unique similitude directe $s$ qui transforme $C$ en $A$ et $A$ en $B$.
+
+**b)** L'angle de $s$ est : $(\overrightarrow{CA}, \overrightarrow{AB}) = \dfrac{\pi}{2}\ [2\pi]$. Le rapport de $s$ est : $\dfrac{AB}{CA} = 2$.
+
+**c)** $E$ est le symétrique de $A$ par rapport à $C$, alors $s(E)$ est le symétrique de $s(A)$ par rapport à $s(C)$, c'est-à-dire $s(E)$ est le symétrique de $B$ par rapport à $A$ ; donc $s(E) = G$.
+
+De même $s(O) = E$ et $s(J) = F$ ; l'image du carré $COJE$ est le carré $AEFG$.
+
+**3. a)** D'après les données on a :
+
+- $s(E) = G \Rightarrow (\overrightarrow{\Omega E}, \overrightarrow{\Omega G}) = \dfrac{\pi}{2}\ [2\pi] \Rightarrow \Omega$ appartient au cercle de diamètre $[EG]$ ;
+- $s(C) = A \Rightarrow (\overrightarrow{\Omega C}, \overrightarrow{\Omega A}) = \dfrac{\pi}{2}\ [2\pi] \Rightarrow \Omega$ appartient au cercle de diamètre $[CA]$ ;
+- $s(A) = B \Rightarrow (\overrightarrow{\Omega A}, \overrightarrow{\Omega B}) = \dfrac{\pi}{2}\ [2\pi] \Rightarrow \Omega$ appartient au cercle de diamètre $[AB]$ ;
+- $s(J) = F \Rightarrow (\overrightarrow{\Omega J}, \overrightarrow{\Omega F}) = \dfrac{\pi}{2}\ [2\pi] \Rightarrow \Omega$ appartient au cercle de diamètre $[JF]$.
+
+**b)** $s \circ s = h(\Omega ; -4) \Rightarrow s \circ s(C) = s(A) = B \Rightarrow h(C) = B \iff \overrightarrow{\Omega B} = -4\overrightarrow{\Omega C} \Rightarrow \Omega \in (BC)$.
+
+Les points $B$, $C$ et $F$ sont alignés $\Rightarrow B$, $\Omega$ et $F$ sont alignés.
+
+Soit $I'$ le milieu de $[FJ]$ ; on a $(AB) \parallel (FJ)$. Soit $h_1$ l'homothétie de centre $\Omega$ qui transforme $B$ en $F$ ; alors $h_1(A) = J$, car $\overrightarrow{\Omega F} = -\dfrac{3}{2}\overrightarrow{\Omega B}$ et $\overrightarrow{FJ} = -\dfrac{3}{2}\overrightarrow{BA}$, c'est-à-dire $\dfrac{\overline{\Omega F}}{\overline{\Omega B}} = \dfrac{\overline{FJ}}{\overline{BA}} = k$ ($k$ rapport de $h_1$).
+
+Donc $h_1$ transforme le cercle de diamètre $[AB]$ en le cercle de diamètre $[JF]$ ; alors $h_1(I) = I' \Rightarrow I$, $\Omega$ et $I'$ sont alignés, et puisque $\Omega$ appartient aux deux cercles, les cercles de diamètres $[AB]$ et $[JF]$ sont tangents en $\Omega$.
+
+**4. a)** L'image de $\Gamma$ par $s$ est le cercle de centre $s(A)$ et passant par $s(\Omega)$, c'est-à-dire le cercle de centre $B$ et passant par $\Omega$. Donc $s(\Gamma) = \Gamma'$.
+
+$(\overrightarrow{DA}, \overrightarrow{DB}) = (\overrightarrow{DA}, \overrightarrow{D\Omega}) + (\overrightarrow{D\Omega}, \overrightarrow{DB})\ [\pi]$ ;
+
+$(\overrightarrow{DA}, \overrightarrow{D\Omega}) = (\overrightarrow{\Omega D}, \overrightarrow{\Omega A})\ [\pi]$ (car le triangle $\Omega AD$ est isocèle en $A$) ;
+
+$(\overrightarrow{D\Omega}, \overrightarrow{DB}) = (\overrightarrow{\Omega B}, \overrightarrow{\Omega D})\ [\pi]$ (car le triangle $\Omega DB$ est isocèle en $B$). Donc :
+
+$(\overrightarrow{DA}, \overrightarrow{DB}) = (\overrightarrow{\Omega D}, \overrightarrow{\Omega A}) + (\overrightarrow{\Omega B}, \overrightarrow{\Omega D})\ [\pi] = (\overrightarrow{\Omega B}, \overrightarrow{\Omega A})\ [\pi] = -\dfrac{\pi}{2}\ [\pi] = \dfrac{\pi}{2}\ [\pi] = (\overrightarrow{\Omega A}, \overrightarrow{\Omega B})\ [\pi]$
+
+$\Rightarrow$ les points $\Omega$, $A$, $B$ et $D$ sont cocycliques.
+
+**b)** $M \in \Gamma$ et $M' = s(M)$. On a :
+
+$(\overrightarrow{DM}, \overrightarrow{DM'}) = (\overrightarrow{DM}, \overrightarrow{D\Omega}) + (\overrightarrow{D\Omega}, \overrightarrow{DM'})\ [\pi] = \dfrac{1}{2}(\overrightarrow{AM}, \overrightarrow{A\Omega}) + \dfrac{1}{2}(\overrightarrow{B\Omega}, \overrightarrow{BM'})\ [\pi]$ (angles inscrits).
+
+$s$ : $A \mapsto B$, $\Omega \mapsto \Omega$, $M \mapsto M'$ $\Rightarrow (\overrightarrow{B\Omega}, \overrightarrow{BM'}) = (\overrightarrow{A\Omega}, \overrightarrow{AM})$ $\Rightarrow$
+
+$(\overrightarrow{DM}, \overrightarrow{DM'}) = \dfrac{1}{2}\left[(\overrightarrow{AM}, \overrightarrow{A\Omega}) + (\overrightarrow{A\Omega}, \overrightarrow{AM})\right]\ [\pi] \Rightarrow (\overrightarrow{DM}, \overrightarrow{DM'}) = 0\ [\pi] \Rightarrow D$, $M$ et $M'$ sont alignés.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 111-112). Coquille du corrigé corrigée : en 4.a) il écrit (ΩD ; ΩA) + (ΩB ; ΩD) à la place de (DA ; DΩ) + (DΩ ; DB) à la première ligne. "
+           "Complément : s(O) = E et s(J) = F, pour l'image du carré en 2.c). Résultats contrôlés sur la figure A = 0, B = 2, E = 2i."),
+   checks=[
+    "close((1 + I) + I*(0 - (1 + I)), 2) and close((1 + I) + I*(2*I - (1 + I)), 0) and close((1 + I) + I*(1 + 2*I - (1 + I)), I)",
+    "close(2*I*(2*I - I), -2) and close(2*I*(1 + I - I), 2*I) and close(2*I*(1 + 2*I - I), -2 + 2*I)",
+    "close(2/(1 - 2*I), Rational(2, 5) + Rational(4, 5)*I)",
+    "close(((-2 + 2*I) - (Rational(2, 5) + Rational(4, 5)*I))/(2 - (Rational(2, 5) + Rational(4, 5)*I)), -Rational(3, 2))",
+    "close(Abs((Rational(2, 5) - Rational(4, 5)*I) - 1), Abs((Rational(2, 5) + Rational(4, 5)*I) - 1))",
+])
