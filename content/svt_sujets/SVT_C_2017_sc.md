@@ -20,8 +20,8 @@ B- Certains cas de stérilité chez la femme sont liés à l'absence d'ovulation
 On injecte à de telles femmes des extraits hypophysaires : on constate qu'il y a alors souvent ovulation.
 1-Quelle était, probablement, dans ces cas, la cause de l'absence d'ovulation ? (0.5pt)
 2-Peut-on utiliser des extraits hypophysaires provenant d'individus de sexe masculin. Justifiez votre réponse.
-3-Alors que pour ces femmes l'ovulation exigeait des extraits hypophysaires, la grossesse peut se dérouler [?] apports nouveaux de ces mêmes extraits hypophysaires. Pourquoi ? (1pt)
-En fait, pour soigner l'absence d'ovulation, on remplace couramment les extraits hypophysaires par des e[?] placentaires.
+3-Alors que pour ces femmes l'ovulation exigeait des extraits hypophysaires, la grossesse peut se dérouler sans apports nouveaux de ces mêmes extraits hypophysaires. Pourquoi ? (1pt)
+En fait, pour soigner l'absence d'ovulation, on remplace couramment les extraits hypophysaires par des extraits placentaires.
 4-Pourquoi obtient-on les mêmes résultats ? (1pt)
 5-Dans la pratique, pourquoi choisit-on les extraits placentaires plutôt que les extraits hypophysaires ? (1pt)
 

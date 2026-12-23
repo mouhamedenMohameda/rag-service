@@ -1,0 +1,5414 @@
+{
+ "matiere": "pc",
+ "version": 1,
+ "chapitres": [
+  "Cinématique et lois de Newton",
+  "Mouvements dans des champs uniformes",
+  "Gravitation et Satellites",
+  "Radioactivité et réactions nucléaires",
+  "Induction et auto-induction électromagnétique",
+  "Champ magnétique",
+  "Circuits RLC (Régime transitoire et sinusoïdal)",
+  "Oscillations mécaniques",
+  "Ondes mécaniques",
+  "Ondes et Lumière",
+  "Effet photoélectrique (Dualité onde-corpuscule)",
+  "Cinétique chimique",
+  "Équilibres chimiques et pH des solutions aqueuses",
+  "Chimie Organique"
+ ],
+ "skills": [
+  {
+   "id": "pc.newton.cinematique",
+   "chapitre": "Cinématique et lois de Newton",
+   "label": "Vitesse, accélération et équations horaires",
+   "niveau": 0,
+   "motifs": [
+    "equation\\s*horaire",
+    "equations\\s*horaires",
+    "rectiligne\\s*uniforme",
+    "uniformement",
+    "chronophotograph",
+    "vitesse\\s*instantanee",
+    "nature\\s*du\\s*mouvement",
+    "equation (horaire|du mouvement|de la trajectoire)",
+    "nature du mouvement",
+    "\\bacceleration\\b",
+    "vitesse (initiale|moyenne|au point|v_?[a-z0-9])",
+    "v\\s*=\\s*f\\s*\\(\\s*t\\s*\\)",
+    "x\\s*\\(\\s*t\\s*\\)",
+    "rectiligne",
+    "coordonnees du sommet",
+    "\\bsommet s\\b",
+    "duree du parcours|date (d.arrivee|t_)",
+    "equation (cartesienne )?de (la|sa) trajectoire",
+    "coordonnees du point",
+    "\\bvitesse\\b",
+    "rupture",
+    "intervalle de temps",
+    "\\bpositions?\\b",
+    "\\bmobile\\b",
+    "aire sous la courbe|distance parcourue"
+   ],
+   "sauf": [
+    "vitesse (de (la )?reaction|volumique|de formation|de disparition)",
+    "vitesse.{0,60}\\d\\s*(min|h)\\b"
+   ],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.newton.deuxieme-loi",
+   "chapitre": "Cinématique et lois de Newton",
+   "label": "Deuxième loi de Newton et bilan des forces",
+   "niveau": 0,
+   "motifs": [
+    "loi\\s*de\\s*newton",
+    "lois\\s*de\\s*newton",
+    "relation\\s*fondamentale",
+    "bilan\\s*des\\s*forces",
+    "principe\\s*fondamental",
+    "\\\\sum\\s*f",
+    "\\\\sum\\s*f",
+    "theoreme du centre d.inertie",
+    "\\btci\\b",
+    "deuxieme loi",
+    "2e loi",
+    "\\bpfd\\b",
+    "forces (exercees|appliquees|qui s.exercent)",
+    "represente[rz]? les forces",
+    "bilan des forces",
+    "tension du fil",
+    "reaction (normale|du plan|de la piste)",
+    "equation differentielle du mouvement",
+    "\\br\\.?\\s*f\\.?\\s*d\\b",
+    "reaction r\\b",
+    "forces? motrices?",
+    "\\bfrottements?\\b",
+    "force f constante"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.newton.energie-cinetique",
+   "chapitre": "Cinématique et lois de Newton",
+   "label": "Théorème de l'énergie cinétique et travail d'une force",
+   "niveau": 0,
+   "motifs": [
+    "energie\\s*cinetique",
+    "travail",
+    "(?<![a-z])e_c(?![a-z])",
+    "theoreme de l.energie cinetique",
+    "\\btec\\b",
+    "travail (du poids|de la force|des forces|de la reaction)",
+    "\\bw\\s*\\(\\s*\\\\?vec",
+    "travaux? des",
+    "\\barret\\b",
+    "force minimale|pour atteindre (le point|v)|distance bc"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.newton.energie-mecanique",
+   "chapitre": "Cinématique et lois de Newton",
+   "label": "Énergie potentielle et conservation de l'énergie mécanique",
+   "niveau": 0,
+   "motifs": [
+    "energie\\s*mecanique",
+    "energie\\s*potentielle",
+    "(?<![a-z])e_m(?![a-z])",
+    "(?<![a-z])e_p(?![a-z])",
+    "energie potentielle de pesanteur",
+    "conservation de l.energie",
+    "energies? (potentielles?|ep|ec|em)\\b",
+    "\\bep\\s*\\(",
+    "plan de reference",
+    "courbes? e\\b|courbes? (ec|ep)|\\bepp\\b|graphes? energetiques?|courbes ec et ep"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.newton.plan-incline",
+   "chapitre": "Cinématique et lois de Newton",
+   "label": "Plan incliné, réaction et frottements",
+   "niveau": 0,
+   "motifs": [
+    "incline",
+    "force\\s*de\\s*frottement",
+    "forces\\s*de\\s*frottement",
+    "frottement\\s*constant",
+    "frottements\\s*constants",
+    "reaction\\s*de\\s*la\\s*piste",
+    "plan incline",
+    "piste",
+    "\\bpente\\b",
+    "skieur|skieuse"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.newton.mouvement-circulaire",
+   "chapitre": "Cinématique et lois de Newton",
+   "label": "Mouvement circulaire : accélération normale",
+   "niveau": 0,
+   "motifs": [
+    "circulaire",
+    "arc\\s*de\\s*cercle",
+    "quart\\s*de\\s*cercle",
+    "acceleration\\s*normale",
+    "pendule",
+    "centripete",
+    "repere de frenet",
+    "acceleration normale",
+    "quitte la piste",
+    "au sommet de la sphere|sphere",
+    "decrochage",
+    "coordonnees curvilignes|abscisse curviligne"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.newton.projectile",
+   "chapitre": "Cinématique et lois de Newton",
+   "label": "Projectile dans le champ de pesanteur",
+   "niveau": 0,
+   "motifs": [
+    "parabol",
+    "portee",
+    "fleche",
+    "chute\\s*libre",
+    "projectile",
+    "trajectoire (parabolique|du projectile|de la balle|du ballon)",
+    "\\bballe\\b|\\bballon\\b|\\bbille\\b",
+    "point d.impact",
+    "\\bportee\\b|\\bfleche\\b",
+    "lance|lancee|lancer",
+    "point de chute|\\bchute\\b",
+    "\\bgravite\\b",
+    "(equation|etude) de (la )?trajectoire",
+    "champ\\s*de\\s*pesanteur",
+    "champ de pesanteur",
+    "lance"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.newton.ressort",
+   "chapitre": "Cinématique et lois de Newton",
+   "label": "Ressort : tension et allongement",
+   "niveau": 0,
+   "motifs": [
+    "ressort",
+    "raideur",
+    "allongement",
+    "constante de raideur",
+    "longueur (a vide|du ressort|l_e)",
+    "\\bressort\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.newton.mruv",
+   "chapitre": "Cinématique et lois de Newton",
+   "label": "Exploiter un mouvement rectiligne uniformément varié (graphe v = f(t))",
+   "niveau": 0,
+   "motifs": [
+    "uniformement (varie|accelere|retarde)",
+    "equation de la droite v\\s*=",
+    "\\bmruv\\b",
+    "v\\s*\\^\\s*2\\s*-\\s*v",
+    "v\\s*\\^\\s*2\\s*=\\s*f",
+    "graphique v\\s*\\(\\s*t"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.champs.champ-electrique",
+   "chapitre": "Mouvements dans des champs uniformes",
+   "label": "Particule chargée dans un champ électrique uniforme",
+   "niveau": 0,
+   "motifs": [
+    "champ\\s*electrique",
+    "deviation",
+    "acceleratrice",
+    "acceleree",
+    "acceleres",
+    "(?<![a-z])q\\s*e(?![a-z])",
+    "champ electrique",
+    "\\bplaques?\\b(?! motrices?)",
+    "tension u\\b.{0,30}(signe|plaques|entre)",
+    "chambre d.acceleration",
+    "force electrique",
+    "\\bvitesse v\\b.{0,40}en fonction de m\\s*,\\s*q\\s*(et|,)\\s*u",
+    "poids .{0,30}negligeable",
+    "champ e\\b",
+    "q\\s*/\\s*\\(?\\s*m\\s*v",
+    "particules? chargees?",
+    "zone de champ",
+    "charge elementaire",
+    "entre les armatures|condensateur plan|entrent .{0,20}condensateur"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.champs.champ-magnetique",
+   "chapitre": "Mouvements dans des champs uniformes",
+   "label": "Particule chargée dans un champ magnétique uniforme",
+   "niveau": 0,
+   "motifs": [
+    "champ\\s*magnetique",
+    "lorentz",
+    "(?<![a-z])q\\s*v(?![a-z])",
+    "rayon\\s*de\\s*la\\s*trajectoire",
+    "mouvement\\s*circulaire",
+    "rayon (r_?\\d? )?de (la )?trajectoire",
+    "force de lorentz",
+    "\\blorentz\\b",
+    "sens du champ b",
+    "mouvement (de l.ion |d.un ion )?.{0,20}circulaire uniforme",
+    "intensite b\\b",
+    "champ magnetique (b|uniforme)",
+    "\\bsens de b\\b",
+    "signe de la charge",
+    "point de sortie",
+    "trajectoire de chaque ion",
+    "force magnetique sur un ion|ion en mouvement",
+    "rayon de courbure",
+    "\\bmcu\\b",
+    "particules? chargees?",
+    "arc de cercle",
+    "rayons? des trajectoires"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.champs.spectrographe",
+   "chapitre": "Mouvements dans des champs uniformes",
+   "label": "Spectrographe de masse, isotopes et filtre de vitesse",
+   "niveau": 0,
+   "motifs": [
+    "spectrograph",
+    "isotope",
+    "filtre\\s*de\\s*vitesse",
+    "selecteur\\s*de\\s*vitesse",
+    "points d.impact",
+    "point d.impact de chaque ion",
+    "distance [a-z]{2} entre",
+    "\\bions?\\b.{0,40}(isotopes?|impact)",
+    "identifier les ions",
+    "charges? massiques?|q\\s*/\\s*m\\b",
+    "separateur",
+    "spectrometr",
+    "selection de trajectoire",
+    "distance bc .{0,20}(m|e|u|b)\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.champs.energie",
+   "chapitre": "Mouvements dans des champs uniformes",
+   "label": "Énergie cinétique d'une particule accélérée",
+   "niveau": 0,
+   "motifs": [
+    "energie\\s*cinetique",
+    "(?<![a-z])e_c(?![a-z])",
+    "energie cinetique .{0,30}(particule|ion|electron|proton)",
+    "acceler(e|ee|es) sous la tension"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.gravitation.loi",
+   "chapitre": "Gravitation et Satellites",
+   "label": "Loi de la gravitation universelle et champ de gravitation",
+   "niveau": 0,
+   "motifs": [
+    "gravitation\\s*universelle",
+    "gravitation",
+    "attraction",
+    "champ\\s*de\\s*gravitation",
+    "6\\s*,\\s*67",
+    "force (de gravitation|gravitationnelle|d.attraction)",
+    "intensite du champ de gravitation",
+    "\\bg_?0\\b",
+    "\\bg\\s*\\(\\s*h\\s*\\)",
+    "constante g\\b",
+    "symetrie spherique|repartition de masse"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.gravitation.mouvement-satellite",
+   "chapitre": "Gravitation et Satellites",
+   "label": "Mouvement circulaire uniforme d'un satellite",
+   "niveau": 0,
+   "motifs": [
+    "satellite",
+    "orbite",
+    "vitesse\\s*orbitale",
+    "circulaire\\s*uniforme",
+    "revolution",
+    "\\bstation\\b",
+    "vitesse v de (la station|du satellite)",
+    "mouvement (circulaire )?uniforme .{0,20}(terre|satellite)",
+    "nombre de tours"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.gravitation.periode-kepler",
+   "chapitre": "Gravitation et Satellites",
+   "label": "Période de révolution et troisième loi de Kepler",
+   "niveau": 0,
+   "motifs": [
+    "kepler",
+    "periode\\s*de\\s*revolution",
+    "(?<![a-z])t\\^2(?![a-z])",
+    "t\\^\\s*2",
+    "periode t de (la station|du satellite)",
+    "t\\s*\\^\\s*2\\s*/\\s*r\\s*\\^\\s*3",
+    "troisieme loi"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.gravitation.geostationnaire",
+   "chapitre": "Gravitation et Satellites",
+   "label": "Satellite géostationnaire",
+   "niveau": 0,
+   "motifs": [
+    "geostationnaire"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.gravitation.energie",
+   "chapitre": "Gravitation et Satellites",
+   "label": "Énergie d'un satellite",
+   "niveau": 0,
+   "motifs": [
+    "energie (potentielle|mecanique|cinetique) .{0,40}(satellite|gravitation|station|orbite|systeme \\(?(satellite|terre))"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.nucleaire.noyau",
+   "chapitre": "Radioactivité et réactions nucléaires",
+   "label": "Composition du noyau et isotopes",
+   "niveau": 0,
+   "motifs": [
+    "noyau",
+    "nucleon",
+    "isotope",
+    "protons",
+    "neutrons",
+    "composition du noyau",
+    "nucleide",
+    "\\bnucleons?\\b",
+    "symbole .{0,15}noyau",
+    "reaction nucleaire",
+    "classification periodique",
+    "identification de l.element|element x\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.nucleaire.desintegrations",
+   "chapitre": "Radioactivité et réactions nucléaires",
+   "label": "Désintégrations α, β, γ et lois de conservation",
+   "niveau": 0,
+   "motifs": [
+    "desintegration",
+    "radioactiv",
+    "emetteur",
+    "(desintegr|radioacti|emetteur|emission|particules?|rayonnement|noyau|type) .{0,30}\\balpha\\b|\\balpha\\b.{0,40}(desintegr|radioacti|noyau|particule|emet)",
+    "(desintegr|radioacti|emetteur|emission|particules?|rayonnement|noyau|type) .{0,30}\\bbeta\\b|\\bbeta\\b.{0,40}(desintegr|radioacti|noyau|particule|emet)",
+    "lois\\s*de\\s*conservation",
+    "equation de (la )?desintegration",
+    "emission (alpha|beta)",
+    "particule (alpha|beta)",
+    "radioactivite (alpha|beta)",
+    "\\bpositon|electron emis",
+    "lois de soddy",
+    "identification de particules"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.nucleaire.decroissance",
+   "chapitre": "Radioactivité et réactions nucléaires",
+   "label": "Loi de décroissance, demi-vie et activité",
+   "niveau": 0,
+   "motifs": [
+    "demi\\-vie",
+    "periode\\s*radioactive",
+    "decroissance",
+    "constante\\s*radioactive",
+    "\\bactivite\\b(?! (enzymatique|reflexe|sexuelle|cardiaque|musculaire|electrique|nerveuse|hormonale|du myometre))",
+    "\\bdemi-?vie\\b",
+    "t_\\s*1/2",
+    "constante radioactive",
+    "\\bln\\s*a\\s*=\\s*f",
+    "nombre de noyaux",
+    "n\\s*\\(\\s*t\\s*\\)\\s*="
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.nucleaire.energie",
+   "chapitre": "Radioactivité et réactions nucléaires",
+   "label": "Défaut de masse, énergie de liaison et énergie libérée",
+   "niveau": 0,
+   "motifs": [
+    "defaut\\s*de\\s*masse",
+    "energie\\s*de\\s*liaison",
+    "(?<![a-z])mev(?![a-z])",
+    "fission",
+    "energie\\s*liberee",
+    "defaut de masse",
+    "energie (de liaison|liberee|degagee)",
+    "\\bmev\\b",
+    "\\bfission\\b|\\bfusion (nucleaire|de (deux )?noyaux|thermonucleaire)",
+    "\\bdelta\\s*m\\b",
+    "energie de liaison par nucleon"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.nucleaire.datation",
+   "chapitre": "Radioactivité et réactions nucléaires",
+   "label": "Datation par radioactivité",
+   "niveau": 0,
+   "motifs": [
+    "datation",
+    "carbone\\s*14",
+    "\\bage (du|de l.|d.un|de la) (bois|echantillon|fossile|roche|terre|momie|objet)",
+    "\\bdatation\\b",
+    "\\bage\\b .{0,30}(echantillon|fossile|roche)",
+    "^age\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.induction.flux",
+   "chapitre": "Induction et auto-induction électromagnétique",
+   "label": "Flux magnétique",
+   "niveau": 0,
+   "motifs": [
+    "\\bflux\\b",
+    "surface .{0,20}champ b|champ b .{0,30}en fonction du temps",
+    "norme de b|\\bb\\s*\\(\\s*t\\s*\\)"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.induction.fem",
+   "chapitre": "Induction et auto-induction électromagnétique",
+   "label": "Force électromotrice induite (loi de Lenz-Faraday)",
+   "niveau": 0,
+   "motifs": [
+    "induit",
+    "induite",
+    "electromotrice",
+    "lenz",
+    "faraday",
+    "f\\.e\\.m",
+    "f\\.e\\.m",
+    "\\bf\\.?\\s*e\\.?\\s*m\\b",
+    "\\bfem\\b",
+    "courant induit",
+    "tension induite",
+    "loi de (lenz|faraday)",
+    "(?<!auto-)(?<!auto )\\binduction\\b",
+    "e\\s*=\\s*-\\s*d",
+    "phenomene inductif|couplage .{0,30}inductif",
+    "graphique e\\s*\\(\\s*t|\\be\\s*\\(\\s*t\\s*\\)|courant i_?\\d\\s*\\(\\s*t|calcul de e\\b|courant variable"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.induction.auto-induction",
+   "chapitre": "Induction et auto-induction électromagnétique",
+   "label": "Auto-induction : bobine et inductance",
+   "niveau": 0,
+   "motifs": [
+    "auto\\-induction",
+    "inductance",
+    "bobine",
+    "solenoide",
+    "\\binductance\\b",
+    "\\bbobine\\b",
+    "auto-?induction",
+    "resistance (r )?de la bobine",
+    "u_?\\d\\s*\\(\\s*t\\s*\\)",
+    "enroulement|longueur de fil",
+    "par morceaux|intervalles?\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.induction.energie",
+   "chapitre": "Induction et auto-induction électromagnétique",
+   "label": "Énergie magnétique d'une bobine",
+   "niveau": 0,
+   "motifs": [
+    "energie\\s*magnetique",
+    "1\\s*2\\s*li",
+    "1\\s*2\\s*li",
+    "1\\s*2\\s*l\\s*i",
+    "1\\s*2\\s*l\\s*i",
+    "energie (magnetique|emmagasinee) .{0,20}bobine",
+    "energie (stockee|emmagasinee) dans la bobine"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.laplace.force",
+   "chapitre": "Champ magnétique",
+   "label": "Force de Laplace sur un conducteur parcouru par un courant",
+   "niveau": 0,
+   "motifs": [
+    "laplace",
+    "i\\s*\\\\ell",
+    "i\\s*\\\\ell",
+    "force de laplace",
+    "\\blaplace\\b",
+    "intensite (de la force|f)",
+    "force electromagnetique",
+    "forces? sur (les )?spires?",
+    "entrefer|\\baimant\\b",
+    "sens du courant .{0,40}force"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.laplace.equilibre",
+   "chapitre": "Champ magnétique",
+   "label": "Équilibre et mouvement d'un conducteur dans un champ magnétique",
+   "niveau": 0,
+   "motifs": [
+    "\\btige\\b|\\brails?\\b|\\bbarre\\b",
+    "position d.equilibre",
+    "angle .{0,20}equilibre",
+    "masse en fonction de l.intensite",
+    "determination .{0,30}champ b",
+    "champ b .{0,10}expression",
+    "determination .{0,45}champ b",
+    "m\\s*=\\s*f\\s*\\(\\s*i\\s*\\)",
+    "determination de b\\b",
+    "angle (alpha )?de l.aiguille|aiguille aimantee|intensite du champ b .{0,25}equilibre|equilibre horizontal"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.rlc.condensateur",
+   "chapitre": "Circuits RLC (Régime transitoire et sinusoïdal)",
+   "label": "Condensateur : charge, capacité et courant",
+   "niveau": 0,
+   "motifs": [
+    "condensateur",
+    "capacite",
+    "(?<![a-z])q_a(?![a-z])",
+    "courant\\s*constant",
+    "\\bcondensateur\\b",
+    "capacite c\\b",
+    "charge (q|du condensateur)",
+    "armature"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.rlc.transitoire",
+   "chapitre": "Circuits RLC (Régime transitoire et sinusoïdal)",
+   "label": "Dipôles RC et RL en régime transitoire",
+   "niveau": 0,
+   "motifs": [
+    "constante\\s*de\\s*temps",
+    "(?<![a-z\\\\])tau(?![a-z_])",
+    "regime\\s*transitoire",
+    "dipole\\s*rc",
+    "dipole\\s*rl",
+    "equation differentielle (verifiee|satisfaite) par (u_?c|i|q|u_?r)",
+    "constante de temps",
+    "\\bdipole (rc|rl)\\b",
+    "regime (transitoire|permanent)",
+    "u_?c\\s*\\(\\s*t\\s*\\)",
+    "i\\s*\\(\\s*t\\s*\\)\\s*=",
+    "\\bdipoles?\\b",
+    "etablissement .{0,20}courant",
+    "intensite instantanee",
+    "u_?r\\s*=\\s*r\\s*i",
+    "\\bresistances?\\b",
+    "valeurs r_?\\d"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.rlc.sinusoidal",
+   "chapitre": "Circuits RLC (Régime transitoire et sinusoïdal)",
+   "label": "Circuit RLC en régime sinusoïdal forcé : impédance et Fresnel",
+   "niveau": 0,
+   "motifs": [
+    "impedance",
+    "fresnel",
+    "(?<![a-z])gbf(?![a-z])",
+    "dephasage",
+    "sinusoidal",
+    "intensite\\s*efficace",
+    "\\bimpedance\\b",
+    "\\bfresnel\\b",
+    "\\bdephasage\\b",
+    "phase de la tension",
+    "pulsation du courant",
+    "tension efficace|intensite efficace",
+    "\\bgbf\\b",
+    "\\boscillogramme|oscilloscope",
+    "puissance moyenne",
+    "facteur de puissance",
+    "montage rlc|\\brlc\\b",
+    "valeurs? efficaces?|mesures efficaces",
+    "amperemetre|voltmetre",
+    "tension (excitatrice|d.alimentation)|tensions maximales|voies? 1 et 2",
+    "phase de u|avance de phase",
+    "graphe z|\\bz\\s*\\^?\\s*2",
+    "tensions? u_?ab"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.rlc.resonance",
+   "chapitre": "Circuits RLC (Régime transitoire et sinusoïdal)",
+   "label": "Résonance d'intensité",
+   "niveau": 0,
+   "motifs": [
+    "resonance",
+    "\\bresonance\\b",
+    "bande passante",
+    "facteur de qualite",
+    "facteur de qualite|demi-puissance|i\\s*/\\s*i_?0|omega\\s*/\\s*omega_?0",
+    "courbe i\\s*\\(\\s*n|intensite avec la frequence"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.rlc.oscillations",
+   "chapitre": "Circuits RLC (Régime transitoire et sinusoïdal)",
+   "label": "Oscillations électriques libres (LC, RLC)",
+   "niveau": 0,
+   "motifs": [
+    "oscillations\\s*electriques",
+    "circuit\\s*lc",
+    "pseudo\\-periode",
+    "oscillations (electriques|libres|amorties)",
+    "circuit\\s*\\(?lc\\)?",
+    "pseudo-?periode",
+    "periode propre t_?0 .{0,20}(lc|circuit)"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.rlc.equation-differentielle",
+   "chapitre": "Circuits RLC (Régime transitoire et sinusoïdal)",
+   "label": "Établir l'équation différentielle d'un circuit et vérifier sa solution",
+   "niveau": 0,
+   "motifs": [
+    "etablir l.equation differentielle",
+    "equation differentielle (verifiee|satisfaite)",
+    "verifier que .{0,40}(solution|est solution)"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.oscillateurs.equation",
+   "chapitre": "Oscillations mécaniques",
+   "label": "Équation différentielle et solution sinusoïdale",
+   "niveau": 0,
+   "motifs": [
+    "equation\\s*differentielle",
+    "\\\\ddot",
+    "sinusoidal",
+    "pulsation",
+    "amplitude",
+    "equation differentielle",
+    "equation (horaire|du mouvement) .{0,40}(oscill|ressort|pendule|m\\b)",
+    "\\bpulsation\\b",
+    "\\bamplitude\\b",
+    "x\\s*\\(\\s*t\\s*\\)\\s*=\\s*x_?m",
+    "vitesse maximale",
+    "equation horaire",
+    "oscillations? mecaniques?",
+    "oscillateur harmonique"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.oscillateurs.periode",
+   "chapitre": "Oscillations mécaniques",
+   "label": "Période propre de l'oscillateur",
+   "niveau": 0,
+   "motifs": [
+    "periode\\s*propre",
+    "(?<![a-z])t_0(?![a-z])",
+    "periode propre",
+    "\\bperiode\\b(?! (refractaire|de fecondation|radioactive|genitale))"
+   ],
+   "sauf": [
+    "periode de (revolution|rotation)|satellite|planete"
+   ],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.oscillateurs.energie",
+   "chapitre": "Oscillations mécaniques",
+   "label": "Énergie de l'oscillateur",
+   "niveau": 0,
+   "motifs": [
+    "energie\\s*mecanique",
+    "energie\\s*potentielle",
+    "energie\\s*cinetique",
+    "energie (mecanique|potentielle elastique|cinetique) .{0,30}(oscillateur|systeme|ressort)",
+    "\\belastique|\\bepe\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.oscillateurs.pendule",
+   "chapitre": "Oscillations mécaniques",
+   "label": "Pendule pesant et pendule simple",
+   "niveau": 0,
+   "motifs": [
+    "pendule"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.ondes.propagation",
+   "chapitre": "Ondes mécaniques",
+   "label": "Propagation : célérité, période et longueur d'onde",
+   "niveau": 0,
+   "motifs": [
+    "celerite",
+    "longueur\\s*d'onde",
+    "corde",
+    "\\bceleri",
+    "longueur d.onde",
+    "onde progressive",
+    "\\bpropagation\\b(?! (de l.influx|du (potentiel|message|pa)\\b|de l.excitation|du signal nerveux))",
+    "\\bcorde\\b|cuve a ondes|ressort tendu",
+    "transversale|longitudinale",
+    "pelote",
+    "ondes? stationnaires?",
+    "representation d.une onde|onde a un instant",
+    "reflexion|poids immerge"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.ondes.elongation",
+   "chapitre": "Ondes mécaniques",
+   "label": "Élongation d'un point et comparaison des phases",
+   "niveau": 0,
+   "motifs": [
+    "elongation",
+    "en\\s*phase",
+    "opposition\\s*de\\s*phase",
+    "(en phase|en opposition de phase|en quadrature)",
+    "\\bretard\\b",
+    "equation du mouvement d.un point m",
+    "y_?m\\s*\\(\\s*t\\s*\\)",
+    "phase initiale|source vibrante|etat vibratoire|phase de m par rapport",
+    "phase relative"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.ondes.stroboscope",
+   "chapitre": "Ondes mécaniques",
+   "label": "Observation au stroboscope",
+   "niveau": 0,
+   "motifs": [
+    "stroboscop",
+    "immobilite apparente",
+    "mouvement (ralenti|apparent)"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.ondes.interferences",
+   "chapitre": "Ondes mécaniques",
+   "label": "Interférences mécaniques",
+   "niveau": 0,
+   "motifs": [
+    "interference",
+    "nappe",
+    "immobiles",
+    "interferences?",
+    "\\bnappe d.eau\\b(?! souterraine)|cuve a ondes",
+    "points? (immobiles|d.amplitude maximale)",
+    "lignes? d.(amplitude|interference)",
+    "lame vibrante|fourche|vibreur|s_?1\\s*s_?2|s1ss2|superposition",
+    "franges? d.amplitude (maximale|nulle|minimale)"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.optique.difference-de-marche",
+   "chapitre": "Ondes et Lumière",
+   "label": "Différence de marche, franges et interfrange",
+   "niveau": 0,
+   "motifs": [
+    "difference\\s*de\\s*marche",
+    "interfrange",
+    "frange",
+    "fentes",
+    "difference de marche",
+    "\\binterfrange\\b",
+    "\\bfranges?\\b",
+    "\\bfentes?\\b",
+    "\\byoung\\b",
+    "frange (brillante|sombre|centrale)",
+    "\\becran\\b",
+    "distance d_?1",
+    "angle d.ouverture|faisceaux"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.optique.longueur-onde",
+   "chapitre": "Ondes et Lumière",
+   "label": "Longueur d'onde et lumière blanche",
+   "niveau": 0,
+   "motifs": [
+    "longueur\\s*d'onde",
+    "lumiere\\s*blanche",
+    "radiation",
+    "monochromatique",
+    "lumiere (blanche|monochromatique)",
+    "\\bradiations?\\b",
+    "spectre",
+    "longueurs? d.onde des radiations",
+    "\\bdiffraction\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.photo.photon",
+   "chapitre": "Effet photoélectrique (Dualité onde-corpuscule)",
+   "label": "Photon, seuil et travail d'extraction",
+   "niveau": 0,
+   "motifs": [
+    "photon",
+    "travail\\s*d'extraction",
+    "photoelectrique",
+    "travail d.extraction",
+    "frequence seuil|longueur d.onde seuil",
+    "\\bphotons?\\b",
+    "cellule photo",
+    "effet photoelectrique",
+    "\\bw_?0\\b",
+    "h\\s*\\\\?nu",
+    "ondulatoire|corpusculaire|dualite",
+    "energie d.extraction",
+    "rendement quantique"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.photo.energie-cinetique",
+   "chapitre": "Effet photoélectrique (Dualité onde-corpuscule)",
+   "label": "Énergie cinétique des électrons et potentiel d'arrêt",
+   "niveau": 0,
+   "motifs": [
+    "potentiel\\s*d'arret",
+    "tension\\s*d'arret",
+    "energie\\s*cinetique",
+    "electrons",
+    "potentiel d.arret|tension d.arret",
+    "energie cinetique (maximale )?(des|d.un) electrons?",
+    "vitesse maximale des electrons",
+    "e_?\\s*c\\s*max"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.photo.niveaux",
+   "chapitre": "Effet photoélectrique (Dualité onde-corpuscule)",
+   "label": "Niveaux d'énergie de l'atome",
+   "niveau": 0,
+   "motifs": [
+    "niveau\\s*d'energie",
+    "niveaux\\s*d'energie",
+    "etat\\s*fondamental",
+    "ionisation",
+    "niveaux? d.energie",
+    "\\btransition\\b",
+    "atome d.hydrogene",
+    "\\bionisation\\b",
+    "etat (fondamental|excite)",
+    "diagramme (energetique|des niveaux)",
+    "\\bspectre d.(emission|absorption)",
+    "e_?n\\s*=\\s*-",
+    "diagramme",
+    "rydberg",
+    "longueur d.onde .{0,30}radiation"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.cinetique.vitesse",
+   "chapitre": "Cinétique chimique",
+   "label": "Vitesse de formation ou de disparition",
+   "niveau": 0,
+   "motifs": [
+    "\\bvitesse (volumique|de (la )?reaction|de formation|de disparition|moyenne|instantanee)",
+    "tangente a la courbe",
+    "\\bcinetique\\b",
+    "reaction lente",
+    "formation progressive",
+    "vitesse.{0,60}\\d\\s*(min|h)\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.cinetique.avancement",
+   "chapitre": "Cinétique chimique",
+   "label": "Avancement, tableau d'évolution et quantités de matière",
+   "niveau": 0,
+   "motifs": [
+    "avancement",
+    "tableau",
+    "quantite\\s*de\\s*matiere",
+    "quantites\\s*de\\s*matiere",
+    "\\bavancement\\b",
+    "tableau (d.avancement|descriptif|d.evolution)",
+    "quantites? de matiere",
+    "\\bn_?0\\s*\\((?!.{0,15}noyaux)",
+    "reactif limitant",
+    "\\bconcentrations?\\b.{0,40}(initiale|melange|ions)",
+    "\\[\\s*[a-z0-9_^+-]+\\s*\\]_?\\s*0",
+    "\\bx_?max\\b",
+    "\\bn\\s*\\(\\s*[a-z]",
+    "quantites? initiales?",
+    "\\bmelange\\b.{0,30}(quantites?|bilan|initial)",
+    "\\bbilan\\b(?! (phenotypique|genotypique|des forces|energetique))",
+    "volume de gaz|\\bv_?m\\s*=",
+    "melange reactionnel|composition (finale )?du melange|limitant",
+    "concentration (maximale|theorique|a l.infini)",
+    "\\bi_?2\\b|diiode|donnees molaires"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.cinetique.facteurs",
+   "chapitre": "Cinétique chimique",
+   "label": "Facteurs cinétiques et catalyse",
+   "niveau": 0,
+   "motifs": [
+    "facteur\\s*cinetique",
+    "facteurs\\s*cinetiques",
+    "(?<!courbe de )\\btemperature\\b(?! (basale|corporelle))",
+    "catalys",
+    "facteurs? cinetiques?",
+    "\\bcatalys",
+    "influence de la (temperature|concentration)",
+    "caractere energetique|endothermique|exothermique"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.cinetique.demi-reaction",
+   "chapitre": "Cinétique chimique",
+   "label": "Temps de demi-réaction",
+   "niveau": 0,
+   "motifs": [
+    "demi\\-reaction",
+    "t_\\s*1/2",
+    "temps de demi-?reaction",
+    "\\bt_\\s*1/2\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.cinetique.suivi",
+   "chapitre": "Cinétique chimique",
+   "label": "Suivi d'une réaction par dosage ou par mesure",
+   "niveau": 0,
+   "motifs": [
+    "dosage",
+    "trempe",
+    "glacee",
+    "thiosulfate",
+    "spectrophotom",
+    "\\btrempe\\b",
+    "eau glacee",
+    "\\bdosages?\\b(?!.{0,25}(hormon|\\blh\\b|fsh|progesteron|oestr|testost|pregnandiol|insulin|glucos|\\bp et t\\b))",
+    "conductimet",
+    "\\bthiosulfate\\b",
+    "prelev",
+    "courbe .{0,25}(concentration|\\[|suivi|reaction)|\\]\\s*=\\s*f\\s*\\(\\s*t|reactif en exces|courbe de suivi"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.cinetique.equation-redox",
+   "chapitre": "Cinétique chimique",
+   "label": "Écrire l'équation bilan d'oxydoréduction à partir des demi-équations",
+   "niveau": 0,
+   "motifs": [
+    "demi-?equations?",
+    "oxydo-?reduction",
+    "equation (bilan|de la reaction)",
+    "couples? (oxydant|ox/red|redox)",
+    "\\boxydant\\b|\\breducteur\\b",
+    "equation-?\\s*bilan",
+    "bilan redox|\\bredox\\b",
+    "potentiels? standards?",
+    "acide sulfurique"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.acide-base.ph",
+   "chapitre": "Équilibres chimiques et pH des solutions aqueuses",
+   "label": "pH, acide fort et base forte",
+   "niveau": 0,
+   "motifs": [
+    "(?<![a-z])ph(?![a-z])",
+    "acide\\s*fort",
+    "base\\s*forte",
+    "acide fort|base forte",
+    "produit ionique|\\bk_?e\\b",
+    "\\[\\s*h_?\\s*3\\s*o",
+    "concentration (molaire )?(theorique )?c_?\\d?\\b",
+    "calculer c\\b",
+    "dissolution .{0,30}(acide|naoh|hcl|soude)",
+    "hcl gazeux",
+    "ions en solution",
+    "\\boh\\b|\\boh\\s*-|hydroxyde|solution basique|base.{0,5}eau|dissolution de base"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.acide-base.pka",
+   "chapitre": "Équilibres chimiques et pH des solutions aqueuses",
+   "label": "Acide faible, base faible : Ka et pKa",
+   "niveau": 0,
+   "motifs": [
+    "(?<![a-z])pka(?![a-z])",
+    "(?<![a-z])k_a(?![a-z])",
+    "acide\\s*faible",
+    "base\\s*faible",
+    "constante\\s*d'acidite",
+    "\\bp\\s*k_?\\s*a\\b",
+    "\\bk_?a\\b",
+    "acide faible|base faible",
+    "couple acide/?base|couples acide",
+    "constante d.acidite",
+    "taux d.(avancement|dissociation|ionisation)",
+    "especes? chimiques? (presentes|majoritaires)",
+    "equation (de (la )?)?dissolution",
+    "equation-?\\s*bilan",
+    "acide acetique|vinaigre",
+    "\\bdissociation\\b",
+    "carboxylate",
+    "acides? forts? et faibles?",
+    "acido-?basiques?",
+    "acides? faibles?|bases? faibles?",
+    "acide-base",
+    "henderson",
+    "acide le plus fort",
+    "reaction (de l.acide |de la base )?avec l.eau"
+   ],
+   "sauf": [
+    "redox|oxyd|permanganate|h_?2\\s*o_?2"
+   ],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.acide-base.dosage",
+   "chapitre": "Équilibres chimiques et pH des solutions aqueuses",
+   "label": "Dosage acide-base et équivalence",
+   "niveau": 0,
+   "motifs": [
+    "equivalence",
+    "titrage",
+    "\\bdosages?\\b(?!.{0,25}(hormon|\\blh\\b|fsh|progesteron|oestr|testost|pregnandiol|insulin|glucos|\\bp et t\\b))",
+    "\\bequivalence\\b",
+    "\\bv_?e\\b",
+    "\\btitrage\\b",
+    "point d.equivalence",
+    "equation (bilan )?de la reaction de dosage",
+    "degre d.acidite",
+    "\\bv_?\\s*be\\b|\\bv_?b\\b donne|concentrations? c_?\\d|solutions s_?1"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.acide-base.tampon",
+   "chapitre": "Équilibres chimiques et pH des solutions aqueuses",
+   "label": "Demi-équivalence et solution tampon",
+   "niveau": 0,
+   "motifs": [
+    "demi\\-equivalence",
+    "tampon",
+    "demi-?equivalence",
+    "solution tampon|effet tampon"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.acide-base.indicateur",
+   "chapitre": "Équilibres chimiques et pH des solutions aqueuses",
+   "label": "Choix d'un indicateur coloré",
+   "niveau": 0,
+   "motifs": [
+    "indicateur",
+    "zone\\s*de\\s*virage",
+    "indicateur colore",
+    "zone de virage"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.acide-base.dilution",
+   "chapitre": "Équilibres chimiques et pH des solutions aqueuses",
+   "label": "Préparation et dilution d'une solution",
+   "niveau": 0,
+   "motifs": [
+    "dilu",
+    "fiole",
+    "\\bdilu",
+    "\\bfiole\\b",
+    "\\bpipette\\b",
+    "instrument .{0,20}prelever",
+    "verrerie|materiel",
+    "dissolution .{0,8}\\d.{0,12}\\bg\\b",
+    "\\bpreparation\\b(?! (de l.endometre|de la muqueuse|a la nidation))",
+    "concentration molaire|masse dissoute|\\bdensite\\b|%\\s*masse|commercial|acide concentre"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.organique.nomenclature",
+   "chapitre": "Chimie Organique",
+   "label": "Formules, nomenclature et isomérie",
+   "niveau": 0,
+   "motifs": [
+    "isomere",
+    "nomenclature",
+    "semi\\-developpee",
+    "formule\\s*brute",
+    "\\bnom (systematique|de|du|des)\\b",
+    "\\bnommer (le|les|ce|ces|cet|cette) (compose|produit|ester|alcool|acide|amine|amide|aldehyde|cetone|molecule)s?|\\bnommer [a-e]\\b",
+    "formules? (semi-?developpee|brute|topologique)",
+    "\\bisomeres?\\b",
+    "groupe (fonctionnel|caracteristique)",
+    "famille (chimique|du compose)",
+    "chaine carbonee",
+    "carbone asymetrique|chiral|enantiomer",
+    "isomer",
+    "noms? systematiques?",
+    "fonctions? (organiques|chimiques)",
+    "composes? organiques?",
+    "precurseurs?",
+    "synthese organique|reactions? de synthese",
+    "masse molaire|nombre de carbones?",
+    "c_?n\\s*h_?2n",
+    "composes? [a-e]\\b|formules de [a-e]\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.organique.alcools",
+   "chapitre": "Chimie Organique",
+   "label": "Alcools et oxydation ménagée (aldéhydes, cétones)",
+   "niveau": 0,
+   "motifs": [
+    "alcool",
+    "oxydation",
+    "aldehyde",
+    "cetone",
+    "dnph",
+    "fehling",
+    "tollens",
+    "schiff",
+    "\\balcools?\\b",
+    "oxydation (menagee)?",
+    "\\baldehyde|\\bcetone",
+    "\\bdnph\\b|liqueur de fehling|reactif de schiff|tollens",
+    "permanganate|dichromate",
+    "hydratation|\\balcenes?\\b|deshydratation"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.organique.esters",
+   "chapitre": "Chimie Organique",
+   "label": "Estérification et hydrolyse d'un ester",
+   "niveau": 0,
+   "motifs": [
+    "esterification",
+    "\\besterification\\b",
+    "\\besters?\\b",
+    "\\bhydrolyse\\b",
+    "equation-?\\s*bilan",
+    "caracteristiques de (cette|la) reaction",
+    "propanoate|ethanoate|acetate d"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.organique.saponification",
+   "chapitre": "Chimie Organique",
+   "label": "Saponification",
+   "niveau": 0,
+   "motifs": [
+    "saponification",
+    "savon",
+    "\\bsavons?\\b"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.organique.acides-derives",
+   "chapitre": "Chimie Organique",
+   "label": "Acides carboxyliques et dérivés (chlorure d'acyle, anhydride)",
+   "niveau": 0,
+   "motifs": [
+    "acide\\s*carboxylique",
+    "chlorure\\s*d'acyle",
+    "anhydride",
+    "monoacide",
+    "acide carboxylique",
+    "chlorure d.acyle|chlorure d.acide",
+    "acide (propanoique|ethanoique|butanoique|methanoique|butyrique)",
+    "thionyle|chlorure d.(ethanoyle|acetyle)",
+    "aspirine|acide salicylique"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.organique.amines",
+   "chapitre": "Chimie Organique",
+   "label": "Amines et amides",
+   "niveau": 0,
+   "motifs": [
+    "\\bamines?\\b",
+    "\\bamides?\\b",
+    "alkylation|ammonium quaternaire|iodomethane"
+   ],
+   "sauf": [],
+   "seulement": [],
+   "statut": "valide"
+  },
+  {
+   "id": "pc.organique.rendement",
+   "chapitre": "Chimie Organique",
+   "label": "Équilibre et rendement",
+   "niveau": 0,
+   "motifs": [
+    "rendement",
+    "constante\\s*d'equilibre",
+    "\\brendement\\b",
+    "constante d.equilibre",
+    "composition (du melange )?a l.equilibre",
+    "etat d.equilibre (chimique|du systeme chimique|final)",
+    "deplacer l.equilibre",
+    "elimination de l.eau",
+    "deplacement d.equilibre|equilibre chimique|constante k .{0,30}equilibre|deplacer l.equilibre"
+   ],
+   "sauf": [
+    "rendement quantique"
+   ],
+   "seulement": [],
+   "statut": "valide"
+  }
+ ],
+ "remap_chapitre": [],
+ "notions": {
+  "pc.2-methylbutanoate-d-ethyle-formule-semi-developp": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.abscisse-xa-point-de-depart-sans-vitesse-initial": [
+   "pc.newton.cinematique"
+  ],
+  "pc.acceleration-a-partir-du-graphe-v-f-t": [
+   "pc.newton.cinematique"
+  ],
+  "pc.acceleration-d-ions-calcul-numerique-de-v0": [
+   "pc.newton.cinematique"
+  ],
+  "pc.acceleration-d-ions-par-difference-de-potentiel-": [
+   "pc.newton.cinematique"
+  ],
+  "pc.acceleration-d-un-electron-par-u0-300-v": [
+   "pc.newton.cinematique"
+  ],
+  "pc.acceleration-par-champ-e-vitesse-en-fonction-de-": [
+   "pc.newton.cinematique",
+   "pc.champs.champ-electrique"
+  ],
+  "pc.acide-base.acide-fort-faible": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.acide-base.dosage-acide-faible": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.organique.acides-derives"
+  ],
+  "pc.acide-base.equation-eau": [
+   "pc.acide-base.pka"
+  ],
+  "pc.acide-base.especes-ph": [
+   "pc.photo.niveaux"
+  ],
+  "pc.acide-base.pka-demi-equiv": [
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage",
+   "pc.acide-base.tampon"
+  ],
+  "pc.acide-base.tampon": [
+   "pc.acide-base.tampon",
+   "pc.acide-base.dilution"
+  ],
+  "pc.acide-carboxylique-chlore-formules-et-bases-conj": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.acide-carboxylique-masse-molaire-par-dosage-alca": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.organique.nomenclature"
+  ],
+  "pc.acide-chlorhydrique-ph-2-1": [
+   "pc.acide-base.ph"
+  ],
+  "pc.acide-et-chlorure-de-thionyle-equation-et-gaz-pr": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.acide-ethanoique-chlorure-d-ethanoyle-equation": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.acide-ethanoique-faible-equation-et-n1-dans-10-m": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.acide-faible": [
+   "pc.acide-base.pka"
+  ],
+  "pc.acide-faible-concentration-a-partir-du-ph": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.acide-faible-equation-avec-l-eau-et-ka": [
+   "pc.acide-base.pka"
+  ],
+  "pc.acide-fort-commercial-etiquette-en-masse": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dilution"
+  ],
+  "pc.acide-le-plus-fort-identification-a3h": [
+   "pc.acide-base.pka"
+  ],
+  "pc.acide-nitrique-fort-equation-de-dissolution": [
+   "pc.acide-base.pka"
+  ],
+  "pc.acide-propanoique-coefficient-et-pka": [
+   "pc.acide-base.pka",
+   "pc.organique.acides-derives"
+  ],
+  "pc.acide-propanoique-faible-especes-et-pka": [
+   "pc.acide-base.pka",
+   "pc.organique.acides-derives"
+  ],
+  "pc.acide-sature-formule-brute-et-isomeres-semi-deve": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.acide-sulfurique-role-dans-le-milieu-reactionnel": [
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.acides-et-alcools-correspondance-avec-chaque-est": [
+   "pc.organique.alcools",
+   "pc.organique.esters"
+  ],
+  "pc.acides-faibles-a1h-et-a2h-justification": [
+   "pc.acide-base.pka"
+  ],
+  "pc.acides-forts-et-faibles": [
+   "pc.acide-base.pka"
+  ],
+  "pc.activite-apres-24-jours-demi-vie-t-8-jours": [
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.activite-apres-un-temps-donne-loi-exponentielle": [
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.activite-et-periode-relation-avec": [
+   "pc.nucleaire.decroissance",
+   "pc.oscillateurs.periode"
+  ],
+  "pc.activite-initiale-a0": [
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.activite-radioactive-definition-et-calcul-de-a0": [
+   "pc.nucleaire.desintegrations",
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.age-deduction-graphique-et-calcul": [
+   "pc.nucleaire.datation"
+  ],
+  "pc.aiguille-aimantee-angle-de-deviation-dans-le-sol": [
+   "pc.champs.champ-electrique",
+   "pc.induction.auto-induction",
+   "pc.laplace.equilibre"
+  ],
+  "pc.aiguille-aimantee-schema-sens-du-courant-et-posi": [
+   "pc.newton.cinematique",
+   "pc.laplace.equilibre"
+  ],
+  "pc.ajout-de-soude-masse-pour-modifier-le-ph": [
+   "pc.acide-base.ph"
+  ],
+  "pc.alcool-b-et-deshydratation-produits-obtenus": [
+   "pc.organique.alcools"
+  ],
+  "pc.alcool-c3h7oh-isomeres-noms-et-classes": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools"
+  ],
+  "pc.aldehyde-2-methylbutanal-formule-et-fonction": [
+   "pc.organique.alcools"
+  ],
+  "pc.alkylation-par-iodomethane-sel-d-ammonium-quater": [
+   "pc.organique.amines"
+  ],
+  "pc.amide-monosubstitue": [
+   "pc.organique.amines"
+  ],
+  "pc.amine-b-en-eau-equation-bilan": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox",
+   "pc.acide-base.pka"
+  ],
+  "pc.amine-rnh2-en-eau-reaction-partielle-ou-totale": [
+   "pc.organique.amines"
+  ],
+  "pc.amplitude-d-oscillation-positions-limites-du-pla": [
+   "pc.newton.cinematique",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.angle-d-ouverture-geometrie-des-faisceaux": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.angle-de-l-aiguille-avec-ba-1-5-10-2-t": [
+   "pc.laplace.equilibre"
+  ],
+  "pc.angle-s1ss2-methode-de-mesure-de-a": [
+   "pc.ondes.interferences"
+  ],
+  "pc.applications-numeriques-m-25-kg-30": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.arc-de-vitesse-vm-en-fonction-de": [
+   "pc.newton.cinematique"
+  ],
+  "pc.aspect-de-la-corde-representation-a-t-0-03-s": [
+   "pc.ondes.propagation"
+  ],
+  "pc.bande-passante-relation-i-i0-et-1-2-02": [
+   "pc.rlc.resonance"
+  ],
+  "pc.barre-mobile-court-circuit-et-f-e-m-e-du-generat": [
+   "pc.newton.cinematique",
+   "pc.induction.fem",
+   "pc.laplace.equilibre"
+  ],
+  "pc.base-amine-faible-ph-11-4-a-cb-donnee": [
+   "pc.acide-base.ph",
+   "pc.organique.amines"
+  ],
+  "pc.base-faible": [
+   "pc.acide-base.pka"
+  ],
+  "pc.base-faible-definition-de-la-methylamine": [
+   "pc.acide-base.pka"
+  ],
+  "pc.base-faible-en-solution-ammoniac-et-ph": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.base-faible-nh3-pka-et-concentrations": [
+   "pc.acide-base.pka"
+  ],
+  "pc.base-faible-ou-forte-justification-par-ph-8-9": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.base-faible-pkb-et-concentration": [
+   "pc.acide-base.pka"
+  ],
+  "pc.bilan-des-forces": [
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.bilan-qualitatif-et-quantitatif-des-especes-en-s": [
+   "pc.cinetique.avancement",
+   "pc.acide-base.pka"
+  ],
+  "pc.bobine-longue-intensite-i-pour-b-10-2-t-au-centr": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.bobine-parcourue-par-i-tension-aux-bornes-et-cha": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.bobine-reelle-modele-r-l-en-serie": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.bobine-resistance-interne-et-inductance": [
+   "pc.induction.auto-induction",
+   "pc.rlc.transitoire"
+  ],
+  "pc.bobine-sur-ressort-forces-de-laplace-et-equilibr": [
+   "pc.newton.ressort",
+   "pc.induction.auto-induction",
+   "pc.laplace.force"
+  ],
+  "pc.bobine-tension-aux-bornes-et-loi-d-ohm": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.calcul-d-activite-apres-un-temps-donne-demi-vie": [
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.calcul-de-l-inductance": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.calcul-de-l-intensite-et-rendement-quantique": [
+   "pc.photo.photon"
+  ],
+  "pc.calcul-de-la-concentration-molaire-a-partir-d-un": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.calcul-de-la-f-e-m-induite-sur-chaque-intervalle": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "pc.calcul-de-la-masse-d-ester-a-partir-des-donnees-": [
+   "pc.organique.esters"
+  ],
+  "pc.calcul-de-la-raideur-d-un-ressort": [
+   "pc.newton.ressort"
+  ],
+  "pc.calcul-de-ph": [
+   "pc.acide-base.ph"
+  ],
+  "pc.calcul-de-ph-de-melanges": [
+   "pc.acide-base.ph"
+  ],
+  "pc.calcul-des-concentrations-c1-c2-c3-et-c-b": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.capacite-c-retour-a-la-premiere-experience": [
+   "pc.rlc.condensateur"
+  ],
+  "pc.caractere-basique-du-melange-a-l-equivalence-ion": [
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.caractere-energetique-des-reactions": [
+   "pc.cinetique.facteurs"
+  ],
+  "pc.caracteristiques-de-l-hydrolyse-lente-totale": [
+   "pc.organique.esters"
+  ],
+  "pc.caracteristiques-du-solenoide-n-500-l-40-cm": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.catalyseur": [
+   "pc.cinetique.facteurs"
+  ],
+  "pc.celerite-de-l-onde": [
+   "pc.ondes.propagation"
+  ],
+  "pc.celerite-des-ondes-relation-v-n": [
+   "pc.ondes.propagation"
+  ],
+  "pc.centre-de-chiralite-representation-des-enantiome": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.cetone-3-methylbutan-2-one-formule-et-fonction": [
+   "pc.organique.alcools"
+  ],
+  "pc.cetone-alcool-d-oxydation-menagee-correspondant": [
+   "pc.organique.alcools"
+  ],
+  "pc.chambre-d-ionisation-production-d-ions-xn": [
+   "pc.photo.niveaux"
+  ],
+  "pc.champ-b-0-2-t-dans-entrefer-d-aimant": [
+   "pc.laplace.force"
+  ],
+  "pc.champ-b-arc-de-cercle-et-rayon": [
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.champ-b-expression-en-k-l-m-g-a-i-n": [
+   "pc.laplace.equilibre"
+  ],
+  "pc.champ-b-sens-pour-sortie-en-s-mouvement-mcu": [
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.champ-b-t-lecture-du-graphe-1-et-graphe-2": [
+   "pc.induction.flux"
+  ],
+  "pc.champ-d-interferences-largeur-l-et-hachurage": [
+   "pc.ondes.interferences"
+  ],
+  "pc.champ-e-entre-plaques-equation-de-trajectoire": [
+   "pc.newton.projectile",
+   "pc.champs.champ-electrique"
+  ],
+  "pc.champ-electrique-et-mouvement-d-une-particule": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.champ-magnetique-d-un-solenoide": [
+   "pc.champs.champ-magnetique",
+   "pc.induction.auto-induction"
+  ],
+  "pc.champ-magnetique-sens-pour-atteindre-les-points-": [
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.champ-resultant-superposition-aimant-bobine": [
+   "pc.induction.auto-induction",
+   "pc.laplace.force",
+   "pc.ondes.interferences"
+  ],
+  "pc.changement-d-orbite": [
+   "pc.gravitation.mouvement-satellite"
+  ],
+  "pc.changement-d-orbite-energie-a-fournir-pour-passe": [
+   "pc.gravitation.mouvement-satellite"
+  ],
+  "pc.changement-d-orbite-energie-fournie-par-les-mote": [
+   "pc.gravitation.mouvement-satellite"
+  ],
+  "pc.charge-de-condensateur-q-et-energie-w": [
+   "pc.rlc.condensateur"
+  ],
+  "pc.charge-elementaire-e-dans-les-expressions": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.charge-et-decharge-d-un-condensateur": [
+   "pc.rlc.condensateur"
+  ],
+  "pc.charge-et-masse-de-la-particule-application-au-m": [
+   "pc.nucleaire.desintegrations"
+  ],
+  "pc.charge-massique": [
+   "pc.champs.spectrographe"
+  ],
+  "pc.charge-massique-q-m-calcul-numerique": [
+   "pc.champs.spectrographe"
+  ],
+  "pc.charge-q-et-masse-m-particule-positive": [
+   "pc.rlc.condensateur"
+  ],
+  "pc.chiralite": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.chiralite-d-une-amine-identification-de-l-isomer": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.chiralite-identification-et-enantiomeres": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.chlorure-d-acyle-et-formation-d-amide": [
+   "pc.organique.acides-derives",
+   "pc.organique.amines"
+  ],
+  "pc.chlorure-d-acyle-fonction-et-nom-du-compose-b": [
+   "pc.organique.nomenclature",
+   "pc.organique.acides-derives"
+  ],
+  "pc.chlorure-d-ethanoyle-ethylamine-amidation": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.choc-inelastique-sur-ressort-conservation-de-l-e": [
+   "pc.newton.energie-mecanique",
+   "pc.newton.ressort",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.choix-d-un-indicateur-colore": [
+   "pc.acide-base.indicateur"
+  ],
+  "pc.choix-des-origines-d-energie-potentielle-pesante": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.chronometrage-a-c-vitesse-instantanee-en-b": [
+   "pc.newton.cinematique",
+   "pc.cinetique.vitesse"
+  ],
+  "pc.chute-libre-apres-detachement-equation-de-trajec": [
+   "pc.newton.projectile"
+  ],
+  "pc.chute-libre-d-un-solide-vitesse-juste-avant-choc": [
+   "pc.newton.cinematique",
+   "pc.newton.projectile"
+  ],
+  "pc.cinetique-concentration-restante-en-fonction-du-": [
+   "pc.cinetique.vitesse",
+   "pc.cinetique.avancement"
+  ],
+  "pc.cinetique-d-hydrolyse-facteur-pour-accelerer-la-": [
+   "pc.cinetique.vitesse",
+   "pc.organique.esters"
+  ],
+  "pc.cinetique-de-decomposition": [
+   "pc.cinetique.vitesse"
+  ],
+  "pc.cinetique-de-reaction": [
+   "pc.cinetique.vitesse"
+  ],
+  "pc.cinetique.bilan-redox-i-peroxo": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.cinetique.diminution-vitesse": [
+   "pc.newton.cinematique"
+  ],
+  "pc.cinetique.dosage-i2": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.cinetique.facteurs-cinetiques": [
+   "pc.newton.cinematique",
+   "pc.cinetique.avancement"
+  ],
+  "pc.cinetique.reactif-limitant": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.cinetique.trempe": [
+   "pc.cinetique.suivi"
+  ],
+  "pc.cinetique.vitesse-disparition": [
+   "pc.newton.cinematique",
+   "pc.cinetique.vitesse"
+  ],
+  "pc.cinetique.vitesse-formation-i2": [
+   "pc.newton.cinematique",
+   "pc.cinetique.vitesse",
+   "pc.cinetique.avancement"
+  ],
+  "pc.cinetique.vitesse-graphique": [
+   "pc.cinetique.vitesse"
+  ],
+  "pc.circuit-lc-serie-inductance-a-frequence-donnee": [
+   "pc.induction.auto-induction",
+   "pc.rlc.oscillations"
+  ],
+  "pc.circuit-rail-barre-sens-et-intensite-du-courant": [
+   "pc.laplace.equilibre"
+  ],
+  "pc.circuit-rc-serie-branchement-oscilloscope": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.circuit-sans-resistor-fresnel-et-nature-du-circu": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.classe-et-nom-d-un-alcool-primaire": [
+   "pc.organique.alcools"
+  ],
+  "pc.classement-de-bases-par-ph-de-solutions-de-meme-": [
+   "pc.acide-base.ph"
+  ],
+  "pc.classification-des-alcools-primaire-secondaire-t": [
+   "pc.organique.alcools"
+  ],
+  "pc.classification-periodique-symboles-th-pb-bi-po": [
+   "pc.nucleaire.noyau"
+  ],
+  "pc.coefficient-d-auto-induction-calcul-du-solenoide": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.coefficient-de-dissociation": [
+   "pc.acide-base.pka"
+  ],
+  "pc.coincidence-de-franges-brillantes-distance-de-la": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.coincidence-de-franges-et-0-64-m": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.coincidence-de-franges-pour-deux-longueurs-d-ond": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.combinaison-champ-e-et-champ-b-selection-de-vite": [
+   "pc.newton.cinematique",
+   "pc.champs.champ-electrique"
+  ],
+  "pc.comparaison-de-bases-faibles-par-le-ph-initial": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.comparaison-de-deux-acides-faibles-de-concentrat": [
+   "pc.acide-base.pka"
+  ],
+  "pc.comparaison-des-courbes-de-dosage-methode": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.comparaison-force-des-bases-amines": [
+   "pc.organique.amines"
+  ],
+  "pc.comportement-d-un-acide-tres-dilue": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.composantes-de-la-vitesse-au-sol": [
+   "pc.newton.cinematique"
+  ],
+  "pc.compose-a-masse-molaire-par-dosage-de-3-g": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.organique.nomenclature"
+  ],
+  "pc.compose-b-formule-et-nom-par-oxydation-et-tests": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools"
+  ],
+  "pc.composes-organiques-noms-et-fonctions-a-a-d": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.composition-a-l-equilibre-a-partir-de-masse-d-ac": [
+   "pc.organique.rendement"
+  ],
+  "pc.composition-a-l-equilibre-par-suivi-du-dosage": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.organique.rendement"
+  ],
+  "pc.composition-du-melange-a-l-equilibre": [
+   "pc.cinetique.avancement",
+   "pc.organique.rendement"
+  ],
+  "pc.composition-du-melange-reactionnel-a-une-date-t-": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.composition-du-noyau-de-polonium-210": [
+   "pc.nucleaire.noyau"
+  ],
+  "pc.concentration-0-1-mol-l-ph-3-a-25-c": [
+   "pc.acide-base.ph"
+  ],
+  "pc.concentration-a-l-equivalence-relation-cbva-cavb": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.concentration-a-l-infini-i2-et-accord-avec-courb": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.concentration-a-long-terme-accord-avec-bilan-sto": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.concentration-c0-solution-commerciale-d-acide": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dosage",
+   "pc.acide-base.dilution"
+  ],
+  "pc.concentration-ca-a-l-equivalence": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.concentration-ca-valeur-approchee-par-dosage": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.concentration-d-acide-concentre-commercial-densi": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.concentration-de-solution-s-calcul-a-partir-de-v": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.concentration-en-h3o-pour-solutions-de-meme-ph": [
+   "pc.cinetique.avancement",
+   "pc.acide-base.ph"
+  ],
+  "pc.concentration-en-ions-oh": [
+   "pc.cinetique.avancement",
+   "pc.acide-base.ph"
+  ],
+  "pc.concentration-initiale-d-acide-a-partir-de-la-st": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.concentration-initiale-de-i-apres-melange": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.concentration-initiale-des-ions-iodure": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.concentration-maximale-de-i2-a-partir-du-limitan": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.concentration-molaire": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.concentration-oh-et-h3o-comparaison-dans-solutio": [
+   "pc.acide-base.ph"
+  ],
+  "pc.concentration-theorique-de-diiode-a-la-fin": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.concentrations-a-partir-du-ph": [
+   "pc.acide-base.ph"
+  ],
+  "pc.concentrations-c1-c2-c3-et-cb-calculs": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.concentrations-c1-et-c2-dosages-de-a1h-et-a2h": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.concentrations-des-especes-en-solution-d-acide-f": [
+   "pc.acide-base.pka"
+  ],
+  "pc.concentrations-initiales-apres-melange-de-volume": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.concentrations-negligeables-approximation-h3o-et": [
+   "pc.acide-base.ph"
+  ],
+  "pc.condition-d-effet-photoelectrique": [
+   "pc.photo.photon"
+  ],
+  "pc.conducteur-sur-rails-equilibre-des-forces": [
+   "pc.laplace.equilibre"
+  ],
+  "pc.conducteur-sur-rails-masse-m-40-g-i-10-a": [
+   "pc.laplace.equilibre"
+  ],
+  "pc.conservation-de-l-energie-mecanique-du-pendule-m": [
+   "pc.newton.energie-mecanique",
+   "pc.newton.mouvement-circulaire",
+   "pc.newton.ressort"
+  ],
+  "pc.conservation-de-l-energie-vitesse-sur-trajet-cur": [
+   "pc.newton.cinematique",
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.constante-d-acidite": [
+   "pc.acide-base.pka"
+  ],
+  "pc.constante-d-acidite-ka-et-domaines-de-predominan": [
+   "pc.acide-base.pka"
+  ],
+  "pc.constante-d-equilibre-k": [
+   "pc.organique.rendement"
+  ],
+  "pc.constante-de-raideur-k-d-un-ressort-loi-de-hooke": [
+   "pc.newton.ressort"
+  ],
+  "pc.constante-de-rydberg": [
+   "pc.photo.niveaux"
+  ],
+  "pc.constante-g-application-numerique": [
+   "pc.gravitation.loi"
+  ],
+  "pc.constante-k-deduction-des-masses-a-l-equilibre": [
+   "pc.organique.rendement"
+  ],
+  "pc.constante-ka-calcul-et-pka-du-couple-hind-ind": [
+   "pc.acide-base.pka"
+  ],
+  "pc.constantes-m-et-k-deduction-de-epe-f-v": [
+   "pc.oscillateurs.energie"
+  ],
+  "pc.construction-de-fresnel": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.coordonnees-curvilignes-angle-pour-reperage-sur-": [
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.coordonnees-du-point-d-impact-et-vitesse-d-arriv": [
+   "pc.newton.cinematique",
+   "pc.newton.projectile"
+  ],
+  "pc.corde-fixee-a-lame-role-du-liquide-anti-reflexio": [
+   "pc.ondes.propagation"
+  ],
+  "pc.cos-expression-en-fonction-de-r-r-l-et-impedance": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.coupe-du-courant-chute-du-ressort": [
+   "pc.newton.projectile",
+   "pc.newton.ressort"
+  ],
+  "pc.couplage-oscillation-mecanique-et-phenomene-indu": [
+   "pc.induction.fem",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.couple-acide-base-determination-du-pka-au-dosage": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.couple-acide-base-relation-de-henderson-hasselba": [
+   "pc.acide-base.pka"
+  ],
+  "pc.couple-ch3nh3-ch3nh2-pka-a-25-c": [
+   "pc.acide-base.pka"
+  ],
+  "pc.couple-redox-bilan-de-reaction-spontanee": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.couple-redox-cr2o72-cr3-teinte-verte": [
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.couple-rnh3-rnh2-constante-d-acidite": [
+   "pc.acide-base.pka"
+  ],
+  "pc.couples-acide-base-especes-apres-hydrolyse": [
+   "pc.acide-base.pka",
+   "pc.organique.esters"
+  ],
+  "pc.courant-cosinusoidal-champ-magnetique-cree-par-s": [
+   "pc.champs.champ-magnetique",
+   "pc.induction.auto-induction",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.courant-dans-solenoide-schema-sens-courant-et-b": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.courant-i1-t-et-i2-t-calcul-de-e-pour-expression": [
+   "pc.induction.fem",
+   "pc.cinetique.avancement"
+  ],
+  "pc.courant-induit-dans-un-circuit": [
+   "pc.induction.fem"
+  ],
+  "pc.courant-induit-sens-et-intensite": [
+   "pc.induction.fem"
+  ],
+  "pc.courant-induit-sens-loi-de-lenz": [
+   "pc.induction.fem"
+  ],
+  "pc.courant-induit-sens-selon-variation-de-b-t": [
+   "pc.induction.flux",
+   "pc.induction.fem"
+  ],
+  "pc.courant-variable-i-t-intervalles-0-4-4-8-etc": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "pc.courant-variable-lecture-du-graphe-i-t": [
+   "pc.induction.fem"
+  ],
+  "pc.courbe-de-resonance-i-n-frequence-n0-et-inductan": [
+   "pc.induction.auto-induction",
+   "pc.rlc.resonance"
+  ],
+  "pc.courbe-de-suivi-evolution-de-la-reaction-dans-le": [
+   "pc.cinetique.suivi"
+  ],
+  "pc.courbe-epp-az-b-deduction-de-g-epp0-et-z0": [
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.courbe-i-n-variation-de-l-intensite-avec-la-freq": [
+   "pc.rlc.resonance"
+  ],
+  "pc.courbe-ne-f-t-vitesse-instantanee-et-moyenne": [
+   "pc.newton.cinematique",
+   "pc.cinetique.vitesse"
+  ],
+  "pc.courbe-ph-f-vb-volume-ve-et-ph-a-l-equivalence": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dosage"
+  ],
+  "pc.courbe-reactif-f-t-lecture-graphique": [
+   "pc.cinetique.suivi"
+  ],
+  "pc.courbes-cinetiques-et-temperature": [
+   "pc.cinetique.facteurs"
+  ],
+  "pc.courbes-e-ep-ec-t-identification-sur-schema": [
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.datation-comparaison-activites-bois-ancien-recen": [
+   "pc.nucleaire.datation"
+  ],
+  "pc.decalage-temporel-t-retard-ou-avance-de-u-sur-ur": [
+   "pc.ondes.elongation"
+  ],
+  "pc.decollement-angle-limite-et-vitesse-initiale": [
+   "pc.newton.cinematique"
+  ],
+  "pc.decrochage-en-c-valeur-de-l": [
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.decrochage-en-d-angle-0-et-vitesse-vd": [
+   "pc.newton.cinematique",
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.decroissance-de-l-activite-dans-le-temps": [
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.definition-de-l-equivalence": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.degre-d-acidite-du-vinaigre": [
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.demi-equations-et-bilan-redox-i-s2o82": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox",
+   "pc.organique.esters"
+  ],
+  "pc.demi-equations-redox-dichromate-en-milieu-acide": [
+   "pc.cinetique.equation-redox",
+   "pc.organique.alcools"
+  ],
+  "pc.demi-equations-redox-i2-i-et-h2o2-h2o": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.demi-puissance-relation-i-i0-2": [
+   "pc.rlc.resonance"
+  ],
+  "pc.demi-vie-a-partir-d-un-graphique-ou-de-donnees": [
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.demi-vie-radioactive": [
+   "pc.nucleaire.desintegrations",
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.dephasage": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.dephasage-entre-tension-aux-bornes-de-r-et-du-di": [
+   "pc.rlc.transitoire",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.dephasage-intensite-tension-avance-ou-retard": [
+   "pc.rlc.sinusoidal",
+   "pc.ondes.elongation"
+  ],
+  "pc.dephasage-mesure-par-decalage-horizontal": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.dephasage-tension-courant-calcul": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.dephasage-u-i-deduction-graphique-a-frequence-fi": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.dephasage-u-ur-selon-n-vs-n0": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.deplacement-d-equilibre-ajout-d-alcool-pour-plus": [
+   "pc.organique.alcools",
+   "pc.organique.esters",
+   "pc.organique.rendement"
+  ],
+  "pc.deplacement-d-equilibre-ajout-d-eau-pour-0-12-mo": [
+   "pc.organique.rendement"
+  ],
+  "pc.deplacement-d-equilibre-ajout-de-reactifs": [
+   "pc.organique.rendement"
+  ],
+  "pc.deplacement-d-equilibre-technique-pour-plus-d-ac": [
+   "pc.organique.rendement"
+  ],
+  "pc.deshydratation-intramoleculaire": [
+   "pc.organique.alcools"
+  ],
+  "pc.determination-de-k-et-m-a-partir-des-graphes-ene": [
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.determination-de-la-charge-massique-q-m": [
+   "pc.champs.spectrographe"
+  ],
+  "pc.determination-des-pka-par-dosage-nh4-nh3-et-ch3n": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.determination-du-nombre-de-carbones-par-masse-mo": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.determination-du-pka-a-partir-du-ph": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.determination-experimentale-de-l-intensite-du-ch": [
+   "pc.laplace.equilibre"
+  ],
+  "pc.determination-graphique-de-i0-r-et-l": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.deux-radiations-observation-sur-ecran": [
+   "pc.optique.difference-de-marche",
+   "pc.optique.longueur-onde"
+  ],
+  "pc.deux-radiations-premiere-coincidence-de-franges-": [
+   "pc.optique.difference-de-marche",
+   "pc.optique.longueur-onde"
+  ],
+  "pc.deviation-angulaire-dans-un-champ-b": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.deviation-angulaire-electrique-et-tension-u": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.deviation-angulaire-magnetique-et-quart-de-cercl": [
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.champ-electrique"
+  ],
+  "pc.deviation-circulaire-dans-un-champ-magnetique-b": [
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.champ-electrique",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.deviation-combinee-e-et-b-analyse-de-trajectoire": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.deviation-dans-un-champ-electrique-et-champ-magn": [
+   "pc.champs.champ-electrique",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.deviation-dans-un-champ-electrique-uniforme": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.deviation-dans-un-champ-magnetique-rayon-de-cour": [
+   "pc.champs.champ-electrique",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.deviation-de-particules-chargees": [
+   "pc.champs.champ-electrique",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.deviation-magnetique-rayon-en-fonction-de-m-q-b-": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.diagramme-de-fresnel-dephasage-tension-courant-e": [
+   "pc.rlc.transitoire",
+   "pc.rlc.sinusoidal",
+   "pc.photo.niveaux"
+  ],
+  "pc.diagramme-de-fresnel-impedances-a-n-50-hz": [
+   "pc.rlc.sinusoidal",
+   "pc.photo.niveaux"
+  ],
+  "pc.diagramme-de-fresnel-tensions-u-u1-u2": [
+   "pc.rlc.sinusoidal",
+   "pc.photo.niveaux"
+  ],
+  "pc.diagramme-ec-x-lecture-experimentale": [
+   "pc.photo.niveaux"
+  ],
+  "pc.diagrammes-ys-t-et-ym-t-retard-et-phase": [
+   "pc.ondes.elongation",
+   "pc.photo.niveaux"
+  ],
+  "pc.difference-de-marche": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.difference-de-marche-en-fonction-de-a-x-et-d": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.difference-de-marche-entre-deux-fentes": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.difference-de-marche-expression-et-calcul-au-poi": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.dilution-au-dixieme-ph-1-pour-acide-fort": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dilution"
+  ],
+  "pc.dilution-d-acide-fort-ph-de-la-solution-diluee": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dilution"
+  ],
+  "pc.dilution-d-une-solution-materiel-et-calcul": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.dilution-de-solution-basique-volumes-sb-et-eau": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dilution"
+  ],
+  "pc.dilution-et-concentration": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.dilution-et-ph": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dilution"
+  ],
+  "pc.dilution-protocole-pour-passer-de-c1-a-c2": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.dilution-volume-commercial-pour-ph-1-5": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dilution"
+  ],
+  "pc.dipole-r-l-c-identification-par-u-i-continu-et-a": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.dispositif-de-dosage-acido-basique": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.dissociation-acide": [
+   "pc.acide-base.pka"
+  ],
+  "pc.dissociation-d-un-acide-faible-dans-l-eau": [
+   "pc.acide-base.pka"
+  ],
+  "pc.dissolution-5-92-g-dans-1-l-masse-molaire-implic": [
+   "pc.acide-base.dilution",
+   "pc.organique.nomenclature"
+  ],
+  "pc.dissolution-7-4-g-dans-1-l-preparation": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.dissolution-d-acide-carboxylique-preparation-de-": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dilution",
+   "pc.organique.acides-derives"
+  ],
+  "pc.dissolution-d-acide-dans-l-eau-equations-pour-a1": [
+   "pc.acide-base.ph"
+  ],
+  "pc.dissolution-de-base-dans-l-eau-especes-en-soluti": [
+   "pc.acide-base.ph"
+  ],
+  "pc.dissolution-de-naoh-equation-et-ions-en-solution": [
+   "pc.acide-base.ph"
+  ],
+  "pc.distance-bc-arret-en-c-apres-suppression-de-f": [
+   "pc.newton.energie-cinetique"
+  ],
+  "pc.distance-bc-expression-en-m-n-e-u-b": [
+   "pc.newton.energie-cinetique",
+   "pc.champs.spectrographe"
+  ],
+  "pc.distance-d-entre-armatures-condition-de-passage": [
+   "pc.rlc.condensateur"
+  ],
+  "pc.distance-d1-et-deduction-de-i1-et-i2": [
+   "pc.optique.difference-de-marche",
+   "pc.cinetique.avancement"
+  ],
+  "pc.distance-entre-fentes-calcul-a-partir-de-frange-": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.distance-entre-fentes-calcul-par-angle-d-observa": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.distance-ma-entre-traces-expression-et-calcul-nu": [
+   "pc.champs.spectrographe"
+  ],
+  "pc.distance-parcourue-aire-sous-la-courbe": [
+   "pc.newton.cinematique"
+  ],
+  "pc.distance-s1s2-3-5-cm-interferences-localisees": [
+   "pc.ondes.interferences"
+  ],
+  "pc.donnees-molaires-application-h-o-n-na": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.dosage-acido-basique-courbe-ph-f-vb": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.dosage-d-une-amine-par-hcl": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.organique.amines"
+  ],
+  "pc.dosage-de-l-aspirine-equivalence-avec-indicateur": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.acide-base.indicateur"
+  ],
+  "pc.dosage-de-pregnandiol-et-courbe-thermique": [
+   "pc.cinetique.suivi"
+  ],
+  "pc.dosage-hno3-concentration-cb-de-la-solution-s": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.dosage-iodometrique-completion-d-un-tableau-de-c": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.dosage-par-soude-v-e-et-demi-equivalence": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.acide-base.tampon"
+  ],
+  "pc.dosage-par-titrage": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.dosage-s1-equation-et-concentration-c1": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.ph",
+   "pc.acide-base.dosage"
+  ],
+  "pc.duree-o-c-parcours-au-dela-de-la-zone-de-champ": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.echelle-graphique-ph-vb-construction-de-la-courb": [
+   "pc.acide-base.ph"
+  ],
+  "pc.eclairs-stroboscopiques-synchronisation-avec-fre": [
+   "pc.ondes.stroboscope"
+  ],
+  "pc.effet-d-un-exces-d-acide-sur-le-rendement": [
+   "pc.organique.rendement"
+  ],
+  "pc.effet-de-dilution-comparaison-n1-et-n2-d-ions-h3": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.effet-de-la-dilution-sur-avancement-maximal-et-t": [
+   "pc.cinetique.avancement",
+   "pc.acide-base.dilution"
+  ],
+  "pc.effet-de-la-dilution-sur-et-le-ph": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dilution"
+  ],
+  "pc.effet-de-la-dilution-sur-ph-initial-demi-equival": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dosage",
+   "pc.acide-base.tampon"
+  ],
+  "pc.effet-de-la-lumiere-blanche": [
+   "pc.optique.longueur-onde"
+  ],
+  "pc.effet-photoelectrique-definition": [
+   "pc.photo.photon"
+  ],
+  "pc.electroaimantisme.circuit-rl": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.elimination-de-l-eau-composition-finale-du-melan": [
+   "pc.cinetique.avancement",
+   "pc.organique.rendement"
+  ],
+  "pc.elongation-d-un-point-m-calcul-a-un-instant-donn": [
+   "pc.ondes.elongation"
+  ],
+  "pc.elongation-du-ressort-vertical-etat-a-l-equilibr": [
+   "pc.newton.ressort",
+   "pc.ondes.elongation"
+  ],
+  "pc.elongation-sinusoidale-d-une-source-vibrante": [
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.equation",
+   "pc.ondes.elongation"
+  ],
+  "pc.elongation-ym-en-fonction-de-x-et-t": [
+   "pc.ondes.elongation"
+  ],
+  "pc.elongations-calcul-aux-instants-t1-et-t2": [
+   "pc.ondes.elongation"
+  ],
+  "pc.enantiomeres-representation-des-deux-formes": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.energie-cinetique-ec-x-intervalle-0-100-m-avec-c": [
+   "pc.newton.energie-cinetique",
+   "pc.champs.energie",
+   "pc.induction.auto-induction"
+  ],
+  "pc.energie-cinetique-et-potentielle-theoreme-de-l-e": [
+   "pc.newton.energie-cinetique",
+   "pc.champs.energie",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-cinetique-maximale-et-potentiel-d-arret": [
+   "pc.newton.energie-cinetique",
+   "pc.champs.energie",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-cinetique-variation-o-b-sans-frottement": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.energie-cinetique",
+   "pc.champs.energie"
+  ],
+  "pc.energie-d-extraction": [
+   "pc.photo.photon"
+  ],
+  "pc.energie-d-ionisation-de-l-hydrogene": [
+   "pc.photo.niveaux"
+  ],
+  "pc.energie-d-ionisation-depuis-l-etat-fondamental": [
+   "pc.photo.niveaux"
+  ],
+  "pc.energie-des-photons": [
+   "pc.photo.photon"
+  ],
+  "pc.energie-liberee": [
+   "pc.nucleaire.energie"
+  ],
+  "pc.energie-magnetique-1-2li2": [
+   "pc.induction.energie"
+  ],
+  "pc.energie-magnetique-emmagasinee-dans-une-bobine": [
+   "pc.induction.auto-induction",
+   "pc.induction.energie"
+  ],
+  "pc.energie-mecanique-em-calcul-avant-chute": [
+   "pc.newton.energie-mecanique",
+   "pc.newton.projectile",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-mecanique-en-fonction-de-k-et-x0-seuls": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-mecanique-et-conservation": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-mecanique-et-energie-cinetique-a-un-inst": [
+   "pc.newton.energie-cinetique",
+   "pc.newton.energie-mecanique",
+   "pc.champs.energie"
+  ],
+  "pc.energie-mecanique-et-vitesse-maximale": [
+   "pc.newton.cinematique",
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.energie-mecanique-expression-en-k-m-x-et-v": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-mecanique-passage-de-rectiligne-a-circul": [
+   "pc.newton.cinematique",
+   "pc.newton.energie-mecanique",
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.energie-mecanique-piste-inclinee-60": [
+   "pc.newton.energie-mecanique",
+   "pc.newton.plan-incline",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-mecanique-plan-de-reference-du-potentiel": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-mecanique-quart-de-cercle-sans-frottemen": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.energie-mecanique",
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.energie-mecanique-totale-courbe-e-h-x": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-potentielle": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-potentielle-elastique-d-un-ressort": [
+   "pc.newton.energie-mecanique",
+   "pc.newton.ressort",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-potentielle-epp-0-theoreme-de-l-energie-": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-potentielle-epp-z-expression-avec-epp0": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.energie-potentielle-et-mecanique-en-orbite": [
+   "pc.newton.energie-mecanique",
+   "pc.gravitation.mouvement-satellite",
+   "pc.gravitation.energie"
+  ],
+  "pc.energies-ec-et-ep-expressions-et-representation-": [
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.energies-ep-ec-em-expressions-entre-a-et-b": [
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.energies-ep-ec-et-e-expressions-et-conservation": [
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.energies-potentielle-elastique-et-de-pesanteur": [
+   "pc.newton.energie-mecanique",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.enregistrement-chronophotographique-nature-du-mo": [
+   "pc.newton.cinematique"
+  ],
+  "pc.enregistrement-chronophotographique-vitesses-aux": [
+   "pc.newton.cinematique"
+  ],
+  "pc.enregistrement-x-t-determination-de-xm-et": [
+   "pc.newton.cinematique"
+  ],
+  "pc.enroulement-longueur-de-fil-de-cuivre-utilise": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.entree-de-bobine-dans-champ-surface-immergee": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.equation-bilan-hydrolyse-de-e": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox",
+   "pc.acide-base.pka"
+  ],
+  "pc.equation-bilan-oxydation-par-permanganate-en-mil": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox",
+   "pc.organique.alcools"
+  ],
+  "pc.equation-cartesienne-de-la-trajectoire": [
+   "pc.newton.cinematique"
+  ],
+  "pc.equation-de-la-reaction-i-s2o82": [
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.equation-de-reaction-acide-acetique-eau": [
+   "pc.acide-base.pka"
+  ],
+  "pc.equation-de-trajectoire-dans-un-repere-adapte": [
+   "pc.newton.projectile"
+  ],
+  "pc.equation-de-trajectoire-parabolique": [
+   "pc.newton.projectile"
+  ],
+  "pc.equation-differentielle-du-courant-i-t": [
+   "pc.oscillateurs.equation"
+  ],
+  "pc.equation-du-mouvement-d-une-source-vibrante-sinu": [
+   "pc.newton.cinematique",
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.equation-du-mouvement-de-m-a-12-5-cm-de-s": [
+   "pc.newton.cinematique",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.equation-horaire-mouvement-sinusoidal-du-solide": [
+   "pc.newton.cinematique",
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.equation-horaire-point-m-a-distance-x": [
+   "pc.newton.cinematique",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.equation-horaire-x-t-avec-conditions-initiales": [
+   "pc.newton.cinematique",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.equation-horaire-x-t-d-un-oscillateur": [
+   "pc.newton.cinematique",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.equation-horaire-yo-source-a-l-extremite-o": [
+   "pc.newton.cinematique",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.equation-redox-alcool-dichromate": [
+   "pc.cinetique.equation-redox",
+   "pc.organique.alcools"
+  ],
+  "pc.equilibre-acide-base-de-l-ammoniac-constante-ka": [
+   "pc.acide-base.pka"
+  ],
+  "pc.equilibre-au-point-c-reaction-totale-de-la-piste": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.equilibre-chimique": [
+   "pc.organique.rendement"
+  ],
+  "pc.equilibre-d-un-cadre-sur-ressort": [
+   "pc.newton.ressort"
+  ],
+  "pc.equilibre-d-une-tige-sur-rails-dans-un-champ-mag": [
+   "pc.champs.champ-magnetique",
+   "pc.laplace.equilibre"
+  ],
+  "pc.equilibre-ressort-bobine-dans-un-champ-magnetiqu": [
+   "pc.newton.ressort",
+   "pc.champs.champ-magnetique",
+   "pc.induction.auto-induction"
+  ],
+  "pc.equivalence-acido-basique-et-volume-verse": [
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.equivalence-relation-c1-v1-cb-ve": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.equivalence-va-40-ml-pour-vb-20-ml": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.especes-a-l-equivalence-presence-residuelle-d-ac": [
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.especes-en-solution-et-pka": [
+   "pc.acide-base.pka"
+  ],
+  "pc.especes-en-solution-et-pka-d-un-acide-faible-aci": [
+   "pc.acide-base.pka",
+   "pc.organique.acides-derives"
+  ],
+  "pc.ester-anhydride-chlorure-amide-nomenclature": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters",
+   "pc.organique.acides-derives"
+  ],
+  "pc.ester-c6h12o2-autres-methodes-de-synthese": [
+   "pc.organique.esters"
+  ],
+  "pc.ester-dans-les-pommes-contexte-du-compose-nature": [
+   "pc.organique.esters"
+  ],
+  "pc.ester-e-c6h12o2-formule-et-nom": [
+   "pc.organique.esters"
+  ],
+  "pc.ester-e-formule-semi-developpee-et-nom": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters"
+  ],
+  "pc.ester-formule-brute-cnh2no2": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters"
+  ],
+  "pc.etablissement-du-courant": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.etablissement-du-courant-f-e-m-d-auto-induction-": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction",
+   "pc.rlc.transitoire"
+  ],
+  "pc.etablissement-du-regime-permanent-interrupteur-f": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.etablissement-et-resolution-de-l-equation-differ": [
+   "pc.oscillateurs.equation"
+  ],
+  "pc.etablissement-non-instantane-du-courant": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.etat-vibratoire-phase-de-m-par-rapport-a-o": [
+   "pc.ondes.elongation"
+  ],
+  "pc.ethanoate-de-sodium-concentration-de-solution": [
+   "pc.organique.esters"
+  ],
+  "pc.etude-de-trajectoire": [
+   "pc.newton.projectile"
+  ],
+  "pc.excitation-sinusoidale-amplitude-et-conditions-i": [
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.expression-de-i-t-par-morceaux": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.expression-de-l-intensite-instantanee-i-t": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.expression-du-ka-en-fonction-des-concentrations-": [
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.expression-du-pka-en-fonction-de-h3o-et-de-la-co": [
+   "pc.cinetique.avancement",
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.expressions-ep-x-et-ec-x-position-ou-ec-ep": [
+   "pc.newton.cinematique",
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.f-e-m-a-t-0-deduction-de-l": [
+   "pc.induction.fem"
+  ],
+  "pc.f-e-m-d-auto-induction-valeurs-selon-graphe-i-t": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "pc.f-e-m-dans-s-decroissance-affine-du-courant": [
+   "pc.nucleaire.decroissance",
+   "pc.induction.fem"
+  ],
+  "pc.f-e-m-induite": [
+   "pc.induction.fem"
+  ],
+  "pc.f-e-m-induite-courant-variable-par-morceaux": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "pc.f-e-m-induite-e-t-valeurs-et-courbe-sur-une-peri": [
+   "pc.induction.fem",
+   "pc.oscillateurs.periode"
+  ],
+  "pc.f-e-m-induite-mouvement-de-la-barre-en-1-ms": [
+   "pc.induction.fem",
+   "pc.laplace.equilibre"
+  ],
+  "pc.f-e-m-induite-moyenne-loi-de-faraday": [
+   "pc.induction.fem"
+  ],
+  "pc.f-e-m-induite-valeur-maximale-pour-courant-varia": [
+   "pc.induction.fem"
+  ],
+  "pc.f-e-m-moyenne-bobine-interne-50-spires": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "pc.f-e-m-moyenne-pendant-la-rupture-du-courant": [
+   "pc.newton.cinematique",
+   "pc.induction.fem"
+  ],
+  "pc.f-e-m-par-intervalles-lecture-graphe-i-t": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "pc.facteur-cinetique-concentration": [
+   "pc.cinetique.vitesse",
+   "pc.cinetique.facteurs"
+  ],
+  "pc.facteur-cinetique-variation-de-la-vitesse-dans-l": [
+   "pc.newton.cinematique",
+   "pc.cinetique.vitesse",
+   "pc.cinetique.facteurs"
+  ],
+  "pc.facteur-de-puissance-calcul-du-circuit": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.facteur-de-qualite-a-la-resonance-d-intensite": [
+   "pc.rlc.resonance"
+  ],
+  "pc.facteur-de-qualite-bande-passante": [
+   "pc.rlc.resonance"
+  ],
+  "pc.facteur-de-qualite-definition-q-l-0-r": [
+   "pc.rlc.resonance"
+  ],
+  "pc.facteurs-cinetiques": [
+   "pc.cinetique.facteurs"
+  ],
+  "pc.facteurs-cinetiques-influence-sur-la-vitesse-de-": [
+   "pc.cinetique.vitesse",
+   "pc.cinetique.facteurs"
+  ],
+  "pc.famille-du-compose-a-alcool-par-hydrolyse": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools",
+   "pc.organique.esters"
+  ],
+  "pc.fentes-a-a-2-mm-ecran-a-distance-d": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.filtre-de-vitesse-e-b-sens-du-champ-electrique": [
+   "pc.newton.cinematique",
+   "pc.champs.champ-electrique",
+   "pc.champs.spectrographe"
+  ],
+  "pc.filtre-de-vitesse-e-b-vitesse-selectionnee-indep": [
+   "pc.newton.cinematique",
+   "pc.champs.spectrographe"
+  ],
+  "pc.fleche-hauteur-maximale": [
+   "pc.newton.projectile"
+  ],
+  "pc.flux-a-t-0-25-s-calcul-numerique": [
+   "pc.induction.flux"
+  ],
+  "pc.flux-a-travers-spires-loi-l-i": [
+   "pc.induction.flux"
+  ],
+  "pc.flux-balaye-calcul-lors-du-deplacement-de-la-bar": [
+   "pc.induction.flux",
+   "pc.laplace.equilibre"
+  ],
+  "pc.flux-dans-bobine-s-induction-mutuelle": [
+   "pc.induction.flux",
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "pc.flux-et-f-e-m-translation-a-vitesse-constante": [
+   "pc.newton.cinematique",
+   "pc.induction.flux",
+   "pc.induction.fem"
+  ],
+  "pc.flux-initial-0-normale-parallele-a-b": [
+   "pc.induction.flux"
+  ],
+  "pc.flux-magnetique-a-travers-une-petite-bobine": [
+   "pc.induction.flux",
+   "pc.induction.auto-induction"
+  ],
+  "pc.flux-magnetique-a-travers-une-surface-variable": [
+   "pc.induction.flux"
+  ],
+  "pc.flux-magnetique-b-s-t": [
+   "pc.induction.flux"
+  ],
+  "pc.flux-magnetique-et-f-e-m-induite-par-deplacement": [
+   "pc.induction.flux",
+   "pc.induction.fem"
+  ],
+  "pc.flux-magnetique-intervalles-de-variation-selon-i": [
+   "pc.induction.flux",
+   "pc.induction.auto-induction"
+  ],
+  "pc.flux-t-bobine-tournante-a-vitesse-angulaire": [
+   "pc.newton.cinematique",
+   "pc.induction.flux",
+   "pc.induction.auto-induction"
+  ],
+  "pc.fonctions-chimiques-possibles-de-cnh2no2": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.fonctions-organiques-aldehyde-anhydride-acide-ch": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools",
+   "pc.organique.acides-derives"
+  ],
+  "pc.fonctions-organiques-association-nom-structure": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.force-de-frottement": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.force-de-frottement-f-calcul-par-energie-entre-a": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.force-de-frottement-f-calcul-par-rfd": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.force-de-frottement-f-deduction-du-diagramme": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline",
+   "pc.photo.niveaux"
+  ],
+  "pc.force-de-laplace": [
+   "pc.laplace.force"
+  ],
+  "pc.force-de-laplace-direction-sens-et-intensite-sur": [
+   "pc.laplace.force"
+  ],
+  "pc.force-de-laplace-equilibre-avec-tension-du-fil": [
+   "pc.newton.deuxieme-loi",
+   "pc.laplace.force"
+  ],
+  "pc.force-de-laplace-sur-une-barre-mobile": [
+   "pc.newton.cinematique",
+   "pc.laplace.force",
+   "pc.laplace.equilibre"
+  ],
+  "pc.force-de-laplace-sur-une-tige-conductrice": [
+   "pc.laplace.force",
+   "pc.laplace.equilibre"
+  ],
+  "pc.force-de-lorentz": [
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.force-electrique-mouvement-rectiligne-uniforme-e": [
+   "pc.newton.cinematique",
+   "pc.champs.champ-electrique",
+   "pc.rlc.condensateur"
+  ],
+  "pc.force-electromagnetique": [
+   "pc.laplace.force"
+  ],
+  "pc.force-electromagnetique-de-freinage-lenz": [
+   "pc.induction.fem",
+   "pc.laplace.force"
+  ],
+  "pc.force-electromagnetique-sur-une-tige-mobile": [
+   "pc.newton.cinematique",
+   "pc.laplace.force",
+   "pc.laplace.equilibre"
+  ],
+  "pc.force-electromotrice-d-induction-expression": [
+   "pc.induction.fem"
+  ],
+  "pc.force-electromotrice-induite-loi-de-faraday": [
+   "pc.induction.fem"
+  ],
+  "pc.force-f-constante-valeur-pour-atteindre-vb": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.energie-cinetique"
+  ],
+  "pc.force-f-sur-corde-angle-avec-pente": [
+   "pc.newton.plan-incline",
+   "pc.ondes.propagation"
+  ],
+  "pc.force-horizontale-constante-vitesse-vb-en-foncti": [
+   "pc.newton.cinematique"
+  ],
+  "pc.force-magnetique-sur-un-ion-en-mouvement": [
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.force-minimale-fm-condition-pour-atteindre-le-po": [
+   "pc.newton.energie-cinetique"
+  ],
+  "pc.force-motrice-f-frottement-ou-non-sur-ab": [
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.forces-de-frottement": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.forces-de-laplace": [
+   "pc.laplace.force"
+  ],
+  "pc.forces-de-laplace-sur-un-conducteur-dans-un-cham": [
+   "pc.laplace.force"
+  ],
+  "pc.forces-et-mouvements-circulaires": [
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.forces-f-et-f-deduction-du-diagramme-ec-x": [
+   "pc.photo.niveaux"
+  ],
+  "pc.forces-motrices-et-frottements": [
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.forces-sur-spires-f-cd-f-ac-f-de": [
+   "pc.laplace.force"
+  ],
+  "pc.formation-d-amides": [
+   "pc.organique.amines"
+  ],
+  "pc.formule-brute-a-partir-du-d-oxygene": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.formule-brute-d-un-monoalcool-par-masse-molaire": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools"
+  ],
+  "pc.formule-brute-et-semi-developpee": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.formule-de-l-ester-c-deduction-de-b-et-de-l-acid": [
+   "pc.organique.esters"
+  ],
+  "pc.formule-et-fonction-d-un-ester-ethanoate-de-buty": [
+   "pc.organique.esters"
+  ],
+  "pc.formule-semi-developpee-alcool-primaire-oxyde-en": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools"
+  ],
+  "pc.formule-semi-developpee-d-une-amine": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.formule-semi-developpee-et-nomenclature-du-compo": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.formule-semi-developpee-identification-de-r-cooh": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.formules-de-a-et-b-identification": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.formules-semi-developpees-classes-et-noms-possib": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.formules-semi-developpees-et-nomenclature-des-co": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.fourche-a-deux-branches-equation-de-superpositio": [
+   "pc.ondes.interferences"
+  ],
+  "pc.frange-brillante-deduction-de-a-partir-du-numero": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.frange-brillante-position-du-milieu-de-la-5e-fra": [
+   "pc.newton.cinematique",
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.frange-centrale-repere-pour-abscisses": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.franges-brillantes-et-franges-sombres": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.franges-brillantes-position-sur-l-ecran": [
+   "pc.newton.cinematique",
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.frequence-de-resonance-et-coefficient-de-surtens": [
+   "pc.rlc.resonance"
+  ],
+  "pc.frequence-de-resonance-n2-expression-et-calcul": [
+   "pc.rlc.resonance"
+  ],
+  "pc.frequence-et-amplitudes-d-une-tension-alternativ": [
+   "pc.oscillateurs.equation"
+  ],
+  "pc.frequence-f-50-hz-pulsation": [
+   "pc.oscillateurs.equation"
+  ],
+  "pc.frottement-f-calcul-par-energie-cinetique": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.energie-cinetique",
+   "pc.champs.energie"
+  ],
+  "pc.frottement-f-deduction-de-f-162-5-n": [
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.frottement-force-constante-sur-segment-rectilign": [
+   "pc.newton.cinematique",
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.frottement-sur-ba-diagramme-ec-x": [
+   "pc.newton.deuxieme-loi",
+   "pc.photo.niveaux"
+  ],
+  "pc.frottement-sur-plan-incline-valeur-de-f-et-de-v0": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.frottement-sur-portion-inclinee-sixieme-du-poids": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.fusion-nucleaire": [
+   "pc.nucleaire.energie"
+  ],
+  "pc.geometrie-ecran-a-d-2-5-m": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.graphe-z2-f-2-deduction-de-r-et-l": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.graphique-e-t-representation-des-variations": [
+   "pc.induction.fem"
+  ],
+  "pc.graphique-ln-n-n0-pente-et-constante": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.graphique-r3-t2-verification-lineaire": [
+   "pc.gravitation.periode-kepler"
+  ],
+  "pc.graphique-v-t-representation-a-partir-des-mesure": [
+   "pc.newton.mruv"
+  ],
+  "pc.gravitation.satellite": [
+   "pc.gravitation.mouvement-satellite",
+   "pc.gravitation.geostationnaire"
+  ],
+  "pc.groupement-carbonyle-encadrement-sur-formule-sem": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.hcl-concentre-33-dilution-1000-fois": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.hcl-en-eau-equation-et-ph-de-solution-0-1-mol-l": [
+   "pc.acide-base.ph"
+  ],
+  "pc.hcl-gazeux-en-eau-equation-et-quantite-d-h3o-par": [
+   "pc.acide-base.ph"
+  ],
+  "pc.hno3-commercial-concentration-a-65-masse": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.hydratation-d-un-alcene-alcene-precurseur": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools"
+  ],
+  "pc.hydratation-des-alcenes": [
+   "pc.organique.alcools"
+  ],
+  "pc.hydratation-du-but-1-ene-alcools-possibles-et-re": [
+   "pc.organique.alcools"
+  ],
+  "pc.hydrolyse-d-ester-equation-bilan": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox",
+   "pc.acide-base.pka"
+  ],
+  "pc.hydrolyse-d-ester-identification-fonctions-de-a-": [
+   "pc.organique.esters"
+  ],
+  "pc.hydrolyse-des-esters": [
+   "pc.organique.esters"
+  ],
+  "pc.hydrolyse-des-esters-acide-et-alcool-formes": [
+   "pc.organique.alcools",
+   "pc.organique.esters"
+  ],
+  "pc.hydrolyse-equation-et-caracteristiques": [
+   "pc.organique.esters"
+  ],
+  "pc.hydrolyse-ester-c5h10o2-acide-ethanoique-et-comp": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters",
+   "pc.organique.acides-derives"
+  ],
+  "pc.hydroxyde-de-sodium-identification-de-la-base-fo": [
+   "pc.acide-base.ph"
+  ],
+  "pc.identification-a1-a2-a3-et-produits-d-oxydation": [
+   "pc.organique.alcools"
+  ],
+  "pc.identification-alcool-primaire-secondaire-experi": [
+   "pc.organique.alcools"
+  ],
+  "pc.identification-d-alcool-et-d-ester-deduction-a-p": [
+   "pc.organique.alcools",
+   "pc.organique.esters",
+   "pc.organique.rendement"
+  ],
+  "pc.identification-d-indicateur-tableau-zone-de-vira": [
+   "pc.cinetique.avancement",
+   "pc.acide-base.indicateur"
+  ],
+  "pc.identification-d-une-amine-primaire-par-masse-mo": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.identification-d-une-courbe-cinetique-selon-la-t": [
+   "pc.cinetique.vitesse",
+   "pc.cinetique.facteurs"
+  ],
+  "pc.identification-de-bases-faibles-tableau-de-pka": [
+   "pc.cinetique.avancement",
+   "pc.acide-base.pka"
+  ],
+  "pc.identification-de-fonctions-organiques": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.identification-de-l-element-x-comparaison-bc-cal": [
+   "pc.nucleaire.noyau"
+  ],
+  "pc.identification-de-l-ester-par-bilan-de-masse-a-l": [
+   "pc.cinetique.avancement",
+   "pc.organique.esters"
+  ],
+  "pc.identification-de-particules": [
+   "pc.nucleaire.desintegrations"
+  ],
+  "pc.identification-de-solutions-par-ph": [
+   "pc.acide-base.ph"
+  ],
+  "pc.identification-des-courbes-ec-et-ep": [
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.identification-des-tensions-u-ab-et-u-bd": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.identification-du-compose-b": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.impedance-au-carre-expression-theorique-z2": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.impedance-d-un-circuit-rc": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.impedance-de-la-bobine-calcul": [
+   "pc.induction.auto-induction",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.impedance-du-circuit-et-resistance-r-de-bobine": [
+   "pc.induction.auto-induction",
+   "pc.rlc.transitoire",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.impedance-du-condensateur-comparaison-avec-bobin": [
+   "pc.induction.auto-induction",
+   "pc.rlc.condensateur",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.impedance-et-relation-frequence-dephasage": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.impedance-rapport-ueff-ieff-et-dephasage": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.impedances-calcul-de-z-z1-bobine-et-z2-condensat": [
+   "pc.induction.auto-induction",
+   "pc.rlc.condensateur",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.indicateur-colore-choix-pour-chaque-dosage": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.acide-base.indicateur"
+  ],
+  "pc.indicateur-colore-choix-selon-ph-a-l-equivalence": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dosage",
+   "pc.acide-base.indicateur"
+  ],
+  "pc.indicateur-colore-et-domaine-de-virage-vert-de-m": [
+   "pc.acide-base.indicateur"
+  ],
+  "pc.indicateur-de-ph": [
+   "pc.acide-base.ph",
+   "pc.acide-base.indicateur"
+  ],
+  "pc.indicateur-hind-degre-de-dissociation-par-ph": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka",
+   "pc.acide-base.indicateur"
+  ],
+  "pc.indicateurs-colores": [
+   "pc.acide-base.indicateur"
+  ],
+  "pc.inductance-d-un-solenoide-calcul-avec-0": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.inductance-d-une-bobine-solenoidale": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.inductance-et-capacite": [
+   "pc.induction.auto-induction",
+   "pc.rlc.condensateur"
+  ],
+  "pc.inductance-experimentale-resonance-a-50-hz-et-c-": [
+   "pc.induction.auto-induction",
+   "pc.rlc.resonance"
+  ],
+  "pc.inductance-l-deduction-du-dephasage-a-n0": [
+   "pc.induction.auto-induction",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.inductance-l-et-capacite-c-deduction-a-n3-55-7-h": [
+   "pc.induction.auto-induction",
+   "pc.rlc.condensateur"
+  ],
+  "pc.inductance-theorique-formule-du-solenoide": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.induction-electromagnetique": [
+   "pc.induction.fem"
+  ],
+  "pc.induction-electromagnetique-force-sur-un-cadre-m": [
+   "pc.newton.cinematique",
+   "pc.induction.fem"
+  ],
+  "pc.induction-loi-e-d-dt": [
+   "pc.induction.fem"
+  ],
+  "pc.induction-mutuelle-bobine-plate-dans-champ-varia": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "pc.induction-par-deplacement-a-vitesse-constante": [
+   "pc.newton.cinematique",
+   "pc.induction.fem"
+  ],
+  "pc.influence-de-la-temperature-sur-la-cinetique": [
+   "pc.cinetique.vitesse",
+   "pc.cinetique.facteurs"
+  ],
+  "pc.intensite-du-champ-b-calcul-a-l-equilibre-horizo": [
+   "pc.laplace.equilibre"
+  ],
+  "pc.intensite-efficace-calcul-a-50-rad-s": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.intensite-i-t-deduction-de-ur-ri": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.interferences-d-ondes": [
+   "pc.ondes.interferences"
+  ],
+  "pc.interferences-de-deux-sources-en-phase": [
+   "pc.ondes.elongation",
+   "pc.ondes.interferences"
+  ],
+  "pc.interferences-de-deux-sources-equation-de-superp": [
+   "pc.ondes.interferences"
+  ],
+  "pc.interferences-en-lumiere-blanche-et-spectroscope": [
+   "pc.ondes.interferences",
+   "pc.optique.longueur-onde"
+  ],
+  "pc.interferences-lumineuses": [
+   "pc.ondes.interferences"
+  ],
+  "pc.interferences-lumineuses-en-lumiere-blanche": [
+   "pc.ondes.interferences",
+   "pc.optique.longueur-onde"
+  ],
+  "pc.interferences-points-d-amplitude-maximale": [
+   "pc.oscillateurs.equation",
+   "pc.ondes.interferences"
+  ],
+  "pc.interferences-sur-nappe-d-eau-points-immobiles": [
+   "pc.ondes.interferences"
+  ],
+  "pc.intervalle-de-temps-60-ms-entre-positions": [
+   "pc.newton.cinematique",
+   "pc.induction.auto-induction"
+  ],
+  "pc.ion-6li-accelere-vitesse-v0-pour-u0-1252-5-v": [
+   "pc.newton.cinematique"
+  ],
+  "pc.ion-accelere-par-tension-u-energie-cinetique-en-": [
+   "pc.newton.energie-cinetique",
+   "pc.champs.energie",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.ion-accelere-vitesse-en-fonction-de-u-m-e": [
+   "pc.newton.cinematique"
+  ],
+  "pc.ion-he2-dans-champ-b-sens-de-b-et-trajectoire-ci": [
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.isomere-d-ester-meme-alcool-autre-acide": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools",
+   "pc.organique.esters"
+  ],
+  "pc.isomeres-c6h12o2-formules-et-noms-d-esters": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters"
+  ],
+  "pc.isomeres-d-amines-saturees": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.isomeres-d-ester-formules-semi-developpees": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters"
+  ],
+  "pc.isomeres-d-un-alcool-c3h8o": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools"
+  ],
+  "pc.isomeres-d-un-ester-c4h8o2-formules-et-hydrolyse": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters"
+  ],
+  "pc.isomeres-d-une-amine-c3h9n": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.isomeres-d-une-amine-primaire": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.isomeres-de-position-et-de-chaine": [
+   "pc.newton.cinematique",
+   "pc.organique.nomenclature"
+  ],
+  "pc.isomeres-de-position-et-de-fonction-derives-de-b": [
+   "pc.newton.cinematique",
+   "pc.organique.nomenclature"
+  ],
+  "pc.isomeres-et-chiralite-des-amines": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.isomerie": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.isomerie-c5h10o-aldehyde-vs-cetone": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools"
+  ],
+  "pc.isomerie-des-esters": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters"
+  ],
+  "pc.isomerie-propanoate-et-derives-methyles": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters"
+  ],
+  "pc.isotopes-6li-et-7li-relation-v-v-m-m": [
+   "pc.champs.spectrographe",
+   "pc.nucleaire.noyau"
+  ],
+  "pc.isotopes-du-brome-distance-entre-impacts-sur-det": [
+   "pc.champs.spectrographe",
+   "pc.nucleaire.noyau"
+  ],
+  "pc.isotopes-ni2-al3-ag-distances-bc-numeriques": [
+   "pc.champs.spectrographe",
+   "pc.nucleaire.noyau"
+  ],
+  "pc.lame-electromagnetique-pulsation-200-rad-s": [
+   "pc.oscillateurs.equation"
+  ],
+  "pc.lame-vibrante-equation-horaire-de-la-source-o": [
+   "pc.newton.cinematique",
+   "pc.oscillateurs.equation",
+   "pc.ondes.interferences"
+  ],
+  "pc.lame-vibrante-n-50-hz-a-0-5-cm": [
+   "pc.ondes.interferences"
+  ],
+  "pc.loi-de-decroissance-radioactive-ln-n-n0-t": [
+   "pc.nucleaire.desintegrations",
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.loi-de-lenz": [
+   "pc.induction.fem"
+  ],
+  "pc.loi-n-t-n0e-t-verification-graphique": [
+   "pc.nucleaire.decroissance",
+   "pc.cinetique.avancement"
+  ],
+  "pc.longueurs-d-onde-des-radiations": [
+   "pc.optique.longueur-onde"
+  ],
+  "pc.lumiere-blanche-longueurs-d-onde-eteintes-en-un-": [
+   "pc.optique.longueur-onde"
+  ],
+  "pc.lumiere-blanche-observation-sur-ecran-e": [
+   "pc.optique.difference-de-marche",
+   "pc.optique.longueur-onde"
+  ],
+  "pc.masse-d-acide-par-comprime-deduction-du-dosage": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.masse-d-hydroxyde-calcul-a-partir-de-ph-et-volum": [
+   "pc.acide-base.ph"
+  ],
+  "pc.masse-de-jupiter-deduction-de-la-droite-t2-f-r3": [
+   "pc.gravitation.periode-kepler"
+  ],
+  "pc.masse-molaire-a-partir-de-la-dissolution": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.masse-molaire-calcul-de-concentration": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.masse-molaire-d-une-amine-par-densite-de-vapeur": [
+   "pc.acide-base.dilution",
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.masse-molaire-de-l-amine-a-partir-de-1-8-g-dans-": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.masse-molaire-deduction-du-rendement-r-nb-ne": [
+   "pc.organique.nomenclature",
+   "pc.organique.rendement"
+  ],
+  "pc.masse-molaire-et-formule-d-un-acide-rcooh": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.masse-molaire-et-nom-acide-carboxylique": [
+   "pc.organique.nomenclature",
+   "pc.organique.acides-derives"
+  ],
+  "pc.masse-molaire-formules-et-classes-de-l-amine": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.masse-ressort-acceleration-en-fonction-de-la-pos": [
+   "pc.newton.cinematique",
+   "pc.newton.ressort"
+  ],
+  "pc.masse-ressort-vertical-equation-differentielle-d": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.ressort",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.masse-ressort-vertical-equation-horaire-apres-ex": [
+   "pc.newton.cinematique",
+   "pc.newton.ressort",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.masse-restante-apres-plusieurs-demi-vies": [
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.meca.champ-b-mcu": [
+   "pc.oscillateurs.periode"
+  ],
+  "pc.meca.projectile": [
+   "pc.newton.projectile"
+  ],
+  "pc.meca.rayon-trajetoire-b": [
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.meca.ressort-harmonique": [
+   "pc.newton.cinematique",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.melange-acide-acetique-base-forte": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.melange-acide-base-concentrations-des-especes-a-": [
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.melange-acide-faible-base-forte-equation-et-quan": [
+   "pc.cinetique.avancement",
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.melange-acide-fort-base-forte-pour-ph-neutre": [
+   "pc.acide-base.ph"
+  ],
+  "pc.melange-acide-iodure-peroxyde-quantites-initiale": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.melange-pour-ph-neutre": [
+   "pc.acide-base.ph"
+  ],
+  "pc.melange-propanoate-d-ethyle-eau-bilan": [
+   "pc.cinetique.avancement",
+   "pc.organique.esters"
+  ],
+  "pc.melange-volumes-dilution-des-concentrations": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.mesures-efficaces-i-ump-upq-a-fixe": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.mise-en-evidence-de-la-temperature-comme-facteur": [
+   "pc.cinetique.vitesse",
+   "pc.cinetique.facteurs"
+  ],
+  "pc.mobile-sur-table-force-motrice-f-1-n": [
+   "pc.newton.cinematique",
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.mobile-sur-trajet-abc-energie-cinetique-entre-b-": [
+   "pc.newton.cinematique",
+   "pc.newton.energie-cinetique",
+   "pc.champs.energie"
+  ],
+  "pc.modification-de-c-avance-de-phase-de-u-sur-i": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.montage-oscilloscope-schema-voies-a-et-b": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.montage-r-bobine-schema-et-trois-voltmetres": [
+   "pc.induction.auto-induction",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.montage-rlc": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.montage-rlc-branchement-oscilloscope": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.mouvement-apres-rupture-du-cable": [
+   "pc.newton.cinematique"
+  ],
+  "pc.mouvement-b-c-nature-sans-force-motrice": [
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.mouvement-circulaire-uniforme-acceleration-centr": [
+   "pc.newton.cinematique",
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.mouvement-circulaire-uniforme-dans-un-champ-b": [
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.champ-magnetique",
+   "pc.gravitation.mouvement-satellite"
+  ],
+  "pc.mouvement-circulaire-uniforme-vitesse-orbitale": [
+   "pc.newton.cinematique",
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.mouvement-circulaire-vitesse-et-reaction-normale": [
+   "pc.newton.cinematique",
+   "pc.newton.deuxieme-loi",
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.mouvement-dans-champ-electrique-trajectoire-para": [
+   "pc.newton.projectile",
+   "pc.champs.champ-electrique"
+  ],
+  "pc.mouvement-parabolique": [
+   "pc.newton.projectile"
+  ],
+  "pc.mouvement-parabolique-equations-et-duree-de-chut": [
+   "pc.newton.projectile"
+  ],
+  "pc.mouvement-parabolique-equations-parametriques-ap": [
+   "pc.newton.projectile"
+  ],
+  "pc.mouvement-rectiligne": [
+   "pc.newton.cinematique"
+  ],
+  "pc.mouvement-rectiligne-uniforme-entre-deux-plaques": [
+   "pc.newton.cinematique",
+   "pc.champs.champ-electrique"
+  ],
+  "pc.mouvement-rectiligne-uniformement-accelere": [
+   "pc.newton.cinematique",
+   "pc.newton.mruv"
+  ],
+  "pc.mouvement-sinusoidal": [
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.mouvement-sinusoidal-equation-horaire-a-elongati": [
+   "pc.newton.cinematique",
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.mouvement-sinusoidal-equation-horaire-de-l-extre": [
+   "pc.newton.cinematique",
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.mouvement-sous-l-effet-de-la-gravite": [
+   "pc.newton.projectile"
+  ],
+  "pc.mouvement-sous-laplace-nature-et-acceleration-oa": [
+   "pc.newton.cinematique",
+   "pc.laplace.force"
+  ],
+  "pc.mouvement-sur-plan-incline-avec-forces-motrice-e": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.mouvement-sur-trajectoire-circulaire-vitesse-en-": [
+   "pc.newton.cinematique",
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.mouvement-sur-un-plan-incline": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.mouvement-sur-une-piste": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.nature-des-franges-brillantes-sombres-en-un-poin": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.nature-du-melange-final-et-ph": [
+   "pc.acide-base.ph"
+  ],
+  "pc.nature-du-melange-tampon-equivalence-exces": [
+   "pc.acide-base.dosage",
+   "pc.acide-base.tampon"
+  ],
+  "pc.nature-du-mouvement-sur-trajet-incline-sans-frot": [
+   "pc.newton.cinematique",
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.niveaux-d-energie-de-l-atome-d-hydrogene-e-n-13-": [
+   "pc.photo.niveaux"
+  ],
+  "pc.nom-de-l-ester-forme": [
+   "pc.organique.nomenclature",
+   "pc.organique.esters"
+  ],
+  "pc.nomenclature-des-composes-organiques": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.nomenclature-et-classes-de-monoalcools-c4": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools"
+  ],
+  "pc.noms-et-fonctions-des-derives-organiques-ester-a": [
+   "pc.organique.alcools",
+   "pc.organique.esters",
+   "pc.organique.acides-derives"
+  ],
+  "pc.noms-systematiques-de-composes-organiques": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.norme-de-b-variation-en-fonction-du-temps": [
+   "pc.induction.flux"
+  ],
+  "pc.noyau-radioactif-definition": [
+   "pc.nucleaire.noyau"
+  ],
+  "pc.observation-stroboscopique-d-une-onde": [
+   "pc.ondes.stroboscope"
+  ],
+  "pc.onde-sur-corde-verticale-equations-ya-et-ym": [
+   "pc.ondes.propagation"
+  ],
+  "pc.onde-transversale": [
+   "pc.ondes.propagation"
+  ],
+  "pc.onde-transversale-celerite-et-absence-de-reflexi": [
+   "pc.ondes.propagation"
+  ],
+  "pc.onde-transversale-sur-corde-elastique": [
+   "pc.oscillateurs.energie",
+   "pc.ondes.propagation"
+  ],
+  "pc.onde-transversale-sur-corde-equation-d-elongatio": [
+   "pc.ondes.propagation",
+   "pc.ondes.elongation"
+  ],
+  "pc.ondes-stationnaires": [
+   "pc.ondes.propagation"
+  ],
+  "pc.ondes-transversales": [
+   "pc.ondes.propagation"
+  ],
+  "pc.ondes.progressive": [
+   "pc.ondes.propagation",
+   "pc.optique.longueur-onde"
+  ],
+  "pc.optique.young": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.orbite-circulaire-lien-entre-vitesse-et-rayon-or": [
+   "pc.newton.cinematique",
+   "pc.newton.mouvement-circulaire",
+   "pc.gravitation.mouvement-satellite"
+  ],
+  "pc.orbite-geostationnaire": [
+   "pc.gravitation.mouvement-satellite",
+   "pc.gravitation.geostationnaire"
+  ],
+  "pc.orbite-terrestre-rapport-t2-r3-en-fonction-de-g-": [
+   "pc.gravitation.mouvement-satellite",
+   "pc.gravitation.periode-kepler"
+  ],
+  "pc.orga.alcool-isomeres-oxydation": [
+   "pc.organique.alcools"
+  ],
+  "pc.orga.amine-formule-isomeres": [
+   "pc.organique.nomenclature",
+   "pc.organique.amines"
+  ],
+  "pc.orga.anhydride-amine": [
+   "pc.organique.acides-derives",
+   "pc.organique.amines"
+  ],
+  "pc.orga.ester-hydrolyse-equilibre": [
+   "pc.organique.esters"
+  ],
+  "pc.orga.esterification": [
+   "pc.organique.esters"
+  ],
+  "pc.oscillateur-harmonique": [
+   "pc.oscillateurs.equation"
+  ],
+  "pc.oscillateur-masse-ressort-equation-differentiell": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.ressort",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.oscillateur-masse-ressort-vertical-allongement-a": [
+   "pc.newton.ressort"
+  ],
+  "pc.oscillations-libres-lc-charge-q-t-et-i-t": [
+   "pc.rlc.condensateur",
+   "pc.rlc.oscillations"
+  ],
+  "pc.oscillations-mecaniques": [
+   "pc.oscillateurs.equation"
+  ],
+  "pc.oscillogramme-representation-de-u-t": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.oscilloscope": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.oscilloscope-bicourbe-grandeurs-sur-voies-1-et-2": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.oscilloscope-en-circuit-ouvert-allure-de-la-tens": [
+   "pc.induction.fem",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.oscilloscope-nature-du-circuit-a-n1-72-hz": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.oxydation-au-permanganate-produit-qui-fait-rougi": [
+   "pc.acide-base.ph",
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-d-alcool-primaire-masse-molaire-de-l-a": [
+   "pc.organique.nomenclature",
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-d-un-alcool": [
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-de-l-ion-iodure": [
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-menagee-acide-carboxylique-obtenu": [
+   "pc.organique.alcools",
+   "pc.organique.acides-derives"
+  ],
+  "pc.oxydation-menagee-d-un-alcool-demi-equations-et-": [
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-menagee-d-un-alcool-en-compose-carbony": [
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-menagee-d-un-alcool-secondaire-en-ceto": [
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-menagee-en-deux-etapes": [
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-menagee-identification-alcool-b-par-te": [
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-menagee-identification-aldehyde-cetone": [
+   "pc.organique.alcools"
+  ],
+  "pc.oxydation-menagee-par-dichromate": [
+   "pc.organique.alcools"
+  ],
+  "pc.particule-dans-champ-b-sens-du-champ-pour-sortie": [
+   "pc.nucleaire.desintegrations"
+  ],
+  "pc.particule-dans-champ-e-equation-de-trajectoire": [
+   "pc.newton.projectile",
+   "pc.champs.champ-electrique"
+  ],
+  "pc.pendule-energie-cinetique-au-passage-par-l-equil": [
+   "pc.newton.energie-cinetique",
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.energie"
+  ],
+  "pc.pendule-vitesse-minimale-pour-tour-complet": [
+   "pc.newton.cinematique",
+   "pc.newton.mouvement-circulaire",
+   "pc.oscillateurs.pendule"
+  ],
+  "pc.periode-de-revolution-expression-en-fonction-de-": [
+   "pc.gravitation.mouvement-satellite",
+   "pc.gravitation.periode-kepler"
+  ],
+  "pc.periode-de-revolution-terrestre-calcul-et-vraise": [
+   "pc.newton.projectile",
+   "pc.gravitation.mouvement-satellite",
+   "pc.gravitation.periode-kepler"
+  ],
+  "pc.periode-et-frequence-lecture-oscillogramme": [
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.periode"
+  ],
+  "pc.periode-propre-t0-lecture-graphique-et-formule": [
+   "pc.oscillateurs.periode"
+  ],
+  "pc.periode-spatiale-10-cm-deduction-de-c": [
+   "pc.oscillateurs.periode"
+  ],
+  "pc.ph": [
+   "pc.acide-base.ph"
+  ],
+  "pc.ph-3-et-pka-4-9-degre-d-ionisation": [
+   "pc.photo.niveaux",
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.ph-a-l-equivalence-confirmation-de-la-force-rela": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dosage"
+  ],
+  "pc.ph-acide-faible-vs-fort-a-concentrations-compara": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.ph-apres-equivalence-a-volume-egal": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dosage"
+  ],
+  "pc.ph-basique-a-l-equivalence-choix-d-indicateur": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dosage",
+   "pc.acide-base.indicateur"
+  ],
+  "pc.ph-d-un-acide-faiblement-ionise": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.ph-d-un-melange-acide-fort-sel": [
+   "pc.acide-base.ph"
+  ],
+  "pc.ph-d-une-solution-d-acide-faible-calcul-des-espe": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.ph-d-une-solution-d-acide-fort": [
+   "pc.acide-base.ph"
+  ],
+  "pc.ph-de-l-eau-pure-et-notion-d-acide-base-a-haute-": [
+   "pc.cinetique.facteurs",
+   "pc.acide-base.ph"
+  ],
+  "pc.ph-des-solutions-s1-s2-s3-comparaison": [
+   "pc.acide-base.ph",
+   "pc.acide-base.dosage"
+  ],
+  "pc.ph-et-pka": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.phase-de-u2-par-rapport-a-i-deduction": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.phase-des-sources-condition-d-excitation-sinusoi": [
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.phase-initiale-s-d-une-source-vibrante": [
+   "pc.ondes.elongation"
+  ],
+  "pc.phase-relative-m-a-x-2-25-cm-par-rapport-a-o": [
+   "pc.ondes.elongation"
+  ],
+  "pc.piste-inclinee-puis-arc-energie-du-systeme-s-ter": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.pka-a-ph-11-8-de-la-solution-d-amine": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka",
+   "pc.organique.amines"
+  ],
+  "pc.pka-classement-et-influence-des-substituants-cl": [
+   "pc.acide-base.pka"
+  ],
+  "pc.pka-de-base-faible-expression-en-ph-c-et-pke": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.pka-de-l-acide-faible-deduction-graphique": [
+   "pc.acide-base.pka"
+  ],
+  "pc.pka-du-couple-a-partir-du-ph-de-la-solution-basi": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.pka-du-couple-acide-base": [
+   "pc.acide-base.pka"
+  ],
+  "pc.pka-du-couple-deduction-a-ph-11-8": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.pka-du-couple-deduction-pour-acide-faible-a2h": [
+   "pc.acide-base.pka"
+  ],
+  "pc.pka-du-couple-hcooh-hcoo": [
+   "pc.acide-base.pka"
+  ],
+  "pc.plan-de-reference-ep-position-par-rapport-a-o": [
+   "pc.newton.cinematique",
+   "pc.newton.energie-mecanique"
+  ],
+  "pc.plan-incline-10-entre-a-et-o": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.plan-incline-avec-frottement-intensite-de-f-pour": [
+   "pc.newton.cinematique",
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.plan-incline-calcul-de-l-angle-par-geometrie": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.plan-incline-equation-graphique-v2-f-x": [
+   "pc.newton.plan-incline",
+   "pc.newton.mruv"
+  ],
+  "pc.plan-incline-longueur-pour-vitesse-nulle-en-bout": [
+   "pc.newton.cinematique",
+   "pc.newton.plan-incline"
+  ],
+  "pc.plan-incline-nature-du-mouvement-et-equation-hor": [
+   "pc.newton.cinematique",
+   "pc.newton.plan-incline",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.plan-incline-pour-compenser-la-force-de-laplace": [
+   "pc.newton.plan-incline",
+   "pc.laplace.force"
+  ],
+  "pc.point-d-equivalence": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.point-d-equivalence-coordonnees-sur-courbe-de-do": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.point-d-equivalence-lecture-graphique": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.point-d-impact-abscisse-sur-plan-horizontal-ab": [
+   "pc.newton.projectile"
+  ],
+  "pc.point-de-chute-p-abscisse-sur-le-sol": [
+   "pc.newton.projectile"
+  ],
+  "pc.points-d-amplitude-maximale-entre-deux-sources": [
+   "pc.oscillateurs.equation",
+   "pc.ondes.interferences"
+  ],
+  "pc.points-en-phase-avec-o-abscisses-et-nombre": [
+   "pc.ondes.elongation"
+  ],
+  "pc.points-p-et-q-sur-corde-comparaison-de-phase-ave": [
+   "pc.ondes.propagation"
+  ],
+  "pc.portee-du-tir": [
+   "pc.newton.projectile"
+  ],
+  "pc.potentiel-d-arret": [
+   "pc.newton.energie-cinetique",
+   "pc.photo.energie-cinetique"
+  ],
+  "pc.potentiel-d-arret-et-courbe-caracteristique": [
+   "pc.newton.energie-cinetique",
+   "pc.photo.energie-cinetique"
+  ],
+  "pc.potentiels-standard-couples-i2-i-et-h2o2-h2o": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.potentiels-standard-validation-du-sens-de-reacti": [
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.precurseurs-de-b-et-c-noms-et-fonctions": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.preparation-116-ml-calcul-des-volumes": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.preparation-d-une-solution-d-amine-de-concentrat": [
+   "pc.acide-base.dilution",
+   "pc.organique.amines"
+  ],
+  "pc.produit-ionique-de-l-eau-ke-a-100-c": [
+   "pc.acide-base.ph"
+  ],
+  "pc.produits-d-oxydation-menagee-selon-la-classe-de-": [
+   "pc.organique.alcools"
+  ],
+  "pc.propagation-d-ondes": [
+   "pc.ondes.propagation"
+  ],
+  "pc.propagation-transversale-celerite-c-t": [
+   "pc.ondes.propagation"
+  ],
+  "pc.proprietes-du-savon": [
+   "pc.organique.saponification"
+  ],
+  "pc.puissance-moyenne-p0-a-la-resonance": [
+   "pc.rlc.sinusoidal",
+   "pc.rlc.resonance"
+  ],
+  "pc.pulsation-du-mouvement-deduction-de-a-400x-0": [
+   "pc.oscillateurs.equation"
+  ],
+  "pc.quantites-de-matiere-initiales": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.quantites-de-matiere-n1-et-n2-des-reactifs-initi": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.quantites-initiales-acide-methanoique-et-propan-": [
+   "pc.cinetique.avancement",
+   "pc.organique.acides-derives"
+  ],
+  "pc.quantites-initiales-i-h2o2-h3o-a-t-0": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.quart-de-cercle-sans-frottement-vitesse-en-fonct": [
+   "pc.newton.cinematique",
+   "pc.newton.deuxieme-loi",
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.quotient-q-mv0-en-fonction-de-2-b-et-l": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.quotient-q-mv02-expression-en-champ-e": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.r-et-l-de-la-bobine-calcul-et-puissance-moyenne": [
+   "pc.induction.auto-induction",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.radioactivite-loi-de-decroissance-du-14c": [
+   "pc.nucleaire.desintegrations",
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.radioactivite.desintegration": [
+   "pc.nucleaire.desintegrations",
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.radioactivite.noyaux": [
+   "pc.nucleaire.noyau",
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.raideur-d-un-ressort-a-l-equilibre": [
+   "pc.newton.ressort"
+  ],
+  "pc.raideur-k-deduction-de-t0-m-et-k": [
+   "pc.newton.ressort",
+   "pc.oscillateurs.periode"
+  ],
+  "pc.rail-de-laplace-orientation-du-champ-b-perpendic": [
+   "pc.laplace.force",
+   "pc.laplace.equilibre"
+  ],
+  "pc.rails-inclines-30-b-pour-nouvel-equilibre": [
+   "pc.newton.plan-incline",
+   "pc.laplace.equilibre"
+  ],
+  "pc.rails-inclines-equilibre-avec-le-poids": [
+   "pc.newton.plan-incline",
+   "pc.laplace.equilibre"
+  ],
+  "pc.rapport-base-acide-expression-du-ph": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.rapport-i-i0-expression-en-fonction-de-q-et-0": [
+   "pc.rlc.resonance"
+  ],
+  "pc.rapport-r1-r2-deduction-des-courbes-de-resonance": [
+   "pc.rlc.resonance"
+  ],
+  "pc.rayon-de-courbure-en-fonction-de-b-m-e-et-u0": [
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.rayon-r-et-deviation-dans-zone-de-largeur-l": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.reactif-de-tollens": [
+   "pc.organique.alcools"
+  ],
+  "pc.reactif-en-exces-a-partir-de-la-courbe-de-concen": [
+   "pc.cinetique.suivi"
+  ],
+  "pc.reactifs-permettant-d-obtenir-un-alcool-et-un-ch": [
+   "pc.organique.alcools",
+   "pc.organique.acides-derives"
+  ],
+  "pc.reaction-acide-alcool-ester-equation-et-catalyse": [
+   "pc.cinetique.facteurs",
+   "pc.organique.alcools",
+   "pc.organique.esters"
+  ],
+  "pc.reaction-acide-amine-lors-du-dosage": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.organique.amines"
+  ],
+  "pc.reaction-acide-base-du-dosage-equation-bilan": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.suivi",
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.reaction-acide-carboxylique-alcool-ester": [
+   "pc.organique.alcools",
+   "pc.organique.esters",
+   "pc.organique.acides-derives"
+  ],
+  "pc.reaction-acide-chlorure-alcool-equation-et-carac": [
+   "pc.organique.alcools"
+  ],
+  "pc.reaction-acide-methanoique-eau": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.reaction-avec-le-chlorure-de-thionyle": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.reaction-avec-un-alcool": [
+   "pc.organique.alcools"
+  ],
+  "pc.reaction-base-eau-equation-et-especes-en-solutio": [
+   "pc.acide-base.ph"
+  ],
+  "pc.reaction-d-hydratation": [
+   "pc.organique.alcools"
+  ],
+  "pc.reaction-d-hydrolyse-basique-bilan-et-produits": [
+   "pc.cinetique.avancement",
+   "pc.organique.esters"
+  ],
+  "pc.reaction-d-oxydoreduction": [
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.reaction-d-une-amine-avec-l-eau": [
+   "pc.organique.amines"
+  ],
+  "pc.reaction-de-la-piste-intensite-et-angle-avec-la-": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.plan-incline"
+  ],
+  "pc.reaction-de-melange-equation-bilan-acide-amine": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox",
+   "pc.acide-base.pka"
+  ],
+  "pc.reaction-du-ion-carboxylate-avec-l-eau": [
+   "pc.acide-base.pka"
+  ],
+  "pc.reaction-endothermique-effet-de-la-temperature-s": [
+   "pc.cinetique.facteurs",
+   "pc.acide-base.ph"
+  ],
+  "pc.reaction-ethanoate-eau-equation-et-couples-acide": [
+   "pc.acide-base.pka",
+   "pc.organique.esters"
+  ],
+  "pc.reaction-i-et-h2o2-equation-bilan-redox": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox",
+   "pc.organique.esters"
+  ],
+  "pc.reaction-lente-d-hydrolyse-caracteristique": [
+   "pc.cinetique.vitesse",
+   "pc.organique.esters"
+  ],
+  "pc.reaction-lente-formation-progressive-du-diiode": [
+   "pc.cinetique.vitesse",
+   "pc.cinetique.avancement"
+  ],
+  "pc.reaction-normale-en-c-sur-trajectoire-circulaire": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.reaction-normale-expression-en-fonction-de-l-ang": [
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.reaction-normale-valeur-au-point-c-sur-arc-de-ce": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.reaction-nucleaire-azote-et-neutron": [
+   "pc.nucleaire.noyau"
+  ],
+  "pc.reaction-sur-piste-expression-en-m-sur-arc": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.reactions-acide-base": [
+   "pc.acide-base.pka"
+  ],
+  "pc.reactions-acido-basiques": [
+   "pc.acide-base.pka"
+  ],
+  "pc.reactions-avec-le-chlorure-d-ethanoyle": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.reactions-d-hydrolyse": [
+   "pc.organique.esters"
+  ],
+  "pc.reactions-d-oxydation": [
+   "pc.organique.alcools"
+  ],
+  "pc.reactions-d-oxydoreduction": [
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.reactions-de-synthese-equations-pour-a-b-c": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.reflexion-evitee-role-du-poids-immerge-en-extrem": [
+   "pc.ondes.propagation"
+  ],
+  "pc.regime-transitoire": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.relation-fondamentale-de-la-dynamique-sur-trajet": [
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.relation-graphique-masse-en-fonction-de-l-intens": [
+   "pc.laplace.equilibre"
+  ],
+  "pc.relation-n-i2-cv-2-a-l-equivalence-du-dosage": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage"
+  ],
+  "pc.relation-pka-ph-log-1": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka"
+  ],
+  "pc.relation-v-r-m-a-et-g-pour-une-orbite": [
+   "pc.gravitation.mouvement-satellite"
+  ],
+  "pc.relations-entre-concentrations-a-l-equivalence": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.rendement-a-l-equilibre": [
+   "pc.organique.rendement"
+  ],
+  "pc.rendement-a-l-equilibre-a-partir-des-quantites-d": [
+   "pc.cinetique.avancement",
+   "pc.organique.rendement"
+  ],
+  "pc.rendement-d-une-reaction-chimique": [
+   "pc.organique.rendement"
+  ],
+  "pc.rendement-de-saponification-calcul-a-partir-de-m": [
+   "pc.organique.saponification",
+   "pc.organique.rendement"
+  ],
+  "pc.rendement-de-synthese": [
+   "pc.organique.rendement"
+  ],
+  "pc.representation-d-une-onde-a-un-instant-donne": [
+   "pc.ondes.propagation"
+  ],
+  "pc.representation-graphique-e-t-sur-intervalle-0-0-": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "pc.resistance-et-capacite-du-dipole-rlc": [
+   "pc.rlc.condensateur",
+   "pc.rlc.transitoire",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.resistance-r-calcul-a-u-et-i0-donnes": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.resistance-r-de-la-bobine-deduction-du-circuit": [
+   "pc.induction.auto-induction",
+   "pc.rlc.transitoire"
+  ],
+  "pc.resistance-r-de-la-bobine-en-regime-permanent": [
+   "pc.induction.auto-induction",
+   "pc.rlc.transitoire"
+  ],
+  "pc.resistances-r-et-r-calcul-a-partir-de-l-ampereme": [
+   "pc.rlc.transitoire",
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.resonance-aigue-vs-floue-identification-des-cour": [
+   "pc.rlc.resonance"
+  ],
+  "pc.resonance-d-intensite-frequence-n0-et-im": [
+   "pc.rlc.resonance"
+  ],
+  "pc.resonance-d-intensite-identification-par-trois-v": [
+   "pc.rlc.sinusoidal",
+   "pc.rlc.resonance"
+  ],
+  "pc.resonance-d-intensite-intensite-efficace-i0": [
+   "pc.rlc.sinusoidal",
+   "pc.rlc.resonance"
+  ],
+  "pc.resonance-en-phase-pulsation-0-et-l-c": [
+   "pc.rlc.resonance",
+   "pc.oscillateurs.equation",
+   "pc.ondes.elongation"
+  ],
+  "pc.resonance-inductance-l-pour-c-et-n0-donnes": [
+   "pc.rlc.sinusoidal",
+   "pc.rlc.resonance"
+  ],
+  "pc.resonance-ou-dephasage-deduction-de-r-et-l": [
+   "pc.rlc.sinusoidal",
+   "pc.rlc.resonance"
+  ],
+  "pc.resonance-pulsation-0-et-intensite-maximale": [
+   "pc.rlc.resonance",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.resonance-serie-capacite-c-pour-i-maximale": [
+   "pc.rlc.condensateur",
+   "pc.rlc.resonance"
+  ],
+  "pc.retard-de-phase-et-quadrature-entre-points-de-la": [
+   "pc.ondes.propagation",
+   "pc.ondes.elongation"
+  ],
+  "pc.retard-de-propagation-elongation-d-un-point-dist": [
+   "pc.ondes.propagation",
+   "pc.ondes.elongation"
+  ],
+  "pc.role-de-l-eau-glacee-avant-ouverture-du-tube-arr": [
+   "pc.newton.energie-cinetique",
+   "pc.cinetique.suivi"
+  ],
+  "pc.role-de-la-pelote-de-coton-absorption-de-l-onde": [
+   "pc.ondes.propagation"
+  ],
+  "pc.role-des-ions-h-en-catalyse-acide": [
+   "pc.cinetique.facteurs"
+  ],
+  "pc.role-du-refroidissement-lors-du-prelevement": [
+   "pc.cinetique.suivi"
+  ],
+  "pc.saponification-d-un-corps-gras-equation-et-propr": [
+   "pc.organique.saponification"
+  ],
+  "pc.saponification-de-la-tristearine": [
+   "pc.organique.saponification"
+  ],
+  "pc.saponification-equation-avec-soude": [
+   "pc.organique.saponification"
+  ],
+  "pc.saponification-identification-de-a-et-ion-carbox": [
+   "pc.acide-base.pka",
+   "pc.organique.saponification"
+  ],
+  "pc.selection-de-trajectoire-par-rapport-au-rapport-": [
+   "pc.champs.spectrographe"
+  ],
+  "pc.selection-vitesse-champs-e-et-b-croises": [
+   "pc.newton.cinematique"
+  ],
+  "pc.sens-du-champ-b-et-deplacement-de-la-barre": [
+   "pc.champs.champ-magnetique",
+   "pc.laplace.equilibre"
+  ],
+  "pc.sens-du-champ-electrique-d-acceleration": [
+   "pc.newton.cinematique",
+   "pc.champs.champ-electrique"
+  ],
+  "pc.sens-du-champ-magnetique-pour-l-equilibre": [
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.sens-du-courant-deduction-de-la-force-sur-mn": [
+   "pc.laplace.force"
+  ],
+  "pc.separateur-de-charges-massiques": [
+   "pc.champs.spectrographe"
+  ],
+  "pc.separation-d-ions-par-champ-magnetique": [
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.separation-d-isotopes-de-zinc": [
+   "pc.champs.spectrographe",
+   "pc.nucleaire.noyau"
+  ],
+  "pc.separation-d-isotopes-mg24-et-mg26-par-rayon-dif": [
+   "pc.champs.spectrographe",
+   "pc.nucleaire.noyau"
+  ],
+  "pc.signe-de-la-tension-d-acceleration-cathode-anode": [
+   "pc.newton.cinematique"
+  ],
+  "pc.signe-de-la-tension-d-acceleration-pour-ions-pos": [
+   "pc.newton.cinematique"
+  ],
+  "pc.skieur-m-80-kg-energie-nulle-en-c": [
+   "pc.newton.plan-incline"
+  ],
+  "pc.skieur-sur-ab-vitesse-vb-pour-arriver-en-c-avec-": [
+   "pc.newton.cinematique",
+   "pc.newton.plan-incline"
+  ],
+  "pc.solenoide-caracteristiques-geometriques-et-n-spi": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.solenoide-champ-b-a-l-interieur-pour-i-0-6-a": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.solenoide-champ-b-direction-sens-et-valeur": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.solenoide-champ-magnetique-et-deviation-d-aiguil": [
+   "pc.champs.champ-electrique",
+   "pc.champs.champ-magnetique",
+   "pc.induction.auto-induction"
+  ],
+  "pc.solenoide-spires-jointives-ou-non": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.solution-commerciale-hno3-concentration-a-partir": [
+   "pc.acide-base.dilution"
+  ],
+  "pc.solution-x-xm-cos-2-t-t-amplitude-et-phase": [
+   "pc.oscillateurs.equation"
+  ],
+  "pc.solutions-non-etiquetees-methode-par-mesure-de-p": [
+   "pc.acide-base.ph"
+  ],
+  "pc.solutions-s1-s2-s3-meme-volume-va-dose": [
+   "pc.acide-base.dosage"
+  ],
+  "pc.solutions-tampons": [
+   "pc.acide-base.tampon"
+  ],
+  "pc.soude-concentration-a-partir-du-ph": [
+   "pc.acide-base.ph"
+  ],
+  "pc.sources-en-concordance-de-phase-interferences-co": [
+   "pc.ondes.interferences"
+  ],
+  "pc.spectre-visible": [
+   "pc.optique.longueur-onde"
+  ],
+  "pc.spectre-visible-bornes-0-4-m-et-0-8-m": [
+   "pc.optique.longueur-onde"
+  ],
+  "pc.spectrometre-de-masse-separation-d-isotopes": [
+   "pc.champs.spectrographe",
+   "pc.nucleaire.noyau"
+  ],
+  "pc.spectrometrie-de-masse-principe-p1-p2-b-c": [
+   "pc.champs.spectrographe"
+  ],
+  "pc.spectroscope-franges-brillantes-en-un-point-donn": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.spire-carree-en-champ-variable-loi-de-lenz-farad": [
+   "pc.induction.fem"
+  ],
+  "pc.stroboscope": [
+   "pc.ondes.stroboscope"
+  ],
+  "pc.stroboscope-aspect-de-la-corde-pour-diverses-ne": [
+   "pc.ondes.propagation",
+   "pc.ondes.stroboscope"
+  ],
+  "pc.stroboscope-frequence-pour-corde-apparente-immob": [
+   "pc.ondes.stroboscope"
+  ],
+  "pc.stroboscope-frequences-ne-pour-lame-immobile-10-": [
+   "pc.ondes.stroboscope"
+  ],
+  "pc.stroboscope-mouvement-apparent-et-vitesse-pour-n": [
+   "pc.newton.cinematique",
+   "pc.ondes.stroboscope"
+  ],
+  "pc.stroboscope-n-100-hz-celerite-sur-corde": [
+   "pc.ondes.propagation",
+   "pc.ondes.stroboscope"
+  ],
+  "pc.suivi-cinetique-par-dosage-tableau-d-avancement": [
+   "pc.cinetique.vitesse",
+   "pc.cinetique.avancement",
+   "pc.cinetique.suivi"
+  ],
+  "pc.suivi-spectrophotometrique-concentration-de-i2-d": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.suivi"
+  ],
+  "pc.superposition-d-ondes-interferences-sur-une-napp": [
+   "pc.ondes.interferences"
+  ],
+  "pc.superposition-de-deux-sources-en-opposition-de-p": [
+   "pc.ondes.elongation",
+   "pc.ondes.interferences"
+  ],
+  "pc.surface-immergee-dans-un-champ-b-en-fonction-du-": [
+   "pc.induction.flux"
+  ],
+  "pc.symetrie-spherique-hypothese-sur-repartition-de-": [
+   "pc.gravitation.loi"
+  ],
+  "pc.synthese-aspirine-anhydride-vs-acide": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.synthese-d-aspirine-chlorure-d-acetyle-et-acide-": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.synthese-d-ester-acide-et-alcool-correspondants": [
+   "pc.organique.alcools",
+   "pc.organique.esters"
+  ],
+  "pc.synthese-d-ester-identification-de-l-alcool-c": [
+   "pc.organique.alcools",
+   "pc.organique.esters"
+  ],
+  "pc.synthese-d-un-ester": [
+   "pc.organique.esters"
+  ],
+  "pc.synthese-de-l-aspirine-equation-et-rendement": [
+   "pc.organique.acides-derives",
+   "pc.organique.rendement"
+  ],
+  "pc.synthese-du-chlorure-d-acyle-et-de-l-anhydride-d": [
+   "pc.organique.acides-derives"
+  ],
+  "pc.synthese-organique": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.synthese-organique-equations-de-formation-de-a-b": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.systeme-masse-ressort-caractere-conservatif": [
+   "pc.newton.ressort"
+  ],
+  "pc.systeme-masse-ressort-expression-de-l-energie-me": [
+   "pc.newton.energie-mecanique",
+   "pc.newton.ressort",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.systeme-masse-ressort-horizontal-bilan-des-force": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.ressort"
+  ],
+  "pc.tableau-d-avancement": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.tableau-d-avancement-d-une-reaction-redox": [
+   "pc.cinetique.avancement",
+   "pc.cinetique.equation-redox"
+  ],
+  "pc.tableau-d-evolution-d-une-reaction": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.tableau-d-evolution-du-systeme-chimique": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.tableau-de-composes-formules-et-fonctions-organi": [
+   "pc.cinetique.avancement",
+   "pc.organique.nomenclature"
+  ],
+  "pc.tableau-de-mesures-completion-des-ln-n-n0": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.tampon-acide-base-faible-courbe-ph-f-vb-va": [
+   "pc.acide-base.ph",
+   "pc.acide-base.pka",
+   "pc.acide-base.tampon"
+  ],
+  "pc.taux-d-avancement": [
+   "pc.cinetique.avancement",
+   "pc.acide-base.pka"
+  ],
+  "pc.temps-de-demi-reaction-determination-graphique": [
+   "pc.cinetique.demi-reaction"
+  ],
+  "pc.temps-de-propagation-onde-jusqu-au-point-m": [
+   "pc.ondes.propagation"
+  ],
+  "pc.temps-pour-atteindre-1-de-l-activite-initiale": [
+   "pc.nucleaire.decroissance"
+  ],
+  "pc.tension-acceleratrice-u-calcul-pour-ions-helium": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.tension-aux-bornes-d-un-solenoide": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.tension-aux-bornes-de-la-bobine-expression-litte": [
+   "pc.induction.auto-induction"
+  ],
+  "pc.tension-aux-bornes-du-condensateur-uqn-et-zc": [
+   "pc.rlc.condensateur"
+  ],
+  "pc.tension-d-alimentation-umn-120-v-constant": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.tension-efficace-constante-u-150-v": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.tension-excitatrice-um-et-frequence-n": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.tension-ur-t-expression-a-partir-de-l-oscillogra": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.tensions-aux-bornes-en-regime-transitoire-rl": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.tensions-maximales-voies-1-et-2": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.terre-autour-du-soleil-vitesse-angulaire-et-peri": [
+   "pc.newton.cinematique",
+   "pc.oscillateurs.periode"
+  ],
+  "pc.test-de-tollens-aldehyde": [
+   "pc.organique.alcools"
+  ],
+  "pc.tests-d-identification-commun-et-differenciant-p": [
+   "pc.organique.nomenclature"
+  ],
+  "pc.theoreme-de-l-energie-cinetique-application-expe": [
+   "pc.newton.energie-cinetique",
+   "pc.champs.energie",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.theoreme-de-l-energie-cinetique-enonce": [
+   "pc.newton.energie-cinetique",
+   "pc.champs.energie",
+   "pc.oscillateurs.energie"
+  ],
+  "pc.theoreme-de-l-energie-cinetique-piste-avec-force": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.energie-cinetique",
+   "pc.newton.plan-incline"
+  ],
+  "pc.titrage-acide-base": [
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.titrage-acido-basique": [
+   "pc.acide-base.pka",
+   "pc.acide-base.dosage"
+  ],
+  "pc.trajectoire-circulaire-vitesse-en-m-en-fonction-": [
+   "pc.newton.cinematique",
+   "pc.newton.mouvement-circulaire"
+  ],
+  "pc.trajectoire-curviligne-sans-frottement-vitesse-a": [
+   "pc.newton.cinematique",
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.trajectoire-d-electrons-dans-champs-electriques-": [
+   "pc.photo.energie-cinetique"
+  ],
+  "pc.trajectoire-d-une-particule-chargee-dans-un-cham": [
+   "pc.champs.champ-electrique",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.trajectoire-dans-un-champ-electrique": [
+   "pc.champs.champ-electrique"
+  ],
+  "pc.trajectoire-des-particules-chargees": [
+   "pc.champs.champ-electrique",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.trajectoires-circulaires-dans-un-champ-magnetiqu": [
+   "pc.newton.mouvement-circulaire",
+   "pc.champs.champ-magnetique"
+  ],
+  "pc.trajet-avec-frottement-vitesse-au-point-d-partie": [
+   "pc.newton.cinematique",
+   "pc.newton.deuxieme-loi"
+  ],
+  "pc.transition-electronique-emission-ou-absorption": [
+   "pc.photo.niveaux"
+  ],
+  "pc.transition-emissive-n-3-n-2": [
+   "pc.photo.niveaux"
+  ],
+  "pc.travail-d-extraction": [
+   "pc.newton.energie-cinetique",
+   "pc.photo.photon"
+  ],
+  "pc.travail-de-la-tension-t-caractere-moteur-ou-resi": [
+   "pc.newton.energie-cinetique"
+  ],
+  "pc.travail-des-forces-interpretation-du-resultat": [
+   "pc.newton.energie-cinetique"
+  ],
+  "pc.travail-du-cable-sur-piste-inclinee-avec-frottem": [
+   "pc.newton.deuxieme-loi",
+   "pc.newton.energie-cinetique",
+   "pc.newton.plan-incline"
+  ],
+  "pc.travaux-des-autres-forces-poids-et-reaction": [
+   "pc.newton.energie-cinetique"
+  ],
+  "pc.troisieme-frange-brillante-distance-entre-maxima": [
+   "pc.optique.difference-de-marche"
+  ],
+  "pc.valeurs-efficaces-voltmetre-et-amperemetre": [
+   "pc.rlc.sinusoidal"
+  ],
+  "pc.valeurs-maximales-flux-et-f-e-m-induite": [
+   "pc.induction.flux",
+   "pc.induction.fem"
+  ],
+  "pc.valeurs-r1-r2-et-u-deduction-des-mesures": [
+   "pc.rlc.transitoire"
+  ],
+  "pc.variation-de-flux-lors-de-l-extinction-du-couran": [
+   "pc.induction.flux"
+  ],
+  "pc.vibrations-sinusoidales": [
+   "pc.rlc.sinusoidal",
+   "pc.oscillateurs.equation"
+  ],
+  "pc.vitesse-a-l-impact-i-deduction-de-em": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-au-passage-par-equilibre-calcul": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-au-point-b-calcul-apres-phase-rectiligne": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-d-arrivee-au-sol": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-d-injection-v0-calcul-et-caracteristique": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-d-ions": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-d-ions-he3-apres-acceleration": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-de-formation-d-un-produit": [
+   "pc.cinetique.vitesse"
+  ],
+  "pc.vitesse-de-sortie-calcul-au-point-r-du-carre": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-de-sortie-coordonnees-et-tan-1": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-de-sortie-et-hauteur-maximale": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-des-ions-en-fonction-de-m-e-et-u": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-en-un-point-du-parcours": [
+   "pc.newton.cinematique"
+  ],
+  "pc.vitesse-et-angle-au-point-d-impact": [
+   "pc.newton.cinematique",
+   "pc.newton.projectile"
+  ],
+  "pc.vitesse-instantanee-de-formation-de-l-ester-a-t-": [
+   "pc.cinetique.vitesse",
+   "pc.organique.esters"
+  ],
+  "pc.vitesse-moyenne-entre-t-10-et-40-min": [
+   "pc.cinetique.vitesse"
+  ],
+  "pc.vitesse-orbitale-en-fonction-de-g-ms-et-r": [
+   "pc.newton.cinematique",
+   "pc.gravitation.mouvement-satellite"
+  ],
+  "pc.vitesse-v0-deduction-des-deviations-1-2": [
+   "pc.newton.cinematique",
+   "pc.champs.champ-electrique"
+  ],
+  "pc.vitesse-v0-recalcul-dans-zone-electrique": [
+   "pc.newton.cinematique"
+  ],
+  "pc.volume-d-ester-st-chiometrie-du-dosage": [
+   "pc.cinetique.suivi",
+   "pc.acide-base.dosage",
+   "pc.organique.esters"
+  ],
+  "pc.volume-de-gaz-hcl-calcul-avec-vm-24-l-mol": [
+   "pc.cinetique.avancement"
+  ],
+  "pc.volumes-a-l-equivalence-relation-entre-concentra": [
+   "pc.acide-base.dosage"
+  ],
+  "svt.apparition-d-un-courant-induit-loi-de-faraday": [
+   "pc.induction.fem"
+  ],
+  "svt.bilan-des-forces-sur-la-tige-en-mouvement": [
+   "pc.newton.deuxieme-loi",
+   "pc.laplace.equilibre"
+  ],
+  "svt.courant-induit-a-l-entree-dans-le-champ": [
+   "pc.induction.fem"
+  ],
+  "svt.courant-induit-et-sens-du-courant": [
+   "pc.induction.fem"
+  ],
+  "svt.determination-de-b-par-methode-graphique": [
+   "pc.laplace.equilibre"
+  ],
+  "svt.distance-minimale-d-pour-traverser-la-zone-de-ch": [
+   "pc.champs.champ-magnetique"
+  ],
+  "svt.equation-horaire-du-mouvement-sous-force-de-lapl": [
+   "pc.newton.cinematique",
+   "pc.laplace.force",
+   "pc.oscillateurs.equation"
+  ],
+  "svt.equilibre-d-une-tige-sur-rails-inclines": [
+   "pc.newton.plan-incline",
+   "pc.laplace.equilibre"
+  ],
+  "svt.equilibre-sens-et-valeur-du-champ-magnetique": [
+   "pc.champs.champ-magnetique"
+  ],
+  "svt.f-e-m-induite-et-intensite-du-courant": [
+   "pc.induction.fem"
+  ],
+  "svt.fem-induite-courant-variable-par-intervalles": [
+   "pc.induction.fem",
+   "pc.induction.auto-induction"
+  ],
+  "svt.flux-magnetique-t-0-at": [
+   "pc.induction.flux",
+   "pc.rlc.transitoire"
+  ],
+  "svt.force-de-laplace-et-equilibre-de-la-tige": [
+   "pc.laplace.force",
+   "pc.laplace.equilibre"
+  ],
+  "svt.force-electromagnetique-et-puissance-dissipee": [
+   "pc.laplace.force"
+  ],
+  "svt.force-electromagnetique-sur-une-tige-en-mouvemen": [
+   "pc.laplace.force",
+   "pc.laplace.equilibre"
+  ],
+  "svt.forces-a-t-0-et-vitesse-limite-v1": [
+   "pc.newton.deuxieme-loi",
+   "pc.laplace.force"
+  ],
+  "svt.graphique-m-f-i-et-equation-de-la-droite": [
+   "pc.laplace.equilibre"
+  ],
+  "svt.induction-electromagnetique-courant-dans-un-circ": [
+   "pc.newton.cinematique",
+   "pc.induction.fem"
+  ],
+  "svt.intensite-du-courant-induit-en-regime-limite": [
+   "pc.induction.fem"
+  ],
+  "svt.inventaire-des-forces-sur-une-tige-sur-rails-inc": [
+   "pc.newton.plan-incline",
+   "pc.laplace.equilibre"
+  ],
+  "svt.rails-inclines-angle-d-equilibre": [
+   "pc.newton.plan-incline",
+   "pc.laplace.equilibre"
+  ],
+  "svt.rails-verticaux-sens-de-b-et-intensite-minimale": [
+   "pc.champs.champ-magnetique",
+   "pc.laplace.equilibre"
+  ],
+  "svt.sens-du-champ-magnetique-et-deplacement-de-la-ti": [
+   "pc.champs.champ-magnetique",
+   "pc.laplace.equilibre"
+  ],
+  "svt.sens-du-courant-induit-regle-de-lenz": [
+   "pc.induction.fem"
+  ],
+  "svt.vitesse-de-sortie-d-une-zone-de-champ-magnetique": [
+   "pc.champs.champ-magnetique"
+  ]
+ },
+ "questions": {
+  "bac-c-2013-sc-pc-ex3|1": [
+   "pc.newton.cinematique"
+  ],
+  "bac-c-2014-sc-pc-ex1|3.1": [
+   "pc.cinetique.avancement"
+  ],
+  "bac-c-2015-sc-pc-ex2|3.1": [
+   "pc.acide-base.tampon"
+  ],
+  "bac-c-2015-sc-pc-ex5|3.1": [
+   "pc.nucleaire.energie"
+  ],
+  "bac-c-2015-sc-pc-ex5|3.2": [
+   "pc.nucleaire.energie"
+  ],
+  "bac-c-2022-sn-pc-ex5|2.1": [
+   "pc.rlc.sinusoidal"
+  ],
+  "bac-c-2023-sc-pc-ex6|2.1": [
+   "pc.rlc.sinusoidal"
+  ],
+  "bac-c-2024-sn-pc-ex2|3.1": [
+   "pc.acide-base.pka"
+  ],
+  "bac-c-2024-sn-pc-ex2|3.2": [
+   "pc.acide-base.tampon"
+  ],
+  "bac-d-2016-sc-pc-ex3|1": [
+   "pc.gravitation.loi"
+  ],
+  "bac-d-2018-sc-pc-ex3|1.1": [
+   "pc.newton.deuxieme-loi"
+  ],
+  "bac-d-2022-sc-pc-ex2|5.1": [
+   "pc.acide-base.pka"
+  ],
+  "bac-d-2024-sn-pc-ex2|3.1": [
+   "pc.acide-base.pka"
+  ],
+  "bac-d-2024-sn-pc-ex2|3.2": [
+   "pc.acide-base.tampon"
+  ],
+  "bac-d-2025-sc-pc-ex5|2.1": [
+   "pc.photo.energie-cinetique"
+  ],
+  "bac-d-2025-sc-pc-ex5|2.2": [
+   "pc.photo.photon"
+  ],
+  "bac-d-2026-sn-pc-ex5|2.1": [
+   "pc.laplace.force"
+  ]
+ },
+ "preferer_chapitre": true,
+ "ailleurs": [
+  "pc.action-de-la-fsh-sur-les-tubes-seminiferes",
+  "pc.action-du-gaba-sur-la-synapse",
+  "pc.action-hormonale-sur-la-muqueuse-uterine",
+  "pc.action-orthosympathique-et-parasympathique-sur-l",
+  "pc.activite-enzymatique-et-genotypes",
+  "pc.activite-musculaire-traces-emg-et-contraction",
+  "pc.allergene-et-reaction-allergique-mastocytes-ige",
+  "pc.allogreffe-et-histocompatibilite",
+  "pc.alternance-haplophase-diplophase-chez-les-angios",
+  "pc.amenorrhee-causes-selon-le-profil-de-la-patiente",
+  "pc.analyse-d-un-trace-oscilloscopique-nerveux",
+  "pc.analyse-de-documents-sur-le-metabolisme-musculai",
+  "pc.anatoxine-tetanique-nature-de-la-reponse-immunit",
+  "pc.anticlinal-et-piege-structural",
+  "pc.anticorps-structure-et-neutralisation-d-antigene",
+  "pc.appareil-genital-feminin-legende",
+  "pc.arc-reflexe-de-flexion-annotation-et-influx",
+  "pc.arc-reflexe-myotatique",
+  "pc.asques-de-neurospora-types-pre-et-post-reduction",
+  "pc.automatisme-cardiaque-interpretation-de-donnees",
+  "pc.b-thalassemie-deux-formes-et-genotypes",
+  "pc.blocage-de-la-transmission-synaptique",
+  "pc.c-ur-transplante-denervation-et-frequence-cardia",
+  "pc.carte-factorielle",
+  "pc.causes-de-sterilite-et-traitements",
+  "pc.cellules-gametiques-a-b-et-c-noms-et-origine",
+  "pc.cellules-germinales-vs-cellules-de-soutien",
+  "pc.chaine-neuronale-identification-et-schema",
+  "pc.comparaison-cycles-haplontique-et-diplontique",
+  "pc.comparaison-spermatozoide-et-ovocyte-ii",
+  "pc.corps-jaune-formation-hormonalite-et-devenir",
+  "pc.courbe-de-temperature-et-ovulation",
+  "pc.courbes-hormonales-du-cycle-sexuel",
+  "pc.courbes-intensite-frequence-neurone-a-et-b",
+  "pc.culture-cellulaire-origine-de-l-automatisme",
+  "pc.cycle-de-reproduction-du-chlamydomonas",
+  "pc.cycle-du-fucus-spiralis-alternance",
+  "pc.cycle-menstruel-modifie-par-ru486",
+  "pc.cycle-ovarien-dosages-hormonaux-et-graphiques",
+  "pc.cycle-ovarien-evolution-des-structures",
+  "pc.cycle-ovarien-hormones-h1-et-h2",
+  "pc.definition-d-aquifere-nappe-et-nappe-phreatique",
+  "pc.difference-entre-nappe-libre-et-nappe-captive",
+  "pc.distance-gene-centromere",
+  "pc.duree-de-vie-des-ovules-et-spermatozoides-courbe",
+  "pc.effet-de-la-lh-sur-la-secretion-de-testosterone",
+  "pc.effet-des-hormones-ovariennes-sur-l-uterus",
+  "pc.electrophorese-adn-a-bande-unique",
+  "pc.elements-de-l-oviducte-legende-et-identification",
+  "pc.enregistrements-de-potentiels-zones-a-et-b-du-c-",
+  "pc.enregistrements-electriques-aux-synapses",
+  "pc.etape-de-la-reponse-immunitaire-identification-e",
+  "pc.evolution-de-l-endometre",
+  "pc.evolution-de-la-quantite-d-adn",
+  "pc.fossiles-guides-et-datation-relative-des-couches",
+  "pc.fuseau-neuromusculaire-sites-et-role",
+  "pc.gametophyte-et-sporophyte-chez-les-angiospermes",
+  "pc.gene-sur-autosome-ou-chromosome-sexuel",
+  "pc.genetique-de-la-couleur-du-pelage-chez-la-souris",
+  "pc.genetique-des-drosophiles-croisements-et-linkage",
+  "pc.genetique-des-drosophiles-proportions-de-descend",
+  "pc.genotypes-a-partir-de-donnees-genealogiques",
+  "pc.genotypes-et-schemas-de-meiose-anormale",
+  "pc.glycemie-post-prandiale-diabete",
+  "pc.hemoglobines-normale-et-anormale-heterozygote",
+  "pc.hormones-peptidiques-hypophysaires-du-cycle-sexu",
+  "pc.identification-de-la-fsh-et-de-sa-cible",
+  "pc.identification-de-la-reponse-a-une-stimulation-e",
+  "pc.identification-des-hormones-ovariennes-h1-et-h2",
+  "pc.immunite-antidiphterique-type-de-defense",
+  "pc.insemination-artificielle-protocole-experimental",
+  "pc.interpretation-d-experiences-de-section-nerveuse",
+  "pc.jour-d-ovulation-et-premier-jour-de-menstruation",
+  "pc.legendation-d-une-coupe-de-testicule",
+  "pc.mecanisme-d-une-synapse-chimique",
+  "pc.meiose-anormale-anomalie-chromosomique",
+  "pc.meiose-et-formation-de-spores",
+  "pc.meiose-etapes-et-garniture-chromosomique",
+  "pc.memoire-immunitaire-lymphocytes-memoires",
+  "pc.modifications-de-l-endometre-au-microscope",
+  "pc.muqueuse-uterine-apres-fecondation",
+  "pc.niveau-piezometrique-definition",
+  "pc.nombre-chromosomique-des-cellules-germinales",
+  "pc.nombre-de-genes-impliques-dans-la-couleur-des-sp",
+  "pc.origine-de-la-graine-transformation-de-l-ovule",
+  "pc.paleontologie-et-stratigraphie-interet-et-exempl",
+  "pc.phenomenes-entre-stade-a-et-stade-b",
+  "pc.plantes-monoiques-dioiques-et-hermaphrodites",
+  "pc.position-du-niveau-piezometrique-nappe-libre-et-",
+  "pc.potentiel-d-action-phases-et-mecanisme-ionique",
+  "pc.probabilite-d-enfant-atteint-de-cooley",
+  "pc.probabilite-de-malade-dans-la-population",
+  "pc.propagation-de-l-influx-nerveux-le-long-d-une-fi",
+  "pc.propagation-du-potentiel-d-action-le-long-d-un-a",
+  "pc.propriete-de-la-fibre-nerveuse-deduite-des-docum",
+  "pc.propriete-de-la-fibre-nerveuse-seuil-periode-ref",
+  "pc.propriete-du-message-nerveux-codage-en-frequence",
+  "pc.reactions-chimiques-de-la-contraction-musculaire",
+  "pc.recepteurs-a-l-insuline-cellules-hepatiques",
+  "pc.recharge-musculaire-en-atp-voies-metaboliques",
+  "pc.reconstruction-d-un-circuit-neuronal",
+  "pc.reflexe-myotatique-enregistrements-d1-et-d2",
+  "pc.regulation-de-la-fsh-par-gnrh-et-testosterone",
+  "pc.regulation-de-la-pression-arterielle",
+  "pc.regulation-du-calcium-thyroide-et-parathyroides",
+  "pc.rejet-de-greffe-immunologie",
+  "pc.relation-niveau-piezometrique-et-pression-de-la-",
+  "pc.repartition-petrole-gaz-et-eau-dans-le-gisement",
+  "pc.reponse-tout-ou-rien-d-une-fibre",
+  "pc.retrocontroles-hormonaux-aux-jours-cles-du-cycle",
+  "pc.risque-genetique-selon-antecedents-familiaux",
+  "pc.roche-mere-roche-reservoir-et-roche-couverture",
+  "pc.role-de-l-stradiol-et-de-la-progesterone",
+  "pc.role-des-cellules-de-sertoli-dans-la-spermatogen",
+  "pc.role-des-recepteurs-musculaires-et-du-nerf-moteu",
+  "pc.ru486-mode-d-action-sur-les-recepteurs",
+  "pc.schema-d-un-gisement-de-petrole-legendation",
+  "pc.schema-de-crossing-over-post-reductionnel",
+  "pc.schema-de-l-arnm-et-traduction",
+  "pc.schema-fonctionnel-des-hormones-calciques",
+  "pc.spectro.acceleration-ions",
+  "pc.spermatogenese-et-ovogenese-identification-des-p",
+  "pc.stimulation-croissante-d-une-fibre-nerveuse",
+  "pc.stimulations-et-reponses-d-une-chaine-nerveuse",
+  "pc.stockage-et-circulation-de-l-eau-souterraine",
+  "pc.structure-histologique-du-testicule-pubere",
+  "pc.structures-ovarienne-aux-temps-t1-t2-t3-et-t4",
+  "pc.succession-des-evenements-contraction-des-oreill",
+  "pc.synapse-medullaire-gaba-inhibiteur",
+  "pc.synapse-neuromusculaire-acetylcholine",
+  "pc.synthese-des-proteines-etapes-et-localisation",
+  "pc.systeme-abo-et-independance-genetique",
+  "pc.taux-de-recombinaison-et-test-cross",
+  "pc.test-d-hyperglycemie-provoquee-diabete-de-type-1",
+  "pc.transmission-neuromusculaire-curare-et-acetylcho",
+  "pc.transmission-synaptique-depolarisation-et-hyperp",
+  "pc.types-de-neurones-afferent-efferent-interneurone",
+  "pc.unites-hydrogeologiques-de-la-mauritanie",
+  "pc.vaccin-et-immunite-active",
+  "pc.vih-recepteur-cd4",
+  "pc.vih-reponses-immunitaire-humorale-et-cellulaire",
+  "pc.vih-structure-du-virus",
+  "pc.vitesse-de-propagation-de-l-influx-nerveux"
+ ]
+}

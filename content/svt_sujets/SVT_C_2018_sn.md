@@ -49,4 +49,4 @@ Afin d'étudier, chez une plante, le mode de transmission de deux caractères : 
 4-Expliquez les résultats de la F2 en réalisant l'échiquier de croisement. (2pts)
 5- Précisez la position relative des gènes. (1pt)
 Attention :
-Utilisez les symboles suivants : R/r = Rouge ; B/b [?] Jaune ; Longue = L/[?] ; Courte = N/n
+Utilisez les symboles suivants : R/r = Rouge ; B/b = Jaune ; Longue = L/l ; Courte = N/n

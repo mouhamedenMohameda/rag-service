@@ -45,9 +45,9 @@ a- Qu'en déduisez-vous ? (0.5pt)
 b-Quelle sera l'évolution de la glycémie ? (0.25pt)
 Chez un autre rat, on perfuse le duodénum avec des solutions de glucose à 5% et à 10% (document 3), et on enregistre l'activité électrique d'une fibre afférente du nerf pneumogastrique, les résultats sont représentés par le document 4.
 [?] la suite de cette perfusion, on constate une élévation de la sécrétion d'insuline.
-[?]- Que pouvez -vous en déduire ? (0.75pt)
-[?]- Faites sous forme de schéma, la synthèse de ces données. (1pt)
-[?]-On constate que l'administration orale de glucose chez un animal à jeun est [?]uivie d'une plus forte libération d'insuline que l'administration par voie [?]ntraveineuse d'une quantité équivalente. Expliquez. (0.5pt)
+c- Que pouvez -vous en déduire ? (0.75pt)
+d- Faites sous forme de schéma, la synthèse de ces données. (1pt)
+3-On constate que l'administration orale de glucose chez un animal à jeun est [?]uivie d'une plus forte libération d'insuline que l'administration par voie [?]ntraveineuse d'une quantité équivalente. Expliquez. (0.5pt)
 
 ## Exercice 3 [Premier sujet, Activité cardiaque] — Régulation du milieu intérieur ; Neurophysiologie
 Activité cardiaque (3.5pts)

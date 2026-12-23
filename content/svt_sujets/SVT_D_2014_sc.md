@@ -72,14 +72,14 @@ On signale que cette substance n'a aucun effet en absence de la stimulation.
 1-Analysez l'enregistrement E1 et donnez une conclusion. (1pt)
 2-Proposez deux hypothèses afin d'expliquer cet enregistrement. (1pt)
 3-Comparez les enregistrements E1 et E2 et déduire le rôle de la substance X. (1pt)
-[?]-Proposez deux hypothèses concernant le mode d'action de X ? (1pt)
-[?]-Le nerf cutané étudié est dilacéré, le document 7 montre l'observation microscopique de ce nerf.
-[?]- Comparez la structure des fibres (a et b) de ce nerf. Quelle relation pouvez-vous établir entre la structure d'une fibre et la vitesse de l'influx nerveux ? (1pt)
-[?]-Ces relations vous permettent-elles de confirmer l'une des deux hypothèses émises en 2 ? (1pt)
+4-Proposez deux hypothèses concernant le mode d'action de X ? (1pt)
+5-Le nerf cutané étudié est dilacéré, le document 7 montre l'observation microscopique de ce nerf.
+a- Comparez la structure des fibres (a et b) de ce nerf. Quelle relation pouvez-vous établir entre la structure d'une fibre et la vitesse de l'influx nerveux ? (1pt)
+b-Ces relations vous permettent-elles de confirmer l'une des deux hypothèses émises en 2 ? (1pt)
 
 ## Exercice 6 [Deuxième sujet, Activité cardiaque] — Régulation du milieu intérieur
 Activité cardiaque (4pts)
-Isolé de l'organisme et placé dans des conditions physiologiques appropriées, le cœur des mammifères continue à battre pend[?] plusieurs jours .On dit qu'il est doué d'automatisme. L'automatisme cardiaque est dû, entre autres, à l'existence d'un support anatomique que l'on a représenté schématiquement dans le document 8
+Isolé de l'organisme et placé dans des conditions physiologiques appropriées, le cœur des mammifères continue à battre pendant plusieurs jours .On dit qu'il est doué d'automatisme. L'automatisme cardiaque est dû, entre autres, à l'existence d'un support anatomique que l'on a représenté schématiquement dans le document 8
 1- Proposez un titre et une légende à ce document. (1pt)
 2 - En se basant sur les résultats d'expériences que vous connaissez, expliquez le rôle de chacun des éléments 1, 2 et 3 dans l'automatisme cardiaque. (1pt)
 3 - Quels sont les effets des ions Ca++, Na+ et K+ sur l'activité cardiaque ? En déduire la condition nécessaire pour entretenir l'automatisme cardiaque. (1pt)
@@ -87,7 +87,7 @@ Isolé de l'organisme et placé dans des conditions physiologiques appropriées,
 
 ## Exercice 7 [Deuxième sujet, Glycémie] — Régulation du milieu intérieur
 Glycémie (5pts)
-A-Chez l'homme normal, la glycémie est maintenue constante même dans des conditions variées : repos, activité, j[?] alimentation.
+A-Chez l'homme normal, la glycémie est maintenue constante même dans des conditions variées : repos, activité, jeûne, alimentation.
 1. Donnez la définition de la glycémie. (0.5pt)
 2. Le document 9 montre, de façon simplifiée, la vascularisation du foie et de l'intestin grêle.
 a-Indiquez par des flèches, sur le document 9, le sens de la circulation du sang au niveau vaisseaux A, B et C. (0.5pt)
@@ -101,9 +101,9 @@ Chez un chien dépancréaté, on intercale sur la circulation carotido-jugulaire
 
 ## Exercice 8 [Deuxième sujet, Génétique] — Génétique classique et humaine
 Génétique (5pts)
-L'arbre généalogique ci-dessous montre la transmission de deux affections: l'hémophilie et le daltonisme. Le gène respons[?] du daltonisme (D ou d) et celui responsable de l'hémophilie (H o[?] sont portés par le chromosome X.
-1- Les allèles responsables de ces maladies sont-ils dominants [?] récessifs ? (Traitez séparément chaque cas) (1pt)
-2-Donnez le génotype de II[?]. (1pt)
-3-Donnez le génotype de III[?] et déduisez celui de II[?] sachant que l'asc[?]dance de II[?] ne comporte pas d'hémophile. (1pt)
-4-Indiquez le génotype de III[?]. (1pt)
-5- Donnez puis expliquer le génotype de l'individu IV[?]. (1pt)
+L'arbre généalogique ci-dessous montre la transmission de deux affections: l'hémophilie et le daltonisme. Le gène responsable du daltonisme (D ou d) et celui responsable de l'hémophilie (H ou h) sont portés par le chromosome X.
+1- Les allèles responsables de ces maladies sont-ils dominants ou récessifs ? (Traitez séparément chaque cas) (1pt)
+2-Donnez le génotype de II2. (1pt)
+3-Donnez le génotype de III3 et déduisez celui de II3 sachant que l'ascendance de II3 ne comporte pas d'hémophile. (1pt)
+4-Indiquez le génotype de III6. (1pt)
+5- Donnez puis expliquer le génotype de l'individu IV6. (1pt)

@@ -30,6 +30,7 @@ from hint_cache import HintCacheStore, build_hint_cache_router
 from exercise_match import ExerciseIndexStore, build_exercise_match_router
 from admin_chapters import PublicationsStore, RegistryStore, build_chapters_routers
 from catalog_search import SearchLog
+from savoir_faire import EditsStore as SavoirFaireEdits, build_savoir_faire_router
 from common import SUBJECTS, get_env
 from retrieval import BM25Index, rrf_fuse
 
@@ -159,6 +160,11 @@ async def lifespan(_app: FastAPI):
     _app.include_router(chapters_admin)
     _app.include_router(catalog_router)
     log.info("Admin Chapters API mountée sur /admin/chapters + /catalog")
+
+    # Savoir-faire des annales (notions regroupées, relues dans l'admin)
+    sf_edits = SavoirFaireEdits(json_path.parent / "savoir_faire_edits.json", backup_dir)
+    _app.include_router(build_savoir_faire_router(store, registry_store, sf_edits, api_key=state.api_key))
+    log.info("Savoir-faire montés sur /admin/savoir-faire (corrections : %s)", sf_edits.path)
 
     # Annales de physique-chimie en PDF (sujets et corrigés rangés par scripts/ranger_annales_pc.py)
     pc_root = annales_pc_root()

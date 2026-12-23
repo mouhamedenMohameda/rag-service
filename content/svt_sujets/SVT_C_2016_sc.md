@@ -20,7 +20,7 @@ Le liquide amniotique renferme des cellules fœtales qui seront placées, dans u
 7- Madame X s'interroge sur les risques encourus par ses futurs petits-enfants.
 7-1- En utilisant les numéros des chromosomes concernés par cette anomalie, donnez les différents types de gamètes que produira l'enfant de madame X. (1pt)
 7-2 - Si le futur conjoint de l'enfant de madame X a un caryotype normal, montrez quels peuvent être les différents cas que l'on pourra rencontrer dans sa descendance. (1pt)
-7-3.-Certains descendants seront avortés lesquels et dans quelles proportions ? (1pt)
+7-3- Certains descendants seront avortés lesquels et dans quelles proportions ? (1pt)
 
 ## Exercice 2 [Immunité] — Immunologie
 Immunité (6pts)
@@ -28,7 +28,7 @@ La figure du document 2 représente des opérations de greffe réalisées entre 
 Le graphe du même document montre le taux de survie du greffon
 (Document 2 : figure des greffes A, B et C entre cobaye et souris ; graphe des courbes I, II et III en fonction des mois, rejet III)
 1-Nommez à l'aide des lettres chaque type de greffe ainsi réalisée (1.5pt)
-2- faites une correspondance entre les lettres (A, B, C) et les courbes: I, II et III. (1.5pt)
+2- Faites une correspondance entre les lettres (A, B, C) et les courbes: I, II et III. (1.5pt)
 3- Analysez le graphe et interprétez ces différents % de survie. (1pt)
 4-Décrivez deux expériences réalisées chez l'animal (souris par exemple) pour montrer que le rejet observé en III est :
 a- Une réaction à médiation cellulaire. (1pt)
@@ -47,5 +47,5 @@ Des femelles de F1 sont croisées avec des mâles de race pure à soies courtes 
 1. Déterminez les génotypes et les phénotypes des souches parentales. (1pt)
 2- Ecrivez le génotype des individus de F1. (1pt)
 3-Interprétez les résultats obtenus en F2 (1.5pt)
-4. Précisez la position relative des deux gènes. ([?]pt)
+4. Précisez la position relative des deux gènes. (1pt)
 5. Donnez les différents phénotypes et les proportions que l'on s'attend à trouver si on croise les individus de F1 entre eux. (1.5pt)
