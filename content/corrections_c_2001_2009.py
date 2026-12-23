@@ -2581,3 +2581,267 @@ Encore : $\widehat{A'NF} = \widehat{FNA}$ car $\Delta$ = médiatrice de $[AA']$,
     "same((x**2 + (1 - x)**2)/8, ((x**2 + (1 - x)**2)/2)/4) and same(diff((x**2 + (1 - x)**2)/8, x), (4*x - 2)/8)",
     "close(Abs(2 - Rational(3, 2)*I), 1 - (-Rational(3, 2))) and close(Abs(Rational(7, 6) + I/6) + Abs(Rational(7, 6) + I/6 - 1), sqrt(2)) and close(2 + (-Rational(3, 2))/2, Rational(5, 4))",
 ])
+
+_add("bac-c-2005-sc-math-ex1", CPLX, r"""
+$(E)$ : $z^2 - 2z + 1 - e^{2i\theta} = 0$ ; $\theta \in [0 ; 2\pi[$.
+
+**1. a)** $\Delta' = 1 - (1 - e^{2i\theta}) = e^{2i\theta} = (e^{i\theta})^2$ (soit $\Delta = 4 - 4(1 - e^{2i\theta}) = 4e^{2i\theta} = (2e^{i\theta})^2$) ;
+
+$$z_1 = \dfrac{2 + 2e^{i\theta}}{2} = 1 + e^{i\theta}\ ;\quad z_2 = \dfrac{2 - 2e^{i\theta}}{2} = 1 - e^{i\theta}.$$
+
+**b)** $z_1 = 1 + e^{i\theta} = 2\cos\left(\dfrac{\theta}{2}\right)e^{i\frac{\theta}{2}}$ ; $\quad z_2 = 1 - e^{i\theta} = -2i\sin\left(\dfrac{\theta}{2}\right)e^{i\frac{\theta}{2}} = 2\sin\left(\dfrac{\theta}{2}\right)e^{i\left(\frac{\theta}{2} - \frac{\pi}{2}\right)}$.
+
+Si $\theta = \pi \Rightarrow z_1 = 0$ ; si $\theta = 0 \Rightarrow z_2 = 0$ (pas d'argument). Donc :
+
+- pour $z_1$ : $|z_1| = 2\cos\dfrac{\theta}{2}$ et $\arg z_1 = \dfrac{\theta}{2}\ (2\pi)$ si $0 \leq \theta < \pi$ ; $\quad |z_1| = -2\cos\dfrac{\theta}{2}$ et $\arg z_1 = \dfrac{\theta}{2} + \pi\ (2\pi)$ si $\pi < \theta < 2\pi$ ;
+- pour $z_2$ : $|z_2| = 2\sin\dfrac{\theta}{2}$ et $\arg z_2 = \dfrac{\theta}{2} - \dfrac{\pi}{2}\ (2\pi)$ si $0 < \theta < 2\pi$ ($\sin\dfrac{\theta}{2} > 0$).
+
+**2. a)** $M_1 \to z_1 = 1 + e^{i\theta}$ ; $M_2 \to z_2 = 1 - e^{i\theta}$. Soit $A$ le point d'affixe $1$.
+
+$AM_1 = |z_1 - 1| = |e^{i\theta}| = 1$ ; $\quad AM_2 = |z_2 - 1| = |-e^{i\theta}| = 1$.
+
+Donc si $\theta$ décrit $[0 ; 2\pi[$, alors $M_1$ et $M_2$ décrivent un cercle $\Gamma$ de centre $A(1 ; 0)$ et de rayon $1$.
+
+$\dfrac{z_1 + z_2}{2} = 1 \Rightarrow A = [M_1 * M_2]$, alors $(M_1M_2)$ passe par le point fixe $A$.
+
+**b)** Si $\theta = \dfrac{\pi}{3}$ : $z_1 = \dfrac{3}{2} + i\dfrac{\sqrt{3}}{2}$ ; $z_2 = \dfrac{1}{2} - i\dfrac{\sqrt{3}}{2}$ ($M_1$ et $M_2$ sont diamétralement opposés sur $\Gamma$ ; figure du corrigé non reproduite).
+
+**3.** $(E_n)$ : $(z - 1)^n - e^{2i\theta} = 0$ ; $\theta \in [0 ; 2\pi[$.
+
+**a)** $(z - 1)^n = e^{2i\theta}$ ; soit $w = z - 1 \iff z = w + 1$, d'où $w^n = e^{2i\theta}$. On pose $w = re^{i\alpha}$, $r > 0$ et $\alpha \in \mathbb{R}$ ; $w^n = r^ne^{in\alpha}$. Donc
+
+$$w^n = e^{2i\theta} \iff r^ne^{in\alpha} = e^{2i\theta} \iff \begin{cases} r^n = 1 \\ n\alpha = 2\theta + 2k\pi\ ;\ k \in \mathbb{Z} \end{cases} \iff \begin{cases} r = 1 \\ \alpha = \dfrac{2\theta}{n} + \dfrac{2k\pi}{n}\ ;\ 0 \leq k \leq n - 1 \end{cases}$$
+
+$\iff w = e^{i\left(\frac{2\theta}{n} + \frac{2k\pi}{n}\right)}$ ; $0 \leq k \leq n - 1 \iff z = 1 + e^{i\left(\frac{2\theta}{n} + \frac{2k\pi}{n}\right)}$ ; $0 \leq k \leq n - 1$.
+
+Conclusion : les solutions de $(E_n)$ sont les nombres $z_k = 1 + e^{i\left(\frac{2\theta}{n} + \frac{2k\pi}{n}\right)}$ ; $0 \leq k \leq n - 1$.
+
+**b)** $z_0 + z_1 + \cdots + z_{n-1} = 1 + e^{i\frac{2\theta}{n}} + 1 + e^{i\frac{2\theta}{n}}e^{i\frac{2\pi}{n}} + \cdots + 1 + e^{i\frac{2\theta}{n}}e^{i\frac{2(n-1)\pi}{n}}$
+
+$$= n + e^{i\frac{2\theta}{n}}\left(1 + e^{i\frac{2\pi}{n}} + \left(e^{i\frac{2\pi}{n}}\right)^2 + \cdots + \left(e^{i\frac{2\pi}{n}}\right)^{n-1}\right) = n + e^{i\frac{2\theta}{n}}\left(\dfrac{1 - \left(e^{i\frac{2\pi}{n}}\right)^n}{1 - e^{i\frac{2\pi}{n}}}\right) = n + 0 = n$$
+
+(car $e^{i\frac{2\pi}{n}} \neq 1$ et $\left(e^{i\frac{2\pi}{n}}\right)^n = 1$). D'où $z_0 + z_1 + \cdots + z_{n-1} = n$.
+
+**c)** $M_k$ : $z_k = 1 + e^{i\left(\frac{2\theta}{n} + \frac{2k\pi}{n}\right)}$ ; $AM_k = |z_k - 1| = \left|e^{i\left(\frac{2\theta}{n} + \frac{2k\pi}{n}\right)}\right| = 1 \iff M_k \in \Gamma$.
+
+**d)** $S_n = M_0M_1 + M_1M_2 + \cdots + M_{n-1}M_n$ (avec $M_n = M_0$, car $z_n = z_0$) ;
+
+$$M_{k-1}M_k = |z_k - z_{k-1}| = \left|e^{i\frac{2\theta}{n}}\left(e^{i\frac{2k\pi}{n}} - e^{i\frac{2(k-1)\pi}{n}}\right)\right| = \left|e^{i\frac{2\theta}{n}}\right|\left|e^{i\frac{2k\pi}{n}}\left(1 - e^{-i\frac{2\pi}{n}}\right)\right| = \left|2i\sin\dfrac{\pi}{n}\,e^{-i\frac{\pi}{n}}\right| = 2\sin\dfrac{\pi}{n}$$
+
+$\Rightarrow S_n = M_0M_1 + M_1M_2 + \cdots + M_{n-1}M_n = 2\sin\dfrac{\pi}{n} + 2\sin\dfrac{\pi}{n} + \cdots + 2\sin\dfrac{\pi}{n}$ ($n$ termes)
+
+$$\Rightarrow S_n = 2n\sin\dfrac{\pi}{n} \Rightarrow \lim_{n \to +\infty} 2n\sin\dfrac{\pi}{n} = \lim_{n \to +\infty} 2\pi\dfrac{\sin\frac{\pi}{n}}{\frac{\pi}{n}} = 2\pi.$$
+
+- Interprétation : $S_n$ est le périmètre du polygone régulier $M_0M_1\ldots M_{n-1}$ inscrit dans $\Gamma$ ; lorsque $n$ est assez grand, il tend vers le périmètre $2\pi$ du cercle $\Gamma(A ; 1)$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 146). Erreurs du corrigé corrigées : en 2.b) il écrit deux fois « z₁ » et donne z = 3/2 − i√3/2 pour la seconde solution ; "
+           "z₂ = 1 − e^{iπ/3} = 1/2 − i√3/2 (c'est le point placé sur sa figure). Coquilles : l'équation recopiée « z² + 2z + … » (l'énoncé et le calcul portent sur z² − 2z + …) ; "
+           "en 1.b) « π < θ ≤ 2π » pour π < θ < 2π. Complément : la ligne sur z₂ que le corrigé laisse en pointillés, et le polygone régulier dans l'interprétation de 3.d)."),
+   checks=[
+    "(lambda s: close((1 + exp(I*s))**2 - 2*(1 + exp(I*s)) + 1 - exp(2*I*s), 0) and close((1 - exp(I*s))**2 - 2*(1 - exp(I*s)) + 1 - exp(2*I*s), 0))(Rational(7, 5))",
+    "(lambda s: close(1 + exp(I*s), 2*cos(s/2)*exp(I*s/2)) and close(1 - exp(I*s), 2*sin(s/2)*exp(I*(s/2 - pi/2))))(Rational(7, 5))",
+    "close(1 + exp(I*pi/3), Rational(3, 2) + I*sqrt(3)/2) and close(1 - exp(I*pi/3), Rational(1, 2) - I*sqrt(3)/2)",
+    "(lambda s, m: close(sum(1 + exp(I*(2*s + 2*k*pi)/m) for k in range(m)), m) and all(close((exp(I*(2*s + 2*k*pi)/m))**m, exp(2*I*s)) for k in range(m)))(Rational(7, 5), 7)",
+    "(lambda s, m: close(sum(Abs(exp(I*(2*s + 2*k*pi)/m) - exp(I*(2*s + 2*(k - 1)*pi)/m)) for k in range(1, m + 1)), 2*m*sin(pi/m)))(Rational(7, 5), 7) and lim(2*sin(pi*x)/x, 0, 2*pi)",
+])
+
+_add("bac-c-2005-sc-math-ex2", SIM, r"""
+**1. a)** Figure illustrant les données et répondant à certaines questions : le triangle $ABC$, les points $I$, $J$, $K$, $D$, $F$, le cercle $\Gamma_1$ de diamètre $[BC]$ et le cercle de diamètre $[JD]$ (figure du corrigé non reproduite).
+
+**b)** $r(B) = C$ ; $r(J) = D$ (car $AJ = AD = \dfrac{AB}{2}$ et $(\overrightarrow{AJ}, \overrightarrow{AD}) = \dfrac{\pi}{2}$) $\Rightarrow \begin{cases} BJ = CD \\ (\overrightarrow{BJ}, \overrightarrow{CD}) = \dfrac{\pi}{2}\ (2\pi) \end{cases} \Rightarrow (BJ) \perp (CD)$.
+
+**c)** $s = s_{\left(A ; \frac{\pi}{2} ; \frac{1}{2}\right)}$ ; $s(B) = J$ et $s(C) = D$ $\Rightarrow \begin{cases} JD = \dfrac{1}{2}BC \\ (\overrightarrow{BC}, \overrightarrow{JD}) = \dfrac{\pi}{2}\ (2\pi) \end{cases} \Rightarrow (BC) \perp (JD)$.
+
+**d)** $(BJ) \perp (CD) \Rightarrow (BJ)$ est la hauteur issue de $B$ dans le triangle $BCD$.
+
+- $(DJ) \perp (BC) \Rightarrow (DJ)$ est la hauteur issue de $D$ dans le triangle $BCD$.
+
+$J$ appartient à deux hauteurs du triangle $BCD$, donc $J$ est l'orthocentre du triangle $BCD$.
+
+**2.** Les triangles $AJD$ et $DFJ$ sont rectangles en $A$ et $F$ respectivement et de même hypoténuse $[JD]$, donc les points $A$, $J$, $F$ et $D$ sont cocycliques.
+
+Les triangles $ABC$ et $FBC$ sont rectangles en $A$ et $F$ respectivement et de même hypoténuse $[BC]$, donc les points $A$, $B$, $C$ et $F$ sont cocycliques.
+
+**3.** $I = [B * C] \Rightarrow s(I) = s\big([B * C]\big) \iff s(I) = [J * D]$ ; $\Gamma_1$ est le cercle de diamètre $[BC]$ $\Rightarrow s(\Gamma_1)$ est le cercle de diamètre $[JD]$ $\Rightarrow$ le lieu géométrique du point $M'$ est le cercle de diamètre $[JD]$ lorsque $M$ décrit $\Gamma_1$.
+
+**4. a)** Le triangle $AMM'$ est rectangle en $A$ ($(\overrightarrow{AM}, \overrightarrow{AM'}) = \dfrac{\pi}{2}$), d'où $MM'^2 = AM^2 + AM'^2 = AM^2 + \dfrac{1}{4}AM^2 = \dfrac{5}{4}AM^2$ ; $N$ est le milieu de l'hypoténuse, donc
+
+$$AN = \dfrac{1}{2}MM' = \dfrac{\sqrt{5}}{4}AM \iff \dfrac{AN}{AM} = \dfrac{\sqrt{5}}{4}.$$
+
+D'après Al-Kashi on a, avec $MN = \dfrac{1}{2}MM' = \dfrac{\sqrt{5}}{4}AM$ :
+
+$MN^2 = AM^2 + AN^2 - 2AM \cdot AN\cos(\overrightarrow{AM}, \overrightarrow{AN}) \iff \dfrac{5}{16}AM^2 = AM^2 + \dfrac{5}{16}AM^2 - 2AM \cdot \dfrac{\sqrt{5}}{4}AM\cos(\overrightarrow{AM}, \overrightarrow{AN})$
+
+$\iff \dfrac{\sqrt{5}}{2}\cos(\overrightarrow{AM}, \overrightarrow{AN}) = 1 \iff \cos(\overrightarrow{AM}, \overrightarrow{AN}) = \dfrac{2}{\sqrt{5}}$ ;
+
+comme $N$ est sur le segment $[MM']$ et $(\overrightarrow{AM}, \overrightarrow{AM'}) = \dfrac{\pi}{2}$, la mesure $\alpha \in \left]0 ; \dfrac{\pi}{2}\right[$ de l'angle $(\overrightarrow{AM}, \overrightarrow{AN})$ est constante.
+
+**b)** $\cos\alpha = \dfrac{2}{\sqrt{5}} = \dfrac{2\sqrt{5}}{5}$.
+
+**c)** On a : $\begin{cases} AN = \dfrac{\sqrt{5}}{4}AM \\ (\overrightarrow{AM}, \overrightarrow{AN}) = \alpha\ (2\pi) \end{cases}$
+
+Donc $N$ est l'image de $M$ par la similitude directe $\sigma$ de centre $A$, de rapport $\dfrac{\sqrt{5}}{4}$ et d'angle $\alpha$.
+
+**d)** Le lieu géométrique $\Gamma$ de $N$ lorsque $M$ décrit $\Gamma_1$ est le cercle $\sigma(\Gamma_1)$ : il passe par $A = \sigma(A)$, par $I' = [C * D] = \sigma(C)$ et par $[B * J] = \sigma(B)$ ; c'est aussi le cercle passant par $A$, $I$ et $I'$ (voir figure).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 147). Erreurs du corrigé corrigées : en 4.a) il écrit, dans Al-Kashi, MN² = (5/4)AM² et AN² = (5/4)AM² au lieu de (5/16)AM² "
+           "(les deux erreurs se compensent, d'où le bon résultat) et « AN/AM = (√5/4)AM² » ; en 4.d) il donne comme troisième point du cercle Γ le milieu de [J J₁] (J₁ milieu de [AD]), "
+           "qui n'est pas sur Γ : c'est l'image de J, et J n'est pas sur Γ₁. Coquille : en 2) le triangle « DFD » est DFJ. "
+           "Compléments : la justification r(J) = D, celle de AN par la médiane, le signe de α en 4.a), et les points A et [B∗J] de Γ en 4.d). Contrôlé sur A = 0, B = 1, C = i, D = −1/2 : σ(z) = (2 + i)z/4."),
+   checks=[
+    "close(I*1, I) and close(I*(I/2), -Rational(1, 2)) and close(I/2*1, I/2) and close(I/2*I, -Rational(1, 2))",
+    "(lambda F: close(re((F - I/2)*conjugate(F + Rational(1, 2))), 0) and close(re((F - 1)*conjugate(F - I)), 0))((lambda P: P.x + I*P.y)(Line(Point(1, 0), Point(0, Rational(1, 2))).intersection(Line(Point(0, 1), Point(-Rational(1, 2), 0)))[0]))",
+    "(lambda m: close((m + I*m/2)/2, (2 + I)*m/4) and close(Abs((2 + I)/4), sqrt(5)/4) and close(cos(arg(2 + I)), 2*sqrt(5)/5))(Rational(3, 7) + 2*I)",
+    "(lambda c, r: close(Abs(0 - c), r) and close(Abs((1 + I)/2 - c), r) and close(Abs((I - Rational(1, 2))/2 - c), r) and close(Abs((1 + I/2)/2 - c), r) and not close(Abs((I/2 - Rational(1, 4))/2 - c), r))((2 + I)/4*(1 + I)/2, sqrt(5)/4*sqrt(2)/2)",
+])
+
+_add("bac-c-2005-sc-math-ex3", FN, r"""
+**Partie A**
+
+$S_n(x) = 1 - x + x^2 + \cdots + (-1)^nx^n$.
+
+**1. a)** $x \mapsto x - \dfrac{1}{2}x^2 + \dfrac{1}{3}x^3 + \cdots + \dfrac{(-1)^n}{n + 1}x^{n+1}$ est une primitive sur $\mathbb{R}$ de $S_n$.
+
+**b)** $\forall x \neq -1$ ; $\forall n \geq 2$ ; $S_{n-1}(x)$ est la somme de $n$ termes d'une suite géométrique de $1^{\text{er}}$ terme $1$ et de raison $-x \neq 1$, donc on a :
+
+$$S_{n-1}(x) = \dfrac{1 - (-x)^n}{1 - (-x)} = \dfrac{1 - (-1)^nx^n}{1 + x} \iff S_{n-1}(x) = \dfrac{1}{1 + x} - \dfrac{(-1)^nx^n}{1 + x}\quad [1].$$
+
+**2. a)** $S_{n-1}(t) = \dfrac{1}{1 + t} - \dfrac{(-1)^nt^n}{1 + t} \iff \dfrac{1}{1 + t} = 1 - t + t^2 + \cdots + (-1)^{n-1}t^{n-1} + \dfrac{(-1)^nt^n}{1 + t}$ ; pour $x > -1$, en intégrant sur $[0 ; x]$ (ou $[x ; 0]$) :
+
+$$\int_0^x \dfrac{1}{1 + t}\,dt = \int_0^x \big(1 - t + t^2 + \cdots + (-1)^{n-1}t^{n-1}\big)dt + \int_0^x \dfrac{(-1)^nt^n}{1 + t}\,dt$$
+
+$$\iff \big[\ln(1 + t)\big]_0^x = \left[t - \dfrac{t^2}{2} + \dfrac{t^3}{3} + \cdots + \dfrac{(-1)^{n-1}}{n}t^n\right]_0^x + (-1)^n\int_0^x \dfrac{t^n}{1 + t}\,dt$$
+
+$$\iff \ln(1 + x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} + \cdots + \dfrac{(-1)^{n-1}}{n}x^n + (-1)^n\int_0^x \dfrac{t^n}{1 + t}\,dt\quad [2].$$
+
+**b)** $\forall x > 0$, on a :
+
+- si $n = 2$ : $\ln(1 + x) = x - \dfrac{1}{2}x^2 + \displaystyle\int_0^x \dfrac{t^2}{1 + t}\,dt \Rightarrow \ln(1 + x) - \left(x - \dfrac{x^2}{2}\right) = \int_0^x \dfrac{t^2}{1 + t}\,dt \geq 0$, d'où $x - \dfrac{x^2}{2} \leq \ln(1 + x)$ ;
+- si $n = 3$ : $\ln(1 + x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \displaystyle\int_0^x \dfrac{t^3}{1 + t}\,dt \Rightarrow \ln(1 + x) - \left(x - \dfrac{x^2}{2} + \dfrac{x^3}{3}\right) = -\int_0^x \dfrac{t^3}{1 + t}\,dt \leq 0$, d'où $\ln(1 + x) \leq x - \dfrac{x^2}{2} + \dfrac{x^3}{3}$.
+
+Donc : $x - \dfrac{x^2}{2} \leq \ln(1 + x) \leq x - \dfrac{x^2}{2} + \dfrac{x^3}{3}$ $\quad [3]$.
+
+- $\forall x \in ]-1 ; 0[$ : $\ln(1 + x) - \left(x - \dfrac{1}{2}x^2\right) = \displaystyle\int_0^x \dfrac{t^2}{1 + t}\,dt = -\int_x^0 \dfrac{t^2}{1 + t}\,dt \leq 0$ (car $x < 0$) $\Rightarrow \ln(1 + x) \leq x - \dfrac{1}{2}x^2$.
+
+- L'inégalité de gauche de $[4]$, telle qu'elle est imprimée, est fausse : pour $x = -\dfrac{1}{2}$, $x - \dfrac{x^2}{2} + \dfrac{x^3}{3} = -\dfrac{2}{3} \approx -0{,}667$ alors que $\ln\dfrac{1}{2} \approx -0{,}693$. En effet, pour $x \in ]-1 ; 0[$, $\ln(1 + x) - \left(x - \dfrac{x^2}{2} + \dfrac{x^3}{3}\right) = -\displaystyle\int_0^x \dfrac{t^3}{1 + t}\,dt = \int_x^0 \dfrac{t^3}{1 + t}\,dt \leq 0$ ($t^3 \leq 0$ sur $[x ; 0]$), ce qui donne l'inégalité dans l'autre sens.
+
+  Un encadrement juste, qui suffit pour c) : pour $t \in [x ; 0]$, $0 < 1 + x \leq 1 + t \leq 1$, donc $t^2 \leq \dfrac{t^2}{1 + t} \leq \dfrac{t^2}{1 + x}$ et $-\dfrac{x^3}{3} \leq \displaystyle\int_x^0 \dfrac{t^2}{1 + t}\,dt \leq -\dfrac{x^3}{3(1 + x)}$, d'où
+
+$$\forall x \in ]-1 ; 0[ :\quad x - \dfrac{1}{2}x^2 + \dfrac{x^3}{3(1 + x)} \leq \ln(1 + x) \leq x - \dfrac{1}{2}x^2 + \dfrac{1}{3}x^3 \leq x - \dfrac{1}{2}x^2\quad [4'].$$
+
+**c)** Si $x > 0$, on a, d'après $[3]$ :
+
+$$-\dfrac{1}{2}x^2 \leq \ln(1 + x) - x \leq -\dfrac{1}{2}x^2 + \dfrac{1}{3}x^3 \iff -\dfrac{1}{2} \leq \dfrac{\ln(1 + x) - x}{x^2} \leq -\dfrac{1}{2} + \dfrac{1}{3}x \Rightarrow \lim_{x \to 0^+} \dfrac{\ln(1 + x) - x}{x^2} = -\dfrac{1}{2}.$$
+
+- Si $x \in ]-1 ; 0[$, d'après $[4']$ :
+
+$$-\dfrac{1}{2} + \dfrac{x}{3(1 + x)} \leq \dfrac{\ln(1 + x) - x}{x^2} \leq -\dfrac{1}{2} + \dfrac{1}{3}x \Rightarrow \lim_{x \to 0^-} \dfrac{\ln(1 + x) - x}{x^2} = -\dfrac{1}{2}.$$
+
+Donc $\lim\limits_{x \to 0} \dfrac{\ln(1 + x) - x}{x^2} = -\dfrac{1}{2}$.
+
+**Partie B**
+
+$f(x) = \dfrac{\ln(1 + x)}{x}$ ; $x \in ]-1 ; 0[ \cup ]0 ; +\infty[$ ; $f(0) = 1$.
+
+**1. a)** $\lim\limits_{x \to 0} f(x) = \lim\limits_{x \to 0} \dfrac{\ln(1 + x)}{x} = 1 = f(0)$ ; donc $f$ est continue en $x_0 = 0$.
+
+**b)** $\lim\limits_{x \to 0} \dfrac{f(x) - f(0)}{x - 0} = \lim\limits_{x \to 0} \dfrac{\frac{\ln(1 + x)}{x} - 1}{x} = \lim\limits_{x \to 0} \dfrac{\ln(1 + x) - x}{x^2} = -\dfrac{1}{2}$.
+
+Donc $f$ est dérivable en $x_0 = 0$ et $f'(0) = -\dfrac{1}{2}$.
+
+**2.** $u(x) = x - (x + 1)\ln(x + 1)$, $x > -1$.
+
+**a)** $u'(x) = 1 - \left[\ln(1 + x) + (x + 1) \times \dfrac{1}{x + 1}\right] \iff u'(x) = 1 - \ln(1 + x) - 1 = -\ln(1 + x)$.
+
+- Tableau de variations :
+
+| $x$ | $-1$ | | $0$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $u'(x)$ | | $+$ | $0$ | $-$ | |
+| $u(x)$ | | $\nearrow$ | $0$ | $\searrow$ | |
+
+D'après le tableau de variations de $u$, on a : $\forall x > -1$, $u(x) \leq u(0) = 0$.
+
+**b)** $\forall x \in ]-1 ; 0[ \cup ]0 ; +\infty[$ :
+
+$$f'(x) = \dfrac{\frac{1}{1 + x} \times x - 1 \times \ln(1 + x)}{x^2} = \dfrac{\frac{x}{1 + x} - \ln(1 + x)}{x^2} \iff f'(x) = \dfrac{x - (1 + x)\ln(1 + x)}{x^2(1 + x)} \iff f'(x) = \dfrac{u(x)}{x^2(1 + x)}.$$
+
+**c)** $f'(x) < 0$ pour $x \neq 0$ ($u(x) < 0$ pour $x \neq 0$) et $f'(0) = -\dfrac{1}{2}$ ; $\lim\limits_{x \to -1^+} f(x) = +\infty$ ; $\lim\limits_{x \to +\infty} f(x) = 0$. Tableau de variations de $f$ :
+
+| $x$ | $-1$ | | $+\infty$ |
+|---|---|---|---|
+| $f'(x)$ | | $-$ | |
+| $f(x)$ | $+\infty$ | $\searrow$ | $0$ |
+
+**Partie C**
+
+$g(x) = f\left(\dfrac{1}{x}\right) = x\ln\left(\dfrac{1 + x}{x}\right)$ ; $x \neq 0$ ; $g(0) = 0$.
+
+**1. a)** $\dfrac{1 + x}{x} > 0 \iff x \in ]-\infty ; -1[ \cup ]0 ; +\infty[$ et $g(0) = 0$ ; donc $D_g = ]-\infty ; -1[ \cup [0 ; +\infty[$.
+
+**b)** $\lim\limits_{x \to 0^+} g(x) = \lim\limits_{x \to 0^+} \dfrac{\ln\left(1 + \frac{1}{x}\right)}{\frac{1}{x}}$ ; soit $X = \dfrac{1}{x}$ ; $x \to 0^+ \iff X \to +\infty$, d'où
+
+$\lim\limits_{x \to 0^+} g(x) = \lim\limits_{X \to +\infty} \dfrac{\ln(1 + X)}{X} = 0 = g(0)$. Donc $g$ est continue à droite en $x_0 = 0$.
+
+$$\lim_{x \to 0^+} \dfrac{g(x) - g(0)}{x - 0} = \lim_{x \to 0^+} \dfrac{x\ln\left(\frac{1 + x}{x}\right)}{x} = \lim_{x \to 0^+} \ln\left(\dfrac{1 + x}{x}\right) = +\infty.$$
+
+Donc $g$ n'est pas dérivable à droite en $x_0 = 0$ : la courbe $(C)$ admet en $O$ une demi-tangente verticale.
+
+**2. a)** $g'(x) = -\dfrac{1}{x^2}f'\left(\dfrac{1}{x}\right) > 0$ (car $f' < 0$) ; donc $g$ est croissante sur $D_g$.
+
+**b)** Tableau de variations de $g$ ($\lim\limits_{x \to \pm\infty} g(x) = f(0) = 1$ ; $\lim\limits_{x \to -1^-} g(x) = \lim\limits_{X \to -1^+} f(X) = +\infty$) :
+
+| $x$ | $-\infty$ | | $-1$ | | $0$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $g'(x)$ | | $+$ | ‖ | ////// | ‖ | $+$ | |
+| $g(x)$ | $1$ | $\nearrow$ | $+\infty$ ‖ | ////// | ‖ $0$ | $\nearrow$ | $1$ |
+
+**c)** Représentation graphique de $(C)$ : asymptotes $y = 1$ (en $-\infty$ et en $+\infty$) et $x = -1$, demi-tangente verticale en $O$ (figure du corrigé non reproduite).
+
+**3.** $(C)$ : $y = g(x) = x\ln\left(\dfrac{1 + x}{x}\right)$.
+
+**a)** On a : $\begin{cases} x = -x' - 1 \\ y = y' \end{cases}$ ; $C' = \sigma(C)$ $\Rightarrow y' = (-x' - 1)\ln\left(\dfrac{1 - x' - 1}{-x' - 1}\right) \iff y' = -(x' + 1)\ln\left(\dfrac{x'}{x' + 1}\right) \iff y' = (x' + 1)\ln\left(\dfrac{x' + 1}{x'}\right)$.
+
+Donc $h(x) = (x + 1)\ln\left(\dfrac{x + 1}{x}\right)$, définie sur $]-\infty ; -1] \cup ]0 ; +\infty[$ (avec $h(-1) = 0$) ;
+
+$g(-x - 1) = (-x - 1)\ln\left(\dfrac{1 - x - 1}{-x - 1}\right) = -(x + 1)\ln\left(\dfrac{x}{x + 1}\right) = (x + 1)\ln\left(\dfrac{x + 1}{x}\right) \Rightarrow h(x) = g(-x - 1)$.
+
+**b)** $h'(x) = -g'(-x - 1) < 0$. Tableau de variations :
+
+| $x$ | $-\infty$ | | $-1$ | | $0$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $h'(x)$ | | $-$ | ‖ | ////// | ‖ | $-$ | |
+| $h(x)$ | $1$ | $\searrow$ | $0$ ‖ | ////// | ‖ $+\infty$ | $\searrow$ | $1$ |
+
+**c)** On a : $x' + iy' = -x + iy - 1 \iff z' = -\bar{z} - 1$, et c'est l'écriture complexe de $\sigma$.
+
+$M' = M \iff z' = z \iff z = -\bar{z} - 1 \iff z + \bar{z} = -1 \iff 2x = -1 \iff x = -\dfrac{1}{2}$.
+
+L'ensemble des points invariants par $\sigma$ est la droite d'équation $x = -\dfrac{1}{2}$, et $\sigma$ est un antidéplacement d'après son écriture complexe. Donc $\sigma$ est la réflexion d'axe $\Delta$ d'équation $x = -\dfrac{1}{2}$ $\Rightarrow (C')$ est l'image de $(C)$ par la symétrie orthogonale d'axe $\Delta : x = -\dfrac{1}{2}$ (voir figure).
+
+**4.** $U_n = \left(1 + \dfrac{1}{n}\right)^n$ ; $V_n = \left(1 + \dfrac{1}{n}\right)^{n+1}$ ; $\forall n \geq 2$.
+
+**a)** D'après le tableau de variations de $g$ on a : $\forall n \geq 2$, $g(n) \leq 1$ et d'après celui de $h$ on a : $\forall n \geq 2$, $h(n) \geq 1$, donc :
+
+$\forall n \geq 2$ : $g(n) \leq 1 \leq h(n) \Rightarrow n\ln\left(\dfrac{1 + n}{n}\right) \leq 1 \leq (n + 1)\ln\left(\dfrac{n + 1}{n}\right) \iff n\ln\left(\dfrac{1 + n}{n}\right) \leq \ln e \leq (n + 1)\ln\left(\dfrac{n + 1}{n}\right)$
+
+$\iff \left(1 + \dfrac{1}{n}\right)^n \leq e \leq \left(1 + \dfrac{1}{n}\right)^{n+1} \iff U_n \leq e \leq V_n$.
+
+**b)** $\forall n \geq 2$, on a : $1 \leq \dfrac{e}{U_n} \leq \dfrac{V_n}{U_n} \iff 1 \leq \dfrac{e}{U_n} \leq \dfrac{\left(1 + \frac{1}{n}\right)^{n+1}}{\left(1 + \frac{1}{n}\right)^n} \iff 1 \leq \dfrac{e}{U_n} \leq 1 + \dfrac{1}{n} \Rightarrow \lim\limits_{n \to +\infty} \dfrac{e}{U_n} = 1$, donc $\lim\limits_{n \to +\infty} U_n = e$.
+
+**c)** $U_n = e^{g(n)}$ avec $g$ croissante, donc $(U_n)$ est croissante ; $V_n = e^{h(n)}$ avec $h$ décroissante sur $]0 ; +\infty[$, donc $(V_n)$ est décroissante ; d'une part, et $V_n - U_n = \dfrac{U_n}{n}$ tend vers $0$ (car $U_n \leq e$) d'autre part : donc $(U_n)$ et $(V_n)$ sont adjacentes (de limite commune $e$).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 147-150). Erreur du sujet : l'inégalité de gauche de [4] (x − x²/2 + x³/3 ≤ ln(1 + x) pour x ∈ ]−1 ; 0[) "
+           "est fausse (contre-exemple x = −1/2) ; le corrigé officiel la « démontre » avec un signe faux. On le signale et on donne un encadrement juste [4′], qui suffit pour la limite de c). "
+           "Erreurs du corrigé corrigées : en C.1.b) il conclut que g est dérivable en 0 alors que la limite du taux est +∞ (demi-tangente verticale) ; en C.4.c) il affirme sans le justifier "
+           "que (U_n) croît, que (V_n) décroît, et ne montre pas que V_n − U_n → 0. Coquilles : en A.1.a) « x³/2 » pour x³/3 ; en B.2) « u(x) = x − (x + 1)ln x + 1) » et le tableau de u commençant en 0 ; "
+           "en C.4) « U_n = (1 + 1/n)^(n+1) » pour (1 + 1/n)^n. Compléments : limites de f, g et h aux bornes, ensemble de définition de h. Contrôlé par le calcul."),
+   checks=[
+    "same(diff(x - x**2/2 + x**3/3 - x**4/4 + x**5/5, x), 1 - x + x**2 - x**3 + x**4)",
+    "same(1 - x + x**2 - x**3, 1/(1 + x) - x**4/(1 + x))",
+    "close(log(1 + Rational(7, 10)), Rational(7, 10) - Rational(49, 200) + Integral(x**2/(1 + x), (x, 0, Rational(7, 10))).evalf(30))",
+    "log(Rational(1, 2)) < -Rational(1, 2) - Rational(1, 8) - Rational(1, 24)",
+    "all(x0 - x0**2/2 + x0**3/(3*(1 + x0)) <= log(1 + x0) <= x0 - x0**2/2 + x0**3/3 for x0 in [-Rational(9, 10), -Rational(1, 2), -Rational(1, 10)])",
+    "lim((log(1 + x) - x)/x**2, 0, -Rational(1, 2), '+') and lim((log(1 + x) - x)/x**2, 0, -Rational(1, 2), '-')",
+    "same(diff(log(1 + x)/x, x), (x - (x + 1)*log(x + 1))/(x**2*(x + 1))) and same(diff(x - (x + 1)*log(x + 1), x), -log(1 + x))",
+    "lim(x*log((1 + x)/x), 0, 0, '+') and lim(log((1 + x)/x), 0, oo, '+') and lim(x*log((1 + x)/x), oo, 1) and lim(x*log((1 + x)/x), -oo, 1)",
+    "same((-x - 1)*log((1 - x - 1)/(-x - 1)), (x + 1)*log((x + 1)/x))",
+    "all(m*log(1 + Rational(1, m)) < 1 < (m + 1)*log(1 + Rational(1, m)) for m in [2, 3, 10, 100])",
+])
