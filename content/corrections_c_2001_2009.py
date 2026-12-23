@@ -3583,3 +3583,241 @@ On peut remarquer que :
     "(lambda c: (lambda g, pp, p: close(Abs(pp - g), (3 + sqrt(3))/6) and close((pp - g)/(1 - g), (1 + sqrt(3))/2*exp(I*pi/3)) and close(Abs(p - g)**2, (4 + sqrt(3))/3) and close(Abs((p - g)/(1 - g)), sqrt(4 + sqrt(3))) and close(cos(arg((p - g)/(1 - g))), (sqrt(3) - 1)/(2*sqrt(4 + sqrt(3)))))((1 + c)/3, (1 - I*c)/(1 - I), I + (1 - I)*c))(exp(I*pi/3))",
     "close(((1 + sqrt(3))/2)**2, (2 + sqrt(3))/2) and (lambda c: (lambda g: close(g - (1 + sqrt(3))/2*(0 - g), (1 - I*c)/(1 - I)))((1 + c)/3))(exp(I*pi/3))",
 ])
+
+_add("bac-c-2003-sc-math-ex1", CON, r"""
+**1.** $z^2 - (4\cos t)z + 4 + 5\sin^2 t = 0$ où $t \in [0 ; \pi[$.
+
+$\Delta = (4\cos t)^2 - 4(4 + 5\sin^2 t) = 16\cos^2 t - 16 - 20\sin^2 t = 16(\cos^2 t - 1) - 20\sin^2 t = -36\sin^2 t = (6i\sin t)^2$.
+
+Les solutions de l'équation $(E)$ sont :
+
+$$z_1 = \dfrac{4\cos t + 6i\sin t}{2} = 2\cos t + 3i\sin t\ ;\quad z_2 = \dfrac{4\cos t - 6i\sin t}{2} = 2\cos t - 3i\sin t.$$
+
+($\operatorname{Im}(z_1) = 3\sin t \geq 0$ pour $t \in [0 ; \pi[$.)
+
+**2. a)** Soient $M_1(x ; y)$ et $M_2$ les points d'affixes $z_1$ et $z_2$. Alors
+
+$$\begin{cases} x = 2\cos t \\ y = 3\sin t \end{cases} ;\ t \in [0 ; \pi[ \iff \begin{cases} \dfrac{x}{2} = \cos t \\ \dfrac{y}{3} = \sin t \end{cases} \Rightarrow \begin{cases} \dfrac{x^2}{2^2} = \cos^2 t \\ \dfrac{y^2}{3^2} = \sin^2 t \end{cases} \Rightarrow \dfrac{x^2}{2^2} + \dfrac{y^2}{3^2} = 1.$$
+
+Donc lorsque $t$ décrit $[0 ; \pi[$, le point $M_1$ décrit la demi-ellipse $\Gamma_1$ (d'ordonnées positives) de l'ellipse $\Gamma$ d'équation cartésienne : $\dfrac{x^2}{2^2} + \dfrac{y^2}{3^2} = 1$.
+
+Comme $z_2 = \bar{z}_1$, alors $M_2$ est le symétrique de $M_1$ par rapport à l'axe des abscisses, d'où $M_2$ décrit l'autre moitié $\Gamma_2$ de l'ellipse $\Gamma$ (ensemble, $M_1$ et $M_2$ décrivent $\Gamma$ privée du point $(-2 ; 0)$, obtenu seulement pour $t = \pi$).
+
+**b)** Éléments caractéristiques de $\Gamma$ dans le repère $(O ; \vec{u}, \vec{v})$ :
+
+- équation cartésienne : $\dfrac{x^2}{2^2} + \dfrac{y^2}{3^2} = 1$ ;
+- centre : $O(0 ; 0)$ ;
+- sommets : $A(2 ; 0)$ ; $A'(-2 ; 0)$ ; $B(0 ; 3)$ ; $B'(0 ; -3)$ ;
+- axe focal : $(Oy)$ ;
+- foyers : $F(0 ; \sqrt{5})$ ; $F'(0 ; -\sqrt{5})$ ($c^2 = 9 - 4 = 5$) ;
+- excentricité : $e = \dfrac{\sqrt{5}}{3}$.
+
+**c)** Pour $t = \dfrac{\pi}{6}$ : $z_1 = \sqrt{3} + \dfrac{3}{2}i$ et $z_2 = \sqrt{3} - \dfrac{3}{2}i$ (voir figure).
+
+**3. a)** $f$ est l'application définie par $z' = \dfrac{5z + \bar{z}}{4}$ ; à partir de l'expression de $f$ on a :
+
+$$x' + iy' = \dfrac{5(x + iy) + (x - iy)}{4}\ \text{d'où}\ \begin{cases} x' = \dfrac{3}{2}x \\ y' = y \end{cases}$$
+
+**b)** D'après 3.a) on a $\begin{cases} x = \dfrac{2}{3}x' \\ y = y' \end{cases}$ ; en remplaçant dans l'équation de $\Gamma$ on trouve $\dfrac{\left(\frac{2}{3}x'\right)^2}{2^2} + \dfrac{y'^2}{3^2} = 1$, d'où $x'^2 + y'^2 = 9 \Rightarrow \Gamma' = \mathscr{C}_{(O ; 3)}$ : le cercle de centre $O$ et de rayon $3$.
+
+- Figure illustrant les données et répondant à certaines questions : $\Gamma$, $\Gamma'$, le cercle $\Gamma''$ de centre $O$ et de rayon $2$, les points $M_1$, $M_2$ (figure du corrigé non reproduite).
+
+**c)** On prend un point $M'(x' ; y')$ du cercle $\Gamma'$. Soient $N$ et $P$ ses projetés orthogonaux respectifs sur les axes $(Ox)$ et $(Oy)$. On peut construire le point $M(x ; y)$ antécédent de $M'(x' ; y')$ par l'application $f$ par deux méthodes :
+
+**Méthode 1 :** puisque $\begin{cases} x = \dfrac{2}{3}x' \\ y = y' \end{cases}$, $M(x ; y)$ est le point du segment $[PM']$ qui vérifie : $\overrightarrow{PM} = \dfrac{2}{3}\overrightarrow{PM'}$.
+
+**Méthode 2 :** utilisation des deux cercles $\Gamma'$ et $\Gamma''$ de centre $O$ et de rayons respectifs $3$ et $2$. Soient $D$ la droite passant par $P$ et orthogonale à $(Oy)$, et $D'$ la droite passant par le point d'intersection de $\Gamma''$ et de $[OM']$ et orthogonale à $(Ox)$. Alors $M(x ; y)$ est le point d'intersection des droites $D$ et $D'$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 167-168). Coquilles du corrigé corrigées : le sommet B′ écrit (−3 ; 0) au lieu de (0 ; −3) ; "
+           "t ∈ [0 ; π] au lieu de [0 ; π[ ; en 3.c) le point noté Q (non défini) est le projeté P de M′ sur (Oy), et la phrase finale de la méthode 2, qui répète la méthode 1, est supprimée. "
+           "Compléments : le point (−2 ; 0) non atteint en 2.a), les affixes de M₁ et M₂ pour t = π/6 en 2.c). Contrôlé par le calcul."),
+   checks=[
+    "(lambda s: close((2*cos(s) + 3*I*sin(s))**2 - 4*cos(s)*(2*cos(s) + 3*I*sin(s)) + 4 + 5*sin(s)**2, 0) and close((2*cos(s) - 3*I*sin(s))**2 - 4*cos(s)*(2*cos(s) - 3*I*sin(s)) + 4 + 5*sin(s)**2, 0))(Rational(7, 5))",
+    "same((2*cos(x))**2/4 + (3*sin(x))**2/9, 1) and close(sqrt(9 - 4)/3, sqrt(5)/3)",
+    "close(2*cos(pi/6) + 3*I*sin(pi/6), sqrt(3) + 3*I/2)",
+    "(lambda z: close((5*z + conjugate(z))/4, 3*re(z)/2 + I*im(z)))(Rational(7, 3) - 5*I/4)",
+    "same((3*cos(x)*2/3)**2/4 + (3*sin(x))**2/9, 1)",
+])
+
+_add("bac-c-2003-sc-math-ex2", SIM, r"""
+**1.** Figure illustrant les données : les cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ de centres $M$, $N$, $P$, le point $K$ et les points $A$, $B$, $C$ (figure du corrigé non reproduite).
+
+**2. a)** On a : $r_1 = s_{(KB)} \circ s_{(KA)}$ ; $r_2 = s_{(KP)} \circ s_{(KC)}$ et $f = s_{(KB)} \circ s_{(KA)} \circ s_{(KC)}$.
+
+Chacune des transformations $r_1$ et $r_2$ est un déplacement, car c'est la composée de deux antidéplacements ; ce sont deux rotations de même centre $K$ (les axes se coupent en $K$).
+
+**b)** Les droites $(KA)$, $(KB)$ et $(KC)$ sont les médiatrices respectives des segments $[MN]$, $[NP]$ et $[PM]$ (cordes communes de deux cercles de même rayon). Donc :
+
+$r_1(M) = s_{(KB)}\big(s_{(KA)}(M)\big) = s_{(KB)}(N) = P$ ; $\quad r_2(M) = s_{(KP)}\big(s_{(KC)}(M)\big) = s_{(KP)}(P) = P$.
+
+On remarque que $r_1(M) = r_2(M)$ d'une part, et d'autre part $r_1$ et $r_2$ ont même centre $K$ (et $M \neq K$), donc $r_1 = r_2$.
+
+**c)** Comme $r_1 = r_2$, on obtient : $s_{(KB)} \circ s_{(KA)} = s_{(KP)} \circ s_{(KC)}$, d'où $s_{(KB)} \circ s_{(KA)} \circ s_{(KC)} = s_{(KP)}$ ; donc $f$ est la réflexion d'axe $(KP)$.
+
+**3. a)** On remarque que les droites $(KA)$, $(KB)$ et $(KC)$ sont les médiatrices respectives des segments $[MN]$, $[NP]$ et $[PM]$ ; en plus on peut écrire :
+
+$(\overrightarrow{KA}, \overrightarrow{KB}) = (\overrightarrow{KA}, \overrightarrow{KC}) + (\overrightarrow{KC}, \overrightarrow{KP}) + (\overrightarrow{KP}, \overrightarrow{KB})\ [\pi]$, et on a :
+
+$$(\overrightarrow{KA}, \overrightarrow{KC}) = (\overrightarrow{KA}, \overrightarrow{KM}) + (\overrightarrow{KM}, \overrightarrow{KC})\ [\pi] = \dfrac{1}{2}(\overrightarrow{KN}, \overrightarrow{KM}) + \dfrac{1}{2}(\overrightarrow{KM}, \overrightarrow{KP})\ [\pi] = \dfrac{1}{2}(\overrightarrow{KN}, \overrightarrow{KP})\ [\pi] ;$$
+
+$(\overrightarrow{KP}, \overrightarrow{KB}) = \dfrac{1}{2}(\overrightarrow{KP}, \overrightarrow{KN})\ [\pi]$ $\Rightarrow (\overrightarrow{KA}, \overrightarrow{KB}) = \dfrac{1}{2}(\overrightarrow{KN}, \overrightarrow{KP}) + (\overrightarrow{KC}, \overrightarrow{KP}) + \dfrac{1}{2}(\overrightarrow{KP}, \overrightarrow{KN})\ [\pi]$,
+
+d'où $(\overrightarrow{KA}, \overrightarrow{KB}) = (\overrightarrow{KC}, \overrightarrow{KP})\ [\pi]$ $\quad (1)$.
+
+De façon analogue (par permutation circulaire) on obtient les deux relations suivantes :
+
+$(\overrightarrow{KB}, \overrightarrow{KC}) = (\overrightarrow{KA}, \overrightarrow{KM})\ [\pi]$ $\quad (2)$ ; $\quad (\overrightarrow{KC}, \overrightarrow{KA}) = (\overrightarrow{KB}, \overrightarrow{KN})\ [\pi]$ $\quad (3)$.
+
+**b)** On a : $(\overrightarrow{KA}, \overrightarrow{BC}) = (\overrightarrow{KA}, \overrightarrow{KB}) + (\overrightarrow{KB}, \overrightarrow{BC})\ [\pi]$.
+
+Comme $(\overrightarrow{KA}, \overrightarrow{KB}) = (\overrightarrow{KC}, \overrightarrow{KP})\ [\pi]$ et $(\overrightarrow{KB}, \overrightarrow{BC}) = \dfrac{1}{2}(\overrightarrow{PK}, \overrightarrow{PC}) = (\overrightarrow{KP}, \overrightarrow{PM})\ [\pi]$, alors en sommant on obtient :
+
+$(\overrightarrow{KA}, \overrightarrow{KB}) + (\overrightarrow{KB}, \overrightarrow{BC}) = (\overrightarrow{KC}, \overrightarrow{PM})\ [\pi]$. Or $(\overrightarrow{KC}, \overrightarrow{PM}) = \dfrac{\pi}{2}\ [\pi]$ ($(KC)$ est la médiatrice de $[PM]$) ; alors
+
+$(\overrightarrow{KA}, \overrightarrow{BC}) = \dfrac{\pi}{2}\ [\pi]$ $\quad (1')$.
+
+**c)** On démontre de même façon que : $(\overrightarrow{KB}, \overrightarrow{CA}) = \dfrac{\pi}{2}\ [\pi]$ $\quad (2')$ et $(\overrightarrow{KC}, \overrightarrow{AB}) = \dfrac{\pi}{2}\ [\pi]$ $\quad (3')$.
+
+D'après $(1')$, $(2')$ et $(3')$, on en déduit que le point $K$ est l'orthocentre du triangle $ABC$.
+
+**4.** $\Gamma_4$ et $\Gamma_5$ sont les deux cercles circonscrits aux triangles $ABC$ et $MNP$. Pour montrer que les cinq cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$, $\Gamma_4$ et $\Gamma_5$ sont de même rayon, on note $r$ le rayon des cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ et $r'$ celui de $\Gamma_4$.
+
+D'une part, parce que le point $K$ appartient aux cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ de même rayon $r$ et de centres respectifs $M$, $N$ et $P$, on a $MK = NK = PK = r$ ; donc les points $M$, $N$ et $P$ appartiennent au même cercle de centre $K$ et de rayon $r$, autrement dit le cercle $\Gamma_5$ circonscrit au triangle $MNP$ ; d'où les cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$ et $\Gamma_5$ sont de même rayon $r$.
+
+D'autre part, utilisons les propriétés du rayon d'un cercle circonscrit :
+
+- dans le triangle $BKC$ on a : $BC = 2r\sin\widehat{BKC}$, où $r$ est le rayon du cercle $\Gamma_3$ de centre $P$ passant par $B$, $K$ et $C$ ;
+- dans le triangle $ABC$ on a : $BC = 2r'\sin\widehat{BAC}$, où $r'$ est le rayon du cercle $\Gamma_4$ circonscrit au triangle $ABC$.
+
+Soit $K'$ le symétrique du point $K$, orthocentre du triangle $ABC$, par rapport à $(BC)$ ; alors $K' \in \Gamma_4$. Comme $\sin\widehat{BAC} = \sin\widehat{BK'C}$ et $\sin\widehat{BK'C} = \sin\widehat{BKC}$, alors $\sin\widehat{BAC} = \sin\widehat{BKC}$, d'où $r = r'$, et par conséquent $\Gamma_4$ et $\Gamma_3$ sont de même rayon.
+
+Conclusion : les cinq cercles $\Gamma_1$, $\Gamma_2$, $\Gamma_3$, $\Gamma_4$ et $\Gamma_5$ sont de même rayon.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 168-169). Coquilles du corrigé corrigées : en 3.a) la relation (2) est imprimée « (KA, KC) = (KA, KM) » ; "
+           "par permutation circulaire c'est (KB, KC) = (KA, KM) (vérifié par le calcul) ; en 4) « les cercles Γ₂, Γ₃, Γ₄ et Γ₅ » pour Γ₁, Γ₂, Γ₃ et Γ₅. "
+           "Compléments : la raison pour laquelle (KA), (KB), (KC) sont médiatrices, et M ≠ K en 2.b). Contrôlé sur K = 0, M = e^{2,3i}, N = e^{0,4i}, P = e^{−1,7i} (A = M + N, B = N + P, C = P + M)."),
+   checks=[
+    "(lambda M, N, P: close(Abs(M + N - M), 1) and close(Abs(N + P - P), 1) and close(conjugate(M)*(M + N)/Abs(M + N)**2*(M + N), N) and close(conjugate(N)*(N + P)/Abs(N + P)**2*(N + P), P))(exp(Rational(23, 10)*I), exp(Rational(2, 5)*I), exp(-Rational(17, 10)*I))",
+    "(lambda M, N, P: close(im((N + P)*(P + M)/((M + N)*P)), 0) and close(im((P + M)*(M + N)/((N + P)*M)), 0) and close(im((M + N)*(N + P)/((P + M)*N)), 0) and not close(im((P + M)*(M + N)/((M + N)*M)), 0))(exp(Rational(23, 10)*I), exp(Rational(2, 5)*I), exp(-Rational(17, 10)*I))",
+    "(lambda M, N, P: close(re((M + N)*conjugate((P + M) - (N + P))), 0) and close(re((N + P)*conjugate((M + N) - (P + M))), 0) and close(re((P + M)*conjugate((N + P) - (M + N))), 0))(exp(Rational(23, 10)*I), exp(Rational(2, 5)*I), exp(-Rational(17, 10)*I))",
+    "(lambda M, N, P: close(Abs((M + N) - (M + N + P)), 1) and close(Abs((N + P) - (M + N + P)), 1) and close(Abs((P + M) - (M + N + P)), 1))(exp(Rational(23, 10)*I), exp(Rational(2, 5)*I), exp(-Rational(17, 10)*I))",
+])
+
+_add("bac-c-2003-sc-math-ex3", FN, r"""
+**Partie A**
+
+Étude et représentation graphique de la fonction $f_1$ : $f_1(x) = f(x) = (2 + \sin x)e^{1+x}$.
+
+**1. a)** On peut écrire : $\forall x \in \mathbb{R}$,
+
+$$\cos x + \sin x = \sqrt{2}\left(\dfrac{1}{\sqrt{2}}\cos x + \dfrac{1}{\sqrt{2}}\sin x\right) = \sqrt{2}\left(\cos\dfrac{\pi}{4}\cos x + \sin\dfrac{\pi}{4}\sin x\right),\ \text{d'où}\ \cos x + \sin x = \sqrt{2}\cos\left(x - \dfrac{\pi}{4}\right).$$
+
+**b)** $f'(x) = (2 + \sin x + \cos x)e^{1+x}$ ; or d'après 1.a) on en déduit que : $f'(x) = \left(2 + \sqrt{2}\cos\left(x - \dfrac{\pi}{4}\right)\right)e^{1+x}$.
+
+On a : $\forall x \in \mathbb{R}$, $2 + \sqrt{2}\cos\left(x - \dfrac{\pi}{4}\right) \geq 2 - \sqrt{2} > 0 \Rightarrow f'(x) > 0$, d'où $f$ est strictement croissante.
+
+**2. a)** On a : $\forall x \in \mathbb{R}$, $-1 \leq \sin x \leq 1 \Rightarrow 1 \leq 2 + \sin x \leq 3$, d'où $\forall x \in \mathbb{R}$ : $e^{1+x} \leq f(x) \leq 3e^{1+x}$ $\quad [1]$.
+
+**b)** Calcul de limites :
+
+- comme $\lim\limits_{x \to -\infty} 3e^{1+x} = 0$, et selon $[1]$ : $\lim\limits_{x \to -\infty} f(x) = 0$ ;
+- comme $\lim\limits_{x \to +\infty} e^{1+x} = +\infty$, et selon $[1]$ : $\lim\limits_{x \to +\infty} f(x) = +\infty$ ;
+- comme $\lim\limits_{x \to +\infty} \dfrac{e^{1+x}}{x} = +\infty$, et selon $[1]$ (pour $x > 0$, $\dfrac{f(x)}{x} \geq \dfrac{e^{1+x}}{x}$) : $\lim\limits_{x \to +\infty} \dfrac{f(x)}{x} = +\infty$.
+
+Interprétation géométrique :
+
+- la courbe représentative de $f$ admet une asymptote horizontale d'équation $y = 0$ au voisinage de $-\infty$ ;
+- la courbe représentative de $f$ admet au voisinage de $+\infty$ une branche parabolique de direction $(Oy)$.
+
+**3.** Tableau de variations de $f$ :
+
+| $x$ | $-\infty$ | | $+\infty$ |
+|---|---|---|---|
+| $f'(x)$ | | $+$ | |
+| $f(x)$ | $0$ | $\nearrow$ | $+\infty$ |
+
+La fonction $f$ est continue et strictement croissante sur $\mathbb{R}$ et $f(\mathbb{R}) = ]0 ; +\infty[$, donc $f$ réalise une bijection de $\mathbb{R}$ sur $\mathbb{R}_+^*$.
+
+**4.** On a : $f'(x) = (2 + \sin x + \cos x)e^{1+x}$ ; d'où
+
+$$f''(x) = (-\sin x + \cos x)e^{1+x} + (2 + \sin x + \cos x)e^{1+x} = (2 + 2\cos x)e^{1+x},\ \text{d'où}\ f''(x) = 2(1 + \cos x)e^{1+x}\ ;\ \forall x \in \mathbb{R}.$$
+
+**5. a)** D'après $[1]$ : $\forall x \in \mathbb{R}$, $e^{1+x} \leq f(x) \leq 3e^{1+x}$, d'où $C_1$ est située entre les courbes $\Gamma_1$ et $\Gamma_2$ représentatives respectivement de $g$ et $h$ définies par : $g(x) = 3e^{1+x}$ ; $h(x) = e^{1+x}$ ; et comme $h(x) \leq f(x) \leq g(x)$, alors $\Gamma_1$ est au-dessus de $\Gamma_2$.
+
+**b)** Pour déterminer les points de contact de $(C_1)$ avec $\Gamma_1$, il suffit de résoudre l'équation :
+
+$g(x) = f(x) \iff 3e^{1+x} = (2 + \sin x)e^{1+x} \iff \sin x = 1 \iff x = \dfrac{\pi}{2} + 2k\pi$ ; $k \in \mathbb{Z}$, d'où les points de contact de $(C_1)$ avec $\Gamma_1$ sont de type : $M_k\left(\dfrac{\pi}{2} + 2k\pi ; 3e^{1+\frac{\pi}{2}+2k\pi}\right)$ avec $k \in \mathbb{Z}$.
+
+Pour déterminer les points de contact de $(C_1)$ avec $\Gamma_2$, il suffit de résoudre l'équation :
+
+$h(x) = f(x) \iff e^{1+x} = (2 + \sin x)e^{1+x} \iff \sin x = -1 \iff x = -\dfrac{\pi}{2} + 2k\pi$ ; $k \in \mathbb{Z}$ ; d'où les points de contact de $(C_1)$ avec $\Gamma_2$ sont de type : $N_k\left(-\dfrac{\pi}{2} + 2k\pi ; e^{1-\frac{\pi}{2}+2k\pi}\right)$ avec $k \in \mathbb{Z}$.
+
+- Nous savons que deux courbes sont tangentes en un point si elles admettent la même tangente en ce point.
+
+On a : $\forall x \in \mathbb{R}$, $f'(x) = (2 + \sin x + \cos x)e^{1+x}$, d'où $f'\left(-\dfrac{\pi}{2} + 2k\pi\right) = e^{1-\frac{\pi}{2}+2k\pi}$. Puis $\forall x \in \mathbb{R}$, $h'(x) = e^{1+x}$, donc $h'\left(-\dfrac{\pi}{2} + 2k\pi\right) = e^{1-\frac{\pi}{2}+2k\pi}$.
+
+Puisque $f'\left(-\dfrac{\pi}{2} + 2k\pi\right) = h'\left(-\dfrac{\pi}{2} + 2k\pi\right)$, les deux tangentes ont le même coefficient directeur et passent par le même point $N_k$, donc les deux tangentes sont confondues ; d'où les courbes $(C_1)$ et $\Gamma_2$ sont tangentes en leurs points de contact.
+
+De façon analogue ($f'\left(\dfrac{\pi}{2} + 2k\pi\right) = 3e^{1+\frac{\pi}{2}+2k\pi} = g'\left(\dfrac{\pi}{2} + 2k\pi\right)$), on démontre que les courbes $(C_1)$ et $\Gamma_1$ sont tangentes en leurs points de contact.
+
+**6.** Courbes représentatives demandées : $(C_1)$, $\Gamma_1$ et $\Gamma_2$ sur $[-\pi ; \pi]$ (figure du corrigé non reproduite).
+
+**7.** Calcul d'aire : soit $A$ l'aire du domaine plan limité par la courbe $(C_1)$, l'axe des abscisses et les droites d'équations respectives $x = 0$ et $x = 1$. Alors ($f > 0$) :
+
+$$A = \int_0^1 f(x)\,dx\ \text{u.a.} = \int_0^1 (2 + \sin x)e^{1+x}\,dx = \int_0^1 2e^{1+x}\,dx + \int_0^1 (\sin x)e^{1+x}\,dx = \left[2e^{1+x}\right]_0^1 + \int_0^1 (\sin x)e^{1+x}\,dx\quad (1).$$
+
+On utilise une intégration par parties pour calculer $\displaystyle\int_0^1 (\sin x)e^{1+x}\,dx$. On pose : $\begin{cases} u(x) = \sin x \\ v'(x) = e^{1+x} \end{cases} \Rightarrow \begin{cases} u'(x) = \cos x \\ v(x) = e^{1+x} \end{cases}$, d'où
+
+$$\int_0^1 (\sin x)e^{1+x}\,dx = \left[(\sin x)e^{1+x}\right]_0^1 - \int_0^1 e^{1+x}\cos x\,dx\quad (2).$$
+
+On utilise une deuxième intégration par parties pour calculer $\displaystyle\int_0^1 (\cos x)e^{1+x}\,dx$ en posant : $\begin{cases} u(x) = \cos x \\ v'(x) = e^{1+x} \end{cases} \Rightarrow \begin{cases} u'(x) = -\sin x \\ v(x) = e^{1+x} \end{cases}$, d'où
+
+$$\int_0^1 (\cos x)e^{1+x}\,dx = \left[(\cos x)e^{1+x}\right]_0^1 + \int_0^1 (\sin x)e^{1+x}\,dx\quad (3).$$
+
+On remplace dans (2), on trouve : $\displaystyle\int_0^1 (\sin x)e^{1+x}\,dx = \left[(\sin x)e^{1+x}\right]_0^1 - \left[(\cos x)e^{1+x}\right]_0^1 - \int_0^1 (\sin x)e^{1+x}\,dx$,
+
+d'où $2\displaystyle\int_0^1 (\sin x)e^{1+x}\,dx = \left[(\sin x)e^{1+x}\right]_0^1 - \left[(\cos x)e^{1+x}\right]_0^1$ ;
+
+$$\int_0^1 (\sin x)e^{1+x}\,dx = \dfrac{1}{2}\left[(\sin x - \cos x)e^{1+x}\right]_0^1 = \dfrac{1}{2}\left[(\sin 1 - \cos 1)e^2 - (\sin 0 - \cos 0)e^1\right] = \dfrac{1}{2}\left[(\sin 1 - \cos 1)e^2 + e\right].$$
+
+On remplace dans (1), on trouve : $A = \left[2e^{1+x}\right]_0^1 + \dfrac{1}{2}\left[(\sin 1 - \cos 1)e^2 + e\right] = 2e^2 - 2e + \dfrac{1}{2}\left[(\sin 1 - \cos 1)e^2 + e\right]$, d'où
+
+$$A = \dfrac{1}{2}\left[(4 + \sin 1 - \cos 1)e^2 - 3e\right]\ \text{u.a.}\ (\approx 11{,}81\ \text{u.a.}).$$
+
+**Partie B**
+
+Calcul d'une intégrale.
+
+**1.** On a : $A_n = \displaystyle\int_0^1 f_n(x)\,dx = \int_0^1 (2 + \sin nx)e^{1+nx}\,dx = \int_0^1 2e^{1+nx}\,dx + \int_0^1 (\sin nx)e^{1+nx}\,dx = \left[\dfrac{2e^{1+nx}}{n}\right]_0^1 + \int_0^1 (\sin nx)e^{1+nx}\,dx$,
+
+d'où $A_n = \dfrac{2}{n}e^{1+n} - \dfrac{2}{n}e + \displaystyle\int_0^1 \sin(nx)e^{1+nx}\,dx$.
+
+**2. a)** $I_n = \displaystyle\int_0^1 (\sin nx)e^{1+nx}\,dx$ et $J_n = \displaystyle\int_0^1 (\cos nx)e^{1+nx}\,dx$. On utilise une intégration par parties :
+
+- pour $I_n$, on pose $\begin{cases} u(x) = \sin nx \\ v'(x) = e^{1+nx} \end{cases} \Rightarrow \begin{cases} u'(x) = n\cos nx \\ v(x) = \dfrac{1}{n}e^{1+nx} \end{cases}$ ; en remplaçant dans l'expression de $I_n$, on trouve $I_n = \left[\dfrac{1}{n}(\sin nx)e^{1+nx}\right]_0^1 - \displaystyle\int_0^1 (\cos nx)e^{1+nx}\,dx$. On obtient la relation : $I_n = \dfrac{\sin n}{n}e^{1+n} - J_n$ $\quad (1)$ ;
+
+- pour $J_n$, on pose $\begin{cases} u(x) = \cos nx \\ v'(x) = e^{1+nx} \end{cases} \Rightarrow \begin{cases} u'(x) = -n\sin nx \\ v(x) = \dfrac{1}{n}e^{1+nx} \end{cases}$, d'où $J_n = \dfrac{\cos n}{n}e^{1+n} - \dfrac{e}{n} + I_n$ $\quad (2)$.
+
+**b)** De a), on obtient le système :
+
+$$\begin{cases} I_n + J_n = \dfrac{\sin n}{n}e^{1+n} & (1) \\ -I_n + J_n = \dfrac{\cos n}{n}e^{1+n} - \dfrac{e}{n} & (2) \end{cases}$$
+
+$(1) - (2) \Rightarrow I_n = \dfrac{1}{2n}\left[(\sin n - \cos n)e^{1+n} + e\right]$ ; $\quad (1) + (2) \Rightarrow J_n = \dfrac{1}{2n}\left[(\sin n + \cos n)e^{1+n} - e\right]$.
+
+**3. a)** D'après B.1) on a : $A_n = \dfrac{2}{n}e^{1+n} - \dfrac{2}{n}e + I_n$, d'où
+
+$$A_n = \dfrac{2}{n}e^{1+n} - \dfrac{2}{n}e + \dfrac{1}{2n}\left[(\sin n - \cos n)e^{1+n} + e\right] = \dfrac{1}{2n}\left[(\sin n - \cos n)e^{1+n} + 4e^{1+n} - 4e + e\right],$$
+
+d'où $A_n = \dfrac{1}{2n}\left[(4 + \sin n - \cos n)e^{1+n} - 3e\right]$.
+
+**b)** Calcul de $A_1$ : d'après le résultat précédent, $A_1 = \dfrac{1}{2}\left[(4 + \sin 1 - \cos 1)e^2 - 3e\right]$, et c'est le même résultat trouvé en A.7).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 169-171). Erreur du corrigé corrigée : en B.3.a) et b) il conclut A_n = [(4 − sin n − cos n)e^(1+n) − 3e]/(2n) ; "
+           "sa ligne précédente donne bien (4 + sin n − cos n), et c'est ce signe qui redonne l'aire de A.7). Coquilles : en A.3) f(ℝ) écrit [0 ; +∞[ (c'est ]0 ; +∞[) ; "
+           "en A.5.b) l'exposant de g′(π/2 + 2kπ) écrit 1 − π/2 + 2kπ. Complément : la valeur approchée de l'aire. Contrôlé par le calcul."),
+   checks=[
+    "same(cos(x) + sin(x), sqrt(2)*cos(x - pi/4)) and same(diff((2 + sin(x))*exp(1 + x), x), (2 + sqrt(2)*cos(x - pi/4))*exp(1 + x))",
+    "same(diff((2 + sin(x))*exp(1 + x), x, 2), 2*(1 + cos(x))*exp(1 + x))",
+    "lim((2 + sin(x))*exp(1 + x), -oo, 0) and 2 - sqrt(2) > 0",
+    "all(close(diff((2 + sin(x))*exp(1 + x), x).subs(x, s0), diff(c0*exp(1 + x), x).subs(x, s0)) and close(((2 + sin(x))*exp(1 + x)).subs(x, s0), c0*exp(1 + s0)) for s0, c0 in [(pi/2, 3), (-pi/2, 1), (5*pi/2, 3), (-5*pi/2, 1)])",
+    "integ((2 + sin(x))*exp(1 + x), 0, 1, ((4 + sin(1) - cos(1))*E**2 - 3*E)/2)",
+    "all(integ(sin(k*x)*exp(1 + k*x), 0, 1, ((sin(k) - cos(k))*exp(1 + k) + E)/(2*k)) and integ(cos(k*x)*exp(1 + k*x), 0, 1, ((sin(k) + cos(k))*exp(1 + k) - E)/(2*k)) for k in [1, 3])",
+    "all(integ((2 + sin(k*x))*exp(1 + k*x), 0, 1, ((4 + sin(k) - cos(k))*exp(1 + k) - 3*E)/(2*k)) for k in [1, 2, 5])",
+])
