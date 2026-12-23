@@ -540,6 +540,29 @@
   ],
   "relecteur": null
  },
+ "PC_D_2008_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2008_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2008_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.911,
+  "mots_retrouves_ocr": 0.98,
+  "mots_exacts_ocr": 0.964,
+  "mots_compares": 548,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane, texte en gras, grille de tableau) : valeurs des deux tableaux relues une à une, 0,55V, 1,77V, Ke=10^-14, t=0,03s présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 41-42), texte saisi en gras avec filigrane de site",
+   "en-tête mal mis en page : coefficient « 6 » imprimé au début de la ligne « 6Service des Examens », lu coefficient 6",
+   "titre « Sciences physiques session complémentaire 2008 » en police décorative serrée",
+   "coquilles du sujet gardées : « 3mLd'acide », « 9mLd'une », « 3ml », « Becher », « ajouté »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2008_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2008_sn_sujet.pdf",
