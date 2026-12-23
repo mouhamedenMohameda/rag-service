@@ -15,6 +15,7 @@ Ce qui est publié : chaque chapitre de la série × matière qui a au moins un
 exercice validé. Liste de notions du chapitre : celle déjà fixée par l'admin,
 sinon les NOTIONS du module de content/ du chapitre. Un chapitre sans liste
 propre n'est pas publié (le registre de notions est trop éclaté pour les élèves).
+Un module marqué ``BROUILLON = True`` (content/pc_annales.py) est ignoré.
 Rien n'est jamais dé-validé ni dépublié. Sauvegardes dans json_backups/.
 """
 from __future__ import annotations
@@ -59,6 +60,8 @@ def main() -> int:
         if p.stem.startswith("_"):
             continue
         m = importlib.import_module(p.stem)
+        if getattr(m, "BROUILLON", False):
+            continue  # brouillons à faire relire : jamais validés ni publiés d'office
         for eid, it in getattr(m, "ENONCES", {}).items():
             v_en[eid] = norm(it["enonce"])
         for eid, it in getattr(m, "CORRECTIONS", {}).items():

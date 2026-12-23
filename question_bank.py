@@ -1325,6 +1325,8 @@ def load_content_exercises(content_dir: Optional[Path] = None) -> list[dict]:
             mod = importlib.import_module(f.stem)
         except Exception:  # noqa: BLE001 - un module cassé ne bloque pas les autres
             continue
+        if getattr(mod, "BROUILLON", False):  # corrections à faire relire (pc_annales) : pas encore servies
+            continue
         mods.append((f.stem, mod))
         en = getattr(mod, "ENONCES", None)
         if isinstance(en, dict):
