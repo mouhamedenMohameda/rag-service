@@ -319,6 +319,28 @@
   ],
   "relecteur": null
  },
+ "PC_D_2013_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2013_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2013_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.919,
+  "mots_retrouves_ocr": 0.99,
+  "mots_exacts_ocr": 0.972,
+  "mots_compares": 496,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : transmutent, 8.10^-2, 4.2, 4.3, valeurs du tableau (53 à 57) et masses 136,90709u / 136,87511u / 0,00055u présents",
+   "en-tête décoratif et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 95-96), texte saisi avec filigrane de site",
+   "exercice 3 question 4 : nom de l'arc rendu par un symbole illisible dans le PDF, marqué [?] (probablement CE)",
+   "exercice 4 : le numéro 3 de la partie demi-vie est imprimé en fin de ligne de la question 2.3, remis en début de ligne",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2013_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2013_sn_sujet.pdf",
