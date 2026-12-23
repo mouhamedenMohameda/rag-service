@@ -33,6 +33,28 @@ colonnes) est écrit une ligne par item, « 1-… : a- … ; b- … », pour que
 chaque item reste une question. Les énoncés servent à reconnaître un exercice ; ils ne sont
 jamais montrés aux élèves (le sujet s'affiche en PDF).
 
+Corrigés : ``content/svt_corriges/SVT_<C|D>_<année>_<sn|sc>.md``, un par épreuve,
+même découpage « ## Exercice N » que le sujet :
+
+    ---
+    sujet: SVT_D_2015_sn
+    source: officiel            (officiel | non_officiel | redige)
+    fichier: SVT_D_2015_sn_corrige.pdf   (vide pour un corrigé rédigé)
+    ---
+    ## Exercice 1
+    **A. 1.** Figure a : spermatogenèse…
+    **3. a)** L'utérus.
+    ## Exercice 3 [redige]        (source propre à l'exercice : partie absente
+                                   du corrigé de l'annale, rédigée au style
+                                   des correcteurs mauritaniens)
+
+Chaque réponse commence par le numéro de la question en gras, dans la forme
+que lit ``question_bank.split_marked`` (« **A. 1.** », « **2. b)** »,
+« **c)** ») : la clé doit être celle de la question dans le sujet. Le texte
+de l'officiel est transcrit tel quel ; seules les parties sans corrigé dans
+les annales sont rédigées. Une réponse non officielle ou rédigée est servie
+avec ``correction_officielle`` False.
+
 Vérification : ``content/svt_sujets/verification.json`` garde, pour chaque
 épreuve, la date, le PDF, la méthode (lecture de l'image du PDF + seconde
 lecture automatique par OCR, comparaison mot à mot, écarts relus, tableaux
@@ -49,6 +71,8 @@ from typing import Optional
 
 _ROOT = Path(__file__).resolve().parent
 DEFAULT_DIR = _ROOT / "content" / "svt_sujets"
+CORRIGES_DIR = _ROOT / "content" / "svt_corriges"
+SOURCES = ("officiel", "non_officiel", "redige")
 
 CHAPITRES = (
     "Génétique classique et humaine",
@@ -121,6 +145,51 @@ def parse(path: Path) -> dict:
     }
 
 
+_CEXO_RX = re.compile(r"^## Exercice (\d{1,2})(?:\s*\[(officiel|non_officiel|redige)\])?\s*$", re.M)
+
+
+def parse_corrige(path: Path) -> dict:
+    """Corrigé d'une épreuve → {nom, source, fichier, exercices: {numéro: {source, texte}}}."""
+    name = path.stem
+    if not _NAME_RX.match(name):
+        raise SujetError(f"{path.name} : nom attendu SVT_<C|D>_<année>_<sn|sc>.md")
+    meta, body = _front(path.read_text(encoding="utf-8"))
+    if meta.get("sujet") != name:
+        raise SujetError(f"{path.name} : « sujet: {name} » attendu dans l'en-tête")
+    source = meta.get("source") or ""
+    if source not in SOURCES:
+        raise SujetError(f"{path.name} : source {source!r} (attendu : {', '.join(SOURCES)})")
+    fichier = meta.get("fichier") or ""
+    if source == "redige" and fichier:
+        raise SujetError(f"{path.name} : un corrigé rédigé n'a pas de PDF")
+    if source != "redige" and not re.match(rf"^{name}_corrige(?:_nonofficiel)?\.pdf$", fichier):
+        raise SujetError(f"{path.name} : PDF du corrigé inattendu ({fichier!r})")
+    heads = list(_CEXO_RX.finditer(body))
+    if not heads:
+        raise SujetError(f"{path.name} : aucun « ## Exercice N »")
+    exos: dict[int, dict] = {}
+    for i, h in enumerate(heads):
+        num = int(h.group(1))
+        if num in exos:
+            raise SujetError(f"{path.name} : exercice {num} en double")
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(body)
+        texte = body[h.end():end].strip()
+        if len(texte) < 20:
+            raise SujetError(f"{path.name} exercice {num} : corrigé vide")
+        src = h.group(2) or source
+        if src != "redige" and source == "redige":
+            raise SujetError(f"{path.name} exercice {num} : source {src} sans PDF de corrigé")
+        exos[num] = {"source": src, "texte": texte}
+    return {"nom": name, "source": source, "fichier": fichier, "exercices": exos}
+
+
+def load_corriges(directory: Optional[Path] = None) -> dict:
+    d = Path(directory or CORRIGES_DIR)
+    if not d.is_dir():
+        return {}
+    return {p.stem: parse_corrige(p) for p in sorted(d.glob("SVT_*.md"))}
+
+
 def load_verification(directory: Path) -> dict:
     p = directory / "verification.json"
     if not p.exists():
@@ -136,19 +205,24 @@ def exercise_id(serie: str, annee: int, session: str, numero: int) -> str:
     return f"bac-{serie.lower()}-{annee}-{session}-svt-ex{numero}"
 
 
-def rows(directory: Optional[Path] = None) -> list[dict]:
-    """Exercices de SVT vérifiés, au format de json_bac.json (sans correction)."""
+def rows(directory: Optional[Path] = None, corriges_dir: Optional[Path] = None) -> list[dict]:
+    """Exercices de SVT vérifiés, au format de json_bac.json, avec leur corrigé
+    quand ``content/svt_corriges/`` en a un (sinon correction vide)."""
     d = Path(directory or DEFAULT_DIR)
     if not d.is_dir():
         return []
     fiches = load_verification(d)
+    corriges = load_corriges(corriges_dir if corriges_dir is not None
+                             else (CORRIGES_DIR if directory is None else d.parent / "svt_corriges"))
     out = []
     for p in sorted(d.glob("SVT_*.md")):
         s = parse(p)
         fiche = fiches.get(s["nom"])
         if not verified(fiche) or fiche.get("pdf") != s["fichier"]:
             continue
+        corr = corriges.get(s["nom"]) or {"exercices": {}, "fichier": ""}
         for e in s["exercices"]:
+            c = corr["exercices"].get(e["numero"])
             out.append({
                 "id": exercise_id(s["serie"], s["annee"], s["session"], e["numero"]),
                 "filiere_id": s["serie"],
@@ -160,8 +234,10 @@ def rows(directory: Optional[Path] = None) -> list[dict]:
                 # (sujets récents : QCM, QROC, Exercice 1 des compétences…).
                 "exercice_titre": e["titre"] or None,
                 "ennonce_complet": e["enonce"],
-                "correction": "",
-                "correction_officielle": False,
+                "correction": c["texte"] if c else "",
+                "correction_officielle": bool(c) and c["source"] == "officiel",
+                "correction_source": c["source"] if c else None,
+                "corrige_pdf": (corr["fichier"] or None) if c and c["source"] != "redige" else None,
                 "validated_by_admin": True,
                 "verifie_pdf": True,
                 "sujet_pdf": s["fichier"],
@@ -172,11 +248,13 @@ def rows(directory: Optional[Path] = None) -> list[dict]:
 
 
 def signature(directory: Optional[Path] = None) -> tuple:
-    """Change quand un fichier du dossier change (cache des index)."""
+    """Change quand un fichier du dossier (ou des corrigés) change (cache des index)."""
     d = Path(directory or DEFAULT_DIR)
     if not d.is_dir():
         return ()
-    return tuple(sorted((p.name, p.stat().st_mtime_ns, p.stat().st_size) for p in d.iterdir() if p.is_file()))
+    dirs = [d] + ([CORRIGES_DIR] if directory is None and CORRIGES_DIR.is_dir() else [])
+    return tuple(sorted((str(p.relative_to(d.parent)), p.stat().st_mtime_ns, p.stat().st_size)
+                        for x in dirs for p in x.iterdir() if p.is_file()))
 
 
 @lru_cache(maxsize=4)

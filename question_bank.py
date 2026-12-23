@@ -549,7 +549,7 @@ class BankQuestion:
     q_sig: frozenset             # nombres « données » de la question
     a_sig: frozenset             # … de la réponse
     vec: dict = field(default_factory=dict)
-    no_answer: bool = False      # SVT vérifiée : énoncé seul, pas de corrigé
+    no_answer: bool = False      # SVT vérifiée sans réponse au corrigé : badge seulement
 
 
 @dataclass
@@ -593,7 +593,22 @@ class QuestionBank:
                 continue
             _, sqs = split_student(enonce)
             if no_answer:
-                pairs = [(q.key, q.text, "") for q in sqs if q.kind == "q" and q.key and q.text.strip()]
+                # SVT vérifiée : toutes ses questions entrent (badge) ; la réponse
+                # vient du corrigé (content/svt_corriges) quand il en a une.
+                ad: dict[str, str] = {}
+                for k, t in (split_marked(corr)[1] if corr.strip() else []):
+                    ad.setdefault(k, t)
+                def _answer(k: str) -> str:
+                    # Question à sous-questions que le sujet ne découpe pas
+                    # (« 2-À quelle date : a- … b- … ») : réponses des sous-questions.
+                    if ad.get(k):
+                        return ad[k]
+                    subs = [(c, t) for c, t in ad.items() if c.startswith(k + ".") and t]
+                    if not subs or any(q2.key in dict(subs) for q2 in sqs):
+                        return ""
+                    return "\n\n".join(f"**{c[len(k) + 1:]})** {t}" for c, t in subs)
+                pairs = [(q.key, q.text, _answer(q.key)) for q in sqs
+                         if q.kind == "q" and q.key and q.text.strip()]
             else:
                 _pre, pairs = annale_pairs(enonce, corr)
             if not pairs:
@@ -621,7 +636,7 @@ class QuestionBank:
                 item = BankQuestion(
                     exo=e, key=key, question=q, answer=a, qtype=question_type(q), toks=tokens(q), words=words,
                     seg=seg_by_key.get(key, -2), order=order, q_sig=frozenset(significant(numbers(q))),
-                    a_sig=frozenset(significant(numbers(a))), no_answer=no_answer,
+                    a_sig=frozenset(significant(numbers(a))), no_answer=no_answer and not a.strip(),
                 )
                 be.questions.append(item)
                 be.seg_question[item.seg] = item
