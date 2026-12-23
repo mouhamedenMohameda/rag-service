@@ -22,9 +22,17 @@ Rattachement d'une question d'annale (question_bank.QuestionBank) :
      pour lever une ambiguïté : un triangle dans un exercice de complexes est de
      la géométrie complexe), sinon
   3. savoir-faire de la question précédente du même numéro (« 3.c » hérite de
-     « 3.b »), marqué « hérité ».
+     « 3.b »), marqué « hérité », sinon
+  4. savoir-faire d'une question voisine du même numéro, ou le plus présent dans
+     l'exercice (« Que représentent-ils ? »), marqué « hérité » aussi.
 
-Routes admin (``X-Api-Key`` S2S), ``matiere`` = math pour l'instant :
+En PC et en SVT (``preferer_chapitre``), quand un texte touche plusieurs
+chapitres, on garde ceux du chapitre de l'exercice. Le registre range certaines
+notions dans la mauvaise matière (une notion de SVT notée « pc. ») : le fichier
+de la matière d'origine les liste dans ``ailleurs`` et celui de la bonne matière
+les classe (``Taxonomy.owns``).
+
+Routes admin (``X-Api-Key`` S2S), ``matiere`` = math, pc ou svt :
   - GET  /admin/savoir-faire                 chapitres → savoir-faire, avec nombres
   - GET  /admin/savoir-faire/detail?id=…     notions et questions d'un savoir-faire
   - GET  /admin/savoir-faire/a-classer       notions et questions sans savoir-faire
@@ -51,7 +59,7 @@ from pydantic import BaseModel, Field
 
 _ROOT = Path(__file__).resolve().parent
 TAXO_DIR = _ROOT / "savoir_faire"
-TAXO_FILES = {"math": "maths.json"}
+TAXO_FILES = {"math": "maths.json", "pc": "pc.json", "svt": "svt.json"}
 STATUTS = ("propose", "valide")
 MAX_PAR_TEXTE = 3
 
@@ -62,7 +70,9 @@ _SUB = str.maketrans({
     "²": "^2", "³": "^3", "∫": " int ", "ℂ": " c ", "≡": " congru ", "Σ": " sum ", "→": "->",
     "≥": ">=", "≤": "<=", "∞": "inf", "α": "alpha", "θ": "theta", "Γ": "gamma", "Ω": "omega",
     "λ": "lambda", "β": "beta", "σ": "sigma", "φ": "phi", "π": "pi", "∘": " o ", "−": "-", "–": "-",
-    "—": " - ", "×": "x", "√": "sqrt",
+    "—": " - ", "×": "x", "√": "sqrt", "τ": "tau", "ω": "omega", "μ": "mu", "ν": "nu", "δ": "delta", "Δ": "delta",
+    "ε": "epsilon", "ρ": "rho", "η": "eta", "γ": "gamma", "Φ": "phi", "ϕ": "phi", "ψ": "psi", "Ψ": "psi",
+    "Λ": "lambda", "Θ": "theta", "Π": "pi", "χ": "chi", "κ": "kappa", "œ": "oe", "Œ": "OE", "æ": "ae", "Æ": "AE",
 })
 _LATEX_DROP = re.compile(
     r"\\(mathbb|mathrm|mathcal|operatorname|text|textbf|left|right|displaystyle|dfrac|tfrac|frac|vec|overrightarrow|limits|big|Big)(?![a-zA-Z])"
@@ -84,7 +94,7 @@ def normalize(text: str) -> str:
     t = re.sub(r"\\int", " int ", t)
     t = re.sub(r"\\to\b|\\rightarrow", "->", t)
     t = re.sub(r"\\infty", "inf", t)
-    t = re.sub(r"\\(alpha|beta|theta|lambda|gamma|omega|sigma|varphi|phi|pi)\b", r"\1", t)
+    t = re.sub(r"\\(alpha|beta|theta|lambda|gamma|omega|sigma|varphi|phi|pi|tau|mu|nu|delta|varepsilon|epsilon|rho|eta|psi|chi|kappa)\b", r"\1", t)
     t = re.sub(r"[${}]", " ", t)
     t = re.sub(r"\\,|\\;|\\!", " ", t)
     return re.sub(r"\s+", " ", t).strip()
@@ -150,11 +160,16 @@ class Taxonomy:
         for c in (s.chapitre for s in self.skills.values()):
             if c not in self.chapitres:
                 self.chapitres.append(c)
+        # PC, SVT : quand un texte touche plusieurs chapitres, on garde ceux du chapitre de l'exercice.
+        self.preferer_chapitre = bool(data.get("preferer_chapitre"))
         self.remap: dict[tuple[str, str], str] = {
             (r["chapitre"], r["de"]): r["vers"] for r in data.get("remap_chapitre") or []
         }
         self.base_notions: dict[str, list[str]] = dict(data.get("notions") or {})
         self.edit_notions: dict[str, list[str]] = dict(edits.get("notions") or {})
+        # Notions du registre rangées dans cette matière alors qu'elles relèvent d'une autre
+        # (ex. une notion de SVT notée « pc. ») : on les montre dans l'autre matière.
+        self.ailleurs: set[str] = set(data.get("ailleurs") or [])
         # Questions relues (fichier du dépôt) puis corrections de l'admin, qui passent devant.
         self.edit_questions: dict[str, list[str]] = {**(data.get("questions") or {}), **(edits.get("questions") or {})}
 
@@ -186,11 +201,21 @@ class Taxonomy:
                 if s.motifs and not (chapitre and s.seulement and chapitre not in s.seulement) and s.matches(t)]
         if not hits:
             return []
+        if chapitre and self.preferer_chapitre and any(s.chapitre == chapitre for s in hits):
+            hits = [s for s in hits if s.chapitre == chapitre]
         best = min(s.niveau for s in hits)
         ids = [s.id for s in hits if s.niveau == best]
         if chapitre:
             ids = [self.remap.get((chapitre, i), i) for i in ids]
         return self.resolve_all(ids)[:MAX_PAR_TEXTE]
+
+    def owns(self, notion_id: str, entry: Optional[dict] = None) -> bool:
+        """La notion se range-t-elle dans cette matière ?"""
+        if notion_id in self.edit_notions or notion_id in self.base_notions:
+            return True
+        if notion_id in self.ailleurs:
+            return False
+        return matiere_of_notion(notion_id, entry) == self.matiere
 
     def notion_skills(self, notion_id: str, label: str = "") -> tuple[list[str], str]:
         """(savoir-faire, source) d'une notion : admin > classement du dépôt > motifs sur le libellé."""
@@ -279,6 +304,7 @@ def link_questions(bank, tax: Taxonomy) -> list[QuestionLink]:
             continue
         eid = str(be.exo.get("id") or "")
         prev: list[tuple[str, list[str]]] = []  # (clé, savoir-faire directs) des questions précédentes
+        start = len(out)
         for it in be.questions:
             qk = question_key(eid, it.key)
             if qk in tax.edit_questions:
@@ -293,7 +319,34 @@ def link_questions(bank, tax: Taxonomy) -> list[QuestionLink]:
             if src in ("motifs", "admin"):
                 prev.append((it.key, sk))
             out.append(QuestionLink(exo=be.exo, key=it.key, question=it.question, skills=sk, source=src))
+        _inherit_from_exercise(out[start:], tax)
     return out
+
+
+def _inherit_from_exercise(links: list["QuestionLink"], tax: Taxonomy) -> None:
+    """Questions encore sans savoir-faire (« Que représentent-ils ? ») : celui d'une question voisine
+    du même numéro (avant ou après), sinon le savoir-faire le plus présent dans l'exercice."""
+    def specific(sk: list) -> list:
+        return [s for s in sk if s in tax.skills and tax.skills[s].niveau == 0]
+
+    direct = [(i, q) for i, q in enumerate(links) if q.source in ("motifs", "admin") and specific(q.skills)]
+    if not direct:
+        return
+    counts: Counter = Counter(s for _, q in direct for s in specific(q.skills))
+    for i, q in enumerate(links):
+        # Sans savoir-faire, ou hérité d'une question voisine qui n'avait qu'un savoir-faire général
+        # (« Analyser un document ») : on cherche un savoir-faire propre au sujet de l'exercice.
+        if q.skills and not (q.source == "herite" and not specific(q.skills)):
+            continue
+        near = sorted(direct, key=lambda d: abs(d[0] - i))
+        g, f = _group(q.key), _first(q.key)
+        pick = next((specific(d.skills) for _, d in near if g and (_group(d.key) == g or d.key == g or _group(d.key) == q.key)), None)
+        if pick is None:
+            pick = next((specific(d.skills) for _, d in near if _first(d.key) == f), None)
+        if pick is None and counts:
+            pick = [counts.most_common(1)[0][0]]
+        if pick:
+            q.skills, q.source = list(pick), "herite"
 
 
 # ─── Store des corrections ──────────────────────────────────────────────────
@@ -352,7 +405,7 @@ def overview(tax: Taxonomy, links: list[QuestionLink], registry: dict, exos: lis
     notions_sans = 0
     nb_notions = 0
     for nid, entry in registry.items():
-        if matiere_of_notion(nid, entry) != tax.matiere:
+        if not tax.owns(nid, entry):
             continue
         nb_notions += 1
         sk, _src = tax.notion_skills(nid, entry.get("label") or "")
@@ -420,7 +473,7 @@ def detail(tax: Taxonomy, sid: str, links: list[QuestionLink], registry: dict, e
             exo_by_notion[n] += 1
     notions = []
     for nid, entry in registry.items():
-        if matiere_of_notion(nid, entry) != tax.matiere:
+        if not tax.owns(nid, entry):
             continue
         sk, src = tax.notion_skills(nid, entry.get("label") or "")
         if sid in sk:
@@ -441,7 +494,7 @@ def detail(tax: Taxonomy, sid: str, links: list[QuestionLink], registry: dict, e
 def a_classer(tax: Taxonomy, links: list[QuestionLink], registry: dict, limit: int = 300) -> dict:
     notions = []
     for nid, entry in registry.items():
-        if matiere_of_notion(nid, entry) != tax.matiere:
+        if not tax.owns(nid, entry):
             continue
         sk, _ = tax.notion_skills(nid, entry.get("label") or "")
         if not sk:

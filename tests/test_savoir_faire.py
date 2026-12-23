@@ -142,6 +142,108 @@ def test_sujet():
     assert sf.sujet_of("bac-c-2013-sn-math-ex4") == "bac-c-2013-sn-math"
 
 
+# ─── Physique-chimie et SVT ─────────────────────────────────────────────────
+
+
+@pytest.fixture(scope="module")
+def tax_pc():
+    return sf.Taxonomy(sf.load_base("pc"))
+
+
+@pytest.fixture(scope="module")
+def tax_svt():
+    return sf.Taxonomy(sf.load_base("svt"))
+
+
+@pytest.mark.parametrize("matiere,mini,maxi", [("pc", 55, 80), ("svt", 35, 55)])
+def test_taxonomie_pc_svt(matiere, mini, maxi):
+    data = sf.load_base(matiere)
+    tax = sf.Taxonomy(data)
+    ids = [s["id"] for s in data["skills"]]
+    assert len(ids) == len(set(ids))
+    assert mini <= len(ids) <= maxi
+    assert all(i.startswith(matiere + ".") for i in ids)
+    assert all(s.get("statut") == "valide" for s in data["skills"]), "relus face au programme"
+    for s in data["skills"]:
+        assert s["chapitre"] in data["chapitres"], s["id"]
+        assert s["motifs"], s["id"]
+    for nid, sk in data["notions"].items():
+        assert sk and all(x in tax.skills for x in sk), nid
+    for key, sk in data["questions"].items():
+        assert all(x in tax.skills for x in sk), key
+
+
+def test_notions_pc_svt_rangees_une_fois(tax_pc, tax_svt):
+    """Chaque notion de PC ou de SVT du registre est classée dans une seule des deux matières."""
+    reg = json.loads((ROOT / "notions_registry.json").read_text(encoding="utf-8"))
+    for nid, e in reg.items():
+        if sf.matiere_of_notion(nid, e) not in ("pc", "svt"):
+            continue
+        dans = [t for t in (tax_pc, tax_svt) if t.owns(nid, e)]
+        assert len(dans) == 1, nid
+        assert dans[0].notion_skills(nid, e.get("label", ""))[0], nid
+    # Notions rangées dans la mauvaise matière par le registre
+    assert tax_svt.owns("pc.regulation-de-la-fsh-par-gnrh-et-testosterone")
+    assert not tax_pc.owns("pc.regulation-de-la-fsh-par-gnrh-et-testosterone")
+    assert tax_pc.owns("svt.courant-induit-et-sens-du-courant")
+
+
+@pytest.mark.parametrize("texte,attendu,absent", [
+    ("Calculer la constante de temps $\\tau$ du dipôle RC.", "pc.rlc.transitoire", None),
+    ("Écrire l'équation de la désintégration du polonium 210.", "pc.nucleaire.desintegrations", None),
+    ("Calculer le $pK_a$ du couple acide/base.", "pc.acide-base.pka", None),
+    ("Déterminer la célérité de l'onde le long de la corde.", "pc.ondes.propagation", None),
+    ("Calculer la période de révolution du satellite.", "pc.gravitation.periode-kepler", "pc.oscillateurs.periode"),
+    ("Calculer la vitesse de la réaction à l'instant t = 3,5 h.", "pc.cinetique.vitesse", "pc.newton.cinematique"),
+    ("Calculer les intensités du courant induit dans le cadre.", "pc.induction.fem", None),
+])
+def test_classement_pc(tax_pc, texte, attendu, absent):
+    r = tax_pc.classify(texte)
+    assert attendu in r
+    assert absent not in r
+
+
+@pytest.mark.parametrize("texte,attendu,absent", [
+    ("Analysez l'arbre généalogique et précisez si l'allèle responsable est dominant ou récessif.",
+     "svt.gen.genealogie", None),
+    ("Décrivez les phases du potentiel d'action enregistré.", "svt.neu.potentiels", None),
+    ("Expliquez le rôle de la progestérone sur l'endomètre.", "svt.rep.cycles", None),
+    ("Définir une nappe captive.", "svt.geo.eaux", None),
+    ("Vitesse de l'influx sur les fibres nerveuses F1 et F2.", "svt.neu.propagation", "svt.gen.monohybridisme"),
+])
+def test_classement_svt(tax_svt, texte, attendu, absent):
+    r = tax_svt.classify(texte)
+    assert attendu in r
+    assert absent not in r
+
+
+def test_couverture_pc(bank, tax_pc):
+    links = sf.link_questions(bank, tax_pc)
+    assert len(links) > 500
+    src = Counter(ln.source for ln in links)
+    assert src["motifs"] / len(links) >= 0.9, src
+    assert src["aucun"] == 0, src
+
+
+def test_couverture_svt(tax_svt):
+    import svt_sujets
+    links = sf.link_questions(question_bank.QuestionBank(svt_sujets.with_verified_svt([])), tax_svt)
+    assert len(links) > 2000
+    src = Counter(ln.source for ln in links)
+    assert src["motifs"] / len(links) >= 0.88, src
+    assert src["aucun"] == 0, src
+
+
+def test_heritage_dans_l_exercice(tax_svt):
+    def ln(key, skills, source):
+        return sf.QuestionLink(exo={}, key=key, question="", skills=skills, source=source)
+    links = [ln("1", ["svt.neu.reflexe"], "motifs"), ln("2", ["svt.meth.analyse"], "motifs"),
+             ln("3", [], "aucun"), ln("3.b", ["svt.neu.synapse"], "motifs"), ln("4", ["svt.meth.analyse"], "herite")]
+    sf._inherit_from_exercise(links, tax_svt)
+    assert links[2].skills == ["svt.neu.synapse"] and links[2].source == "herite"  # question suivante du même numéro
+    assert links[4].skills in (["svt.neu.reflexe"], ["svt.neu.synapse"])  # savoir-faire propre à l'exercice
+
+
 # ─── Corrections de l'admin ─────────────────────────────────────────────────
 
 
@@ -233,4 +335,21 @@ def test_api(client):
 
     ac = cl.get("/admin/savoir-faire/a-classer", headers=H).json()
     assert ac["notions"] == [] and ac["questions_total"] == 0
-    assert cl.get("/admin/savoir-faire", params={"matiere": "pc"}, headers=H).status_code == 404
+    assert cl.get("/admin/savoir-faire", params={"matiere": "anglais"}, headers=H).status_code == 404
+
+
+def test_api_pc_et_svt(client):
+    cl, _tmp = client
+    for m, chapitre in (("pc", "Cinétique chimique"), ("svt", "Neurophysiologie")):
+        ov = cl.get("/admin/savoir-faire", params={"matiere": m}, headers=H).json()
+        assert ov["matiere"] == m
+        assert chapitre in {c["chapitre"] for c in ov["chapitres"]}
+        assert ov["totaux"]["notions_sans"] == 0
+        assert ov["totaux"]["valides"] == ov["totaux"]["skills"]
+    # Une notion de SVT notée « pc. » dans le registre se range en SVT, pas en PC
+    nid = "pc.regulation-de-la-fsh-par-gnrh-et-testosterone"
+    d = cl.get("/admin/savoir-faire/detail", params={"id": "svt.rep.hormones-homme", "matiere": "svt"}, headers=H).json()
+    assert any(n["id"] == nid for n in d["notions"])
+    ac = cl.get("/admin/savoir-faire/a-classer", params={"matiere": "pc"}, headers=H).json()
+    assert nid not in {n["id"] for n in ac["notions"]}
+    assert ac["questions_total"] == 0
