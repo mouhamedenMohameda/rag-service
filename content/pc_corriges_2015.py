@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2015 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, MCU, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, MCU, OND, ORG  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -274,6 +274,162 @@ En valeur absolue, $|e| = 10^{-6}NN'\dfrac{d'^2}{l}\left|\dfrac{di}{dt}\right|$ 
 """, IND, "bacup", chapitres=[LAP], note="Aucun fichier corrigé de cette épreuve sur le site ; valeurs de i lues sur la courbe.")
 
 
+# ═══════════════════════════════ D 2015 — session complémentaire ═══════════════
+# Fichier PC_D_2015_sc_corrige.pdf (corrigé dactylographié, sans auteur ni mention
+# de restriction ; il numérote « Exercice 1 » l'exercice de pH et « Exercice 2 »
+# celui de chimie organique) → corrigés transcrits. L'exercice 3 est dans pc_cinematique.
+
+_add("bac-d-2015-sc-pc-ex1", r"""
+**Exercice 1 (5pt)**
+
+**1.** Soit un composé organique A de formule brute $C_nH_{2n}O_2$.
+
+**1.1.** Quelles sont les fonctions chimiques possibles de A? Donner dans chaque cas la formule semi-développée générale.
+
+**1.2.** Le composé A renferme 36, 36% en masse d'élément oxygène, déterminer sa formule brute.
+
+**2.** La réaction de A avec un composé C de formule brute $C_3H_8O$ donne un composé F et de l'eau.
+
+**2.1.** Préciser les fonctions chimiques de A, C et F.
+
+**2.2.** De quel type de réaction s'agit-il ? Cette réaction est-elle totale ?
+
+**3.** Sachant que A est ramifié et que l'oxydation ménagée de C donne C' qui rosit le réactif de Schiff, écrire, à l'aide des formules semi- développées, l'équation de la réaction de A avec C. Préciser les noms de A, C, F et C'.
+
+**4.** On verse goutte à goutte une solution aqueuse d'hydroxyde de sodium de concentration 1mol/L sur une solution aqueuse de A renfermant 2,2 g de A dissous.
+
+**4.1.** Ecrire l'équation de la réaction qui a lieu.
+
+**4.2.** Quel doit-être le volume de la solution d'hydroxyde de sodium versé à l'équivalence.
+
+On donne : M(O) = 16 $g.mol^{-1}$ ; M(C) = 12 $g.mol^{-1}$ ; M(H) = 1 $g.mol^{-1}$.
+""", r"""
+**1.1.** A, de formule $C_nH_{2n}O_2$, est soit un acide carboxylique $R-COOH$, soit un ester $R-COO-R'$.
+
+**1.2.** $M = 14n + 32$ et $\%O = \dfrac{32 \times 100}{M} = \dfrac{3200}{M} = 36{,}36 \Rightarrow M = 88$ et $n = \dfrac{M - 32}{14} = 4$, soit A : $C_4H_8O_2$.
+
+**2.1.** C ($C_3H_8O$) étant un alcool, il ne peut réagir qu'avec un acide en donnant de l'eau : A est un acide carboxylique et F est un ester.
+
+**2.2.** Il s'agit d'une réaction d'estérification : lente, limitée et athermique ; elle n'est donc pas totale.
+
+**3.** L'oxydation de C donne un composé qui réagit avec le réactif de Schiff (un aldéhyde) : C est un alcool primaire, de formule semi-développée $CH_3-CH_2-CH_2OH$.
+
+A est ramifié : sa formule semi-développée est $CH_3-CH(CH_3)-COOH$. D'où l'équation de l'estérification :
+$$CH_3-CH(CH_3)-COOH + CH_3-CH_2-CH_2OH \rightleftharpoons CH_3-CH(CH_3)-COO-CH_2-CH_2-CH_3 + H_2O$$
+- L'acide A est l'acide 2-méthylpropanoïque.
+- L'alcool C est le propan-1-ol.
+- L'aldéhyde C' est le propanal.
+- L'ester F est le 2-méthylpropanoate de propyle.
+
+**4.1.** Équation du dosage : $CH_3-CH(CH_3)-COOH + OH^- \rightarrow CH_3-CH(CH_3)-COO^- + H_2O$
+
+**4.2.** À l'équivalence : $n_a = n_b$, or $n_a = \dfrac{m_a}{M_a}$ et $n_b = C_bV_b$, d'où
+$$V_b = \frac{m_a}{M_aC_b} = \frac{2{,}2}{88 \times 1} = 2{,}5 \times 10^{-2}\ \text{L} = 25\ \text{mL}$$
+""", ORG, "fichier")
+
+_add("bac-d-2015-sc-pc-ex2", r"""
+**Exercice 2 (4pt)**
+
+**1.** Le pH d'une solution aqueuse d'ammoniac $NH_3$ de concentration $10^{-2}$mol/L est 10,6.
+
+**1.1.** Ecrire l'équation de la réaction ayant lieu entre l'ammoniac et l'eau et calculer les concentrations des espèces chimiques présentes dans la solution.
+
+**1.2.** En déduire la valeur du pKa du couple acide-base qui est mis en jeu lors de la réaction de l'ammoniac avec l'eau.
+
+**2.** Le pH d'une solution aqueuse d'éthylamine $C_2H_5NH_2$ de concentration $10^{-2}$mol/L est 11,4.
+
+**2.1.** Répondre aux mêmes questions que dans la question 1.
+
+**2.2.** Dans les deux couples acide-bases cités, entre l'ammoniac et l'éthylamine, quelle est la base la plus forte ?
+
+**3.** On prélève $20cm^3$ de la solution de l'éthylamine précédente; on y verse progressivement l'acide chlorhydrique obtenue en dissolvant 1,83g de chlorure d'hydrogène gazeux dans un litre d'eau (on négligera la variation du volume).
+
+[?] Quel sera le volume de la solution d'acide chlorhydrique versé à l'équivalence?
+
+On rappellera la définition de l'équivalence.
+
+On donne : M(Cl) = 35,5 $g.mol^{-1}$ ; M(H) = 1 $g.mol^{-1}$.
+""", r"""
+**1.1.** L'équation d'ionisation : $NH_3 + H_2O \rightleftharpoons OH^- + NH_4^+$
+
+Espèces présentes : $H_3O^+$, $OH^-$, $NH_3$ et $NH_4^+$ (et l'eau).
+- $[H_3O^+] = 10^{-pH} = 2{,}5 \times 10^{-11}\ \text{mol/L}$ ; $[OH^-] = 10^{pH-14} = 4 \times 10^{-4}\ \text{mol/L}$.
+- Électroneutralité : $[H_3O^+] + [NH_4^+] = [OH^-]$ ; en négligeant $[H_3O^+]$, $[NH_4^+] \approx [OH^-] = 4 \times 10^{-4}\ \text{mol/L}$.
+- Conservation de la matière : $C = [NH_3] + [NH_4^+]$, d'où $[NH_3] = C - [NH_4^+] = 9{,}6 \times 10^{-3}\ \text{mol/L}$.
+
+**1.2.** $pK_a = pH - \log\dfrac{[NH_3]}{[NH_4^+]} = 10{,}6 - \log\dfrac{9{,}6 \times 10^{-3}}{4 \times 10^{-4}} = 9{,}22$
+
+**2.1.** $C_2H_5NH_2 + H_2O \rightleftharpoons C_2H_5NH_3^+ + OH^-$
+
+Espèces présentes : $H_3O^+$, $OH^-$, $C_2H_5NH_2$ et $C_2H_5NH_3^+$ (et l'eau).
+- $[H_3O^+] = 10^{-pH} = 4 \times 10^{-12}\ \text{mol/L}$ ; $[OH^-] = 10^{pH-14} = 2{,}5 \times 10^{-3}\ \text{mol/L}$.
+- Électroneutralité, en négligeant $[H_3O^+]$ : $[C_2H_5NH_3^+] = [OH^-] = 2{,}5 \times 10^{-3}\ \text{mol/L}$.
+- Conservation de la matière : $[C_2H_5NH_2] = C - [C_2H_5NH_3^+] = 0{,}75 \times 10^{-2}\ \text{mol/L}$.
+
+Déduction du $pK_a$ : $pK_a = pH - \log\dfrac{[C_2H_5NH_2]}{[C_2H_5NH_3^+]} = 11{,}4 - \log 3 = 10{,}9$
+
+**2.2.** La base la plus forte est celle dont le $pK_a$ est le plus grand, soit l'éthylamine.
+
+**3.** L'équivalence est atteinte lorsque les réactifs (acide et base) ont été mélangés dans les proportions stœchiométriques de la réaction du dosage : $n_a = n_b$.
+
+$n_a = n_b \Leftrightarrow C_aV_a = C_bV_b$, or $C_a = \dfrac{m_a}{M_aV_S}$ (avec $V_S = 1\ \text{L}$), d'où
+$$V_a = \frac{C_bV_bM_aV_S}{m_a} = \frac{10^{-2} \times 20 \times 36{,}5 \times 1}{1{,}83} \approx 4\ \text{mL}$$
+""", AB, "fichier")
+
+_add("bac-d-2015-sc-pc-ex4", r"""
+**Exercice 4 (6pt)**
+
+Considérons une corde élastique SC de longueur L = SC = 1 m, tendue horizontalement. Son extrémité S est reliée à une lame qui vibre perpendiculairement à la direction SC. Elle est animée d'un mouvement rectiligne sinusoïdal d'amplitude a = 3 mm, de fréquence N et d'élongation instantanée : $y_s = 3.10^{-3}\cos(2πNt + φ_s)$ exprimée en m.
+
+Le mouvement de S débute à l'instant t = 0.
+
+L'autre extrémité C est reliée à un support fixe à travers une pelote de coton.
+
+*Figure : corde SC, pelote de coton en C*
+
+La courbe représente l'aspect de la corde à l'instant t = 0,06s.
+
+*Figure : aspect de la corde y(mm) en fonction de x(m), graduations 0,2 ; 0,4 ; 0,6*
+
+**1.1.** Indiquer le rôle de la pelote de coton.
+
+**1.2.** Expliquer pourquoi cette onde est dite transversale.
+
+**2.1.** Déterminer graphiquement la valeur de la longueur d'onde λ.
+
+**2.2.** Montrer que la célérité de l'onde est V = 10 $m.s^{-1}$. En déduire la valeur de la fréquence N de la lame vibrante.
+
+**3.1.** Etablir l'équation horaire du mouvement d'un point M de la corde tel que SM = x.
+
+**3.2.** Déterminer à partir de la courbe la valeur de la phase $φ_s$.
+
+**3.3.** Préciser, en le justifiant, la valeur de l'instant $t_f$ à partir duquel l'onde atteint l'extrémité C de la corde.
+
+**3.4.** Déterminer, à cet instant $t_f$, le nombre et les positions des points Pi de la corde qui vibrent en quadrature retard de phase par rapport à la source S.
+""", r"""
+**1.1.** La pelote de coton empêche la réflexion des ondes à l'extrémité C.
+
+**1.2.** L'onde est transversale car la direction de la perturbation (vibration verticale des points de la corde) est perpendiculaire à sa direction de propagation.
+
+**2.1.** $\lambda$ est la période spatiale : elle représente la distance entre deux maximums (ou deux minimums) consécutifs, soit $\lambda = 0{,}2\ \text{m}$.
+
+**2.2.** À $t = 0{,}06\ \text{s}$, le front de l'onde est à $x = 0{,}6\ \text{m}$ : $V = \dfrac{x}{t} = \dfrac{0{,}6}{0{,}06} = 10\ \text{m/s}$.
+
+Déduction de la fréquence : $\lambda = \dfrac{V}{N} \Rightarrow N = \dfrac{V}{\lambda} = \dfrac{10}{0{,}2} = 50\ \text{Hz}$.
+
+**3.1.** Le point M reproduit le mouvement de S avec un retard $\theta = \dfrac{x}{V}$ : $y_M(t) = y_S(t - \theta)$, soit, pour $t \geq \theta$,
+$$y_M = a\cos\left(2\pi Nt + \varphi_S - \frac{2\pi x}{\lambda}\right)$$
+
+**3.2.** En $x = 0$ à $t = 0$ : $y = a\cos\varphi_S = 0 \Rightarrow \varphi_S = \dfrac{\pi}{2}$ ou $\varphi_S = -\dfrac{\pi}{2}$. D'après la courbe, S commence son mouvement vers le haut ($\dfrac{dy}{dt} > 0$), d'où $\varphi_S = -\dfrac{\pi}{2}$.
+
+**3.3.** L'onde atteint C ($x = L = 1\ \text{m}$) à la date $t_f = \dfrac{L}{V} = \dfrac{1}{10} = 0{,}1\ \text{s}$.
+
+**3.4.** Un point $P_i$ vibre en quadrature retard sur S si son retard de phase vaut $\dfrac{\pi}{2} + 2k\pi$ :
+$$\frac{2\pi x}{\lambda} = \frac{\pi}{2} + 2k\pi \Rightarrow x = \frac{\lambda}{4} + k\lambda = 0{,}05 + 0{,}2\,k\ (\text{m})$$
+À $t_f$ toute la corde vibre : $0 < x \leq 1\ \text{m} \Rightarrow k \leq 4{,}75$, soit $k = 0, 1, 2, 3, 4$. Il y a 5 points : $x = 0{,}05\ \text{m}$ ; $0{,}25\ \text{m}$ ; $0{,}45\ \text{m}$ ; $0{,}65\ \text{m}$ et $0{,}85\ \text{m}$.
+""", OND, "fichier", note="Deux écarts corrigés : en 3.1 le fichier écrit −φS au lieu de +φS ; en 3.4 il compte les 10 points en quadrature (avance et retard, x = (2k+1)λ/4) alors que la question demande la quadrature retard, d'où 5 points.")
+
+
 CHECKS = {
     "bac-d-2015-sn-pc-ex1": [
         "abs(N(10**Rational(-345, 100)) - Rational(355, 1000000)) < 10**-6",
@@ -295,5 +451,20 @@ CHECKS = {
         "abs(N(400*4*pi*10**-7*5000/Rational(1, 2)*8*10**-2*pi*Rational(2, 100)**2) - Rational(505, 100)*10**-4) < 10**-6",
         "close(10**-6*5000*400*16*10**-4/Rational(1, 2), Rational(64, 10)*10**-3)",
         "close(Rational(64, 10)*10**-3*Rational(1, 2), Rational(32, 10)*10**-3) and close(Rational(64, 10)*10**-3*Rational(3, 2), Rational(96, 10)*10**-3)",
+    ],
+    "bac-d-2015-sc-pc-ex1": [
+        "abs(N(3200/Rational(88)) - Rational(3636, 100)) < 0.01 and close((88 - 32)/Rational(14), 4)",
+        "close(Rational(22, 10)/88, Rational(25, 1000))",
+    ],
+    "bac-d-2015-sc-pc-ex2": [
+        "abs(N(10**Rational(-106, 10)) - Rational(25, 10)*10**-11) < 10**-12 and abs(N(10**Rational(-34, 10)) - 4*10**-4) < 10**-5",
+        "abs(N(Rational(106, 10) - log(Rational(96, 10)*10**-3/(4*10**-4), 10)) - Rational(922, 100)) < 0.005",
+        "abs(N(Rational(114, 10) - log(3, 10)) - Rational(109, 10)) < 0.05",
+        "abs(N(10**-2*20*Rational(365, 10)/Rational(183, 100)) - 4) < 0.02",
+    ],
+    "bac-d-2015-sc-pc-ex4": [
+        "close(Rational(6, 10)/Rational(6, 100), 10) and close(10/Rational(2, 10), 50)",
+        "close(1/Rational(10), Rational(1, 10))",
+        "close(Rational(5, 100) + Rational(2, 10)*4, Rational(85, 100))",
     ],
 }
