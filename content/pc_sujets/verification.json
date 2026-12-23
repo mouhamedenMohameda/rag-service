@@ -1,4 +1,25 @@
 {
+ "PC_C_2017_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2017_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2017_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.925,
+  "mots_retrouves_ocr": 0.986,
+  "mots_exacts_ocr": 0.979,
+  "mots_compares": 629,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,2, valeurs du tableau 3,9/2,5/3,0, exposant -7 et indice M6 présents",
+   "mots absents = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 : questions 1.1 à 1.4 sans titre de partie 1 sur le sujet, gardé tel quel",
+   "« la monté » et « l'autre est faut » sont des coquilles du sujet, gardées",
+   "valeurs de l'enregistrement de l'exercice 3 non relevées (document graphique)"
+  ],
+  "relecteur": null
+ },
  "PC_C_2017_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2017_sn_sujet.pdf",
