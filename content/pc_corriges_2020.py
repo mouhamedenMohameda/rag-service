@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2020 --apply
 """
 
-from pc_chapitres import AB, CIN, LAP, MCU  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, LAP, MCU  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -325,6 +325,263 @@ $$V_B = \frac{C_A V_A}{2C_B} = \frac{0{,}1 \times 20}{2 \times 0{,}1} = 10\ \tex
 """, AB, "fichier")
 
 
+# ═══════════════════════════════ C 2020 — session normale ═════════════════════
+# Fichier PC_C_2020_sn_corrige.pdf : « Correction de Baccalauréat 2020 » avec
+# barème, sans restriction d'auteur → corrigés transcrits, erreurs en note.
+
+_add("bac-c-2020-sn-pc-ex1", r"""
+**Exercice 1 (4pts)**
+
+Afin d'étudier la cinétique de décomposition de l'iodure d'hydrogène HI en diiode et dihydrogène, on place à la date t=0 dans un thermostat maintenu à 380°C des ampoules scellées identiques, contenant chacune la même quantité de matière en iodure d'hydrogène.
+
+À la date t donnée, une ampoule est refroidie rapidement et ouverte.
+
+Le diiode formé à cet instant est mis en solution et dosé par un volume V d'une solution de thiosulfate de sodium $Na_2S_2O_3$, de concentration C.
+
+**1.1.** Pourquoi refroidit-on rapidement l'ampoule ?
+
+**1.2.** Ecrire les demi-équations électroniques des couples oxydants réducteurs et l'équation bilan de la réaction correspondant au dosage. On donne : $E^0_{I_2/I^-} = 0{,}55V$ et $E^0_{S_4O_6^{2-}/S_2O_3^{2-}} = 0{,}08V$
+
+**1.3.** Montrer que la quantité de matière du diiode formée à la date t est donnée par la relation $n(I_2) = \dfrac{CV}{2}$
+
+**2.** Les courbes représentatives de la fonction $C_0=f(t)$ sont données par la figure pour deux températures. Où $C_0$ représente la concentration en diiode.
+
+*D'après la figure :* $C_0$ en $10^{-2}\ \text{mol/L}$, $t$ en min ; les deux courbes partent de l'origine ; la courbe à $\theta = 380\ °C$ est au-dessus de celle à $\theta = 280\ °C$ ; la tangente à l'origine de la courbe à $380\ °C$ passe par le point ($150\ \text{min}$ ; $5$), celle de la courbe à $280\ °C$ par le point ($300\ \text{min}$ ; $5$) (lecture approchée).
+
+**2.1.** Définir la vitesse instantanée de formation du diiode.
+
+**2.2.** Calculer les vitesses de formation du diiode à t=0.
+
+**2.3.** Quel facteur cinétique ces deux expériences mettent-elles en évidence ?
+
+""", r"""
+**1.1.** On refroidit rapidement l'ampoule pour bloquer la décomposition de HI au cours du dosage (la température est un facteur cinétique).
+
+**1.2.** Réaction du dosage. Les demi-équations électroniques : $I_2 + 2e^- \rightarrow 2I^-$ et $2S_2O_3^{2-} \rightarrow S_4O_6^{2-} + 2e^-$.
+
+L'équation-bilan : $I_2 + 2S_2O_3^{2-} \rightarrow 2I^- + S_4O_6^{2-}$ ($I_2$, de potentiel plus élevé, oxyde $S_2O_3^{2-}$).
+
+**1.3.** À l'équivalence, les réactifs sont introduits dans les proportions stœchiométriques de la réaction de dosage : ils sont tous deux intégralement consommés.
+$$\frac{n(I_2)}{1} = \frac{n(S_2O_3^{2-})}{2} \text{ avec } n(S_2O_3^{2-}) = CV \Rightarrow n(I_2) = \frac{CV}{2}$$
+
+**2.1.** La vitesse de formation de $I_2$ à l'instant t est $V_{for}(I_2) = \dfrac{dn(I_2)}{dt}$, avec $n(I_2) = V[I_2]$ ($V$ volume total), soit $V_{for}(I_2) = V\dfrac{d[I_2]}{dt}$ : elle est égale au coefficient directeur de la tangente à la courbe $n(I_2) = f(t)$ au point d'abscisse t. La vitesse volumique de formation de $I_2$ est $V_{vol}(I_2) = \dfrac{d[I_2]}{dt}$.
+
+**2.2.** Les vitesses volumiques de formation de $I_2$ à $t = 0$ (coefficients directeurs des tangentes à l'origine) :
+- pour $\theta = 280\ °C$ : $V_{vol}(I_2) = \dfrac{5 \times 10^{-2}}{300} = 1{,}67 \times 10^{-4}\ \text{mol.L}^{-1}.\text{min}^{-1}$ ;
+- pour $\theta = 380\ °C$ : $V_{vol}(I_2) = \dfrac{5 \times 10^{-2}}{150} = 3{,}33 \times 10^{-4}\ \text{mol.L}^{-1}.\text{min}^{-1}$.
+
+**2.3.** Le facteur cinétique mis en évidence est la température du milieu réactionnel.
+""", CIN, "fichier")
+
+_add("bac-c-2020-sn-pc-ex2", r"""
+**Exercice 2 (3pts)**
+
+**1.** L'acide benzoïque est un corps solide blanc de formule $C_6H_5COOH$; il se trouve dans certaines plantes. On représente cet acide par AH.
+
+On dissout une masse m=122mg de l'acide benzoïque pour obtenir une solution aqueuse $S_A$ de volume V=100mL. On mesure le pH de cette solution et on trouve pH=3,1
+
+**1.1.** Calculer la concentration molaire volumique $C_A$ de la solution $S_A$.
+
+**1.2.** Ecrire l'équation de la réaction entre l'acide et l'eau.
+
+**1.3.** Montrer que la constante pKa du couple $AH/A^-$ peut s'écrire : $pKa=-\log\dfrac{[H_3O^+]^2}{C_A-[H_3O^+]}$.
+
+Calculer pKa.
+
+**2.** On mélange un volume $V_A=40mL$ de la solution $S_A$ d'acide benzoïque avec un volume $V_B=5mL$ d'une solution d'hydroxyde de sodium de concentration $C_B$.
+
+On mesure le pH du mélange et on trouve pH=3,8.
+
+**2.1.** Ecrire l'équation de la réaction réalisée.
+
+**2.2.** Calculer la quantité de matière $n(OH^-)$ qui se trouve dans ce mélange.
+
+On donne: C: 12g/mol; H:1g/mol ; O : 16g/mol.
+
+""", r"""
+**1.1.** $C_A = \dfrac{n}{V} = \dfrac{m}{MV}$ avec $M = 7 \times 12 + 6 \times 1 + 2 \times 16 = 122\ \text{g.mol}^{-1}$ :
+$$C_A = \frac{122 \times 10^{-3}}{122 \times 0{,}1} = 10^{-2}\ \text{mol.L}^{-1}$$
+
+**1.2.** $C_6H_5COOH + H_2O \rightleftharpoons C_6H_5COO^- + H_3O^+$
+
+**1.3.** $pK_a = -\log K_a$ avec $K_a = \dfrac{[H_3O^+][C_6H_5COO^-]}{[C_6H_5COOH]}$.
+
+$[C_6H_5COO^-] \approx [H_3O^+]$ (électroneutralité, $[OH^-]$ négligeable) et $[C_6H_5COOH] = C_A - [C_6H_5COO^-] = C_A - [H_3O^+]$ (conservation de la matière), d'où $K_a = \dfrac{[H_3O^+]^2}{C_A - [H_3O^+]}$ et
+$$pK_a = -\log\frac{[H_3O^+]^2}{C_A - [H_3O^+]}$$
+A.N. : $[H_3O^+] = 10^{-3{,}1}$, $pK_a \approx 4{,}16$.
+
+**2.1.** $C_6H_5COOH + OH^- \rightarrow C_6H_5COO^- + H_2O$
+
+**2.2.** Dans le mélange, $[OH^-] = 10^{pH - 14}$, d'où $n(OH^-) = (V_A + V_B) \times 10^{pH - 14} = 45 \times 10^{-3} \times 10^{-10{,}2} \approx 2{,}84 \times 10^{-12}\ \text{mol}$.
+""", AB, "fichier", note="Écart corrigé en 2.2 : avec VA + VB = 45 mL, n(OH-) ≈ 2,84.10^-12 mol (le fichier donne 3,15.10^-12 mol, valeur obtenue avec 50 mL).")
+
+_add("bac-c-2020-sn-pc-ex3", r"""
+**Exercice 3 (4,5pts)**
+
+On néglige les frottements sauf dans la question 2.
+
+**1.** Un ouvrier exerce sur un solide de masse m, par l'intermédiaire d'une corde inextensible et de masse négligeable faisant l'angle $\beta$, comme l'indique la figure 2, une force constante $\vec{F}$ pour le faire monter à partir du repos d'une position A à une position B distante de d, selon la ligne de plus grande pente d'un plan incliné d'un angle $\alpha$ par rapport à l'horizontale.
+
+**1.1.** Déterminer la nature du mouvement et établir son équation horaire, l'origine des abscisses x étant le point A.
+
+Faire les applications numériques.
+
+On donne :$\cos\beta=0{,}9$, $\sin\beta=0{,}42$, F=152,5 N, m = 25 kg, $\alpha$= 30°.
+
+**1.2.** Sachant que d = 4 m ; calculer le travail de la tension $\vec{T}$ de la corde, lors de son déplacement de la position A à la position B. Préciser son caractère.
+
+**1.3.** Donner les expressions des travaux des autres forces appliquées au solide pendant ce déplacement, en précisant leurs caractères.
+
+**2.** On considère maintenant que le plan incliné exerce sur le solide une force de frottement $\vec{f}$ constante.
+
+On constate que l'ouvrier doit exercer une force F'=162,5N pour déplacer le solide de A vers B avec la même accélération. Déduire la valeur de cette force de frottement.
+
+**3.** Etablir en fonction de x, les expressions des énergies potentielle de pesanteur $E_P(x)$, cinétique Ec(x) et mécanique $E_m(x)$ du solide lorsque ce dernier occupe une position d'abscisse x quelconque entre A et B.
+
+L'origine de l'énergie potentielle de pesanteur est le plan horizontal passant par le point B.
+
+**4.** Lorsque le solide passe en B la force $\vec{F}$ exercée par l'ouvrier est supprimée ; il continue alors son mouvement pour atteindre le point C avec une vitesse nulle. En déduire la distance BC.
+
+""", r"""
+**1.1.** Appliquons la R.F.D. : $\vec{P} + \vec{R} + \vec{F} = m\vec{a}$. Par la projection sur le sens du mouvement : $F\cos\beta - mg\sin\alpha = ma$, d'où
+$$a = \frac{F\cos\beta}{m} - g\sin\alpha = \frac{152{,}5 \times 0{,}9}{25} - 10 \times 0{,}5 = 0{,}49\ \text{m.s}^{-2}$$
+Le mouvement est donc rectiligne uniformément varié, avec $x_0 = 0$ et $V_0 = 0$ : l'équation horaire du mouvement est $x = 0{,}245\,t^2$.
+
+**1.2.** Le travail de la force exercée par la corde : $W_{A \to B}(\vec{F}) = Fd\cos\beta = 152{,}5 \times 4 \times 0{,}9 = 549\ \text{J}$ : c'est un travail moteur.
+
+**1.3.** $W_{A \to B}(\vec{P}) = -mgd\sin\alpha = -25 \times 10 \times 4 \times 0{,}5 = -500\ \text{J}$ : c'est un travail résistant.
+
+$W_{A \to B}(\vec{R}) = 0$ ($\vec{R}$ perpendiculaire au déplacement) : c'est un travail nul.
+
+**2.** Appliquons la R.F.D. dans ce cas : $\vec{P} + \vec{N} + \vec{F}' + \vec{f} = m\vec{a}$. Par la projection sur le sens du mouvement : $F'\cos\beta - mg\sin\alpha - f = ma$, d'où
+$$f = F'\cos\beta - m(g\sin\alpha + a) = 162{,}5 \times 0{,}9 - 25 \times (5 + 0{,}49) = 9\ \text{N}$$
+
+**3.** $E_p(x) = -mg(d - x)\sin\alpha \Rightarrow E_p(x) = mg\sin\alpha\,x - mgd\sin\alpha$ ; A.N. : $E_p(x) = 125x - 500$ (en J).
+
+$E_c = \dfrac{1}{2}mV^2$ avec $V^2 = 2ax = 2\left(\dfrac{F\cos\beta}{m} - g\sin\alpha\right)x$, d'où $E_c(x) = (F\cos\beta - mg\sin\alpha)x$ ; A.N. : $E_c(x) = 12{,}25x$.
+
+$E_m = E_c + E_p \Rightarrow E_m(x) = F\cos\beta\,x - mgd\sin\alpha$ ; A.N. : $E_m(x) = 137{,}25x - 500$.
+
+**4.** Au cours du mouvement entre B et C, le système (solide-Terre) est conservatif : $E_m = cste$. $E_m(B) = (F\cos\beta - mg\sin\alpha)d$ et $E_m(C) = mgBC\sin\alpha$ ; $E_m(C) = E_m(B) \Rightarrow$
+$$BC = \frac{(F\cos\beta - mg\sin\alpha)d}{mg\sin\alpha} = \frac{12{,}25 \times 4}{125} = 0{,}392\ \text{m}$$
+""", CH, "fichier", note="Écart corrigé en 1.3 : W(P) = −mgd sin α = −500 J (le fichier écrit −125 J, valeur de mg sin α) ; les expressions de 3 du fichier (Ep = 125x − 500) confirment −500 J.")
+
+_add("bac-c-2020-sn-pc-ex4", r"""
+**Exercice 4 (4,5pts)**
+
+Le poids de l'électron sera négligeable devant les autres forces appliquées.
+
+**1.** Un faisceau d'électrons est émis sans vitesse par une cathode C et accéléré par une anode A à l'aide d'une différence de potentiel $U_0=V_A-V_C$.
+
+**1.1.** Déterminer le signe de $U_0$ appliquée entre C et A et calculer sa valeur si $AC=d_0=3cm$ et $E=6.10^3V/m$.
+
+**1.2.** Calculer la vitesse $V_0$ de l'électron lorsqu'il arrive en O'.
+
+On donne : $e=1{,}6.10^{-19}C$, $m=9.10^{-31}kg$.
+
+**2.** En O, les électrons pénètrent avec la vitesse $\vec{V}_0$ dans une zone où règne un champ électrique dû à une tension U existant entre deux plaques $P_1$ et $P_2$ de longueur $l$ et distantes de d. (voir fig3)
+
+**2.1.** Etablir l'expression de l'équation de la trajectoire de l'électron entre les plaques. Donner cette expression en fonction de $U_0$, U et d.
+
+Préciser sa nature.
+
+**2.2.** Déterminer la valeur de la tension U si la déviation angulaire électrique est telle que $\tan\alpha=0{,}3$. On donne : $l$=d=4cm.
+
+**3.** On remplace le champ électrique $\vec{E}$ par un champ magnétique $\vec{B}$ crée dans une zone carré MNPQ de coté a=4cm.
+
+Les électrons pénètrent dans cette zone au point O avec la vitesse $\vec{V}_0$. (Voir fig4).
+
+**3.1.** Déterminer la nature du mouvement de l'électron dans le champ magnétique $\vec{B}$.
+
+Donner l'expression du rayon de la trajectoire en fonction de m, e, B et $U_0$.
+
+**3.2.** Déterminer la valeur de la déviation angulaire magnétique $\alpha'$ si les électrons sortent entre P et N. On donne : $B=2{,}25.10^{-4}T$.
+
+**3.3.** Quelle est la valeur de B pour que l'électron effectue un quart de cercle ?
+
+""", r"""
+**1.1.** Les électrons, de charge $-e$, sont accélérés vers la plaque A par des charges positives et repoussés par les charges négatives de la plaque C : nécessairement $U_0 = V_A - V_C > 0$, c'est une tension positive.
+
+$U_0 = Ed_0 = 6 \times 10^3 \times 3 \times 10^{-2} = 180\ \text{V}$.
+
+**1.2.** Appliquons le théorème de l'énergie cinétique entre C et A : $\Delta E_c = W_{\vec{F}}$, soit $\dfrac{1}{2}mV_0^2 - 0 = q(V_C - V_A) = -e(-U_0)$, d'où
+$$V_0 = \sqrt{\frac{2eU_0}{m}} = \sqrt{\frac{2 \times 1{,}6 \times 10^{-19} \times 180}{9 \times 10^{-31}}} = 8 \times 10^6\ \text{m.s}^{-1}$$
+
+**2.1.** $t = 0$ est l'instant de pénétration entre les plaques $P_1$ et $P_2$ en O : $x_0 = 0$, $y_0 = 0$, $V_{0x} = V_0$, $V_{0y} = 0$. La seule force appliquée est la force électrostatique $\vec{F} = q\vec{E}$, dirigée vers $P_1$ ; alors $\vec{F} = m\vec{a}$ d'où
+$$a_x = 0 \quad ; \quad a_y = \frac{eE}{m} = \frac{eU}{md}$$
+$V_x = V_0$ et $V_y = \dfrac{eU}{md}t$ ; les équations horaires sont $x = V_0t$ et $y = \dfrac{eU}{2md}t^2$.
+
+L'équation de la trajectoire est $y = \dfrac{eU}{2mdV_0^2}x^2$ avec $0 \leq x \leq l$ ; on a $V_0^2 = \dfrac{2eU_0}{m}$, d'où $y = \dfrac{U}{4dU_0}x^2$. La trajectoire est un arc de parabole.
+
+**2.2.** La particule est déviée d'un angle $\alpha$ tel que $\tan\alpha = \left(\dfrac{dy}{dx}\right)_{x = l} = \dfrac{2y_M}{l} = \dfrac{Ul}{2dU_0}$, donc
+$$U = \frac{2dU_0\tan\alpha}{l} = 2 \times 180 \times 0{,}3 = 108\ \text{V} \quad (l = d)$$
+
+**3.1.** La particule pénètre dans le champ en O à $t = 0$ ; la seule force appliquée est la force magnétique $\vec{F} = q\vec{V} \wedge \vec{B}$. R.F.D. : $\vec{F} = m\vec{a} \Rightarrow \vec{a} = \dfrac{q}{m}\vec{V} \wedge \vec{B}$.
+- Projetons sur la tangente : $a_t = 0 \Rightarrow V = V_0$, le mouvement est uniforme.
+- Le vecteur accélération est normal : $a = \dfrac{|q|VB}{m} = \dfrac{V_0^2}{R} \Rightarrow R = \dfrac{mV_0}{eB} = cste$.
+
+La trajectoire est circulaire et le mouvement est circulaire uniforme. Avec $V_0 = \sqrt{\dfrac{2eU_0}{m}}$ : $R = \dfrac{1}{B}\sqrt{\dfrac{2mU_0}{e}}$.
+
+**3.2.** Les électrons sortent entre P et N, après avoir traversé la largeur $a$ du champ : $\sin\alpha' = \dfrac{a}{R} = aB\sqrt{\dfrac{e}{2mU_0}} = 0{,}2 \Rightarrow \alpha' \approx 11{,}5°$.
+
+**3.3.** Pour que l'électron effectue un quart de cercle, il faut (O étant au milieu du côté d'entrée) $R = \dfrac{a}{2} = 2\ \text{cm}$ :
+$$B = \frac{1}{R}\sqrt{\frac{2mU_0}{e}} = \frac{1}{0{,}02}\sqrt{\frac{2 \times 9 \times 10^{-31} \times 180}{1{,}6 \times 10^{-19}}} = 2{,}25 \times 10^{-3}\ \text{T}$$
+""", MCU, "fichier", chapitres=[LAP])
+
+_add("bac-c-2020-sn-pc-ex5", r"""
+**Exercice 5 (4pts)**
+
+On place une tige en cuivre PP' de longueur $l$=10cm de masse $m_t=15g$ sur deux rails AB et A'B' conducteurs parallèles séparés par une distance d=5cm.
+
+On relie les extrémités B et B' des rails à un générateur.
+
+On place le circuit dans un champ magnétique uniforme dont le vecteur $\vec{B}$ reste vertical.
+
+Quand on fait passer un courant dans la tige, on constate qu'elle glisse sur les rails.
+
+Pour conserver l'équilibre de la tige on la relie à l'extrémité d'un fil de masse négligeable qui passe sur la gorge d'une poulie de masse également négligeable; l'autre extrémité est attachée à une masse m comme l'indique la figure5.
+
+On rappelle que les valeurs des tensions aux extrémités d'un fil de masse négligeable passant dans la gorge d'une poulie de masse également négligeable sont égales.
+
+**1.** Déterminer le sens de $\vec{B}$ pour que la tige soit en équilibre. Exprimer alors l'intensité B du champ magnétique en fonction de l'intensité I du courant, de la masse m, de la distance d et de g.
+
+**2.** On fait varier l'intensité du courant et on accroche chaque fois à l'extrémité du fil une masse marquée pour conserver l'équilibre. L'étude expérimentale a permis d'établir le tableau ci-contre :
+
+| I(A) | 0 | 0,5 | 1 | 1,5 | 2 | 2,5 | 3 |
+|---|---|---|---|---|---|---|---|
+| $m.10^{-3}$(kg) | 0 | 0,15 | 0,3 | 0,45 | 0,6 | 0,75 | 0,9 |
+
+**2.1.** Représenter graphiquement m=f(I) les variations de la masse en fonction de l'intensité I.
+
+On utilisera l'échelle : 1cm $\rightarrow$0,5A et 1cm $\rightarrow 0{,}15.10^{-3}$ kg.
+
+**2.2.** Trouver l'équation de la courbe.
+
+**2.3.** En déduire l'intensité B du champ magnétique.
+
+**3.** On décroche le fil de la tige et on donne à l'intensité du courant la valeur I=15A. Pour conserver l'équilibre, on incline les rails d'un angle $\alpha$ par rapport à l'horizontale. Calculer $\alpha$.
+
+""", r"""
+**1.** Pour que la tige soit en équilibre, il faut que la force électromagnétique $\vec{F}$ soit dirigée vers la droite (sens opposé à la tension $\vec{T}$ du fil) avec $\vec{F} = I\vec{l} \wedge \vec{B}$ ; d'après la règle de la main droite, $\vec{B}$ est dirigé vers le haut (ascendant).
+
+À l'équilibre :
+- pour la tige : $\vec{P}_t + \vec{R} + \vec{T} + \vec{F} = \vec{0}$ ; par la projection sur l'horizontale, $T = IdB$ (seule la longueur d de la tige entre les rails est parcourue par le courant) ;
+- pour la masse : $\vec{P} + \vec{T}' = \vec{0} \Rightarrow T' = mg$.
+
+Mais $T = T' \Rightarrow IdB = mg$, alors $B = \dfrac{mg}{Id}$.
+
+**2.1.** Le graphe $m = f(I)$, tracé avec les points du tableau, est une droite passant par l'origine ; elle passe par $(1\ \text{A}\ ;\ 0{,}30 \times 10^{-3}\ \text{kg})$ et $(3\ \text{A}\ ;\ 0{,}90 \times 10^{-3}\ \text{kg})$.
+
+**2.2.** $m = f(I)$ est une fonction linéaire de la forme $m = aI$, avec $a = \dfrac{0{,}3 \times 10^{-3}}{1} = 3 \times 10^{-4}\ \text{kg.A}^{-1}$, d'où $m = 3 \times 10^{-4}I$.
+
+**2.3.** On a $IdB = mg \Rightarrow m = \dfrac{dB}{g}I$, alors $\dfrac{dB}{g} = a$, donc
+$$B = \frac{ag}{d} = \frac{3 \times 10^{-4} \times 10}{0{,}05} = 6 \times 10^{-2}\ \text{T}$$
+
+**3.** À l'équilibre : $\vec{P}_t + \vec{R} + \vec{F} = \vec{0}$ ($\vec{F}$ reste horizontale, car $\vec{B}$ est vertical). Par la projection sur la direction des rails : $m_tg\sin\alpha = IdB\cos\alpha$, d'où
+$$\tan\alpha = \frac{IdB}{m_tg} = \frac{15 \times 0{,}05 \times 6 \times 10^{-2}}{0{,}015 \times 10} = 0{,}3 \Rightarrow \alpha \approx 16{,}7°$$
+""", LAP, "fichier", note="Le graphe du fichier est décrit en mots (droite passant par l'origine) ; on prend g = 10 m/s² comme le fichier.")
+
+
 CHECKS = {
     "bac-d-2020-sn-pc-ex1": [
         "abs(N(Rational(5, 100)/300) - Rational(166, 1000000)) < 0.000001",
@@ -352,5 +609,25 @@ CHECKS = {
         "close(Rational(1, 10)*Rational(208, 10)/20, Rational(104, 1000))",
         "abs(N(Rational(104, 100)*60*100/(Rational(101, 100)*1000)) - Rational(618, 100)) < 0.005",
         "close(Rational(1, 10)*20/(2*Rational(1, 10)), 10)",
+    ],
+    "bac-c-2020-sn-pc-ex1": [
+        "abs(N(5*10**-2/300) - Rational(167, 100)*10**-4) < 10**-6 and abs(N(5*10**-2/150) - Rational(333, 100)*10**-4) < 10**-6",
+    ],
+    "bac-c-2020-sn-pc-ex2": [
+        "close(7*12 + 6 + 32, 122) and close(122*10**-3/(122*Rational(1, 10)), 10**-2) and abs(N(-log(10**(-Rational(62, 10))/(10**-2 - 10**(-Rational(31, 10))), 10)) - Rational(416, 100)) < 0.01",
+        "abs(N(45*10**-3*10**(-Rational(102, 10))) - Rational(284, 100)*10**-12) < 10**-14",
+    ],
+    "bac-c-2020-sn-pc-ex3": [
+        "close(Rational(1525, 10)*Rational(9, 10)/25 - 5, Rational(49, 100)) and close(Rational(1525, 10)*4*Rational(9, 10), 549) and close(25*10*4*Rational(1, 2), 500)",
+        "close(Rational(1625, 10)*Rational(9, 10) - 25*(5 + Rational(49, 100)), 9) and close(Rational(1525, 10)*Rational(9, 10) - 125, Rational(1225, 100))",
+        "close(Rational(1225, 100)*4/125, Rational(392, 1000))",
+    ],
+    "bac-c-2020-sn-pc-ex4": [
+        "close(6*10**3*3*Rational(1, 100), 180) and close(sqrt(2*Rational(16, 10)*10**-19*180/(9*10**-31)), 8*10**6) and close(2*180*Rational(3, 10), 108)",
+        "close(Rational(4, 100)*Rational(225, 100)*10**-4*sqrt(Rational(16, 10)*10**-19/(2*9*10**-31*180)), Rational(2, 10)) and abs(N(asin(Rational(2, 10))*180/pi) - Rational(115, 10)) < 0.05",
+        "close(1/Rational(2, 100)*sqrt(2*9*10**-31*180/(Rational(16, 10)*10**-19)), Rational(225, 100)*10**-3)",
+    ],
+    "bac-c-2020-sn-pc-ex5": [
+        "close(3*10**-4*10/Rational(5, 100), 6*10**-2) and close(15*Rational(5, 100)*6*10**-2/(Rational(15, 1000)*10), Rational(3, 10)) and abs(N(atan(Rational(3, 10))*180/pi) - Rational(167, 10)) < 0.05",
     ],
 }
