@@ -54,9 +54,12 @@ def test_reponses_servies(path):
         if r["exercice_numero"] not in c["exercices"]:
             continue
         items = [it for be in bank.exercises if be.exo is r for it in be.questions]
-        answered = [it for it in items if not it.no_answer]
-        # la plupart des questions ont leur réponse (les autres : questions-titres « 2- … : a- b- »)
-        assert len(answered) >= 0.6 * len(items), (r["id"], len(answered), len(items))
+        done = {it.key for it in items if not it.no_answer}
+        # la plupart des questions ont leur réponse ; les autres sont des questions-titres
+        # (« 2- … : a- b- ») ou des propositions de QCM (« a- … ») dont la question a la réponse
+        covered = [it for it in items if it.key in done or it.key.rsplit(".", 1)[0] in done
+                   or any(k.startswith(it.key + ".") for k in done)]
+        assert len(covered) >= 0.8 * len(items), (r["id"], len(covered), len(items))
         res = qb.match_questions(r["ennonce_complet"], r["filiere_id"], "svt", bank=bank)
         served = [q for q in res["questions"] if q["match"]]
         assert served, r["id"]
