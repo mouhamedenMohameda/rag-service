@@ -3821,3 +3821,193 @@ d'où $A_n = \dfrac{1}{2n}\left[(4 + \sin n - \cos n)e^{1+n} - 3e\right]$.
     "all(integ(sin(k*x)*exp(1 + k*x), 0, 1, ((sin(k) - cos(k))*exp(1 + k) + E)/(2*k)) and integ(cos(k*x)*exp(1 + k*x), 0, 1, ((sin(k) + cos(k))*exp(1 + k) - E)/(2*k)) for k in [1, 3])",
     "all(integ((2 + sin(k*x))*exp(1 + k*x), 0, 1, ((4 + sin(k) - cos(k))*exp(1 + k) - 3*E)/(2*k)) for k in [1, 2, 5])",
 ])
+
+_add("bac-c-2002-sn-math-ex2", SIM, r"""
+**1. a)** Figure illustrant les données et répondant à certaines questions : le triangle $ABC$, les cercles $\Sigma$ et $\Gamma$, le point $G$, le point $D$, les carrés $M'GMR$ et $N'GNS$ (figure du corrigé non reproduite).
+
+**b)** $ABGC$ est un carré (car c'est un losange ayant un angle droit : $BA = BG = CA = CG$ et $\widehat{BAC} = \dfrac{\pi}{2}$). On a $GA = GD$ et $(\overrightarrow{GA}, \overrightarrow{GD}) = \dfrac{\pi}{2}\ [2\pi]$, ainsi que $GC = GB$ et $(\overrightarrow{GC}, \overrightarrow{GB}) = \dfrac{\pi}{2}\ [2\pi]$ ; comme $AC = DB$ et $\overrightarrow{AC} \neq \overrightarrow{DB}$, il existe une unique rotation $r$ transformant $A$ en $D$ et $C$ en $B$ : d'où $r$ est la rotation de centre $G$ et d'angle $\dfrac{\pi}{2}$.
+
+**2. a)** $s$ est la similitude directe transformant $M$ en $R$ et $N$ en $S$. Les quadrilatères $M'GMR$ et $N'GNS$ étant des carrés (avec $M' = r(M)$ et $N' = r(N)$), nous en déduisons que $s$ est la similitude de centre $G$, de rapport $\sqrt{2}$ et d'angle $\dfrac{\pi}{4}$ ($\overrightarrow{GR} = \overrightarrow{GM} + \overrightarrow{GM'}$ et $\overrightarrow{GS} = \overrightarrow{GN} + \overrightarrow{GN'}$).
+
+**b)** Nous savons que $(MN)$ passe par un point fixe qui est $C$, car $M$ et $N$ appartiennent à $\Gamma$ et le triangle $MNG$ est rectangle en $G$ ($(GM) \perp (GM')$) : $[MN]$ est un diamètre de $\Gamma$.
+
+De plus, on a $s\big((MN)\big) = (RS)$, donc $(RS)$ passe par un point fixe qui est le point $s(C)$. Or $s(C) = A$, car le triangle $GCA$ est rectangle isocèle en $C$ ($GA = \sqrt{2}\,GC$ et $(\overrightarrow{GC}, \overrightarrow{GA}) = \dfrac{\pi}{4}$). Donc $(RS)$ passe par $A$.
+
+**3. a)** On a : $s'$ : $\begin{cases} D \mapsto B \\ B \mapsto C \\ I \mapsto I \end{cases}$ ; alors le rapport de $s'$ est : $k = \dfrac{BC}{DB} = \sqrt{2}$ ; son angle a une mesure $\alpha = (\overrightarrow{DB}, \overrightarrow{BC}) = (\overrightarrow{BA}, \overrightarrow{BC}) = -\dfrac{\pi}{4}$.
+
+**b)** On a : $\begin{cases} (\overrightarrow{ID}, \overrightarrow{IB}) = -\dfrac{\pi}{4}\ [2\pi] \\ (\overrightarrow{GD}, \overrightarrow{GB}) = -\dfrac{\pi}{4}\ [2\pi] \end{cases} \Rightarrow (\overrightarrow{ID}, \overrightarrow{IB}) = (\overrightarrow{GD}, \overrightarrow{GB})\ [\pi]$ ;
+
+comme $(\overrightarrow{ID}, \overrightarrow{IB}) = -\dfrac{\pi}{4}\ [2\pi]$ et $(\overrightarrow{IB}, \overrightarrow{IC}) = -\dfrac{\pi}{4}\ [2\pi]$ ($s'(B) = C$) :
+
+$(\overrightarrow{ID}, \overrightarrow{IC}) = (\overrightarrow{ID}, \overrightarrow{IB}) + (\overrightarrow{IB}, \overrightarrow{IC}) = -\dfrac{\pi}{2}$ ; or $(\overrightarrow{AD}, \overrightarrow{AC}) = \dfrac{\pi}{2}\ [2\pi]$. Donc $(\overrightarrow{ID}, \overrightarrow{IC}) = (\overrightarrow{AD}, \overrightarrow{AC})\ [\pi]$.
+
+**c)** On a : $(\overrightarrow{ID}, \overrightarrow{IB}) = (\overrightarrow{GD}, \overrightarrow{GB})\ [\pi] \Rightarrow I$ appartient au cercle circonscrit à $BDG$ ;
+
+$(\overrightarrow{ID}, \overrightarrow{IC}) = (\overrightarrow{AD}, \overrightarrow{AC})\ [\pi] \Rightarrow I$ appartient au cercle circonscrit à $ACD$.
+
+Donc $I$ appartient à l'intersection des cercles circonscrits respectivement à $BDG$ et à $ACD$ (autre que $D$).
+
+Nous avons $(\overrightarrow{ID}, \overrightarrow{IC}) = -\dfrac{\pi}{2}$ et $(\overrightarrow{AD}, \overrightarrow{AC}) = \dfrac{\pi}{2}$ : $I$ est sur le cercle de diamètre $[CD]$, symétrique de $A$ par rapport au centre de ce cercle ; donc $ACID$ est un rectangle.
+
+**4.** $f = s \circ s'$ a pour rapport le produit des rapports de $s$ et de $s'$ ($\sqrt{2} \times \sqrt{2} = 2$) et pour angle la somme des angles ($\dfrac{\pi}{4} - \dfrac{\pi}{4} = 0$) : $f$ est une homothétie de rapport $2$.
+
+En plus on a $f(D) = s(B) = D$ (car $GD = \sqrt{2}\,GB$ et $(\overrightarrow{GB}, \overrightarrow{GD}) = \dfrac{\pi}{4}$), donc le centre de $f$ est $D$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 172-173 ; l'exercice 1 de ce sujet, de géométrie dans l'espace, n'est pas encore dans la base). "
+           "Erreurs du corrigé corrigées : en 1.b) il écrit « ABCD est un carré » (D est le point diamétralement opposé à A sur Σ) : le carré est ABGC ; "
+           "en 2.b) il conclut « (RS) passe par C » après avoir montré que (RS) passe par s(C) = A : le point fixe est A. "
+           "Compléments : les égalités qui caractérisent r en 1.b), l'expression de s en 2.a), la justification du rectangle en 3.c) et de s(B) = D en 4). "
+           "Contrôlé sur A = 0, B = 1, C = i : G = 1 + i, D = 2, r(z) = i(z − G) + G, s(z) = (1 + i)(z − G) + G, s′(z) = (1 − i)z − 1 + 2i, I = 2 + i."),
+   checks=[
+    "(lambda G: close(I*(0 - G) + G, 2) and close(I*(I - G) + G, 1) and close(Abs(G - 1), 1) and close(Abs(G - I), 1))(1 + I)",
+    "(lambda G, M: (lambda Mp: (lambda R: close(R - G, (1 + I)*(M - G)))(M + Mp - G))(I*(M - G) + G))(1 + I, I + exp(I*Rational(7, 5)))",
+    "(lambda G, M: (lambda Mp: (lambda N: close(Abs(N - I), 1) and close(N + M, 2*I))(2*I - M))(I*(M - G) + G))(1 + I, I + exp(I*Rational(7, 5)))",
+    "(lambda G: close((1 + I)*(I - G) + G, 0) and close((1 + I)*(1 - G) + G, 2))(1 + I)",
+    "close((1 - I)*2 - 1 + 2*I, 1) and close((1 - I)*1 - 1 + 2*I, I) and close((1 - I)*(2 + I) - 1 + 2*I, 2 + I) and close(Abs(1 - I), sqrt(2)) and close(arg(1 - I), -pi/4)",
+    "close((2 + I) - 2, I - 0) and close(re((2 - 0)*conjugate(I - 0)), 0)",
+    "(lambda G: close((1 + I)*((1 - I)*Rational(3, 7) - 1 + 2*I - G) + G - 2, 2*(Rational(3, 7) - 2)))(1 + I)",
+])
+
+_add("bac-c-2002-sn-math-ex3", FN, r"""
+**Partie A**
+
+**1.** Étude de la continuité et de la dérivabilité à droite de $0$.
+
+- $\lim\limits_{x \to 0^+} f(x) = \lim\limits_{x \to 0^+} \dfrac{1}{\ln x} = 0 = f(0) \iff f$ est continue à droite de $0$.
+- $\lim\limits_{x \to 0^+} \dfrac{f(x) - f(0)}{x} = \lim\limits_{x \to 0^+} \dfrac{\frac{1}{\ln x} - 0}{x} = \lim\limits_{x \to 0^+} \dfrac{1}{x\ln x} = -\infty \Rightarrow f$ n'est pas dérivable à droite de $0$ ($C_0$ admet une demi-tangente verticale à l'origine).
+
+Limites aux bornes de $D_f$ :
+
+- $\lim\limits_{x \to 1^-} f(x) = -\infty$ car $\lim\limits_{x \to 1^-} \ln x = 0^-$ ;
+- $\lim\limits_{x \to 1^+} f(x) = +\infty$ car $\lim\limits_{x \to 1^+} \ln x = 0^+$ ;
+- $\lim\limits_{x \to +\infty} f(x) = 0$ car $\lim\limits_{x \to +\infty} \ln x = +\infty$.
+
+Dérivée et sens de variation de $f$ : $f'(x) = \dfrac{-\frac{1}{x}}{(\ln x)^2} = -\dfrac{1}{x(\ln x)^2} < 0$.
+
+**2.** Tableau de variations :
+
+| $x$ | $0$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f'(x)$ | | $-$ | ‖ | $-$ | |
+| $f(x)$ | $0$ | $\searrow$ | $-\infty$ ‖ $+\infty$ | $\searrow$ | $0$ |
+
+**3.** Il s'agit de calculer $f''(x)$ et d'étudier son signe :
+
+$$f''(x) = -\left(\dfrac{1}{x(\ln x)^2}\right)' = \dfrac{(2 + \ln x)\ln x}{x^2(\ln x)^4} = \dfrac{2 + \ln x}{x^2(\ln x)^3}.$$
+
+Tableau de signe :
+
+| $x$ | $0$ | | $\dfrac{1}{e^2}$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $2 + \ln x$ | | $-$ | $0$ | $+$ | | $+$ | |
+| $\ln x$ | | $-$ | | $-$ | ‖ | $+$ | |
+| $f''(x)$ | | $+$ | $0$ | $-$ | ‖ | $+$ | |
+
+$f''$ s'annule en changeant de signe en $\dfrac{1}{e^2}$ : le point d'abscisse $\dfrac{1}{e^2}$, de coordonnées $\left(\dfrac{1}{e^2} ; -\dfrac{1}{2}\right)$, est un point d'inflexion de $C_0$.
+
+**4.** Construction de $C_0$ : asymptotes $x = 1$ et $y = 0$, demi-tangente verticale en $O$, point d'inflexion $\left(e^{-2} ; -\dfrac{1}{2}\right)$ (figure du corrigé non reproduite).
+
+**Partie B**
+
+**1.** Soit $M_n(x' ; y') \in C_n$, d'où $y' = \dfrac{e^n}{-n + \ln x'} = \dfrac{e^n}{\ln\frac{x'}{e^n}}$, d'où $\dfrac{1}{e^n}y' = \dfrac{1}{\ln\left(\frac{x'}{e^n}\right)}$. On pose : $\begin{cases} x = \dfrac{1}{e^n}x' \\ y = \dfrac{1}{e^n}y' \end{cases} \iff \begin{cases} x' = e^nx \\ y' = e^ny \end{cases}$ ; alors $y = \dfrac{1}{\ln x} = f(x)$.
+
+Donc $M_n(x' ; y') \in C_n$ est l'image du point $M(x ; y) \in C_0$ par l'homothétie $h_n$ de centre $O$ et de rapport $e^n$.
+
+**2.** Tableau de variations de $f_n$ : étant donné la propriété de l'homothétie (de rapport positif), nous en déduisons le tableau de variations de $f_n$ comme suit :
+
+| $x$ | $0$ | | $e^n$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f_n'(x)$ | | $-$ | ‖ | $-$ | |
+| $f_n(x)$ | $0$ | $\searrow$ | $-\infty$ ‖ $+\infty$ | $\searrow$ | $0$ |
+
+**3.** On a : $f_{n+1}(ex) = \dfrac{e^{n+1}}{-n - 1 + \ln(ex)} = e \times \dfrac{e^n}{-n + \ln x} = e \times f_n(x)$ ; donc le point $(ex ; ey)$ est sur $C_{n+1}$ dès que $(x ; y)$ est sur $C_n$ : $C_{n+1} = h_{(O ; e)}(C_n) = h_1(C_n)$.
+
+**4. a)** On pose : $f_{n+1}(x) = f_n(x) \iff \dfrac{e^{n+1}}{-n - 1 + \ln x} = \dfrac{e^n}{-n + \ln x} \iff e(-n + \ln x) = -n - 1 + \ln x$
+
+$\iff (e - 1)\ln x = n(e - 1) - 1 \iff \ln x = n - \dfrac{1}{e - 1} \iff x = e^{n - \frac{1}{e-1}}$,
+
+d'où $y_n = \dfrac{e^n}{-n + n - \frac{1}{e-1}} = -e^n(e - 1) \Rightarrow M_n\left(e^{n - \frac{1}{e-1}} ; -e^n(e - 1)\right) \in C_n \cap C_{n+1}$.
+
+**b)** Comme $M_n\left(e^{n - \frac{1}{e-1}} ; -e^n(e - 1)\right)$, on a : $x_n = e^{n - \frac{1}{e-1}} \iff e^n = x_ne^{\frac{1}{e-1}}$ ; donc $y_n = (1 - e)e^{\frac{1}{e-1}}x_n$.
+
+On en déduit que $M_n$ appartient à la droite fixe d'équation : $y = (1 - e)e^{\frac{1}{e-1}}x$ ; elle passe par $O$.
+
+**c)** Allure de $C_n$ et $C_{n+1}$ (figure du corrigé non reproduite). Le tableau suivant donne la position relative de $C_{n+1}$ et $C_n$ :
+
+| $x$ | $0$ | | $x_n$ | | $e^n$ | | $e^{n+1}$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|---|---|
+| Position | | $C_n$ au-dessus de $C_{n+1}$ | | $C_{n+1}$ au-dessus de $C_n$ | | $C_n$ au-dessus de $C_{n+1}$ | | $C_{n+1}$ au-dessus de $C_n$ | |
+
+**5.** On a : $g(x) = \dfrac{e}{-1 + \ln x} = f_1(x)$, et $g(ex) = \dfrac{e}{\ln x} = e \times f(x)$, d'où $\Gamma = h_{(O ; e)}(C_0)$ (c'est-à-dire que $\Gamma$ est l'image de $C_0$ par l'homothétie de centre $O$ et de rapport $e$). On en déduit donc facilement la construction de $\Gamma$ à partir de celle de $C_0$ (figure du corrigé non reproduite).
+
+**Partie C**
+
+**1.** Soit $u(x) = e^{x-1} - x$ ; on a $u'(x) = e^{x-1} - 1 \geq 0$ pour $x \geq 1$, d'où le tableau de variations de $u$ :
+
+| $x$ | $1$ | | $+\infty$ |
+|---|---|---|---|
+| $u'(x)$ | | $+$ | |
+| $u(x)$ | $0$ | $\nearrow$ | $+\infty$ |
+
+On en déduit donc que : pour $x \geq 1$, $e^{x-1} \geq x$.
+
+D'autre part, la fonction $f$ définie au départ est continue sur $[x ; e^{x-1}] \subset ]1 ; +\infty[$ pour $x > 1$, d'où l'existence de $F(x)$ pour $x \geq 1$ ($F(1) = 0$ par définition).
+
+**2. a)** Pour $x > 1$, on a : $x \leq t \leq e^{x-1} \iff \ln x \leq \ln t \leq x - 1 \iff \dfrac{1}{x - 1} \leq \dfrac{1}{\ln t} \leq \dfrac{1}{\ln x}$
+
+$$\Rightarrow \int_x^{e^{x-1}} \dfrac{1}{x - 1}\,dt \leq \int_x^{e^{x-1}} \dfrac{1}{\ln t}\,dt \leq \int_x^{e^{x-1}} \dfrac{1}{\ln x}\,dt \iff \dfrac{1}{x - 1}\big[t\big]_x^{e^{x-1}} \leq F(x) \leq \dfrac{1}{\ln x}\big[t\big]_x^{e^{x-1}}$$
+
+$$\iff \dfrac{e^{x-1} - x}{x - 1} \leq F(x) \leq \dfrac{e^{x-1} - x}{\ln x}\quad (*).$$
+
+**b)** On pose $p(x) = e^{x-1} - x$, d'où $p$ est dérivable sur $\mathbb{R}$ et on a : $p'(x) = e^{x-1} - 1$.
+
+- $\lim\limits_{x \to 1} \dfrac{e^{x-1} - x}{x - 1} = \lim\limits_{x \to 1} \dfrac{p(x) - p(1)}{x - 1} = p'(1) = 0$.
+- De même $\lim\limits_{x \to 1} \dfrac{e^{x-1} - x}{\ln x} = \lim\limits_{x \to 1} \dfrac{p(x) - p(1)}{x - 1} \times \dfrac{x - 1}{\ln x} = p'(1) \times 1 = 0$.
+
+Donc $\lim\limits_{x \to 1^+} F(x) = 0 = F(1)$ ; d'où la continuité de $F$ (à droite) en $x = 1$.
+
+**3. a)** Calcul de $G'(x)$ et $G''(x)$ sur $[2 ; +\infty[$. Soit $\Phi$ une primitive de $f$ sur $]1 ; +\infty[$ ; on a : $G(x) = \big[\Phi(t)\big]_x^{e^{x-1}} = \Phi(e^{x-1}) - \Phi(x)$, d'où $G'(x) = e^{x-1}f(e^{x-1}) - f(x)$ ; donc
+
+$$G'(x) = \dfrac{e^{x-1}}{x - 1} - \dfrac{1}{\ln x}\ \text{et}\ G''(x) = \dfrac{e^{x-1}(x - 1) - e^{x-1}}{(x - 1)^2} - \dfrac{-\frac{1}{x}}{(\ln x)^2} \iff G''(x) = \dfrac{e^{x-1}(x - 2)}{(x - 1)^2} + \dfrac{\frac{1}{x}}{(\ln x)^2} > 0\ \text{car}\ x \geq 2.$$
+
+Variations de $G'$ :
+
+| $x$ | $2$ | | $+\infty$ |
+|---|---|---|---|
+| $G''(x)$ | | $+$ | |
+| $G'(x)$ | $e - \dfrac{1}{\ln 2}$ | $\nearrow$ | $+\infty$ |
+
+Or $G'(2) = e - \dfrac{1}{\ln 2} \approx 1{,}28 > 0$, donc $\forall x \geq 2$ : $G'(x) > 0$.
+
+**b)** D'après $(*)$, $\dfrac{e^{x-1} - x}{x - 1} \leq G(x)$, et d'autre part
+
+$$\lim_{x \to +\infty} \dfrac{e^{x-1} - x}{x - 1} = \lim_{x \to +\infty} \dfrac{e^x}{x} \times \dfrac{\frac{1}{e} - \frac{x}{e^x}}{1 - \frac{1}{x}} = +\infty,\ \text{donc}\ \lim_{x \to +\infty} G(x) = +\infty.$$
+
+De même $\dfrac{e^{x-1} - x}{x(x - 1)} \leq \dfrac{G(x)}{x}$ et $\lim\limits_{x \to +\infty} \dfrac{e^{x-1} - x}{x(x - 1)} = \lim\limits_{x \to +\infty} \dfrac{e^x}{x^2} \times \dfrac{\frac{1}{e} - \frac{x}{e^x}}{1 - \frac{1}{x}} = +\infty$, d'où $\lim\limits_{x \to +\infty} \dfrac{G(x)}{x} = +\infty$.
+
+Il en résulte que la courbe de $G$ admet une branche parabolique de direction $(Oy)$.
+
+**c)** Tableau de variations :
+
+| $x$ | $2$ | | $+\infty$ |
+|---|---|---|---|
+| $G'(x)$ | | $+$ | |
+| $G(x)$ | $G(2)$ | $\nearrow$ | $+\infty$ |
+
+avec, d'après $(*)$ pour $x = 2$ : $e - 2 \leq G(2) \leq \dfrac{e - 2}{\ln 2}$, soit $0{,}71 \leq G(2) \leq 1{,}04$.
+
+Représentation graphique de $G$ : courbe croissante issue du point $\big(2 ; G(2)\big)$, branche parabolique de direction $(Oy)$ (figure du corrigé non reproduite).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 173-176). Erreurs du corrigé corrigées : en B.3) il écrit f_{n+1}(x) = e^{n+1}/(−n + ln x) = e·f_n(x), "
+           "ce qui est faux ; la bonne relation est f_{n+1}(ex) = e·f_n(x), qui donne bien C_{n+1} = h(O ; e)(C_n) ; de même en B.5) « g(x) = e·f₀(x) » devient g(ex) = e·f(x) ; "
+           "en C.3.a) il donne G′(2) = (e − 1)/ln 2, alors que G′(2) = e − 1/ln 2 ≈ 1,28 (toujours > 0) ; en C.3.c) il écrit G(2) ≤ e − 2, alors que (*) donne e − 2 ≤ G(2) ≤ (e − 2)/ln 2 (G(2) ≈ 0,85). "
+           "Compléments : les coordonnées du point d'inflexion (e⁻² ; −1/2), la demi-tangente verticale en O, le tracé décrit. Contrôlé par le calcul."),
+   checks=[
+    "lim(1/log(x), 0, 0, '+') and lim(1/(x*log(x)), 0, -oo, '+') and same(diff(1/log(x), x), -1/(x*log(x)**2))",
+    "same(diff(1/log(x), x, 2), (2 + log(x))/(x**2*log(x)**3)) and close(1/log(exp(-2)), -Rational(1, 2))",
+    "(lambda m: same(exp(m)*(1/log(x)), exp(m)/(-m + log(exp(m)*x))) and same(exp(m + 1)/(-m - 1 + log(E*x)), E*exp(m)/(-m + log(x))))(3)",
+    "(lambda m: (lambda xn: close(exp(m + 1)/(-m - 1 + log(xn)), exp(m)/(-m + log(xn))) and close(exp(m)/(-m + log(xn)), -exp(m)*(E - 1)) and close(-exp(m)*(E - 1), (1 - E)*exp(1/(E - 1))*xn))(exp(m - 1/(E - 1))))(2)",
+    "(lambda m: all(sign(exp(m + 1)/(-m - 1 + log(x0)) - exp(m)/(-m + log(x0))) == s0 for x0, s0 in [(exp(m - 1), -1), (exp(m - Rational(1, 4)), 1), (exp(m + Rational(1, 2)), -1), (exp(m + 2), 1)]))(2)",
+    "lim((exp(x - 1) - x)/(x - 1), 1, 0) and lim((exp(x - 1) - x)/log(x), 1, 0, '+')",
+    "(lambda x0: (exp(x0 - 1) - x0)/(x0 - 1) <= Integral(1/log(x), (x, x0, exp(x0 - 1))).evalf(30) <= (exp(x0 - 1) - x0)/log(x0))(Rational(5, 2))",
+    "close(E - 1/log(2), 1.2756, 1e-3) and same(diff(exp(x - 1)/(x - 1) - 1/log(x), x), exp(x - 1)*(x - 2)/(x - 1)**2 + 1/(x*log(x)**2))",
+    "E - 2 <= Integral(1/log(x), (x, 2, E)).evalf(30) <= (E - 2)/log(2)",
+])
