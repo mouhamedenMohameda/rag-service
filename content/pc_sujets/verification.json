@@ -1,4 +1,28 @@
 {
+ "PC_C_2003_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2003_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2003_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.908,
+  "mots_retrouves_ocr": 0.97,
+  "mots_exacts_ocr": 0.956,
+  "mots_compares": 707,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau de l'exercice 1 et nombres absents (K=50N/m, x=15cm, 79 et 81 du brome, exposants -19 et -27) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 4 : la masse du nucléon est imprimée m_p=m_n=1,6.10^-27kg (et non 1,67), gardée telle quelle",
+   "exercice 3 : « fig1 » et « Fig.2 » sont deux petits schémas côte à côte, décrits sans détail supplémentaire",
+   "coquilles du sujet gardées : « refroidit-ton », « dévient », « fixée » (plateau), « devant celui des Autres forces », « touts les ions », « R1etR2 », « v/m », « 99hz », « distantes »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
  "PC_C_2003_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2003_sn_sujet.pdf",
