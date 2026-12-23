@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2011 --apply
 """
 
-from pc_chapitres import AB, CIN, LAP, MCU, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CIN, LAP, MCU, OPT, ORG, OSC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -262,6 +262,209 @@ $$\frac{a}{2} = \frac{1}{B}\sqrt{\frac{mU'}{e}} \Rightarrow U' = \frac{\left(\fr
 """, MCU, "fichier", chapitres=[LAP], note="Le fichier donne α = 16,26° ; sin α = 0,2825 donne α ≈ 16,4°.")
 
 
+# ═══════════════════════════════ D 2011 — session complémentaire ═══════════════
+# Fichier PC_D_2011_sc_corrige.pdf : « Solution » des Annales 2005-2014 de l'IPN,
+# sans mention de restriction → corrigés transcrits.
+
+_add("bac-d-2011-sc-pc-ex1", r"""
+**Exercice 1**
+
+On fait réagir un ester E, de formule brute $C_6H_{12}O_2$ sur l'eau et on obtient un composé A et un composé B.
+
+• En présence de A seul, la solution de permanganate de potassium en milieu acide reste violette.
+
+• En présence de B seul, la solution de permanganate de potassium en milieu acide se décolore et il apparaît dans le milieu un nouveau composé organique C.
+
+• C donne un précipité jaune avec la 2,4-dinitrophénylhydrazine (DNPH) mais ne réagit pas avec la liqueur de Fehling.
+
+**1.** Comment s'appelle la réaction de l'eau avec les esters ? Quelles sont ses caractéristiques ?
+
+**2.1.** Indiquer les fonctions chimiques de A, B et C. Justifier.
+
+**2.2.** On prépare une solution aqueuse de 3g de A. Cette solution est acide. Il faut y ajouter 100 mL de solution d'hydroxyde de sodium de concentration 0,5 mol/L pour obtenir l'équivalence acido-basique. En déduire la masse molaire moléculaire, la formule brute, la formule semi-développée et le nom de A.
+
+**2.3.** Donner la formule brute de B. Quelles sont les formules semi-développées et les noms des isomères ayant la même formule brute et la même fonction que B ? Quelle est alors la formule semi-développée et le nom de B ?
+
+**2.4.** Donner la formule semi-développée et le nom de E.
+
+**2.5.** Ecrire l'équation-bilan correspondant à l'hydrolyse de E.
+
+Données : C : 12 g/mol O: 16 g/mol H: 1 g /mol
+""", r"""
+**1.** La réaction entre un ester et l'eau s'appelle l'hydrolyse de l'ester. Elle est lente, athermique et limitée (réversible).
+
+**2.1.**
+- A est un acide carboxylique : il ne réagit pas avec le permanganate de potassium (et sa solution est acide, question 2.2).
+- B est un alcool secondaire : par oxydation ménagée, il se transforme en cétone.
+- C est une cétone : il réagit avec la DNPH mais pas avec la liqueur de Fehling.
+
+**2.2.** À l'équivalence acido-basique : $n_A = n_B = C_BV_B = 100 \times 10^{-3} \times 0{,}5 = 5 \times 10^{-2}\ \text{mol}$.
+
+$m_A = n_AM_A \Rightarrow M_A = \dfrac{m_A}{n_A} = \dfrac{3}{5 \times 10^{-2}} = 60\ \text{g/mol}$ ; $M(C_nH_{2n}O_2) = 14n + 32 = 60 \Rightarrow n = \dfrac{60 - 32}{14} = 2$.
+
+La formule brute de l'acide A est $C_2H_4O_2$ ; formule semi-développée : $CH_3-COOH$, acide éthanoïque.
+
+**2.3.** E ($C_6H_{12}O_2$) + $H_2O$ → A ($C_2H_4O_2$) + B : la formule brute de B est $C_4H_{10}O$.
+
+Les alcools de formule $C_4H_{10}O$ :
+1. $CH_3-CH_2-CH_2-CH_2OH$ : butan-1-ol ;
+2. $CH_3-CH(OH)-CH_2-CH_3$ : butan-2-ol ;
+3. $CH_3-CH(CH_3)-CH_2OH$ : 2-méthylpropan-1-ol ;
+4. $CH_3-C(CH_3)(OH)-CH_3$ : 2-méthylpropan-2-ol.
+
+B est le seul alcool secondaire : $CH_3-CH(OH)-CH_2-CH_3$, butan-2-ol.
+
+**2.4.** E : $CH_3-COO-CH(CH_3)-CH_2-CH_3$, éthanoate de 1-méthylpropyle.
+
+**2.5.** $CH_3-COO-CH(CH_3)-CH_2-CH_3 + H_2O \rightleftharpoons CH_3-COOH + CH_3-CH(OH)-CH_2-CH_3$
+""", ORG, "fichier", note="Formule de E corrigée (le fichier écrit CH3-COO-CH(CH3)-CH-CH3) ; le nom du 2-méthylpropan-2-ol est attribué à sa propre formule.")
+
+_add("bac-d-2011-sc-pc-ex2", r"""
+**Exercice 2**
+
+Un élève désire montrer expérimentalement que le couple acide méthanoïque HCOOH-ion méthanoate $HCOO^-$ met en jeu un acide faible et une base faible. Il détermine la valeur du pKa de ce couple. Pour cela il mesure le pH de trois solutions aqueuses.
+
+**1.** Il dispose d'une solution aqueuse S d'acide méthanoïque de concentration $4.10^{-2}$mol/L.
+
+Le pH-mètre indique la valeur 2,6.
+
+**1.1.** Pourquoi cette mesure permet-elle d'affirmer que l'acide méthanoïque est un acide faible dansl'eau ? Justifier.
+
+**1.2.** Ecrire l'équation-bilan de la réaction de l'acide méthanoïque avec l'eau.
+
+**1.3.** Calculer les concentrations des espèces chimiques présentes en solution et vérifier que pKa≈3,8.
+
+**2.** L'élève mesure ensuite le pH d'une solution aqueuse S' de méthanoate de sodium, de concentration $4.10^{-2}$mol/L. Il trouve 8,2.Le méthanoate de sodium NaHCOO est un corps pur ionique dont les ions se dispersent totalement en solution.
+
+**2.1.** Pourquoi cette mesure permet-elle d'affirmer que l'ion méthanoate est une base faible dans l'eau ? Justifier.
+
+**2.2.** L'élève ajoute à la solution S' quelques gouttes d'une solution d'acide chlorhydrique de concentration 1mol/L. Le pH vaut alors 5,2. Indiquer sans calcul sur une échelle de pH, quelle est l'espèce majoritaire du couple étudié dans le mélange.
+
+**3.** Enfin l'élève mélange 20mL de la solution S et 20mL de la solution S'. La mesure au pH-mètre indique 3,8. Déterminer les quantités de matière d'acide méthanoïque initialement présent dans l'échantillon de S et d'ion méthanoate initialement présent dans l'échantillon de S'. En considérant que ces espèces n'ont subi qu'un effet de dilution lors du mélange ; déduire la valeur du pKa du couple considéré.
+""", r"""
+**1.1.** Pour un acide fort, on aurait $pH = -\log C = -\log(4 \times 10^{-2}) = 1{,}4$ ; or $pH = 2{,}6 \neq 1{,}4$ : l'acide méthanoïque ne réagit pas totalement avec l'eau, c'est un acide faible.
+
+**1.2.** $HCOOH + H_2O \rightleftharpoons HCOO^- + H_3O^+$
+
+**1.3.** Espèces chimiques : $HCOOH$, $H_2O$, $HCOO^-$, $H_3O^+$, $OH^-$.
+- $[H_3O^+] = 10^{-pH} = 2{,}5 \times 10^{-3}\ \text{mol/L}$ ; $[OH^-] = 10^{pH - 14} = 3{,}98 \times 10^{-12}\ \text{mol/L}$.
+- Électroneutralité : $[HCOO^-] + [OH^-] = [H_3O^+] \Rightarrow [HCOO^-] = [H_3O^+] - [OH^-] \approx 2{,}5 \times 10^{-3}\ \text{mol/L}$.
+- Conservation de la matière : $[HCOO^-] + [HCOOH] = C_a \Rightarrow [HCOOH] = 4 \times 10^{-2} - 2{,}5 \times 10^{-3} = 3{,}75 \times 10^{-2}\ \text{mol/L}$.
+
+$$K_a = \frac{[H_3O^+][HCOO^-]}{[HCOOH]} = \frac{(2{,}5 \times 10^{-3})^2}{3{,}75 \times 10^{-2}} \approx 1{,}67 \times 10^{-4} \quad ; \quad pK_a = -\log K_a \approx 3{,}8$$
+
+**2.1.** Pour une base forte de même concentration, on aurait $pH = 14 + \log C = 12{,}6$ ; or $pH = 8{,}2 \neq 12{,}6$ : l'ion méthanoate est une base faible.
+
+**2.2.** Sur l'échelle de pH : $pK_a - 1 = 2{,}8$ ; $pK_a = 3{,}8$ ; $pK_a + 1 = 4{,}8$ ; $pH = 5{,}2 > pK_a + 1$. Dans cette solution, l'espèce majoritaire est l'ion $HCOO^-$.
+
+**3.** $n_{HCOOH} = C_aV_a = 20 \times 10^{-3} \times 4 \times 10^{-2} = 8 \times 10^{-4}\ \text{mol}$ ; $n_{HCOO^-} = C_bV_b = 20 \times 10^{-3} \times 4 \times 10^{-2} = 8 \times 10^{-4}\ \text{mol}$.
+
+Après le mélange ($V_S = 40\ \text{mL}$) : $[HCOOH] = \dfrac{8 \times 10^{-4}}{40 \times 10^{-3}} = 2 \times 10^{-2}\ \text{mol/L}$ et $[HCOO^-] = 2 \times 10^{-2}\ \text{mol/L}$.
+
+D'après la relation de Henderson : $pH = pK_a + \log\dfrac{[HCOO^-]}{[HCOOH]} = pK_a + \log 1 \Rightarrow pK_a = pH = 3{,}8$.
+""", AB, "fichier", note="Quantités de matière corrigées en 3 : 20 mL × 4.10^-2 mol/L = 8.10^-4 mol (le fichier écrit 8.10^-3 mol, mais garde les bonnes concentrations 2.10^-2 mol/L) ; justification de 2.1 complétée.")
+
+_add("bac-d-2011-sc-pc-ex3", r"""
+**Exercice 3**
+
+Un pendule élastique horizontal est constitué d'un ressort (R) à spires non jointives de raideur K = 16N/m et d'un solide S de masse m=40g. Le pendule peut osciller librement sans amortissement ni frottement sur un banc horizontal.
+
+A l'instant t=0, on lance le solide S à partir de sa position d'équilibre O avec une vitesse $\vec{V_0}$ de valeur $V_0$ = 1,4m/s suivant l'axe X'X (voir fig1).
+
+*Figure : fig1, ressort horizontal fixé en X', solide S en O, vitesse $\vec{V_0}$ suivant X'X*
+
+Le mouvement du solide est reporté au repère (O ; $\vec{i}$ ).
+
+**1.** Déterminer la nature du mouvement et calculer sa période.
+
+**2.** Trouver l'équation horaire du mouvement.
+
+**3.** Donner l'expression de l'énergie mécanique du système (ressort+solide) en fonction de m, k, x et V à un instant t quelconque.
+
+**4.** Au deuxième passage par la position d'équilibre S se détache du ressort, continue son mouvement et aborde en B une piste circulaire BC de rayon r = 10cm (fig2). Les frottements sont négligeables.
+
+*Figure : Fig2, piste horizontale OAB puis quart de cercle BC de centre O', point M repéré par θ*
+
+**4.1.** Calculer la vitesse au point B.
+
+**4.2.** Déterminer l'expression de la vitesse du solide au point M et calculer sa valeur pour θ = $\widehat{CO'M}$ = 30°.
+
+**4.3.** Calculer la valeur de la réaction de la piste au point M. On donne : g=10m/s².
+""", r"""
+**1.** $\sum \vec{F}_{ext} = m\vec{a} \Leftrightarrow \vec{P} + \vec{R} + \vec{T} = m\vec{a}$. Projection sur $x'x$ : $0 + 0 - T = ma \Rightarrow -Kx = m\ddot{x}$, soit $\ddot{x} + \dfrac{K}{m}x = 0$.
+
+C'est une équation différentielle du second ordre, de solution $x = X_m\cos(\omega t + \varphi)$, de pulsation $\omega = \sqrt{\dfrac{K}{m}}$ : le mouvement est rectiligne sinusoïdal, de période $T = 2\pi\sqrt{\dfrac{m}{K}}$.
+
+A.N. : $\omega = \sqrt{\dfrac{16}{40 \times 10^{-3}}} = 20\ \text{rad/s}$ ; $T = 2\pi\sqrt{\dfrac{40 \times 10^{-3}}{16}} = 0{,}314\ \text{s}$.
+
+**2.** Calcul de $X_m$ : le système est conservatif.
+$$E_m(x = 0) = E_m(x = X_m) \Leftrightarrow \frac{mV_0^2}{2} = \frac{KX_m^2}{2} \Rightarrow X_m = V_0\sqrt{\frac{m}{K}} = 1{,}4 \times \sqrt{\frac{40 \times 10^{-3}}{16}} = 0{,}07\ \text{m}$$
+Calcul de $\varphi$, d'après les conditions initiales ($t = 0$ : $x_0 = 0$, $V_0 = +1{,}4\ \text{m/s}$) avec $x = X_m\cos(\omega t + \varphi)$ et $V = -\omega X_m\sin(\omega t + \varphi)$ :
+$$\cos\varphi = 0 \quad \text{et} \quad -\omega X_m\sin\varphi > 0 \Rightarrow \varphi = -\frac{\pi}{2}\ \text{rad}$$
+L'équation horaire est : $x = 7 \times 10^{-2}\cos\left(20t - \dfrac{\pi}{2}\right)$ (en m).
+
+**3.** L'énergie mécanique : $E_m = \dfrac{mV^2}{2} + \dfrac{Kx^2}{2}$
+
+**4.1.** La vitesse de passage par la position d'équilibre est $V_{max} = \omega X_m = 20 \times 0{,}07 = 1{,}4\ \text{m/s}$. Entre O et B : $\vec{P} + \vec{R}_n = m\vec{a}$ ; projection suivant OB : $0 + 0 = ma \Rightarrow a = 0$, le mouvement est rectiligne uniforme, donc $V_B = V_{max} = 1{,}4\ \text{m/s}$.
+
+**4.2.** Théorème de l'énergie cinétique entre B et M : $\dfrac{mV_M^2}{2} - \dfrac{mV_B^2}{2} = W(\vec{P}) + W(\vec{R}_n) = -mgh + 0$, avec $h = O'B - O'M' = r(1 - \sin\theta)$ :
+$$V_M = \sqrt{V_B^2 - 2gr(1 - \sin\theta)} = \sqrt{1{,}4^2 - 2 \times 10 \times 0{,}1 \times (1 - 0{,}5)} = \sqrt{0{,}96} \approx 0{,}98\ \text{m/s}$$
+
+**4.3.** $\vec{P} + \vec{R}_n = m\vec{a}$ ; projection suivant la normale orientée vers le centre O' :
+$$-P\cos\left(\frac{\pi}{2} + \theta\right) + R_n = m\frac{V_M^2}{r} \Rightarrow R_n = mg\sin\theta + m\frac{V_M^2}{r}$$
+A.N. : $R_n = 40 \times 10^{-3} \times \left(10 \times 0{,}5 + \dfrac{0{,}96}{0{,}1}\right) = 0{,}58\ \text{N}$.
+""", OSC, "fichier", chapitres=[CIN], note="Écarts corrigés : le fichier prend ω = π/10 rad/s (au lieu de 20 rad/s), d'où une vitesse en O de 7π.10^-3 m/s et R = 0,36 N ; il écrit aussi mV²/2 au lieu de mV²/r en 4.3. Avec ω = 20 rad/s : VB = 1,4 m/s, VM = 0,98 m/s et R = 0,58 N.")
+
+_add("bac-d-2011-sc-pc-ex4", r"""
+**Exercice 4**
+
+Un dispositif interférentiel comporte deux sources lumineuses $S_1$ et $S_2$ ponctuelles émettant en concordance de phase une radiation monochromatique de longueur d'onde λ . La distance entre $S_1$ et $S_2$ est a=2mm.
+
+On place un écran E parallèle au plan formé par $S_1$ et $S_2$ à une distance D de ce dernier.
+
+**1.** Pour D=$D_1$ l'interfrange du système d'interférences obtenu est $i_1$=0,54mm. Lorsqu'on augmente D de 0,5m l'interfrange devient $i_2$=0,72mm.
+
+**1.1.** Rappeler la définition de l'interfrange.
+
+**1.2.** Déduire des données la valeur de $D_1$ et celle de λ .
+
+**2.** On fixe D à 2m ; les faisceaux issus de $S_1$ et $S_2$ ont chacun pour angle d'ouverture α =0,008rad et les bords des faisceaux sont parallèles deux à deux.
+
+**2.1.** Représenter les faisceaux émis et hachurer le champ d'interférences. Déterminer la largeur l du champ d'interférences.
+
+**2.2.** Déterminer le nombre de franges brillantes et celui de franges sombres sur l'écran.
+
+**3.** Quel est l'abscisse du milieu de la quatrième frange brillante comptée à partir de la frange centrale d'ordre zéro.
+
+**4.** Les sources $S_1$ et $S_2$ émettent à présent en plus de la radiation précédente une autre radiation λ' = 0, 64 μm.
+
+A quelle distance de la frange centrale observe-t-on la première coïncidence entre les milieux des franges brillantes.
+""", r"""
+**1.1.** L'interfrange est la distance entre les milieux de deux franges successives de même nature (deux franges brillantes ou deux franges sombres consécutives).
+
+**1.2.** $i_1 = \dfrac{D_1\lambda}{a}$ et $i_2 = \dfrac{(D_1 + 0{,}5)\lambda}{a}$, donc $\dfrac{i_1}{i_2} = \dfrac{D_1}{D_1 + 0{,}5} \Rightarrow D_1 = \dfrac{0{,}5\,i_1}{i_2 - i_1}$.
+
+A.N. : $D_1 = \dfrac{0{,}5 \times 0{,}54}{0{,}72 - 0{,}54} = 1{,}5\ \text{m}$.
+
+Calcul de $\lambda$ : $i_1 = \dfrac{D_1\lambda}{a} \Rightarrow \lambda = \dfrac{i_1a}{D_1} = \dfrac{0{,}54 \times 10^{-3} \times 2 \times 10^{-3}}{1{,}5} = 0{,}72 \times 10^{-6}\ \text{m} = 0{,}72\ \mu\text{m}$.
+
+**2.1.** Les deux faisceaux, d'ouverture $\alpha$, se recouvrent à partir de la distance $d$ des sources ; le champ d'interférences est la partie commune aux deux faisceaux. L'angle étant petit :
+$$\frac{l/2}{D - d} = \tan\frac{\alpha}{2} \approx \frac{\alpha}{2} \Rightarrow l = \alpha(D - d) \quad (1)$$
+D'autre part $\tan\dfrac{\alpha}{2} = \dfrac{a/2}{d} \Rightarrow d = \dfrac{a}{\alpha}$ (2). On remplace $d$ dans (1) :
+$$l = \alpha D - a = 0{,}008 \times 2 - 2 \times 10^{-3} = 14 \times 10^{-3}\ \text{m} = 14\ \text{mm}$$
+
+**2.2.** Avec $D = 2\ \text{m}$ : $i = \dfrac{\lambda D}{a} = \dfrac{0{,}72 \times 10^{-6} \times 2}{2 \times 10^{-3}} = 0{,}72 \times 10^{-3}\ \text{m}$.
+- Franges brillantes : $x = Ki$ avec $-\dfrac{l}{2} \leq Ki \leq \dfrac{l}{2}$, soit $-9{,}7 \leq K \leq 9{,}7 \Rightarrow -9 \leq K \leq 9$ : il y a 19 franges brillantes.
+- Franges sombres : $x = (2K + 1)\dfrac{i}{2}$ avec $-\dfrac{l}{2i} - \dfrac{1}{2} \leq K \leq \dfrac{l}{2i} - \dfrac{1}{2}$, soit $-10{,}2 \leq K \leq 9{,}2 \Rightarrow -10 \leq K \leq 9$ : il y a 20 franges sombres.
+
+**3.** Le milieu de la quatrième frange brillante est à quatre interfranges de la frange centrale : $x_4 = 4 \times 0{,}72 \times 10^{-3} = 2{,}88 \times 10^{-3}\ \text{m}$.
+
+**4.** Pour $\lambda' = 0{,}64\ \mu\text{m}$ : $i' = \dfrac{\lambda'D}{a} = 0{,}64 \times 10^{-3}\ \text{m}$. Il y a coïncidence quand $Ki = K'i'$, soit $\dfrac{K}{K'} = \dfrac{i'}{i} = \dfrac{\lambda'}{\lambda} = \dfrac{0{,}64}{0{,}72} = \dfrac{8}{9}$.
+
+La première coïncidence a lieu entre la frange brillante n° 8 de la radiation $\lambda$ et la frange brillante n° 9 de la radiation $\lambda'$, à l'abscisse $x = 8i = 9i' = 5{,}76 \times 10^{-3}\ \text{m}$ de la frange centrale.
+""", OPT, "fichier", note="Écart corrigé en 4 : le fichier inverse le rapport (K1/K2 = 9/8) et trouve x = 9 × 0,72 mm = 6,48 mm ; la coïncidence est 8i = 9i' = 5,76 mm. Le schéma des faisceaux est décrit en mots.")
+
+
 CHECKS = {
     "bac-d-2011-sn-pc-ex1": [
         "close((Rational(33, 100) - Rational(8, 100))/25, 10**-2) and abs(N((Rational(32, 100) - Rational(2, 10))/35) - Rational(34, 10000)) < 0.0001",
@@ -283,5 +486,26 @@ CHECKS = {
         "abs(N(asin(Rational(5, 100)/Rational(177, 1000))*180/pi) - Rational(164, 10)) < 0.05",
         "abs(N(Rational(25, 1000)**2*Rational(2, 10)**2*Rational(16, 10)*10**-19/(24*Rational(167, 100)*10**-27)) - Rational(998, 10)) < 0.05",
         "abs(N(Rational(25, 1000)**2*Rational(2, 10)**2*Rational(16, 10)*10**-19/(23*Rational(167, 100)*10**-27)) - Rational(1041, 10)) < 0.05",
+    ],
+    "bac-d-2011-sc-pc-ex1": [
+        "close(100*10**-3*Rational(5, 10), 5*10**-2) and close(3/(5*Rational(1, 100)), 60) and close(Rational(60 - 32, 14), 2)",
+    ],
+    "bac-d-2011-sc-pc-ex2": [
+        "abs(N(-log(4*Rational(1, 100), 10)) - Rational(14, 10)) < 0.01 and abs(N(10**(-Rational(26, 10))) - Rational(25, 10)*10**-3) < 2*10**-5",
+        "abs(N((Rational(25, 10)*10**-3)**2/(Rational(375, 100)*10**-2)) - Rational(167, 100)*10**-4) < 10**-6",
+        "abs(N(-log((Rational(25, 10)*10**-3)**2/(Rational(375, 100)*10**-2), 10)) - Rational(38, 10)) < 0.05",
+        "close(20*10**-3*4*10**-2, 8*10**-4) and close(8*10**-4/(40*10**-3), 2*10**-2)",
+    ],
+    "bac-d-2011-sc-pc-ex3": [
+        "close(sqrt(16/(40*Rational(1, 1000))), 20) and abs(N(2*pi*sqrt(40*Rational(1, 1000)/16)) - Rational(314, 1000)) < 0.001",
+        "close(Rational(14, 10)*sqrt(40*Rational(1, 1000)/16), Rational(7, 100)) and close(20*Rational(7, 100), Rational(14, 10))",
+        "close(Rational(14, 10)**2 - 2*10*Rational(1, 10)*Rational(1, 2), Rational(96, 100)) and abs(N(sqrt(Rational(96, 100))) - Rational(98, 100)) < 0.005",
+        "abs(N(40*Rational(1, 1000)*(5 + Rational(96, 100)/Rational(1, 10))) - Rational(58, 100)) < 0.005",
+    ],
+    "bac-d-2011-sc-pc-ex4": [
+        "close(Rational(5, 10)*Rational(54, 100)/(Rational(72, 100) - Rational(54, 100)), Rational(3, 2)) and close(Rational(54, 100)*10**-3*2*10**-3/Rational(3, 2), Rational(72, 100)*10**-6)",
+        "close(Rational(8, 1000)*2 - 2*10**-3, 14*10**-3) and abs(N(14/(2*Rational(72, 100))) - Rational(97, 10)) < 0.05",
+        "close(4*Rational(72, 100)*10**-3, Rational(288, 100)*10**-3) and close(Rational(64, 100)/Rational(72, 100), Rational(8, 9))",
+        "close(8*Rational(72, 100), 9*Rational(64, 100)) and close(8*Rational(72, 100), Rational(576, 100))",
     ],
 }
