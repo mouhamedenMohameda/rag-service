@@ -312,3 +312,238 @@ Or $P_2M = Q_2M$ (car $r(P_2) = Q_2$), d'où $P_2A^2 + P_2C^2 = Q_2A^2 + Q_2C^2$
     "(lambda A, C, B: (lambda D: (lambda P, Q: close(abs((C + D - P) - (A + B - P)), abs((D + A - Q) - (B + C - Q))) and close(((D + A - Q) - (B + C - Q))/((C + D - P) - (A + B - P)), I))((B - I*A)/(1 - I), (D + I*A)/(1 + I)))(B + 2*I))(0, 2, Rational(1, 2) - 3*I/5)",
     "(lambda A, C, B: (lambda D: (lambda P, Q: close(abs(C + D - P - A)**2 + abs(C + D - P - C)**2, abs(D + A - Q - A)**2 + abs(D + A - Q - C)**2))((B - I*A)/(1 - I), (D + I*A)/(1 + I)))(B + 2*I))(0, 2, Rational(1, 2) - 3*I/5)",
 ])
+
+_add("bac-c-2009-sc-math-ex1", CPLX, r"""
+**1. a)** $f_{\frac{\sqrt{3}}{2}}$ : $z \mapsto z'$ tel que $z' = \left(\dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}\right)z + 1 - \sqrt{3}\,i$.
+
+$\dfrac{1}{2} + \dfrac{\sqrt{3}}{2}i = e^{i\frac{\pi}{3}} \Rightarrow f_{\frac{\sqrt{3}}{2}}$ est une rotation d'angle $\dfrac{\pi}{3}$ et de centre le point d'affixe $\dfrac{1 - i\sqrt{3}}{1 - \left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right)}$.
+
+Comme $\dfrac{1 - i\sqrt{3}}{1 - \left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right)} = \dfrac{1 - i\sqrt{3}}{\frac{1}{2} - i\frac{\sqrt{3}}{2}} = 2$, le centre est le point d'affixe $2$.
+
+**b)** $f_{-\frac{1}{2}i}$ : $z \mapsto z'$ tel que $z' = z \Rightarrow f_{-\frac{1}{2}i}$ est l'identité du plan.
+
+**c)** $f_{1 + \frac{1}{2}i}$ : $z \mapsto z'$ tel que $z' = iz + 2 - 2i$.
+
+On a : $i = e^{i\frac{\pi}{2}}$ et $\dfrac{2 - 2i}{1 - i} = 2 \Rightarrow f_{1 + \frac{1}{2}i}$ est la rotation d'angle $\dfrac{\pi}{2}$ et de centre le point d'affixe $2$.
+
+**d)** $f_{2i}$ : $z \mapsto z'$ tel que $z' = -\dfrac{3}{2}z + 5$.
+
+On a : $-\dfrac{3}{2} \in \mathbb{R}^* \setminus \{1\}$ et $\dfrac{5}{1 - \left(-\frac{3}{2}\right)} = \dfrac{5}{\frac{5}{2}} = 2 \Rightarrow f_{2i}$ est l'homothétie de rapport $-\dfrac{3}{2}$ et de centre le point d'affixe $2$.
+
+**2. a)** Calcul de $z_1$ : $z_1 = f(z_0) = f(3) = \left(\dfrac{1}{2} + \omega i\right)3 + 1 - 2\omega i = \dfrac{3}{2} + 3\omega i + 1 - 2\omega i = \dfrac{5}{2} + \omega i$.
+
+$z_2 = f(z_1) = \left(\dfrac{1}{2} + \omega i\right)\left(\dfrac{5}{2} + \omega i\right) + 1 - 2\omega i = \dfrac{9}{4} - \omega^2 + \omega i$.
+
+**b)** Démontrons par récurrence que $z_n = 2 + \left(\dfrac{1}{2\cos\theta}\right)^n e^{in\theta}$.
+
+- Initialisation : vérifions avec $n = 0$ : $z_0 = 2 + (1)e^{i0} = 3$, c'est vrai.
+- Hérédité : supposons, pour $n$ donné, que $z_n = 2 + \left(\dfrac{1}{2\cos\theta}\right)^n e^{in\theta}$ et montrons que cela entraîne $z_{n+1} = 2 + \left(\dfrac{1}{2\cos\theta}\right)^{n+1} e^{i(n+1)\theta}$. On a :
+
+$$z_{n+1} = f(z_n) = \left(\dfrac{1}{2} + \omega i\right)\left(2 + \left(\dfrac{1}{2\cos\theta}\right)^n e^{in\theta}\right) + 1 - 2\omega i = 2 + \left(\dfrac{1}{2} + \omega i\right)\left(\dfrac{1}{2\cos\theta}\right)^n e^{in\theta}.$$
+
+Or $\theta = \arg\left(\dfrac{1}{2} + \omega i\right)$, d'où $\cos\theta = \dfrac{\frac{1}{2}}{\left|\frac{1}{2} + \omega i\right|} \Rightarrow \left|\dfrac{1}{2} + \omega i\right| = \dfrac{1}{2\cos\theta} \Rightarrow \dfrac{1}{2} + \omega i = \dfrac{1}{2\cos\theta}e^{i\theta}$.
+
+Donc $z_{n+1} = 2 + \left(\dfrac{1}{2\cos\theta}\right)^{n+1} e^{i(n+1)\theta}$.
+
+Conclusion : $\forall n \in \mathbb{N}$, $z_n = 2 + \left(\dfrac{1}{2\cos\theta}\right)^n e^{in\theta}$.
+
+**c)** $V_n = \left|\left(\dfrac{1}{2\cos\theta}\right)^n e^{in\theta}\right| = \left(\dfrac{1}{2\cos\theta}\right)^n$, car $\cos\theta > 0$.
+
+Donc $(V_n)$ est une suite géométrique de raison $q = \dfrac{1}{2\cos\theta}$.
+
+$(V_n)$ est convergente $\iff -1 < q \leq 1 \iff 0 < \dfrac{1}{2\cos\theta} \leq 1 \iff \cos\theta \geq \dfrac{1}{2} \iff \theta \in \left[-\dfrac{\pi}{3} ; \dfrac{\pi}{3}\right]$.
+
+**d)** $d_n = |z_{n+1} - z_n| = \left(\dfrac{1}{2\cos\theta}\right)^n \left|\dfrac{1}{2\cos\theta}e^{i\theta} - 1\right| = \left(\dfrac{1}{2\cos\theta}\right)^{n+1}\left|e^{i\theta} - 2\cos\theta\right| = V_{n+1}\left|-e^{-i\theta}\right| \Rightarrow d_n = V_{n+1}$.
+
+$S_n = d_0 + d_1 + \cdots + d_n = V_1 + V_2 + \cdots + V_{n+1}$ ; pour $q \neq 1$ :
+
+$$S_n = V_1\,\dfrac{1 - q^{n+1}}{1 - q} = \dfrac{\frac{1}{2\cos\theta}}{1 - \frac{1}{2\cos\theta}}\left(1 - \left(\dfrac{1}{2\cos\theta}\right)^{n+1}\right),$$
+
+et pour $q = 1$ ($\theta = \pm\dfrac{\pi}{3}$), $S_n = n + 1$.
+
+$S_n$ est la longueur de la ligne brisée reliant les points $M_0$, $M_1$, …, $M_{n+1}$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 104). Coquilles du corrigé corrigées : en 2.b) il écrit « Zₙ = 2 + 2(…) » et « cos θ = 1/(2|1 + ωi|) » "
+           "pour |1/2 + ωi| ; en 2.d) il écrit « Sₙ = V₁ + … + Vₙ » alors que sa formule (en q^{n+1}) est celle de V₁ + … + V_{n+1}. Complément : le cas q = 1."),
+   checks=[
+    "close((1 - sqrt(3)*I)/(1 - (Rational(1, 2) + sqrt(3)*I/2)), 2)",
+    "close(Rational(1, 2) + (-I/2)*I, 1) and close(1 - 2*(-I/2)*I, 0)",
+    "close(Rational(1, 2) + (1 + I/2)*I, I) and close(1 - 2*(1 + I/2)*I, 2 - 2*I) and close((2 - 2*I)/(1 - I), 2)",
+    "close(Rational(1, 2) + 2*I*I, -Rational(3, 2)) and close(1 - 2*(2*I)*I, 5) and close(5/(1 + Rational(3, 2)), 2)",
+    "all(close((Rational(1, 2) + w*I)*(Rational(5, 2) + w*I) + 1 - 2*w*I, Rational(9, 4) - w**2 + w*I) for w in [Rational(1, 3), 2])",
+    "all(close(2 + (Rational(1, 2) + w*I)**k, 2 + (1/(2*cos(atan(2*w))))**k*exp(I*k*atan(2*w))) for w in [Rational(1, 3), -2] for k in [1, 4])",
+    "all(close(Abs((2 + (Rational(1, 2) + w*I)**(k + 1)) - (2 + (Rational(1, 2) + w*I)**k)), Abs(Rational(1, 2) + w*I)**(k + 1)) for w in [Rational(1, 3), -2] for k in [0, 3])",
+])
+
+_add("bac-c-2009-sc-math-ex2", FN, r"""
+**1. a)** Étude de $f_0$ : $f_0(x) = \dfrac{e^x}{1 + e^x}$ ; $D_{f_0} = ]-\infty ; +\infty[$.
+
+Limites aux bornes : $\lim\limits_{x \to -\infty} f_0(x) = 0$ ; $\lim\limits_{x \to +\infty} f_0(x) = 1$.
+
+Dérivée et sens de variation : $f_0'(x) = \dfrac{e^x(1 + e^x) - e^x(e^x)}{(1 + e^x)^2} = \dfrac{e^x}{(1 + e^x)^2} > 0$, $\forall x \in \mathbb{R}$.
+
+| $x$ | $-\infty$ | | $+\infty$ |
+|---|---|---|---|
+| $f_0'(x)$ | | $+$ | |
+| $f_0(x)$ | $0$ | $\nearrow$ | $1$ |
+
+**b)** Comme $\lim\limits_{x \to -\infty} f_0(x) = 0$ et $\lim\limits_{x \to +\infty} f_0(x) = 1$, $C_0$ admet deux asymptotes horizontales dont les équations sont $y = 0$ et $y = 1$.
+
+**c)** $f_0\big(2(0) - x\big) + f_0(x) = f_0(-x) + f_0(x) = \dfrac{e^{-x}}{1 + e^{-x}} + \dfrac{e^x}{1 + e^x} = \dfrac{1}{e^x + 1} + \dfrac{e^x}{1 + e^x} = 1 = 2\left(\dfrac{1}{2}\right)$
+
+$\Rightarrow \Omega\left(0 ; \dfrac{1}{2}\right)$ est un centre de symétrie de $C_0$. (Figure du corrigé non reproduite : $C_0$ croît de $y = 0$ à $y = 1$ en passant par $\Omega$.)
+
+**2. a)** $f_1(x) = \dfrac{1}{1 + e^x} = \dfrac{e^{-x}}{e^{-x} + 1} = f_0(-x) \Rightarrow C_1$ est l'image de $C_0$ par la réflexion d'axe $(Oy)$.
+
+**b)** $f_1(x) = \dfrac{1}{1 + e^x} = \dfrac{1 + e^x - e^x}{1 + e^x} = 1 - \dfrac{e^x}{1 + e^x} = 1 - f_0(x)$, d'où $\dfrac{f_1(x) + f_0(x)}{2} = \dfrac{1}{2}$. Donc $C_1$ est l'image de $C_0$ par la réflexion d'axe la droite d'équation $y = \dfrac{1}{2}$.
+
+**c)** $C_1$ se construit à partir de $C_0$ par l'une ou l'autre de ces réflexions (figure du corrigé).
+
+**3. a)** $U_0 = \displaystyle\int_0^1 f_0(x)\,dx = \int_0^1 \dfrac{e^x}{1 + e^x}\,dx \Rightarrow U_0 = \left[\ln(1 + e^x)\right]_0^1 = \ln(1 + e) - \ln 2 = \ln\dfrac{1 + e}{2}$.
+
+$U_1 = \displaystyle\int_0^1 f_1(x)\,dx = \int_0^1 \big(1 - f_0(x)\big)\,dx = \int_0^1 dx - U_0 = 1 - \ln\left(\dfrac{1 + e}{2}\right)$.
+
+**b)** $\forall x \in [0 ; 1]$ : $1 + e^x > 1$, d'où $0 < \dfrac{1}{1 + e^x} < 1 \Rightarrow 0 < f_n(x) < e^{(1-n)x} \Rightarrow 0 < \displaystyle\int_0^1 f_n(x)\,dx < \int_0^1 e^{(1-n)x}\,dx$ ;
+
+$$0 < U_n < \left[\dfrac{1}{1 - n}e^{(1-n)x}\right]_0^1 \Rightarrow 0 < U_n < \dfrac{1}{n - 1} - \dfrac{e^{1-n}}{n - 1} \Rightarrow 0 < U_n < \dfrac{1}{n - 1}.$$
+
+$\lim\limits_{n \to +\infty} U_n = 0$, d'après le théorème des gendarmes.
+
+**4. a)** $U_{n+1} + U_n = \displaystyle\int_0^1 \dfrac{e^{-nx} + e^{(1-n)x}}{e^x + 1}\,dx = \int_0^1 \dfrac{e^{-nx}(1 + e^x)}{e^x + 1}\,dx = \int_0^1 e^{-nx}\,dx = \left[\dfrac{-1}{n}e^{-nx}\right]_0^1 = \dfrac{-1}{ne^n} + \dfrac{1}{n} = \dfrac{1}{n}\left(1 - \dfrac{1}{e^n}\right)$.
+
+Donc $U_{n+1} + U_n = |V_n|$.
+
+**b)** Comme $V_n > 0$ si $n$ est pair et $V_n < 0$ si $n$ est impair :
+
+$V_0 = U_1 + U_0$ ; $V_1 = -U_2 - U_1$ ; $V_2 = U_3 + U_2$ ; … ; $V_n = \begin{cases} U_{n+1} + U_n & \text{si } n \text{ est pair} \\ -U_{n+1} - U_n & \text{si } n \text{ est impair} \end{cases}$
+
+En sommant (les termes se simplifient deux à deux) : $S_n = \begin{cases} U_0 + U_{n+1} & \text{si } n \text{ est pair} \\ U_0 - U_{n+1} & \text{si } n \text{ est impair} \end{cases}$
+
+$\Rightarrow S_n - U_0 = U_{n+1}$ ou $S_n - U_0 = -U_{n+1} \Rightarrow |S_n - U_0| = |U_{n+1}|$.
+
+Or $\lim\limits_{n \to +\infty} U_{n+1} = 0 \Rightarrow \lim\limits_{n \to +\infty} S_n = U_0 = \ln\left(\dfrac{1 + e}{2}\right)$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 105). Coquilles du corrigé corrigées : en 4.a) il écrit e^{−(1−nx)} pour e^{(1−n)x} ; "
+           "en 4.b) « V₁ = −U₂ − U₀ » pour −U₂ − U₁. Le corrigé démontre U₀ + U₁ = V₀ = 1 sans le dire : on a bien U₀ + U₁ = ∫₀¹ 1 dx = 1."),
+   checks=[
+    "same(diff(exp(x)/(1 + exp(x)), x), exp(x)/(1 + exp(x))**2)",
+    "same(exp(-x)/(1 + exp(-x)) + exp(x)/(1 + exp(x)), 1)",
+    "integ(exp(x)/(1 + exp(x)), 0, 1, log((1 + E)/2))",
+    "integ(1/(1 + exp(x)), 0, 1, 1 - log((1 + E)/2))",
+    "all(close(Integral((exp((1 - k)*x) + exp(-k*x))/(1 + exp(x)), (x, 0, 1)).evalf(), (1 - exp(-k))/k, 1e-12) for k in [1, 2, 5])",
+    "all(close(sum((-1)**j/j*(1 - exp(-j)) for j in range(1, k + 1)) + 1 - log((1 + E)/2), (-1)**k*Integral(exp(-k*x)/(1 + exp(x)), (x, 0, 1)).evalf(), 1e-12) for k in [1, 2, 3, 6])",
+])
+
+_add("bac-c-2009-sc-math-ex3", SIM, r"""
+**1.** Figure illustrant les données et répondant à certaines questions : le triangle $ABC$, le point $D$ (symétrique de $A$ par rapport à $C$), le centre $E$ de $r$, le cercle de centre $C$ passant par $A$, $B$, $D$, $E$, et les cercles de la question 5 (figure du corrigé non reproduite).
+
+**2. a)** Comme $AB = AC$ et $AC = CD$, on a $AB = CD$ ; or $\overrightarrow{AB} \neq \overrightarrow{CD}$ $\Rightarrow$ il existe une unique rotation $r$ telle que $r(A) = C$ et $r(B) = D$.
+
+**b)** L'angle de $r$ est $(\overrightarrow{AB}, \overrightarrow{CD}) = (\overrightarrow{AB}, \overrightarrow{AC}) = \dfrac{\pi}{3}$.
+
+Comme $EA = EC$ et $(\overrightarrow{EA}, \overrightarrow{EC}) = \dfrac{\pi}{3}$, alors $EAC$ est équilatéral direct. D'autre part, $E$ est le centre de $r$.
+
+**3.** Comme $CA = CB = CD = CE = a$, les points $A$, $B$, $D$ et $E$ sont cocycliques ; leur cercle a pour centre $C$ et pour rayon $a$.
+
+**4. a)** Un angle de $s$ est : $(\overrightarrow{BD}, \overrightarrow{BC}) = (\overrightarrow{BD}, \overrightarrow{BA}) + (\overrightarrow{BA}, \overrightarrow{BC}) = \dfrac{1}{2}(\overrightarrow{CD}, \overrightarrow{CA}) - \dfrac{\pi}{3} = \dfrac{\pi}{2} - \dfrac{\pi}{3} = \dfrac{\pi}{6}$ (angle inscrit dans le cercle de centre $C$).
+
+Le rapport de $s$ est : $\dfrac{BC}{BD} = \dfrac{a}{a\sqrt{3}} = \dfrac{\sqrt{3}}{3}$.
+
+**b)** $s \circ s(B) = s(B) = B$ ; $s \circ s(D) = s(C)$. Or $(\overrightarrow{BC}, \overrightarrow{BG}) = \dfrac{\pi}{6}$ et $\dfrac{BG}{BC} = \dfrac{\frac{2}{3} \cdot a\frac{\sqrt{3}}{2}}{a} = \dfrac{\sqrt{3}}{3}$. Alors $s(C) = G$ et $s \circ s(D) = G$.
+
+$s \circ s(E) = s(A)$ ; or $ABC$ et $ACE$ sont équilatéraux, d'où $(\overrightarrow{BE}, \overrightarrow{BA}) = \dfrac{\pi}{6}$ et $\dfrac{BA}{BE} = \dfrac{a}{2 \cdot \frac{a\sqrt{3}}{2}} = \dfrac{1}{\sqrt{3}} = \dfrac{\sqrt{3}}{3}$ : $s(E) = A$, et $s(A) = G'$ où $G'$ est le symétrique de $G$ par rapport à $(AB)$ ; d'où $s \circ s(E) = G'$.
+
+Donc l'image du triangle $BDE$ par $s \circ s$ est le triangle $BGG'$.
+
+**5. a)**
+- $f(B) = r \circ s(B) = r(B) = D$ ;
+- $g(B) = s \circ r(B) = s(D) = C$ ;
+- $f(E) = r \circ s(E) = r(A) = C$ ;
+- $g(A) = s \circ r(A) = s(C) = G$.
+
+**b)** Comme $\dfrac{\pi}{3} + \dfrac{\pi}{6} = \dfrac{\pi}{2}$ et $1 \times \dfrac{\sqrt{3}}{3} = \dfrac{\sqrt{3}}{3}$ ($r$ est une similitude d'angle $\dfrac{\pi}{3}$ et de rapport $1$), $f$ et $g$ sont des similitudes directes d'angle $\dfrac{\pi}{2}$ et de rapport $\dfrac{\sqrt{3}}{3}$.
+
+Le centre de $f$ est un point $\Omega_1$ d'intersection des cercles de diamètres $[BD]$ et $[EC]$ (car $f(B) = D$ et $f(E) = C$ avec un angle de $\dfrac{\pi}{2}$).
+
+Le centre de $g$ est un point $\Omega_2$ d'intersection des cercles de diamètres $[BC]$ et $[AG]$ (car $g(B) = C$ et $g(A) = G$).
+
+**c)** Le triangle $\Omega_2EC$ est rectangle en $\Omega_2$ et le triangle $\Omega_2BD$ est rectangle aussi en $\Omega_2$ $\Rightarrow \Omega_2$ est un point commun des cercles de diamètres respectifs $[AG]$, $[BC]$, $[CE]$ et $[BD]$. Particularité : ce point est le centre de $g$, et c'est le milieu de $[AC]$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 106). Compléments : la précision « angle inscrit » en 4.a) et la raison du choix des cercles en 5.b). "
+           "Le milieu de [AC] est bien le centre de g et appartient aux quatre cercles (contrôlé par le calcul)."),
+   checks=[
+    "(lambda C: close((2*C - C)/(1 - 0), C))(exp(I*pi/3))",
+    "(lambda C: close(1 + (C - 1)/(2*C - 1)*(C - 1), (1 + C)/3))(exp(I*pi/3))",
+    "(lambda C: (lambda s, E: (lambda g: close(g(1), C) and close(g(0), (1 + C)/3) and (lambda a, b: close(b/(1 - a), C/2))(g(1) - g(0), g(0)))(lambda z: 1 + s*(E + C*(z - E) - 1)))((C - 1)/(2*C - 1), C/(1 - C)*(1 - 1) + (C - C*0)/(1 - C)))(exp(I*pi/3))",
+    "(lambda C: close(Abs((C - 1)/(2*C - 1)), sqrt(3)/3) and close(arg((C - 1)/(2*C - 1)), pi/6))(exp(I*pi/3))",
+])
+
+_add("bac-c-2009-sc-math-ex4", FN, r"""
+**1. a)** Comme le discriminant de $x^2 - 2x + 2$ est négatif ($\Delta = 4 - 8 = -4$), alors $\forall x \in \mathbb{R}$ : $x^2 - 2x + 2 > 0$ ; or $\forall x \in \mathbb{R}$, $x^2 \geq 0$, donc $f(x)$ existe $\iff x \neq 0 \iff D_f = \mathbb{R}^*$.
+
+**b)** $\lim\limits_{x \to 0} f(x) = +\infty$ (car $\dfrac{x^2 - 2x + 2}{x^2} \to +\infty$) $\Rightarrow x = 0$ est une asymptote verticale de $(C)$.
+
+**c)** $\lim\limits_{x \to -\infty} f(x) = -\infty$ ; $\lim\limits_{x \to +\infty} f(x) = +\infty$ (car $\dfrac{x^2 - 2x + 2}{x^2} \to 1$).
+
+**d)** $\lim\limits_{|x| \to +\infty} \big(f(x) - (2x - 3)\big) = \lim\limits_{|x| \to +\infty} \ln\left(\dfrac{x^2 - 2x + 2}{x^2}\right) = 0 \Rightarrow y = 2x - 3$ est une asymptote oblique de $(C)$. Les deux asymptotes sont $x = 0$ et $D$ : $y = 2x - 3$.
+
+On a $D$ : $y = 2x - 3$, alors $f(x) - y = \ln\left(\dfrac{x^2 - 2x + 2}{x^2}\right)$, qui a le même signe que $\dfrac{x^2 - 2x + 2}{x^2} - 1 = \dfrac{-2x + 2}{x^2}$, qui a le même signe que $-2x + 2$ ; d'où le tableau suivant :
+
+| $x$ | $-\infty$ | | $0$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $f(x) - y$ | | $+$ | ‖ | $+$ | $0$ | $-$ | |
+| Position | | $(C)$ au-dessus de $D$ | ‖ | $(C)$ au-dessus de $D$ | | $D$ au-dessus de $(C)$ | |
+
+**2. a)** $f'(x) = 2 + \dfrac{(2x - 2)x^2 - 2x(x^2 - 2x + 2)}{x^4} \times \dfrac{x^2}{x^2 - 2x + 2} = 2\left(1 + \dfrac{x - 2}{x(x^2 - 2x + 2)}\right)$
+
+$$= 2\left(\dfrac{x^3 - 2x^2 + 3x - 2}{x(x^2 - 2x + 2)}\right) = \dfrac{2(x - 1)(x^2 - x + 2)}{x(x^2 - 2x + 2)} = \dfrac{2(x - 1)}{x}\varphi(x)\ ;\ \text{où}\ \varphi(x) = \dfrac{x^2 - x + 2}{x^2 - 2x + 2}.$$
+
+Or le discriminant de $x^2 - x + 2$ est négatif, d'où $x^2 - x + 2 > 0 \Rightarrow \varphi(x) > 0$, $\forall x \neq 0$.
+
+**b)** Le tableau de variation de $f$ :
+
+| $x$ | $-\infty$ | | $0$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $x - 1$ | | $-$ | | $-$ | $0$ | $+$ | |
+| $x$ | | $-$ | $0$ | $+$ | | $+$ | |
+| $f'(x)$ | | $+$ | ‖ | $-$ | $0$ | $+$ | |
+| $f(x)$ | $-\infty$ | $\nearrow$ | $+\infty$ ‖ $+\infty$ | $\searrow$ | $-1$ | $\nearrow$ | $+\infty$ |
+
+**c)** D'après le tableau de variation de $f$ et la continuité de $f$ sur $]-\infty ; 0[$ et $]0 ; +\infty[$, l'équation $f(x) = 0$ admet trois solutions $\alpha$, $\beta$, $\gamma$. Puis on a :
+
+- $f(-0{,}5) < 0$, d'où $-0{,}5 < \alpha < 0$ ;
+- $f(0{,}5) < 0$, d'où $0 < \beta < 0{,}5$ ;
+- $f(1{,}5) < 0$ et $f(2) > 0$, d'où $1{,}5 < \gamma < 2$.
+
+**d)** Courbe : $(C)$ admet les asymptotes $x = 0$ et $D$, et une tangente horizontale au point $(1 ; -1)$ (figure du corrigé non reproduite).
+
+**3. a)** On a : $\dfrac{2x - 2}{x^2 - 2x + 2} - \dfrac{2}{1 + (x - 1)^2} = \dfrac{2x - 2}{x^2 - 2x + 2} - \dfrac{2}{x^2 - 2x + 2} = \dfrac{2x - 4}{x^2 - 2x + 2}$, d'où $\forall x \in \mathbb{R}$ :
+
+$$\dfrac{2x - 4}{x^2 - 2x + 2} = \dfrac{2x - 2}{x^2 - 2x + 2} - \dfrac{2}{1 + (x - 1)^2}.$$
+
+**b)** $A = \displaystyle\int_2^{1+\sqrt{3}} \dfrac{2x - 2}{x^2 - 2x + 2}\,dx = \left[\ln(x^2 - 2x + 2)\right]_2^{1+\sqrt{3}} = \ln(1 + 2\sqrt{3} + 3 - 2 - 2\sqrt{3} + 2) - \ln 2 = \ln 4 - \ln 2 = \ln 2$.
+
+**c)** $B = \displaystyle\int_2^{1+\sqrt{3}} \dfrac{2}{1 + (x - 1)^2}\,dx$ ; où $x = 1 + \tan t$, $t \in \left[0 ; \dfrac{\pi}{2}\right[$, d'où $x = 2 \iff \tan t = 1 \Rightarrow t = \dfrac{\pi}{4}$ ; $x = 1 + \sqrt{3} \iff \tan t = \sqrt{3} \Rightarrow t = \dfrac{\pi}{3}$ ; $dx = (1 + \tan^2 t)\,dt$ $\Rightarrow$
+
+$$B = \int_{\frac{\pi}{4}}^{\frac{\pi}{3}} \dfrac{2(1 + \tan^2 t)}{1 + \tan^2 t}\,dt = \int_{\frac{\pi}{4}}^{\frac{\pi}{3}} 2\,dt = 2\left[\dfrac{\pi}{3} - \dfrac{\pi}{4}\right] = \dfrac{\pi}{6}.$$
+
+**d)** Sur $[2 ; 1 + \sqrt{3}]$, $x > 1$ donc $(C)$ est au-dessous de $D$ (question 1.d) :
+
+$$S = \int_2^{1+\sqrt{3}} \big((2x - 3) - f(x)\big)\,dx = -\int_2^{1+\sqrt{3}} \ln\left(\dfrac{x^2 - 2x + 2}{x^2}\right)dx.$$
+
+On pose $u(x) = \ln\left(\dfrac{x^2 - 2x + 2}{x^2}\right) \Rightarrow u'(x) = \dfrac{2x - 4}{x(x^2 - 2x + 2)}$ ; $v'(x) = 1 \Rightarrow v(x) = x$, d'où
+
+$$\int_2^{1+\sqrt{3}} \ln\left(\dfrac{x^2 - 2x + 2}{x^2}\right)dx = \left[x\ln\left(\dfrac{x^2 - 2x + 2}{x^2}\right)\right]_2^{1+\sqrt{3}} - \int_2^{1+\sqrt{3}} \dfrac{2x - 4}{x^2 - 2x + 2}\,dx$$
+
+$$= (1 + \sqrt{3})\ln\left(\dfrac{4}{(1 + \sqrt{3})^2}\right) + 2\ln 2 - A + B = (1 + \sqrt{3})\ln\left(\dfrac{4}{(1 + \sqrt{3})^2}\right) + \ln 2 + \dfrac{\pi}{6}.$$
+
+Donc $S = \left((1 + \sqrt{3})\ln\left(\dfrac{(1 + \sqrt{3})^2}{4}\right) - \ln 2 - \dfrac{\pi}{6}\right)$ u.a. $\approx 0{,}49$ u.a.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 106-107). Corrigé : l'énoncé imprime « + » en 3.a) (coquille signalée dans l'énoncé) ; "
+           "en 3.c) le corrigé écrit « tan t = 2 ⇒ t = π/2 » pour tan t = 1 ⇒ t = π/4 ; en 3.d), il calcule ∫(f(x) − (2x − 3)) dx, qui est négatif car (C) est sous D sur [2 ; 1 + √3], "
+           "et fait une erreur de signe (2 ln 2 − A = + ln 2) : son résultat (≈ −1,87) est remplacé par S = (1 + √3) ln((1 + √3)²/4) − ln 2 − π/6 ≈ 0,49 u.a. "
+           "Compléments : le détail de 1.c), 1.d) et la description de la courbe."),
+   checks=[
+    "same(diff(2*x - 3 + log((x**2 - 2*x + 2)/x**2), x), 2*(x - 1)*(x**2 - x + 2)/(x*(x**2 - 2*x + 2)))",
+    "close(2*(-Rational(1, 2)) - 3 + log(13), -4 + log(13)) and -4 + log(13) < 0 and -2 + log(5) < 0 and log(Rational(5, 9)) < 0 and 1 + log(Rational(1, 2)) > 0",
+    "racine(2*x - 3 + log((x**2 - 2*x + 2)/x**2), -0.5, -0.01) and racine(2*x - 3 + log((x**2 - 2*x + 2)/x**2), 0.01, 0.5) and racine(2*x - 3 + log((x**2 - 2*x + 2)/x**2), 1.5, 2)",
+    "integ((2*x - 2)/(x**2 - 2*x + 2), 2, 1 + sqrt(3), log(2))",
+    "integ(2/(1 + (x - 1)**2), 2, 1 + sqrt(3), pi/6)",
+    "integ(-log((x**2 - 2*x + 2)/x**2), 2, 1 + sqrt(3), (1 + sqrt(3))*log((1 + sqrt(3))**2/4) - log(2) - pi/6)",
+])
