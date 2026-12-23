@@ -245,7 +245,8 @@
   "incertitudes": [
    "incertitudes",
    "les bords gauche et droit du scan sont coupés : numéros des questions, colonne des durées de la fibre B, colonnes D et E du tableau d'électrophorèse et quelques débuts ou fins de lignes marqués [?] ",
-   " numéro du fœtus incertain (III3 puis III[?])"
+   " numéro du fœtus incertain (III3 puis III[?])",
+   "scan coupé aux deux bords : numéros de questions et débuts de lignes rétablis d'après l'ordre et le sens ; les durées de la fibre B (tableau de l'exercice 1) et les colonnes D et E de l'électrophorèse (exercice 3) sont hors du scan et restent manquantes ; le schéma de l'exercice 2 et le pédigrée sont coupés à droite"
   ],
   "relecteur": null
  },
