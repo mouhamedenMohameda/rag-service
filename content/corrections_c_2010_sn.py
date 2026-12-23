@@ -115,14 +115,13 @@ _add("bac-c-2010-sn-math-ex4", r"""
 **2. a)** $DC = FE = a$ et $\overrightarrow{DC} \neq \overrightarrow{FE}$, donc il existe une unique rotation $r$ telle que $r(D) = F$ et $r(C) = E$.
 
 - Angle de $r$ : $(\overrightarrow{DC}, \overrightarrow{FE}) = (\overrightarrow{FA}, \overrightarrow{FE}) = \dfrac{\pi}{2}$.
-- Centre de $r$ : il est sur la médiatrice de $[DF]$ et sur celle de $[CE]$. Or $AD = AF = a$ et $(\overrightarrow{AD}, \overrightarrow{AF}) = \dfrac{\pi}{2}$, donc $r(D) = F$ pour la rotation de centre $A$ ; de même $AC = AE = a\sqrt{2}$ et $(\overrightarrow{AC}, \overrightarrow{AE}) = \dfrac{\pi}{2}$.
+- Centre de $r$ : $\operatorname{méd}[DF] \cap \operatorname{méd}[CE] = (AE) \cap (AD) = \{A\}$.
 
 D'où $r = r\left(A ; \dfrac{\pi}{2}\right)$.
 
-**b)** $r$ a pour centre $A$ et pour angle $\dfrac{\pi}{2}$ ; une rotation d'angle $\dfrac{\pi}{2}$ est la composée de deux réflexions d'axes passant par $A$ et faisant un angle de $\dfrac{\pi}{4}$.
+**b)** $r = S_{(AD)} \circ S_{(AC)} = S_{\Delta_1} \circ S_{(AC)}$ ; $\Delta_1 = (AD)$.
 
-- $(\overrightarrow{AC}, \overrightarrow{AD}) = \dfrac{\pi}{4}$, donc $r = S_{(AD)} \circ S_{(AC)}$ : $\Delta_1 = (AD)$.
-- $AFED$ est un carré (de côté $a$) dont $(AE)$ est une diagonale, donc l'angle des droites $(AE)$ et $(AB)$ vaut $\dfrac{\pi}{4}\ [\pi]$, et $r = S_{(AB)} \circ S_{(AE)}$ : $\Delta_2 = (AE)$.
+$r = S_{(AB)} \circ S_{(AE)} = S_{(AB)} \circ S_{\Delta_2}$ ; $\Delta_2 = (AE)$.
 
 **c)** $\sigma = S_{(AB)} \circ S_{(AD)} \circ S_{(AC)} = S_{(AB)} \circ r = S_{(AB)} \circ S_{(AB)} \circ S_{(AE)} = S_{(AE)}$.
 
@@ -143,7 +142,7 @@ $(\overrightarrow{RC}, \overrightarrow{RD}) = \dfrac{\pi}{2} \Rightarrow R$ appa
 
 $R$ est donc le point d'intersection, autre que $D$, de ces deux cercles. D'autre part $(\overrightarrow{RC}, \overrightarrow{RD}) + (\overrightarrow{RD}, \overrightarrow{RL}) = \dfrac{\pi}{2} + \dfrac{\pi}{2} = \pi$, donc $R$, $C$ et $L$ sont alignés : $R \in (CL)$.
 
-L'image de la droite $(CL)$ par $s_1$ (d'angle $\dfrac{\pi}{2}$) est la droite passant par $s_1(C) = D$ et perpendiculaire à $(CL)$. Or $(DI) \perp (CL)$ : la rotation $r\left(O ; \dfrac{\pi}{2}\right)$ envoie $C$ sur $D$ et $L$ sur $I$. Donc $s_1\big((CL)\big) = (DI)$, et puisque $s_1(R) = R$ avec $R \in (CL)$, on a $R \in (DI)$.
+Puisque $s_1(R) = R$ et $s_1\big((CL)\big) = (DI)$, on a $R \in (DI)$ ; la rotation $r\left(O ; \dfrac{\pi}{2}\right)$ transforme $C$ en $D$ et $L$ en $I$.
 
 D'où $\{R\} = (CL) \cap (DI)$, et les droites $(CL)$ et $(DI)$ sont perpendiculaires.
 
@@ -162,9 +161,9 @@ Le rapport de $s_2$ est $\dfrac{BC}{FB} = \dfrac{a}{2a} = \dfrac{1}{2}$. Donc $s
 **b)** $Q$ est le centre de $s_2$ :
 $(\overrightarrow{QF}, \overrightarrow{QB}) = \dfrac{\pi}{2}$ et $(\overrightarrow{QB}, \overrightarrow{QC}) = \dfrac{\pi}{2}$ $\Rightarrow (\overrightarrow{QF}, \overrightarrow{QB}) + (\overrightarrow{QB}, \overrightarrow{QC}) = \pi \Rightarrow Q \in (FC)$.
 
-Or $L$ est le centre du rectangle $EFBC$, donc le milieu de $[FC]$ : $(FC) = (CL)$ et $Q \in (CL)$.
+Or $(FC) = (CL)$, donc $Q \in (CL)$.
 
-D'autre part, $s_2(B) = C$ et $s_2(C)$ est le point $M$ tel que $CM = \dfrac{1}{2}BC$ et $(\overrightarrow{BC}, \overrightarrow{CM}) = \dfrac{\pi}{2}$ : c'est $K$. Donc $s_2\big((FC)\big) = (BK)$ et, comme $s_2(Q) = Q$ : $Q \in (CL) \cap (BK)$.
+D'autre part : $s_2\big((FC)\big) = s_2\big((CL)\big) = (BK) \Rightarrow Q \in (CL) \cap (BK)$.
 
 **5. a)** Soit $H = \operatorname{bar}\{(A ; -1) ; (B ; 2) ; (C ; 1) ; (D ; 3)\}$. Par associativité du barycentre : comme $\overrightarrow{AD} = \overrightarrow{BC}$, le système $\{(A ; -1) ; (D ; 1)\}$ se remplace par $\{(B ; -1) ; (C ; 1)\}$, d'où $H = \operatorname{bar}\{(B ; 1) ; (C ; 2) ; (D ; 2)\} = \operatorname{bar}\{(B ; 1) ; (K ; 4)\}$, donc $H \in (BK)$.
 
@@ -178,11 +177,11 @@ Donc $H$ coïncide avec le point $Q$, intersection de $(BK)$ et $(LC)$ : $Q = \o
 - $R = \operatorname{bar}\{(B ; -1) ; (C ; 2) ; (D ; 1) ; (A ; 3)\}$ ;
 - $S = \operatorname{bar}\{(C ; -1) ; (D ; 2) ; (A ; 1) ; (B ; 3)\}$.
 
-**c)** La rotation $r\left(O ; \dfrac{\pi}{2}\right)$ envoie $A \mapsto B \mapsto C \mapsto D \mapsto A$, donc elle envoie $S \mapsto P \mapsto Q \mapsto R \mapsto S$ (mêmes coefficients) : $PQRS$ est un carré de centre $O$.
+**c)** $PQRS$ étant un rectangle, il suffit de calculer deux côtés consécutifs.
 
-On a $KB = AJ = \sqrt{a^2 + \dfrac{a^2}{4}} = \dfrac{a\sqrt{5}}{2}$. D'après 5.a), $Q = \operatorname{bar}\{(B ; 1) ; (K ; 4)\}$, donc $BQ = \dfrac{4}{5}BK = \dfrac{2a\sqrt{5}}{5}$. La rotation $r\left(O ; \dfrac{\pi}{2}\right)$ envoie $(AJ)$ sur $(BK)$, donc $(AJ) \perp (BK)$ et $P$ est le pied de la hauteur issue de $B$ dans le triangle $ABJ$ rectangle en $B$ : $BP = \dfrac{AB \times BJ}{AJ} = \dfrac{a \times \frac{a}{2}}{\frac{a\sqrt{5}}{2}} = \dfrac{a\sqrt{5}}{5}$. Donc $PQ = BQ - BP = \dfrac{a\sqrt{5}}{5}$.
+D'après le barycentre et le théorème du milieu, on peut écrire : $\overrightarrow{KQ} = \dfrac{1}{5}\overrightarrow{KB}$ ; $\overrightarrow{PQ} = \dfrac{2}{5}\overrightarrow{BK}$, d'où $QP = 2KQ = \dfrac{2}{5}KB$. Or $KB = \sqrt{a^2 + \dfrac{a^2}{4}} = \dfrac{a\sqrt{5}}{2}$.
 
-D'où $PQ = QR = RS = SP = \dfrac{2}{5} \times \dfrac{a\sqrt{5}}{2} = \dfrac{a\sqrt{5}}{5}$ et
+D'où $RS = SP = PQ = QR = \dfrac{2}{5} \times \dfrac{a\sqrt{5}}{2} = \dfrac{a\sqrt{5}}{5}$ et
 
 $$\mathcal{A}_{PQRS} = \left(\dfrac{a\sqrt{5}}{5}\right)^2 = \dfrac{5a^2}{25} = \dfrac{a^2}{5} = \dfrac{1}{5}\mathcal{A}_{ABCD}.$$
 
@@ -199,7 +198,7 @@ $$\sin\theta = \dfrac{BJ}{AJ} = \dfrac{\frac{a}{2}}{\frac{a\sqrt{5}}{2}} = \dfra
 **c)** Les autres similitudes de l'ensemble $\Gamma$ envoient $A$ sur $P$, $Q$ ou $R$ ; leurs angles sont :
 
 $$\theta + \dfrac{\pi}{2}\ [2\pi], \quad \theta + \pi\ [2\pi], \quad \theta + \dfrac{3\pi}{2}\ [2\pi].$$
-""", note=("D'après le corrigé officiel IPN (recueil 2012-2013, p. 91-93). Coquilles du corrigé corrigées : en 3.b) il écrit « {A} = (CL)∩(DI) » pour {R} ; en 3.d) "
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 91-93). Coquilles du corrigé corrigées : en 3.b) il écrit « {A} = (CL)∩(DI) » pour {R} ; en 3.d) "
            "« r₁ = r(R ; 1/2) » pour r(R ; π/2) ; en 5.c) l'aire est écrite « (a√5/2)² » pour (a√5/5)²."),
    checks=[
     "close((I - I/2)/(1 + I - I), I/2)",

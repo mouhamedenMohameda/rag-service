@@ -124,14 +124,14 @@ _add("bac-c-2010-sc-math-ex3", r"""
 
 **2. a)** Comme $CJ = \dfrac{1}{2}BC = \dfrac{1}{2}BA = BI$ et $(\overrightarrow{IB}, \overrightarrow{CJ}) = (\overrightarrow{AB}, \overrightarrow{CB}) = (\overrightarrow{BA}, \overrightarrow{BC}) = -\dfrac{\pi}{3}\ [2\pi]$, avec $\overrightarrow{IB} \neq \overrightarrow{CJ}$, il existe une unique rotation $r_1$ telle que $r_1(I) = C$ et $r_1(B) = J$.
 
-**b)** $r_1$ a pour angle $(\overrightarrow{IB}, \overrightarrow{CJ}) = -\dfrac{\pi}{3}$ et pour centre $\Omega$, point de concours des médiatrices de $[IC]$ et de $[BJ]$. ($\Omega$ est le symétrique de $I$ par rapport à $(BC)$.)
+**b)** $r_1$ a pour angle $(\overrightarrow{IB}, \overrightarrow{CJ}) = -\dfrac{\pi}{3}$ et pour centre $\Omega$, point de concours des médiatrices de $[IC]$ et de $[BJ]$.
 
 **3. a)** $r_2 = t \circ r_1$ est la composée d'une rotation d'angle $-\dfrac{\pi}{3}$ et d'une translation : c'est une rotation d'angle $-\dfrac{\pi}{3}$.
 
 - $r_2(I) = t\big(r_1(I)\big) = t(C) = K$ ;
-- $r_2(B) = t\big(r_1(B)\big) = t(J) = I$ (car $\overrightarrow{JI} = \dfrac{1}{2}\overrightarrow{CA} = \overrightarrow{CK}$).
+- $r_2(B) = t\big(r_1(B)\big) = t(J) = I$.
 
-Or la rotation $r\left(J ; -\dfrac{\pi}{3}\right)$ transforme $I$ en $K$ et $B$ en $I$ (les triangles $JIK$ et $JBI$ sont équilatéraux de sens indirect) ; alors $r_2 = r\left(J ; -\dfrac{\pi}{3}\right)$.
+Or la rotation $r\left(J ; -\dfrac{\pi}{3}\right)$ transforme $I$ en $K$ et $B$ en $I$ ; alors $r_2 = r\left(J ; -\dfrac{\pi}{3}\right)$.
 
 **b)** $S_\Delta \circ r_2 = S_{(AJ)} \iff r_2 = S_\Delta \circ S_{(AJ)}$. Donc $J \in \Delta$ ($J = \Delta \cap (AJ)$) et $(\overrightarrow{AJ}, \Delta) = -\dfrac{\pi}{6}$ (la moitié de l'angle de $r_2$) ; alors $\Delta = (JK)$, d'où
 
@@ -149,18 +149,16 @@ $$f = r\left(B ; \dfrac{2\pi}{3}\right).$$
 
 $$(\overrightarrow{M\Omega}, \overrightarrow{MJ}) = (\overrightarrow{M\Omega}, \overrightarrow{MM_1}) + (\overrightarrow{MM_1}, \overrightarrow{MM_2}) + (\overrightarrow{MM_2}, \overrightarrow{MJ})\ [2\pi].$$
 
-Or $r_1(M) = M_1$ : le triangle $\Omega MM_1$ est équilatéral, d'où $(\overrightarrow{M\Omega}, \overrightarrow{MM_1}) = \dfrac{\pi}{3}$ ; et $r_2(M) = M_2$ : le triangle $JMM_2$ est équilatéral, d'où $(\overrightarrow{MM_2}, \overrightarrow{MJ}) = -\dfrac{\pi}{3}$. Alors
+Or $r_1(M) = M_1 \Rightarrow (\overrightarrow{M\Omega}, \overrightarrow{MM_1}) = \dfrac{\pi}{3}$ et $r_2(M) = M_2 \Rightarrow (\overrightarrow{MM_2}, \overrightarrow{MJ}) = -\dfrac{\pi}{3}$ ; alors
 
 $$(\overrightarrow{M\Omega}, \overrightarrow{MJ}) = (\overrightarrow{MM_1}, \overrightarrow{MM_2})\ [2\pi].$$
 
 **b)** $M$, $M_1$ et $M_2$ sont alignés $\iff (\overrightarrow{MM_1}, \overrightarrow{MM_2}) = 0\ [\pi] \iff (\overrightarrow{M\Omega}, \overrightarrow{MJ}) = 0\ [\pi] \iff M \in (\Omega J) \setminus \{\Omega ; J\}$.
 
-Pour $M = \Omega$ (alors $M_1 = M$) ou $M = J$ (alors $M_2 = M$), deux des trois points sont confondus : ils sont encore alignés. Le lieu est la droite $(\Omega J)$.
-
 **c)** On a $r_2 = t \circ r_1 \iff t = r_2 \circ r_1^{-1}$, d'où $t(M_1) = r_2 \circ r_1^{-1}(M_1) = r_2(M) = M_2$, c'est-à-dire $\overrightarrow{M_1M_2} = \overrightarrow{CK}$.
 
-Donc la distance $M_1M_2 = CK = \dfrac{a}{2}$ est constante, et la droite $(M_1M_2)$ a une direction fixe, celle de $(CK)$, c'est-à-dire de $(AC)$.
-""", note="D'après le corrigé officiel IPN (recueil 2012-2013, p. 95-96). Ajouts au corrigé : la justification de r₂(B) = I, l'expression de MM₂ et le cas des points Ω et J en 5.b).",
+Donc la distance $M_1M_2 = CK$ est constante et la droite $(M_1M_2)$ a une direction fixe, celle de $(CK)$.
+""", note="Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 95-96). En 5.b) le corrigé exclut Ω et J ; pour ces deux points, deux des trois points sont confondus.",
    checks=[
     "close(((Rational(1, 2)) - 1)/(0 - (Rational(1, 4) + sqrt(3)*I/4)), exp(-I*pi/3))",
     "close((1 - exp(-I*pi/3)*(Rational(1, 4) + sqrt(3)*I/4))/(1 - exp(-I*pi/3)), Rational(1, 4) - sqrt(3)*I/4)",
