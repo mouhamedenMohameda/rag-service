@@ -702,6 +702,34 @@
   ],
   "relecteur": null
  },
+ "PC_D_2005_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2005_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2005_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.797,
+  "mots_retrouves_ocr": 0.936,
+  "mots_exacts_ocr": 0.904,
+  "mots_compares": 543,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "mots et nombres sous le filigrane relus à fort agrandissement (alcool, absorbe, prises, 0,1s, 0,56mol, M=115g/mol, numéros 1.4, 5.1, 5.2, 10^-19 et 10^-31)",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 8-9), texte saisi avec un filigrane de site en diagonale",
+   "exercice 1 : la courbe est petite",
+   "graduations lues 0,2",
+   "0,4",
+   "0,6 et 0 à 80, la première graduation de l'abscisse ressemble à « 28 » (probablement 20) et l'unité du temps est illisible : [?]",
+   "exercice 1 : « propan-l-ol » imprimé avec un l en 1, puis « propan-1-ol », gardés tels quels",
+   "exercice 3 : B imprimé « 1,5.10-4T » sans exposant, gardé",
+   "coquilles du sujet gardées : « 25C° », « chaine », « p_Ka couple », « de de la réaction », « ladurée », « O' et. O », « crée », « coté », « décrit un demi cercle », « tout l'eau »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2005_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2005_sn_sujet.pdf",
