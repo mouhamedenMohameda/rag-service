@@ -209,6 +209,122 @@ $$B = \frac{1}{R}\sqrt{\frac{2mU_0}{e}} = \frac{2}{a}\sqrt{\frac{2mU_0}{e}} = \f
 """, MCU, "fichier", chapitres=[LAP], note="Écart corrigé : le fichier donne α' = 20° alors que sin α' = 0,2 donne α' ≈ 11,5°.")
 
 
+# ═══════════════════════════════ D 2020 — session complémentaire ═══════════════
+# Fichier PC_D_2020_sc_corrige.pdf (« Proposition de corrigé D 2020 SC »), sans
+# mention de restriction → corrigés transcrits. Les exercices 3 et 4 sont dans
+# pc_cinematique.
+
+_add("bac-d-2020-sc-pc-ex1", r"""
+**Exercice 1 (4,5pts)**
+
+Pour réaliser la réaction entre l'eau oxygénée $H_2O_2$ et les ions iodures $I^-$, on dispose des solutions suivantes:
+
+- Solution d'iodure de potassium, de concentration $C_1=0{,}1mol/L$.
+
+- Solution d'eau oxygénée, de concentration $C_2=0{,}1mol/L$
+
+- Solution d'acide sulfurique très concentrée.
+
+L'équation bilan de cette réaction lente et totale s'écrit : $H_2O_2 + 2I^- + 2H_3O^+ \rightarrow I_2 + 4H_2O$
+
+Le mélange des réactifs ayant été fait à la date t=0.
+
+À différentes dates, on effectue des prélèvements du milieu réactionnel et on dose le diiode formé.
+
+Les mesures ont permis de tracer les deux courbes données sur la figure ci-dessous représentant l'avancement pour les deux expériences suivantes :
+
+| Expérience n° | 1 | 2 |
+|---|---|---|
+| Solution d'iodure de potassium | 90mL | 50mL |
+| Eau oxygénée | 10mL | 10mL |
+| Eau distillée | ; 40mL |  |
+
+**1.1.** L'ion $H_3O^+$ joue-t-il le rôle d'un réactif ou d'un catalyseur ? Justifier.
+
+**1.2.** Calculer la quantité de matière initiale d'eau oxygénée $H_2O_2$ et d'ions iodure $I^-$ introduite dans chacun des deux mélanges. Quel est le réactif limitant ?
+
+**2.**
+
+*D'après la figure :* avancement $x$ en mmol (graduations 0 à 1), $t$ en min (graduations 0 à 70) ; la courbe $C_1$ monte vite puis atteint un palier à $1\ \text{mmol}$ ; la courbe $C_2$ croît lentement (environ $0{,}45\ \text{mmol}$ à $50\ \text{min}$). Tangentes tracées à $t = 20\ \text{min}$ : pour $C_1$, elle passe par A ($0$ ; $0{,}6\ \text{mmol}$) et B ($45\ \text{min}$ ; $1{,}2\ \text{mmol}$) ; pour $C_2$, par C ($0$ ; $0{,}06\ \text{mmol}$) et D ($60\ \text{min}$ ; $0{,}6\ \text{mmol}$).
+
+**2.1.** Déterminer graphiquement la vitesse instantanée de la réaction à la date t=20min pour chacune des deux courbes $C_1$ et $C_2$.
+
+**2.2.** Déduire la vitesse de disparition de $I^-$ à cette date pour chacune des expériences.
+
+**2.3.** Préciser le facteur cinétique qui justifie la disposition relative des deux courbes. Faire associer alors à chaque expérience la courbe correspondante.
+
+**3.** Peut-on à l'aide d'une seule courbe, mettre en évidence l'influence de ce facteur ? Comment ?
+
+**4.** Déterminer le temps $t_{1/2}$ de la demi-réaction pour l'expérience 1.
+""", r"""
+**1.1.** L'ion $H_3O^+$ est un réactif, car il apparaît dans l'équation de la réaction : il est consommé par la réaction.
+
+**1.2.** Quantités de matière initiales :
+- ions iodure : $(n_{I^-})_1 = C_1 V_1 = 0{,}1 \times 90 \times 10^{-3} = 9 \times 10^{-3}\ \text{mol}$ et $(n_{I^-})_2 = 0{,}1 \times 50 \times 10^{-3} = 5 \times 10^{-3}\ \text{mol}$ ;
+- eau oxygénée : $(n_{H_2O_2})_1 = (n_{H_2O_2})_2 = C_2 V_2 = 0{,}1 \times 10^{-2} = 10^{-3}\ \text{mol}$.
+
+Réactif limitant :
+- expérience 1 : $\dfrac{(n_{I^-})_1}{2} = 4{,}5 \times 10^{-3}\ \text{mol} > \dfrac{(n_{H_2O_2})_1}{1} = 10^{-3}\ \text{mol}$ : $H_2O_2$ est le réactif limitant ;
+- expérience 2 : $\dfrac{(n_{I^-})_2}{2} = 2{,}5 \times 10^{-3}\ \text{mol} > 10^{-3}\ \text{mol}$ : $H_2O_2$ est le réactif limitant.
+
+**2.1.** La vitesse correspond au coefficient directeur de la tangente à la courbe au point d'abscisse $20\ \text{min}$ :
+- pour $C_1$ : $v_1 = \dfrac{x_B - x_A}{t_B - t_A} = \dfrac{(1{,}2 - 0{,}6) \times 10^{-3}}{45 - 0} = 1{,}33 \times 10^{-5}\ \text{mol/min}$ ;
+- pour $C_2$ : $v_2 = \dfrac{x_D - x_C}{t_D - t_C} = \dfrac{(0{,}6 - 0{,}06) \times 10^{-3}}{60 - 0} = 0{,}9 \times 10^{-5}\ \text{mol/min}$.
+
+**2.2.** D'après l'équation, $v(I^-) = 2v$ :
+- pour $C_1$ : $v_1(I^-) = 2v_1 = 2{,}66 \times 10^{-5}\ \text{mol/min}$ ;
+- pour $C_2$ : $v_2(I^-) = 2v_2 = 1{,}8 \times 10^{-5}\ \text{mol/min}$.
+
+**2.3.** Le facteur cinétique responsable de la différence entre ces deux vitesses est la concentration : la concentration de $I^-$ est plus grande dans la 1$^{re}$ expérience que dans la 2$^e$. La courbe $C_1$, la plus proche de l'axe des ordonnées, correspond à la réaction la plus rapide, donc à la 1$^{re}$ expérience ; la courbe $C_2$ correspond à la 2$^e$ expérience.
+
+**3.** Oui : à l'aide d'une seule courbe, on peut mettre en évidence l'influence de ce facteur en calculant les vitesses à des instants différents (les réactifs s'épuisent, la vitesse diminue).
+
+**4.** Le temps de demi-réaction est la date à laquelle $x = \dfrac{x_f}{2} = 0{,}5\ \text{mmol}$ ; pour $C_1$ : $t_{1/2} \approx 7\ \text{min}$.
+""", CIN, "fichier", note="Le fichier écrit 4.10^-3 et 2.10^-3 mol pour n(I-)/2 ; on donne 4,5.10^-3 et 2,5.10^-3 mol (même conclusion).")
+
+_add("bac-d-2020-sc-pc-ex2", r"""
+**Exercice 2 (4,5pts)**
+
+On dispose d'une bouteille de vinaigre dont on veut déterminer le degré d'acidité, c'est-à-dire la masse d'acide acétique (éthanoïque $CH_3-COOH$), exprimée en gramme présente dans 100g de vinaigre.
+
+On admet que le seul acide présent dans le vinaigre est l'acide acétique et que la densité du vinaigre est égale à 1,01.
+
+On dilue 10fois le vinaigre pour obtenir une solution S.
+
+On réalise un dosage de 20mL de la solution S à l'aide d'une solution de soude de concentration $C_B=0{,}1mol/L$.
+
+**1.** Citer le matériel nécessaire pour réaliser cette dilution.
+
+**2.** L'équivalence est obtenue pour 20,8mL de soude versée.
+
+**2.1.** Quelle est la concentration $C_A$ de la solution S ?
+
+**2.2.** Quelle est la concentration C en acide du vinaigre ?
+
+**2.3.** Quel est le degré d'acidité du vinaigre ?
+
+**3.1.** Quel volume de soude de concentration 0,1mol/L doit-on verser dans 20mL d'acide acétique de concentration 0,1mol/L afin d'obtenir une solution de pH=4,8.
+
+**3.2.** Quelles sont les caractéristiques de cette solution obtenue.
+
+On donne: C=12g/mol; H=1g/mol; O=16g/mol, pKa du couple : acide éthanoïque/ion éthanoate= 4,8.
+""", r"""
+**1.** Le matériel nécessaire à la dilution : une pipette jaugée de volume $V_0$ et une fiole jaugée de volume $V = 10V_0$.
+
+**2.1.** À l'équivalence : $C_A V_A = C_B V_{BE} \Rightarrow C_A = \dfrac{C_B V_{BE}}{V_A} = \dfrac{0{,}1 \times 20{,}8}{20} = 1{,}04 \times 10^{-1}\ \text{mol/L}$
+
+**2.2.** $C = 10\,C_A = 1{,}04\ \text{mol/L}$
+
+**2.3.** Le degré d'acidité est la masse d'acide (en g) dans $100\ \text{g}$ de vinaigre :
+$$d° = \frac{C_m \times 100}{\rho} = \frac{C\,M \times 100}{d\,\rho_{eau}} = \frac{1{,}04 \times 60 \times 100}{1{,}01 \times 10^3} = 6{,}18$$
+
+**3.1.** $pH = pK_a = 4{,}8$ : on est à la demi-équivalence, $n_A = 2n_B \Leftrightarrow C_A V_A = 2C_B V_B$ :
+$$V_B = \frac{C_A V_A}{2C_B} = \frac{0{,}1 \times 20}{2 \times 0{,}1} = 10\ \text{mL}$$
+
+**3.2.** Comme $pH = pK_a$, cette solution est une solution tampon : elle maintient approximativement le même pH malgré l'addition de petites quantités d'un acide ou d'une base, ou malgré une dilution.
+""", AB, "fichier")
+
+
 CHECKS = {
     "bac-d-2020-sn-pc-ex1": [
         "abs(N(Rational(5, 100)/300) - Rational(166, 1000000)) < 0.000001",
@@ -226,5 +342,15 @@ CHECKS = {
         "close(sqrt(2*9*10**-31*180/(Rational(16, 10)*10**-19))/(Rational(225, 100)*10**-4), Rational(2, 10))",
         "abs(N(asin(Rational(2, 10))*180/pi) - Rational(115, 10)) < 0.05",
         "close(2/(4*10**-2)*sqrt(2*9*10**-31*180/(Rational(16, 10)*10**-19)), Rational(225, 100)*10**-3)",
+    ],
+    "bac-d-2020-sc-pc-ex1": [
+        "close(Rational(1, 10)*90*10**-3, 9*10**-3) and close(Rational(1, 10)*10**-2, 10**-3)",
+        "abs(N(Rational(6, 10)*10**-3/45) - Rational(133, 10000000)) < 0.0000001",
+        "close(Rational(54, 100)*10**-3/60, Rational(9, 10)*10**-5)",
+    ],
+    "bac-d-2020-sc-pc-ex2": [
+        "close(Rational(1, 10)*Rational(208, 10)/20, Rational(104, 1000))",
+        "abs(N(Rational(104, 100)*60*100/(Rational(101, 100)*1000)) - Rational(618, 100)) < 0.005",
+        "close(Rational(1, 10)*20/(2*Rational(1, 10)), 10)",
     ],
 }
