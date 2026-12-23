@@ -201,7 +201,7 @@ Pour la définition **7**, l'insuline est aussi sécrétée par les îlots de La
 @lire [?] Complétez => 1- Complétez
 @lire [?] Précisez les interactions => 2- Précisez les interactions
 @lire hormones H1, [?]. => hormones H1, H2.
-@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Numéros coupés au bord du scan rétablis. Question B.4 : le dessin est peu net ; l'élément 2 semble contenir des chromosomes à deux chromatides (1er globule polaire) et l'élément 1 des chromosomes à une chromatide (2ème globule polaire). À valider par un professeur.
+@note Corrigé BacUp, non officiel (aucun corrigé trouvé). Numéros coupés au bord du scan rétablis. Question B.4 : dessin relu sur la copie plus nette du manuel Essebil (SN 7D et C, tome 2) ; l'élément 2 y contient des chromosomes à deux chromatides et l'élément 1 des chromosomes à une chromatide.
 **A.**
 
 **1.**

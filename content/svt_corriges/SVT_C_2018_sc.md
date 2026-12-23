@@ -138,7 +138,7 @@ Le pédigrée seul ne permet pas de choisir entre X et un autosome.
 
 **2. a)** Les individus A et C n'ont qu'**un seul allèle** en tout (1 a1 et 0 a2). Pour un gène autosomique, chacun en aurait deux. Ce sont des garçons, avec un seul X : le gène est **porté par X**.
 
-**b)** **a1 est l'allèle normal** et **a2 l'allèle muté**. Le garçon malade III1 ne possède que l'allèle muté. Les individus A, B et C n'ont que a1 et on ne peut pas y placer III1 : la seule fille, III2, est saine, et le père II1 l'est aussi.
+**b)** **a1 est l'allèle normal** et **a2 l'allèle muté**. A et C sont deux garçons ou hommes qui n'ont que a1. Or un seul membre de cette famille est malade, III1 : l'un des deux au moins est donc sain tout en n'ayant que a1.
 
 **c)** La mère II2 est hétérozygote (un a1 et un a2) et III1 n'a qu'un a2 : ce sont les résultats D et E. B a deux a1 : c'est la fille III2. Il reste A et C pour le père II1 et le fœtus III3, qui est donc un garçon.
 
