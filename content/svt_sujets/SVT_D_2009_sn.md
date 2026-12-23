@@ -67,7 +67,7 @@ tableau 4
 Deuxième sujet
 Réflexes (7pts)
 Chez l'homme, la percussion du tendon d'Achille détermine une extension du pied sur la jambe par contraction du triceps sural (document 5).
-[?]- Précisez la nature de cette réaction. (1pt)
+1- Précisez la nature de cette réaction. (1pt)
 En cas de lésion accidentelle, deux situations peuvent être observées :
 -disparition définitive de ce mouvement en cas de destruction de la région médullaire lombo-sacrée ou d'atteinte irrémédiable du nerf sciatique ;
 -disparition puis réapparition du mouvement après dissipation du choc traumatique en cas de section médullaire haute, située loin au dessus de la région lombo-sacrée
