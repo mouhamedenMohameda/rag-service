@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2006 --apply
 """
 
-from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, NUC, ORG, OSC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -264,6 +264,196 @@ Intensité correspondante : $B_S = \mu_0nI_1 \Rightarrow I_1 = \dfrac{B_Sl}{\mu_
 """, LAP, "fichier", chapitres=[IND], note="Écarts corrigés : en 1, B = 1,68.10^-3 T (le fichier écrit 1,67.10^-5 T) ; en 2, I1 = 1,38.10^-2 A (le fichier écrit 1,4.10^-3 A) ; en 3.2.1, e4 = −0,1 V, comme sur le graphique du fichier (le texte du fichier écrit 0,1 V).")
 
 
+# ═══════════════════════════════ D 2006 — session complémentaire ═══════════════
+# Fichier PC_D_2006_sc_corrige.pdf : « Solution » des Annales 2005-2014 de l'IPN,
+# sans mention de restriction → corrigés transcrits ; la fin de l'exercice 4,
+# absente du fichier, est complétée et marquée.
+
+_add("bac-d-2006-sc-pc-ex1", r"""
+**Exercice 1**
+
+Par dissolution de chacun des deux acides $A_1H$ et $A_2H$ séparément dans l'eau, on prépare deux solutions $S_1$ et $S_2$ de concentrations molaires respectives $C_1 = 10^{-3} mol/L$ et $C_2 = 72,4.10^{-3} mol/L$ mais de même pH=3 à la température 25°C.
+
+**1.1.** Déterminer la molarité de chacune des solutions $S_1$ et $S_2$ en ions hydroniums.
+
+**1.2.** L'un de ces deux acides est fort ; lequel ? Justifier.
+
+**1.3.** Ecrire pour chacun des acides $A_1H$ et $A_2H$ l'équation de la réaction accompagnant sa dissolution dans l'eau.
+
+**2.** Déterminer le pKa du couple acide base auquel appartient l'acide $A_2H$ et en déduire le nom et la formule semi développée de cet acide.
+
+**3.**
+
+**3.1.** A $50cm^3$ de la solution $S_2$, on ajoute une solution diluée de soude de concentration molaire C.
+
+• Déterminer C sachant que pour atteindre l'équivalence, il a fallu ajouter progressivement $40cm^3$ de cette solution basique.
+
+• Bien que l'on soit à l'équivalence, la solution contient encore des molécules $A_2H$. Expliquer leur présence et en déduire le caractère de la solution obtenue à l'équivalence.
+
+**3.2.** On utilise maintenant $100cm^3$ de la solution $S_2$ aux quels on ajoute progressivement $40cm^3$ de la solution de soude utilisée précédemment. Déterminer le pH de la solution obtenue.
+
+On donne :
+
+| Couple acide/base | pKa |
+|---|---|
+| $HCOOH/HCOO^-$ | 3,75 |
+| $CH_3COOH/CH_3COO^-$ | 4,75 |
+| $C_2H_5COOH/C_2H_5COO^-$ | 4, 86 |
+""", r"""
+**1.1.** Les deux solutions ont le même pH : $[H_3O^+]_1 = [H_3O^+]_2 = 10^{-pH} = 10^{-3}\ \text{mol/L}$.
+
+**1.2.** L'acide $A_1H$ est fort, car $pH = -\log C_1 = 3$ : il est totalement dissocié. Pour $A_2H$, $-\log C_2 = 1{,}14 \neq 3$ : il est faible.
+
+**1.3.** $A_1H + H_2O \rightarrow A_1^- + H_3O^+$ (réaction totale) ; $A_2H + H_2O \rightleftharpoons A_2^- + H_3O^+$ (réaction limitée).
+
+**2.** Espèces présentes dans la solution $S_2$ : $A_2^-$, $H_3O^+$, $OH^-$, $A_2H$ (et $H_2O$).
+- $[H_3O^+] = 10^{-3}\ \text{mol/L}$ ; $[OH^-] = 10^{pH - 14} = 10^{-11}\ \text{mol/L}$.
+- Électroneutralité : $[A_2^-] + [OH^-] = [H_3O^+] \Rightarrow [A_2^-] \approx [H_3O^+] = 10^{-3}\ \text{mol/L}$.
+- Conservation de la matière : $[A_2H] + [A_2^-] = C_2 \Rightarrow [A_2H] = 72{,}4 \times 10^{-3} - 10^{-3} = 71{,}4 \times 10^{-3}\ \text{mol/L}$.
+
+$$K_a = \frac{[H_3O^+][A_2^-]}{[A_2H]} = \frac{10^{-3} \times 10^{-3}}{71{,}4 \times 10^{-3}} \approx 1{,}4 \times 10^{-5} \quad ; \quad pK_a = -\log K_a \approx 4{,}85$$
+D'après le tableau, l'acide $A_2H$ est l'acide propanoïque : $C_2H_5-COOH$, soit $CH_3-CH_2-COOH$.
+
+**3.1.** À l'équivalence : $n_a = n_b \Leftrightarrow C_aV_a = CV_b \Rightarrow C = \dfrac{C_aV_a}{V_b} = \dfrac{72{,}4 \times 10^{-3} \times 50 \times 10^{-3}}{40 \times 10^{-3}} = 90{,}5 \times 10^{-3}\ \text{mol/L}$.
+
+La présence des molécules $A_2H$ à l'équivalence est due à la réaction de la base conjuguée avec l'eau : $A_2^- + H_2O \rightleftharpoons A_2H + OH^-$, qui produit une quantité très limitée d'ions $OH^-$, responsable du caractère basique du milieu à l'équivalence.
+
+**3.2.** $V_a = 100\ \text{cm}^3$ et $V_b = 40\ \text{cm}^3$ : $n_a = 72{,}4 \times 10^{-3} \times 0{,}1 = 7{,}24 \times 10^{-3}\ \text{mol}$ et $n_b = 90{,}5 \times 10^{-3} \times 0{,}04 = 3{,}62 \times 10^{-3}\ \text{mol} = \dfrac{n_a}{2}$.
+
+On est à la demi-équivalence : la solution obtenue est une solution tampon, de $pH = pK_a \approx 4{,}86$.
+""", AB, "fichier", note="Le fichier arrondit pKa à 4,8 ; le calcul donne 4,85, conforme à la valeur 4,86 du tableau pour l'acide propanoïque. Justification de 1.2 complétée.")
+
+_add("bac-d-2006-sc-pc-ex2", r"""
+**Exercice 2**
+
+L'hydrolyse d'un ester A donne naissance au cours d'une réaction lente à un cors B et un corps C.
+
+**1.** Etude du composé B
+
+**1.1.** Une première prise d'essai du corps B est oxydée par une faible quantité de permanganate de potassium acidifié. Ce premier degré d'oxydation ménagée donne un composé B' qui donne un précipité jaune avec la 2,4 D.N.P.H. Que dire de B'.
+
+**1.2.** B' Donne un précipité rouge brique avec la liqueur de Fehling. Que dire des composés B' et B.
+
+**1.3.** Une deuxième prise d'essai du composé B est oxydée par une grande quantité de permanganate de potassium acidifié. Ce deuxième degré d'oxydation ménagée aboutit à l'acide 2méthyl butanoïque. Donner les formules semi développées des corps B et B' et écrire l'équation de ce deuxième degré d'oxydation ménagée.
+
+On donne le couple $MnO_4^-/Mn^{2+}$ .
+
+**2.** Etude du composé C.
+
+En présence du chlorure de thionyle, on peut transformer le corps C en chlorure d'acyle C'. L'action de C' sur la methylamine donne naissance à la N-méthylethane amide.
+
+Donner les formules semi développées des différents corps cités et en déduire le nom et la formule semi développée du corps C.
+
+**3.** Indiquer le nom et la formule semi développée de l'ester A.
+
+**4.** L'action de B sur C permet d'obtenir A, mais la réaction est limitée.
+
+Pour la rendre complète un élève propose d'utiliser un catalyseur (ion hydronium par exemple) et un autre de remplacer le corps C par le corps C'. Qui a raison ? Pourquoi?
+""", r"""
+**1.1.** B' donne un précipité jaune avec la DNPH : c'est un aldéhyde ou une cétone (composé carbonylé).
+
+**1.2.** B' réagit avec la liqueur de Fehling : c'est un aldéhyde, et le composé B est un alcool primaire.
+
+**1.3.** L'acide obtenu est l'acide 2-méthylbutanoïque $CH_3-CH_2-CH(CH_3)-COOH$ ; donc :
+- B : $CH_3-CH_2-CH(CH_3)-CH_2-OH$, 2-méthylbutan-1-ol ;
+- B' : $CH_3-CH_2-CH(CH_3)-CHO$, 2-méthylbutanal.
+
+Demi-équations : $MnO_4^- + 8H^+ + 5e^- \rightleftharpoons Mn^{2+} + 4H_2O$ et $R-CHO + H_2O \rightleftharpoons R-COOH + 2H^+ + 2e^-$ (avec $R = CH_3-CH_2-CH(CH_3)-$). On multiplie la première par 2 et la seconde par 5 puis on fait la somme :
+$$2MnO_4^- + 6H^+ + 5\,CH_3-CH_2-CH(CH_3)-CHO \rightarrow 2Mn^{2+} + 3H_2O + 5\,CH_3-CH_2-CH(CH_3)-COOH$$
+
+**2.** Chlorure de thionyle : $SOCl_2$ ; méthylamine : $CH_3-NH_2$ ; N-méthyléthanamide : $CH_3-CO-NH-CH_3$ ; le chlorure d'acyle C' est donc $CH_3-COCl$ (chlorure d'éthanoyle) et le corps C est l'acide éthanoïque $CH_3-COOH$.
+
+**3.** L'ester A : $CH_3-COO-CH_2-CH(CH_3)-CH_2-CH_3$, éthanoate de 2-méthylbutyle.
+
+**4.** C'est l'élève qui a proposé de remplacer C par C' qui a raison : avec le chlorure d'acyle, la réaction devient rapide et totale (et exothermique). Un catalyseur ne fait qu'accélérer la réaction, sans modifier sa limite.
+""", ORG, "fichier", note="Justification de 4 complétée (rôle du catalyseur).")
+
+_add("bac-d-2006-sc-pc-ex3", r"""
+**Exercice 3**
+
+Un solide S de masse m=200g peut glisser sans frottement le long de l'axe $(O;\vec{i})$ horizontal. Ce solide est attaché à l'une des extrémités d'un ressort dont la raideur K=20N/m ; l'autre extrémité du ressort est fixée rigidement.
+
+*Figure : ressort horizontal fixé au mur, solide S en O, axe $(O;\vec{i})$*
+
+**1.** Etablir l'équation différentielle caractérisant le mouvement.
+
+**2.** On tire le solide à partir de sa position d'équilibre d'une longueur de 4cm puis on l'abandonne avec une vitesse initiale de 0,4m/s à la date t=0s.
+
+**2.1.** Calculer la pulsation et la fréquence du mouvement.
+
+**2.2.** Donner l'équation horaire du mouvement.
+
+**3.** Montrer que le système {ressort-solide S} est conservatif et calculer son énergie mécanique.
+
+**4.** Calculer la vitesse du solide S lorsque x=3cm.
+""", r"""
+**1.** $\vec{P} + \vec{T} + \vec{R} = m\vec{a}$ ; la projection suivant l'axe $(O\ ;\ \vec{i})$ donne $-T = ma \Rightarrow -Kx = m\ddot{x}$, soit $\ddot{x} + \dfrac{K}{m}x = 0$. On pose $\omega^2 = \dfrac{K}{m}$ : $\ddot{x} + \omega^2x = 0$ est l'équation différentielle d'un mouvement rectiligne sinusoïdal.
+
+**2.1.** La pulsation : $\omega = \sqrt{\dfrac{K}{m}} = \sqrt{\dfrac{20}{0{,}2}} = 10\ \text{rad/s}$ ; la fréquence : $N = \dfrac{\omega}{2\pi} = \dfrac{5}{\pi} \approx 1{,}59\ \text{Hz}$.
+
+**2.2.** $x = X_m\cos(\omega t + \varphi)$ et $V = -\omega X_m\sin(\omega t + \varphi)$. Conditions initiales : $x_0 = 4 \times 10^{-2}\ \text{m}$ et $V_0 = 0{,}4\ \text{m/s}$ (vitesse prise dans le sens de $\vec{i}$).
+
+Conservation de l'énergie entre $t = 0$ et une élongation maximale : $\dfrac{1}{2}KX_m^2 = \dfrac{1}{2}Kx_0^2 + \dfrac{1}{2}mV_0^2 \Rightarrow X_m = \sqrt{x_0^2 + \dfrac{V_0^2}{\omega^2}} = \sqrt{(4 \times 10^{-2})^2 + (4 \times 10^{-2})^2} = 4\sqrt{2} \times 10^{-2} \approx 5{,}66 \times 10^{-2}\ \text{m}$.
+
+$\cos\varphi = \dfrac{x_0}{X_m} = \dfrac{\sqrt{2}}{2}$ et $-\omega X_m\sin\varphi = V_0 > 0 \Rightarrow \sin\varphi < 0$, donc $\varphi = -\dfrac{\pi}{4}$.
+
+L'équation horaire : $x = 5{,}66 \times 10^{-2}\cos\left(10t - \dfrac{\pi}{4}\right)$ (en m).
+
+**3.** Le système {ressort-solide S} est conservatif, car les frottements sont négligeables : $\vec{P}$ et $\vec{R}$ ne travaillent pas (perpendiculaires au déplacement) et seule la tension du ressort, force intérieure conservative, travaille. Son énergie mécanique :
+$$E_m = \frac{1}{2}KX_m^2 = \frac{1}{2}Kx_0^2 + \frac{1}{2}mV_0^2 = 0{,}5 \times 20 \times (4 \times 10^{-2})^2 + 0{,}5 \times 0{,}2 \times 0{,}4^2 = 3{,}2 \times 10^{-2}\ \text{J}$$
+
+**4.** La vitesse du solide est donnée par $V = \pm\omega\sqrt{X_m^2 - x^2}$ ; si $x = 3\ \text{cm}$ :
+$$V = \pm 10\sqrt{32 \times 10^{-4} - 9 \times 10^{-4}} \approx \pm 0{,}48\ \text{m/s}$$
+""", OSC, "fichier", note="Écart corrigé : le fichier ignore la vitesse initiale 0,4 m/s (il prend Xm = 4 cm et φ = 0, d'où Em = 16.10^-3 J et V = 0,26 m/s) ; avec V0 = 0,4 m/s dans le sens de i, Xm = 4√2 cm, φ = −π/4, Em = 3,2.10^-2 J et V = 0,48 m/s.")
+
+_add("bac-d-2006-sc-pc-ex4", r"""
+**Exercice 4**
+
+**1.** Le nucléide $^{238}_{94}Pu$ est émetteur α qui donne un isotope de l'uranium.
+
+Sa période radioactive est T=86,4ans.
+
+**1.1.** Ecrire l'équation bilan de la réaction nucléaire correspondante.
+
+**1.2.** Rappeler la loi de décroissance radioactive. Définir la période ou demi-vie et en déduire la constante radioactive λ .
+
+**1.3.** On rappelle que l'activité d'un échantillon radioactif est égale au nombre de désintégrations par unité de temps. Donner une relation entre l'activité A, la période T et le nombre N de noyaux présents dans l'échantillon.
+
+*Figure : carré PQRS, vitesse $\vec{V_0}$ en S dirigée de S vers P*
+
+**2.** Les particules α émises pénètrent en S avec une vitesse $\vec{V_0}$ dans un champ magnétique uniforme $\vec{B}$ s'exerçant dans un carré PQRS de 6cm de coté (Voir fig).
+
+**2.1.** Donner le sens du vecteur $\vec{B}$ pour que les particules sortent du champ au point R.
+
+**2.2.** Déterminer la nature du mouvement des particules dans le champ $\vec{B}$ .
+
+**2.3.** Calculer la valeur de la vitesse au point de sortie R.
+
+A.N : $m_p = m_n = 1,67.10^{-27}kg$ ; $e = 1,6.10^{-19}C$ ; $B = 0,1T$
+""", r"""
+**1.1.** $^{238}_{94}Pu \rightarrow {}^4_2He + {}^{234}_{92}U$
+
+**1.2.** La loi de décroissance radioactive : $N(t) = N_0e^{-\lambda t}$.
+
+La période (demi-vie) T d'un échantillon de noyaux radioactifs est la durée nécessaire pour que, statistiquement, la moitié des noyaux radioactifs présents dans l'échantillon se désintègrent. À $t = T$, $N = \dfrac{N_0}{2}$ :
+$$\frac{N_0}{2} = N_0e^{-\lambda T} \Rightarrow \frac{1}{2} = e^{-\lambda T} \Rightarrow -\ln 2 = -\lambda T \Rightarrow \lambda = \frac{\ln 2}{T}$$
+A.N. : $\lambda = \dfrac{0{,}693}{86{,}4} \approx 8{,}0 \times 10^{-3}\ \text{an}^{-1}$.
+
+**1.3.** L'activité : $A = -\dfrac{dN}{dt} = \lambda N_0e^{-\lambda t} = \lambda N$ (1) ; or $\lambda = \dfrac{\ln 2}{T}$, on remplace dans (1) : $A = \dfrac{\ln 2}{T}N$.
+
+**2.1.** Pour que les particules α (positives) entrant en S vers P soient déviées vers R, la force magnétique en S doit être dirigée de S vers R ; la règle de la main droite donne $\vec{B}$ sortant du plan de la figure.
+
+**2.2.** $\vec{F}_m = m\vec{a}$.
+- Projection sur la tangente $\vec{\tau}$ : $0 = ma_t \Rightarrow a_t = 0$, le mouvement est uniforme.
+- Projection sur la normale $\vec{n}$ : $F_m = qV_0B = m\dfrac{V_0^2}{R} \Rightarrow R = \dfrac{mV_0}{qB} = cste$, le mouvement est circulaire.
+
+Le mouvement est circulaire uniforme.
+
+**2.3.** *Complément BacUp (non officiel).* Le fichier s'arrête à cette question. Le mouvement étant uniforme, la vitesse en R est égale à $V_0$. La particule entre en S perpendiculairement à SR et sort en R : la trajectoire est un demi-cercle de diamètre $SR = 6\ \text{cm}$, donc $R = 3\ \text{cm}$. Avec $q = 2e$ et $m = 4m_p$ :
+$$V_R = V_0 = \frac{qBR}{m} = \frac{2 \times 1{,}6 \times 10^{-19} \times 0{,}1 \times 3 \times 10^{-2}}{4 \times 1{,}67 \times 10^{-27}} \approx 1{,}44 \times 10^5\ \text{m/s}$$
+""", NUC, "fichier", chapitres=[MCU], note="La question 2.3, inachevée dans le fichier, est complétée ; λ est calculé en an^-1.")
+
+
 CHECKS = {
     "bac-d-2006-sn-pc-ex1": [
         "close(5*10**-3*50/125, 2*10**-3) and close(2*10**-3*75/125, Rational(12, 10)*10**-3)",
@@ -285,5 +475,20 @@ CHECKS = {
         "abs(N(2*10**-5/tan(pi/3)) - Rational(116, 100)*10**-5) < 10**-7 and abs(N(Rational(116, 100)*10**-5*Rational(3, 2)/(4*pi*10**-7*1000)) - Rational(138, 100)*10**-2) < 10**-4",
         "close(Rational(1, 2)*8*10**-4, 4*10**-4) and close(-8*10**-4*(-250), Rational(2, 10)) and close(-8*10**-4*125, -Rational(1, 10))",
         "close(-250*2*10**-3 + 1, Rational(1, 2)) and close(125*6*10**-3 - Rational(75, 100), 0)",
+    ],
+    "bac-d-2006-sc-pc-ex1": [
+        "close(Rational(724, 10)*10**-3 - 10**-3, Rational(714, 10)*10**-3) and abs(N(10**-6/(Rational(714, 10)*10**-3)) - Rational(14, 10)*10**-5) < 10**-7",
+        "abs(N(-log(10**-6/(Rational(714, 10)*10**-3), 10)) - Rational(485, 100)) < 0.01 and abs(N(-log(Rational(724, 10)*10**-3, 10)) - Rational(114, 100)) < 0.01",
+        "close(Rational(724, 10)*10**-3*50/40, Rational(905, 10)*10**-3) and close(Rational(905, 10)*10**-3*Rational(4, 100), Rational(724, 10)*10**-3*Rational(1, 10)/2)",
+    ],
+    "bac-d-2006-sc-pc-ex3": [
+        "close(sqrt(20/Rational(2, 10)), 10) and abs(N(5/pi) - Rational(159, 100)) < 0.005",
+        "abs(N(sqrt((4*Rational(1, 100))**2 + (Rational(4, 10)/10)**2)) - Rational(566, 10000)) < 0.0001",
+        "close(Rational(1, 2)*20*(4*Rational(1, 100))**2 + Rational(1, 2)*Rational(2, 10)*Rational(4, 10)**2, Rational(32, 1000))",
+        "abs(N(10*sqrt(32*10**-4 - 9*10**-4)) - Rational(48, 100)) < 0.005",
+    ],
+    "bac-d-2006-sc-pc-ex4": [
+        "abs(N(log(2)/Rational(864, 10)) - 8*10**-3) < 10**-4",
+        "abs(N(2*Rational(16, 10)*10**-19*Rational(1, 10)*3*10**-2/(4*Rational(167, 100)*10**-27)) - Rational(144, 100)*10**5) < 500",
     ],
 }
