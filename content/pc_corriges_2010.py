@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2010 --apply
 """
 
-from pc_chapitres import AB, CIN, MCU, OND, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, OND, ORG  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -256,6 +256,216 @@ L'aspect du fil est une sinusoïde de période spatiale $\lambda = 10\ \text{cm}
 """, OND, "fichier", note="Le graphique du fichier est décrit par son tableau de valeurs ; la condition de 1.2 (1 ≤ K < 5) est réécrite (le fichier écrit K < 5π).")
 
 
+# ═══════════════════════════════ D 2010 — session complémentaire ═══════════════
+# Fichier PC_D_2010_sc_corrige.pdf : « Solution » des Annales 2005-2014 de l'IPN,
+# sans mention de restriction → corrigés transcrits.
+
+_add("bac-d-2010-sc-pc-ex1", r"""
+**Exercice 1**
+
+**1.** Donner les noms des composés suivants et préciser leurs fonctions :
+
+(A)$CH_3-CH(CH_3)-CHO$ ; (B) $CH_3-CH(CH_3)-COOH$ ; (C) $CH_3-CH_2-COCl$ ; (D) $CH_3-CH(OH)-CH_2CH_3$
+
+**2.** Parmi les molécules précédentes l'une est chirale; préciser laquelle. Justifier. Représenter les deux énantiomères correspondants.
+
+**3.** L'oxydation ménagée du composé D avec une solution de permanganate de potassium$(MnO_4^- + K^+)$ conduit à un corps organique qui réagit positivement avec la DNPH mais ne réagit pas avec la liqueur de Fehling. Préciser le nom et la fonction du composé organique obtenu.
+
+**4.** On fait ajouter 40g du composé B sur un alcool primaire $R-OH$ pour obtenir 39 g d'un composé organique F.
+
+**4.1.** Ecrire l'équation de cette réaction.
+
+**4.2.** Sachant que le rendement de la réaction est 66 %, donner la formule semi développée du composé F et son nom. En déduire la formule et le nom de l'alcool.
+
+On donne : C=12g/mol; O=16g/mol; H=1g/mol
+""", r"""
+**1.**
+- (A) $CH_3-CH(CH_3)-CHO$ : 2-méthylpropanal (aldéhyde) ;
+- (B) $CH_3-CH(CH_3)-COOH$ : acide 2-méthylpropanoïque (acide carboxylique) ;
+- (C) $CH_3-CH_2-COCl$ : chlorure de propanoyle (chlorure d'acyle) ;
+- (D) $CH_3-CH(OH)-CH_2-CH_3$ : butan-2-ol (alcool secondaire).
+
+**2.** La molécule (D) est chirale, car elle contient un carbone asymétrique : le carbone n° 2, lié à quatre groupes différents ($H$, $OH$, $CH_3$ et $C_2H_5$). Ses deux énantiomères sont les deux dispositions de ces groupes dans l'espace, images l'une de l'autre dans un miroir et non superposables.
+
+**3.** Le composé obtenu par oxydation ménagée de D réagit avec la DNPH mais pas avec la liqueur de Fehling : c'est une cétone, $CH_3-CO-CH_2-CH_3$, la butanone.
+
+**4.1.** Équation de la réaction (estérification) :
+$$CH_3-CH(CH_3)-COOH + R-OH \rightleftharpoons CH_3-CH(CH_3)-COO-R + H_2O$$
+
+**4.2.** La masse molaire de B : $M_B = 4 \times 12 + 8 + 32 = 88\ \text{g/mol}$, d'où $n_B = \dfrac{m_B}{M_B} = \dfrac{40}{88}\ \text{mol}$.
+
+Le rendement de la réaction : $\dfrac{n_F}{n_B} \times 100 = 66 \Rightarrow n_F = \dfrac{66\,n_B}{100} = \dfrac{66}{100} \times \dfrac{40}{88} = 0{,}3\ \text{mol}$.
+
+La masse molaire de F : $M_F = \dfrac{m_F}{n_F} = \dfrac{39}{0{,}3} = 130\ \text{g/mol}$. Avec $R = C_nH_{2n+1}$ : $M_F = 4 \times 12 + 7 + 32 + 12n + 2n + 1 = 88 + 14n$, donc $88 + 14n = 130 \Rightarrow n = \dfrac{130 - 88}{14} = 3$.
+
+F : $CH_3-CH(CH_3)-COO-CH_2-CH_2-CH_3$, 2-méthylpropanoate de propyle. L'alcool (primaire) : $CH_3-CH_2-CH_2-OH$, propan-1-ol.
+""", ORG, "fichier", note="Coquille corrigée en 3 : le fichier écrit « un alcène » pour la butanone (cétone). Les énantiomères, dessinés dans le fichier, sont décrits en mots.")
+
+_add("bac-d-2010-sc-pc-ex2", r"""
+**Exercice 2**
+
+On introduit 7,42g d'un acide carboxylique dans l'eau pour obtenir un litre de solution. On prélève $30cm^3$ de cette solution que l'on neutralise progressivement par une solution de soude de concentration 0,10 mol/L (decimolaire). On note les résultats suivants :
+
+| $V_b(cm^3)$ | 0 | 5 | 10 | 13 | 22 | 24 | 28 | 29 | 31 | 34 | 36 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| pH | 2,4 | 3,4 | 3,6 | 3,7 | 4,0 | 4,3 | 5,0 | 5,5 | 10,9 | 11,4 | 11,5 |
+
+**1.1.** Tracer la courbe pH=f($V_b$) en utilisant l'échelle :
+
+Sur l'axe des abscisse 1cm → $2cm^3$
+
+Sur l'axe des ordonnées 1cm → 1unité de pH
+
+**1.2.** En déduire le volume de base ajouté pour atteindre le point d'équivalence.
+
+**2.** Déterminer :
+
+**2.1.** La concentration de la solution d'acide.
+
+**2.2.** Si l'acide est fort ou faible.
+
+**2.3.** La formule semi-développée et le nom de l'acide.
+
+**2.4.** Le pKa de l'acide considéré.
+""", r"""
+**1.1.** On place les points du tableau ($V_b$ en abscisse, 1 cm pour $2\ \text{cm}^3$ ; pH en ordonnée, 1 cm pour une unité) et on les relie par une courbe régulière : montée lente de pH 2,4 à 5,5 jusqu'à $V_b = 29\ \text{cm}^3$, saut de pH entre 29 et $31\ \text{cm}^3$, puis palier vers pH 11,5.
+
+**1.2.** Par la méthode des tangentes, le point d'équivalence est au milieu du saut : $V_{bE} = 30\ \text{cm}^3$.
+
+**2.1.** À l'équivalence : $C_AV_A = C_BV_{BE} \Rightarrow C_A = \dfrac{C_BV_{BE}}{V_A} = \dfrac{0{,}1 \times 30 \times 10^{-3}}{30 \times 10^{-3}} = 0{,}1\ \text{mol/L}$
+
+**2.2.** L'acide est faible : pour un acide fort de concentration $0{,}1\ \text{mol/L}$, on aurait $pH = -\log 0{,}1 = 1$, or le pH initial vaut 2,4 ; de plus, la courbe présente deux points d'inflexion et le pH à l'équivalence est supérieur à 7.
+
+**2.3.** $m_A = M_An_A = M_AC_AV_A \Rightarrow M_A = \dfrac{m_A}{C_AV_A} = \dfrac{7{,}42}{0{,}1 \times 1} = 74{,}2\ \text{g/mol}$.
+
+$M(C_nH_{2n}O_2) = 14n + 32 = 74{,}2 \Rightarrow n = \dfrac{74{,}2 - 32}{14} \approx 3$ : l'acide est $CH_3-CH_2-COOH$, acide propanoïque.
+
+**2.4.** À la demi-équivalence ($V_b = 15\ \text{cm}^3$), $pH = pK_a$ ; graphiquement, $pK_a \approx 3{,}8$.
+""", AB, "fichier", chapitres=[ORG], note="Le tracé de la courbe est décrit en mots ; justification de 2.2 complétée (le fichier dit seulement que l'acide est faible).")
+
+_add("bac-d-2010-sc-pc-ex3", r"""
+**Exercice 3 On néglige les frottements**
+
+Le hockey sur gazon est un sport olympique qui se pratique sur une pelouse naturelle ou synthétique, de dimensions quasi identiques à celles d'un terrain de football. Chaque joueur propulse la balle avec une crosse ; l'objectif étant de mettre la balle dans le but.
+
+*Figure : Fig 1, segment AB incliné de α sur l'horizontale AO, force $\vec{F}$ suivant AB, hauteur h = OB*
+
+Dans cet exercice, on étudie le mouvement de la balle de centre d'inertie G et de masse m=160g, dans le référentiel terrestre supposé galiléen.
+
+Cette étude peut être décomposée en deux phases.
+
+Les questions 1 et 2 sont indépendantes.
+
+**1.** Première phase
+
+Durant cette phase, on néglige tout frottement ainsi que le poids de la balle.
+
+La première phase est assimilée à un mouvement effectué sur le plan incliné schématisé par la figure 1.Au point A, la balle est immobile. Entre les points A et B, elle reste en contact avec la crosse. La force $\vec{F}$ exercée par la crosse sur la balle, supposée constante, est représentée sur la fig 1.
+
+Le segment AB représentant la trajectoire de la balle est incliné d'un angle α =30° avec l'horizontale.
+
+**1.1.** Déterminer la nature du mouvement de la balle entre A et B .
+
+**1.2.** La force $\vec{F}$ s'exerce pendant une durée t = 0,1 s. La balle part du point A sans vitesse initiale et arrive en B avec une vitesse $\vec{V_B}$ telle que $V_B$ =14 $m.s^{-1}$. Calculer la valeur de l'accélération du centre d'inertie de la balle entre les points A et B.
+
+**1.3.** En utilisant les résultats obtenus en 1.2, calculer l'intensité de la force exercée sur la balle par la crosse. Comparer le poids avec cette force. L'hypothèse concernant le poids de la balle est-elle justifiée ? On donne l'intensité du champ de pesanteur : g = 9,8 $m.s^{-2}$.
+
+**2.** Deuxième phase
+
+Dans cette phase, on néglige seulement la résistance de l'air.
+
+Au point B, la balle quitte la crosse à la date t = 0 avec le vecteur vitesse $\vec{V_B}$ contenu dans le plan (xOy) ; c'est la deuxième phase du mouvement correspondant à la figure 2.On étudie le mouvement du centre d'inertie G de la balle dans le champ de pesanteur supposé uniforme. L'origine O des axes est située à la verticale du point B telle que OB = h = 0,40 m.
+
+*Figure : Fig2, repère (O ; x ; y), point B à la hauteur h, vitesse $\vec{V_B}$ faisant l'angle α, but de hauteur L à la distance d*
+
+**2.1.** Ecrire dans le repère (O ; x ; y) l'équation de la trajectoire du mouvement de la balle à partir du point B.
+
+**2.2.** Montrer que la valeur $V_S$ de la vitesse de la balle au sommet S de la trajectoire est $V_S$ = 12 $m.s^{-1}$.
+
+**3.** La ligne de but est située à une distance d = 15 m du point O. La hauteur du but est L = 2,14 m. On néglige le diamètre de la balle devant la hauteur du but.
+
+**3.1.** Quelles conditions doivent satisfaire les coordonnées x et y du centre d'inertie G, pour que le but soit marqué ?
+
+**3.2.** Vérifier que ces conditions sont bien réalisées.
+""", r"""
+**1.1.** Le poids et les frottements sont négligés : $\vec{F} = m\vec{a}$. Projection suivant AB : $F = ma \Rightarrow a = \dfrac{F}{m} = cste$. La balle part du repos et la force est dirigée suivant AB : le mouvement est rectiligne uniformément accéléré.
+
+**1.2.** $a = \dfrac{\Delta V}{\Delta t} = \dfrac{14 - 0}{0{,}1} = 140\ \text{m/s}^2$
+
+**1.3.** La force exercée par la crosse : $F = ma = 160 \times 10^{-3} \times 140 = 22{,}4\ \text{N}$.
+
+Le poids de la balle : $P = mg = 160 \times 10^{-3} \times 9{,}8 = 1{,}568\ \text{N}$ ; $\dfrac{F}{P} \approx 14$.
+
+L'hypothèse est justifiée, car le poids est très inférieur à la force exercée par la crosse.
+
+**2.1.** Étude du mouvement de la balle : $\vec{P} = m\vec{a}$.
+- Projection suivant $Ox$ : $0 = ma_x \Rightarrow a_x = 0$, le mouvement est uniforme ; $V_x = V_B\cos 30° = 14\cos 30° = 12{,}12\ \text{m/s}$ et $x_0 = 0$, d'où $x = 12{,}12\,t$ (1).
+- Projection suivant $Oy$ : $-P = ma_y \Rightarrow a_y = -g = cste$, le mouvement est uniformément varié ; $V_{0y} = V_B\sin 30° = 7\ \text{m/s}$ et $y_0 = 0{,}4\ \text{m}$, d'où $V_y = -9{,}8\,t + 7$ et $y = -4{,}9\,t^2 + 7t + 0{,}4$ (2).
+
+De (1), $t = \dfrac{x}{12{,}12}$ ; on remplace dans (2) :
+$$y = -4{,}9\left(\frac{x}{12{,}12}\right)^2 + 7\left(\frac{x}{12{,}12}\right) + 0{,}4 \quad \text{soit} \quad y = -0{,}033\,x^2 + 0{,}577\,x + 0{,}4$$
+
+**2.2.** Au sommet de la trajectoire, $V_{yS} = 0$, donc $V_S = \sqrt{V_{xS}^2 + V_{yS}^2} = V_x = 12{,}12 \approx 12\ \text{m/s}$.
+
+**3.1.** Pour que le but soit marqué, il faut que la balle passe la ligne de but sous la barre : pour $x = d = 15\ \text{m}$, $0 < y < L = 2{,}14\ \text{m}$.
+
+**3.2.** Pour $x = 15\ \text{m}$ : $y = -0{,}0333 \times 15^2 + 0{,}577 \times 15 + 0{,}4 = 1{,}56\ \text{m}$ ; on a bien $0 < 1{,}56\ \text{m} < 2{,}14\ \text{m}$ : cette condition est vérifiée et le but est marqué.
+""", CH, "fichier", chapitres=[MCU], note="Écart corrigé en 3.2 : le fichier écrit 0,58 × 15 = 9,1 et trouve y = 1,575 m ; on trouve 8,66 et y = 1,56 m (même conclusion).")
+
+_add("bac-d-2010-sc-pc-ex4", r"""
+**Exercice 4**
+
+On néglige le champ magnétique terrestre et on donne $μ_0 = 4π.10^{-7}$ S.I
+
+On considère une bobine de longueur ℓ = 50 cm comprenant N=1000 spires de rayon moyen r=1 cm.
+
+*Figure : bobine d'axe horizontal parcourue par le courant I, centre O, aimant droit NS perpendiculaire à l'axe*
+
+**1.** La bobine est traversée par un courant d'intensité I. L'intensité $B_b$ du vecteur champ magnétique au centre de cette bobine est $10^{-2}$T.
+
+**1.1.** Calculer l'intensité du courant I.
+
+**1.2.** Indiquer par un schéma clair comment se placerait une aiguille aimantée au centre de la bobine en choisissant un sens de parcours du courant.
+
+**2.** Un aimant droit situé dans le plan horizontal est placé perpendiculairement à l'axe de la bobine horizontale, toujours traversée par le même courant.
+
+**2.1.** Reproduire le schéma en représentant au centre de la bobine les vecteurs champs magnétiques $\vec{B_a}$ (de valeur $B_a$= $1,5.10^{-2}$T) crée par l'aimant droit et $\vec{B_b}$ crée par la bobine. .
+
+**2.2.** Préciser l'angle α que fait l'aiguille avec sa postions initiale. Quelle est l'intensité $B_t$ du champ résultant ?
+
+3/ La bobine est maintenant en circuit ouvert. Dans le champ magnétique supposé uniforme horizontal $\vec{B_a}$, un dispositif approprié permet de faire tourner librement la bobine autour d'un axe vertical passant par son centre avec une vitesse angulaire constante ω = 4π rad / s .
+
+**3.1.** A l' instant t=0, l'axe de la bobine et $\vec{B_a}$ sont parallèles. La normale aux spires étant orientée dans le sens de $\vec{B_a}$, calculer le flux $Φ_0$ de la bobine.
+
+**3.2.** A une date t quelconque, la bobine a tourné de l'angle θ = ωt . Montrer que l'expression du flux Φ(t) à travers la bobine est $Φ(t) = NBS\cos ωt$ . Le calculer à la date t=0,25s.
+
+**3.3.** Montrer que la bobine est le siège d'une force électromotrice d'induction e(t). Calculer sa valeur maximale.
+""", r"""
+**1.1.** Au centre de la bobine (solénoïde), le champ magnétique est donné par $B_b = \mu_0\dfrac{N}{l}I$, donc
+$$I = \frac{B_bl}{N\mu_0} = \frac{10^{-2} \times 50 \times 10^{-2}}{4\pi \times 10^{-7} \times 1000} = 3{,}98\ \text{A}$$
+
+**1.2.** L'aiguille aimantée se place suivant l'axe de la bobine, son pôle nord orienté dans le sens de $\vec{B}_b$ ; avec la règle de la main droite, $\vec{B}_b$ sort par la face nord de la bobine.
+
+**2.1.** Au centre de la bobine, $\vec{B}_b$ est dirigé suivant l'axe de la bobine. L'aimant a son pôle nord tourné vers la bobine (figure) : $\vec{B}_a$, qui sort du pôle nord, est perpendiculaire à l'axe et dirigé en s'éloignant de l'aimant. Les deux vecteurs sont donc perpendiculaires, avec $B_a = 1{,}5 \times 10^{-2}\ \text{T}$ et $B_b = 10^{-2}\ \text{T}$.
+
+**2.2.** L'aiguille s'oriente suivant le champ résultant $\vec{B}_t = \vec{B}_a + \vec{B}_b$ ; elle tourne de l'angle $\alpha$ tel que
+$$\tan\alpha = \frac{B_a}{B_b} = \frac{1{,}5 \times 10^{-2}}{10^{-2}} = 1{,}5 \Rightarrow \alpha = 56{,}3°$$
+$B_t = \sqrt{B_a^2 + B_b^2} = \sqrt{(1{,}5 \times 10^{-2})^2 + (10^{-2})^2} = 1{,}8 \times 10^{-2}\ \text{T}$.
+
+**3.1.** Calcul du flux : $\Phi_0 = NB_aS\cos 0 = NB_a\pi r^2$.
+
+A.N. : $\Phi_0 = 1000 \times 1{,}5 \times 10^{-2} \times \pi \times (10^{-2})^2 = 4{,}71 \times 10^{-3}\ \text{Wb}$.
+
+**3.2.** À la date $t$, la normale aux spires fait l'angle $\theta = \omega t$ avec $\vec{B}_a$ : $\Phi(t) = NB_aS\cos\omega t$.
+
+À $t = 0{,}25\ \text{s}$ : $\omega t = 4\pi \times 0{,}25 = \pi$, donc $\Phi = NB_aS\cos\pi = -4{,}71 \times 10^{-3}\ \text{Wb}$.
+
+**3.3.** Le flux à travers la bobine varie au cours du temps : la bobine est le siège d'une f.é.m. d'induction
+$$e = -\frac{d\Phi}{dt} = NB_aS\omega\sin\omega t$$
+Sa valeur maximale : $e_m = NB_aS\omega = 4{,}71 \times 10^{-3} \times 4\pi = 5{,}92 \times 10^{-2}\ \text{V}$.
+""", LAP, "fichier", chapitres=[IND], note="Écart corrigé en 3.2 : à t = 0,25 s, ωt = π et cos π = −1, donc Φ = −4,71.10^-3 Wb (le fichier donne +4,7.10^-3 Wb). Les schémas des champs sont décrits en mots.")
+
+
 CHECKS = {
     "bac-d-2010-sn-pc-ex1": [
         "abs(N(10**Rational(1, 2)) - Rational(316, 100)) < 0.005 and close(Rational(25, 100)/Rational(1, 10), Rational(5, 2)) and close(50/Rational(5, 2), 20)",
@@ -276,5 +486,23 @@ CHECKS = {
     "bac-d-2010-sn-pc-ex4": [
         "close(Rational(5, 50), Rational(1, 10)) and close(Rational(225, 1000)/5, Rational(45, 1000)) and close(2*Rational(225, 1000)/Rational(1, 10), Rational(9, 2))",
         "close(5*Rational(5, 100), Rational(1, 4)) and close(Rational(50, 3), Rational(50, 3)) and abs(N(Rational(50, 3)) - Rational(167, 10)) < 0.05",
+    ],
+    "bac-d-2010-sc-pc-ex1": [
+        "close(Rational(66, 100)*Rational(40, 88), Rational(3, 10)) and close(39/Rational(3, 10), 130) and close(Rational(130 - 88, 14), 3)",
+    ],
+    "bac-d-2010-sc-pc-ex2": [
+        "close(Rational(1, 10)*30/30, Rational(1, 10)) and close(Rational(742, 100)/Rational(1, 10), Rational(742, 10)) and abs(N((Rational(742, 10) - 32)/14) - 3) < 0.02",
+    ],
+    "bac-d-2010-sc-pc-ex3": [
+        "close(14/Rational(1, 10), 140) and close(Rational(16, 100)*140, Rational(224, 10)) and close(Rational(16, 100)*Rational(98, 10), Rational(1568, 1000))",
+        "abs(N(14*cos(pi/6)) - Rational(1212, 100)) < 0.005 and close(14*Rational(1, 2), 7)",
+        "abs(N(Rational(49, 10)/(14*cos(pi/6))**2) - Rational(333, 10000)) < 0.0001",
+        "abs(N(-Rational(49, 10)/(14*cos(pi/6))**2*225 + 15*tan(pi/6) + Rational(4, 10)) - Rational(156, 100)) < 0.005",
+    ],
+    "bac-d-2010-sc-pc-ex4": [
+        "abs(N(10**-2*Rational(1, 2)/(4*pi*10**-7*1000)) - Rational(398, 100)) < 0.005",
+        "abs(N(atan(Rational(3, 2))*180/pi) - Rational(563, 10)) < 0.05 and abs(N(sqrt((Rational(15, 10)*10**-2)**2 + 10**-4)) - Rational(18, 10)*10**-2) < 10**-4",
+        "abs(N(1000*Rational(15, 10)*10**-2*pi*10**-4) - Rational(471, 100)*10**-3) < 10**-5 and close(cos(4*pi*Rational(1, 4)), -1)",
+        "abs(N(1000*Rational(15, 10)*10**-2*pi*10**-4*4*pi) - Rational(592, 100)*10**-2) < 10**-4",
     ],
 }
