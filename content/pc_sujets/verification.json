@@ -125,6 +125,26 @@
   ],
   "relecteur": null
  },
+ "PC_D_2018_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2018_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2018_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.84,
+  "mots_retrouves_ocr": 0.991,
+  "mots_exacts_ocr": 0.957,
+  "mots_compares": 463,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : aqueuses, couple, quelconque, 0,55, 2,1, indices 01/02 et numéros 2.2/2.3 présents sur le scan"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "valeur 0,55V de E(I2/I-) partiellement couverte par une rature, lue 0,55",
+   "exposant de C3=4.10^-1 lu sur le scan froissé",
+   "valeurs numériques de la Fig1 non transcrites (graphique)"
+  ],
+  "relecteur": null
+ },
  "PC_D_2018_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2018_sn_sujet.pdf",
