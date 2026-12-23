@@ -1,4 +1,26 @@
 {
+ "PC_C_2012_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2012_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2012_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.916,
+  "mots_retrouves_ocr": 0.98,
+  "mots_exacts_ocr": 0.973,
+  "mots_compares": 665,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 7,4g, 9,8m/s², 1,8Ω, 0,5pt, exposants -19/-27, température présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (4 pages, texte saisi)",
+   "exercice 4 : la chambre d'ionisation est notée « Chamre » sur la figure",
+   "coquilles du sujet gardées : « d''éthyle », « 2., Les ions », « positon », « magnétique,la »",
+   "barèmes partiels du sujet gardés (0,5pt, 1pt)"
+  ],
+  "relecteur": null
+ },
  "PC_C_2012_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2012_sn_sujet.pdf",
