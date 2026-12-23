@@ -1,4 +1,27 @@
 {
+ "PC_C_2017_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2017_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2017_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.74,
+  "mots_retrouves_ocr": 0.965,
+  "mots_exacts_ocr": 0.905,
+  "mots_compares": 792,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : nombres 0,01/0,05/0,1/0,25/0,5/2,5/26/30/40/60 présents",
+   "mots absents = descriptions de figures ou mots à lettres effacées relus"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "scan abîmé (lettres effacées, pli vertical) : mots reconstitués à la relecture d'après les lettres visibles : Young, observation, aide, convenable, abscisse, tracer, théoriquement, amplitude du, associe et, un condensateur, D2, alors, courant, Afin, bicourbe, quel dipôle, l'oscilloscope, visualiser, schéma du montage, simultanément les, document, obtenu, déduire, Laquelle des, la réponse, valeurs, expressions",
+   "numéros 2.2 et 2.3 de l'exercice 3 coupés au bord, rétablis d'après la suite",
+   "« à la date t=20min » : chiffres en partie effacés, lus 20 (même texte que D 2017 SN)",
+   "puces (flèches et coches) de l'exercice 5 rendues par •",
+   "« N2S2O3 » (pour Na2S2O3) et « solution du soude » sont des coquilles du sujet, gardées"
+  ],
+  "relecteur": null
+ },
  "PC_C_2018_sc": {
   "date": "2026-12-23",
   "pdf": "PC_C_2018_sc_sujet.pdf",
