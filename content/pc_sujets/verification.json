@@ -1,4 +1,32 @@
 {
+ "PC_C_2007_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2007_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2007_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.915,
+  "mots_retrouves_ocr": 0.978,
+  "mots_exacts_ocr": 0.968,
+  "mots_compares": 588,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : zones de virage (6.2–7.6",
+   "3.1–4,4",
+   "8–10), 2,5.10^-2, 2.4 présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 2 : la formule de la 3-méthylbutan-2-one est dessinée en développé (C=O et CH3 en dessous), écrite en ligne CH3-CO-CH(CH3)-CH3",
+   "un barème est coupé au bord droit (« (0, »), il n'appartient pas au texte",
+   "exercice 1 : « H30+ » imprimé avec le chiffre 0, lu H3O+",
+   "tableau des zones de virage imprimé sans tiret, tiret ajouté",
+   "exercice 3 : « Epe = a V² + b » et « Epe= - 0,1 V² + 2,5.10-2 » écrits en formule",
+   "coquilles du sujet gardées : « pH=13.6 », « pH=f(t) », « Ven fonction », « hydrocarbure.pt) », « (pt) », « est située au dessus ... se trouve »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
  "PC_C_2007_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2007_sn_sujet.pdf",
