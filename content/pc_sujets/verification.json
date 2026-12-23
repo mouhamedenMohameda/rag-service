@@ -341,6 +341,28 @@
   ],
   "relecteur": null
  },
+ "PC_D_2012_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2012_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2012_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.895,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.968,
+  "mots_compares": 564,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : B=0,4T, 1.3, 2.2, 2.3, 15 présents",
+   "en-tête décoratif et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 79-80), texte saisi avec filigrane de site",
+   "exercice 3 question 1.3 : le « C » de « Calculer » est imprimé seul en bout de ligne au-dessus, remis en place",
+   "coquilles du sujet gardées : « Mg^2 », « dévient », « 2O°C »/« 3O°C » (lettre O), « moLL-1 », « sponctuel », « ssur », « dessur », « SConclure », « soù », « celte », « 10Cm »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2013_sc": {
   "date": "2026-12-23",
   "pdf": "PC_D_2013_sc_sujet.pdf",
