@@ -1,4 +1,29 @@
 {
+ "PC_C_2007_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2007_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2007_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.873,
+  "mots_retrouves_ocr": 0.976,
+  "mots_exacts_ocr": 0.968,
+  "mots_compares": 694,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,25pt, B=1,5.10^-4 T, e=1,6.10^-19, m=9,1.10 kg, 1.4, application numérique de la fig1 (m=0,2kg",
+   "ℓ=1,5m) présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 4 : masse de l'électron imprimée « m = 9,1.10 kg » sans exposant, marquée [?] (l'exposant n'est pas dans le PDF)",
+   "exercice 1 : un barème « (0,75pt) » imprimé sous le graphe, rattaché à la question 2.2",
+   "exercice 4 : charge imprimée « 1,6.10- » en fin de ligne puis « 19C », lue 1,6.10^-19",
+   "coquilles du sujet gardées : « 0, 75 mol », « ci- contre », « 1.1Dire », « obtenu », « crée », « coté », « 2.2 2 » écrit 2.2.2, « correspondantes »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
  "PC_C_2008_sc": {
   "date": "2026-12-23",
   "pdf": "PC_C_2008_sc_sujet.pdf",
