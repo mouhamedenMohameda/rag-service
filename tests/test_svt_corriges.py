@@ -41,7 +41,11 @@ def test_corrige_rattache_au_sujet(path):
             assert not qb.split_marked(ce["texte"])[1], f"exercice {num} : numéros sans question"
             continue
         pre, ans = qb.split_marked(ce["texte"])
-        assert not pre.strip(), f"exercice {num} : texte avant le premier numéro"
+        # seul texte permis avant le premier numéro : la réponse d'une partie du sujet
+        # sans question numérotée (« I- … Dégagez les conclusions… » → « **I.** … »)
+        parts = {q.key for q in sqs if q.kind == "part"} - {k.split(".")[0] for k in keys}
+        m = re.match(r"\*\*([IVX]+|[A-D])\.\*\*", pre.strip())
+        assert not pre.strip() or (m and m.group(1) in parts), f"exercice {num} : texte avant le premier numéro"
         assert ans, f"exercice {num} : aucune réponse numérotée"
         for k, t in ans:
             assert t.strip(), f"exercice {num} {k} : réponse vide"
