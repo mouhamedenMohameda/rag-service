@@ -1,4 +1,28 @@
 {
+ "PC_C_2006_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2006_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2006_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.885,
+  "mots_retrouves_ocr": 0.961,
+  "mots_exacts_ocr": 0.94,
+  "mots_compares": 646,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR, relu sur l'image",
+   "nombres absents de l'OCR relus sur gros plan : pKa du tableau, 50cm³, V=15mL, numéros 1.1 et 1.3 (police différente), indices 94 et 238 du plutonium, 10^-27 et 10^-19"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 5 : le nucléide est imprimé avec les indices inversés (94 en haut, 238 en bas), gardé tel quel",
+   "exercice 4 question 3.2 : le barème est coupé au bord droit de la page, lu « (0,5 » puis [?]",
+   "exercice 3 : unité imprimée « m/s^-2 », gardée",
+   "coquilles du sujet gardées : « Couple acid/base », « carbones », « obtenue », « S.I e », « correspondante », « coté », « (0,5pt » sans parenthèse fermante",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
  "PC_C_2006_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2006_sn_sujet.pdf",
