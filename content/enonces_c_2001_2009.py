@@ -297,7 +297,7 @@ On considère le cube $ABCDEFGH$ de centre $O$ et d'arête $a$ $(a > 0)$ (une fi
 **c)** Montrer que $f$ laisse globalement invariants les triangles $BED$ et $CHF$.
 
 **d)** En déduire l'angle de $f$ par rapport à un axe orienté dont on donnera le sens.
-""")
+""", note="Sur la figure du sujet, $ABCD$ est la face du bas et $E$, $F$, $G$, $H$ sont respectivement au-dessus de $A$, $B$, $C$, $D$.")
 
 _add("bac-c-2002-sn-math-ex2", SIM, r"""
 **Exercice 2 (5 points)**
@@ -820,7 +820,10 @@ On considère la fonction $g$ définie sur $]0 ; +\infty[$ par : $g(x) = (1 + \l
 
 **b)** Reconnaître le troisième point cité en 5.a). Déterminer ses coordonnées et le placer sur $\Gamma$ dans les deux cas : $n = 1$ et $n = 2$.
 """, chapitres=[IN, "Suites numériques"],
-     note=("Page 3 du sujet rognée sur le bord gauche dans le recueil : les numéros des questions des parties B et C sont "
+     note=("Figure de A.5 (non reproduite) : les trois courbes $(E)$ (trait plein), $(F)$ et $(G)$ (pointillés) passent par $O$, par le point $\\left(\\frac{1}{e} ; 0\\right)$ et par le point $(1 ; 1)$. "
+           "Entre $\\frac{1}{e}$ et $1$, $(E)$ est au-dessus de $(F)$, elle-même au-dessus de $(G)$ ; après $x = 1$ l'ordre s'inverse. "
+           "Entre $0$ et $\\frac{1}{e}$, seule $(E)$ descend nettement sous l'axe des abscisses. "
+           "Page 3 du sujet rognée sur le bord gauche dans le recueil : les numéros des questions des parties B et C sont "
            "remis dans l'ordre (le sujet lui-même renvoie à « 5.a) ») ; le texte des questions est entier. En C.1), les deux "
            "limites sont lues à gauche et à droite de $\\frac{1}{e}$ (signes en indice très petits)."))
 
@@ -1342,7 +1345,7 @@ Soit $g$ la restriction de $f$ sur $[0, +\infty[$.
 
 **b)** Montrer, à l'aide d'une intégration par parties, que pour tout entier naturel $n \geq 1$ : $h_{n+1}(x) = \dfrac{1}{2}[f(x)]^2\big[\ln(f(x))\big]^{n+1} - \dfrac{n + 1}{2}h_n(x)$ et $k_n(x) = \dfrac{1}{n + 1}[f(x)]^{n+1}\ln\big(f(x)\big) - \dfrac{1}{(n + 1)^2}\left([f(x)]^{n+1} - 1\right)$.
 
-**c)** Montrer, par récurrence sur $n$, que la fonction $h_n$ admet en $-\infty$ une limite finie non nulle $L_n$. Montrer que : $\forall n \in \mathbb{N}^*$, $L_n = (-1)^n\dfrac{n!}{2^{n+1}}$.
+**c)** Montrer, par récurrence sur $n$, que la fonction $h_n$ admet en $-\infty$ une limite finie non nulle $L_n$. Montrer que : $\forall n \in \mathbb{N}^*$, $L_n = (-1)^{n+1}\dfrac{n!}{2^{n+1}}$.
 
 **d)** Montrer que : $\displaystyle\lim_{x \to -\infty} k_n(x) = \dfrac{1}{(n + 1)^2}$.
 
@@ -1372,9 +1375,11 @@ On définit la fonction $\Phi$, dérivable sur $\left[0, \dfrac{\pi}{2}\right]$ 
 
 **b)** Déduire que $S_n = 2I_n + \dfrac{\pi^2}{6}$ et calculer $\displaystyle\lim_{n \to +\infty} S_n$.
 """, chapitres=[IN, "Suites numériques"],
-     note=("Deux coquilles du sujet corrigées : en C.2.b) le scan imprime $k_n(x) = \\frac{1}{n+1}[f(x)]^{n+1} - \\dots$ sans le facteur "
+     note=("Coquilles du sujet corrigées : en C.2.b) le scan imprime $k_n(x) = \\frac{1}{n+1}[f(x)]^{n+1} - \\dots$ sans le facteur "
            "$\\ln(f(x))$ que donne l'intégration par parties ; en D.3.b) il écrit le second membre avec la variable $t$ au lieu de $x$. "
-           "La borne inférieure de $k_n$ (pâle) est lue 1, la seule compatible avec 2.b)."))
+           "La borne inférieure de $k_n$ (pâle) est lue 1, la seule compatible avec 2.b). "
+           "Enfin en C.2.c), le scan imprime $L_n = (-1)^n\\frac{n!}{2^{n+1}}$, ce qui donnerait $L_1 = -\\frac{1}{4}$ ; "
+           "or $L_1 = \\lim h_1 = \\int_1^0 t\\ln t\\,dt = \\frac{1}{4}$, et la relation de 2.b) donne $L_{n+1} = -\\frac{n+1}{2}L_n$, d'où $L_n = (-1)^{n+1}\\frac{n!}{2^{n+1}}$."))
 
 
 # ════════════════════ 2006 — session complémentaire ════════════════════
@@ -1497,10 +1502,29 @@ Soit $h$ la fonction numérique définie sur $]-1 ; 1[$ par : $h(x) = \displayst
 
 **c)** En déduire que : $\forall x \in ]-1 ; 1[$, $h(x) = -x + f(x)$ où $f$ est la fonction définie dans la partie A.
 
-*La suite de la partie C n'est pas reproduite : dans le recueil, la page 3 du sujet est coupée à gauche (numéros et premiers mots des questions manquent).*
+*Dans le recueil, la page 3 du sujet est rognée sur le bord gauche : les numéros des questions qui suivent et leurs premiers mots manquent (marqués […]). Les formules sont entièrement lisibles.*
+
+**[…]** la fonction $h$ et construire sa courbe représentative $(C'')$ dans un nouveau repère orthonormé.
+
+**[…]** que : $\forall x > 0$ et $\forall k \in \mathbb{N}^*$, on a : $\ln x \leq \dfrac{x}{k} - 1 + \ln k$.
+
+**[…]** déduire que : $\forall k \in \mathbb{N}^*$, $\displaystyle\int_{k-\frac{1}{2}}^{k+\frac{1}{2}} \ln x\,dx \leq \ln k$ et que : $\forall n \in \mathbb{N}^*$, $\displaystyle\int_{\frac{1}{2}}^{n+\frac{1}{2}} \ln x\,dx \leq \ln(n!)$.
+
+**[…]** déduire que : $\forall n \in \mathbb{N}^*$, $\ln(n!) \geq \left(n + \dfrac{1}{2}\right)\ln\left(n + \dfrac{1}{2}\right) - n + \dfrac{1}{2}\ln 2$.
+
+**[…]** $(U_n)_{n \geq 1}$ la suite définie sur $\mathbb{N}^*$ par : $U_n = \ln(n!) - \left(n + \dfrac{1}{2}\right)\ln(n) + n$.
+
+**[…]** que : $\forall n \in \mathbb{N}^*$, $U_n - U_{n+1} = (2n + 1)\,h\left(\dfrac{1}{2n + 1}\right)$.
+
+**[…]** que : $\forall n \in \mathbb{N}^*$, $U_n \geq \dfrac{1}{2}\ln 2$.
+
+**[…]** alors que la suite $(U_n)_{n \in \mathbb{N}^*}$ est convergente.
 """, chapitres=[IN, "Suites numériques"],
-     note=("Partie C incomplète : la page 3/3 du sujet est rognée sur le bord gauche dans le recueil IPN ; les questions qui suivent 1.c) "
-           "(étude de $h$, encadrements de $\\ln(n!)$, suite $U_n = \\ln(n!) - (n + \\frac{1}{2})\\ln n + n$) ne sont pas reprises pour ne rien deviner."))
+     note=("Partie C : la page 3/3 du sujet est rognée sur le bord gauche dans le recueil IPN ; les numéros et premiers mots des questions qui suivent 1.c) "
+           "sont marqués […], rien n'est deviné. Trois points corrigés et vérifiés par le calcul : la borne supérieure de la deuxième intégrale "
+           "(imprimée très petit) est $n + \\frac{1}{2}$, seule compatible avec l'inégalité sur $\\ln(n!)$ qui suit ; le quantificateur de cette même intégrale "
+           "est imprimé « $\\forall k$ » au lieu de « $\\forall n$ » ; dans $U_n - U_{n+1}$ le scan semble imprimer $f$, or "
+           "$U_n - U_{n+1} = (n + \\frac{1}{2})\\ln\\frac{n+1}{n} - 1 = (2n+1)f(\\frac{1}{2n+1}) - 1 = (2n+1)h(\\frac{1}{2n+1})$ avec $h = -x + f$ (question 1.c)."))
 
 
 # ════════════════════ 2007 — session normale ════════════════════
@@ -1739,7 +1763,7 @@ Pour tout entier naturel $n$ on définit la fonction $f_n$ sur $\mathbb{R}_+^*$ 
 
 **1.** Dans cette question on suppose que $n = 1$, et pour tout $x$ de $\mathbb{R}_+^*$ on a : $f_1(x) = x - \ln x$.
 
-**a)** Calculer la limite de $f_1(x)$ [borne de la limite illisible sur le scan]. Donner une interprétation graphique.
+**a)** Calculer $\displaystyle\lim_{x \to 0^+} f_1(x)$. Donner une interprétation graphique.
 
 **b)** Calculer $\displaystyle\lim_{x \to +\infty} f_1(x)$ ; $\displaystyle\lim_{x \to +\infty} \dfrac{f_1(x)}{x}$ ; $\displaystyle\lim_{x \to +\infty} \big(f_1(x) - x\big)$. Donner une interprétation graphique.
 
@@ -1795,13 +1819,13 @@ Soit $g$ la fonction de variable réelle $x$ définie par : $g(x) = \dfrac{f_0(x
 
 **b)** Montrer que : $I - S_n = \displaystyle\int_1^e \dfrac{x}{x - \ln x}\left(\dfrac{\ln x}{x}\right)^{n+1} dx$.
 
-**c)** En utilisant B.4), montrer que : $0 \leq I - S_n \leq \dfrac{1}{e^{\,?}}$ [exposant illisible sur le scan]. En déduire que : $\displaystyle\lim_{n \to +\infty} S_n = I$.
+**c)** En utilisant B.4), montrer que : $0 \leq I - S_n \leq \dfrac{1}{e^{n-1}}$. En déduire que : $\displaystyle\lim_{n \to +\infty} S_n = I$.
 
 **d)** Montrer que : $S_n \leq I \leq S_n + \dfrac{1}{e^{n-1}}$.
 
 **e)** Pour quelles valeurs de $n$, $S_n$ est-il une valeur approchée de $I$ à $10^{-2}$ près ?
 """, chapitres=[IN, "Suites numériques"],
-     note="Scan pâle. Illisibles, laissés comme tels (rien n'est deviné) : la borne de la limite en A.1.a) et l'exposant de $e$ en B.6.c). Le reste est lu sur le sujet.")
+     note="Scan pâle, deux passages relus à la loupe. En A.1.a), l'indice de la limite est très effacé ; on en voit la trace « $x \\to 0^+$ », et c'est la seule borne de $]0 ; +\\infty[$ que 1.b) ne traite pas. En B.6.c), l'exposant de $e$ est effacé ; « $n+1$ » rendrait l'inégalité fausse (pour $n = 0$, $I - S_0 \\approx 0{,}74 > e^{-1}$), seul « $n-1$ » est juste, et c'est la borne imprimée lisiblement en 6.d).")
 
 
 # ════════════════════ 2008 — session normale ════════════════════
@@ -1985,7 +2009,7 @@ _add("bac-c-2008-sc-math-ex3", FN, r"""
 **b)** Sur la figure du sujet (non reproduite ici) on a représenté les courbes $(C_k)$ pour $k \in \{0 ; 0{,}2 ; 0{,}4 ; 0{,}6 ; 0{,}8 ; 1\}$, nommées $(E)$, $(F)$, $(G)$, $(H)$, $(I)$ et $(J)$. Reconnaître celle qui représente $(C_0)$, $(C_{0,2})$ et $(C_{0,8})$.
 
 **4.** Soit $M_k$ le point de $(C_k)$ en lequel la tangente est horizontale. Les points $M_k$ sont situés sur la courbe $(\Gamma)$ (voir la figure du sujet) ; donner une équation cartésienne de $(\Gamma)$.
-""", note="La figure du sujet (six courbes nommées (E) à (J) et la courbe (Γ)) n'est pas reproduite. En 3.b), le dernier indice est imprimé en très petit : lu 0,8.")
+""", note="La figure du sujet n'est pas reproduite. Ce qu'elle montre, pour $x$ entre $0$ et environ $5$ : six courbes nommées, de haut en bas, $(E)$, $(F)$, $(G)$, $(H)$, $(I)$ et $(J)$ ; $(E)$ est la seule qui coupe l'axe des abscisses au voisinage de $x = 1$ et reste proche de cet axe ensuite, les autres descendent d'autant plus vite qu'elles sont basses ; la courbe $(\\Gamma)$ passe par le sommet de chacune. En 3.b), le dernier indice est imprimé en très petit : lu 0,8.")
 
 _add("bac-c-2008-sc-math-ex4", SIM, r"""
 **Exercice 4 (4 points)**
