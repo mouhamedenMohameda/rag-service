@@ -439,6 +439,28 @@
   ],
   "relecteur": null
  },
+ "PC_D_2010_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2010_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2010_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.923,
+  "mots_retrouves_ocr": 0.984,
+  "mots_exacts_ocr": 0.967,
+  "mots_compares": 568,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane et grille du tableau) : valeurs du tableau de l'exercice 2 relues une à une, a=0,5cm, 2.5, exposants -19/-26, décrit présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 57-58), texte saisi avec filigrane de site",
+   "exercice 3 : le symbole de l'ion est imprimé « A X2- » (nombre de masse A non chiffré, c'est l'inconnue)",
+   "coquilles du sujet gardées : « Donner, l'expression », « en suite », « entre les quelles », « Quelles doivent être les signes », « éclaires », « Quelle est l'état », « M1en », « M2en »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2011_sc": {
   "date": "2026-12-23",
   "pdf": "PC_D_2011_sc_sujet.pdf",
