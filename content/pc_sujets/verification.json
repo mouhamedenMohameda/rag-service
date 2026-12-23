@@ -488,6 +488,28 @@
   ],
   "relecteur": null
  },
+ "PC_D_2009_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2009_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2009_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.892,
+  "mots_retrouves_ocr": 0.975,
+  "mots_exacts_ocr": 0.953,
+  "mots_compares": 472,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : 0,15mol, 0,4μm, 0,42μm, x1 = 4,5mm, M(O)=16g/mol, exposant -4 présents",
+   "en-tête décoratif et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 52-53), texte saisi avec filigrane de site",
+   "en-tête « Sciences physiques session complémentaire 2009 » imprimé en police décorative serrée",
+   "coquilles du sujet gardées : « 2-4 D.N.P.H », « ci-contre).On », « observe t-on »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2009_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2009_sn_sujet.pdf",
