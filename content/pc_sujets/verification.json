@@ -1,4 +1,31 @@
 {
+ "PC_C_2005_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2005_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2005_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.853,
+  "mots_retrouves_ocr": 0.941,
+  "mots_exacts_ocr": 0.927,
+  "mots_compares": 606,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "nombres absents de l'OCR relus sur gros plan : AB=1,6m, C1=3.10^-2, C2=2.10^-2, x=2,6mm, x1=1,3mm, x2=2,08mm, 0,8μm, π/6",
+   "graduations des figures",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 3 fig 2 : enregistrement petit, échelle lue « 2mm » sans certitude [?], positions A0 à A5",
+   "exercice 2 : [H30+] imprimé avec un zéro à la place du O, gardé",
+   "exercice 1 : « propan-l-ol » imprimé avec un l en 1, gardé",
+   "exercice 5 question 3 : le point P n'est défini nulle part dans le sujet, gardé tel quel",
+   "coquilles du sujet gardées : « prêcisant », « Instantanée », « précèdent », « en considère », « dire est ce que », « longueur fonde », « situe », « frangeas »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
  "PC_C_2005_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2005_sn_sujet.pdf",
