@@ -1,4 +1,30 @@
 {
+ "PC_C_2003_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2003_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2003_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.857,
+  "mots_retrouves_ocr": 0.968,
+  "mots_exacts_ocr": 0.936,
+  "mots_compares": 770,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau des indicateurs et nombres absents de l'OCR (zones de virage, E=4.10^4, numéros 2.3 et 3.4) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (4 pages, la 4e ne porte que la fin de l'exercice 5)",
+   "exercice 4 : la courbe B(t) est petite, graduations du temps lues 10, 30, 50, 70, 90 et unité ms sans certitude [?]",
+   "exercice 2 : les questions 3.1 et 3.2 suivent 2.3 sans titre « 3 », gardé",
+   "« pKa5 » imprimé sans indice, gardé",
+   "exercice 5 : la valeur « 20V » de U_b est imprimée en bout de ligne, séparée du signe égal, gardée à sa place logique",
+   "coquilles du sujet gardées : « L'acide3-chloro-propanoïquede », « 2 ,2 », « semi-devéloppées », « Phénolphtalèine », « autour d'un axe A passant par son extrémité supérieure O », « pour les quelles », « ?calculer »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
  "PC_C_2004_sc": {
   "date": "2026-12-23",
   "pdf": "PC_C_2004_sc_sujet.pdf",
