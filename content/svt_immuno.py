@@ -2,7 +2,7 @@
 énoncés retranscrits des PDF officiels, avec les documents (figures) découpés dans
 le sujet, + corrections croisées avec les corrigés officiels quand ils existent.
 
-Figures : app/public/static/figures/svt/<id>-docN.jpg (chemin public /static/figures/svt/…).
+Figures : app/public/static/figures/svt/<id>-docN.webp (JPG gardé pour les anciens liens) (chemin public /static/figures/svt/…).
 
 - ENONCES : ``scripts/load_enonces.py svt_immuno --apply``
 - CORRECTIONS : ``scripts/load_corrections.py svt_immuno --apply``
@@ -16,7 +16,7 @@ CORRECTIONS: dict[str, dict] = {}
 
 
 def fig(eid: str, n: int | str, legende: str) -> str:
-    return f"![{legende}]({FIG}{eid}-doc{n}.jpg)"
+    return f"![{legende}]({FIG}{eid}-doc{n}.webp)"
 
 
 def _add(eid: str, enonce: str, correction: str, chapitres=None, note: str = "") -> None:
