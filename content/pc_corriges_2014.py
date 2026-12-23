@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2014 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, OND, OPT, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, OND, OPT, ORG  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -463,7 +463,7 @@ $$\frac{1}{2}mv_O^2 - \frac{1}{2}mv_B^2 = mgh \Rightarrow v_O = \sqrt{v_B^2 + 2g
 De (2) et (3) : $y = 5\left(\dfrac{x}{4}\right)^2 = 0{,}3125\,x^2$.
 
 **2.3.** $\dfrac{1}{2}mv_P^2 - \dfrac{1}{2}mv_O^2 = mgh' \Rightarrow v_P = \sqrt{v_O^2 + 2gh'} = \sqrt{4^2 + 2 \times 10 \times 1} = 6\ \text{m/s}$
-""", CIN, "fichier", note="Le fichier écrit W = -0,75 J puis f = 0,7/2 ; le calcul donne W = -0,7 J.")
+""", CH, "fichier", chapitres=[MCU], note="Le fichier écrit W = -0,75 J puis f = 0,7/2 ; le calcul donne W = -0,7 J.")
 
 _add("bac-d-2014-sc-pc-ex4", r"""
 **Exercice 4**

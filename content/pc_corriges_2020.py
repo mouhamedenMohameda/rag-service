@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2020 --apply
 """
 
-from pc_chapitres import AB, CH, CIN, LAP, MCU  # noqa: E402,F401
+from pc_chapitres import AB, CIN, LAP, MCU  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -84,7 +84,7 @@ $$2S_2O_3^{2-} + I_2 \rightarrow S_4O_6^{2-} + 2I^-$$
 - pour $\theta = 380\ °C$ : $v_0(I_2) = \dfrac{5 \times 10^{-2}}{150} = 3{,}33 \times 10^{-4}\ \text{mol.L}^{-1}.\text{min}^{-1}$.
 
 **2.3.** Le facteur cinétique responsable de la différence entre ces deux expériences est la température.
-""", CIN, "fichier", chapitres=[CH], note="Vitesses à t = 0 lues sur les tangentes (valeurs approchées) ; demi-équation du thiosulfate écrite S4O6 (coquille S2O6 dans le fichier).")
+""", CIN, "fichier", note="Vitesses à t = 0 lues sur les tangentes (valeurs approchées) ; demi-équation du thiosulfate écrite S4O6 (coquille S2O6 dans le fichier).")
 
 _add("bac-d-2020-sn-pc-ex2", r"""
 **Exercice 2 (4,25pts)**

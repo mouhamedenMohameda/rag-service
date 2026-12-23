@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2012 --apply
 """
 
-from pc_chapitres import AB, CIN, GRAV, IND, LAP, MCU, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, GRAV, IND, LAP, MCU, ORG  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -200,7 +200,7 @@ $-5t_I^2 + 4t_I = -3 \Rightarrow 5t_I^2 - 4t_I - 3 = 0 \Rightarrow t_I = \dfrac{
 **3.3.** La durée de la chute est $t_I = 1{,}27\ \text{s}$.
 
 **3.4.** La vitesse est horizontale quand $V_y = -gt + 4 = 0 \Rightarrow t_S = 0{,}4\ \text{s}$, d'où $x_S = 6{,}93 \times 0{,}4 = 2{,}77\ \text{m}$ et $y_S = -5 \times 0{,}4^2 + 4 \times 0{,}4 = 0{,}8\ \text{m}$ : $S(2{,}77\ \text{m}\ ;\ 0{,}8\ \text{m})$.
-""", CIN, "fichier", note="Écart corrigé en 3 : le fichier arrondit V0x à 7 m/s puis 4/7 à 0,6, d'où I(9,25 ; −3), t = 1,32 s et S(3 ; 0,9) ; avec V0x = 4√3 ≈ 6,93 m/s on trouve I(8,81 ; −3), t = 1,27 s et S(2,77 ; 0,8).")
+""", CH, "fichier", chapitres=[MCU], note="Écart corrigé en 3 : le fichier arrondit V0x à 7 m/s puis 4/7 à 0,6, d'où I(9,25 ; −3), t = 1,32 s et S(3 ; 0,9) ; avec V0x = 4√3 ≈ 6,93 m/s on trouve I(8,81 ; −3), t = 1,27 s et S(2,77 ; 0,8).")
 
 _add("bac-d-2012-sn-pc-ex4", r"""
 **Exercice 4**

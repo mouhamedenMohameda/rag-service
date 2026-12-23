@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2011 --apply
 """
 
-from pc_chapitres import AB, CIN, LAP, MCU, OPT, ORG, OSC  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, LAP, MCU, OPT, ORG, OSC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -205,7 +205,7 @@ $$x_P = \frac{-\frac{1}{\sqrt{3}} + 7{,}33}{2 \times \frac{20}{3}} = 0{,}51\ \te
 (l'autre racine, négative, est rejetée).
 
 **4.3.** Théorème de l'énergie cinétique entre B et P : $\dfrac{mV_P^2}{2} - \dfrac{mV_B^2}{2} = mgh$, soit $V_P = \sqrt{V_B^2 + 2gh} = \sqrt{1^2 + 2 \times 10 \times 2} = 6{,}4\ \text{m/s}$.
-""", CIN, "fichier", note="Écarts corrigés : en 4.2 le fichier prend Δ = 53,7 pour √Δ et trouve xP = 0,55 m (on trouve 0,51 m) ; en 3, l'énoncé dit t = 3 s alors que le corrigé calcule à t = 3τ : les deux valeurs sont données.")
+""", CH, "fichier", chapitres=[MCU], note="Écarts corrigés : en 4.2 le fichier prend Δ = 53,7 pour √Δ et trouve xP = 0,55 m (on trouve 0,51 m) ; en 3, l'énoncé dit t = 3 s alors que le corrigé calcule à t = 3τ : les deux valeurs sont données.")
 
 _add("bac-d-2011-sn-pc-ex4", r"""
 **Exercice 4**
@@ -413,7 +413,7 @@ $$V_M = \sqrt{V_B^2 - 2gr(1 - \sin\theta)} = \sqrt{1{,}4^2 - 2 \times 10 \times 
 **4.3.** $\vec{P} + \vec{R}_n = m\vec{a}$ ; projection suivant la normale orientée vers le centre O' :
 $$-P\cos\left(\frac{\pi}{2} + \theta\right) + R_n = m\frac{V_M^2}{r} \Rightarrow R_n = mg\sin\theta + m\frac{V_M^2}{r}$$
 A.N. : $R_n = 40 \times 10^{-3} \times \left(10 \times 0{,}5 + \dfrac{0{,}96}{0{,}1}\right) = 0{,}58\ \text{N}$.
-""", OSC, "fichier", chapitres=[CIN], note="Écarts corrigés : le fichier prend ω = π/10 rad/s (au lieu de 20 rad/s), d'où une vitesse en O de 7π.10^-3 m/s et R = 0,36 N ; il écrit aussi mV²/2 au lieu de mV²/r en 4.3. Avec ω = 20 rad/s : VB = 1,4 m/s, VM = 0,98 m/s et R = 0,58 N.")
+""", OSC, "fichier", chapitres=[CH], note="Écarts corrigés : le fichier prend ω = π/10 rad/s (au lieu de 20 rad/s), d'où une vitesse en O de 7π.10^-3 m/s et R = 0,36 N ; il écrit aussi mV²/2 au lieu de mV²/r en 4.3. Avec ω = 20 rad/s : VB = 1,4 m/s, VM = 0,98 m/s et R = 0,58 N.")
 
 _add("bac-d-2011-sc-pc-ex4", r"""
 **Exercice 4**

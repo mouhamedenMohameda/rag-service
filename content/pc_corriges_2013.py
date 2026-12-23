@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2013 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, NUC, OND, ORG, OSC  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, IND, LAP, NUC, OND, ORG, OSC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -409,7 +409,7 @@ $$F_0 = \frac{5mgr}{2l} = \frac{5 \times 0{,}5 \times 9{,}8 \times 1}{2 \times 1
 
 **4.** $\Delta E_p = E_{pG} - E_{pC} = mgh'$ avec $h' = r(1 - \cos\theta')$ et, pour G milieu de l'arc considéré par le fichier, $\theta' = \dfrac{\pi}{4}$ :
 $$\Delta E_p = mgr\left(1 - \frac{\sqrt{2}}{2}\right) = 0{,}5 \times 9{,}8 \times 1 \times \left(1 - \frac{\sqrt{2}}{2}\right) = 1{,}4\ \text{J}$$
-""", CIN, "fichier", note="Le nom de l'arc est illisible dans l'énoncé ; le fichier prend G à θ' = π/4 (milieu du quart de cercle partant de C).")
+""", CH, "fichier", note="Le nom de l'arc est illisible dans l'énoncé ; le fichier prend G à θ' = π/4 (milieu du quart de cercle partant de C).")
 
 _add("bac-d-2013-sc-pc-ex4", r"""
 **Exercice 4**
