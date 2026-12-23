@@ -648,6 +648,32 @@
   ],
   "relecteur": null
  },
+ "PC_D_2006_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2006_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2006_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.896,
+  "mots_retrouves_ocr": 0.964,
+  "mots_exacts_ocr": 0.938,
+  "mots_compares": 450,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane en diagonale) : 50cm³, contient encore, pKa du tableau (3,75",
+   "4,75), 2,4 D.N.P.H, numéro atomique 94, A.N de l'exercice 4 (1,67.10^-27",
+   "1,6.10^-19",
+   "B=0,1T, couverts par le filigrane) présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 20-21), texte saisi avec un filigrane de site en diagonale",
+   "les données de l'exercice 4 sont couvertes par le filigrane et ont été relues à fort agrandissement",
+   "page 2 relue sur une capture enregistrée et agrandie (le navigateur ne gardait plus les gros plans), seconde lecture OCR faite sur l'image agrandie",
+   "coquilles du sujet gardées : « complementaire », « cors B », « 2méthyl butanoïque », « methylamine », « N-méthylethane amide », « aux quels », « coté », « 4, 86 »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2007_sc": {
   "date": "2026-12-23",
   "pdf": "PC_D_2007_sc_sujet.pdf",
