@@ -402,7 +402,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "incertitudes",
-   "question 3.1 : l'indice de la première stimulation est illisible sur le scan, noté I[?]"
+   "question 3.1 : l'indice de la première stimulation est illisible sur le scan, noté I[?]",
+   "exercice 3, question 1 : l'indice de la première stimulation, à peine lisible sur le scan, est lu « I2 »"
   ],
   "relecteur": null
  },
