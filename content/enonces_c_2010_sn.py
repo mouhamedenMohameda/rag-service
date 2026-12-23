@@ -1,14 +1,17 @@
-"""Énoncés — maths série C, session normale 2010 (exercices 1 à 3).
+"""Énoncés — maths série C, session normale 2010 (exercices 1 à 4).
 
-Source : recueil « Annales du Bac C, Mathématiques 2000-2026 » (texte du sujet).
-L'exercice 4 (géométrie : rotation, similitudes, barycentres) est traité à part.
-Tout reste en brouillon tant que le PDF officiel n'a pas été comparé.
+Exercices 1 à 3 : retranscrits depuis un recueil d'annales C (texte), puis relus le
+22/12/2026 contre le scan du sujet officiel du recueil IPN « Annales du Baccalauréat
+National, Mathématiques séries C & TMGM 2000-2012 » (MATH_C_recueil_2002-2012_corrige.pdf,
+pages 15-16) : identiques. Exercice 4 : retranscrit depuis ce même scan (page 16),
+lu deux fois et comparé à une lecture OCR.
 """
 ENONCES: dict[str, dict] = {}
 CPLX = "Nombres complexes"
 FN = "Fonctions Logarithmes et Exponentielles"
 IN = "Intégration et Primitives"
-SRC = "Retranscrit depuis le recueil d'annales C (texte) ; à confirmer sur le PDF officiel."
+SRC = ("Relu sur le sujet officiel (scan du recueil IPN C & TMGM 2000-2012, p. 15-16).")
+SIM = "Similitudes planes directes"
 
 
 def _add(eid, chapitre, enonce, chapitres=None, note=""):
@@ -93,3 +96,48 @@ _add("bac-c-2010-sn-math-ex3", FN, r"""
 
 **b)** Calculer $\displaystyle\lim_{n \to +\infty} I_n$ et donner une interprétation géométrique de cette limite.
 """, chapitres=[IN, "Suites numériques"])
+
+
+_add("bac-c-2010-sn-math-ex4", SIM, r"""
+**Exercice 4 (8 points)**
+
+Dans le plan orienté on considère un carré direct $ABCD$ de côté $a$ $(a > 0)$. Soient $I$, $J$, $K$ et $L$ les milieux respectifs des segments $[AB]$, $[BC]$, $[CD]$ et $[DA]$. Le point $E$ est le symétrique de $C$ par rapport à $D$ et $F$ celui de $B$ par rapport à $A$.
+
+**1.** Faire une figure illustrant les données précédentes.
+
+**2. a)** Montrer qu'il existe une unique rotation $r$ qui transforme $D$ en $F$ et $C$ en $E$. Préciser son angle et son centre.
+
+**b)** Déterminer deux droites $\Delta_1$ et $\Delta_2$ telles que $r = s_{\Delta_1} \circ s_{AC}$ et $r = s_{AB} \circ s_{\Delta_2}$.
+
+**c)** Déterminer la nature de la composée $\sigma = s_{AB} \circ s_{AD} \circ s_{AC}$ puis la caractériser.
+
+**3. a)** Prouver qu'il existe une unique similitude $s_1$ qui transforme $D$ en $L$ et $C$ en $D$. Préciser son angle et son rapport.
+
+**b)** Soit $R$ le centre de la similitude $s_1$. Vérifier que le point $R$ est commun aux cercles de diamètres $[DL]$ et $[CD]$ puis le préciser. Vérifier que $R$ est le point d'intersection des deux droites $(CL)$ et $(DI)$.
+
+**c)** On considère l'homothétie $h$ de centre $C$ et de rapport $\dfrac{1}{2}$. Soit $f = h \circ r$. Préciser la nature de $f$ et déterminer $f(D)$ et $f(C)$. Que peut-on remarquer ?
+
+**d)** Donner la forme réduite de la similitude $s_1$.
+
+**4.** On considère la similitude directe $s_2$ qui transforme $F$ en $B$ et $B$ en $C$.
+
+**a)** Déterminer l'angle et le rapport de $s_2$.
+
+**b)** Soit $Q$ le centre de $s_2$. Vérifier que $Q$ est le point d'intersection des deux droites $(CL)$ et $(BK)$.
+
+**5.** Soient les points : $P$ intersection des droites $(AJ)$ et $(BK)$ ; $S$ intersection de $(AJ)$ et $(DI)$.
+
+**a)** Démontrer que : $Q = \operatorname{bar}\{(A, -1) ; (B, 2) ; (C, 1) ; (D, 3)\}$.
+
+**b)** Donner des expressions semblables pour les points $P$, $R$ et $S$.
+
+**c)** Démontrer que $PQRS$ est un carré puis calculer son aire en fonction de $a$.
+
+**6.** Soit $\Gamma$ l'ensemble des similitudes directes de centre $O$ (centre du carré $ABCD$), et qui transforment $ABCD$ au carré $PQRS$.
+
+**a)** Prouver que ces similitudes sont de même rapport puis le déterminer.
+
+**b)** Soit $g$ une similitude de l'ensemble $\Gamma$ dont l'angle $\theta \in \left]0, \dfrac{\pi}{2}\right[$. Donner les valeurs exactes de chacun des nombres $\sin\theta$ et $\cos\theta$.
+
+**c)** Donner en fonction de $\theta$ les angles possibles des autres éléments de l'ensemble $\Gamma$.
+""")

@@ -1,14 +1,17 @@
-"""Énoncés — maths série C, session complémentaire 2010 (exercices 1, 2 et 4).
+"""Énoncés — maths série C, session complémentaire 2010 (exercices 1 à 4).
 
-Source : recueil « Annales du Bac C, Mathématiques 2000-2026 » (texte du sujet).
-L'exercice 3 (triangle équilatéral : rotations, similitudes) est traité à part.
-Tout reste en brouillon tant que le PDF officiel n'a pas été comparé.
+Exercices 1, 2 et 4 : retranscrits depuis un recueil d'annales C (texte), puis relus
+le 22/12/2026 contre le scan du sujet officiel du recueil IPN « Annales du Baccalauréat
+National, Mathématiques séries C & TMGM 2000-2012 » (MATH_C_recueil_2002-2012_corrige.pdf,
+pages 17-18) : identiques. Exercice 3 : retranscrit depuis ce même scan, lu deux fois
+et comparé à une lecture OCR.
 """
 ENONCES: dict[str, dict] = {}
 CPLX = "Nombres complexes"
 FN = "Fonctions Logarithmes et Exponentielles"
 IN = "Intégration et Primitives"
-SRC = "Retranscrit depuis le recueil d'annales C (texte) ; à confirmer sur le PDF officiel."
+SRC = ("Relu sur le sujet officiel (scan du recueil IPN C & TMGM 2000-2012, p. 17-18).")
+SIM = "Similitudes planes directes"
 
 
 def _add(eid, chapitre, enonce, chapitres=None, note=""):
@@ -105,3 +108,36 @@ _add("bac-c-2010-sc-math-ex4", FN, r"""
 
 **b)** Calculer $\mathcal{A}$ en fonction de $\alpha$ et de $\beta$ (on pourra utiliser une intégration par parties).
 """, chapitres=[IN])
+
+
+_add("bac-c-2010-sc-math-ex3", SIM, r"""
+**Exercice 3 (5 points)**
+
+Dans le plan orienté on considère un triangle équilatéral direct $ABC$ de côté $a$ $(a > 0)$. Soient $I$, $J$ et $K$ les milieux respectifs des segments $[AB]$, $[BC]$ et $[CA]$.
+
+**1.** Faire une figure illustrant les données précédentes que l'on complétera au fur et à mesure.
+
+**2. a)** Montrer qu'il existe une unique rotation $r_1$ qui transforme $I$ en $C$ et $B$ en $J$.
+
+**b)** Préciser l'angle et le centre $\Omega$ de $r_1$.
+
+**3.** Soit $t$ la translation de vecteur $\overrightarrow{CK}$. On pose : $r_2 = t \circ r_1$.
+
+**a)** Déterminer la nature de la composée $r_2 = t \circ r_1$. Préciser $r_2(I)$ et $r_2(B)$. Caractériser $r_2$.
+
+**b)** Déterminer une droite $\Delta$ telle que $s_\Delta \circ r_2 = s_{(AJ)}$. En déduire une autre décomposition de $r_2$.
+
+**4.** On considère les similitudes directes $s_1$ et $s_2$ de centres respectifs $A$ et $C$ telles que : $s_1(B) = K$ et $s_2(K) = B$.
+
+**a)** Déterminer un angle et le rapport de chacune des similitudes directes $s_1$ et $s_2$.
+
+**b)** Déterminer la nature de la composée $f = s_2 \circ s_1$ et la caractériser.
+
+**5.** Dans cette question, $M$ est un point variable du plan. On pose $r_1(M) = M_1$ et $r_2(M) = M_2$.
+
+**a)** Démontrer que si $M$ est distinct de $J$ et de $\Omega$ alors on a : $(\overrightarrow{M\Omega}, \overrightarrow{MJ}) = (\overrightarrow{MM_1}, \overrightarrow{MM_2})\ [2\pi]$.
+
+**b)** En déduire le lieu géométrique du point $M$ lorsque les points $M$, $M_1$ et $M_2$ sont alignés.
+
+**c)** Démontrer que pour toute position du point $M$ dans le plan, la distance $M_1M_2$ reste constante et la préciser et que la droite $(M_1M_2)$ possède une direction fixe à préciser.
+""")
