@@ -182,7 +182,7 @@ renommer à la main dans `annales_svt/` en suivant ce modèle.
 
 ### Exercices de SVT corrigés (brouillons)
 
-Un fichier par épreuve dans `content/svt_corriges/`, lu par `content/svt_annales.py`.
+Un fichier par épreuve dans `content/svt_exercices/`, lu par `content/svt_annales.py`.
 L'énoncé n'est pas retapé : il vient de `content/svt_sujets/` (déjà vérifié). On
 n'écrit que la correction, la note (`@note`), les calculs à revérifier (`@calc`)
 et les zones de figures (`@fig`). Pour ajouter une épreuve :

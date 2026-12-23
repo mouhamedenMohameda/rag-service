@@ -1,4 +1,4 @@
-"""Exercices de SVT corrigés (content/svt_annales.py, content/svt_corriges/)."""
+"""Exercices de SVT corrigés (content/svt_annales.py, content/svt_exercices/)."""
 from __future__ import annotations
 
 import importlib

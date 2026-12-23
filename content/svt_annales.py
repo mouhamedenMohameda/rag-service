@@ -4,7 +4,7 @@ L'énoncé n'est PAS retapé : il vient de ``content/svt_sujets/SVT_*.md``
 (transcription déjà vérifiée contre le PDF, voir svt_sujets.py) et est mis en
 forme ici (questions en gras, tableaux Markdown, barème par question retiré).
 On n'écrit donc à la main que ce qui manque, dans un fichier par épreuve,
-``content/svt_corriges/SVT_<C|D>_<année>_<sn|sc>.md`` :
+``content/svt_exercices/SVT_<C|D>_<année>_<sn|sc>.md`` :
 
     ## Exercice 4
     @fig 1 p2 668,303,858,420 | Arbre généalogique… | 1-
@@ -46,7 +46,7 @@ if str(ROOT) not in sys.path:
 
 import svt_sujets  # noqa: E402
 
-DOSSIER = Path(__file__).resolve().parent / "svt_corriges"
+DOSSIER = Path(__file__).resolve().parent / "svt_exercices"
 FIG = "/static/figures/svt/"
 
 # Corrections antérieures dont l'id ne suit pas le numéro du sujet :
@@ -120,7 +120,7 @@ def mise_en_forme(enonce: str, figures: list[dict]) -> str:
 
 
 def lire(path: Path) -> dict[int, dict]:
-    """Un fichier de svt_corriges/ → {numéro: {figures, note, calc, correction}}."""
+    """Un fichier de svt_exercices/ → {numéro: {figures, note, calc, correction}}."""
     texte = path.read_text(encoding="utf-8")
     tetes = list(_EXO.finditer(texte))
     res: dict[int, dict] = {}

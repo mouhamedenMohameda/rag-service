@@ -1,4 +1,4 @@
-"""Découpe les figures des sujets de SVT (lignes @fig de content/svt_corriges/).
+"""Découpe les figures des sujets de SVT (lignes @fig de content/svt_exercices/).
 
     python3 scripts/decouper_figures_svt.py            # figures absentes seulement
     python3 scripts/decouper_figures_svt.py --tout     # refaire toutes celles du module
