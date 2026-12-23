@@ -2845,3 +2845,267 @@ $\iff \left(1 + \dfrac{1}{n}\right)^n \leq e \leq \left(1 + \dfrac{1}{n}\right)^
     "same((-x - 1)*log((1 - x - 1)/(-x - 1)), (x + 1)*log((x + 1)/x))",
     "all(m*log(1 + Rational(1, m)) < 1 < (m + 1)*log(1 + Rational(1, m)) for m in [2, 3, 10, 100])",
 ])
+
+_add("bac-c-2004-sn-math-ex1", SIM, r"""
+**1.** Figure illustrant les données et répondant à certaines questions : le carré $ABCD$, les milieux $I$, $J$, $K$, $L$, le point $H$, les cercles de diamètres $[AI]$ et $[JD]$ et le centre $\Omega$ de $r_1$ (figure du corrigé non reproduite).
+
+**2. a)** Comme : $AJ^2 = AB^2 + BJ^2 = AD^2 + AI^2 = ID^2$, donc $AJ = ID$ ; or $\overrightarrow{AJ} \neq \overrightarrow{ID}$, d'où il existe une unique rotation $r_1$ telle que $r_1$ : $\begin{cases} A \mapsto I \\ J \mapsto D \end{cases}$
+
+**b)** $R(\overrightarrow{AJ}) = R(\overrightarrow{AB} + \overrightarrow{BJ}) = R(\overrightarrow{AB}) + R(\overrightarrow{BJ}) = \overrightarrow{AD} + \overrightarrow{IA} = \overrightarrow{ID}$.
+
+Donc $(\overrightarrow{AJ}, \overrightarrow{ID}) = \dfrac{\pi}{2}$, d'où l'angle de $r_1$ est $\dfrac{\pi}{2}$.
+
+**c) i) Méthode 1 :** $(\overrightarrow{\Omega A}, \overrightarrow{\Omega I}) = \dfrac{\pi}{2}$ (angle de $r_1$) et $(AJ) \perp (DI)$ (d'après b)) donne $(\overrightarrow{HA}, \overrightarrow{HI}) = \pm\dfrac{\pi}{2}$ : le cercle de diamètre $[AI]$ contient $H$ et $\Omega$ ;
+
+de même $(\overrightarrow{\Omega J}, \overrightarrow{\Omega D}) = \dfrac{\pi}{2}$ et $(\overrightarrow{HJ}, \overrightarrow{HD}) = \pm\dfrac{\pi}{2}$ : le cercle de diamètre $[JD]$ contient $H$ et $\Omega$.
+
+Donc $\Omega$, $A$, $H$, $I$ d'une part et $\Omega$, $J$, $H$, $D$ d'autre part sont cocycliques ; cela donne la position de $\Omega$ : c'est le second point d'intersection des deux cercles, car $\Omega \neq H$.
+
+**ii) Méthode 2 :** comme $LA = BJ = \dfrac{a}{2}$ et $R(\overrightarrow{AL}) = R(\overrightarrow{BJ}) = \overrightarrow{BI} = \overrightarrow{IA}$, on a $r_1(L) = A$ ($r_1(A) = I$ et $\overrightarrow{r_1(L)r_1(A)} = R(\overrightarrow{LA})$) ;
+
+$r_1 \circ r_1(L) = r_1(A) = I$. Or $r_1 \circ r_1$ est une rotation d'angle $\pi$ de centre $\Omega$ (une symétrie centrale), donc $\Omega$ est le milieu de $[IL]$ ; c'est-à-dire $\Omega \in (IL)$.
+
+**iii) Méthode 3 :** on a $r_1 = S_{(AC)} \circ S_{(\Delta)} \iff S_{(\Delta)} = S_{(AC)} \circ r_1$. Or $S_{(AC)} \circ r_1(A) = S_{(AC)}(I) = L$, donc $\Delta$ est la médiatrice de $[AL]$ (et elle fait avec $(AC)$ l'angle $\dfrac{\pi}{4}$ : $2(\Delta, AC) = \dfrac{\pi}{2}$, angle de $r_1$).
+
+D'autre part : $\Delta \parallel (DC)$ ; $\Delta$ coupe $(AD)$ en $\operatorname{bar}\{(A ; 2) ; (L ; 2)\} = \operatorname{bar}\{(A ; 3) ; (D ; 1)\}$ et $\Delta \cap (AC) = \Omega$, d'où $\Omega = \operatorname{bar}\{(A ; 3) ; (C ; 1)\}$ ($\alpha = 3$ ; $\gamma = 1$ par exemple).
+
+**3. a)** Comme $r_1$ : $\begin{cases} A \mapsto I \\ B \mapsto K \\ J \mapsto D \\ L \mapsto A \end{cases}$ ($r_1(B) = K$ car $IK = AB$ et $(\overrightarrow{AB}, \overrightarrow{IK}) = \dfrac{\pi}{2}$), l'image du rectangle $ABJL$ par $r_1$ est le rectangle $IKDA$.
+
+**b)** $CK = CJ$ et la réflexion $S_{(AC)}$ transforme $K$ en $J$ et laisse $C$ invariant ; un antidéplacement étant déterminé par les images de deux points distincts, $g$ est la réflexion $S_{(AC)}$. Or $g$ : $\begin{cases} A \mapsto A \\ B \mapsto D \\ J \mapsto K \\ L \mapsto I \end{cases}$
+
+Donc l'image du rectangle $ABJL$ par $g$ est le rectangle $ADKI$.
+
+**c)** Comme $\begin{cases} (JL) \cap (AC) = O \\ 2(\overrightarrow{AC}, \overrightarrow{JL}) = 2(\overrightarrow{OC}, \overrightarrow{OJ}) = -\dfrac{\pi}{2}\ (2\pi) \end{cases}$
+
+$r_2 = S_{(JL)} \circ S_{(AC)}$ est la rotation de centre $O$ et d'angle $-\dfrac{\pi}{2}$.
+
+Or, $r_2$ : $\begin{cases} A \mapsto D \\ B \mapsto A \\ J \mapsto I \\ L \mapsto K \end{cases}$ $\Rightarrow$ l'image du rectangle $ABJL$ par $r_2$ est le rectangle $DAIK$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 151). Erreur du corrigé corrigée : en 3.a) il donne r₁ : B ↦ A et J ↦ I (impossible pour une rotation, I étant déjà l'image de A) ; "
+           "les images sont B ↦ K, J ↦ D, L ↦ A, ce qui donne bien le rectangle IKDA qu'il conclut. "
+           "Compléments : en 2.c.i) la justification des deux cocyclicités, en 2.c.ii) celle de r₁(L) = A, en 3.a) celle de r₁(B) = K, en 3.b) pourquoi g = S(AC). "
+           "Contrôlé sur A = 0, B = 1, C = 1 + i, D = i : r₁(z) = iz + 1/2, Ω = (1 + i)/4, H = (2 + i)/5."),
+   checks=[
+    "(lambda r: close(r(0), Rational(1, 2)) and close(r(1 + I/2), I) and close(r(I/2), 0) and close(r(1), Rational(1, 2) + I) and close(r((1 + I)/4), (1 + I)/4))(lambda z: I*z + Rational(1, 2))",
+    "close(Abs((2 + I)/5 - Rational(1, 4)), Rational(1, 4)) and close(Abs((1 + I)/4 - Rational(1, 4)), Rational(1, 4)) and close(Abs((2 + I)/5 - (Rational(1, 2) + 3*I/4)), sqrt(5)/4) and close(Abs((1 + I)/4 - (Rational(1, 2) + 3*I/4)), sqrt(5)/4)",
+    "close((3*0 + 1*(1 + I))/4, (1 + I)/4) and close((I/2)/2, I/4) and close(im((1 + I)/4), Rational(1, 4))",
+    "close(I*conjugate(Rational(1, 2) + I), 1 + I/2) and close(I*conjugate(1), I) and close(I*conjugate(I/2), Rational(1, 2))",
+    "(lambda r: close(r(0), I) and close(r(1), 0) and close(r(1 + I/2), Rational(1, 2)) and close(r(I/2), Rational(1, 2) + I))(lambda z: -I*(z - (1 + I)/2) + (1 + I)/2)",
+])
+
+_add("bac-c-2004-sn-math-ex2", SIM, r"""
+**1.** Figure illustrant les données et répondant à certaines questions : le triangle $ABC$, les points $H$, $E$, $J$, $K$, $I$, $L$, les cercles de diamètres $[AE]$ et $[IK]$, le centre $\Omega$ de $s$, les foyers $F_1$, $F_2$ et les paraboles $(P_1)$, $(P_2)$, $(P_1')$ (figure du corrigé non reproduite).
+
+**2. a)** Comme : $\begin{cases} AE = AH = \dfrac{1}{2}AB = AC \\ (\overrightarrow{AE}, \overrightarrow{AC}) = (\overrightarrow{AB}, \overrightarrow{AC}) - \pi = -\dfrac{\pi}{2} \end{cases}$
+
+donc $r(E) = C$, d'où l'image de la droite $(EK)$ par $r$ est la perpendiculaire à $(EK)$ passant par $C$, qui est la droite $(BC)$.
+
+**b)** Comme le quadrilatère $AIKJ$ a trois angles droits, $(AI) \perp (AJ)$. Or $r(A) = A$, d'où l'image de la droite $(AI)$ par $r$ est la droite $(AJ)$ ; or $\{I\} = (EK) \cap (AI)$ et $\{J\} = (BC) \cap (AJ)$.
+
+Donc $r(I) = J$.
+
+**c)** Comme : $\begin{cases} AC = \dfrac{1}{2}AB = AH \\ (\overrightarrow{AC}, \overrightarrow{AH}) = (\overrightarrow{AC}, \overrightarrow{AB}) = -\dfrac{\pi}{2} \end{cases}$
+
+donc $r(C) = H$ ; or $C \in (BC)$, d'où l'image de la droite $(BC)$ par $r$ est la droite $\Delta$ perpendiculaire à $(BC)$ passant par $H$.
+
+**d)** Comme $\{K\} = (EK) \cap (BC)$, donc $\{L\} = r(EK) \cap r(BC) = (BC) \cap \Delta$.
+
+Puis $\overrightarrow{BH} = \dfrac{1}{3}\overrightarrow{BE}$ et $(HL) \parallel (EK)$ (toutes deux perpendiculaires à $(BC)$), et $B$, $L$, $K$ alignés, d'où (Thalès) $\overrightarrow{BL} = \dfrac{1}{3}\overrightarrow{BK}$.
+
+**3.** Comme $\overrightarrow{BE} = \dfrac{3}{2}\overrightarrow{BA}$, le rapport de $h$ est $\dfrac{3}{2}$.
+
+En plus : $(AJ) \parallel (EK)$, d'où $h\big((AJ)\big) = (EK)$ ; or $h\big((BC)\big) = (BC)$, d'où $h(J) = K$.
+
+**4. a)** Comme $r$ est une similitude directe et $h$ est une similitude directe, $s$ est une similitude directe.
+
+En plus le rapport de $r$ est $1$, son angle est $-\dfrac{\pi}{2}$ ; le rapport de $h$ est $\dfrac{3}{2}$, son angle est $0$ ; d'où le rapport de $s$ est $\dfrac{3}{2}$ et son angle est $-\dfrac{\pi}{2}$.
+
+**b)** On a : $s(I) = h \circ r(I) = h(J) = K$ ; $s(A) = h \circ r(A) = h(A) = E$ ; d'où
+
+$(\overrightarrow{\Omega I}, \overrightarrow{\Omega K}) = (\overrightarrow{\Omega A}, \overrightarrow{\Omega E}) = -\dfrac{\pi}{2}$, donc $\Omega$ appartient aux deux cercles de diamètres respectifs $[AE]$ et $[IK]$ (voir figure).
+
+**5. a)** Soit $F$ le foyer d'une parabole $(P)$ de directrice $(BC)$ passant par $A$ et $I$ : $FA = d\big(A ; (BC)\big) = AJ$ et $FI = d\big(I ; (BC)\big) = IK$. L'ensemble des foyers des paraboles passant par :
+
+- $A$, de directrice $(BC)$, est le cercle de centre $A$ et de rayon $AJ$ privé de $J$ ;
+- $I$, de directrice $(BC)$, est le cercle de centre $I$ et de rayon $IK$ privé de $K$.
+
+Or $AIKJ$ est un carré ($AI = AJ$ d'après 2.b) et $AI < AJ + IK$, d'où les deux cercles ont deux points d'intersection $F_1$ et $F_2$ ; d'où il existe deux paraboles $(P_1)$ et $(P_2)$ de foyers $F_1$ et $F_2$, de directrice $(BC)$, solutions du problème. $F_1$ et $F_2$ sont sur la médiatrice de $[AI]$, qui est perpendiculaire à $(BC)$ ; $F_1$ est celui qui est du côté de $(BC)$.
+
+**b)** *(Complément : le corrigé officiel ne traite pas cette question.)* L'axe focal d'une parabole est la perpendiculaire à la directrice passant par le foyer : l'axe focal commun de $(P_1)$ et $(P_2)$ est la médiatrice de $[AI]$ (elle passe par $F_1$ et $F_2$ et elle est perpendiculaire à $(BC)$, car $(AI) \parallel (BC)$). Soit $D_0$ son point d'intersection avec $(BC)$ (c'est le milieu de $[JK]$, qui est le point $C$) : le sommet $S_1$ de $(P_1)$ est le milieu de $[F_1D_0]$ et le sommet $S_2$ de $(P_2)$ est le milieu de $[F_2D_0]$, car le sommet est le point de l'axe équidistant du foyer et de la directrice.
+
+**c)** Le foyer, le sommet et la directrice de la parabole $(P_1')$ sont les images par $s$ du foyer, du sommet et de la directrice de la parabole $(P_1)$ : $s(F_1)$, $s(S_1)$ et $s\big((BC)\big)$. Avec $J' = s(J)$ et $K' = s(K)$ ($KEJ'K'$ est un carré direct), la directrice de $(P_1')$ est la droite $(J'K')$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 151-152). La question 5.b) n'est pas traitée par le corrigé : elle est rédigée ici comme complément, dans le même style. "
+           "Coquilles du corrigé corrigées : en 2.b) « (BL) ∩ (AJ) » pour (BC) ∩ (AJ) ; en 5.c) « [J′K′] » pour la droite (J′K′). Compléments : la justification de s(J) = J′ et s(K) = K′ en 5.c), "
+           "les raisons de la position de F₁ et F₂ en 5.a). Contrôlé sur A = 0, B = 2, C = i : J = (2 + 4i)/5, K = (−2 + 6i)/5, I = (−4 + 2i)/5, s(z) = −3iz/2 − 1, Ω = (−4 + 6i)/13."),
+   checks=[
+    "close(-I*(-1), I) and close(-I*I, 1) and close(-I*(-4 + 2*I)/5, (2 + 4*I)/5) and close(-I*(-2 + 6*I)/5, (6 + 2*I)/5)",
+    "close((6 + 2*I)/5 - 2, ((-2 + 6*I)/5 - 2)/3) and close(re((6 + 2*I)/5) + 2*im((6 + 2*I)/5), 2)",
+    "close(2 + Rational(3, 2)*(0 - 2), -1) and close(2 + Rational(3, 2)*((2 + 4*I)/5 - 2), (-2 + 6*I)/5)",
+    "(lambda s: close(s((-4 + 2*I)/5), (-2 + 6*I)/5) and close(s(0), -1) and close(s((-4 + 6*I)/13), (-4 + 6*I)/13) and close(Abs((-4 + 6*I)/13 + Rational(1, 2)), Rational(1, 2)))(lambda z: -3*I*z/2 - 1)",
+    "(lambda F1: close(Abs(F1), 2/sqrt(5)) and close(Abs(F1 - (-4 + 2*I)/5), 2/sqrt(5)) and close(Abs(re(F1) + 2*im(F1) - 2)/sqrt(5), (2 - sqrt(3))/sqrt(5)) and close(((-4 + 2*I)/5 + 0)/2 + (1 + 2*I)*Rational(2, 5), I))((-2 + sqrt(3))/5 + I*(1 + 2*sqrt(3))/5)",
+    "(lambda s: close(s((2 + 4*I)/5), (1 - 3*I)/5) and close(s((-2 + 6*I)/5), (4 + 3*I)/5) and close(((1 - 3*I)/5 - (-1))/((-2 + 6*I)/5 - (-1)), -I))(lambda z: -3*I*z/2 - 1)",
+])
+
+_add("bac-c-2004-sn-math-ex3", FN, r"""
+**Partie A**
+
+**1.** $n = 1$ :
+
+- Continuité de $f_1$ : $\lim\limits_{x \to 0^+} f_1(x) = \lim\limits_{x \to 0^+} x(1 + \ln x) = \lim\limits_{x \to 0^+} [x + x\ln x] = 0 = f_1(0)$. Donc $f_1$ est continue en $x_0 = 0$.
+- Dérivabilité de $f_1$ : $\lim\limits_{x \to 0^+} \dfrac{f_1(x) - f_1(0)}{x - 0} = \lim\limits_{x \to 0^+} (1 + \ln x) = -\infty$, donc $f_1$ n'est pas dérivable à droite de $x_0 = 0$ et $C_1$ admet une demi-tangente verticale au point d'abscisse $0$.
+
+$n > 1$ :
+
+- Continuité de $f_n$ : $\lim\limits_{x \to 0^+} f_n(x) = \lim\limits_{x \to 0^+} (x^n + x^n\ln x) = 0 = f_n(0)$. Donc $f_n$ est continue à droite en $x_0 = 0$.
+- Dérivabilité de $f_n$ : $\lim\limits_{x \to 0^+} \dfrac{f_n(x) - f_n(0)}{x - 0} = \lim\limits_{x \to 0^+} (x^{n-1} + x^{n-1}\ln x) = 0$, donc $f_n$ est dérivable à droite de $x_0 = 0$ et $C_n$ admet une demi-tangente horizontale au point d'abscisse $0$.
+
+**2.** $\lim\limits_{x \to +\infty} f_n(x) = +\infty$.
+
+- $n = 1$ : $f_1'(x) = 1(1 + \ln x) + x \cdot \dfrac{1}{x} = 2 + \ln x$ ; $f_1'(x) = 0 \iff \ln x = -2 \iff x = e^{-2}$.
+
+Tableau de variations de $f_1$ :
+
+| $x$ | $0$ | | $e^{-2}$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f_1'(x)$ | ‖ | $-$ | $0$ | $+$ | |
+| $f_1(x)$ | $0$ | $\searrow$ | $-e^{-2}$ | $\nearrow$ | $+\infty$ |
+
+- $n > 1$ : $f_n'(x) = nx^{n-1}(1 + \ln x) + x^n\left(\dfrac{1}{x}\right) = x^{n-1}(n\ln x + n + 1)$ ; $f_n'(x) = 0 \iff x = 0$ ou $\ln x = -\left(\dfrac{n + 1}{n}\right) \iff x = e^{-\left(1 + \frac{1}{n}\right)}$.
+
+Tableau de variations de $f_n$ :
+
+| $x$ | $0$ | | $e^{-\left(1 + \frac{1}{n}\right)}$ | | $+\infty$ |
+|---|---|---|---|---|---|
+| $f_n'(x)$ | $0$ | $-$ | $0$ | $+$ | |
+| $f_n(x)$ | $0$ | $\searrow$ | $-\dfrac{1}{n}e^{-(n+1)}$ | $\nearrow$ | $+\infty$ |
+
+**3.** L'ordonnée d'un point d'abscisse $x$ de $C_n$ est indépendante de $n$ si et seulement si $x^n$ est indépendant de $n$ ou $1 + \ln x = 0$, c'est-à-dire $x = 0$ ou $x = 1$ ou $x = \dfrac{1}{e}$ ; d'où $C_n$ passe par trois points fixes qui sont $O(0 ; 0)$, $A(1 ; 1)$ et $B(e^{-1} ; 0)$.
+
+**4.** $f_{n+1}(x) - f_n(x) = (x^{n+1} - x^n)(1 + \ln x) = x^n(x - 1)(1 + \ln x)$.
+
+Le tableau suivant donne la position relative :
+
+| $x$ | $0$ | | $e^{-1}$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $x^n$ | $0$ | $+$ | | $+$ | | $+$ | |
+| $x - 1$ | | $-$ | | $-$ | $0$ | $+$ | |
+| $1 + \ln x$ | | $-$ | $0$ | $+$ | | $+$ | |
+| $f_{n+1}(x) - f_n(x)$ | $0$ | $+$ | $0$ | $-$ | $0$ | $+$ | |
+| Position | | $C_{n+1}$ au-dessus de $C_n$ | | $C_n$ au-dessus de $C_{n+1}$ | | $C_{n+1}$ au-dessus de $C_n$ | |
+
+**5.** Tableau de correspondance :
+
+| Courbe | Fonction |
+|---|---|
+| $(E)$ | $f_1$ |
+| $(F)$ | $f_2$ |
+| $(G)$ | $f_3$ |
+
+Justification (complément) : sur $\left]\dfrac{1}{e} ; 1\right[$, on a $f_1 > f_2 > f_3$ d'après 4), et $(E)$ est au-dessus de $(F)$, elle-même au-dessus de $(G)$ ; de plus seule $f_1$ descend nettement sous l'axe des abscisses (minimum $-e^{-2} \approx -0{,}14$, contre $-\dfrac{e^{-3}}{2} \approx -0{,}02$ pour $f_2$).
+
+**Partie B**
+
+**1.** $y_n = f_n(x_n) = x_n^n(1 + \ln x_n) = e^{-(n+1)}\left(1 - 1 - \dfrac{1}{n}\right) = -\dfrac{1}{n}e^{-(n+1)}$.
+
+On a : $M_n(x_n ; y_n)$ où $x_n = e^{-\left(1 + \frac{1}{n}\right)}$ et $y_n = -\dfrac{1}{n}e^{-(n+1)}$.
+
+Or $x = e^{-\left(1 + \frac{1}{n}\right)} \iff -1 - \dfrac{1}{n} = \ln x \iff -\dfrac{1}{n} = 1 + \ln x$ et $n = \dfrac{-1}{1 + \ln x}$, d'où
+
+$$y = (1 + \ln x)e^{\frac{1}{1 + \ln x} - 1} = (1 + \ln x)e^{\frac{-\ln x}{1 + \ln x}} ;$$
+
+donc le point $M_n$ appartient à une branche de la courbe de la fonction $\varphi(x) = (1 + \ln x)e^{\frac{-\ln x}{1 + \ln x}}$ (la partie d'abscisses $x \in \left[e^{-2} ; e^{-1}\right[$).
+
+**2.** On a : $n + 1 \geq n$ ; $\dfrac{1}{n + 1} \leq \dfrac{1}{n} \Rightarrow 1 + \dfrac{1}{n + 1} \leq 1 + \dfrac{1}{n} \Rightarrow -\left(1 + \dfrac{1}{n + 1}\right) \geq -\left(1 + \dfrac{1}{n}\right) \Rightarrow e^{-\left(1 + \frac{1}{n+1}\right)} \geq e^{-\left(1 + \frac{1}{n}\right)} \Rightarrow x_{n+1} \geq x_n$, d'où $(x_n)$ est croissante.
+
+En plus, on a : $-\left(1 + \dfrac{1}{n}\right) \leq -1$, d'où $x_n \leq e^{-1}$. Donc $(x_n)$ est majorée par $e^{-1}$ (et par $1$).
+
+**3.** $\lim\limits_{n \to +\infty} x_n = e^{-1}$ (car $-\left(1 + \dfrac{1}{n}\right) \to -1$) ; $\lim\limits_{n \to +\infty} y_n = 0$ $\Rightarrow$ quand $n$ tend vers $+\infty$, le point $M_n$ tend vers le point $B\left(\dfrac{1}{e} ; 0\right)$.
+
+**4. a)** $U_n = \displaystyle\int_{e^{-1}}^1 f_n(x)\,dx = \int_{e^{-1}}^1 x^n(1 + \ln x)\,dx$ ($f_n \geq 0$ sur $[e^{-1} ; 1]$) ; on pose : $\begin{cases} u(x) = 1 + \ln x \Rightarrow u'(x) = \dfrac{1}{x} \\ v'(x) = x^n \Rightarrow v(x) = \dfrac{1}{n + 1}x^{n+1} \end{cases}$
+
+$$U_n = \left[\dfrac{1}{n + 1}x^{n+1}(1 + \ln x)\right]_{e^{-1}}^1 - \dfrac{1}{n + 1}\left[\dfrac{1}{n + 1}x^{n+1}\right]_{e^{-1}}^1 = \dfrac{1}{n + 1} - 0 - \dfrac{1}{(n + 1)^2} + \dfrac{1}{(n + 1)^2}e^{-(n+1)}$$
+
+$$U_n = \dfrac{1}{n + 1} - \dfrac{1}{(n + 1)^2} + \dfrac{1}{(n + 1)^2}e^{-(n+1)} \Rightarrow \lim_{n \to +\infty} U_n = 0.$$
+
+Interprétation : sur $[e^{-1} ; 1]$, l'aire comprise entre $C_n$ et l'axe des abscisses tend vers $0$ : les courbes $C_n$ se rapprochent de l'axe $(Ox)$ sur cet intervalle.
+
+**b)** $\forall x \in [e^{-1} ; 1]$ : $f_{n+1}(x) - f_n(x) \leq 0 \iff f_{n+1}(x) \leq f_n(x) \Rightarrow U_{n+1} \leq U_n \Rightarrow (U_n)$ est décroissante.
+
+D'autre part, $\forall x \in [e^{-1} ; 1]$ : $1 + \ln x \geq 0 \Rightarrow f_n(x) \geq 0 \Rightarrow U_n \geq 0$.
+
+Interprétation : sur $[e^{-1} ; 1]$, $C_{n+1}$ est en dessous de $C_n$ et au-dessus de l'axe des abscisses : le domaine de $U_{n+1}$ est contenu dans celui de $U_n$.
+
+**Partie C**
+
+**1.** $\lim\limits_{x \to \left(\frac{1}{e}\right)^-} g(x) = 0$ : en effet, $1 + \ln x \to 0^-$ et $\dfrac{-\ln x}{1 + \ln x} \to -\infty$, donc $e^{\frac{-\ln x}{1 + \ln x}} \to 0$ et $g(x) \to 0 = g\left(\dfrac{1}{e}\right)$. Donc $g$ est continue à gauche de $\dfrac{1}{e}$.
+
+$\lim\limits_{x \to \left(\frac{1}{e}\right)^+} g(x)$ est une forme indéterminée. On pose $X = \dfrac{-\ln x}{1 + \ln x}$ ; on a : $X \to +\infty$ et $X + X\ln x = -\ln x$, d'où $\ln x = \dfrac{-X}{1 + X}$ et $1 + \ln x = \dfrac{1}{1 + X}$ $\Rightarrow$
+
+$$\lim_{x \to \left(\frac{1}{e}\right)^+} g(x) = \lim_{X \to +\infty} \left(1 - \dfrac{X}{1 + X}\right)e^X = \lim_{X \to +\infty} \dfrac{e^X}{1 + X} = \lim_{X \to +\infty} \dfrac{e^X}{X} \cdot \dfrac{1}{\frac{1}{X} + 1} = +\infty.$$
+
+Donc $g$ n'est pas continue, ni dérivable à droite en $\dfrac{1}{e}$ (la droite $x = \dfrac{1}{e}$ est asymptote à $\Gamma$ à droite).
+
+Par contre $g$ est dérivable à gauche en $\dfrac{1}{e}$ car on a :
+
+$$\lim_{x \to \left(\frac{1}{e}\right)^-} \dfrac{g(x) - g\left(\frac{1}{e}\right)}{x - \frac{1}{e}} = \lim_{x \to \left(\frac{1}{e}\right)^-} \left[\left(\dfrac{\ln x - \ln\frac{1}{e}}{x - \frac{1}{e}}\right)e^{\frac{-\ln x}{1 + \ln x}}\right] = \dfrac{1}{\frac{1}{e}} \times 0 = 0.$$
+
+D'où $\Gamma$ admet une demi-tangente horizontale au point d'abscisse $\dfrac{1}{e}$ (à gauche).
+
+**2.** $\lim\limits_{x \to +\infty} g(x) = \lim\limits_{x \to +\infty} (1 + \ln x)e^{\frac{-1}{\frac{1}{\ln x} + 1}} = (+\infty)(e^{-1}) = +\infty$ ;
+
+$\lim\limits_{x \to +\infty} \dfrac{g(x)}{x} = \lim\limits_{x \to +\infty} \left(\dfrac{1}{x} + \dfrac{\ln x}{x}\right)e^{\frac{-1}{\frac{1}{\ln x} + 1}} = (0)(e^{-1}) = 0$.
+
+Donc $\Gamma$ a une branche parabolique de direction $(Ox)$ lorsque $x$ tend vers $+\infty$.
+
+$\lim\limits_{x \to 0^+} g(x) = \lim\limits_{x \to 0^+} (1 + \ln x)e^{\frac{-1}{\frac{1}{\ln x} + 1}} = (-\infty)(e^{-1}) = -\infty$ ; d'où $x = 0$ est une asymptote verticale à $\Gamma$.
+
+**3.** Avec $\left(\dfrac{-\ln x}{1 + \ln x}\right)' = \dfrac{-\frac{1}{x}(1 + \ln x) - \frac{1}{x}(-\ln x)}{(1 + \ln x)^2} = \dfrac{-1}{x(1 + \ln x)^2}$ :
+
+$$g'(x) = \dfrac{1}{x}e^{\frac{-\ln x}{1 + \ln x}} + (1 + \ln x)\left(\dfrac{-1}{x(1 + \ln x)^2}\right)e^{\frac{-\ln x}{1 + \ln x}} = \left(\dfrac{1}{x} - \dfrac{1}{x(1 + \ln x)}\right)e^{\frac{-\ln x}{1 + \ln x}} = \dfrac{\ln x}{x(1 + \ln x)}e^{\frac{-\ln x}{1 + \ln x}}.$$
+
+$g'(x) = 0 \iff \ln x = 0 \iff x = 1$ ; or $x > 0$ et $e^{\frac{-\ln x}{1 + \ln x}} > 0$, d'où le tableau de signes suivant :
+
+| $x$ | $0$ | | $e^{-1}$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $\ln x$ | | $-$ | | $-$ | $0$ | $+$ | |
+| $1 + \ln x$ | | $-$ | $0$ | $+$ | | $+$ | |
+| $g'(x)$ | | $+$ | ‖ | $-$ | $0$ | $+$ | |
+
+**4.** Tableau de variations de $g$ :
+
+| $x$ | $0$ | | $e^{-1}$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $g'(x)$ | | $+$ | ‖ | $-$ | $0$ | $+$ | |
+| $g(x)$ | $-\infty$ | $\nearrow$ | $0$ ‖ $+\infty$ | $\searrow$ | $1$ | $\nearrow$ | $+\infty$ |
+
+Représentation graphique de $\Gamma$ : asymptote $x = 0$, point $\left(\dfrac{1}{e} ; 0\right)$ avec demi-tangente horizontale à gauche, asymptote $x = \dfrac{1}{e}$ à droite, minimum $1$ en $x = 1$, branche parabolique de direction $(Ox)$ (figure du corrigé non reproduite).
+
+**5. a)** $f_n(x) = g(x) \iff (1 + \ln x)\left(x^n - e^{\frac{-\ln x}{1 + \ln x}}\right) = 0 \iff 1 + \ln x = 0$ ou $x^n = e^{\frac{-\ln x}{1 + \ln x}}$
+
+$\iff x = e^{-1}$ ou $n\ln x = \dfrac{-\ln x}{1 + \ln x}$ ; $\quad n\ln x = \dfrac{-\ln x}{1 + \ln x} \iff (\ln x)\left(n + \dfrac{1}{1 + \ln x}\right) = 0$
+
+$\iff \ln x = 0$ ou $n + \dfrac{1}{1 + \ln x} = 0 \iff x = 1$ ou $\ln x = -\left(1 + \dfrac{1}{n}\right) \iff x = e^{-\left(1 + \frac{1}{n}\right)}$.
+
+Or $f_n(e^{-1}) = 0$ ; $f_n(1) = 1$ ; $f_n\left(e^{-\left(1 + \frac{1}{n}\right)}\right) = -\dfrac{1}{n}e^{-(n+1)}$. Finalement on a :
+
+$$\Gamma \cap C_n = \left\{\left(e^{-1} ; 0\right) ; (1 ; 1) ; \left(e^{-\left(1 + \frac{1}{n}\right)} ; -\dfrac{1}{n}e^{-(n+1)}\right)\right\}.$$
+
+**b)** Le troisième point est le point $M_n$ de la partie B (et $g = \varphi$).
+
+- Si $n = 1$, alors $M_1\left(e^{-2} ; -e^{-2}\right)$ et $M_1 \in \Gamma$ ;
+- si $n = 2$, alors $M_2\left(e^{-\frac{3}{2}} ; -\dfrac{1}{2}e^{-3}\right)$ et $M_2 \in \Gamma$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 152-155), dans la numérotation de l'énoncé (le corrigé numérote A.1.a), A.1.b), 2), 3), 4)). "
+           "Erreurs du corrigé corrigées : en B.3) il écrit lim x_n = e^(−∞) = 0 et conclut M_n → O ; or −(1 + 1/n) → −1, donc x_n → 1/e et M_n → B(1/e ; 0) ; "
+           "en B.1) la première ligne donne y_n = (1/n)e^(−(n+1)) (signe oublié, corrigé à la ligne suivante) ; en B.2) il parle de (V_n) et (U_n) pour (x_n). "
+           "En C.1) il écrit pour la limite à gauche « 0·e^(1/0) = 0(0) » : la justification (exposant → −∞) est réécrite. "
+           "Compléments : la justification de la correspondance des courbes en A.5), les interprétations graphiques de B.4.b), le tracé décrit en C.4), et les ordonnées de M₁ et M₂ en C.5.b). Contrôlé par le calcul."),
+   checks=[
+    "lim(x*(1 + log(x)), 0, 0) and lim(1 + log(x), 0, -oo, '+') and lim(x*(1 + log(x)), 0, 0, '+') and lim(x**2*(1 + log(x))/x, 0, 0, '+')",
+    "same(diff(x**4*(1 + log(x)), x), x**3*(4*log(x) + 5)) and close((exp(-Rational(5, 4)))**4*(1 - Rational(5, 4)), -exp(-5)/4)",
+    "same(x**4*(1 + log(x)) - x**3*(1 + log(x)), x**3*(x - 1)*(1 + log(x)))",
+    "close(-exp(-2), exp(-2)*(1 + log(exp(-2)))) and close(-exp(-3)/2, exp(-3)*(1 + log(exp(-Rational(3, 2)))))",
+    "all(close(exp(-(1 + Rational(1, k)))**k*(1 + log(exp(-(1 + Rational(1, k))))), (1 + log(exp(-(1 + Rational(1, k)))))*exp(-log(exp(-(1 + Rational(1, k))))/(1 + log(exp(-(1 + Rational(1, k))))))) for k in [1, 2, 5])",
+    "all(integ(x**k*(1 + log(x)), exp(-1), 1, Rational(1, k + 1) - Rational(1, (k + 1)**2) + exp(-(k + 1))/(k + 1)**2) for k in [1, 2, 4])",
+    "lim((1 + log(x))*exp(-log(x)/(1 + log(x))), oo, oo) and lim((1 + log(x))*exp(-log(x)/(1 + log(x)))/x, oo, 0) and lim((1 + log(x))*exp(-log(x)/(1 + log(x))), 0, -oo, '+')",
+    "same(diff((1 + log(x))*exp(-log(x)/(1 + log(x))), x), log(x)/(x*(1 + log(x)))*exp(-log(x)/(1 + log(x))))",
+    "close(((1 + log(x))*exp(-log(x)/(1 + log(x)))).subs(x, exp(-1) - Rational(1, 10**6)), 0, 1e-6) and close(((1 + log(x))*exp(-log(x)/(1 + log(x)))).subs(x, 1), 1)",
+])
