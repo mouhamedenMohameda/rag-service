@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2020 --apply
 """
 
-from pc_chapitres import AB, CH, CIN, LAP, MCU  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, GRAV, IND, LAP, MCU, OSC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -582,6 +582,271 @@ $$\tan\alpha = \frac{IdB}{m_tg} = \frac{15 \times 0{,}05 \times 6 \times 10^{-2}
 """, LAP, "fichier", note="Le graphe du fichier est décrit en mots (droite passant par l'origine) ; on prend g = 10 m/s² comme le fichier.")
 
 
+# ═══════════════════════════════ C 2020 — session complémentaire ═══════════════
+# Fichier PC_C_2020_sc_corrige.pdf : corrigé manuscrit d'un enseignant (mention
+# « Bac C sujets »), sans restriction d'usage → corrigés transcrits.
+
+_add("bac-c-2020-sc-pc-ex1", r"""
+**Exercice 1 (4pt)**
+
+Pour réaliser la réaction entre l'eau oxygénée $H_2O_2$ et les ions iodures $I^-$, on dispose des solutions suivantes :
+
+Solution d'iodure de potassium, de concentration $C_1=0{,}1mol/L$.
+
+Solution d'eau oxygénée, de concentration $C_2=0{,}1mol/L$
+
+Solution d'acide sulfurique très concentrée en excès.
+
+L'équation bilan de cette réaction lente et totale s'écrit : $H_2O_2+2I^-+2H_3O^+ \rightarrow I_2+4H_2O$
+
+Le mélange des réactifs ayant été fait à la date t=0.
+
+A différentes dates, on effectue des prélèvements du milieu réactionnel et on dose le diiode formé.
+
+Les mesures ont permis de tracer les deux courbes données sur la figure ci-dessous représentant l'avancement pour les deux expériences suivantes :
+
+| Expérience n° | 1 | 2 |
+|---|---|---|
+| Solution d'iodure de potassium | 90mL | 50mL |
+| Eau oxygénée | 10mL | 10mL |
+| Eau distillée |  | 40mL |
+
+**1.1.** L'ion $H_3O^+$ est-il un réactif ou un catalyseur ? Justifier.
+
+**1.2.** Calculer la quantité de matière initiale d'eau oxygénée $H_2O_2$ et d'ions iodure $I^-$ introduite dans chacun des deux mélanges.
+
+Quel est le réactif limitant ?
+
+**2.**
+
+*D'après la figure :* avancement $x$ en mmol, $t$ en min ; la courbe $C_1$ monte vite vers le palier $x = 1\ \text{mmol}$ ; la courbe $C_2$ monte plus lentement ($x \approx 0{,}43\ \text{mmol}$ à $t = 50\ \text{min}$) ; la tangente à $C_1$ à $t = 20\ \text{min}$ passe par ($0$ ; $0{,}6$) et ($30$ ; $1$) ; la tangente à $C_2$ à $t = 20\ \text{min}$ passe par ($0$ ; $0{,}05$) et ($50$ ; $0{,}5$) (lecture approchée).
+
+**2.1.** Déterminer graphiquement la vitesse instantanée de la réaction à la date t=20min pour chacune des deux courbes C1 et C2.
+
+**2.2.** Déduire la vitesse de disparition de $I^-$ à cette date pour chacune des expériences.
+
+**2.3.** Préciser le facteur cinétique qui justifie la disposition relative des deux courbes. Faire associer alors à chaque expérience la courbe correspondante.
+
+**3.** Déterminer le temps $t_{1/2}$ de la demi-réaction pour l'expérience 1.
+
+""", r"""
+**1.1.** $H_3O^+$ est un réactif, car il figure dans l'équation bilan (il est consommé par la réaction).
+
+**1.2.** Quantités initiales de $H_2O_2$ et de $I^-$ dans chaque mélange :
+- mélange n° 1 : $n_1(H_2O_2) = 0{,}1 \times 10 \times 10^{-3} = 10^{-3}\ \text{mol}$ ; $n_1(I^-) = 0{,}1 \times 90 \times 10^{-3} = 9 \times 10^{-3}\ \text{mol}$ ;
+- mélange n° 2 : $n_2(H_2O_2) = 0{,}1 \times 10 \times 10^{-3} = 10^{-3}\ \text{mol}$ ; $n_2(I^-) = 0{,}1 \times 50 \times 10^{-3} = 5 \times 10^{-3}\ \text{mol}$.
+
+Dans les deux mélanges, $\dfrac{n(I^-)}{2} > n(H_2O_2)$ : le réactif limitant est $H_2O_2$ (l'acide est en excès).
+
+**2.1.** La vitesse instantanée de la réaction est le coefficient directeur de la tangente à la courbe $x = f(t)$ à la date considérée.
+- Pour $C_1$, avec les points A ($0$ ; $0{,}6\ \text{mmol}$) et B ($30\ \text{min}$ ; $1\ \text{mmol}$) de la tangente à $t = 20\ \text{min}$ :
+$$V_{20}(C_1) = \frac{x_B - x_A}{t_B - t_A} = \frac{1 \times 10^{-3} - 0{,}6 \times 10^{-3}}{30 - 0} \approx 1{,}33 \times 10^{-5}\ \text{mol/min}$$
+- Pour $C_2$, avec les points F ($0$ ; $0{,}05\ \text{mmol}$) et D ($50\ \text{min}$ ; $0{,}5\ \text{mmol}$) :
+$$V_{20}(C_2) = \frac{0{,}5 \times 10^{-3} - 0{,}05 \times 10^{-3}}{50 - 0} = 9 \times 10^{-6}\ \text{mol/min}$$
+
+**2.2.** Vitesse de disparition de $I^-$ à $t = 20\ \text{min}$ : $V_d(I^-) = 2V_{20}$.
+- Pour $C_1$ : $V_d(I^-) \approx 2{,}66 \times 10^{-5}\ \text{mol/min}$ ;
+- pour $C_2$ : $V_d(I^-) = 1{,}8 \times 10^{-5}\ \text{mol/min}$.
+
+**2.3.** Le facteur cinétique qui justifie la disposition relative des deux courbes est la concentration des réactifs (ici celle des ions $I^-$, le volume total étant 100 mL dans les deux cas) :
+- expérience 1 : $[I^-]_1 = \dfrac{9 \times 10^{-3}}{100 \times 10^{-3}} = 9 \times 10^{-2}\ \text{mol/L}$ ;
+- expérience 2 : $[I^-]_2 = \dfrac{5 \times 10^{-3}}{100 \times 10^{-3}} = 5 \times 10^{-2}\ \text{mol/L}$.
+
+$[I^-]_1 > [I^-]_2$, donc la réaction est plus rapide dans l'expérience 1 : $C_1$ correspond à l'expérience 1 et $C_2$ à l'expérience 2.
+
+**3.** $t_{1/2}$ est la date où $x = \dfrac{x_f}{2}$. Pour $C_1$ : $x_f = 1\ \text{mmol}$, donc $x_{1/2} = 0{,}5\ \text{mmol}$, atteint pour $t_{1/2} \approx 7{,}5\ \text{min}$.
+""", CIN, "fichier")
+
+_add("bac-c-2020-sc-pc-ex2", r"""
+**Exercice 2 (3pt)**
+
+On dose une solution d'acide méthanoïque HCOOH avec une solution de soude de concentration 0,1mol/L.
+
+**1.** Ecrire l'équation bilan de la réaction.
+
+**2.** On dose 10mL de cette solution acide.
+
+L'équivalence, repérée avec un indicateur coloré, a lieu pour un volume de soude égal à 7,6mL.
+
+**2.1.** Le domaine de virage de l'indicateur coloré doit-il se situer en milieu acide, en milieu neutre ou en milieu basique ?
+
+**2.2.** Calculer la concentration de la solution acide.
+
+**2.3.** Quelle masse d'acide contient 1L de cette solution ?
+
+**2.4.** Quelle masse de méthanoate de sodium HCOONa doit on introduire dans 250mL d'acide méthanoïque de concentration 0,1mol/L afin d'obtenir une solution de pH=3,8. Quelles sont les caractéristiques de cette solution ? On donne: C=12g/mol;H=1g/mol;O=16g/mol;Na=23g/mol ; pKa $(HCOOH/HCOO^-)$=3,8
+
+""", r"""
+**1.** L'équation bilan de la réaction : $HCOOH + OH^- \rightarrow HCOO^- + H_2O$
+
+**2.1.** L'acide méthanoïque est un acide faible ; on le dose par une base forte (NaOH) : à l'équivalence, la solution contient la base faible $HCOO^-$ et le milieu est basique. Le domaine de virage de l'indicateur coloré doit donc se situer en milieu basique.
+
+**2.2.** À l'équivalence : $n_{dosé} = n_{dosant} \Leftrightarrow C_aV_a = C_bV_b \Rightarrow C_a = \dfrac{C_bV_b}{V_a} = \dfrac{0{,}1 \times 7{,}6}{10} = 0{,}076\ \text{mol/L}$.
+
+**2.3.** $n_a = \dfrac{m_a}{M_a}$ et $n_a = C_aV_a$, donc $m_a = C_aV_aM_a$ avec $M_a = 12 + 2 \times 1 + 2 \times 16 = 46\ \text{g/mol}$.
+
+A.N. : $m_a = 0{,}076 \times 1 \times 46 \approx 3{,}5\ \text{g}$.
+
+**2.4.** $pK_a(HCOOH/HCOO^-) = pH = 3{,}8$. D'après la relation de Henderson, $pH = pK_a + \log\dfrac{[HCOO^-]}{[HCOOH]}$ ; avec $pH = pK_a$ : $\log\dfrac{[HCOO^-]}{[HCOOH]} = 0 \Rightarrow [HCOO^-] = [HCOOH]$.
+
+On a donc $n(HCOO^-) = [HCOOH]V_a = 0{,}1 \times 250 \times 10^{-3} = 0{,}025\ \text{mol}$ et $m(HCOONa) = n(HCOO^-)M(HCOONa)$, avec $M(HCOONa) = 1 + 12 + 16 \times 2 + 23 = 68\ \text{g/mol}$ :
+$$m(HCOONa) = 0{,}025 \times 68 = 1{,}7\ \text{g}$$
+$pH = pK_a$ : la solution obtenue est une solution tampon. Ses caractéristiques : $pH = pK_a$ ; le pH varie très peu lors de l'addition modérée d'eau, d'acide ou de base.
+""", AB, "fichier")
+
+_add("bac-c-2020-sc-pc-ex3", r"""
+**Exercice 3 (4,25pt)**
+
+Pour étudier le passage d'une comète au voisinage de notre planète, un satellite est mis en orbite autour de la terre.
+
+Données : $G=6{,}67\ 10^{-11}N.m^2.kg^{-2}$ ; masse de la terre $M= 6.10^{24}$ Kg ; rayon de la terre R= 6400Km.
+
+**1.** Etude du mouvement circulaire du satellite dans le référentiel géocentrique.
+
+Dans un premier temps, le satellite est supposé mis en orbite circulaire de rayon $r_0$.
+
+Il évolue avec une vitesse $V_o$ à l'altitude $h_0=400km$.
+
+**1.1.** En supposant ce satellite uniquement soumis au champ gravitationnel terrestre ; déterminer la nature de son mouvement.
+
+**1.2.** Exprimer la vitesse $V_0$ en fonction de G, M, R et $h_0$ et calculer sa valeur.
+
+**1.3.** Etablir l'expression de sa période $T_0$ en fonction de R, $h_0$, $V_0$ et la calculer.
+
+**2.** Etude énergétique.
+
+L'énergie potentielle de gravitation s'écrit $Ep=-\dfrac{G\ mM}{r}$, r étant le rayon de l'orbite et m la masse du satellite.
+
+**2.1.** Exprimer l'énergie mécanique $E_{m0}$ du satellite sur l'orbite circulaire de rayon $r_0$ en fonction de G, M, m et $r_0$.
+
+**2.2.** Exprimer successivement l'énergie mécanique $E_{m0}$ et l'énergie cinétique $E_{C0}$ en fonction de l'énergie potentielle $E_{P0}$ sur cette même orbite.
+
+**2.3.** Exprimer l'énergie W fournie par les moteurs pour que le satellite passe de l'orbite de rayon $r_0$ à une orbite plus haute de rayon r en fonction de G, M, m, $r_0$ et r.
+
+""", r"""
+**1.1.** On applique la R.F.D. à une date t : $\vec{F}_{M/m} = m\vec{a}$. Repère d'étude : repère de Frenet.
+- Projection sur la tangente : $0 = ma_t \Rightarrow a_t = 0 \Rightarrow V = cste = V_0$ : le mouvement est uniforme.
+- Projection sur la normale : $F_{M/m} = ma_n \Leftrightarrow G\dfrac{mM}{r_0^2} = m\dfrac{V_0^2}{r_0} \Rightarrow r_0 = \dfrac{GM}{V_0^2} = cste$ : la trajectoire est circulaire.
+
+D'où la nature du mouvement : circulaire uniforme.
+
+**1.2.** $r_0 = \dfrac{GM}{V_0^2} \Leftrightarrow V_0^2 = \dfrac{GM}{r_0}$ avec $r_0 = R + h_0$, donc $V_0 = \sqrt{\dfrac{GM}{R + h_0}}$.
+
+A.N. : $V_0 = \sqrt{\dfrac{6{,}67 \times 10^{-11} \times 6 \times 10^{24}}{6400 \times 10^3 + 400 \times 10^3}} \approx 7{,}67 \times 10^3\ \text{m/s} = 7{,}67\ \text{km/s}$.
+
+**1.3.** $V_0 = r_0\omega_0 \Rightarrow \omega_0 = \dfrac{V_0}{r_0}$ ; $T_0 = \dfrac{2\pi}{\omega_0} = \dfrac{2\pi r_0}{V_0}$, soit
+$$T_0 = \frac{2\pi(R + h_0)}{V_0} = 2\pi(R + h_0)\sqrt{\frac{R + h_0}{GM}}$$
+A.N. : $T_0 = \dfrac{2\pi(6400 \times 10^3 + 400 \times 10^3)}{7{,}67 \times 10^3} \approx 5570\ \text{s}$.
+
+**2.1.** $E_{m0} = E_{c0} + E_{p0} = \dfrac{1}{2}mV_0^2 - \dfrac{GmM}{r_0} = \dfrac{1}{2}\dfrac{GmM}{r_0} - \dfrac{GmM}{r_0}$, d'où $E_{m0} = -\dfrac{GmM}{2r_0}$.
+
+**2.2.** $\dfrac{E_{m0}}{E_{p0}} = \dfrac{-\frac{GmM}{2r_0}}{-\frac{GmM}{r_0}} = \dfrac{1}{2} \Rightarrow E_{m0} = \dfrac{E_{p0}}{2}$.
+
+On a $E_{m0} = E_{c0} + E_{p0} \Rightarrow E_{c0} = E_{m0} - E_{p0} = \dfrac{E_{p0}}{2} - E_{p0} \Rightarrow E_{c0} = -\dfrac{E_{p0}}{2}$.
+
+**2.3.** $W = E_m - E_{m0} = -\dfrac{GmM}{2r} + \dfrac{GmM}{2r_0}$, d'où
+$$W = \frac{GmM}{2}\left(\frac{1}{r_0} - \frac{1}{r}\right)$$
+""", GRAV, "fichier")
+
+_add("bac-c-2020-sc-pc-ex4", r"""
+**Exercice 4 (4,5pt)**
+
+On néglige les frottements dans l'exercice
+
+Un pendule élastique horizontal est constitué d'un solide S de masse m=100g et d'un ressort R de raideur K. On écarte le solide S de sa position d'équilibre d'une distance $x_0$ puis on le lance, en ce point, avec une vitesse $\vec{V}_0$ dans le sens négatif de l'axe Ox de module $V_0=0{,}2m/s$ à un instant qu'on prendra comme origine des dates. Le mouvement de S sera étudié dans un repère galiléen $(O,\vec{i})$ dont l'origine O coïncide avec la position du centre d'inertie G à l'équilibre et le plan horizontal passant par O sera pris comme plan de référence de l'énergie potentielle de pesanteur du système.
+
+**1.** Trouver l'équation différentielle du mouvement.
+
+**2.** A une date t quelconque, le centre d'inertie G de S a une élongation x et une vitesse instantanée V.
+
+**2.1.** Exprimer l'énergie mécanique $E_m$ du système {solide S, ressort R, terre} en fonction de x, V, K et m.
+
+**2.2.** Montrer que cette énergie $E_m$ est constante ; l'exprimer en fonction de K, m, $x_0$ et $V_0$.
+
+**3.** Les courbes, ci-contre donnent, les variations des énergies mécanique $E_m$ et potentielle $E_P$ du système en fonction de l'abscisse x du centre d'inertie G du solide dans le repère $(O,\vec{i})$.
+
+*D'après le graphe :* énergies en mJ, x en cm ; $E_m$ est une droite horizontale à $4{,}5\ \text{mJ}$ ; $E_P$ est une parabole de sommet O qui coupe $E_m$ en $x = \pm 3\ \text{cm}$ (graduations $1{,}5$ et $3$ sur l'axe des énergies).
+
+**3.1.** En se basant sur le graphe ci-contre; déterminer :
+
+- la valeur de l'amplitude $x_m$ du mouvement de G.
+
+- la raideur K du ressort.
+
+-la valeur de l'abscisse initiale $x_0$.
+
+**3.2.** Ecrire l'équation horaire du mouvement de G.
+
+**3.3.** Donner l'expression de l'énergie cinétique $E_C$ du solide en fonction de K, $x_m$ et x.
+
+""", r"""
+**1.** On applique la R.F.D. à une date t : $\vec{P} + \vec{T} + \vec{R} = m\vec{a}$. Projection sur $Ox$ : $-Kx = ma \Rightarrow a + \dfrac{K}{m}x = 0$, avec $a = \ddot{x}$, d'où
+$$\ddot{x} + \frac{K}{m}x = 0$$
+C'est l'équation différentielle caractérisant un mouvement rectiligne sinusoïdal, de solution $x(t) = x_m\cos(\omega t + \varphi)$ avec $\omega = \sqrt{\dfrac{K}{m}}$.
+
+**2.1.** $E_m = E_c + E_p = \dfrac{1}{2}mV^2 + \dfrac{1}{2}Kx^2$
+
+**2.2.** $\Delta E_m = \sum W(\vec{F}_{non\ conservatives}) = W(\vec{R}) = 0$ (pas de frottement, $\vec{R}$ perpendiculaire au déplacement) : $E_m = cste = E_{m0}$, d'où
+$$E_m = \frac{1}{2}mV_0^2 + \frac{1}{2}Kx_0^2$$
+
+**3.1.**
+- D'après le graphe : $x_m = 3\ \text{cm} = 3 \times 10^{-2}\ \text{m}$.
+- La raideur K : avec $x = x_m\cos(\omega t + \varphi)$, $V = -\omega x_m\sin(\omega t + \varphi)$ et $m\omega^2 = K$, $E_m = \dfrac{1}{2}Kx_m^2[\sin^2(\omega t + \varphi) + \cos^2(\omega t + \varphi)] = \dfrac{1}{2}Kx_m^2$, d'où
+$$K = \frac{2E_m}{x_m^2} = \frac{2 \times 4{,}5 \times 10^{-3}}{9 \times 10^{-4}} = 10\ \text{N/m}$$
+- L'abscisse initiale : $E_{p0} = \dfrac{1}{2}Kx_0^2 = E_m - E_{c0}$, avec $E_{c0} = \dfrac{1}{2}mV_0^2 = \dfrac{1}{2} \times 0{,}1 \times 0{,}2^2 = 2 \times 10^{-3}\ \text{J}$. Comme $x_0 > 0$ (on écarte S puis on le lance vers les x négatifs, figure) :
+$$x_0 = \sqrt{\frac{2(E_m - E_{c0})}{K}} = \sqrt{\frac{2(4{,}5 \times 10^{-3} - 2 \times 10^{-3})}{10}} \approx 0{,}022\ \text{m} = 2{,}2\ \text{cm}$$
+
+**3.2.** $x(t) = x_m\cos(\omega t + \varphi)$ avec $x_m = 3 \times 10^{-2}\ \text{m}$ et $\omega = \sqrt{\dfrac{K}{m}} = \sqrt{\dfrac{10}{0{,}1}} = 10\ \text{rad/s}$.
+
+À $t = 0$ : $\cos\varphi = \dfrac{x_0}{x_m} > 0$ et $V(0) = -\omega x_m\sin\varphi = -V_0 < 0 \Rightarrow \sin\varphi > 0$, donc $\varphi > 0$ : $\varphi = \arccos\left(\dfrac{x_0}{x_m}\right) \approx 0{,}73\ \text{rad}$.
+
+D'où $x(t) = 3 \times 10^{-2}\cos(10t + 0{,}73)$ (en m).
+
+**3.3.** $E_m = E_c + E_p \Rightarrow E_c = E_m - E_p = \dfrac{1}{2}Kx_m^2 - \dfrac{1}{2}Kx^2$, soit $E_c = \dfrac{1}{2}K(x_m^2 - x^2)$.
+""", OSC, "fichier", note="Le fichier arrondit la phase à 0,75 rad ; arccos(2,24/3) ≈ 0,73 rad, valeur confirmée par sin φ = V0/(ω xm) = 2/3.")
+
+_add("bac-c-2020-sc-pc-ex5", r"""
+**Exercice 5 (4,25pt)**
+
+Sur deux rails $P_1$ et $P_2$ rectilignes, horizontaux et parallèles distant de $l$ ; on déplace une barre MN initialement immobile de la gauche vers la droite d'un mouvement d'abord accéléré d'accélération a entre les instants $t_1$ et $t_2$ puis d'un mouvement uniforme avec la vitesse acquise à la date $t_2$.
+
+Le circuit formé des rails, de la barre et d'une résistance R est placé dans un champ magnétique uniforme vertical $\vec{B}$ d'intensité B=0,5T (voir figure ci-contre).
+
+**1.** Expliquer pourquoi il apparaît un courant induit dans le circuit.
+
+**2.** Quel est le sens de ce courant induit circulant dans la barre ?
+
+**3.** Le circuit est orienté dans le sens indiqué sur la figure.
+
+**3.1.** Etablir l'expression du flux du champ magnétique à travers la surface délimitée par le circuit.
+
+**3.2.** En déduire l'expression de la f.e.m induite e.
+
+**3.3.** Etablir l'expression du courant induit dans le circuit en fonction du temps dans les deux phases du mouvement de la barre (On néglige la résistance des rails et de la barre devant R).
+
+Faire l'application numérique. On donne : $R=2\Omega$ ; $l$=20cm ; $a=2m/s^2$ ; $t_1=0$ et $t_2=3s$.
+
+**3.4.** Faire la représentation de la fonction i=f(t) dans l'intervalle [0s ; 5s].
+
+On utilisera l'échelle : 1cm$\rightarrow$1s et 1cm$\rightarrow$0,05A.
+
+""", r"""
+**1.** Le déplacement de la barre MN dans le champ magnétique fait apparaître un courant induit : cette apparition est liée à la variation du flux magnétique à travers le circuit (la surface du circuit varie).
+
+**2.** Loi de Lenz : le courant induit circule dans un sens tel que, par ses effets, il s'oppose à la cause qui lui a donné naissance (ici la force de Laplace qu'il crée sur la barre s'oppose au déplacement) : d'après la figure, i circule de M vers N dans la barre.
+
+**3.1.** $\Phi = S\vec{B} \cdot \vec{n} = SB\cos(\vec{B}, \vec{n})$. Avec l'orientation indiquée sur la figure, $\vec{B}$ et $\vec{n}$ sont de sens contraires : $(\vec{B}, \vec{n}) = \pi$, donc $\Phi = -SB$ avec $S = l\,x(t)$ (x abscisse de la barre), d'où $\Phi = -Bl\,x(t)$.
+
+**3.2.** $e = -\dfrac{d\Phi}{dt} = +Bl\dfrac{dx}{dt}$, soit $e = +Blv(t)$.
+
+**3.3.** Loi de Pouillet : $i = \dfrac{e}{R} = \dfrac{Blv}{R}$.
+- Dans la phase accélérée ($0 \leq t \leq 3\ \text{s}$) : $v(t) = at + v_0 = 2t$, d'où $i(t) = \dfrac{0{,}5 \times 20 \times 10^{-2} \times 2t}{2} = 0{,}1\,t$ (en A).
+- Dans la phase uniforme ($t \geq 3\ \text{s}$) : vitesse constante $v = v(3) = 6\ \text{m/s}$, d'où l'intensité $\dfrac{0{,}5 \times 20 \times 10^{-2} \times 6}{2} = 0{,}3\ \text{A}$.
+
+**3.4.** Représentation de $i = f(t)$ sur $[0\ ;\ 5\ \text{s}]$ (1 cm pour 1 s, 1 cm pour 0,05 A) : un segment de droite de l'origine au point ($3\ \text{s}$ ; $0{,}3\ \text{A}$), puis un segment horizontal $i = 0{,}3\ \text{A}$ de $t = 3\ \text{s}$ à $t = 5\ \text{s}$.
+""", IND, "fichier", chapitres=[LAP], note="Le sens du courant et le graphe i = f(t), dessinés dans le fichier, sont décrits en mots.")
+
+
 CHECKS = {
     "bac-d-2020-sn-pc-ex1": [
         "abs(N(Rational(5, 100)/300) - Rational(166, 1000000)) < 0.000001",
@@ -629,5 +894,25 @@ CHECKS = {
     ],
     "bac-c-2020-sn-pc-ex5": [
         "close(3*10**-4*10/Rational(5, 100), 6*10**-2) and close(15*Rational(5, 100)*6*10**-2/(Rational(15, 1000)*10), Rational(3, 10)) and abs(N(atan(Rational(3, 10))*180/pi) - Rational(167, 10)) < 0.05",
+    ],
+    "bac-c-2020-sc-pc-ex1": [
+        "close(Rational(1, 10)*90*10**-3, 9*10**-3) and abs(N((1 - Rational(6, 10))*10**-3/30) - Rational(133, 100)*10**-5) < 10**-7 and close((Rational(5, 10) - Rational(5, 100))*10**-3/50, 9*10**-6)",
+        "close(2*9*10**-6, Rational(18, 10)*10**-5) and close(9*10**-3/(100*10**-3), 9*10**-2) and close(5*10**-3/(100*10**-3), 5*10**-2)",
+    ],
+    "bac-c-2020-sc-pc-ex2": [
+        "close(Rational(1, 10)*Rational(76, 10)/10, Rational(76, 1000)) and abs(N(Rational(76, 1000)*46) - Rational(35, 10)) < 0.01",
+        "close(Rational(1, 10)*250*10**-3, Rational(25, 1000)) and close(1 + 12 + 32 + 23, 68) and close(Rational(25, 1000)*68, Rational(17, 10))",
+    ],
+    "bac-c-2020-sc-pc-ex3": [
+        "abs(N(sqrt(Rational(667, 100)*10**-11*6*10**24/(6800*10**3))) - 7670) < 5",
+        "abs(N(2*pi*6800*10**3/(767*10)) - 5570) < 5",
+    ],
+    "bac-c-2020-sc-pc-ex4": [
+        "close(2*Rational(45, 10)*10**-3/(9*10**-4), 10) and close(Rational(1, 2)*Rational(1, 10)*Rational(2, 10)**2, 2*10**-3)",
+        "abs(N(sqrt(2*(Rational(45, 10)*10**-3 - 2*10**-3)/10)) - Rational(22, 1000)) < 0.0005 and close(sqrt(10/Rational(1, 10)), 10)",
+        "abs(N(acos(sqrt(Rational(5, 10000))/Rational(3, 100))) - Rational(73, 100)) < 0.005 and abs(N(asin(Rational(2, 10)/(10*Rational(3, 100)))) - Rational(73, 100)) < 0.005",
+    ],
+    "bac-c-2020-sc-pc-ex5": [
+        "close(Rational(5, 10)*Rational(2, 10)*2/2, Rational(1, 10)) and close(2*3, 6) and close(Rational(5, 10)*Rational(2, 10)*6/2, Rational(3, 10))",
     ],
 }
