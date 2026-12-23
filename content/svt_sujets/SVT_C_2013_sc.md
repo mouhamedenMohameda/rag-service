@@ -36,7 +36,7 @@ Tableau 3
 5- On porte en E une excitation efficace :
 a- Qu'observe-t-on sur l'écran de chacun des oscillographes (O1 ; O2 ; O3 et O4) ? (1pt)
 b-Interprétez l'enregistrement obtenu en O3. (1pt)
-c- Des mesures ont montré que la vitesse de l'influx dans cette fibre est de 50m/s ; la distance entre E et O3 est de 12mm et [?] temps mis par l'influx entre E et O3 est de 0,34ms. Interprétez ces résultats. (1pt)
+c- Des mesures ont montré que la vitesse de l'influx dans cette fibre est de 50m/s ; la distance entre E et O3 est de 12mm et le temps mis par l'influx entre E et O3 est de 0,34ms. Interprétez ces résultats. (1pt)
 
 ## Exercice 3 [Génétique] — Génétique classique et humaine
 Génétique (6pts)
