@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2014 --apply
 """
 
-from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, OND, OPT, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CH, CIN, IND, LAP, MCU, OND, OPT, ORG, RLC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -508,6 +508,299 @@ Or $0{,}4 \leq \lambda \leq 0{,}8\ \mu\text{m} \Rightarrow 0{,}4 \leq \dfrac{7{,
 """, OPT, "fichier", note="Écarts corrigés en 2.2 : 7,5/15 = 0,50 µm et 7,5/17 = 0,44 µm (le fichier donne 0,47 et 0,41) ; la relation utilisée est celle des franges obscures.")
 
 
+# ═══════════════════════════════ C 2014 — session normale ═════════════════════
+# Fichier PC_C_2014_sn_corrige.pdf : « Correction Bac 2014 Série C »,
+# manuscrite, avec barème, sans restriction d'usage → corrigés transcrits ;
+# les passages illisibles du manuscrit sont complétés par BacUp et marqués.
+
+_add("bac-c-2014-sn-pc-ex1", r"""
+**Exercice 1 (3,5pt)**
+
+Les solutions sont maintenues à la température de 25°C pendant toutes les expériences.
+
+On dispose de deux solutions :
+
+• Une solution aqueuse (A) d'acide chlorhydrique de concentration $C_A$ = 0,1 mol/L.
+
+• Une solution aqueuse (B) d'une amine $RNH_2$ de concentration $C_B = 3,2\ 10^{-2}$ mol/L et de pH = 11,4.
+
+**1.** Ecrire l'équation bilan de la réaction du chlorure d'hydrogène avec l'eau. Calculer la valeur du pH de la solution (A).
+
+**2.** Ecrire l'équation bilan de la réaction de l'amine avec l'eau, en précisant est-ce que la réaction est partielle ou totale.
+
+**3.** Pour préparer une solution tampon (S) de pH = 10,8, on mélange deux volumes des deux solutions (A) et (B).
+
+**3.1.** Calculer les volumes $V_A$ et $V_B$ nécessaires pour obtenir un volume V = 116 mL de la solution tampon (S) de pH = 10,8.
+
+**3.2.** Ecrire l'équation-bilan de la réaction qui se produit lors du mélange.
+
+**3.3.** Calculer les concentrations de toutes les espèces présentes dans cette solution. Calculer le pKa du couple associé à l'amine $RNH_2$.
+
+""", r"""
+**1.** Équation-bilan : $HCl + H_2O \rightarrow H_3O^+ + Cl^-$ (réaction totale).
+
+pH de la solution (A) : $pH = -\log C_A = 1$.
+
+**2.** $RNH_2 + H_2O \rightleftharpoons RNH_3^+ + OH^-$ : cette réaction est partielle (si elle était totale, on aurait $pH = 14 + \log C_B \approx 12{,}5$, alors que $pH = 11{,}4$).
+
+**3.1.** La solution tampon est obtenue à la demi-équivalence : $V_A + V_B = V$ et $2C_AV_A = C_BV_B$, d'où $V_A = 16\ \text{mL}$ et $V_B = 100\ \text{mL}$.
+
+**3.2.** $RNH_2 + H_3O^+ \rightarrow RNH_3^+ + H_2O$
+
+**3.3.** Calcul des concentrations des espèces :
+- $[H_3O^+] = 10^{-10{,}8} \approx 1{,}58 \times 10^{-11}\ \text{mol/L}$ ;
+- $[OH^-] = 10^{10{,}8 - 14} \approx 6{,}31 \times 10^{-4}\ \text{mol/L}$ ;
+- $[Cl^-] = \dfrac{C_AV_A}{V} = \dfrac{0{,}1 \times 16}{116} \approx 1{,}38 \times 10^{-2}\ \text{mol/L}$ ;
+- électroneutralité : $[RNH_3^+] = [Cl^-] + [OH^-] - [H_3O^+] \approx 1{,}44 \times 10^{-2}\ \text{mol/L}$ ;
+- conservation de la matière : $[RNH_2] = \dfrac{C_BV_B}{V} - [RNH_3^+] \approx 2{,}76 \times 10^{-2} - 1{,}44 \times 10^{-2} = 1{,}3 \times 10^{-2}\ \text{mol/L}$.
+
+$pK_A = pH - \log\dfrac{[RNH_2]}{[RNH_3^+]} \approx 10{,}8$. (On peut remarquer que $pH = pK_A$, en écrivant directement $[RNH_2] = [RNH_3^+]$ à la demi-équivalence.)
+""", AB, "fichier", note="Le manuscrit donne les concentrations sans détail ; les relations d'électroneutralité et de conservation de la matière sont écrites en complément.")
+
+_add("bac-c-2014-sn-pc-ex2", r"""
+**Exercice 2 (3,5pt)**
+
+Dans un ballon de verre on introduit 9,2g d'acide méthanoïque et 12g de propan-2-ol.
+
+On ferme le ballon et on le porte à une température de 373° C.
+
+**1.** Calculer les quantités de matière initiales de l'acide et de l'alcool.
+
+**2.** La réaction entre l'acide méthanoïque et le propan-2-ol conduit à un équilibre chimique.
+
+**2.1.** Ecrire l'équation bilan de la réaction qui se produit et nommer le produit organique obtenu.
+
+**2.2.** L'augmentation de température favorise-t-elle l'estérification ? Justifier.
+
+**3.** A l'équilibre, la masse d'acide présent dans le mélange est de 3,68g. Déterminer :
+
+**3.1.** La composition molaire du mélange à l'équilibre.
+
+**3.2.** La constante d'équilibre K.
+
+**4.** On ajoute au mélange précédent, en état d'équilibre, 4,6g d'acide méthanoïque et 6g de propan-2-ol. déterminer la nouvelle composition du mélange à l'équilibre.
+
+**5.** On donne la courbe d'estérification ci-contre représentant en moles la quantité d'ester formé en fonction du temps.
+
+*Figure : courbe $n_E$(mol) en fonction de t(min), de 0 à 110 min, graduation 0,04 mol, avec une tangente*
+
+**5.1.** Définir la vitesse instantanée de formation de l'ester et déterminer sa valeur à t=20 min.
+
+**5.2.** Définir la vitesse moyenne de formation de l'ester et déterminer sa valeur entre les instants $t_1$ =10 min et $t_2$ =40min.
+
+On donne: M(O)=16g /mol ; M(C)= 12g/mol ; M(H)=1g/mol
+
+""", r"""
+**1.** $n_1 = \dfrac{m_1}{M_1} = \dfrac{9{,}2}{46} = 0{,}2\ \text{mol}$ ; $n_2 = \dfrac{m_2}{M_2} = \dfrac{12}{60} = 0{,}2\ \text{mol}$ (mélange équimolaire).
+
+**2.1.** $HCOOH + CH_3-CHOH-CH_3 \rightleftharpoons HCOO-CH(CH_3)-CH_3 + H_2O$ ; le produit organique est le méthanoate de 1-méthyléthyle.
+
+**2.2.** L'estérification est athermique : la température ne la favorise pas (elle permet seulement d'atteindre plus vite l'équilibre).
+
+**3.1.** $n_{ac} = \dfrac{3{,}68}{46} = 0{,}08\ \text{mol}$ ; $n_{al} = 0{,}08\ \text{mol}$ ; $n_E = 0{,}12\ \text{mol}$ ; $n_{eau} = 0{,}12\ \text{mol}$.
+
+**3.2.** $K = \dfrac{0{,}12^2}{0{,}08^2} = 2{,}25$.
+
+**4.** $n(\text{ajouté}) = \dfrac{4{,}6}{46} = 0{,}1\ \text{mol}$ d'acide et $\dfrac{6}{60} = 0{,}1\ \text{mol}$ d'alcool :
+
+| | Acide | Alcool | Ester | Eau |
+|---|---|---|---|---|
+| $t_0$ | $0{,}18$ | $0{,}18$ | $0{,}12$ | $0{,}12$ |
+| équilibre | $0{,}18 - x$ | $0{,}18 - x$ | $0{,}12 + x$ | $0{,}12 + x$ |
+
+$K = \dfrac{(0{,}12 + x)^2}{(0{,}18 - x)^2} = 2{,}25 \Rightarrow x = 0{,}06\ \text{mol}$, d'où la nouvelle composition à l'équilibre : $n_{acide} = 0{,}12\ \text{mol}$ ; $n_{alcool} = 0{,}12\ \text{mol}$ ; $n_{ester} = 0{,}18\ \text{mol}$ ; $n_{eau} = 0{,}18\ \text{mol}$.
+
+**5.1.** La vitesse instantanée de formation de l'ester est la dérivée de la quantité d'ester par rapport au temps, $v = \dfrac{dn_E}{dt}$ : c'est le coefficient directeur de la tangente à la courbe en $t = 20\ \text{min}$. On trouve $v(20) \approx 2{,}8 \times 10^{-3}\ \text{mol/min}$.
+
+**5.2.** La vitesse moyenne de formation de l'ester entre $t_1$ et $t_2$ est $v_{moy} = \dfrac{n_E(t_2) - n_E(t_1)}{t_2 - t_1}$ ; on trouve $v_{moy} \approx 1{,}9 \times 10^{-3}\ \text{mol/min}$.
+""", ORG, "fichier", chapitres=[CIN], note="Les définitions des vitesses (5.1 et 5.2) sont complétées : le manuscrit ne donne que les valeurs.")
+
+_add("bac-c-2014-sn-pc-ex3", r"""
+**Exercice 3 (4,25pt)**
+
+On néglige les frottements sauf dans la question 3
+
+Une piste est constituée d'une partie rectiligne inclinée d'un angle α par rapport à l'horizontale telle que la longueur BA= 6m, suivie d'une partie circulaire AC de rayon r = 0,5m.
+
+L'ensemble de la piste est situé dans un plan vertical (voir figure 1 )
+
+*Figure : fig1, plan incliné BA de pente α, point D, partie circulaire AC, horizontale OA*
+
+On considère le système : {solide (S), terre}
+
+**1.** Le solide (S), de masse 250g, supposé ponctuel, est en mouvement sur le plan incliné
+
+**1.1.** Ecrire, en fonction de m, g, z et $E_{pp0}$, l'expression de l'énergie potentielle de pesanteur $E_{pp}$ du système ($E_{pp0}$ représente la valeur de l'énergie potentielle de pesanteur du système au niveau du plan horizontal passant par O et A).
+
+**1.2.** L'étude de la variation de $E_{pp}$ en fonction de l'altitude z, a donné la courbe de la figure 2 qui vérifie l'équation d'une droite: $E_{pp}$= az+b ( $E_{pp}$ en J et z en m). Déduire les valeurs de a et b.
+
+*Figure : fig2, droite $E_{pp}$(J) en fonction de z(m), graduations 1,2 ; 2,4 ; 3,6 ; 4,2 J et 1,2 m*
+
+*D'après la figure 2 :* la droite passe par les points ($0$ ; $1{,}2\ \text{J}$) et ($1{,}2\ \text{m}$ ; $4{,}2\ \text{J}$).
+
+**1.3.** Déduire les valeurs de l'accélération de pesanteur g, de $E_{pp0}$ et de l'altitude $z_0$ qui correspond à $E_{pp}$ = 0.
+
+**2.** Le mobile est lâché maintenant sans vitesse d'un point D situé entre B et A tel que DA = L.
+
+On suppose que le changement de pente en A ne provoque pas de variation de la vitesse.
+
+**2.1.** Exprimer la norme de la vitesse $V_C$ du mobile au point C en fonction de r, α, L et g.
+
+**2.2.** Déterminer l'expression de la réaction R exercée par la piste sur le mobile au point C en fonction de m, L, r, α et g.
+
+**2.3.** Pour quelle valeur de L, le mobile quitte la partie circulaire de la piste en C?
+
+On donne sinα = 0,25
+
+**3.** Dans une nouvelle expérience, le solide est lâché sans vitesse initiale. Il passe en B avec la vitesse $V_B$. Il est soumis, le long du trajet BA, à une force de frottement de valeur constante f.
+
+A l'aide d'un dispositif approprié, on trace le diagramme de la figure 3 correspondant à la variation de l'énergie cinétique du mobile en fonction de l'abscisse x comptée à partir du point B.
+
+*Figure : fig3, droite Ec(J) en fonction de x(m), graduations 0,5 et 0,75 J ; 0,5 et 1 m*
+
+**3.1.** En appliquant le théorème de l'énergie cinétique au mobile, entre la position B et une position M du plan incliné d'abscisse x quelconque, exprimer $E_C(M)$ en fonction de m, g, f, x et $E_C(B)$.
+
+*D'après la figure 3 :* la droite passe par les points ($0$ ; $0{,}5\ \text{J}$) et ($1\ \text{m}$ ; $0{,}75\ \text{J}$).
+
+**3.2.** En exploitant le diagramme de la figure 3, déterminer les valeurs de la force de frottement et de la vitesse au point B.
+
+""", r"""
+**1.1.** $E_{pp} = mgz + E_{pp0}$.
+
+**1.2.** $E_{pp} = az + b$ : $a = \dfrac{\Delta E_{pp}}{\Delta z} = \dfrac{4{,}2 - 1{,}2}{1{,}2} = 2{,}5$ et $b = 1{,}2$, d'où $E_{pp} = 2{,}5z + 1{,}2$.
+
+**1.3.** Par identification : $mg = 2{,}5 \Rightarrow g = \dfrac{2{,}5}{0{,}25} = 10\ \text{m/s}^2$ ; $E_{pp0} = 1{,}2\ \text{J}$.
+
+$E_{pp} = 2{,}5z_0 + 1{,}2 = 0 \Rightarrow z_0 = -0{,}48\ \text{m}$.
+
+**2.1.** Théorème de l'énergie cinétique entre D et C (le point C, au sommet de la partie circulaire, est à l'altitude 2r au-dessus de A ; la réaction ne travaille pas) :
+$$\frac{1}{2}mV_C^2 - 0 = mg(L\sin\alpha - 2r) \Rightarrow V_C = \sqrt{2g(L\sin\alpha - 2r)}$$
+
+**2.2.** Calcul de $R_C$ : en C, $\vec{P} + \vec{R}_C = m\vec{a}$ ; en projetant sur la normale (dirigée vers le centre) : $mg + R_C = \dfrac{mV_C^2}{r}$, d'où
+$$R_C = \frac{mV_C^2}{r} - mg = mg\left(\frac{2L\sin\alpha}{r} - 5\right)$$
+
+**2.3.** Le mobile quitte la piste en C si $R_C = 0 \Rightarrow L = \dfrac{5r}{2\sin\alpha} = \dfrac{5 \times 0{,}5}{2 \times 0{,}25} = 5\ \text{m}$.
+
+**3.1.** Théorème de l'énergie cinétique entre B et M : $E_{cM} - E_{cB} = (mg\sin\alpha - f)x \Rightarrow E_{cM} = (mg\sin\alpha - f)x + E_{cB}$.
+
+**3.2.** $E_{cM} = ax + b$ avec $a = \dfrac{\Delta E_c}{\Delta x} = 0{,}25$ et $b = 0{,}5$, soit $E_{cM} = 0{,}25x + 0{,}5$.
+
+Par identification :
+- $E_{c(B)} = 0{,}5\ \text{J} \Rightarrow V_B = \sqrt{\dfrac{2E_{cB}}{m}} = \sqrt{\dfrac{2 \times 0{,}5}{0{,}25}} = 2\ \text{m/s}$ ;
+- $mg\sin\alpha - f = 0{,}25 \Rightarrow f = 0{,}25 \times 10 \times 0{,}25 - 0{,}25 = 0{,}375\ \text{N}$.
+""", CH, "fichier", note="Le manuscrit est en partie illisible en 2.1, 2.2 et 3.2 (valeur de f) : les calculs sont repris à partir des résultats encadrés du manuscrit (VC, RC, L = 5 m, Ec = 0,25x + 0,5).")
+
+_add("bac-c-2014-sn-pc-ex4", r"""
+**Exercice 4 (4,75pt)**
+
+Un générateur de basse fréquence délivre une tension alternative sinusoïdale. Il est branché en série avec un conducteur ohmique de résistance R =100Ω, une bobine d'inductance L de résistance r et un condensateur de capacité C réglable.
+
+On se propose de visualiser la tension aux bornes du générateur et l'intensité dans le circuit à l'aide d'un oscillographe bi-courbe. Les voies ① et ② sont réglées sur 10V par division tandis que la vitesse de balayage est réglée sur 0,5ms par division.
+
+*Figure : fig1, oscillogramme de deux sinusoïdes ① et ②*
+
+**1.** Faire un schéma clair du montage sur lequel on précisera les branchements de l'oscillographe.
+
+**2.** La capacité est fixée à 20µF, on obtient l'oscillogramme de la figure1 sur lequel la courbe ① correspond à la tension aux bornes du générateur.
+
+*D'après l'oscillogramme :* une période occupe 8 divisions ; la courbe ① a une amplitude de 3 divisions, la courbe ② de 2 divisions ; les deux courbes sont en phase (lectures du corrigé).
+
+**2.1.** Déterminer la période puis en déduire la fréquence de la tension alternative utilisée.
+
+**2.2.** Quelles sont les tensions maximales mesurées sur les voies ① et ② ?
+
+**2.3.** Quelles seraient les indications d'un voltmètre monté en dérivation aux bornes du générateur et d'un ampèremètre monté en série dans le circuit.
+
+**2.4.** Quel est le phénomène observé ? Déduire les valeurs de r et de L. On prendra π² =10
+
+**3.** En modifiant la valeur de la capacité on voudrait décaler la courbe ② d'une division vers la droite par rapport à la courbe①.
+
+**3.1.** Quelle serait alors l'avance de phase de u sur i ?
+
+**3.2.** Pour cela, dans quel sens doit-on modifier la valeur de la capacité sans modifier la fréquence?
+
+**4.** Le condensateur de capacité C=2,5µF est chargé sous une tension constante U=20V.
+
+**4.1.** Calculer sa charge Q ainsi que l'énergie emmagasinée W.
+
+**4.2.** Les armatures de ce condensateur chargé sont reliées à une bobine d'inductance L=25mH dont on néglige la résistance. A un instant pris comme origine des temps, on ferme l'interrupteur K (voir fig2 ). L'intensité i(t) du courant est comptée positivement quand le courant circule dans le sens indiqué sur la figure. On appelle q(t) la charge de l'armature reliée au point A, et on précise qu'à l'instant t=0 cette armature est chargée positivement.
+
+*Figure : fig2, condensateur C, interrupteur K, bobine L, point A*
+
+**4.2.1.** Etablir l'équation différentielle de ce circuit oscillant.
+
+**4.2.2.** Donner les expressions des fonctions q(t) et i(t). Dans ces expressions, préciser les valeurs numériques de $q_m$, $I_m$, ω et φ.
+
+""", r"""
+**1.** Schéma du montage : le générateur, le conducteur ohmique R, la bobine (L, r) et le condensateur C sont en série ; la masse de l'oscillographe est au point commun au générateur et au conducteur ohmique ; la voie ② est à l'autre borne de R ($u_R = Ri$, image de i), la voie ① à l'autre borne du générateur (tension u).
+
+**2.1.** $T = 8 \times 0{,}5 = 4\ \text{ms}$ ; $f = \dfrac{1}{T} = 250\ \text{Hz}$.
+
+**2.2.** $U_m = 3 \times 10 = 30\ \text{V}$ (voie ①) ; $U_{Rm} = 2 \times 10 = 20\ \text{V}$ (voie ②).
+
+**2.3.** Le voltmètre indique $U = \dfrac{U_m}{\sqrt{2}} \approx 21\ \text{V}$ ; l'ampèremètre indique $I = \dfrac{U_{Rm}}{R\sqrt{2}} \approx 0{,}14\ \text{A}$.
+
+**2.4.** Phénomène observé : la résonance d'intensité (u et i sont en phase).
+
+$U = (R + r)I \Rightarrow R + r = \dfrac{U}{I} = \dfrac{U_m}{U_{Rm}}R = 150\ \Omega \Rightarrow r = 50\ \Omega$.
+
+$LC\omega^2 = 1 \Rightarrow L = \dfrac{1}{C\omega^2} = \dfrac{1}{20 \times 10^{-6} \times 4\pi^2 \times 250^2} = 20\ \text{mH}$ (avec $\pi^2$=10).
+
+**3.1.** Un décalage d'une division correspond à $\dfrac{T}{8}$ : $\varphi = \omega\tau = 2\pi \times \dfrac{1}{8} \Rightarrow \varphi = \dfrac{\pi}{4}\ \text{rad}$.
+
+**3.2.** u est en avance sur i : le circuit est inductif, $L\omega > \dfrac{1}{C\omega}$ ; à fréquence fixée, il faut augmenter C.
+
+**4.1.** $Q = CU = 2{,}5 \times 10^{-6} \times 20 = 5 \times 10^{-5}\ \text{C}$ ; $W = \dfrac{1}{2}CU^2 = 5 \times 10^{-4}\ \text{J}$.
+
+**4.2.1.** Loi d'additivité des tensions : $\dfrac{q}{C} + L\dfrac{di}{dt} = 0$ avec $i = \dfrac{dq}{dt}$, d'où $\ddot{q} + \dfrac{1}{LC}q = 0$.
+
+**4.2.2.** $q(t) = Q_{max}\cos(\omega t + \varphi_q)$ avec $\omega = \dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt{25 \times 10^{-3} \times 2{,}5 \times 10^{-6}}} = 4 \times 10^3\ \text{rad/s}$ ; à $t = 0$, $q = Q_{max} = 5 \times 10^{-5}\ \text{C}$, donc $\varphi_q = 0$ :
+$$q(t) = 5 \times 10^{-5}\cos(4 \times 10^3t) \quad ; \quad i(t) = \frac{dq}{dt} = -2 \times 10^{-1}\sin(4 \times 10^3t)$$
+$I_m = 2 \times 10^{-1}\ \text{A}$.
+""", RLC, "fichier", note="Le schéma du montage est décrit en mots.")
+
+_add("bac-c-2014-sn-pc-ex5", r"""
+**Exercice 5 (4pt)**
+
+Une lame d'acier est au repos en position verticale. Ses vibrations sont entretenues par un électroaimant alimenté en courant alternatif sinusoïdal de pulsation ω=200π rad/s. Son extrémité libre A décrit pratiquement un segment de droite horizontal de longueur 2a = 4cm.
+
+*Figure : lame verticale d'extrémité A*
+
+**1.** Déterminer l'équation horaire du mouvement de A, sachant qu'à t=0, A passe par sa position maximale ($y_A$=a).
+
+**2.** Une corde élastique simple et fine est placée verticalement et son extrémité S est reliée en A à la lame. L'extrémité inférieure de la corde supporte une masse que l'on plonge dans un liquide. (Voir fig).
+
+*Figure : lame, corde verticale fixée en A et S, masse plongée dans un liquide*
+
+**2.1.** Quel est le rôle du liquide?
+
+**2.2.** La corde éclairée par un stroboscope de même fréquence que la lame N= 100Hz a l'aspect d'une sinusoïde de période spatiale λ=10cm.
+
+En déduire la célérité des ondes qui se propagent le long de la corde.
+
+**3.** On considère le point M de la corde situé à 12,5cm de la source S.
+
+**3.1.** Calculer le temps mis par l'onde pour atteindre le point M.
+
+**3.2.** Déterminer l'équation du mouvement du point M.
+
+**3.3.** Représenter dans le même repère les diagrammes de temps respectifs des points S et M. En déduire comment ils vibrent l'un par rapport à l'autre.
+
+""", r"""
+**1.** Équation horaire de la source : $y_S = a\cos(\omega t + \varphi)$ ; à $t = 0$, $y = a \Rightarrow \varphi = 0$, d'où $y_S = 2 \times 10^{-2}\cos(200\pi t)$ (en m).
+
+**2.1.** Le rôle du liquide est d'empêcher le phénomène de réflexion des ondes (il amortit les ondes qui arrivent à l'extrémité de la corde).
+
+**2.2.** $\lambda = \dfrac{c}{N} \Rightarrow c = \lambda N = 0{,}1 \times 100 = 10\ \text{m/s}$.
+
+**3.1.** $x_M = 12{,}5\ \text{cm}$ ; $x_M = c\theta \Rightarrow \theta = \dfrac{x_M}{c} = 12{,}5 \times 10^{-3}\ \text{s}$.
+
+**3.2.** Équation d'un point M situé à x de la source : $y_M = 2 \times 10^{-2}\cos\left(200\pi t - \dfrac{2\pi x}{\lambda}\right)$, soit $y_M = 2 \times 10^{-2}\cos\left(200\pi t - \dfrac{\pi}{2}\right)$ pour $t \geq \theta$ (et $y_M = 0$ avant).
+
+**3.3.** Représentation : $y_S$ est une sinusoïde qui part de $+a$ à $t = 0$ ; $y_M$ est nulle jusqu'à $\theta = \dfrac{x}{V} = 1{,}25T$, puis sinusoïdale, décalée de $\dfrac{T}{4}$ par rapport à $y_S$. M et S sont en quadrature.
+""", OND, "fichier", note="Le diagramme des temps (3.3) est décrit en mots.")
+
+
 CHECKS = {
     "bac-d-2014-sn-pc-ex1": [
         "abs(N(1400/Rational(3111, 100)) - 45) < 0.01 and close(14*2 + 17, 45)",
@@ -545,5 +838,25 @@ CHECKS = {
         "close(Rational(15, 10)*6*10**-3/Rational(24, 10), Rational(375, 100)*10**-3)",
         "close(Rational(5, 10)*10**-6*Rational(24, 10)/(Rational(15, 10)*10**-3), Rational(8, 10)*10**-3)",
         "abs(N(Rational(75, 10)/11) - Rational(68, 100)) < 0.005 and close(Rational(75, 10)/15, Rational(1, 2)) and abs(N(Rational(75, 10)/17) - Rational(44, 100)) < 0.005",
+    ],
+    "bac-c-2014-sn-pc-ex1": [
+        "close(Rational(1, 10)*16 + 0, Rational(32, 1000)*100/2) and close(16 + 100, 116) and abs(N(10**Rational(-108, 10)) - Rational(158, 100)*10**-11) < 10**-13 and abs(N(10**Rational(-32, 10)) - Rational(631, 100)*10**-4) < 10**-6",
+        "abs(N(Rational(16, 10)/116) - Rational(138, 100)*10**-2) < 10**-4 and abs(N(Rational(16, 10)/116 + 10**Rational(-32, 10)) - Rational(144, 100)*10**-2) < 10**-4 and abs(N(Rational(32, 10)/116 - Rational(16, 10)/116 - 10**Rational(-32, 10)) - Rational(13, 10)*10**-2) < 3*10**-4",
+    ],
+    "bac-c-2014-sn-pc-ex2": [
+        "close(Rational(92, 10)/46, Rational(2, 10)) and close(12/60, Rational(2, 10)) and close(Rational(368, 100)/46, Rational(8, 100)) and close(Rational(12, 100)**2/Rational(8, 100)**2, Rational(225, 100))",
+        "close((Rational(12, 100) + Rational(6, 100))**2/(Rational(18, 100) - Rational(6, 100))**2, Rational(225, 100))",
+    ],
+    "bac-c-2014-sn-pc-ex3": [
+        "close((Rational(42, 10) - Rational(12, 10))/Rational(12, 10), Rational(25, 10)) and close(Rational(25, 10)/Rational(25, 100), 10) and close(-Rational(12, 10)/Rational(25, 10), Rational(-48, 100))",
+        "close(5*Rational(1, 2)/(2*Rational(1, 4)), 5) and close(sqrt(2*Rational(1, 2)/Rational(1, 4)), 2) and close(Rational(1, 4)*10*Rational(1, 4) - Rational(1, 4), Rational(375, 1000))",
+    ],
+    "bac-c-2014-sn-pc-ex4": [
+        "close(8*Rational(5, 10)*10**-3, 4*10**-3) and abs(N(30/sqrt(2)) - 21) < 0.3 and abs(N(20/(100*sqrt(2))) - Rational(14, 100)) < 0.005 and close(Rational(30, 20)*100, 150)",
+        "close(1/(20*10**-6*4*10*250**2), 2*10**-2) and close(Rational(25, 10)*10**-6*20, 5*10**-5) and close(Rational(1, 2)*Rational(25, 10)*10**-6*400, 5*10**-4)",
+        "close(1/sqrt(25*10**-3*Rational(25, 10)*10**-6), 4000) and close(5*10**-5*4000, Rational(2, 10))",
+    ],
+    "bac-c-2014-sn-pc-ex5": [
+        "close(Rational(1, 10)*100, 10) and close(Rational(125, 1000)/10, Rational(125, 10)*10**-3) and close(2*pi*Rational(125, 1000)/Rational(1, 10), 5*pi/2) and close(Rational(125, 10)*10**-3*100, Rational(125, 100))",
     ],
 }

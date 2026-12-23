@@ -18,7 +18,7 @@ Chargement (après simulation) :
     python scripts/load_corrections.py pc_corriges_2015 --apply
 """
 
-from pc_chapitres import AB, CIN, IND, LAP, MCU, OND, ORG  # noqa: E402,F401
+from pc_chapitres import AB, CIN, IND, LAP, MCU, OND, ORG, OSC, RLC  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
@@ -430,6 +430,266 @@ $$\frac{2\pi x}{\lambda} = \frac{\pi}{2} + 2k\pi \Rightarrow x = \frac{\lambda}{
 """, OND, "fichier", note="Deux écarts corrigés : en 3.1 le fichier écrit −φS au lieu de +φS ; en 3.4 il compte les 10 points en quadrature (avance et retard, x = (2k+1)λ/4) alors que la question demande la quadrature retard, d'où 5 points.")
 
 
+# ═══════════════════════════════ C 2015 — session normale ═════════════════════
+# Fichier PC_C_2015_sn_corrige.pdf : « Correction du Bac C 2015 (SN) », avec
+# barème, sans restriction d'usage → corrigés transcrits.
+
+_add("bac-c-2015-sn-pc-ex1", r"""
+**Exercice 1 (4pt)**
+
+**1.** On mélange 0,5mol de pentan-1-ol $C_5H_{12}O$ et 0,5mol d'acide méthanoïque $H_2CO_2$ dans un ballon. Le mélange est maintenu à température constante.
+
+**1.1.** En utilisant les formules semi-développées, écrire l'équation de la réaction qui se produit dans le ballon. Donner le nom de l'ester formé.
+
+**1.2.** On prélève un volume $V_0=2cm^3$ du mélange toutes les 5 minutes, et après refroidissement, on dose l'acide restant avec une solution de soude de concentration $C_B$ = 1mol/L en présence de phénolphtaléine.
+
+**1.2.1.** Quel est le but du refroidissement ?
+
+**1.2.2.** Ecrire l'équation bilan de la réaction au cours du dosage.
+
+**1.2.3.** Donner l'expression littérale de la quantité de matière d'acide restant $n_A$ dans le volume $V_0$ de prélèvement à l'instant t en fonction du volume $V_B$ de base versé à l'équivalence et de la concentration $C_B$ de la soude.
+
+**1.3.** Calculer la quantité de matière d'acide $n_0$ contenue dans le volume $V_0=2cm^3$ du mélange à l'instant t=0, départ de la réaction d'estérification. En déduire l'expression littérale de la quantité de matière d'ester formé $n_E$ dans le volume $V_0=2cm^3$ de mélange, à l'instant t, en fonction de $n_0$, $C_B$ et $V_B$.
+
+Masse volumique du pentan-1-ol ρ = 0,8g/cm³.
+
+Masse volumique de l'acide méthanoïque ρ' = 1,2g/cm³.
+
+**1.4.** On prélève un volume V=5mL de l'acide méthanoïque de concentration $2,6.10^{-2}$mol/L qu'on dilue en ajoutant 45mL d'eau. Décrire le mode opératoire lors de la dilution et calculer la nouvelle concentration de la solution diluée.
+
+**2.** Les dosages successifs ont permis le tracé de la courbe ci-contre représentant en moles la quantité de matière d'ester formé $n_E$ en fonction du temps t.
+
+*Figure : courbe $n_E$(mol) en fonction de t(min), de 0 à 50 min, graduations $5.10^{-3}$ et $10.10^{-3}$ mol, avec une tangente*
+
+Définir la vitesse instantanée de formation de l'ester et déterminer sa valeur à l'instant t =30min.
+
+""", r"""
+**1.1.** $HCOOH + CH_3-CH_2-CH_2-CH_2-CH_2OH \rightleftharpoons HCOO-CH_2-CH_2-CH_2-CH_2-CH_3 + H_2O$
+
+L'ester formé est le méthanoate de pentyle.
+
+**1.2.1.** Le but du refroidissement, c'est d'arrêter la réaction (la trempe).
+
+**1.2.2.** Équation du dosage : $HCOOH + OH^- \rightarrow HCOO^- + H_2O$
+
+**1.2.3.** $n_{Ac\,r} = n_B \Rightarrow n_A = n_{Ac\,r} = C_BV_{BE}$.
+
+**1.3.** $V_T = V_{ac} + V_{al} = \dfrac{nM}{\rho} + \dfrac{nM'}{\rho'}$, soit $V_T = \dfrac{0{,}5 \times 88}{0{,}8} + \dfrac{0{,}5 \times 46}{1{,}2} \Rightarrow V_T \approx 74{,}2\ \text{cm}^3$.
+
+$\dfrac{V_T}{V_0} = \dfrac{n_T}{n_0} \Rightarrow n_0 = \dfrac{n_TV_0}{V_T} = \dfrac{0{,}5 \times 2}{74{,}2} \Rightarrow n_0 \approx 13{,}5 \times 10^{-3}\ \text{mol}$.
+
+$n_E = n_{Ac\,d} = n_{Ac\,0} - n_{Ac\,r} \Rightarrow n_E = n_0 - C_BV_{BE}$.
+
+**1.4.** Verrerie : pipette jaugée de 5 mL, fiole jaugée de 50 mL. Produits : solution mère, eau distillée.
+
+Procédure :
+- on remplit la pipette avec la solution mère et on la verse dans la fiole jaugée ;
+- on ajoute de l'eau distillée dans la fiole jusqu'aux 3/4 et on agite ;
+- on complète avec de l'eau distillée jusqu'au trait de jauge.
+
+$C' = \dfrac{C}{10} = 2{,}6 \times 10^{-3}\ \text{mol/L}$ (le volume passe de 5 mL à 50 mL).
+
+**2.** La vitesse instantanée de formation de l'ester E est égale à la dérivée de la quantité d'ester formé par rapport au temps, $V_t = \dfrac{dn_E}{dt}$ : c'est le coefficient directeur de la tangente à la courbe au point d'abscisse $t = 30\ \text{min}$. On trouve $V_t \approx 1{,}2 \times 10^{-4}\ \text{mol/min}$.
+""", ORG, "fichier", chapitres=[CIN], note="Le fichier écrit la vitesse en mol/L ; c'est une vitesse de formation d'une quantité de matière, en mol/min. La masse molaire de l'acide méthanoïque vaut 46 g/mol et celle du pentan-1-ol 88 g/mol ; le fichier associe 88 g/mol à ρ = 0,8 g/cm³ (alcool) et 46 g/mol à ρ' = 1,2 g/cm³ (acide), comme l'énoncé.")
+
+_add("bac-c-2015-sn-pc-ex2", r"""
+**Exercice 2 (3pt)**
+
+**1.** Le principal constituant de l'arome de la pomme est un ester A contenant 66,7% de carbone. Déterminer sa formule brute.
+
+**2.** L'hydrolyse de A donne naissance à deux corps B et C.
+
+Le dosage de 9,8cm³ d'une solution aqueuse de B contenant 6,29g/L nécessite 7cm³ d'une solution de soude à 0,1mol/L. Quelle est la fonction de B ? Sa masse molaire ?
+
+**3.1.** Le chauffage de C en présence d'alumine conduit au but-1-ène et à de l'eau. Quelle est le nom de cette réaction ?
+
+**3.2.** L'oxydation de C par un excès de dichromate de potassium $(2K^+ + Cr_2O_7^{2-})$ fournit B.
+
+**3.2.1.** Déterminer les formules semi-développées de B et C puis celle de A et donner leurs noms.
+
+**3.2.2.** Ecrire les demi-équations et l'équation bilan de l'oxydation de C par le dichromate de potassium.
+
+""", r"""
+**1.** Formule générale des esters saturés : $C_nH_{2n}O_2 \Rightarrow \dfrac{12n}{66{,}7} = \dfrac{14n + 32}{100} \Rightarrow n = 8$ ; formule brute : $C_8H_{16}O_2$.
+
+**2.** B est un acide carboxylique (il est dosé par la soude).
+
+$n_B = C_BV_B = 0{,}1 \times 7 \times 10^{-3} \Rightarrow n_B = 7 \times 10^{-4}\ \text{mol}$ ; $m_B = \rho_BV = 6{,}29 \times 9{,}8 \times 10^{-3} \approx 61{,}64 \times 10^{-3}\ \text{g}$, d'où
+$$M_B = \frac{m_B}{n_B} = \frac{61{,}64 \times 10^{-3}}{7 \times 10^{-4}} \Rightarrow M_B = 88\ \text{g/mol}$$
+
+**3.1.** Cette réaction est une déshydratation (intramoléculaire).
+
+**3.2.1.** Les formules et les noms :
+- B : $CH_3-CH_2-CH_2-COOH$, acide butanoïque ;
+- C : $CH_3-CH_2-CH_2-CH_2OH$, butan-1-ol ;
+- A : $CH_3-CH_2-CH_2-COO-CH_2-CH_2-CH_2-CH_3$, butanoate de butyle.
+
+**3.2.2.** L'oxydation se fait en deux étapes, l'alcool donnant d'abord l'aldéhyde, puis l'acide (le dichromate est en excès).
+
+Première étape :
+$$Cr_2O_7^{2-} + 14H^+ + 6e^- \rightarrow 2Cr^{3+} + 7H_2O$$
+$$3(C_2H_5-CH_2-CH_2OH \rightarrow C_2H_5-CH_2-CHO + 2H^+ + 2e^-)$$
+$$Cr_2O_7^{2-} + 8H^+ + 3C_2H_5-CH_2-CH_2OH \rightarrow 2Cr^{3+} + 7H_2O + 3C_2H_5-CH_2-CHO$$
+Deuxième étape :
+$$Cr_2O_7^{2-} + 14H^+ + 6e^- \rightarrow 2Cr^{3+} + 7H_2O$$
+$$3(C_2H_5-CH_2-CHO + H_2O \rightarrow C_2H_5-CH_2-COOH + 2H^+ + 2e^-)$$
+$$Cr_2O_7^{2-} + 8H^+ + 3C_2H_5-CH_2-CHO \rightarrow 2Cr^{3+} + 4H_2O + 3C_2H_5-CH_2-COOH$$
+""", ORG, "fichier", note="Le fichier note n_E la quantité d'acide B dosée ; on écrit n_B.")
+
+_add("bac-c-2015-sn-pc-ex3", r"""
+**Exercice 3 (4,5pt)**
+
+On néglige la résistance de l'air.
+
+Un pendule élastique vertical est constitué d'un solide S de masse m et d'un ressort R de raideur K. Les courbes donnent les variations des énergies mécanique E et potentielle $E_P$ du système (solide, ressort, terre) en fonction de l'abscisse x du centre d'inertie G du solide dans le repère $(O,\vec{i})$.
+
+La position d'équilibre du solide coïncide avec l'origine O du repère et le plan horizontal passant par O est pris comme plan de référence de l'énergie potentielle de pesanteur du système.
+
+*Figure : ressort (R) vertical, solide S, axe Ox vertical descendant*
+
+**1.** Trouver l'équation différentielle du mouvement.
+
+**2.** Etablir l'expression de l'énergie potentielle du système en fonction de K, x et $x_0$ où $x_0$ est l'allongement à l'équilibre.
+
+*Figure : courbes E(mJ) en fonction de x(cm), de -4 à 4 cm, de 0 à 5 mJ*
+
+*D'après le graphe :* l'énergie mécanique est constante, $E = 5\ \text{mJ}$ ; la courbe $E_P(x)$ est une parabole de sommet ($0$ ; $1\ \text{mJ}$), qui coupe la droite $E = 5\ \text{mJ}$ en $x = \pm 4\ \text{cm}$.
+
+**3.** Montrer que l'énergie mécanique est conservée au cours des oscillations?
+
+**4.** Trouver l'expression de l'énergie mécanique du système en fonction de K, $x_m$ et $x_0$ où $x_m$ est l'amplitude des oscillations.
+
+**5.** En se basant sur le graphe déterminer l'amplitude $x_m$, la raideur K du ressort et son allongement à l'équilibre $x_0$.
+
+**6.** Montrer que l'énergie cinétique $E_C$ du solide peut être exprimée en fonction de K, $x_m$ et x.
+
+""", r"""
+**1.** À l'équilibre : $\sum \vec{F}_{app} = \vec{0} \Rightarrow \vec{P} + \vec{T}_0 = \vec{0} \Rightarrow mg - kx_0 = 0$ (1).
+
+En mouvement (R.F.D.) : $\sum \vec{F}_{app} = m\vec{a} \Rightarrow \vec{P} + \vec{T} = m\vec{a}$, d'où
+$$mg - k(x_0 + x) = ma \Rightarrow mg - kx_0 - kx = ma \Rightarrow -kx = ma \Rightarrow a + \frac{k}{m}x = 0$$
+soit $\ddot{x} + \omega^2x = 0$ : équation différentielle du second degré caractérisant le mouvement rectiligne sinusoïdal.
+
+**2.** L'expression de l'énergie potentielle : $E_P = E_{Pe} + E_{PP} = \dfrac{1}{2}k(x_0 + x)^2 - mgx$ ; avec (1), $mg = kx_0$, d'où $E_P = \dfrac{1}{2}k(x_0^2 + x^2)$.
+
+**3.** Conservation de $E_m$ : les seules forces appliquées sont le poids $\vec{P}$ et la tension $\vec{T}$, qui sont des forces intérieures et conservatives pour le système {solide, ressort, Terre} ; donc $\Delta E_m = W_{\vec{F}_{ext}} + W_{\vec{F}_{int\,nc}} = 0$ : le système est conservatif.
+
+**4.** $E_m = E_C + E_P = \dfrac{1}{2}mV^2 + \dfrac{1}{2}k(x_0^2 + x^2)$. Si $V = 0$, $x = x_m$, donc $E_m = \dfrac{1}{2}k(x_0^2 + x_m^2)$.
+
+**5.** Calcul de $x_m$, k et $x_0$ :
+- $x_m = 4\ \text{cm}$ (abscisse où $E_P = E_m$) ;
+- pour $x = 0$ : $E_P = 10^{-3}\ \text{J} = \dfrac{1}{2}kx_0^2$ (1) ;
+- pour $x = 4\ \text{cm}$ : $E_P = 5 \times 10^{-3}\ \text{J} = \dfrac{1}{2}k(x_0^2 + x_m^2)$ (2).
+
+$\dfrac{(2)}{(1)}$ : $5 = \dfrac{x_0^2 + x_m^2}{x_0^2} \Rightarrow x_0 = \dfrac{x_m}{2} = 2\ \text{cm}$ ; $k = \dfrac{2 \times 10^{-3}}{(2 \times 10^{-2})^2} \Rightarrow k = 5\ \text{N/m}$.
+
+**6.** $E_C = E_m - E_P = \dfrac{1}{2}k(x_0^2 + x_m^2) - \dfrac{1}{2}k(x_0^2 + x^2) \Rightarrow E_C = \dfrac{1}{2}k(x_m^2 - x^2)$.
+""", OSC, "fichier")
+
+_add("bac-c-2015-sn-pc-ex4", r"""
+**Exercice 4 (4pt)**
+
+**1.** On considère un solénoïde S de longueur l = 0,5m, de diamètre 10cm et comportant N =5000 spires. Etablir l'expression de l'inductance L du solénoïde S.
+
+Faire l'application numérique. On prendra π²=10 et $µ_0 = 4π.10^{-7}$S.I
+
+**2.** Le solénoïde S est parcouru maintenant par un courant dont l'intensité i varie comme l'indique la courbe.
+
+*Figure : courbe i(A) en fonction de t(s), segments de droite entre 0 et 10 s, valeurs entre -2 et 2 A*
+
+*D'après la courbe :* i décroît linéairement de $2\ \text{A}$ à $-2\ \text{A}$ entre $0$ et $4\ \text{s}$, reste égale à $-2\ \text{A}$ jusqu'à $6\ \text{s}$, puis croît linéairement jusqu'à $2\ \text{A}$ à $10\ \text{s}$.
+
+**2.1.** Quel phénomène apparaît dans le solénoïde? Justifier la réponse.
+
+**2.2.** Donner en fonction de L et i l'expression de la force électromotrice induite qui apparaît dans le solénoïde et calculer ses valeurs dans les intervalles suivants: [0;4s] ; [4s;6s] et [6s;10s].
+
+**3.** Soient A et C les bornes du solénoïde. Déterminer l'expression de la tension dans chacun des intervalles précédents sachant que la résistance r du solénoïde est 10 Ω.
+
+**4.** Représenter graphiquement $U_{AC}$ = f(t) dans l'intervalle [0s;10s].
+
+""", r"""
+**1.** Expression de l'inductance : $\Phi = Li$ et $\Phi = NBS = N\left(4\pi \times 10^{-7}\dfrac{N}{l}i\right)(\pi r^2)$, soit $\Phi = \dfrac{4\pi^2 \times 10^{-7}N^2r^2}{l}i \Rightarrow L = \dfrac{4\pi^2 \times 10^{-7}N^2r^2}{l}$.
+
+Application numérique : $L = \dfrac{4 \times 10 \times 10^{-7} \times 25 \times 10^6 \times (5 \times 10^{-2})^2}{0{,}5} = 0{,}5\ \text{H}$.
+
+**2.1.** Il apparaît dans le solénoïde un phénomène d'auto-induction, car le courant varie, ce qui provoque une variation du flux propre.
+
+**2.2.** $e = -L\dfrac{di}{dt}$.
+- Sur $[0 ; 4\ \text{s}]$ : $i_1 = a_1t + b_1$ avec $a_1 = \dfrac{-2 - 2}{4 - 0} = -1$ et $b_1 = 2$, d'où $i_1 = -t + 2$ ; $e_1 = -0{,}5 \times (-1) \Rightarrow e_1 = 0{,}5\ \text{V}$.
+- Sur $[4 ; 6\ \text{s}]$ : $i_2 = -2\ \text{A}$ ; $e_2 = -0{,}5 \times 0 \Rightarrow e_2 = 0\ \text{V}$.
+- Sur $[6 ; 10\ \text{s}]$ : $i_3 = a_3t + b_3$ avec $a_3 = \dfrac{2 - (-2)}{10 - 6} = 1$ et $b_3 = -2 - 1 \times 6 = -8$, d'où $i_3 = t - 8$ ; $e_3 = -0{,}5 \times 1 \Rightarrow e_3 = -0{,}5\ \text{V}$.
+
+**3.** $U_{AC} = ri - e$ :
+- sur $[0 ; 4\ \text{s}]$ : $U_{AC} = r(-t + 2) - e_1 \Rightarrow U_1 = -10t + 19{,}5$ (en V) ;
+- sur $[4 ; 6\ \text{s}]$ : $U_{AC} = ri - e_2 = 10 \times (-2) \Rightarrow U_2 = -20\ \text{V}$ ;
+- sur $[6 ; 10\ \text{s}]$ : $U_{AC} = r(t - 8) - e_3 \Rightarrow U_3 = 10t - 79{,}5$ (en V).
+
+**4.** Représentation graphique de $U_{AC}$ : segment de droite de $(0 ;\ 19{,}5\ \text{V})$ à $(4\ \text{s} ;\ -20{,}5\ \text{V})$, palier à $-20\ \text{V}$ de 4 s à 6 s, puis segment de droite de $(6\ \text{s} ;\ -19{,}5\ \text{V})$ à $(10\ \text{s} ;\ 20{,}5\ \text{V})$.
+""", IND, "fichier", note="Le fichier écrit b1 = 0 − (−2) et b3 = 0 − 1 × 8 ; on lit b1 = 2 sur la courbe et b3 = −2 − 6 = −8, mêmes résultats. Le graphe de UAC est décrit en mots.")
+
+_add("bac-c-2015-sn-pc-ex5", r"""
+**Exercice 5 (4,5pt)**
+
+Les questions 1 et 2 sont indépendantes.
+
+**1.** Aux bornes AB d'un circuit comprenant en série un résistor de résistance R et un condensateur de capacité C, on maintient une tension sinusoïdale de fréquence f.
+
+*Figure : fig1, circuit M, R, N, condensateur, P, voie 1 et voie 2*
+
+**1.1.** Soit $i = I\sqrt{2}\cos ωt$ l'expression de l'intensité traversant le circuit en fonction du temps. Donner l'expression de la tension instantanée $u_1$ aux bornes du résistor et celle de la tension $u_2$ aux bornes du circuit en fonction de R, C, ω et I.
+
+**1.2.** Afin de déterminer la fréquence f et la valeur C de la capacité du condensateur, on utilise un oscillographe bi-courbe branché comme l'indique la figure 1. On observe l'oscillogramme de la figure2.
+
+*Figure : fig2, oscillogramme, courbe I et courbe II, 1V et 1ms par division*
+
+*D'après l'oscillogramme :* la période occupe 4 divisions ; la courbe II (amplitude 3 div) est en avance d'une demi-division sur la courbe I (lectures du corrigé).
+
+**1.2.1.** Dire sans calcul, quelle est de la courbe I ou de la courbe II de la figure2, celle qui correspond à $u_1$ et celle qui correspond à $u_2$ ? Justifier la réponse.
+
+**1.2.2.** Quelle est la période de la tension appliquée entre A et B ?
+
+**1.2.3.** Quelle est la valeur du déphasage entre $u_1$ et $u_2$ ? En déduire une relation entre R, C et ω. Sachant que R=100Ω, calculer C.
+
+**1.2.4.** Quelles sont les valeurs des tensions maximale et efficace de $u_1$ ? Quelle est la valeur de l'intensité efficace dans le circuit ?
+
+**2.** Un circuit électrique comporte en série, un générateur fournissant une tension $u = 220\sqrt{2}\cos ωt$, une bobine de résistance R=18Ω et d'inductance L=0,2H et un condensateur de capacité C=13µF.
+
+**2.1.** Pour quelle fréquence $N_0$ observe-t-on la résonance ?
+
+**2.2.** Calculer l'impédance du circuit R, L, C lorsque la fréquence d'alimentation vaut 50Hz.
+
+**2.3.** Donner l'expression de l'intensité instantanée i du courant lorsque la fréquence vaut 50Hz.
+
+""", r"""
+**1.1.** Expression des tensions instantanées, avec $i = I\sqrt{2}\cos\omega t$ :
+$$u_1 = RI\sqrt{2}\cos\omega t$$
+$$u_2 = u_1 + u_C = u_1 + \frac{1}{C}\int i\,dt = RI\sqrt{2}\cos\omega t + \frac{I\sqrt{2}}{C\omega}\sin\omega t \Rightarrow u_2 = RI\sqrt{2}\cos\omega t + \frac{I\sqrt{2}}{C\omega}\cos\left(\omega t - \frac{\pi}{2}\right)$$
+
+**1.2.1.** La courbe (I) représente $u_2$, tension aux bornes du circuit ; la courbe (II) représente $u_1$, tension aux bornes du résistor : $u_1$ est en avance par rapport à $u_2$, car le circuit est capacitif.
+
+**1.2.2.** $T = 4 \times 10^{-3}\ \text{s}$.
+
+**1.2.3.** $|\varphi| = \omega\Delta t \Rightarrow |\varphi| = 2\pi N\Delta t$, avec $N = 250\ \text{Hz}$ et $\Delta t = \dfrac{T}{8} = 5 \times 10^{-4}\ \text{s} \Rightarrow \varphi = -\dfrac{\pi}{4}\ \text{rad}$ (u en retard sur i).
+
+Relation entre R, C et ω : $\tan\varphi = -\dfrac{1}{RC\omega} \Rightarrow -1 = -\dfrac{1}{RC\omega} \Rightarrow C = \dfrac{1}{R\omega} = \dfrac{1}{2\pi NR}$.
+
+Application numérique : $C = \dfrac{1}{2\pi \times 250 \times 100} \approx 6{,}37 \times 10^{-6}\ \text{F} = 6{,}37\ \mu\text{F}$.
+
+**1.2.4.** $U_{1m} = 3\ \text{V} \Rightarrow U_{1eff} = \dfrac{3}{\sqrt{2}} \approx 2{,}12\ \text{V}$.
+
+Dans le résistor, $U_{1eff} = RI \Rightarrow I = \dfrac{U_{1eff}}{R} = \dfrac{3}{100\sqrt{2}} \Rightarrow I \approx 21{,}2\ \text{mA}$.
+
+**2.1.** Résonance : $L\omega_0 = \dfrac{1}{C\omega_0} \Rightarrow LC\omega_0^2 = 1 \Rightarrow \omega_0 = \dfrac{1}{\sqrt{LC}}$ ; $N_0 = \dfrac{1}{2\pi\sqrt{LC}}$. Application numérique : $N_0 \approx 98{,}7\ \text{Hz}$.
+
+**2.2.** L'impédance du circuit R, L, C : $Z = \sqrt{R^2 + \left(L\omega - \dfrac{1}{C\omega}\right)^2}$, avec $L\omega \approx 62{,}83\ \Omega$ et $\dfrac{1}{C\omega} \approx 244{,}85\ \Omega$. Application numérique : $Z \approx 182{,}9\ \Omega$.
+
+**2.3.** L'expression de l'intensité instantanée : $\tan\varphi = \dfrac{L\omega - \frac{1}{C\omega}}{R} \Rightarrow \varphi \approx -84{,}35° \approx -1{,}47\ \text{rad}$ (phase de u par rapport à i).
+
+$I_m = \dfrac{U_m}{Z} = \dfrac{220\sqrt{2}}{182{,}9} \approx 1{,}2\sqrt{2}\ \text{A}$ ; i est en avance de $1{,}47\ \text{rad}$ sur u, donc
+$$i = 1{,}2\sqrt{2}\cos(100\pi t + 1{,}47) \quad (\text{en A})$$
+""", RLC, "fichier", note="Le fichier écrit φ = −0,47π rad = −1,48 rad ; −84,35° vaut −1,47 rad.")
+
+
 CHECKS = {
     "bac-d-2015-sn-pc-ex1": [
         "abs(N(10**Rational(-345, 100)) - Rational(355, 1000000)) < 10**-6",
@@ -466,5 +726,22 @@ CHECKS = {
         "close(Rational(6, 10)/Rational(6, 100), 10) and close(10/Rational(2, 10), 50)",
         "close(1/Rational(10), Rational(1, 10))",
         "close(Rational(5, 100) + Rational(2, 10)*4, Rational(85, 100))",
+    ],
+    "bac-c-2015-sn-pc-ex1": [
+        "abs(N(Rational(5, 10)*88/Rational(8, 10) + Rational(5, 10)*46/Rational(12, 10)) - Rational(742, 10)) < 0.05 and abs(N(Rational(5, 10)*2/Rational(742, 10)) - Rational(135, 10)*10**-3) < 10**-4 and close(Rational(26, 10)*10**-2/10, Rational(26, 10)*10**-3)",
+    ],
+    "bac-c-2015-sn-pc-ex2": [
+        "abs(N(Rational(667, 10)*32/(1200 - Rational(667, 10)*14)) - 8) < 0.05 and close(Rational(1, 10)*7*10**-3, 7*10**-4) and abs(N(Rational(629, 100)*Rational(98, 10)*10**-3/(7*10**-4)) - 88) < 0.1",
+    ],
+    "bac-c-2015-sn-pc-ex3": [
+        "close(sqrt(Rational(4, 100)**2/4), Rational(2, 100)) and close(2*10**-3/(2*10**-2)**2, 5) and close(Rational(1, 2)*5*((2*10**-2)**2 + (4*10**-2)**2), 5*10**-3)",
+    ],
+    "bac-c-2015-sn-pc-ex4": [
+        "close(4*10*10**-7*25*10**6*(5*10**-2)**2/Rational(5, 10), Rational(1, 2)) and close(-Rational(1, 2)*(-1), Rational(1, 2)) and close(10*2 - Rational(1, 2), Rational(195, 10)) and close(10*(-8) + Rational(1, 2), Rational(-795, 10))",
+    ],
+    "bac-c-2015-sn-pc-ex5": [
+        "abs(N(1/(2*pi*250*100)) - Rational(637, 100)*10**-6) < 10**-8 and abs(N(3/(100*sqrt(2))) - Rational(212, 10)*10**-3) < 10**-4 and close(2*pi*250*5*10**-4, pi/4)",
+        "abs(N(1/(2*pi*sqrt(Rational(2, 10)*13*10**-6))) - Rational(987, 10)) < 0.1 and abs(N(sqrt(18**2 + (Rational(2, 10)*100*pi - 1/(100*pi*13*10**-6))**2)) - Rational(1829, 10)) < 0.1",
+        "abs(N(atan((Rational(2, 10)*100*pi - 1/(100*pi*13*10**-6))/18)) + Rational(147, 100)) < 0.005 and abs(N(220/sqrt(18**2 + (Rational(2, 10)*100*pi - 1/(100*pi*13*10**-6))**2)) - Rational(12, 10)) < 0.01",
     ],
 }
