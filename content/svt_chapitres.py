@@ -63,6 +63,8 @@ CHAPITRES: dict[str, list[dict]] = {
            ["synap", "ppse", "ppsi", "neurotransmetteur", "intégrateur"]),
         _n("neuro", "reflexes", "Réflexes et activité du muscle",
            ["réflexe", "fuseau neuromusculaire", "arc réflexe", "myotatique", "contraction musculaire", "sarcomère"]),
+        _n("neuro", "muscle", "Muscle : contraction et énergie",
+           ["sarcomère", "myosine", "secousse", "unité motrice", "glycolyse", "acide lactique"]),
     ],
     IMM: [
         _n("immuno", "humorale", "Réponse à médiation humorale et anticorps",
@@ -81,6 +83,8 @@ CHAPITRES: dict[str, list[dict]] = {
            ["volémie", "aldostérone", "angiotensine", "vasopressine", "adh"]),
         _n("regulation", "glycemie", "Régulation de la glycémie",
            ["glycémie", "insuline", "glucagon", "diabète", "pancréas"]),
+        _n("regulation", "calcemie", "Régulation de la calcémie",
+           ["calcémie", "parathormone", "calcitonine", "parathyroïde"]),
     ],
     GEO: [
         _n("geologie", "eau", "Eaux souterraines", ["nappe", "aquifère", "piézométrique", "hydrogéolog"]),

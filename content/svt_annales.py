@@ -16,6 +16,8 @@ On n'écrit donc à la main que ce qui manque, dans un fichier par épreuve,
   pixels à 110 dpi), découpée par ``scripts/decouper_figures_svt.py`` dans
   app/public/static/figures/svt/<id>-docN.jpg. Le repère est le début de la
   ligne d'énoncé AVANT laquelle la figure est placée (vide : à la fin).
+  ``pP@bis`` : prise sur un autre scan du même sujet, moins coupé
+  (SVT_<…>_sujet_bis.pdf, même dossier).
   ``x0,y0,x1,y1 sauf a,b,c,d;…`` blanchit des zones (réponse manuscrite d'un
   élève sur le scan).
 - ``@note`` : source du corrigé et écarts. « non officiel » est obligatoire
@@ -131,10 +133,11 @@ def lire(path: Path) -> dict[int, dict]:
         corps = []
         for l in bloc.splitlines():
             if l.startswith("@fig "):
-                m = _FIG.match(l)
+                bis = "@bis " in l
+                m = _FIG.match(l.replace("@bis ", " ", 1))
                 if not m:
                     raise ValueError(f"{path.name} exercice {num} : ligne @fig illisible : {l}")
-                d["figures"].append({"n": m[1], "page": int(m[2]), "zone": tuple(int(m[k]) for k in range(3, 7)),
+                d["figures"].append({"n": m[1], "page": int(m[2]), "bis": bis, "zone": tuple(int(m[k]) for k in range(3, 7)),
                                      "caches": [tuple(int(v) for v in c.split(",")) for c in (m[7] or "").split(";") if c],
                                      "legende": m[8].strip(), "avant": (m[9] or "").strip()})
             elif l.startswith("@note "):
@@ -170,7 +173,8 @@ def _charger() -> None:
             for f in d["figures"]:
                 nom = f"{eid}-doc{f['n']}.jpg"
                 f["url"] = FIG + nom
-                FIGURES.append({"id": eid, "pdf": s["sujet_pdf"], "page": f["page"], "zone": f["zone"],
+                pdf = s["sujet_pdf"].replace(".pdf", "_bis.pdf") if f["bis"] else s["sujet_pdf"]
+                FIGURES.append({"id": eid, "pdf": pdf, "page": f["page"], "zone": f["zone"],
                                 "caches": f["caches"], "fichier": nom})
             brut = s["ennonce_complet"]
             for ancien, nouveau in d["lire"]:
