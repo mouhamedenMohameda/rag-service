@@ -4011,3 +4011,236 @@ Représentation graphique de $G$ : courbe croissante issue du point $\big(2 ; G(
     "close(E - 1/log(2), 1.2756, 1e-3) and same(diff(exp(x - 1)/(x - 1) - 1/log(x), x), exp(x - 1)*(x - 2)/(x - 1)**2 + 1/(x*log(x)**2))",
     "E - 2 <= Integral(1/log(x), (x, 2, E)).evalf(30) <= (E - 2)/log(2)",
 ])
+
+_add("bac-c-2002-sc-math-ex1", CON, r"""
+**1.** Résolution de l'équation : $z^2 - (8\cos\theta)z + 16 - 7\sin^2\theta = 0$.
+
+$\Delta = (8\cos\theta)^2 - 4(16 - 7\sin^2\theta) = 64\cos^2\theta - 64 + 28\sin^2\theta = -36\sin^2\theta = (6i\sin\theta)^2$,
+
+d'où $\begin{cases} z_1 = 4\cos\theta + 3i\sin\theta \\ z_2 = 4\cos\theta - 3i\sin\theta \end{cases}$
+
+**2. a)** $M_1$ et $M_2$ sont les points d'affixes respectives $z_1$ et $z_2$. On a : $M(x ; y) \in \Gamma$ signifie que :
+
+$$\begin{cases} x = 4\cos\theta \\ y = 3\sin\theta \end{cases} \text{ou} \begin{cases} x = 4\cos\theta \\ y = -3\sin\theta \end{cases}$$
+
+Dans les deux cas on en déduit que : $\dfrac{x^2}{16} + \dfrac{y^2}{9} = 1$, et c'est bien l'équation cartésienne de $\Gamma$ (tout point de cette ellipse est atteint lorsque $\theta$ décrit $[0 ; 2\pi]$).
+
+**b)** $\Gamma$ est une ellipse d'éléments caractéristiques :
+
+- centre $O$, origine du repère $(O ; \vec{u}, \vec{v})$ ;
+- sommets : $S_1(4 ; 0)$ ; $S_2(-4 ; 0)$ ; $S_3(0 ; 3)$ ; $S_4(0 ; -3)$ ;
+- excentricité $e = \dfrac{\sqrt{7}}{4}$ (car $e = \dfrac{c}{a}$ et $c = \sqrt{a^2 - b^2} = \sqrt{7}$) ;
+- foyers : $F_1(\sqrt{7} ; 0)$ ; $F_2(-\sqrt{7} ; 0)$.
+
+**3. a)** $A(0 ; 1)$ et $M$ un point de $\Gamma$ ; $G$ est le barycentre du système $\{(A ; -3) ; (M ; 1)\}$.
+
+On a : $-3\overrightarrow{GA} + \overrightarrow{GM} = \vec{0} \iff \overrightarrow{AG} = -\dfrac{1}{2}\overrightarrow{AM} \iff G = h_{\left(A ; -\frac{1}{2}\right)}(M)$.
+
+Exprimons cette homothétie analytiquement : soit $G(x' ; y')$ et $M(x ; y)$ ;
+
+$$G = h_{\left(A ; -\frac{1}{2}\right)}(M) \iff \begin{cases} x' = -\dfrac{1}{2}x \\ y' = -\dfrac{1}{2}y + \dfrac{3}{2} \end{cases} \iff \begin{cases} x = -2x' \\ y = -2y' + 3 = -2\left(y' - \dfrac{3}{2}\right) \end{cases}$$
+
+D'où $h_{\left(A ; -\frac{1}{2}\right)}(\Gamma) = \Gamma'$ d'équation $\dfrac{4x'^2}{16} + \dfrac{4\left(y' - \frac{3}{2}\right)^2}{9} = 1 \iff \dfrac{x'^2}{4} + \dfrac{\left(y' - \frac{3}{2}\right)^2}{\frac{9}{4}} = 1$.
+
+Donc $\Gamma'$ est l'ellipse d'éléments caractéristiques :
+
+- centre $O'\left(0 ; \dfrac{3}{2}\right)$, dans le repère $(O ; \vec{u}, \vec{v})$ ;
+- sommets : $S_1'\left(2 ; \dfrac{3}{2}\right)$ ; $S_2'\left(-2 ; \dfrac{3}{2}\right)$ ; $S_3'(0 ; 0)$ ; $S_4'(0 ; 3)$ ;
+- excentricité $e = \dfrac{\sqrt{7}}{4}$ (car $e = \dfrac{c}{a}$ et $c = \sqrt{a^2 - b^2} = \dfrac{\sqrt{7}}{2}$) ;
+- foyers : $F_1'\left(\dfrac{\sqrt{7}}{2} ; \dfrac{3}{2}\right)$ ; $F_2'\left(-\dfrac{\sqrt{7}}{2} ; \dfrac{3}{2}\right)$.
+
+**b)** Comme l'équation de $\Gamma'$ est $\dfrac{x'^2}{4} + \dfrac{\left(y' - \frac{3}{2}\right)^2}{\frac{9}{4}} = 1$, il en résulte que cette formule est équivalente à : $9x'^2 + 16y'^2 - 48y' = 0$, et c'est l'équation cartésienne de $\Gamma'$ (figure du corrigé non reproduite).
+
+**c)** Pour $\theta = \dfrac{\pi}{3}$ : $z_1 = 2 + \dfrac{3\sqrt{3}}{2}i$, $z_2 = 2 - \dfrac{3\sqrt{3}}{2}i$ ; $G_1 = h(M_1)$ et $G_2 = h(M_2)$ ont pour coordonnées $G_1\left(-1 ; \dfrac{3}{2} - \dfrac{3\sqrt{3}}{4}\right)$ et $G_2\left(-1 ; \dfrac{3}{2} + \dfrac{3\sqrt{3}}{4}\right)$ (voir la figure).
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 177). Erreurs du corrigé corrigées : en 3.a) il donne pour Γ′ les sommets S₁(2 ; 0), S₂(−2 ; 0) et les foyers (±√7/2 ; 0), "
+           "oubliant le décalage du centre O′(0 ; 3/2) : ce sont (±2 ; 3/2) et (±√7/2 ; 3/2) ; dans l'équation de Γ′ il écrit 4(y′ − 3/2)/9 sans le carré. "
+           "Complément : les coordonnées de M₁, M₂, G₁, G₂ pour θ = π/3 en 3.c) (le corrigé ne les donne que sur sa figure). Contrôlé par le calcul."),
+   checks=[
+    "(lambda s: close((4*cos(s) + 3*I*sin(s))**2 - 8*cos(s)*(4*cos(s) + 3*I*sin(s)) + 16 - 7*sin(s)**2, 0) and close((4*cos(s) - 3*I*sin(s))**2 - 8*cos(s)*(4*cos(s) - 3*I*sin(s)) + 16 - 7*sin(s)**2, 0))(Rational(7, 5))",
+    "same((4*cos(x))**2/16 + (3*sin(x))**2/9, 1) and close(sqrt(16 - 9)/4, sqrt(7)/4)",
+    "(lambda s: (lambda X, Y: close(X**2/4 + (Y - Rational(3, 2))**2/Rational(9, 4), 1) and close(9*X**2 + 16*Y**2 - 48*Y, 0))(-2*cos(s), -3*sin(s)/2 + Rational(3, 2)))(Rational(7, 5))",
+    "close(sqrt(4 - Rational(9, 4)), sqrt(7)/2) and close(sqrt(7)/2/2, sqrt(7)/4)",
+    "(lambda m: close(I + (m - I)*(-Rational(1, 2)), -1 + I*(Rational(3, 2) - 3*sqrt(3)/4)))(2 + 3*sqrt(3)*I/2)",
+])
+
+_add("bac-c-2002-sc-math-ex2", SIM, r"""
+**1. a)** Figure illustrant les données et répondant à certaines questions : le triangle $ABC$, les points $I$, $O$, $B'$, $A' = f(A)$, $C' = f(B)$, le centre $\Omega$ de $s$, les cercles circonscrits à $AIC$ et à $AOB'$, et les images du losange $\Omega OIC$ (figure du corrigé non reproduite).
+
+**b)** Nous avons : $CI = CO = OI = \dfrac{1}{2}AB$, ce qui signifie que le triangle $IOC$ est équilatéral.
+
+Puis on a $f(C) = t \circ r(C) = t(B') = O$ (car $r(C) = B'$, $AB'C$ étant équilatéral direct, et $\overrightarrow{B'O} = \overrightarrow{OB}$), d'où $f(C) = O$.
+
+**c)** $f$ est une rotation d'angle $\dfrac{\pi}{3}$, car elle est la composée de la rotation $r$ d'angle $\dfrac{\pi}{3}$ suivie de la translation $t$. De plus $f(C) = O$, $f(A) = A'$ et $f(B) = C'$ ; comme $IC = IO$ et $(\overrightarrow{IC}, \overrightarrow{IO}) = \dfrac{\pi}{3}$ (le triangle $ICO$ est équilatéral direct), le centre de $f$ est le point $I$.
+
+$f(A) = A'$ et $f$ est une rotation de centre $I$ et d'angle $\dfrac{\pi}{3}$, donc le triangle $IAA'$ est équilatéral.
+
+**2.** $s$ est la similitude directe telle que $s(O) = A$ et $s(C) = I$.
+
+On a : $ICO$ est équilatéral (direct) ; de plus $s$ transforme un triangle équilatéral en un triangle équilatéral de même sens, d'où $s(I) = A'$, car $s(OCI) = AIA'$ ($AIA'$ est équilatéral direct).
+
+L'angle de $s$ est : $\theta = (\overrightarrow{OC}, \overrightarrow{AI}) = -\dfrac{\pi}{6}\ (2\pi)$ ; son rapport $k$ est égal à $\dfrac{AI}{OC} = \dfrac{\frac{\sqrt{3}}{2}AC}{\frac{1}{2}AC} = \sqrt{3}$.
+
+**3. a)** Soit $\Omega$ le centre de $s$. On a $s(C) = I$, d'où $(\overrightarrow{\Omega C}, \overrightarrow{\Omega I}) = -\dfrac{\pi}{6}\ [2\pi]$ ; or $(\overrightarrow{AC}, \overrightarrow{AI}) = -\dfrac{\pi}{6}\ [2\pi]$, c'est-à-dire que $(\overrightarrow{\Omega C}, \overrightarrow{\Omega I}) = (\overrightarrow{AC}, \overrightarrow{AI})\ [2\pi]$. Donc les points $\Omega$, $I$, $C$ et $A$ sont cocycliques.
+
+Puis nous avons $s(O) = A$, d'où $(\overrightarrow{\Omega O}, \overrightarrow{\Omega A}) = -\dfrac{\pi}{6}\ [2\pi]$ ; or $(\overrightarrow{B'O}, \overrightarrow{B'A}) = -\dfrac{\pi}{6}\ [2\pi]$, c'est-à-dire que $(\overrightarrow{\Omega O}, \overrightarrow{\Omega A}) = (\overrightarrow{B'O}, \overrightarrow{B'A})\ [2\pi]$. Donc les points $\Omega$, $A$, $O$ et $B'$ sont cocycliques.
+
+**b)** $\Omega$ est le deuxième point d'intersection (autre que $A$) des deux cercles circonscrits respectivement aux triangles $AIC$ et $AOB'$.
+
+**4. a)** On a : $A\Omega B'$ est un triangle rectangle en $\Omega$ ($[AB']$ est un diamètre du cercle circonscrit à $AOB'$, l'angle en $O$ étant droit) ; le triangle $ACB'$ est équilatéral, d'où $\Omega$ est le milieu de $[CB']$ ; on en déduit que :
+
+$$O\Omega = \dfrac{1}{2}AB' = IC = OI = C\Omega ;$$
+
+d'où $\Omega OIC$ est un losange.
+
+**b)** Programme de construction : il suffit de savoir que la grande diagonale du losange $\Omega OIC$ est le côté du losange suivant (son image par $s$, de côté multiplié par $\sqrt{3}$ et tourné de $-\dfrac{\pi}{6}$ autour de $\Omega$), ce qui nous permet de construire un losange constitué de deux triangles équilatéraux, et ainsi de suite : $s(\Omega OIC) = \Omega AA'I$, puis $s^2(\Omega OIC)$ et $s^3(\Omega OIC)$ se construisent de la même façon (voir la figure).
+
+**c)** $s^6$ est la similitude de centre $\Omega$, d'angle $6 \times \left(-\dfrac{\pi}{6}\right) = -\pi$ et de rapport $(\sqrt{3})^6 = 27$ ; donc elle devient l'homothétie $h_{(\Omega ; -27)}$.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 178-179). Coquille du corrigé corrigée : en 1.b) « t∘r(C) » est écrit « t or(C) ». "
+           "Compléments : en 1.b) la raison de r(C) = B′ et de t(B′) = O, en 1.c) pourquoi le centre est I, en 2) le sens direct de AIA′, en 4.a) pourquoi l'angle en Ω est droit, "
+           "en 4.b) l'image s(ΩOIC) = ΩAA′I. Contrôlé sur A = 0, B = 1, C = e^{iπ/3} : f(z) = e^{iπ/3}z + 1 − O, s(z) = √3 e^{−iπ/6}(z − Ω) + Ω, Ω = i√3/2."),
+   checks=[
+    "(lambda C: (lambda O, Ii, Bp: close(exp(I*pi/3)*C + 1 - O, O) and close(Ii + exp(I*pi/3)*(C - Ii), O) and close((exp(I*pi/3)*0 + 1 - O - Ii)/(0 - Ii), exp(I*pi/3)))(C/2, (1 + C)/2, C - 1))(exp(I*pi/3))",
+    "(lambda C: (lambda O, Ii, Ap: (lambda k: close(k, sqrt(3)*exp(-I*pi/6)) and close(k*(Ii - O) + 0, Ap))((Ii - 0)/(C - O)))(C/2, (1 + C)/2, 1 - C/2))(exp(I*pi/3))",
+    "(lambda C: (lambda O, Ii, Om: close(Om, I*sqrt(3)/2) and close(sqrt(3)*exp(-I*pi/6)*(O - Om) + Om, 0) and close(sqrt(3)*exp(-I*pi/6)*(C - Om) + Om, Ii))(C/2, (1 + C)/2, (C + C - 1)/2))(exp(I*pi/3))",
+    "(lambda C: (lambda O, Ii, Om: close(Abs(Om - O), Rational(1, 2)) and close(Abs(O - Ii), Rational(1, 2)) and close(Abs(Ii - C), Rational(1, 2)) and close(Abs(C - Om), Rational(1, 2)))(C/2, (1 + C)/2, I*sqrt(3)/2))(exp(I*pi/3))",
+    "close((sqrt(3)*exp(-I*pi/6))**6, -27)",
+])
+
+_add("bac-c-2002-sc-math-ex3", FN, r"""
+**I. Étude d'une fonction auxiliaire**
+
+**1.** $f(x) = \dfrac{x}{1 + x + x^2}$.
+
+- $D_f = \mathbb{R}$ ;
+- limites aux bornes de $D_f$ : $\lim\limits_{x \to \pm\infty} f(x) = 0 \Rightarrow y = 0$ est une asymptote horizontale ;
+- dérivée de $f$ : $f'(x) = \dfrac{-x^2 + 1}{(1 + x + x^2)^2} = \dfrac{(1 - x)(1 + x)}{(1 + x + x^2)^2}$.
+
+Tableau de variations :
+
+| $x$ | $-\infty$ | | $-1$ | | $1$ | | $+\infty$ |
+|---|---|---|---|---|---|---|---|
+| $f'(x)$ | | $-$ | $0$ | $+$ | $0$ | $-$ | |
+| $f(x)$ | $0$ | $\searrow$ | $-1$ | $\nearrow$ | $\dfrac{1}{3}$ | $\searrow$ | $0$ |
+
+- Représentation graphique de $C$ (figure du corrigé non reproduite).
+
+**2.** Discussion graphique du nombre de solutions de l'équation : $mx^2 + (m - 1)x + m = 0$.
+
+Cette équation est équivalente à $m(1 + x + x^2) = x$, c'est-à-dire $f(x) = m$ (car $1 + x + x^2 > 0$), autrement dit à l'intersection de la courbe $C$ avec la droite d'équation $y = m$. D'après le graphique on a :
+
+- si $m \in ]-\infty ; -1[$, alors l'équation $f(x) = m$ n'admet pas de solution ;
+- si $m = -1$, alors l'équation $f(x) = m$ admet $x = -1$ comme solution (double) ;
+- si $m \in ]-1 ; 0[$, alors l'équation $f(x) = m$ admet deux solutions négatives ;
+- si $m = 0$, alors l'équation $f(x) = m$ admet $x = 0$ comme solution ;
+- si $m \in \left]0 ; \dfrac{1}{3}\right[$, alors l'équation $f(x) = m$ admet deux solutions positives ;
+- si $m = \dfrac{1}{3}$, alors l'équation $f(x) = m$ admet $x = 1$ comme solution (double) ;
+- si $m \in \left]\dfrac{1}{3} ; +\infty\right[$, alors l'équation $f(x) = m$ n'admet pas de solution sur $\mathbb{R}$.
+
+**II. Étude des tangentes à une courbe**
+
+**1. a)** $g$ est la fonction définie par $g(0) = 0$ et $g(x) = (x + 1)e^{-\frac{1}{x}}$, $x > 0$.
+
+$g$ est le produit (et la composée) de fonctions dérivables sur $]0 ; +\infty[$, donc elle est dérivable sur cet intervalle et par conséquent $\Gamma$ admet une tangente en tout point d'abscisse $x > 0$.
+
+En particulier, étudions sa tangente en $O$ (abscisse $x = 0$). On a :
+
+$$\lim_{x \to 0^+} \dfrac{g(x) - g(0)}{x - 0} = \lim_{x \to 0^+} \left(1 + \dfrac{1}{x}\right)e^{-\frac{1}{x}} = \lim_{x \to 0^+} \left(e^{-\frac{1}{x}} + \dfrac{1}{x}e^{-\frac{1}{x}}\right) = 0.$$
+
+Donc $g_d'(0) = 0$, d'où $\Gamma$ admet l'axe des abscisses comme demi-tangente en $O$.
+
+- Limite : $\lim\limits_{x \to +\infty} g(x) = \lim\limits_{x \to +\infty} (x + 1)e^{-\frac{1}{x}} = +\infty$.
+- Dérivée et sens de variation de $g$ : $g'(x) = \left((x + 1)e^{-\frac{1}{x}}\right)'$ ; après calcul et simplification :
+
+$$g'(x) = \dfrac{x^2 + x + 1}{x^2}e^{-\frac{1}{x}} = \dfrac{1}{x} \times \dfrac{1}{f(x)}e^{-\frac{1}{x}}.$$
+
+$\forall x > 0$, $g'(x) > 0$, car $f(x) > 0$ et $e^{-\frac{1}{x}} > 0$.
+
+**b)** Tableau de variations :
+
+| $x$ | $0$ | | $+\infty$ |
+|---|---|---|---|
+| $g'(x)$ | $0$ | $+$ | |
+| $g(x)$ | $0$ | $\nearrow$ | $+\infty$ |
+
+**2. a)** On détermine d'abord les équations des deux tangentes $T_a$ et $T_{\frac{1}{a}}$ ($a > 0$ et $a \neq 1$).
+
+$T_a$ : $y = g'(a)(x - a) + g(a) \Rightarrow T_a$ coupe $(Ox)$ au point d'abscisse $x_0 = -\dfrac{g(a)}{g'(a)} + a$, d'où
+
+$$x_0 = -\dfrac{(a + 1)e^{-\frac{1}{a}}}{\frac{a^2 + a + 1}{a^2}e^{-\frac{1}{a}}} + a = \dfrac{a}{a^2 + a + 1} = f(a).$$
+
+$T_{\frac{1}{a}}$ : $y = g'\left(\dfrac{1}{a}\right)\left(x - \dfrac{1}{a}\right) + g\left(\dfrac{1}{a}\right) \Rightarrow T_{\frac{1}{a}}$ coupe $(Ox)$ au point d'abscisse $x_1 = -\dfrac{g\left(\frac{1}{a}\right)}{g'\left(\frac{1}{a}\right)} + \dfrac{1}{a}$, d'où
+
+$$x_1 = -\dfrac{\left(\frac{1}{a} + 1\right)e^{-a}}{\frac{\frac{1}{a^2} + \frac{1}{a} + 1}{\frac{1}{a^2}}e^{-a}} + \dfrac{1}{a} = -\dfrac{\frac{a + 1}{a}}{a^2 + a + 1} + \dfrac{1}{a} = \dfrac{a}{a^2 + a + 1} = f(a).$$
+
+Donc $T_a$ et $T_{\frac{1}{a}}$ coupent $(Ox)$ au point d'abscisse $f(a) = \dfrac{a}{a^2 + a + 1}$.
+
+**b)** D'après le tableau de variations de $f$, on a : $0 < f(a) \leq \dfrac{1}{3}$ ($\forall a > 0$). Or toute tangente $T_a$ ($a > 0$) coupe $(Ox)$ au point d'abscisse $f(a)$ (le calcul de $x_0$ vaut aussi pour $a = 1$), et la tangente $T_0$ est l'axe des abscisses lui-même. Donc toutes les tangentes à $\Gamma$ coupent le segment $[OB]$.
+
+**c)** On a vu que les deux tangentes $T_a$ et $T_{\frac{1}{a}}$ coupent $[OB]$ en un même point d'abscisse $f(a) = \dfrac{a}{a^2 + a + 1}$ ; d'autre part l'équation $f(x) = m$ avec $m \in \left]0 ; \dfrac{1}{3}\right[$ admet deux solutions positives distinctes (I.2), $a$ et $\dfrac{1}{a}$ (leur produit vaut $1$) ; alors par chaque point $A(m ; 0)$ du segment $[OB]$ privé de $O$ (et de $B$) passent deux tangentes distinctes à $\Gamma$ ; par $B$ ($m = \dfrac{1}{3}$) passe la seule tangente $T_1$.
+
+**d)** On a : $g'(x) = \dfrac{1}{x} \times \dfrac{1}{f(x)}e^{-\frac{1}{x}} \Rightarrow g''(x) = \dfrac{-x + 1}{x^4}e^{-\frac{1}{x}}$.
+
+Donc $g''(x)$ s'annule en changeant de signe au point d'abscisse $1$, ce qui démontre que c'est un point d'inflexion.
+
+Soit $T_1$ la tangente en ce point d'abscisse $1$ : $T_1$ : $y = g'(1)(x - 1) + g(1)$ ; or $g'(1) = \dfrac{3}{e}$ et $g(1) = \dfrac{2}{e}$, c'est-à-dire que : $T_1$ : $y = \dfrac{3}{e}x - \dfrac{1}{e}$.
+
+$T_1$ coupe $(Ox)$ au point d'abscisse $\dfrac{1}{3}$ (le point $B$).
+
+**3. a)** $h$ est la fonction définie par $h(t) = 1 - (1 + t)e^{-t}$. On a $h'(t) = te^{-t}$ ; $t \geq 0 \Rightarrow 0 \leq e^{-t} \leq 1 \Rightarrow 0 \leq te^{-t} \leq t \iff 0 \leq h'(t) \leq t$.
+
+En intégrant cette double inégalité membre à membre sur $[0 ; t]$ (avec $h(0) = 0$), on trouve : $0 \leq h(t) \leq \dfrac{t^2}{2}$.
+
+**b)** $x > 0$ ; $x - g(x) = x - (x + 1)e^{-\frac{1}{x}}$. Nous savons que, pour $t > 0$, $h(t) = 1 - (1 + t)e^{-t}$ ; en posant $t = \dfrac{1}{x}$ on trouve $h\left(\dfrac{1}{x}\right) = 1 - \left(1 + \dfrac{1}{x}\right)e^{-\frac{1}{x}}$, d'où
+
+$$xh\left(\dfrac{1}{x}\right) = x - (x + 1)e^{-\frac{1}{x}} = x - g(x).$$
+
+Or $0 \leq h(t) \leq \dfrac{t^2}{2}$, c'est-à-dire $0 \leq h\left(\dfrac{1}{x}\right) \leq \dfrac{1}{2x^2}$ ; en multipliant par $x$ on trouve : $0 \leq xh\left(\dfrac{1}{x}\right) \leq \dfrac{1}{2x}$, d'où $0 \leq x - g(x) \leq \dfrac{1}{2x}$.
+
+Ce résultat veut dire que la droite d'équation $y = x$ est une asymptote oblique pour la courbe de $g$ (en $+\infty$), et qu'elle est située au-dessus de cette courbe.
+
+**4.** Représentation graphique de $\Gamma$ et de ses tangentes $T_0$ (l'axe des abscisses), $T_1$, $T_2$, $T_{\frac{1}{2}}$ (ces deux dernières se coupent sur $(Ox)$ au point d'abscisse $f(2) = \dfrac{2}{7}$), et de l'asymptote $y = x$ (figure du corrigé non reproduite).
+
+**III. Étude d'une suite**
+
+**1.** $\forall x \in [0 ; 1]$ : $x^{n+1} \leq x^n$, d'où $\dfrac{x^{n+1}}{1 + x + x^2} \leq \dfrac{x^n}{1 + x + x^2} \Rightarrow U_{n+1} \leq U_n \Rightarrow (U_n)$ est décroissante.
+
+$\forall x \in [0 ; 1]$ : $0 \leq \dfrac{1}{1 + x + x^2} \leq 1$, d'où $0 \leq \dfrac{x^n}{1 + x + x^2} \leq x^n$ ; en intégrant membre à membre : $0 \leq \displaystyle\int_0^1 \dfrac{x^n}{1 + x + x^2}\,dx \leq \int_0^1 x^n\,dx$ ;
+
+$\forall n \in \mathbb{N}^*$ : $0 \leq U_n \leq \dfrac{1}{n + 1} \Rightarrow \lim\limits_{n \to +\infty} U_n = 0$.
+
+**2. a)** On pose : $\begin{cases} u(x) = \dfrac{1}{1 + x + x^2} \\ v'(x) = x^n \end{cases} \Rightarrow \begin{cases} u'(x) = -\dfrac{1 + 2x}{(1 + x + x^2)^2} = -\varphi(x) \\ v(x) = \dfrac{x^{n+1}}{n + 1} \end{cases}$
+
+$U_n = \left[\dfrac{x^{n+1}}{(n + 1)(1 + x + x^2)}\right]_0^1 + \dfrac{1}{n + 1}\displaystyle\int_0^1 x^{n+1}\varphi(x)\,dx$. Donc $U_n = \dfrac{1}{3(n + 1)} + \dfrac{1}{n + 1}\displaystyle\int_0^1 x^{n+1}\varphi(x)\,dx$.
+
+**b)** On a : $\varphi(x) = \dfrac{1 + 2x}{(1 + x + x^2)^2}$ ; elle a pour dérivée $\varphi'(x) = \dfrac{-6x(1 + x)}{(1 + x + x^2)^3}$.
+
+D'où $\varphi$ est décroissante sur $[0 ; 1]$ ; or $\varphi(0) = 1 \geq \varphi(x) \geq \varphi(1) = \dfrac{1}{3}$. Donc $\dfrac{1}{3} \leq \varphi(x) \leq 1$, $\forall x \in [0 ; 1]$.
+
+**3.** On a $\forall x \in [0 ; 1]$ : $\dfrac{1}{3} \leq \varphi(x) \leq 1$ ; en multipliant par $x^{n+1}$ et en intégrant on trouve :
+
+$$\dfrac{1}{3(n + 2)}\left[x^{n+2}\right]_0^1 \leq \int_0^1 x^{n+1}\varphi(x)\,dx \leq \dfrac{1}{n + 2}\left[x^{n+2}\right]_0^1.$$
+
+En multipliant par $\dfrac{1}{n + 1}$ et en ajoutant $\dfrac{1}{3(n + 1)}$ on trouve :
+
+$$\dfrac{1}{3(n + 1)} + \dfrac{1}{3(n + 1)(n + 2)} \leq \dfrac{1}{3(n + 1)} + \dfrac{1}{n + 1}\int_0^1 x^{n+1}\varphi(x)\,dx \leq \dfrac{1}{3(n + 1)} + \dfrac{1}{(n + 1)(n + 2)},$$
+
+d'où $\dfrac{1}{3(n + 1)} + \dfrac{1}{3(n + 1)(n + 2)} \leq U_n \leq \dfrac{1}{3(n + 1)} + \dfrac{1}{(n + 1)(n + 2)}$, donc
+
+$$\dfrac{n + 3}{3(n + 1)(n + 2)} \leq U_n \leq \dfrac{n + 5}{3(n + 1)(n + 2)} \iff \dfrac{n(n + 3)}{3(n + 1)(n + 2)} \leq nU_n \leq \dfrac{n(n + 5)}{3(n + 1)(n + 2)}.$$
+
+On en déduit que : $\lim\limits_{n \to +\infty} nU_n = \dfrac{1}{3}$, selon les règles de calcul de limite et le théorème des gendarmes.
+""", note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 180-182). Coquilles du corrigé corrigées : en II.1.a) il écrit g′(x) = (x² + x + 1)/x · e^(−1/x) (exposant 2 oublié au dénominateur) ; "
+           "en II.2.b) « les tangentes coupent Γ » pour (Ox) ; le tableau de g est titré f. Compléments : en I.2) le passage à f(x) = m (1 + x + x² > 0), en II.2.b) le cas a = 1 et T₀, "
+           "en II.2.c) les solutions a et 1/a et le cas du point B, en II.4) le point d'intersection de T₂ et T_{1/2}. Contrôlé par le calcul."),
+   checks=[
+    "same(diff(x/(1 + x + x**2), x), (1 - x)*(1 + x)/(1 + x + x**2)**2) and close(-1/(1 - 1 + 1), -1) and close(Rational(1, 3), 1/(1 + 1 + 1))",
+    "(lambda m: (lambda r: all(close(r0/(1 + r0 + r0**2), m) for r0 in r) and len(r) == 2 and all(r0 > 0 for r0 in r) and close(r[0]*r[1], 1))(solve(m*x**2 + (m - 1)*x + m, x)))(Rational(1, 4))",
+    "same(diff((x + 1)*exp(-1/x), x), (x**2 + x + 1)/x**2*exp(-1/x)) and lim((1 + 1/x)*exp(-1/x), 0, 0, '+')",
+    "all(close(a0 - ((a0 + 1)*exp(-1/a0))/((a0**2 + a0 + 1)/a0**2*exp(-1/a0)), a0/(a0**2 + a0 + 1)) and close(1/a0 - ((1/a0 + 1)*exp(-a0))/((1/a0**2 + 1/a0 + 1)*a0**2*exp(-a0)), a0/(a0**2 + a0 + 1)) for a0 in [2, Rational(1, 3), 5])",
+    "same(diff((x + 1)*exp(-1/x), x, 2), (1 - x)/x**4*exp(-1/x)) and close(3/E - 1/E + 0, 2/E) and close(Rational(1, 3)*3/E - 1/E, 0)",
+    "same(diff(1 - (1 + x)*exp(-x), x), x*exp(-x)) and all(0 <= 1 - (1 + t0)*exp(-t0) <= t0**2/2 for t0 in [0, Rational(1, 2), 3])",
+    "same(x*(1 - (1 + 1/x)*exp(-1/x)), x - (x + 1)*exp(-1/x)) and all(0 <= x0 - (x0 + 1)*exp(-1/x0) <= 1/(2*x0) for x0 in [Rational(1, 3), 2, 10])",
+    "same(diff((1 + 2*x)/(1 + x + x**2)**2, x), -6*x*(1 + x)/(1 + x + x**2)**3)",
+    "all((m + 3)/(3*(m + 1)*(m + 2)) <= Integral(x**m/(1 + x + x**2), (x, 0, 1)).evalf(30) <= (m + 5)/(3*(m + 1)*(m + 2)) for m in [1, 4, 10])",
+    "all(close(Integral(x**m/(1 + x + x**2), (x, 0, 1)).evalf(30), Rational(1, 3*(m + 1)) + Integral(x**(m + 1)*(1 + 2*x)/(1 + x + x**2)**2, (x, 0, 1)).evalf(30)/(m + 1)) for m in [1, 3])",
+])
