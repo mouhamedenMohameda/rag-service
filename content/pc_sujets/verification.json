@@ -1,4 +1,31 @@
 {
+ "PC_C_2004_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2004_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2004_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.866,
+  "mots_retrouves_ocr": 0.94,
+  "mots_exacts_ocr": 0.927,
+  "mots_compares": 662,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau de l'exercice 2 relu cellule par cellule sur gros plan (l'OCR lit mal les tableaux)",
+   "autres nombres absents (0,15m, 0,4μm, graduations de la fig 4) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "page 3 : deux barèmes sont coupés au bord droit de la page (exercice 4 question 2.1 et exercice 5 question 4), lus « (1 » puis [?]",
+   "exercice 1 : les masses molaires sont imprimées « O=12g/mol",
+   "0=16g/mol » (C remplacé par O, puis un zéro), gardé tel quel",
+   "exercice 5 fig 4 : les valeurs ±0,3 A et 20, 40, 60, 80 ms sont lues sur la figure, le bas de l'axe est peu net",
+   "coquilles du sujet gardées : « Anhydride propanoïque : (C) », « On fait ajouter », « d'un, volume », « pour les quelles », « numéroté », « parait », « y'a-t-il », « tel que »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
  "PC_C_2004_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2004_sn_sujet.pdf",
