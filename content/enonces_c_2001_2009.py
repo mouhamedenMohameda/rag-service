@@ -189,6 +189,132 @@ On définit la fonction $\Phi$, dérivable sur $\left[0, \dfrac{\pi}{2}\right]$ 
            "La borne inférieure de $k_n$ (pâle) est lue 1, la seule compatible avec 2.b)."))
 
 
+# ════════════════════ 2006 — session complémentaire ════════════════════
+_add("bac-c-2006-sc-math-ex1", SIM, r"""
+**Exercice 1 (5 points)**
+
+*Dans tout l'exercice :*
+
+- le plan complexe $(P)$ est muni d'un repère orthonormé direct $(O ; \vec{u}, \vec{v})$ ;
+- $a$ est un nombre réel strictement positif ;
+- $A$ est le point de coordonnées $(a ; 0)$ ;
+- $(D)$ est la droite d'équation $x = a$ ;
+- $f$ est une fonction réelle strictement positive de variable réelle $t$, définie sur $\left]-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right[$.
+
+Pour chaque valeur du paramètre $t$, on note $s_t$ l'application de $(P)$ dans $(P)$ qui à tout point $M$ d'affixe $z$ fait correspondre le point $M_t = s_t(M)$ d'affixe $z_t$ telle que : $z_t = f(t)(\cos t + i\sin t)z$.
+
+**1. a)** Quelle est la nature de l'application $s_t$ ? Donner ses éléments caractéristiques.
+
+**b)** Donner les équations analytiques qui définissent $s_t$ et celles qui définissent $s_t^{-1}$ par rapport à $(O ; \vec{u}, \vec{v})$ ($s_t^{-1}$ est l'application réciproque de $s_t$).
+
+**2.** Dans cette question, on pose : $f(t) = \dfrac{1}{\cos t}$ pour tout $t \in \left]-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right[$.
+
+**a)** Montrer que si $M \neq O$ alors, $\forall t \in \left]-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right[$, le triangle $OMM_t$ est rectangle en $M$.
+
+**b)** Le point $M$ étant fixe, quel est l'ensemble $\Gamma(M)$ décrit par $M_t$ lorsque $t$ décrit $\left]-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right[$ ?
+
+**c)** Montrer que l'image de la droite $(D)$ par $s_t$ est une droite $(D_t)$ dont on donnera une équation cartésienne dépendant seulement de $a$ et de $\tan(t)$.
+
+**3.** Dans cette question, on pose : $f(t) = \cos t$ pour tout $t \in \left]-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right[$.
+
+**a)** Montrer que si $M \neq O$ alors, $\forall t \in \left]-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right[$, le triangle $OMM_t$ est rectangle en $M_t$.
+
+**b)** Le point $M$ étant fixe, quel est l'ensemble $\Gamma'(M)$ décrit par $M_t$ lorsque $t$ décrit $\left]-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right[$ ?
+
+**4.** On suppose toujours que $f(t) = \cos t$ mais avec $t \neq 0$. On pose $A_t = s_t(A)$.
+
+**a)** Donner une mesure de l'angle $\left(\overrightarrow{AM}, \overrightarrow{A_tM_t}\right)$.
+
+**b)** Soit $H_t$ le point d'intersection des droites $(AM)$ et $(A_tM_t)$. Montrer que les points $O$, $H_t$, $A$ et $A_t$ sont cocycliques.
+
+**c)** Montrer que les points $O$, $H_t$, $M$ et $M_t$ sont cocycliques. Quelle est la projection orthogonale de $O$ sur la droite $(AM)$ ?
+
+**d)** Soit $(D_t)$ l'image de la droite $(D)$ par $s_t$. Montrer que, lorsque $t$ varie, $(D_t)$ passe par un point fixe.
+""", chapitres=[CPLX])
+
+_add("bac-c-2006-sc-math-ex2", CPLX, r"""
+**Exercice 2 (4 points)**
+
+On considère, dans l'ensemble des nombres complexes, l'équation suivante : $(E_n)$ : $(iz)^n = (z + 2i)^n$, où $n$ est un entier supérieur ou égal à $2$.
+
+**1. a)** Déterminer et écrire sous forme trigonométrique les solutions $z_1$ et $z_2$ de l'équation $(E_2)$, où $z_1$ est la solution telle que : $\operatorname{Re}(z_1) < 0$.
+
+**b)** Posons : $u = -\dfrac{\sqrt{2}}{2}z_1$. Montrer que : $\forall p \in \mathbb{N}$, $u^p + \bar{u}^p = 2\cos\left(\dfrac{p\pi}{4}\right)$ (où $\bar{u}$ est le conjugué de $u$).
+
+**c)** On considère l'application $f$ définie de l'ensemble des nombres complexes sur lui-même par : $f(z) = \displaystyle\sum_{p=0}^{n} C_n^p z^p\cos\left(\dfrac{p\pi}{4}\right)$. Montrer que : $f(z) = \dfrac{1}{2}\left[(1 + uz)^n + (1 + \bar{u}z)^n\right]$.
+
+**d)** Résoudre, dans l'ensemble des nombres complexes, l'équation $f(z) = 0$.
+
+**2.** On considère, dans le plan complexe muni d'un repère orthonormé direct $(O ; \vec{u}, \vec{v})$, les deux points $A(-2i)$ et $M(z)$ où $z$ est un nombre complexe.
+
+**a)** Montrer que si $z$ est solution de $(E_n)$ alors $OM = AM$.
+
+**b)** En déduire que toute solution de $(E_n)$ peut s'écrire sous la forme $a - i$ où $a$ est un réel.
+
+**3. a)** Résoudre, dans l'ensemble des nombres complexes, l'équation $(E_n)$.
+
+**b)** Montrer que les solutions de $(E_n)$ peuvent s'écrire sous la forme : $z_k = -i + \tan\left(\dfrac{\pi}{4} - \dfrac{k\pi}{n}\right)$ où $k \in \{0, 1, \ldots, n - 1\}$.
+""")
+
+_add("bac-c-2006-sc-math-ex3", FN, r"""
+**Problème (11 points)**
+
+**Partie A**
+
+Soit $f$ la fonction numérique définie par : $f(x) = \dfrac{1}{2}\ln\left(\dfrac{1 + x}{1 - x}\right)$.
+
+**1. a)** Déterminer l'ensemble $D$ de définition de $f$.
+
+**b)** Montrer que $f$ est une fonction impaire.
+
+**c)** Dresser le tableau de variations de $f$.
+
+**d)** Tracer la courbe représentative $(C)$ de $f$ dans un repère orthonormé $(O ; \vec{\imath}, \vec{\jmath})$ d'unité $4$ cm.
+
+**2. a)** Montrer que $f$ réalise une bijection de $D$ sur $\mathbb{R}$.
+
+**b)** Soit $g$ la réciproque de $f$. Montrer que pour tout réel $x$, $g(x) = \dfrac{e^x - e^{-x}}{e^x + e^{-x}}$.
+
+**c)** Tracer la courbe représentative $(C')$ de $g$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**3.** Déterminer l'aire de la partie du plan comprise entre les deux courbes $(C)$ et $(C')$ et située dans le carré défini par : $-1 \leq x \leq 1$ et $-1 \leq y \leq 1$.
+
+**Partie B**
+
+Pour tout entier naturel $n$ et pour tout réel $x \geq 0$, on pose : $I_n(x) = \displaystyle\int_0^x [g(t)]^n\,dt$ et on convient que $[g(t)]^0 = 1$.
+
+**1. a)** Justifier l'existence de $I_n(x)$, $\forall n \in \mathbb{N}$ et $\forall x \geq 0$.
+
+**b)** Calculer $I_0(x)$ et $I_1(x)$.
+
+**c)** Montrer que $\forall p \geq 1$ et $\forall x \geq 0$, on a : $0 \leq I_{2p}(x) \leq x\big(g(x)\big)^{2p}$.
+
+**d)** Déduire que $\forall x \geq 0$, la suite $\big(I_{2p}(x)\big)$ est convergente et calculer sa limite.
+
+**2. a)** Vérifier que : $\forall t \in \mathbb{R}$, on a : $[g(t)]^2 = 1 - g'(t)$.
+
+**b)** Montrer que : $\forall n \in \mathbb{N}$ et $\forall x \geq 0$, on a : $I_{n+2}(x) = I_n(x) - \dfrac{1}{n + 1}[g(x)]^{n+1}$.
+
+**c)** Déduire alors que $\forall p \geq 1$ et $\forall x \geq 0$, on a : $I_{2p}(x) = x - \left[g(x) + \dfrac{1}{3}\big(g(x)\big)^3 + \cdots + \dfrac{1}{2p - 1}\big(g(x)\big)^{2p-1}\right]$.
+
+**d)** En utilisant les questions précédentes, calculer : $\displaystyle\lim_{p \to +\infty} \left[\dfrac{1}{3} + \dfrac{1}{3}\left(\dfrac{1}{3}\right)^3 + \dfrac{1}{5}\left(\dfrac{1}{3}\right)^5 + \cdots + \dfrac{1}{2p - 1}\left(\dfrac{1}{3}\right)^{2p-1}\right]$.
+
+**Partie C**
+
+Soit $h$ la fonction numérique définie sur $]-1 ; 1[$ par : $h(x) = \displaystyle\int_0^x \dfrac{t^2}{1 - t^2}\,dt$.
+
+**1. a)** Justifier la définition de $h$ sur $]-1 ; 1[$.
+
+**b)** Montrer que : $\forall t \in \mathbb{R} \setminus \{-1 ; 1\}$, $\dfrac{t^2}{1 - t^2} = a + \dfrac{b}{1 - t} + \dfrac{c}{1 + t}$ où $a$, $b$ et $c$ sont des réels à déterminer.
+
+**c)** En déduire que : $\forall x \in ]-1 ; 1[$, $h(x) = -x + f(x)$ où $f$ est la fonction définie dans la partie A.
+
+*La suite de la partie C n'est pas reproduite : dans le recueil, la page 3 du sujet est coupée à gauche (numéros et premiers mots des questions manquent).*
+""", chapitres=[IN, "Suites numériques"],
+     note=("Partie C incomplète : la page 3/3 du sujet est rognée sur le bord gauche dans le recueil IPN ; les questions qui suivent 1.c) "
+           "(étude de $h$, encadrements de $\\ln(n!)$, suite $U_n = \\ln(n!) - (n + \\frac{1}{2})\\ln n + n$) ne sont pas reprises pour ne rien deviner."))
+
+
 # ════════════════════ 2007 — session normale ════════════════════
 _add("bac-c-2007-sn-math-ex1", CPLX, r"""
 **Exercice 1 (4 points)**
