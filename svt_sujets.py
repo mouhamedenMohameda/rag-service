@@ -40,6 +40,8 @@ même découpage « ## Exercice N » que le sujet :
     sujet: SVT_D_2015_sn
     source: officiel            (officiel | non_officiel | redige)
     fichier: SVT_D_2015_sn_corrige.pdf   (vide pour un corrigé rédigé)
+                                         (ou le recueil non officiel qui couvre l'année :
+                                          SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf)
     sans_reponse: exercice 2, question 1 (figure illisible)   (facultatif)
     ---
     ## Exercice 1
@@ -149,6 +151,16 @@ def parse(path: Path) -> dict:
 _CEXO_RX = re.compile(r"^## Exercice (\d{1,2})(?:\s*\[(officiel|non_officiel|redige)\])?\s*$", re.M)
 
 
+_RECUEIL_RX = re.compile(r"^SVT_([CD])_recueil_(\d{4})-(\d{4})_corrige_nonofficiel\.pdf$")
+
+
+def _in_recueil(name: str, fichier: str) -> bool:
+    """Corrigé pris dans un recueil non officiel (« SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf »)
+    qui couvre la série et l'année de l'épreuve."""
+    m, n = _RECUEIL_RX.match(fichier), _NAME_RX.match(name)
+    return bool(m and n) and m.group(1) == n.group(1) and int(m.group(2)) <= int(n.group(2)) <= int(m.group(3))
+
+
 def parse_corrige(path: Path) -> dict:
     """Corrigé d'une épreuve → {nom, source, fichier, exercices: {numéro: {source, texte}}}."""
     name = path.stem
@@ -163,8 +175,11 @@ def parse_corrige(path: Path) -> dict:
     fichier = meta.get("fichier") or ""
     if source == "redige" and fichier:
         raise SujetError(f"{path.name} : un corrigé rédigé n'a pas de PDF")
-    if source != "redige" and not re.match(rf"^{name}_corrige(?:_nonofficiel)?\.pdf$", fichier):
+    if source != "redige" and not (re.match(rf"^{name}_corrige(?:_nonofficiel)?\.pdf$", fichier)
+                                   or _in_recueil(name, fichier)):
         raise SujetError(f"{path.name} : PDF du corrigé inattendu ({fichier!r})")
+    if source == "officiel" and _in_recueil(name, fichier):
+        raise SujetError(f"{path.name} : un recueil non officiel n'est pas un corrigé officiel")
     heads = list(_CEXO_RX.finditer(body))
     if not heads:
         raise SujetError(f"{path.name} : aucun « ## Exercice N »")

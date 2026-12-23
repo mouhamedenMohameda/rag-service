@@ -80,7 +80,11 @@ def test_formats_refuses(tmp_path):
     for head in ("sujet: SVT_D_2016_sn\\nsource: officiel\\nfichier: SVT_D_2015_sn_corrige.pdf",
                  "sujet: SVT_D_2015_sn\\nsource: officielle\\nfichier: SVT_D_2015_sn_corrige.pdf",
                  "sujet: SVT_D_2015_sn\\nsource: redige\\nfichier: SVT_D_2015_sn_corrige.pdf",
-                 "sujet: SVT_D_2015_sn\\nsource: officiel\\nfichier: autre.pdf"):
+                 "sujet: SVT_D_2015_sn\\nsource: officiel\\nfichier: autre.pdf",
+                 # recueil : hors des années couvertes, autre série, ou donné comme officiel
+                 "sujet: SVT_D_2015_sn\\nsource: non_officiel\\nfichier: SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf",
+                 "sujet: SVT_D_2015_sn\\nsource: non_officiel\\nfichier: SVT_C_recueil_2010-2020_corrige_nonofficiel.pdf",
+                 "sujet: SVT_D_2015_sn\\nsource: officiel\\nfichier: SVT_D_recueil_2010-2020_corrige_nonofficiel.pdf"):
         p.write_text("---\n" + head.replace("\\n", "\n") + "\n---\n## Exercice 1\n**1.** Une réponse assez longue.\n",
                      encoding="utf-8")
         with pytest.raises(svt_sujets.SujetError):
@@ -94,6 +98,9 @@ def test_formats_refuses(tmp_path):
                  encoding="utf-8")
     c = svt_sujets.parse_corrige(p)
     assert c["exercices"][1]["source"] == "officiel" and c["exercices"][2]["source"] == "redige"
+    p.write_text("---\nsujet: SVT_D_2015_sn\nsource: non_officiel\nfichier: SVT_D_recueil_2010-2020_corrige_nonofficiel.pdf\n"
+                 "---\n## Exercice 1\n**1.** Une réponse assez longue.\n", encoding="utf-8")
+    assert svt_sujets.parse_corrige(p)["source"] == "non_officiel"
 
 
 def test_question_a_sous_questions_non_decoupees():
