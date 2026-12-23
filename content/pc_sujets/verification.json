@@ -388,6 +388,27 @@
   ],
   "relecteur": null
  },
+ "PC_D_2011_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2011_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2011_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.882,
+  "mots_retrouves_ocr": 0.975,
+  "mots_exacts_ocr": 0.939,
+  "mots_compares": 561,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : 1,4m/s, 8,2, 2.4, 4.2, mais présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 73-74), texte saisi avec filigrane de site",
+   "coquilles du sujet gardées : « dansl'eau », « Quel est l'abscisse », « 0, 64 μm »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2011_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2011_sn_sujet.pdf",
