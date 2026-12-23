@@ -595,6 +595,35 @@
   ],
   "relecteur": null
  },
+ "PC_D_2007_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2007_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2007_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.881,
+  "mots_retrouves_ocr": 0.959,
+  "mots_exacts_ocr": 0.942,
+  "mots_compares": 462,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (gros filigrane en diagonale) : zones de virage (6,2–7,6",
+   "3,1–4,4",
+   "8–10), phénophtaléine, prévoir, émise présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 30-31), texte saisi avec un filigrane de site en diagonale",
+   "chaque mot couvert relu à fort agrandissement",
+   "exercice 1 : tableau des zones de virage imprimé sans tiret (« 6,2 7,6 »), tiret ajouté entre les bornes",
+   "exercice 2 : formule imprimée « CH3-COO CH(CH3)-CH3 », tiret ajouté après COO",
+   "exercice 3 : graphe lu avec la montée jusqu'à 40 ms (graduations 10 et 50 visibles, intervalles [0",
+   "40ms] et [40ms",
+   "50ms] du texte)",
+   "coquilles du sujet gardées : « pH=f(t) » (pour pH=f(V)), « pH=13.6 », « à10A », « a circuler », « 0,54μm m », « 0, 8μm », « parait »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
  "PC_D_2007_sn": {
   "date": "2026-12-23",
   "pdf": "PC_D_2007_sn_sujet.pdf",
