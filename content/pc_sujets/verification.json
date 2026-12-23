@@ -1,19 +1,167 @@
 {
- "PC_D_2021_sn": {
+ "PC_C_2019_sn": {
   "date": "2026-12-22",
-  "pdf": "PC_D_2021_sn_sujet.pdf",
-  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2021_sn_sujet.pdf",
-  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
-  "accord_ocr": 0.855,
-  "mots_retrouves_ocr": 0.93,
-  "mots_compares": 454,
+  "pdf": "PC_C_2019_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2019_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.946,
+  "mots_retrouves_ocr": 0.997,
+  "mots_exacts_ocr": 0.976,
+  "mots_compares": 672,
   "ecarts_relus": [
-   "mots absents de l'OCR relus sur les captures (en-tête et formules surtout)",
-   "m = 40g lu 402 par l'OCR, relu 40g"
+   "mots absents de l'OCR (final, lui) et nombres 1.1, 1.3, 6,1 et exposants -19, -27 relus sur les captures agrandies (×3 et ×4)",
+   "tableau d'avancement (vide) de l'exercice 1 relu à part",
+   "formules relues"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "titre « EXERCICE 1 » : chiffre surchargé à l'impression (1 et 4 superposés), lu 1",
+   "exposant de e lu -19 (imprimé peu net, ressemble à -15)",
+   "exposant de E lu 4 (×4, peu net)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2020_sc": {
+  "date": "2026-12-22",
+  "pdf": "PC_C_2020_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2020_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.744,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.892,
+  "mots_compares": 601,
+  "ecarts_relus": [
+   "mots absents de l'OCR (diiode, distillée, ressort, série, son) et nombres 2.4, 90 relus sur les captures agrandies",
+   "tableau de l'exercice 1 relu à part",
+   "exposants -11, -2, 24 et formules relus"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "aucune"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2020_sn": {
+  "date": "2026-12-22",
+  "pdf": "PC_C_2020_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2020_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.745,
+  "mots_retrouves_ocr": 0.98,
+  "mots_exacts_ocr": 0.876,
+  "mots_compares": 685,
+  "ecarts_relus": [
+   "mots absents de l'OCR (police cursive mal lue : arrive, carré, intermédiaire, molaire, obtenir, repos, sur, travaux, vecteur) relus sur les captures agrandies",
+   "exposants -19, -31, -4 relus",
+   "tableau de l'exercice 5 relu à part",
+   "formules relues"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 : « masse m » suivi d'une marque peu nette après m (lu m)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2021_sc": {
+  "date": "2026-12-22",
+  "pdf": "PC_C_2021_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2021_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.964,
+  "mots_retrouves_ocr": 0.994,
+  "mots_exacts_ocr": 0.986,
+  "mots_compares": 505,
+  "ecarts_relus": [
+   "mots de l'en-tête absents de l'OCR relus sur la capture",
+   "nombres du tableau de l'exercice 1 et exposants de l'exercice 3 relus sur capture agrandie",
+   "tableau des ions relu à part",
+   "formules relues"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "aucune"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2021_sn": {
+  "date": "2026-12-22",
+  "pdf": "PC_C_2021_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2021_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.949,
+  "mots_retrouves_ocr": 0.997,
+  "mots_exacts_ocr": 0.986,
+  "mots_compares": 642,
+  "ecarts_relus": [
+   "mots absents de l'OCR (comportant, température) relus sur les captures",
+   "nombres du tableau de l'exercice 2 et du tableau de l'exercice 1 relus à part sur capture agrandie",
+   "formules relues"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "en-tête : série coupée au bord du scan (Mathématiques/T.M[?])",
+   "exercice 3 question 4 : mot « variat[?]s » masqué par une tache",
+   "exposant -2 des concentrations du tableau de l'exercice 1 peu net"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2020_sn": {
+  "date": "2026-12-22",
+  "pdf": "PC_D_2020_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2020_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.659,
+  "mots_retrouves_ocr": 0.962,
+  "mots_exacts_ocr": 0.8,
+  "mots_compares": 370,
+  "ecarts_relus": [
+   "police manuscrite mal lue par l'OCR (mots exacts 80 %) : tout le texte relu sur les captures agrandies",
+   "tableau des indicateurs relu à part"
   ],
   "tableaux_relus": true,
   "incertitudes": [
    "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "exposant de B = 2,25.10^-4 T lu sur une capture ×4, peu net"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2021_sc": {
+  "date": "2026-12-22",
+  "pdf": "PC_D_2021_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2021_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.974,
+  "mots_retrouves_ocr": 0.989,
+  "mots_compares": 456,
+  "ecarts_relus": [
+   "mots absents de l'OCR (en-tête) relus sur les captures",
+   "tableau des conditions initiales relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "figure (courbes n(alcool) = f(t)) non reproduite"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2021_sn": {
+  "date": "2026-12-22",
+  "pdf": "PC_D_2021_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2021_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.857,
+  "mots_retrouves_ocr": 0.96,
+  "mots_exacts_ocr": 0.929,
+  "mots_compares": 453,
+  "ecarts_relus": [
+   "mots absents de l'OCR relus sur les captures (en-tête et formules surtout)",
+   "m = 40g lu 402 par l'OCR, relu 40g",
+   "tableau des conditions initiales relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "photo de la page déformée",
    "« diode » et « On constante » sont des coquilles du sujet, gardées"
   ],
   "relecteur": null
