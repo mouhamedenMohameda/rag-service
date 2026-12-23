@@ -1,4 +1,27 @@
 {
+ "PC_C_2016_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2016_sc_corrige.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2016_sc_corrige.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.896,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.977,
+  "mots_compares": 776,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : oxyder, poids, 0,2, exposants 11/19/27/30, 78uU, 3.3 présents",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "pas de fichier sujet sur le serveur : l'énoncé est lu aux pages 1 et 2 du fichier PC_C_2016_sc_corrige.pdf, qui reproduit le sujet officiel scanné (en-tête, pieds de page Session Complémentaire 2016) avant le corrigé",
+   "coefficient de l'en-tête coupé au bord [?]",
+   "le nombre de masse A de l'isotope est imprimé comme un exposant peu net, lu A",
+   "puces (flèches) de la question 1.2 de l'exercice 5 rendues par •",
+   "« Quelle est le lieu » et « le nombre ces points » sont des coquilles du sujet, gardées"
+  ],
+  "relecteur": null
+ },
  "PC_C_2016_sn": {
   "date": "2026-12-23",
   "pdf": "PC_C_2016_sn_sujet.pdf",
