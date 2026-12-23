@@ -86,10 +86,10 @@ $$V_{t = 150\ \text{min}} = \frac{C_B - C_A}{t_B - t_A} = \frac{(3{,}7 - 1{,}7) 
 
 **1.2.** Le temps de demi-réaction $t_{1/2}$ est la durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale, ici quand $[AH] = \dfrac{[AH]_\infty}{2}$. D'après la courbe, $t_{1/2} \approx 70\ \text{min}$.
 
-**2.1.** *Complément BacUp (question non traitée dans le fichier).* La réaction de AH avec l'eau est limitée : l'acide acétylsalicylique est un acide faible.
+**2.1.** *Complément BacUp (non officiel).* Question non traitée dans le fichier. La réaction de AH avec l'eau est limitée : l'acide acétylsalicylique est un acide faible.
 $$AH + H_2O \rightleftharpoons A^- + H_3O^+$$
 
-**2.2.** *Complément BacUp.* $K_a = \dfrac{[A^-][H_3O^+]}{[AH]} \Rightarrow \dfrac{[A^-]}{[AH]} = \dfrac{K_a}{[H_3O^+]} = \dfrac{K_a}{10^{-pH}} = \dfrac{3{,}2 \times 10^{-4}}{10^{-2{,}5}} \approx 0{,}1$
+**2.2.** *Complément BacUp (non officiel).* $K_a = \dfrac{[A^-][H_3O^+]}{[AH]} \Rightarrow \dfrac{[A^-]}{[AH]} = \dfrac{K_a}{[H_3O^+]} = \dfrac{K_a}{10^{-pH}} = \dfrac{3{,}2 \times 10^{-4}}{10^{-2{,}5}} \approx 0{,}1$
 
 **3.1.** L'équivalence correspond au changement de couleur de l'indicateur coloré (virage), dont la zone de virage contient le pH à l'équivalence.
 
