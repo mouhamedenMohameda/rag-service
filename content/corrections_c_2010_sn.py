@@ -177,7 +177,7 @@ Donc $H$ coïncide avec le point $Q$, intersection de $(BK)$ et $(LC)$ : $Q = \o
 - $R = \operatorname{bar}\{(B ; -1) ; (C ; 2) ; (D ; 1) ; (A ; 3)\}$ ;
 - $S = \operatorname{bar}\{(C ; -1) ; (D ; 2) ; (A ; 1) ; (B ; 3)\}$.
 
-**c)** $PQRS$ étant un rectangle, il suffit de calculer deux côtés consécutifs.
+**c)** La rotation $r\left(O ; \dfrac{\pi}{2}\right)$ transforme $A$ en $B$, $B$ en $C$, $C$ en $D$, $D$ en $A$ et $I$ en $J$, $J$ en $K$, $K$ en $L$, $L$ en $I$ ; elle transforme donc la droite $(AJ)$ en $(BK)$, $(BK)$ en $(CL)$, $(CL)$ en $(DI)$ et $(DI)$ en $(AJ)$, d'où $P \mapsto Q \mapsto R \mapsto S \mapsto P$. Ainsi deux sommets consécutifs se correspondent par un quart de tour de centre $O$ : $PQRS$ est un carré de centre $O$. Il suffit donc de calculer un côté.
 
 D'après le barycentre et le théorème du milieu, on peut écrire : $\overrightarrow{KQ} = \dfrac{1}{5}\overrightarrow{KB}$ ; $\overrightarrow{PQ} = \dfrac{2}{5}\overrightarrow{BK}$, d'où $QP = 2KQ = \dfrac{2}{5}KB$. Or $KB = \sqrt{a^2 + \dfrac{a^2}{4}} = \dfrac{a\sqrt{5}}{2}$.
 
@@ -199,8 +199,10 @@ $$\sin\theta = \dfrac{BJ}{AJ} = \dfrac{\frac{a}{2}}{\frac{a\sqrt{5}}{2}} = \dfra
 
 $$\theta + \dfrac{\pi}{2}\ [2\pi], \quad \theta + \pi\ [2\pi], \quad \theta + \dfrac{3\pi}{2}\ [2\pi].$$
 """, note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 91-93). Coquilles du corrigé corrigées : en 3.b) il écrit « {A} = (CL)∩(DI) » pour {R} ; en 3.d) "
-           "« r₁ = r(R ; 1/2) » pour r(R ; π/2) ; en 5.c) l'aire est écrite « (a√5/2)² » pour (a√5/5)²."),
+           "« r₁ = r(R ; 1/2) » pour r(R ; π/2) ; en 5.c) l'aire est écrite « (a√5/2)² » pour (a√5/5)². "
+           "Complément en 5.c) : la preuve que PQRS est un carré (le corrigé le dit « rectangle » sans le démontrer)."),
    checks=[
+    "(lambda O: (lambda P, Q, R, S: close(O + I*(P - O), Q) and close(O + I*(Q - O), R) and close(O + I*(R - O), S) and close(Abs(P - Q)**2, Rational(1, 5)))(Rational(4, 5) + 2*I/5, Rational(3, 5) + 4*I/5, Rational(1, 5) + 3*I/5, Rational(2, 5) + I/5))((1 + I)/2)",
     "close((I - I/2)/(1 + I - I), I/2)",
     "close((I/2 + Rational(1, 2))/(1 - I/2), Rational(1, 5) + Rational(3, 5)*I)",
     "close((1 + I/2)/(1 - I/2), Rational(3, 5) + Rational(4, 5)*I)",

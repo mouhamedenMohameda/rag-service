@@ -155,10 +155,12 @@ $$(\overrightarrow{M\Omega}, \overrightarrow{MJ}) = (\overrightarrow{MM_1}, \ove
 
 **b)** $M$, $M_1$ et $M_2$ sont alignés $\iff (\overrightarrow{MM_1}, \overrightarrow{MM_2}) = 0\ [\pi] \iff (\overrightarrow{M\Omega}, \overrightarrow{MJ}) = 0\ [\pi] \iff M \in (\Omega J) \setminus \{\Omega ; J\}$.
 
+Pour $M = \Omega$, on a $M_1 = M$, et pour $M = J$, on a $M_2 = M$ : deux des trois points sont confondus, donc ils sont alignés. Le lieu cherché est donc la droite $(\Omega J)$ tout entière.
+
 **c)** On a $r_2 = t \circ r_1 \iff t = r_2 \circ r_1^{-1}$, d'où $t(M_1) = r_2 \circ r_1^{-1}(M_1) = r_2(M) = M_2$, c'est-à-dire $\overrightarrow{M_1M_2} = \overrightarrow{CK}$.
 
 Donc la distance $M_1M_2 = CK$ est constante et la droite $(M_1M_2)$ a une direction fixe, celle de $(CK)$.
-""", note="Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 95-96). En 5.b) le corrigé exclut Ω et J ; pour ces deux points, deux des trois points sont confondus.",
+""", note="Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 95-96). Complément en 5.b) : le corrigé exclut Ω et J ; pour ces deux points, deux des trois points sont confondus, donc le lieu est toute la droite (ΩJ).",
    checks=[
     "close(((Rational(1, 2)) - 1)/(0 - (Rational(1, 4) + sqrt(3)*I/4)), exp(-I*pi/3))",
     "close((1 - exp(-I*pi/3)*(Rational(1, 4) + sqrt(3)*I/4))/(1 - exp(-I*pi/3)), Rational(1, 4) - sqrt(3)*I/4)",

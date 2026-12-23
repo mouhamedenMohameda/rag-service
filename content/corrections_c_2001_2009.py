@@ -920,7 +920,7 @@ $\lim\limits_{n \to +\infty} V_n = \lim\limits_{n \to +\infty}(\ln 2 - 2U_{n+1})
 ])
 
 _add("bac-c-2008-sc-math-ex3", FN, r"""
-**1)** Étude de $f$.
+**1.** Étude de $f$.
 
 - $D_f = \mathbb{R}_+^* = ]0 ; +\infty[$.
 - Limites aux bornes : $\lim\limits_{x \to 0^+} f(x) = -\infty$ ; $\lim\limits_{x \to +\infty} f(x) = 0$.
@@ -972,7 +972,7 @@ D'après le tableau de variation de $\varphi_k$ et sa continuité sur $\mathbb{R
 
 **b)** $C_0 = (E)$ ; $C_{0,2} = (F)$ ; $C_{0,8} = (I)$.
 
-**4)** $M_k(x ; y)$ avec $x = \alpha_k$ et $y = f_k(\alpha_k) = \dfrac{\ln\alpha_k}{\alpha_k^2} - k\alpha_k$. Or $1 - k\alpha_k^3 - 2\ln\alpha_k = 0$, alors $k = \dfrac{1 - 2\ln\alpha_k}{\alpha_k^3}$ $\Rightarrow$
+**4.** $M_k(x ; y)$ avec $x = \alpha_k$ et $y = f_k(\alpha_k) = \dfrac{\ln\alpha_k}{\alpha_k^2} - k\alpha_k$. Or $1 - k\alpha_k^3 - 2\ln\alpha_k = 0$, alors $k = \dfrac{1 - 2\ln\alpha_k}{\alpha_k^3}$ $\Rightarrow$
 
 $$y = \dfrac{\ln\alpha_k}{\alpha_k^2} - \dfrac{1 - 2\ln\alpha_k}{\alpha_k^2} = \dfrac{3\ln\alpha_k - 1}{\alpha_k^2} = \dfrac{3\ln x - 1}{x^2}.$$
 
@@ -989,7 +989,7 @@ Donc l'équation cartésienne de $(\Gamma)$ est $y = \dfrac{3\ln x - 1}{x^2}$.
 ])
 
 _add("bac-c-2008-sc-math-ex4", SIM, r"""
-**1)** Figure illustrant les données et répondant à certaines questions : le carré $ABCD$, les points $E$, $F$, $G$, $H$, le carré $EFGH$, le centre $O$ et les points $I$, $J$, $K$, $L$ (figure du corrigé non reproduite).
+**1.** Figure illustrant les données et répondant à certaines questions : le carré $ABCD$, les points $E$, $F$, $G$, $H$, le carré $EFGH$, le centre $O$ et les points $I$, $J$, $K$, $L$ (figure du corrigé non reproduite).
 
 **2. a)** Comme $AE = \dfrac{1}{3}AB$ ; $BF = \dfrac{1}{3}BC$ et $AB = BC$, d'où $AE = BF$ ; or $\overrightarrow{AE} \neq \overrightarrow{BF}$, donc il existe une rotation unique $r$ telle que $A \mapsto B$ et $E \mapsto F$.
 
@@ -1037,7 +1037,7 @@ Or l'aire de $IJKL$ est $KJ^2$, où $KJ^2 = \dfrac{9}{169}CE^2 = \dfrac{9}{169}\
 ])
 
 _add("bac-c-2008-sc-math-ex5", SIM, r"""
-**1)** Figure illustrant les données et répondant à certaines questions : le triangle $ABC$, les points $D$ et $E$ (symétriques de $A$ et $B$ par rapport à $C$), le rectangle $ABDE$, le point $I$, un point $M$ de $(DE)$ et son image $M'$, le centre $\Omega$ de $f$ et les cercles de la question 4 (figure du corrigé non reproduite).
+**1.** Figure illustrant les données et répondant à certaines questions : le triangle $ABC$, les points $D$ et $E$ (symétriques de $A$ et $B$ par rapport à $C$), le rectangle $ABDE$, le point $I$, un point $M$ de $(DE)$ et son image $M'$, le centre $\Omega$ de $f$ et les cercles de la question 4 (figure du corrigé non reproduite).
 
 **2. a)** Comme $B \neq D$ et $B \neq A$, il existe une unique similitude directe $s_1$ de centre $B$ qui transforme $D$ en $A$.
 
@@ -1944,7 +1944,7 @@ $$\iff \dfrac{1}{2}I_n - \dfrac{1}{2} \times \left(-\dfrac{\pi^2}{12}\right) = \
 
 Donc $\lim\limits_{n \to +\infty} S_n = \lim\limits_{n \to +\infty} \left(2I_n + \dfrac{\pi^2}{6}\right) = \dfrac{\pi^2}{6}$.
 """, note=("Transcrit du corrigé officiel IPN (recueil 2012-2013, p. 131-134), conforme à l'énoncé corrigé (L_n = (−1)^(n+1) n!/2^(n+1), k_n avec ln f(x)). "
-           "Coquilles du corrigé corrigées : en A.3.c) il écrit −½·(ln(1 − x) + x)/(2x²) (un 2 de trop) ; en B.2.d) « ∫₀^β f = G(α) » est gardé ; en C.1.c) il note X₁ = ln(…) au lieu de x = ln X ; "
+           "Coquilles du corrigé corrigées : en A.3.c) il écrit −½·(ln(1 − x) + x)/(2x²) (un 2 de trop) ; en C.1.c) il note X₁ = ln(…) au lieu de x = ln X ; "
            "en C.2.b) il écrit « x ≥ 1 » pour n ≥ 1 ; en C.2.c) « on suppose lim h_n ≠ l_n » pour lim h_n = L_n ≠ 0 ; en D.3.a) le dénominateur 2i sin(x)e^{ix} devient 2i sin(−x)e^{ix} ; "
            "en D.4.b) l'étape « −½·(π² − 3π)/24 » est fausse : ∫₀^{π/2}(t²/π − t)dt = −π²/12, d'où le terme +π²/24 que le corrigé retrouve ensuite. "
            "Compléments : en A.3.a) le théorème utilisé est celui de Rolle (u(h) = u(0) = 0), la dérivabilité de u est précisée ; justifications des limites en C.2.a), c), d) ; tracé décrit en A.5."),
