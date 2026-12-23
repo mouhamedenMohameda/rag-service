@@ -1,18 +1,17 @@
 """Physique-chimie — corrigés des épreuves de 2021 dont l'énoncé est vérifié
 dans content/pc_sujets (le corrigé remplace alors le renvoi « tombé au bac »).
 
-Sources : les énoncés viennent tels quels de content/pc_sujets/PC_<série>_2021_<session>.md
-(vérifiés contre le PDF du sujet) ; les corrigés sont transcrits du fichier
-PC_<série>_2021_<session>_corrige.pdf servi par le site (corrigé d'enseignant,
-pas un barème du ministère).
+Énoncés : repris tels quels de content/pc_sujets/PC_<série>_2021_<session>.md
+(vérifiés contre le PDF du sujet).
 
-Règles :
-- le corrigé du fichier est transcrit, sans réécriture ;
-- une partie absente du fichier est rédigée par BacUp selon les habitudes des
-  correcteurs mauritaniens et marquée « *Complément BacUp (non officiel).* » ;
-- une erreur du fichier est corrigée dans le texte, signalée sur place
-  (« *Rectification BacUp* ») et décrite dans ``note`` ;
-- chaque application numérique est refaite dans CHECKS (fin de fichier).
+Corrigés, selon le fichier PC_<série>_2021_<session>_corrige.pdf servi par le site :
+- fichier sans restriction d'usage : corrigé transcrit (``source="fichier"``) ;
+  une partie absente est rédigée et marquée « *Complément BacUp (non officiel).* » ;
+- fichier dont l'auteur interdit la modification ou l'usage commercial, ou pas de
+  fichier : corrigé rédigé par BacUp selon les habitudes des correcteurs
+  mauritaniens (``source="bacup"``, marqué « *Corrigé BacUp (non officiel).* ») ;
+  le fichier ne sert qu'à vérifier les résultats, ses écarts vont dans ``note``.
+Chaque application numérique est refaite dans CHECKS (fin de fichier).
 
 Chargement (après simulation) :
     python scripts/load_enonces.py pc_corriges_2021 --apply
@@ -23,18 +22,26 @@ from pc_chapitres import AB, CIN, IND, LAP, ORG  # noqa: E402,F401
 
 ENONCES: dict[str, dict] = {}
 CORRECTIONS: dict[str, dict] = {}
+BACUP = "*Corrigé BacUp (non officiel).*"
 COMPLEMENT = "*Complément BacUp (non officiel).*"
 
 
-def _add(eid: str, enonce: str, correction: str, chapitre: str, chapitres=None, note: str = "") -> None:
-    note = ("Corrigé transcrit du fichier corrigé servi par le site, calculs vérifiés. " + note).strip()
+def _add(eid: str, enonce: str, correction: str, chapitre: str, source: str, chapitres=None, note: str = "") -> None:
+    if source == "bacup":
+        note = ("Corrigé BacUp (non officiel), vérifié par calcul et comparé au fichier corrigé du site. " + note).strip()
+        correction = BACUP + "\n\n" + correction.strip()
+    elif source == "fichier":
+        note = ("Corrigé transcrit du fichier corrigé du site (sans restriction d'usage), calculs vérifiés. " + note).strip()
+    else:
+        raise ValueError(source)
     ENONCES[eid] = {"chapitre": chapitre, "chapitres": list(chapitres or []), "enonce": enonce.strip() + "\n",
                     "note": note, "replace_ocr": True}
     CORRECTIONS[eid] = {"enonce": enonce.strip() + "\n", "correction": correction.strip() + "\n", "note": note}
 
 
 # ═══════════════════════════════ D 2021 — session normale ═════════════════════
-# Corrigé : PC_D_2021_sn_corrige.pdf (pages 3 à 5, « Prof : El Mokhtar Abdellahi MAHMATT »).
+# Fichier PC_D_2021_sn_corrige.pdf : corrigé d'enseignant dont l'auteur interdit la
+# modification et l'usage commercial → corrigés BacUp, vérifiés contre ce fichier.
 # L'exercice 3 est déjà rédigé dans pc_cinematique (bac-d-2021-sn-pc-ex3).
 
 _add("bac-d-2021-sn-pc-ex1", r"""
@@ -68,36 +75,34 @@ On donne : $E^0_{S_2O_8^{2-}/SO_4^{2-}} = 2{,}1\ V$ et $E^0_{I_2/I^-} = 0{,}6\ V
 
 **2.5.** Déterminer la composition du mélange à t=25s pour la courbe (a).
 """, r"""
-**1.1.** Deux facteurs cinétiques avec leur influence sur l'évolution d'une réaction chimique :
-- La concentration : la vitesse d'évolution d'une réaction chimique croît avec la concentration initiale de ses réactifs.
-- La température : en général, la vitesse d'évolution d'une réaction chimique croît avec la température. Une réaction est donc d'autant plus rapide que la température est plus élevée.
+**1.1.** Deux facteurs cinétiques :
+- la température : quand elle augmente, la réaction est plus rapide ;
+- la concentration initiale des réactifs : plus elle est grande, plus la réaction est rapide.
 
-**1.2.** La vitesse d'une réaction chimique diminue au cours du temps à cause de la diminution de la concentration des réactifs.
+**1.2.** Les réactifs sont consommés au fur et à mesure : leurs concentrations diminuent, les chocs efficaces entre réactifs deviennent moins fréquents et la vitesse de la réaction diminue.
 
-**2.1.** Les demi-équations et l'équation bilan de cette réaction :
-$$S_2O_8^{2-} + 2e^- = 2SO_4^{2-}$$
-$$2I^- = I_2 + 2e^-$$
-$$S_2O_8^{2-} + 2I^- \rightarrow 2SO_4^{2-} + I_2$$
+**2.1.** $E^0(S_2O_8^{2-}/SO_4^{2-}) > E^0(I_2/I^-)$ : l'ion peroxodisulfate oxyde l'ion iodure.
+- Réduction : $S_2O_8^{2-} + 2e^- \rightarrow 2SO_4^{2-}$
+- Oxydation : $2I^- \rightarrow I_2 + 2e^-$
+- Bilan : $S_2O_8^{2-} + 2I^- \rightarrow 2SO_4^{2-} + I_2$
 
-**2.2.** La vitesse instantanée de disparition de l'ion peroxodisulfate à $t = 75\ \text{s}$ (pente de la tangente à la courbe (b)) :
-$$V_d(t) = -\frac{d[S_2O_8^{2-}]}{dt} = -\frac{(1{,}25 - 8) \times 10^{-3}}{150} = 4{,}5 \times 10^{-5}\ \text{mol/L.s}$$
-*Rectification BacUp : le fichier écrit $4{,}5 \times 10^{-3}\ \text{mol/L.s}$ ; le quotient $6{,}75 \times 10^{-3} / 150$ vaut $4{,}5 \times 10^{-5}$.*
+**2.2.** La vitesse de disparition de $S_2O_8^{2-}$ à $t = 75\ \text{s}$ est l'opposé du coefficient directeur de la tangente à la courbe (b) en ce point. La tangente passe, d'après la figure, par les points $(0\ ;\ 8 \times 10^{-3}\ \text{mol/L})$ et $(150\ \text{s}\ ;\ 1{,}25 \times 10^{-3}\ \text{mol/L})$ :
+$$v_d(S_2O_8^{2-}) = -\frac{d[S_2O_8^{2-}]}{dt} = -\frac{(1{,}25 - 8) \times 10^{-3}}{150 - 0} = 4{,}5 \times 10^{-5}\ \text{mol.L}^{-1}.\text{s}^{-1}$$
+(valeur approchée : lecture graphique).
 
-Déduction de la vitesse de formation de l'ion $SO_4^{2-}$ à $t = 75\ \text{s}$ :
-$$\frac{V_d(S_2O_8^{2-})}{1} = \frac{V_f(SO_4^{2-})}{2} \Rightarrow V_f(SO_4^{2-}) = 2 \times V_d(S_2O_8^{2-}) = 2 \times 4{,}5 \times 10^{-5} = 9 \times 10^{-5}\ \text{mol/L.s}$$
-*Rectification BacUp : le fichier écrit $9 \times 10^{-3}$, suite de l'erreur précédente.*
+D'après l'équation bilan, il se forme deux ions $SO_4^{2-}$ quand un ion $S_2O_8^{2-}$ disparaît :
+$$v_f(SO_4^{2-}) = 2\,v_d(S_2O_8^{2-}) = 9 \times 10^{-5}\ \text{mol.L}^{-1}.\text{s}^{-1}$$
 
-**2.3.** Identification des courbes : comme $\theta_2 = 30\ °C$ (température plus élevée, réaction plus rapide), la courbe (a) correspond à l'expérience n°2 et, par la suite, la courbe (b) correspond à l'expérience n°1.
+**2.3.** Les deux expériences ne diffèrent que par la température. La réaction est plus rapide à $30\ °C$ : la concentration de $S_2O_8^{2-}$ y diminue plus vite. La courbe (a), qui décroît le plus vite, correspond donc à l'expérience 2 ($30\ °C$) et la courbe (b) à l'expérience 1 ($20\ °C$).
 
-**2.4.** Les mesures nécessaires à l'établissement de ces courbes ont été effectuées après avoir plongé l'échantillon à doser dans l'eau glacée pour bloquer la réaction.
+**2.4.** Le refroidissement brutal dans l'eau glacée (trempe) arrête pratiquement la réaction : la composition du prélèvement ne change plus pendant le dosage, qui donne donc la composition du mélange à l'instant du prélèvement.
 
-**2.5.** La composition du mélange à $t = 25\ \text{s}$ (courbe (a)) : on lit $[S_2O_8^{2-}]_r = 6 \times 10^{-3}\ \text{mol/L}$.
-$$[S_2O_8^{2-}]_d = [S_2O_8^{2-}]_0 - [S_2O_8^{2-}]_r = 10^{-2} - 6 \times 10^{-3} = 4 \times 10^{-3}\ \text{mol/L}$$
-$$[I^-]_d = 2 \times [S_2O_8^{2-}]_d = 2 \times 4 \times 10^{-3} = 8 \times 10^{-3}\ \text{mol/L}$$
-$$[I^-]_r = [I^-]_0 - [I^-]_d = 4 \times 10^{-2} - 8 \times 10^{-3} = 32 \times 10^{-3}\ \text{mol/L}$$
-$$[SO_4^{2-}]_f = 2 \times [S_2O_8^{2-}]_d = 2 \times 4 \times 10^{-3} = 8 \times 10^{-3}\ \text{mol/L}$$
-$$[I_2]_f = [S_2O_8^{2-}]_d = 4 \times 10^{-3}\ \text{mol/L}$$
-""", CIN, note="Le fichier corrigé donne 4,5.10^-3 et 9.10^-3 mol/L.s en 2.2 ; le calcul qu'il pose donne 4,5.10^-5 et 9.10^-5 : valeurs rectifiées et signalées dans le texte.")
+**2.5.** À $t = 25\ \text{s}$, la courbe (a) donne $[S_2O_8^{2-}] = 6 \times 10^{-3}\ \text{mol/L}$. La concentration d'ions $S_2O_8^{2-}$ qui ont réagi est donc $10^{-2} - 6 \times 10^{-3} = 4 \times 10^{-3}\ \text{mol/L}$, d'où, avec l'équation bilan :
+- $[S_2O_8^{2-}] = 6 \times 10^{-3}\ \text{mol/L}$ ;
+- $[I^-] = 4 \times 10^{-2} - 2 \times 4 \times 10^{-3} = 3{,}2 \times 10^{-2}\ \text{mol/L}$ ;
+- $[SO_4^{2-}] = 2 \times 4 \times 10^{-3} = 8 \times 10^{-3}\ \text{mol/L}$ ;
+- $[I_2] = 4 \times 10^{-3}\ \text{mol/L}$.
+""", CIN, "bacup", note="Le fichier corrigé du site écrit 4,5.10^-3 et 9.10^-3 mol/L.s en 2.2 alors que son propre calcul donne 4,5.10^-5 et 9.10^-5 ; les autres résultats concordent.")
 
 _add("bac-d-2021-sn-pc-ex2", r"""
 **Exercice 2 (5pts)**
@@ -122,36 +127,39 @@ _add("bac-d-2021-sn-pc-ex2", r"""
 
 **5.2.** Sachant que A est une amine primaire, écrire la formule semi-développée de l'amide et donner son nom.
 """, r"""
-**1.** Les noms systématiques des composés ainsi que leurs fonctions :
-- ① $CH_3-CH(OH)-CH_3$ : propan-2-ol (alcool secondaire) ;
-- ② $CH_3-CH_2-CH_2-CHO$ : butanal (aldéhyde) ;
-- ③ $CH_3-CO-CH_2-CH_3$ : butanone (cétone) ;
-- ④ $CH_3-COOH$ : acide éthanoïque (acide carboxylique).
+**1.**
+- ① $CH_3-CH(OH)-CH_3$ : propan-2-ol, alcool secondaire ;
+- ② $CH_3-CH_2-CH_2-CHO$ : butanal, aldéhyde ;
+- ③ $CH_3-CO-CH_2-CH_3$ : butanone, cétone ;
+- ④ $CH_3-COOH$ : acide éthanoïque, acide carboxylique.
 
-**2.** Les formules semi-développées d'un isomère de position et d'un isomère de fonction du composé ① :
-- isomère de position : $CH_3-CH_2-CH_2-OH$ ;
-- isomère de fonction : $CH_3-O-CH_2-CH_3$.
+**2.**
+- Isomère de position de ① (même chaîne, groupe $OH$ déplacé) : $CH_3-CH_2-CH_2-OH$, propan-1-ol.
+- Isomère de fonction de ① (même formule brute $C_3H_8O$, autre fonction) : $CH_3-O-CH_2-CH_3$, méthoxyéthane (étheroxyde).
+- Isomère de chaîne de ② (chaîne ramifiée) : $CH_3-CH(CH_3)-CHO$, 2-méthylpropanal.
 
-La formule semi-développée d'un isomère de chaîne du composé ② : $CH_3-CH(CH_3)-CHO$.
+**3.1.** C'est une estérification :
+$$CH_3-COOH + CH_3-CH(OH)-CH_3 \rightleftharpoons CH_3-COO-CH(CH_3)-CH_3 + H_2O$$
+E : $CH_3-COO-CH(CH_3)-CH_3$, éthanoate de 1-méthyléthyle.
 
-**3.1.** La formule semi-développée et le nom de E : $CH_3-COO-CH(CH_3)-CH_3$ : éthanoate de méthyléthyle.
+**3.2.** On obtient le même ester, par une réaction rapide et totale, avec un dérivé de l'acide éthanoïque :
+- le chlorure d'éthanoyle $CH_3-COCl$ ;
+- l'anhydride éthanoïque $(CH_3-CO)_2O$.
 
-**3.2.** Les noms de deux autres composés qui peuvent réagir avec le composé ① pour obtenir le même composé E :
-- chlorure d'éthanoyle ;
-- anhydride éthanoïque.
-
-**4.** L'équation bilan de la réaction :
-$$(CH_3-CH(OH)-CH_3 = CH_3-CO-CH_3 + 2H^+ + 2e^-) \times 5$$
-$$(MnO_4^- + 8H^+ + 5e^- = Mn^{2+} + 4H_2O) \times 2$$
+**4.** Le propan-2-ol, alcool secondaire, s'oxyde en cétone.
+$$(CH_3-CH(OH)-CH_3 \rightarrow CH_3-CO-CH_3 + 2H^+ + 2e^-) \times 5$$
+$$(MnO_4^- + 8H^+ + 5e^- \rightarrow Mn^{2+} + 4H_2O) \times 2$$
 $$5\,CH_3-CH(OH)-CH_3 + 2MnO_4^- + 6H^+ \rightarrow 5\,CH_3-CO-CH_3 + 2Mn^{2+} + 8H_2O$$
-{COMPLEMENT} Le composé organique obtenu, $CH_3-CO-CH_3$, est la propanone ; c'est une cétone.
+Le composé obtenu est la propanone $CH_3-CO-CH_3$ ; c'est une cétone.
 
-**5.1.** Les formules semi-développées possibles de A :
-- $CH_3-CH_2-NH_2$ ;
-- $CH_3-NH-CH_3$.
+**5.1.** L'acide éthanoïque apporte le groupe $CH_3-CO-$ (deux atomes de carbone). L'amide $C_4H_9ON$ en compte quatre : l'amine A contient donc deux atomes de carbone, $C_2H_7N$. Formules possibles :
+- $CH_3-CH_2-NH_2$ (éthanamine, amine primaire) ;
+- $CH_3-NH-CH_3$ (N-méthylméthanamine, amine secondaire).
 
-**5.2.** La formule semi-développée de l'amide et son nom : $CH_3-CO-NH-CH_2-CH_3$ : N-éthyléthanamide.
-""".replace("{COMPLEMENT}", COMPLEMENT), ORG, note="Le fichier ne donne pas le nom ni la fonction du produit de la question 4 : complément BacUp marqué.")
+**5.2.** Avec l'amine primaire $CH_3-CH_2-NH_2$, on forme d'abord l'éthanoate d'éthylammonium, qui perd une molécule d'eau quand on le chauffe :
+$$CH_3-COO^-\,CH_3-CH_2-NH_3^+ \rightarrow CH_3-CO-NH-CH_2-CH_3 + H_2O$$
+L'amide est $CH_3-CO-NH-CH_2-CH_3$ : N-éthyléthanamide.
+""", ORG, "bacup", note="Résultats conformes au fichier corrigé du site ; celui-ci ne nomme pas le produit de la question 4.")
 
 _add("bac-d-2021-sn-pc-ex4", r"""
 **Exercice 4 (5pts)**
@@ -186,42 +194,34 @@ La barre s'équilibre lorsque le ressort s'allonge de 1cm ; calculer alors l'int
 
 **3.2.** Déterminer la direction et le sens de la force électromagnétique $\vec{f}$ qui agit sur la barre MN animée de la vitesse V. Exprimer le module de cette force en fonction de V.
 """, r"""
-**1.1.** La direction et le sens de $\vec{B}$ :
-- direction : verticale ;
-- sens : d'après la règle de la main droite, on trouve $\vec{B}$ ascendant.
+**1.1.** La barre parcourue par le courant est soumise à la force de Laplace $\vec{F} = I\,\vec{MN} \wedge \vec{B}$. Pour que $\vec{F}$ soit horizontale et éloigne la barre du générateur, $\vec{B}$ doit être perpendiculaire au plan horizontal des rails : $\vec{B}$ est vertical, et la règle de la main droite appliquée au sens du courant de la figure 1 donne $\vec{B}$ dirigé vers le haut.
 
-**1.2.** L'intensité de la force électromagnétique : $\vec{F} = I\vec{d} \wedge \vec{B}$ or $\vec{d} \perp \vec{B} \Rightarrow F = IdB$ ; A.N : $F = 5 \times 20 \times 10^{-2} \times 0{,}5 = 0{,}5\ \text{N}$.
+**1.2.** $\vec{B}$ est perpendiculaire à la barre : $F = I\,d\,B = 5 \times 0{,}20 \times 0{,}5 = 0{,}5\ \text{N}$.
 
-**2.1.** La direction et le sens de $\vec{B}$ :
-- direction : horizontale ;
-- sens : d'après la règle de la main droite, on trouve $\vec{B}$ entrant.
+**2.1.** Pour que la barre glisse le long des rails verticaux, $\vec{F}$ doit être verticale : $\vec{B}$ est horizontal, perpendiculaire au plan des rails, et la règle de la main droite appliquée au sens du courant de la figure 2 donne $\vec{B}$ entrant dans le plan de la figure.
 
-**2.2.** La valeur minimale de l'intensité du courant $I_{min}$ : d'après la R.F.D, $\vec{P} + \vec{F} + \vec{R} = m\vec{a}$.
-On projette sur l'axe $\overrightarrow{y'y}$ : $-P + F = ma \Leftrightarrow a = \dfrac{F - P}{m} \geq 0 \Leftrightarrow \dfrac{IdB}{m} - g \geq 0 \Leftrightarrow I \geq \dfrac{mg}{dB}$
-$$I_{min} = \frac{0{,}04 \times 10}{0{,}2 \times 0{,}5} = 4\ \text{A}$$
+**2.2.** Forces sur la barre : son poids $\vec{P}$ (vers le bas), la force de Laplace $\vec{F}$ (vers le haut) et les réactions des rails, horizontales. La barre commence à monter quand $F \geq P$ :
+$$I\,d\,B \geq m\,g \Rightarrow I \geq \frac{m\,g}{d\,B} = \frac{0{,}040 \times 10}{0{,}20 \times 0{,}5} = 4\ \text{A}$$
+L'intensité minimale est $I_{min} = 4\ \text{A}$.
 
-**2.3.** L'intensité du courant I : à l'équilibre, $\vec{P} + \vec{F} + \vec{T} + \vec{R} = \vec{0}$.
-On projette sur $\overrightarrow{y'y}$ : $-P - T + F = 0 \Leftrightarrow -mg - Kx + IdB = 0 \Leftrightarrow I = \dfrac{mg + Kx}{dB}$ ; A.N : $I = \dfrac{0{,}04 \times 10 + 10 \times 0{,}01}{0{,}2 \times 0{,}5} = 5\ \text{A}$.
+**2.3.** À l'équilibre, le ressort allongé de $x = 1\ \text{cm}$ tire la barre vers le bas avec une tension $T = Kx$. Sur la verticale : $F - P - T = 0$, soit $I\,d\,B = m\,g + K\,x$ :
+$$I = \frac{m\,g + K\,x}{d\,B} = \frac{0{,}040 \times 10 + 10 \times 0{,}01}{0{,}20 \times 0{,}5} = 5\ \text{A}$$
 
-**3.1.** L'expression de e en fonction de V : $e = -\dfrac{d\phi}{dt}$ or $\phi = \vec{B} \cdot \vec{S} = BS\cos\theta$ avec $\theta = (\vec{B}, \vec{n}) = 0$ et $S = S_0 + xd$.
-$$\phi = B(S_0 + xd) \Leftrightarrow e = -Bd\frac{dx}{dt} = -BdV$$ ; A.N : $e = -0{,}5 \times 0{,}2 \times V = -0{,}1\,V$.
+**3.1.** Quand la barre descend de $x$, la surface du circuit traversée par $\vec{B}$ augmente : $S = S_0 + d\,x$ et $\phi = B\,(S_0 + d\,x)$ (normale orientée dans le sens de $\vec{B}$).
+$$e = -\frac{d\phi}{dt} = -B\,d\,\frac{dx}{dt} = -B\,d\,V = -0{,}5 \times 0{,}20 \times V = -0{,}1\,V$$
+$$i = \frac{e}{r} = -\frac{B\,d\,V}{r} = -0{,}05\,V$$
+$e$ et $i$ sont négatifs : le courant induit circule dans le sens opposé au sens choisi pour orienter le circuit, c'est-à-dire de N vers M dans la barre.
 
-L'expression de i en fonction de V : $i = \dfrac{e}{r} = -\dfrac{BdV}{r} = -0{,}05\,V$.
-Comme $e < 0$, le courant induit circule dans le sens contraire à celui choisi, c'est-à-dire de N vers M.
-
-**3.2.** La direction et le sens de $\vec{f}$ :
-- direction : verticale ;
-- sens : dirigée vers le haut.
-
-Le module de cette force en fonction de V : $f = idB = \dfrac{B^2d^2V}{r}$. A.N : $f = 5 \times 10^{-3}\,V$.
-""", IND, chapitres=[LAP])
+**3.2.** D'après la loi de Lenz, la force de Laplace due au courant induit s'oppose au mouvement qui lui donne naissance : $\vec{f}$ est verticale et dirigée vers le haut. Son module :
+$$f = |i|\,d\,B = \frac{B^2d^2V}{r} = \frac{0{,}5^2 \times 0{,}20^2}{2}\,V = 5 \times 10^{-3}\,V$$
+""", IND, "bacup", chapitres=[LAP], note="Les sens de B (questions 1.1 et 2.1) et du courant induit (3.1) dépendent des figures du sujet ; ils concordent avec le fichier corrigé du site. Valeurs numériques identiques à celles du fichier.")
 
 
 CHECKS = {
     "bac-d-2021-sn-pc-ex1": [
         "close((8 - Rational(125, 100))*10**-3/150, Rational(45, 10)*10**-5)",
         "close(2*Rational(45, 10)*10**-5, 9*10**-5)",
-        "close(10**-2 - 6*10**-3, 4*10**-3) and close(4*10**-2 - 8*10**-3, 32*10**-3)",
+        "close(10**-2 - 6*10**-3, 4*10**-3) and close(4*10**-2 - 8*10**-3, Rational(32, 10)*10**-2)",
     ],
     "bac-d-2021-sn-pc-ex4": [
         "close(5*20*10**-2*Rational(1, 2), Rational(1, 2))",
