@@ -32,6 +32,163 @@ def _add(eid, chapitre, enonce, chapitres=None, note=""):
                     "enonce": enonce.strip(), "note": (note + " " + SRC).strip(), "replace_ocr": True}
 
 
+# ════════════════════ 2006 — session normale ════════════════════
+_add("bac-c-2006-sn-math-ex1", CON, r"""
+**Exercice 1 (4 points)**
+
+Dans un plan muni d'un repère orthonormé direct $(O ; \vec{\imath}, \vec{\jmath})$, on considère la parabole $(P)$ de foyer $F(0, 2)$ et de directrice la droite $(D)$ d'équation : $y = 4$. On désigne par $(\Delta)$ la droite parallèle à $(D)$ et passant par le point $F$.
+
+**1.** Soit $M$ un point de $(P)$ d'ordonnée inférieure strictement à $2$ et $H$ le projeté orthogonal de $M$ sur $(\Delta)$.
+
+**a)** Montrer que : $MF - MH = 2$.
+
+**b)** En déduire que le cercle de centre $M$ et de rayon $MH$ est tangent au cercle de diamètre $[AB]$ où $A$ et $B$ sont les points d'intersection de $(P)$ avec la droite $(\Delta)$.
+
+**2. a)** Trouver une équation de $(P)$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$ puis tracer $(P)$.
+
+**b)** Soit $(D_m)$ une droite variable d'équation $y = mx + 2$ où $m$ est un paramètre réel. La droite $(D_m)$ coupe $(P)$ en $S$ et $T$. Montrer que le milieu $I$ de $[ST]$ appartient à une conique fixe $(P')$ dont on donnera une équation dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**3.** Soit l'ellipse $(E)$ d'excentricité $e = \dfrac{1}{3}$, de foyer $F(0, 2)$ et de directrice associée la droite $(D)$.
+
+**a)** Justifier que $(P)$ et $(E)$ n'ont aucun point commun.
+
+**b)** Trouver une équation de $(E)$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**c)** Déterminer les sommets de $(E)$, son deuxième foyer $F'$ et sa deuxième directrice $(D')$.
+
+**d)** Tracer $F'$, $(D')$ et $(E)$ dans le repère $(O ; \vec{\imath}, \vec{\jmath})$.
+""")
+
+_add("bac-c-2006-sn-math-ex2", SIM, r"""
+**Exercice 2 (5 points)**
+
+Dans le plan orienté, on considère le carré direct $ABCD$ de centre $O$. On désigne par $I$, $J$ et $K$ les milieux respectifs de $[AB]$, $[AD]$ et $[BC]$.
+
+**1.** Montrer qu'il existe un seul antidéplacement $f$ qui transforme $D$ en $A$ et $J$ en $I$. Vérifier que $f = S_{(DB)} \circ t_{\overrightarrow{JK}}$ où $t_{\overrightarrow{JK}}$ est la translation de vecteur $\overrightarrow{JK}$ et $S_{(DB)}$ est la réflexion d'axe $(DB)$.
+
+**2.** Caractériser l'antidéplacement $f$ :
+
+**a)** en décomposant convenablement la translation $t_{\overrightarrow{JK}}$ ;
+
+**b)** en exploitant l'écriture complexe de $f$ dans le repère orthonormé direct $(A ; \overrightarrow{AI}, \overrightarrow{AJ})$.
+
+**3.** Montrer que : $f(A) = B$.
+
+**4.** On pose : $g = S_{(AI)} \circ f$. Montrer que $g$ est un déplacement que l'on caractérisera.
+
+**5.** Soit $S$ la similitude directe qui transforme $D$ en $O$ et $C$ en $I$.
+
+**a)** Donner le rapport et un angle de $S$.
+
+**b)** Préciser $S\big[(BC)\big]$ et $S\big[(BD)\big]$ ; en déduire $S(B)$.
+
+**c)** Montrer que : $S(A) = J$.
+
+**d)** Soit $\Omega$ le centre de $S$. Montrer que les points $\Omega$, $I$, $B$ et $C$ sont cocycliques.
+
+**6. a)** Donner la nature de $S \circ S$ et préciser ses éléments caractéristiques.
+
+**b)** En déduire que $\Omega$ est le barycentre des deux points $(B, 1)$ et $(J, 4)$ puis construire $\Omega$.
+
+**7.** Soit $E$ le point du plan défini par : $\overrightarrow{BE} = 2\overrightarrow{BA}$ et soit $S'$ la similitude directe de centre $B$ qui transforme $C$ en $E$. Caractériser $S \circ S'$ et montrer que $\Omega E = 2\Omega D$ et que $(\Omega E) \perp (\Omega D)$.
+""")
+
+_add("bac-c-2006-sn-math-ex3", FN, r"""
+**Problème (11 points)**
+
+**Partie A**
+
+Soit $f$ la fonction de variable réelle $x$ définie par : $f(x) = \dfrac{e^x}{e^{2x} + 1}$ si $x \geq 0$ et $f(x) = \dfrac{-\ln(1 - x)}{2x}$ si $x < 0$. Soit $(C_f)$ sa courbe représentative dans un repère orthonormé direct $(O ; \vec{\imath}, \vec{\jmath})$ d'unité $2$ cm.
+
+**1.** Étudier la continuité de $f$ en $0$.
+
+**2.** Justifier que $f$ est dérivable sur $]-\infty, 0[$ et sur $[0, +\infty[$. Donner la valeur de la dérivée à droite de $0$.
+
+**3.** Soit $h$ un réel strictement négatif. On définit sur $]-\infty, 0]$ la fonction $u$ par : $u(x) = \left(\dfrac{\ln(1 - h) + h}{h^2}\right)x^2 - \ln(1 - x) - x$.
+
+**a)** En utilisant le théorème des accroissements finis, montrer qu'il existe un réel $c$ appartenant à $]h, 0[$ tel que : $\dfrac{\ln(1 - h) + h}{h^2} = \dfrac{1}{2(c - 1)}$.
+
+**b)** Prouver que : $\displaystyle\lim_{h \to 0^-} \dfrac{\ln(1 - h) + h}{h^2} = -\dfrac{1}{2}$.
+
+**c)** Prouver que $f$ est dérivable à gauche en $0$ et donner la valeur de la dérivée à gauche en $0$.
+
+**d)** $f$ est-elle dérivable en $0$ ?
+
+**4. a)** Calculer $f'(x)$ pour $x > 0$. En déduire le sens de variation de $f$ sur $[0, +\infty[$.
+
+**b)** Calculer $f'(x)$ pour $x < 0$.
+
+**c)** Pour $x \leq 0$, on pose : $v(x) = x + (1 - x)\ln(1 - x)$. Établir le tableau de variation de la fonction $v$ puis déterminer le signe de $f'(x)$ pour $x < 0$.
+
+**d)** Dresser le tableau de variation de $f$ en y précisant les limites de $f$ en $+\infty$ et en $-\infty$.
+
+**5.** Tracer la courbe $(C_f)$ dans le repère précédent $(O ; \vec{\imath}, \vec{\jmath})$.
+
+**Partie B**
+
+**1.** Justifier que $f$ possède des primitives sur $[0, +\infty[$.
+
+**2.** Soit la fonction $G$ définie sur $I = \left[\dfrac{\pi}{4}, \dfrac{\pi}{2}\right[$ par : $G(x) = \displaystyle\int_0^{\ln(\tan x)} f(t)\,dt$.
+
+**a)** Calculer $G\left(\dfrac{\pi}{4}\right)$ et $G'(x)$ pour tout $x$ de $I$.
+
+**b)** Prouver que : $\forall x \in I$, $G(x) = x - \dfrac{\pi}{4}$.
+
+**c)** Soit $\beta$ un réel positif ; justifier l'existence d'un unique réel $\alpha$ de $I$ tel que : $\beta = \ln(\tan\alpha)$.
+
+**d)** On suppose que si $\beta$ tend vers $+\infty$ alors $\alpha$ tend vers $\dfrac{\pi}{2}$. Calculer en cm², l'aire $A(\beta)$ de la partie du plan délimitée par la courbe $(C_f)$, l'axe des abscisses et les droites d'équations $x = 0$ et $x = \beta$, puis calculer $\displaystyle\lim_{\beta \to +\infty} A(\beta)$.
+
+**Partie C**
+
+Soit $g$ la restriction de $f$ sur $[0, +\infty[$.
+
+**1. a)** Montrer que $g$ réalise une bijection de $[0, +\infty[$ sur un intervalle $J$ que l'on déterminera.
+
+**b)** Tracer, dans le repère précédent $(O ; \vec{\imath}, \vec{\jmath})$, la courbe $(C_{g^{-1}})$ représentative de $g^{-1}$.
+
+**c)** Déterminer $g^{-1}(x)$ pour tout $x$ de $J$.
+
+**2.** Pour tout entier naturel non nul $n$, on considère les fonctions $h_n$ et $k_n$ définies sur $]-\infty, 0[$ par : $h_n(x) = \displaystyle\int_1^{f(x)} t(\ln t)^n\,dt$ et $k_n(x) = \displaystyle\int_1^{f(x)} t^n(\ln t)\,dt$.
+
+**a)** Calculer $h_1(x)$ et $\displaystyle\lim_{x \to -\infty} h_1(x)$.
+
+**b)** Montrer, à l'aide d'une intégration par parties, que pour tout entier naturel $n \geq 1$ : $h_{n+1}(x) = \dfrac{1}{2}[f(x)]^2\big[\ln(f(x))\big]^{n+1} - \dfrac{n + 1}{2}h_n(x)$ et $k_n(x) = \dfrac{1}{n + 1}[f(x)]^{n+1}\ln\big(f(x)\big) - \dfrac{1}{(n + 1)^2}\left([f(x)]^{n+1} - 1\right)$.
+
+**c)** Montrer, par récurrence sur $n$, que la fonction $h_n$ admet en $-\infty$ une limite finie non nulle $L_n$. Montrer que : $\forall n \in \mathbb{N}^*$, $L_n = (-1)^n\dfrac{n!}{2^{n+1}}$.
+
+**d)** Montrer que : $\displaystyle\lim_{x \to -\infty} k_n(x) = \dfrac{1}{(n + 1)^2}$.
+
+**Partie D**
+
+*Dans cette partie on se propose de calculer la limite de la suite $(S_n)$ définie ci-dessous.*
+
+Pour tout $n \geq 1$, posons $u_n = \dfrac{1}{(n + 1)^2}$ et $S_n = 1 + \displaystyle\sum_{i=1}^{n-1} u_i = 1 + \dfrac{1}{2^2} + \dfrac{1}{3^2} + \cdots + \dfrac{1}{n^2}$.
+
+On définit la fonction $\Phi$, dérivable sur $\left[0, \dfrac{\pi}{2}\right]$ et dont la fonction dérivée est continue sur $\left[0, \dfrac{\pi}{2}\right]$, par : $\Phi(t) = \dfrac{\frac{t^2}{\pi} - t}{\sin t}$ pour $t \in \left]0, \dfrac{\pi}{2}\right]$ et $\Phi(0) = -1$.
+
+**1.** Sans calculer $\Phi'(t)$, justifier l'existence d'un réel $M$ tel que : $|\Phi'(t)| \leq M$, $\forall t \in \left[0, \dfrac{\pi}{2}\right]$.
+
+**2.** Pour tout entier naturel non nul $n$, on pose : $I_n = \displaystyle\int_0^{\frac{\pi}{2}} \Phi(t)\sin\big((2n + 1)t\big)\,dt$.
+
+**a)** En intégrant par parties, montrer que : $I_n = \dfrac{-1}{2n + 1} + \dfrac{1}{2n + 1}\displaystyle\int_0^{\frac{\pi}{2}} \Phi'(t)\cos\big((2n + 1)t\big)\,dt$.
+
+**b)** Montrer alors que : $|I_n| \leq \dfrac{1}{2n + 1}\left(1 + \dfrac{\pi}{2}M\right)$ et en déduire que : $\displaystyle\lim_{n \to +\infty} I_n = 0$.
+
+**3.** Soit $x$ un réel de $\left]0, \dfrac{\pi}{2}\right]$ et soit $n$ un entier naturel non nul.
+
+**a)** Exprimer la somme $\displaystyle\sum_{k=1}^{n} e^{i(2kx)}$ en fonction de $n$ et $x$ (où $i$ est le nombre complexe vérifiant : $i^2 = -1$).
+
+**b)** En déduire que : $\displaystyle\sum_{k=1}^{n} \cos(2kx) = \dfrac{\sin\big((2n + 1)x\big)}{2\sin x} - \dfrac{1}{2}$.
+
+**4. a)** À l'aide de deux intégrations par parties, montrer que : $\forall k \in \mathbb{N}^*$, $\displaystyle\int_0^{\frac{\pi}{2}} \left(\dfrac{t^2}{\pi} - t\right)\cos(2kt)\,dt = \dfrac{1}{4k^2}$.
+
+**b)** Déduire que $S_n = 2I_n + \dfrac{\pi^2}{6}$ et calculer $\displaystyle\lim_{n \to +\infty} S_n$.
+""", chapitres=[IN, "Suites numériques"],
+     note=("Deux coquilles du sujet corrigées : en C.2.b) le scan imprime $k_n(x) = \\frac{1}{n+1}[f(x)]^{n+1} - \\dots$ sans le facteur "
+           "$\\ln(f(x))$ que donne l'intégration par parties ; en D.3.b) il écrit le second membre avec la variable $t$ au lieu de $x$. "
+           "La borne inférieure de $k_n$ (pâle) est lue 1, la seule compatible avec 2.b)."))
+
+
 # ════════════════════ 2007 — session normale ════════════════════
 _add("bac-c-2007-sn-math-ex1", CPLX, r"""
 **Exercice 1 (4 points)**
