@@ -463,7 +463,7 @@ A.N. : $\Phi_0 = 1000 \times 1{,}5 \times 10^{-2} \times \pi \times (10^{-2})^2 
 **3.3.** Le flux à travers la bobine varie au cours du temps : la bobine est le siège d'une f.é.m. d'induction
 $$e = -\frac{d\Phi}{dt} = NB_aS\omega\sin\omega t$$
 Sa valeur maximale : $e_m = NB_aS\omega = 4{,}71 \times 10^{-3} \times 4\pi = 5{,}92 \times 10^{-2}\ \text{V}$.
-""", LAP, "fichier", chapitres=[IND], note="Écart corrigé en 3.2 : à t = 0,25 s, ωt = π et cos π = −1, donc Φ = −4,71.10^-3 Wb (le fichier donne +4,7.10^-3 Wb). Les schémas des champs sont décrits en mots.")
+""", IND, "fichier", chapitres=[LAP], note="Écart corrigé en 3.2 : à t = 0,25 s, ωt = π et cos π = −1, donc Φ = −4,71.10^-3 Wb (le fichier donne +4,7.10^-3 Wb). Les schémas des champs sont décrits en mots.")
 
 
 # ═══════════════════════════════ C 2010 — session normale ═════════════════════

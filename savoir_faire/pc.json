@@ -1123,6 +1123,7 @@
     "demi\\-reaction",
     "t_\\s*1/2",
     "temps de demi-?reaction",
+    "temps de (la )?demi[\\s-]+reaction",
     "\\bt_\\s*1/2\\b"
    ],
    "sauf": [],
@@ -1313,6 +1314,7 @@
     "isomere",
     "nomenclature",
     "semi\\-developpee",
+    "semi[\\s-]+developpees?",
     "formule\\s*brute",
     "\\bnom (systematique|de|du|des)\\b",
     "\\bnommer (le|les|ce|ces|cet|cette) (compose|produit|ester|alcool|acide|amine|amide|aldehyde|cetone|molecule)s?|\\bnommer [a-e]\\b",
@@ -1438,6 +1440,7 @@
     "\\brendement\\b",
     "constante d.equilibre",
     "composition (du melange )?a l.equilibre",
+    "composition molaire du melange a l.equilibre",
     "etat d.equilibre (chimique|du systeme chimique|final)",
     "deplacer l.equilibre",
     "elimination de l.eau",
