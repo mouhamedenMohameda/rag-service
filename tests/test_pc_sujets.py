@@ -90,8 +90,14 @@ def test_ids_uniques_et_format():
         assert r["chapitre"] in pc_sujets.CHAPITRES
 
 
+def _avec_exercice_libre(path) -> bool:
+    """Le fichier garde au moins un exercice non renvoyé vers content/."""
+    return any(l.startswith("## Exercice") and " = " not in l
+               for l in path.read_text(encoding="utf-8").splitlines())
+
+
 def test_sans_fiche_pas_charge(tmp_path):
-    src = _files()[0]
+    src = next(p for p in _files() if _avec_exercice_libre(p))
     shutil.copy(src, tmp_path / src.name)
     assert pc_sujets.rows(tmp_path) == []
     fiches = pc_sujets.load_verification(DIR)
@@ -116,7 +122,8 @@ def test_erreurs_de_format(tmp_path):
 
 
 def test_remplace_la_pc_non_verifiee_de_la_meme_epreuve():
-    s = pc_sujets.sujets()[0]
+    # une épreuve qui garde un exercice sans corrigé dans content/
+    s = next(s for s in pc_sujets.sujets() if any(not e["ref"] for e in s["exercices"]))
     sess = "normale" if s["session"] == "sn" else "complementaire"
     base = {"filiere_id": s["serie"], "annee": s["annee"], "session": sess, "matiere_id": "pc",
             "ennonce_complet": "texte OCR", "correction": "1) x", "validated_by_admin": True}
