@@ -98,8 +98,6 @@ Les ovules recombinés n1 b2 et n2 b1, fécondés par n2 b2, donnent ces deux ph
 **c)** Les récepteurs de Z sont sur les terminaisons de F, donc **avant** la synapse : l'**hypothèse 1 est confirmée**. Z diminue ou empêche la libération du neurotransmetteur excitateur : c'est une **inhibition présynaptique**.
 
 ## Exercice 4
-@lire [?]-Analysez => 1-Analysez
-@lire [?]-Deduisez => 2-Deduisez
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Le manuel Essebil (SN 7D et C, tome 2) reproduit l'énoncé mais sans corrigé correspondant. Les valeurs du tableau 1 sont élevées par rapport à la natrémie réelle (environ 3,3 g/l) : on raisonne sur leurs variations. Numéros coupés au bord du scan rétablis.
 **1.** La quantité de sodium dans l'urine varie dans le même sens que celle du plasma. Après un repas très salé, les deux augmentent (10 et 13 g/l au lieu de 7 et 10 g/l). Après un régime sans sel, le sodium plasmatique baisse (4 g/l) et l'urine n'en contient **plus du tout**.
 
@@ -113,19 +111,6 @@ Les ovules recombinés n1 b2 et n2 b1, fécondés par n2 b2, donnent ces deux ph
 
 ## Exercice 5
 @fig 1 p2 518,366,832,575 sauf 779,496,795,508;781,513,794,525 | Grille de mots croisés | 1- Relie
-@lire [?]- Relie => 1- Relie
-@lire [?]- gonadostimuline => 2- gonadostimuline
-@lire [?]- Substance libérée => 3- Substance libérée
-@lire [?]- Cellules => 4- Cellules
-@lire [?]- Organe => 5- Organe
-@lire [?]- Elément => 6- Elément
-@lire [?]- Substance secrétée => 7- Substance secrétée
-@lire [?]- Partie => 8- Partie
-@lire [?]- Gonadostimuline => 9- Gonadostimuline
-@lire [?]0-Les => 10-Les
-@lire [?]1- Lieu => 11- Lieu
-@lire [?]2-Caractère du reflexe m[?]otatique => 12-Caractère du reflexe myotatique
-@lire [?]B : => NB :
 @note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Mot 7 : GLUCAGON et non INSULINE, car le croisement avec SANG impose un G en 6e position. Sur la grille du sujet, le numéro 6 est imprimé deux fois : le premier désigne en réalité le 5 (PANCRÉAS). Numéros coupés au bord du scan rétablis ; marques manuscrites effacées de la figure.
 **1.** **NERF** (horizontal, 4 lettres)
 
@@ -197,10 +182,6 @@ Pour la définition **7**, l'insuline est aussi sécrétée par les îlots de La
 @fig 1 p2 520,920,840,1080 | Document 1 : hormones H1 et H2, structures S1 et S2 | 1- Complétez
 @fig 2 p3 356,111,874,234 | Document 2 : évènements A, B et C | 1- Identifiez
 @fig 3 p3 388,287,874,467 | Document 3 (noté 2 sur la figure) : hormones ovariennes sans et avec pilule combinée | 1- Montrez
-@lire [?]-Afin => A-Afin
-@lire [?] Complétez => 1- Complétez
-@lire [?] Précisez les interactions => 2- Précisez les interactions
-@lire hormones H1, [?]. => hormones H1, H2.
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Numéros coupés au bord du scan rétablis. Question B.4 : dessin relu sur la copie plus nette du manuel Essebil (SN 7D et C, tome 2) ; l'élément 2 y contient des chromosomes à deux chromatides et l'élément 1 des chromosomes à une chromatide.
 **A.**
 

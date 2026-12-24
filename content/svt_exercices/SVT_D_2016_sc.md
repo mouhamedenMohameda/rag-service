@@ -33,7 +33,6 @@
 **5.** L'application est la **vaccination** (vaccin BCG). Elle est **préventive** et **spécifique**, avec une protection **durable** mais qui met du temps à s'installer.
 
 ## Exercice 4
-@lire [?]- Dans une ruche => 4- Dans une ruche
 @note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). D'après le manuel Essebil (SN 7D et C, tome 1), complété. Numéro coupé au bord du scan rétabli.
 @calc Eq(Rational(32,2), 16)
 **1.**
@@ -67,21 +66,6 @@ Un mâle haploïde ne produit qu'un seul type de spermatozoïde. La reine a donc
 
 ## Exercice 5
 @fig 1 p2 722,858,852,935 | Réponse de la structure C (courbe à deux pics a et b) | 5-1- Identifiez
-@lire [?]- On porte des stimulations sur deux => A- On porte des stimulations sur deux
-@lire [?]es résultats => Les résultats
-@lire [?]-Représentez => 1-Représentez
-@lire de [?]éponses => de réponses
-@lire [?] -Identifiez => 2-Identifiez
-@lire [?] - Déduisez => 3- Déduisez
-@lire [?]-Donnez => 4-Donnez
-@lire [?]-On porte une stimulation => 5-On porte une stimulation
-@lire [?]-2- Expliquez => 5-2- Expliquez
-@lire [?]- On stimule => B- On stimule
-@lire une [?]éponse => une réponse
-@lire [?]a 2e => La 2e
-@lire [?]orsque => Lorsque
-@lire les [?]êmes => les mêmes
-@lire [?]n diminue => On diminue
 @lire de la [?] stimulation => de la 2e stimulation
 @note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Conforme au manuel Essebil (SN 7D et C, tome 2), complété et rédigé. Numéros et mots coupés au bord du scan rétablis. Le sujet écrit « stimulation luminaire » : il s'agit sans doute d'une coquille (l'obtention de deux pics suppose une intensité suffisante pour exciter les deux groupes de fibres).
 **A.**
@@ -124,14 +108,6 @@ La courbe décroît vite, puis de plus en plus lentement jusqu'au palier.
 
 ## Exercice 6
 @fig 1 p3 665,494,872,706 | Fréquence cardiaque et volume de sang éjecté à chaque battement | 1-Calculez
-@lire en fonc[?] besoins => en fonction des besoins
-@lire [?]-Expliquez ces => 3-Expliquez ces
-@lire [?]-Representez => 4-Representez
-@lire [?]- Déduisez => 5- Déduisez
-@lire [?]-En utilisant => 6-En utilisant
-@lire [?]-Calculez => 1-Calculez
-@lire [?]-Analysez => 2-Analysez
-@lire [?]- Expliquez l'utilité => 3- Expliquez l'utilité
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Numéros et mots coupés au bord du scan rétablis. Valeurs du document lues à 5 % près : les débits sont approchés.
 @calc Eq(80*105, 8400)
 @calc Eq(130*130, 16900)
@@ -178,10 +154,6 @@ La courbe décroît vite, puis de plus en plus lentement jusqu'au palier.
 
 ## Exercice 7
 @fig 1 p3 720,755,872,892 | Arbre généalogique de la famille de Pascal | 1-l'allèle
-@lire [?]-l'allèle => 1-l'allèle
-@lire [?]-La mesure => 2-La mesure
-@lire la [?]amille => la famille
-@lire [?]-En France => 3-En France
 @note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). D'après le manuel Essebil (SN 7D et C, tome 1), complété. Numéros et mots coupés au bord du scan rétablis. Question 3.b : le mari de la sœur est supposé sain et sans lien de parenté.
 @calc Eq(Rational(1,20)*Rational(1,20)*Rational(1,4), Rational(1,1600))
 @calc Eq(Rational(2,3)*Rational(1,20)*Rational(1,4), Rational(1,120))

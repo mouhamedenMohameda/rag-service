@@ -8,28 +8,6 @@
 @calc Eq(18/Rational(3,10), 60)
 @calc Eq(36/Rational(6,10), 60)
 @calc Eq(54/Rational(9,10), 60)
-@lire sont indi[?] dans => sont indiquées dans
-@lire Fibre [?] Intensité => Fibre B Intensité
-@lire Fibre [?] Durée ; [?] => Fibre B Durée (ms) ; 15 ; 10 ; 7 ; 5 ; 3 ; 2 ; 1
-@lire [?]-Tracer => 1-Tracer
-@lire [?]-Définir => 2-Définir
-@lire [?]-Déterminer => 3-Déterminer
-@lire ([?]5pt) => (1.5pt)
-@lire [?]-Comparer => 4-Comparer
-@lire [?]u temps t2 => Au temps t2
-@lire ([?]R1 => (R1
-@lire [?]-Expliquer => 1-Expliquer
-@lire [?]-Analysez => 2-Analysez
-@lire [?]-Comparez => 3-Comparez
-@lire [?] l'aide => A l'aide
-@lire s[?] fibre => sur la fibre
-@lire à [?]ois => à trois
-@lire A, [?] et C => A, B et C
-@lire [?]citatrices => excitatrices
-@lire [?]-A = 18mm => S2-A = 18mm
-@lire [?]es enregistrements => Les enregistrements
-@lire [?]-Montrez => 4-Montrez
-@lire (1p[?]) => (1pt)
 **A.**
 
 **1.** On porte la durée (ms) en abscisse et l'intensité en ordonnée, puis on place les points des deux tableaux. On obtient deux courbes décroissantes qui deviennent horizontales : à 1,5 mV pour A et à 1 mV pour B. La courbe de B est au-dessous de celle de A.
@@ -76,14 +54,6 @@ La distance double puis triple, et le temps aussi. La vitesse est la même parto
 
 ## Exercice 2
 @fig 1 p1 562,632,722,800 sauf 639,716,660,737;702,720,722,738;592,748,611,771 | Interactions hormonales de la fonction reproductrice | 1-Identifiez
-@lire [?]e document => Le document
-@lire [?]ntre => entre
-@lire (chez [?] homme => (chez l'homme
-@lire [?]-Identifiez => 1-Identifiez
-@lire [?]-Nommez => 2-Nommez
-@lire [?]-Quel => 3-Quel
-@lire [?]-Précisez les actions => 4-Précisez les actions
-@lire [?]-Précisez les effets => 5-Précisez les effets
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Le scan est coupé à droite : numéros et mots rétablis ; la cellule Z et l'hormone H7 ne sont pas visibles, elles sont déduites du schéma. À valider par un professeur.
 **1.**
 
@@ -111,20 +81,6 @@ H2 agit sur X et sur F : c'est la FSH. H3 agit sur Y et sur Z : c'est la LH. H5 
 
 ## Exercice 3
 @fig 1 p1 598,828,728,912 | Pédigrée de la famille | 1-Exploitez les
-@lire [?]'arbre => L'arbre
-@lire [?]-Exploitez les => 1-Exploitez les
-@lire [?]fin de lever => Afin de lever
-@lire [?]n procède => on procède
-@lire [?]urs enfants => leurs enfants
-@lire C ; [?] => C ; D et E
-@lire a1 ; 1 ; 2 ; 1 ; [?] => a1 ; 1 ; 2 ; 1 ; coupé sur le scan
-@lire a2 ; 0 ; 0 ; 0 ; [?] => a2 ; 0 ; 0 ; 0 ; coupé sur le scan
-@lire [?]-Exploitez ces => 2-Exploitez ces
-@lire et [?]énotype => et le génotype
-@lire [?]-Calculez => 3-Calculez
-@lire fœtus III[?] soit => fœtus III5 soit
-@lire [?]-Que devient => 4-Que devient
-@lire si III[?] est => si III5 est
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Le scan est coupé à droite : numéros et mots rétablis ; les résultats D et E, le mari de II4 et le fœtus III5 ne sont pas visibles, les réponses 2.c, 3 et 4 les supposent. L'individu III4, coupé lui aussi, n'est pas utilisé dans le calcul du risque. À valider par un professeur.
 @calc Eq(Rational(1,2)*Rational(1,4), Rational(1,8))
 @calc Eq(Rational(1,2)*Rational(1,2), Rational(1,4))

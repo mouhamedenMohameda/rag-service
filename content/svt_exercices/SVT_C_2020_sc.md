@@ -15,7 +15,6 @@ Avec 2 paires d'autosomes et une paire de chromosomes sexuels, 2n = 6.
 
 ## Exercice 2
 @fig 1 p1 486,396,729,508 | Coupes de testicules A, B et C, repères 1 à 8 | (Document
-@lire non fécon[?] jours => non fécond de 28 jours
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Coupes B et C interprétées à partir d'un scan peu net et coupé à droite ; « fécond de 28 » est rétabli en B.1, car le mot est coupé au bord du scan. À valider par un professeur.
 **A.**
 
@@ -55,8 +54,6 @@ Avec 2 paires d'autosomes et une paire de chromosomes sexuels, 2n = 6.
 - pendant la phase lutéale, avec la progestérone, rétrocontrôle **négatif**.
 
 ## Exercice 3
-@lire Tous les [?] de la F1 => Tous les individus de la F1
-@lire femelle de F[?] mâle => femelle de F1 avec un mâle
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Deux mots coupés au bord du scan sont rétablis (« individus », « F1 avec un »). La distance calculée est d'environ 10 cM.
 @calc Eq(300 + 10 + 11 + 99, 420)
 @calc Eq(2*Rational(10 + 11, 420), Rational(1,10))

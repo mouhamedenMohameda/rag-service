@@ -46,8 +46,6 @@
 ## Exercice 2
 @fig 1 p1@bis 660,686,877,809 | Document 3 : muscle M et électrodes R1 et R2 | 3- Analysez
 @fig 2 p1@bis 91,680,302,829 | Document 4 : enregistrements a et b, temps L1, L2 et L3 | 3- Analysez
-@lire (1.[?]) => (1.5pt)
-@lire Eff[?] => Effecteur
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Mots coupés au bord du scan rétablis. Question 5 : 1 ms divisée par 0,5 ms donne 2 synapses au plus ; comme L3 comprend aussi le temps de conduction, on retient une seule synapse, comme pour tout réflexe myotatique. À valider par un professeur.
 @calc Eq(1 - Rational(1,2), Rational(1,2))
 **1.** C'est un **réflexe myotatique** (achilléen) : le muscle étiré par la percussion du tendon se contracte. C'est un réflexe **inné, involontaire, rapide, stéréotypé et inéluctable**.

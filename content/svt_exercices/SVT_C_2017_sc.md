@@ -1,7 +1,5 @@
 ## Exercice 1
 @fig 1 p1 494,90,749,184 | Structures a, b et c du cycle ovarien | 1- Donner
-@lire se dérouler [?] apports => se dérouler sans apports
-@lire par des e[?] placentaires => par des extraits placentaires
 @note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Mots coupés au bord du scan rétablis. Partie B conforme à un exercice semblable du manuel Essebil (SN 7D et C, tome 2). La structure c est coupée à droite et le sujet n'y met pas de repères : la légende donne les parties d'un follicule mûr.
 **A.**
 

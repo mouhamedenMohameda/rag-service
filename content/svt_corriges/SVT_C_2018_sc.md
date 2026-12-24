@@ -42,6 +42,6 @@ sans_reponse: exercice 1, fibre B (durées coupées sur le scan, valeurs suppos�
 
 **2. c-** D'après les colonnes lisibles et le pédigrée (les colonnes D et E sont coupées sur le scan) : A et C : II1 (homme sain, XN Y) et III3 (fœtus, garçon sain, XN Y), un seul allèle a1 ; B : III2 (fille saine, XN XN), deux allèles a1 ; II2 (mère saine conductrice, XN Xm) : un allèle a1 et un allèle a2 (colonne D ou E) ; III1 (garçon malade, Xm Y) : un seul allèle a2 (colonne D ou E).
 
-**3.** Avant l'électrophorèse : la mère II2 est conductrice (XN Xm), puisque son fils III1 est malade, et le père II1 est sain (XN Y). Le fœtus est malade s'il est un garçon (1/2) et s'il reçoit Xm de sa mère (1/2) : risque = 1/2 × 1/2 = 1/4. (L'électrophorèse montre que le fœtus III3 n'a que l'allèle normal : il sera sain.)
+**3.** Le fœtus III5 est l'enfant de II4, fille saine de I1 (XN Y) et de I2 (XN Xm). II4 est conductrice avec une probabilité de 1/2 ; son mari, coupé sur le scan, est supposé sain. Une mère conductrice et un père sain ont un enfant malade dans 1 cas sur 4 : risque = 1/2 × 1/4 = 1/8.
 
-**4.** a- Si III3 est un garçon, il reçoit son unique X de sa mère conductrice : risque = 1/2. b- Si c'est une fille, elle reçoit XN de son père : elle ne peut pas être malade : risque nul (elle a une chance sur deux d'être conductrice).
+**4.** a- Si III5 est un garçon : risque = 1/2 (mère conductrice) × 1/2 (elle transmet Xm) = 1/4. b- Si c'est une fille, elle reçoit XN de son père sain : risque nul.

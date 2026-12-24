@@ -64,7 +64,6 @@ Le rejet est transmis par les lymphocytes et non par les anticorps du sérum : c
 **b)** On greffe à une souris de la peau de cobaye : elle la rejette. Quelques semaines plus tard, on lui greffe de nouveau de la peau du même donneur : le second rejet est **nettement plus rapide**. Une souris témoin, greffée pour la première fois, rejette au rythme lent. L'organisme a gardé des lymphocytes T mémoire : il existe une **mémoire immunitaire**.
 
 ## Exercice 3
-@lire ([?]pt) => (1pt)
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Gènes supposés autosomiques : le sujet ne donne pas le sexe des descendants. Question 5 : sans crossing-over chez le mâle, comme toujours chez la drosophile.
 @calc Eq(29+31+222+218, 500)
 @calc Eq(Rational(29+31,500)*100, 12)

@@ -1,9 +1,6 @@
 ## Exercice 1
 @fig 1 p1 648,140,732,226 | Paire d'autosomes portant les allèles A, a et b, B | (Document
 @fig 2 p1 625,266,706,336 | Pédigrée de la famille, individus 1 à 5 | (Pédigrée
-@lire [?]. Donnez => 3- Donnez
-@lire [?]-Discutez => 1-Discutez
-@lire [?]- Le résultat => 2- Le résultat
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Numéros coupés au bord du scan rétablis. La distance entre les gènes n'est pas donnée : résultats exprimés avec p, la proportion de gamètes recombinés.
 @calc Eq(simplify((1-Symbol('p'))/2 + Symbol('p')/4 + (1-Symbol('p'))/4 + Symbol('p')/2 + (1-Symbol('p'))/4 + Symbol('p')/4), 1)
 **A.**
@@ -50,15 +47,6 @@ La fille 5 est saine et n'a qu'un type d'ADN : elle est homozygote.
 ## Exercice 2
 @fig 1 p1 560,416,736,560 | Document 1 : substances A et B dans les urines de Mme S | (Document 1
 @fig 2 p1 548,588,730,696 | Document 2 : figures a et b, repères 1 à 4 | (Document 2
-@lire [?]- L'urine => A- L'urine
-@lire [?]- En justifiant => 1- En justifiant
-@lire [?]-Comment => 2- Comment
-@lire [?]- En utilisant => 3- En utilisant
-@lire [?]- Le document 2 => B- Le document 2
-@lire [?]-Légendez => 1- Légendez
-@lire [?]-Expliquez le mécanisme => 2- Expliquez le mécanisme
-@lire [?]-Citez => 3- Citez
-@lire [?]-Expliquez comment => 4- Expliquez comment
 @note Corrigé BacUp, non officiel (aucun corrigé officiel trouvé). Lettres et numéros coupés au bord du scan rétablis. Légende du document 2 conforme au corrigé du manuel Essebil (SN 7D et C, tome 2).
 **A.**
 
@@ -94,13 +82,6 @@ La fille 5 est saine et n'a qu'un type d'ADN : elle est homozygote.
 
 ## Exercice 3
 @fig 1 p1 520,815,730,932 | Document 3 : neurone A, terminaisons A1 à A7, oscilloscopes O1 et O2 | (Document 3
-@lire [?]-Classez => 1- Classez
-@lire [?] stimule isolement => 2- On stimule isolement
-@lire [?]-On stimule simultanément les 7 => 3- On stimule simultanément les 7
-@lire [?]eprésentez, en => Représentez, en
-@lire [?] On stimule simultanément 6 => 4- On stimule simultanément 6
-@lire [?] avec justification => Précisez, avec justification
-@lire doit enregistrer [?] => doit enregistrer en O1.
 @note Corrigé BacUp, non officiel (aucun corrigé trouvé). Le bas et le bord gauche du scan sont coupés : la numérotation, « Précisez » et « en O1 » sont rétablis par BacUp. Le document 3 est très pâle : le classement structural (question 1.a) est à vérifier par un professeur sur un meilleur scan. Le sujet nomme le même neurone A puis M.
 @calc Eq(8 - 3 + 7 + 10 - 4 - 3 + 5, 20)
 @calc Eq(-68 + 20, -48)
