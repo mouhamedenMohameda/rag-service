@@ -54,5 +54,5 @@ Tableau : ; A ; B ; C ; D ; E / Nombre d'allèles a1 ; 1 ; 2 ; 1 ; (coupé) ; (c
 a- préciser l'hypothèse confirmée. (1pt)
 b- préciser l'allèle normal et l'allèle muté parmi a1 et a2. (0.5pt)
 c- Faire correspondre les résultats A, B, C, D et E aux individus II1, II2, III1, III2 et III3 en précisant le phénotype et le génotype. (1.25pt)
-3-Calculez le risque pour que le fœtus III3 soit malade ? (0.5pt)
-4-Que devient ce risque si III3 est : a- Un garçon ? (0.5pt) b- Une fille ? (0.5pt)
+3-Calculez le risque pour que le fœtus III5 soit malade ? (0.5pt)
+4-Que devient ce risque si III5 est : a- Un garçon ? (0.5pt) b- Une fille ? (0.5pt)

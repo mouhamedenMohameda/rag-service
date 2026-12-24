@@ -18,20 +18,53 @@ fichier:
 **B. 4.** b (A2) : la fille saine ne possède que A1, qui est donc l'allèle normal ; l'allèle de la maladie est A2.
 
 ## Exercice 2
-**1.a.** Croisement A × B : pour le caractère C1, on obtient 6/8 [G] et 2/8 [g], soit 3/4 et 1/4 : A et B sont hétérozygotes G//g ; pour C2, 4/8 [N] et 4/8 [n], soit 1/2 et 1/2 : croisement-test N//n × n//n. Les proportions 3/8, 3/8, 1/8, 1/8 sont le produit (3/4 + 1/4) × (1/2 + 1/2) : les gènes G1 et G2 sont indépendants.
-Croisement C × D : D [gr] est double récessif (g//g, r//r) : c'est un croisement-test ; les quatre phénotypes en proportions inégales (3/8, 3/8 pour [Gr] et [gR], 1/8, 1/8 pour [GR] et [gr]) montrent que les gènes G1 et G3 sont liés. Les phénotypes majoritaires [Gr] et [gR] sont parentaux : chez C, les allèles sont en position trans ; [GR] et [gr] sont recombinés (25 %).
+**1. a)**
+- **A × B** : pour G1, on a 3/4 [G] et 1/4 [g] ; pour G2, 1/2 [N] et 1/2 [n]. Le produit donne 3/8, 3/8, 1/8 et 1/8, comme observé. G1 et G2 sont **indépendants**.
+- **C × D** : c'est un croisement avec un double récessif. Quatre phénotypes en proportions inégales, deux à deux égales : G1 et G3 sont **liés**, avec crossing-over.
 
-**1.b.** A : G//g N//n ; B : G//g n//n ; C : Gr//gR (en position trans) ; D : gr//gr.
+**b)**
 
-**2.** Gamètes : A : GN, Gn, gN, gn (1/4 chacun) ; B : Gn (1/2), gn (1/2) ; C : Gr (37,5 %), gR (37,5 %), GR (12,5 %), gr (12,5 %) ; D : gr (100 %).
+| Lignée | A | B | C | D |
+|---|---|---|---|---|
+| Génotype | $\dfrac{G}{g}\ \dfrac{N}{n}$ | $\dfrac{G}{g}\ \dfrac{n}{n}$ | $\dfrac{G\,r}{g\,R}$ | $\dfrac{g\,r}{g\,r}$ |
 
-**3.** Échiquier A × B : gamètes de A (GN, Gn, gN, gn, 1/4 chacun) × gamètes de B (Gn, gn, 1/2 chacun) : 8 combinaisons équiprobables : [GN] 3/8 (G//G N//n, G//g N//n ×2), [Gn] 3/8 (G//G n//n, G//g n//n ×2), [gN] 1/8 (g//g N//n), [gn] 1/8 (g//g n//n).
-Échiquier C × D : gamètes de C × gr : Gr//gr [Gr] 3/8 ; gR//gr [gR] 3/8 ; GR//gr [GR] 1/8 ; gr//gr [gr] 1/8.
+Pour C, les phénotypes les plus nombreux, [Gr] et [gR], sont les types parentaux : C est hybride avec les allèles dominants sur deux chromosomes différents. C est une femelle, car le mâle ne fait pas de crossing-over.
 
-**4.** Carte factorielle : G1 et G3 sont sur le même chromosome, à 25 unités de recombinaison (25 cM) l'un de l'autre (pourcentage de recombinés : 1/8 + 1/8 = 25 %) ; G2 est sur une autre paire de chromosomes (indépendant de G1, donc aussi de G3).
+**2.**
 
-**5.** C (Gr//gR) × C (Gr//gR) : chaque parent donne Gr 3/8, gR 3/8, GR 1/8, gr 1/8. Échiquier de 64 cases. Répartition génotypique sur 240 drosophiles : Gr//gR 9/32 (67,5) ; Gr//Gr 9/64 (33,75) ; gR//gR 9/64 (33,75) ; GR//Gr 3/32 (22,5) ; Gr//gr 3/32 (22,5) ; GR//gR 3/32 (22,5) ; gR//gr 3/32 (22,5) ; GR//gr 1/32 (7,5) ; GR//GR 1/64 (3,75) ; gr//gr 1/64 (3,75).
-Répartition phénotypique : [GR] 33/64, soit environ 124 ; [Gr] 15/64, soit environ 56 ; [gR] 15/64, soit environ 56 ; [gr] 1/64, soit environ 4.
+| Lignée | Gamètes |
+|---|---|
+| A | GN 1/4 ; Gn 1/4 ; gN 1/4 ; gn 1/4 |
+| B | Gn 1/2 ; gn 1/2 |
+| C | Gr 3/8 ; gR 3/8 ; GR 1/8 ; gr 1/8 |
+| D | gr 100 % |
+
+**3.** Croisement A × B :
+
+| | GN 1/4 | Gn 1/4 | gN 1/4 | gn 1/4 |
+|---|---|---|---|---|
+| Gn 1/2 | [GN] 1/8 | [Gn] 1/8 | [GN] 1/8 | [Gn] 1/8 |
+| gn 1/2 | [GN] 1/8 | [Gn] 1/8 | [gN] 1/8 | [gn] 1/8 |
+
+Total : 3/8 [GN], 3/8 [Gn], 1/8 [gN], 1/8 [gn].
+
+Croisement C × D :
+
+| | Gr 3/8 | gR 3/8 | GR 1/8 | gr 1/8 |
+|---|---|---|---|---|
+| gr 100 % | [Gr] 3/8 | [gR] 3/8 | [GR] 1/8 | [gr] 1/8 |
+
+**4.** Les recombinés font $\dfrac{1}{8} + \dfrac{1}{8} = 25\ \%$ : la distance entre G1 et G3 est de **25 cM**. La carte comporte deux chromosomes : l'un porte G1 et G3, à 25 cM l'un de l'autre, l'autre porte G2.
+
+**5.** La femelle donne Gr 3/8, gR 3/8, GR 1/8 et gr 1/8. Le mâle, sans crossing-over, donne Gr 1/2 et gR 1/2.
+
+| ♂ \ ♀ | Gr 3/8 | gR 3/8 | GR 1/8 | gr 1/8 |
+|---|---|---|---|---|
+| Gr 1/2 | Gr//Gr [Gr] 45 | Gr//gR [GR] 45 | GR//Gr [GR] 15 | Gr//gr [Gr] 15 |
+| gR 1/2 | Gr//gR [GR] 45 | gR//gR [gR] 45 | GR//gR [GR] 15 | gR//gr [gR] 15 |
+
+- **Génotypes** : 90 Gr//gR, 45 Gr//Gr, 45 gR//gR, puis 15 de chacun des quatre autres (GR//Gr, GR//gR, Gr//gr, gR//gr).
+- **Phénotypes** : **120 [GR], 60 [Gr], 60 [gR]** et aucun [gr].
 
 ## Exercice 3
 **A. 1.** Courbe de l'épaisseur de l'endomètre de X en fonction du temps : 6 mm au jour 1, diminution jusqu'à 2 mm au jour 5, puis augmentation régulière (3 mm à J10, 5 mm à J15, 6,5 mm à J21, 7,5 mm à J25) jusqu'à 8 mm à J27, puis chute à 6 mm à J28.

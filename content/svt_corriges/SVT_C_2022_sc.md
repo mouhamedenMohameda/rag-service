@@ -18,17 +18,30 @@ fichier:
 **5.** La spermatogenèse du père II2 (m//m) étant normale, il a donné un spermatozoïde portant un chromosome 21 (m) et un chromosome X. La mère II1 (N//m) a donc transmis deux chromosomes 21 portant tous deux l'allèle m : ce sont les deux chromatides du même chromosome 21 (m) : l'anomalie est une non-disjonction en anaphase II de l'ovogenèse. Schéma : ovocyte II (n) contenant le chromosome 21 (m) à deux chromatides et un chromosome X à deux chromatides ; en anaphase II, les deux chromatides du chromosome X se séparent normalement, mais les deux chromatides du chromosome 21 (m) ne se séparent pas et migrent vers le même pôle : l'ovule reçoit deux chromosomes 21 (m) et un X ; le deuxième globule polaire ne reçoit aucun chromosome 21. La fécondation par un spermatozoïde (21 m ; X) donne une cellule-œuf 47, XX, +21 (m//m//m).
 
 ## Exercice 2
-**A. 1.** Schémas de l'évolution des structures ovariennes au cours d'un cycle de 28 jours : phase folliculaire (jours 1 à 14) : follicule primordial → follicule primaire → follicule secondaire (plein) → follicule cavitaire (tertiaire) → follicule mûr (de De Graaf) ; ovulation vers le 14e jour (rupture du follicule mûr et expulsion de l'ovocyte II) ; phase lutéale (jours 15 à 28) : le follicule rompu devient corps jaune, qui se développe jusqu'au 21e-22e jour puis régresse (corps blanc) en fin de cycle.
+**A. 1.** Dans l'ordre, sur 28 jours :
+- jours 1 à 13 (phase folliculaire) : follicule secondaire, puis follicule tertiaire cavitaire, puis **follicule mûr** ;
+- jour 14 : le follicule mûr se rompt, c'est l'**ovulation** ;
+- jours 15 à 28 (phase lutéale) : **corps jaune**, actif vers le 21ème jour, puis en régression.
 
-**A. 2.** Graphique : en abscisse les jours du cycle (1 à 28), en ordonnée les taux d'hormones. Œstrogènes (sécrétés par les follicules, puis par le corps jaune) : taux faible au début, augmentation jusqu'à un pic vers le 12e-13e jour, chute au moment de l'ovulation, second maximum plus faible vers le 21e jour, puis diminution. Progestérone (sécrétée par le corps jaune) : presque nulle jusqu'à l'ovulation, augmentation jusqu'à un maximum vers le 21e jour, puis chute jusqu'au 28e jour.
+**2.** Deux courbes sur le même axe de temps :
+- **œstrogènes** : faibles au début, pic vers le 12ème ou 13ème jour, chute, second maximum plus faible vers le 21ème jour, chute à la fin ;
+- **progestérone** : presque nulle jusqu'au 14ème jour, maximum vers le 21ème jour, chute à la fin.
 
-**A. 3.** Endomètre : les œstrogènes provoquent la reconstitution et l'épaississement de la muqueuse (prolifération des cellules, glandes en tubes, vascularisation) en phase folliculaire ; la progestérone, avec les œstrogènes, la transforme en dentelle utérine en phase lutéale (glandes ramifiées qui sécrètent du glycogène, artérioles spiralées), préparée à la nidation ; la chute des deux hormones en fin de cycle provoque la destruction de la couche superficielle : les règles. Myomètre : les œstrogènes augmentent sa contractilité ; la progestérone diminue ses contractions (repos du muscle utérin, favorable à la nidation).
+**3.**
 
-**B. 1.** C'est un corps jaune (observé vers le 21e jour). D'après le schéma : 1 = cellules lutéales (issues de la granulosa) ; 2 = thèque (cellules thécales lutéinisées) ; 3 = vaisseaux sanguins et reste de la cavité folliculaire (caillot central).
+| Hormones | Endomètre | Myomètre |
+|---|---|---|
+| Œstrogènes (phase folliculaire) | il se reconstitue et s'épaissit | contractions favorisées |
+| Progestérone et œstrogènes (phase lutéale) | glandes sinueuses, artères spiralées : dentelle utérine | contractions inhibées : silence utérin |
+| Chute des deux hormones (fin du cycle) | il se détruit : règles | contractions |
 
-**B. 2.** Vers le 12e-13e jour, le pic d'œstrogènes exerce un rétrocontrôle positif sur l'hypothalamus et l'hypophyse : un pic de LH (et de FSH) est déclenché ; ce pic de LH provoque l'ovulation (rupture du follicule mûr) et la transformation des cellules de la granulosa et de la thèque interne du follicule rompu en cellules lutéales : le corps jaune se forme ; la LH entretient ensuite son activité (sécrétion de progestérone et d'œstrogènes).
+**B. 1.** C'est un **corps jaune**. 1 = enveloppe conjonctive (thèque) ; 2 = cellules lutéales ; 3 = reste de la cavité folliculaire (caillot central).
 
-**B. 3.** En l'absence de fécondation, la LH reste faible (rétrocontrôle négatif de la progestérone et des œstrogènes) : le corps jaune régresse à partir du 22e jour et devient un corps blanc (cicatrice) ; la chute de ses hormones déclenche les règles et la levée du rétrocontrôle permet un nouveau cycle. S'il y a fécondation et nidation, l'HCG sécrétée par l'embryon maintient le corps jaune (corps jaune gestatif), qui sécrète ses hormones jusqu'au 3e mois de la grossesse, puis le placenta prend le relais.
+**2.** Le taux élevé d'œstrogènes du follicule mûr exerce un rétrocontrôle positif et déclenche le **pic de LH**. La LH provoque l'ovulation, puis transforme le follicule rompu en corps jaune : c'est la lutéinisation.
+
+**3.**
+- **Sans fécondation** : la progestérone et les œstrogènes freinent la LH ; le corps jaune n'est plus stimulé, régresse et devient un corps blanc.
+- **Avec fécondation et nidation** : l'embryon sécrète HCG, qui maintient le corps jaune. Il devient le corps jaune gestatif et continue à sécréter ses hormones pendant les premiers mois.
 
 ## Exercice 3
 **1.** a- D'après le schéma (fibre myélinisée) : 1 = nœud de Ranvier ; 2 = gaine de myéline ; 3 = cellule de Schwann (gaine de Schwann) ; 4 = axone.

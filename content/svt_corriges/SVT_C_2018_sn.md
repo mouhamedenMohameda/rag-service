@@ -5,23 +5,31 @@ fichier:
 ---
 
 ## Exercice 1
-**1.** D'après le document 1, les deux hormones sont nulles (ou très faibles) jusqu'au milieu de janvier. L'hormone A (en ng/mL) augmente à partir de l'évènement E2 et ne cesse d'augmenter : c'est la progestérone, sécrétée par le corps jaune après l'ovulation. L'hormone B (en mUI) n'apparaît qu'à partir de l'évènement E3, quelques jours après le début de la sécrétion de progestérone, et augmente rapidement : c'est l'HCG, sécrétée par l'embryon à partir de la nidation.
+**1.**
+- **A est la progestérone** : son taux est presque nul avant l'ovulation et ne monte qu'après elle.
+- **B est l'HCG** : elle n'apparaît que quelques jours après la fécondation, au moment de la nidation. Elle est sécrétée par le trophoblaste.
 
-**2.** La progestérone continue d'augmenter au-delà du 28e jour et l'HCG apparaît : le corps jaune est maintenu par l'HCG : il y a eu fécondation et nidation : la femme est enceinte (début de grossesse).
+**2.** À la fin de janvier, la progestérone ne chute pas et l'HCG est présente et augmente. Cela montre un **début de grossesse** : l'HCG maintient le corps jaune, qui continue à sécréter la progestérone.
 
-**3.** D'après le document : E1 : ovulation du cycle de décembre (milieu du cycle précédent) ; E2 : ovulation de janvier (suivie de la formation du corps jaune et de la sécrétion de progestérone), et fécondation dans les heures qui suivent ; E3 : nidation (début de la sécrétion d'HCG, environ 7 jours après la fécondation).
+**3.** **E1 : ovulation ; E2 : fécondation ; E3 : nidation.**
 
-**4.** Décembre 2017 (cycle normal, sans fécondation, règles le 1er janvier) : la progestérone reste très faible pendant la phase folliculaire, augmente après l'ovulation (vers le 14-15 décembre) jusqu'à un maximum vers le 21-22 décembre, puis diminue jusqu'à une valeur très faible le 31 décembre, ce qui déclenche les règles du 1er janvier ; l'HCG reste nulle pendant tout le mois.
+**4.** En décembre, il n'y a pas de grossesse.
+- **Hormone A** (progestérone) : presque nulle du début du mois jusqu'à l'ovulation E1, vers le milieu du mois. Elle monte ensuite, atteint un maximum environ une semaine plus tard, puis redescend à presque zéro à la fin du mois, juste avant les règles du 1er janvier.
+- **Hormone B** (HCG) : **nulle pendant tout le mois**, sur l'axe des abscisses.
 
-**5.** Après janvier, la progestérone continue d'augmenter, sécrétée par le corps jaune gestatif puis, à partir du 3e mois, par le placenta, jusqu'à la fin de la grossesse ; l'HCG augmente jusqu'à un maximum vers le 2e-3e mois, puis diminue et reste faible (le placenta prend le relais du corps jaune).
+**5.**
+- **Progestérone** : elle continue d'augmenter et reste élevée pendant toute la grossesse. Elle chute à la fin, au moment de l'accouchement.
+- **HCG** : elle augmente jusqu'à un maximum vers la fin du 2ème ou du 3ème mois, puis diminue, quand le placenta prend le relais du corps jaune.
 
-**6.** a- L'organe X est le placenta, formé à partir du trophoblaste de l'embryon et de la muqueuse utérine.
+**6. a)** C'est le **placenta**.
 
-**6. b-** Sur l'utérus : les œstrogènes et la progestérone placentaires maintiennent l'endomètre développé (pas de règles) et la progestérone inhibe les contractions du myomètre (repos utérin), ce qui permet la poursuite de la grossesse. Sur l'hypophyse : ces hormones, en grande quantité, exercent un rétrocontrôle négatif sur le complexe hypothalamo-hypophysaire : la sécrétion de FSH et de LH est bloquée : pas de cycle ni d'ovulation pendant la grossesse.
+**b)** Par ses hormones, progestérone et œstrogènes :
+- **sur l'utérus** : il maintient l'endomètre développé et empêche les contractions du myomètre (silence utérin) ;
+- **sur l'hypophyse** : il exerce un rétrocontrôle négatif. FSH et LH restent basses, donc les cycles s'arrêtent.
 
-**7.** a- Les vrais jumeaux sont issus d'une même cellule-œuf qui s'est divisée en deux embryons : ils ont le plus souvent un seul placenta (deux placentas seulement si les deux embryons se sont séparés très tôt, avant l'implantation).
+**7. a)** **Un seul placenta** : les vrais jumeaux viennent d'un seul zygote, qui se divise en deux embryons.
 
-**7. b-** Les vrais jumeaux ont la même formule chromosomique et le même sexe : 46, XX pour chacun (deux filles) ou 46, XY pour chacun (deux garçons).
+**b)** Ils ont le même génotype, donc la même formule : 2n = 46, soit **44 autosomes + XX** pour les deux, soit **44 autosomes + XY** pour les deux. Ils sont toujours du même sexe.
 
 ## Exercice 2
 **1.** Une grenouille décérébrée est une grenouille dont on a détruit l'encéphale (cerveau) en conservant la moelle épinière : elle ne présente plus d'activité volontaire ni de sensations conscientes, mais ses réflexes médullaires sont conservés.

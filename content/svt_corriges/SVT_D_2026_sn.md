@@ -2,7 +2,7 @@
 sujet: SVT_D_2026_sn
 source: redige
 fichier:
-sans_reponse: exercice 2, questions 1, 2, 3, 4-b et 5 (structures S2 et S3 et cellule C2 trop petites dans le PDF ressaisi pour être identifiées sans doute)
+
 ---
 
 ## Exercice 1
@@ -23,13 +23,33 @@ sans_reponse: exercice 2, questions 1, 2, 3, 4-b et 5 (structures S2 et S3 et ce
 **8.** c (les anthères).
 
 ## Exercice 2
-**4. a)** L'événement E est l'ovulation.
+**1.** S1 = **ovocyte II** entouré de la corona radiata ; S2 = portion de **tube séminifère** ; S3 = **follicule secondaire**.
 
-**c)** Au jour de l'ovulation, l'endomètre est épais (fin de la phase proliférative), bien vascularisé, avec des glandes en tubes allongés.
+Légende : 1 = corona radiata (cellules folliculaires) ; 2 = premier globule polaire ; 3 = cellule de Sertoli ; 4 = zone pellucide.
 
-**d)** L'ovulation ayant eu lieu le 19 juin (14e jour d'un cycle de 28 jours), le cycle a commencé vers le 6 juin. Le 5 juin (fin du cycle précédent, début des règles) : corps jaune du cycle précédent en régression et follicules qui commencent leur croissance. Le 22 juin (phase lutéale) : corps jaune.
+**2.** Avec 2n = 4, dont 2 gonosomes :
+- **C1, ovocyte II** : n = 2 chromosomes à deux chromatides, un autosome et un X, alignés à l'équateur (métaphase II) ;
+- **C2, spermatocyte I** : 2n = 4 chromosomes à deux chromatides, une paire d'autosomes et la paire X et Y.
 
-**6.** La cellule X est un spermatozoïde. Particularités : un flagelle et de nombreuses mitochondries (mobilité, énergie) ; un acrosome riche en enzymes (franchissement de la corona radiata et de la zone pellucide).
+**3.** S3 vient de la **croissance folliculaire** (folliculogenèse), stimulée par la FSH.
+
+**4. a)** L'évènement E est l'**ovulation**.
+
+**b)** L'ovulation du 19 juin est le 14ème jour du cycle : le cycle a commencé le 6 juin. Un follicule secondaire s'observe au début de la phase folliculaire, soit **vers le 10 juin**.
+
+**c)** Le jour de l'ovulation, l'endomètre est **épais** : c'est la fin de la phase proliférative. Ses glandes sont allongées mais encore peu sinueuses et ses vaisseaux se développent.
+
+**d)**
+- **5 juin** (fin du cycle précédent) : corps jaune en régression ;
+- **22 juin** (trois jours après l'ovulation) : corps jaune jeune, en activité.
+
+**5.** S2 produit la **testostérone** (cellules de Leydig, entre les tubes) et l'**inhibine** (cellules de Sertoli). S3 produit des **œstrogènes**.
+
+**6.** La cellule X est un spermatozoïde :
+- son **flagelle**, alimenté en énergie par les mitochondries de la pièce intermédiaire, le fait avancer ;
+- son **acrosome** contient des enzymes qui ouvrent le passage vers l'ovocyte.
+
+On peut citer aussi sa petite taille et son cytoplasme réduit.
 
 ## Exercice 3
 **A. 1.** a) C1 ne présente qu'un pic (a) : à l'intensité liminaire I1 seules les fibres les plus excitables répondent. C2 présente deux pics (a et b) : à l'intensité I2 toutes les fibres répondent ; c'est un potentiel d'action composé, dû à deux groupes de fibres de vitesses différentes.
@@ -62,11 +82,33 @@ c) La substance S est l'histamine.
 **3.** Mécanisme correcteur (réflexe) : la baisse de la PA diminue la stimulation des barorécepteurs (sinus carotidien et crosse aortique) ; la fréquence des PA sur les nerfs de Hering et de Cyon diminue ; le centre cardio-modérateur bulbaire est inhibé et le centre cardio-accélérateur et vasoconstricteur est stimulé : activité du parasympathique diminuée, de l'orthosympathique augmentée ; d'où accélération du rythme cardiaque et vasoconstriction, et retour de la PA à la normale.
 
 ## Exercice 5
-**1.** a) Les trois hommes ont des génotypes différents (A1A2, A2A2 et A1A1) : un homme ne pouvant avoir que deux génotypes (XA1Y ou XA2Y) si le gène était porté par X, le gène est autosomal.
-b) Des trois hommes, un seul est malade : les deux homozygotes (A1A1 et A2A2) ne peuvent pas avoir le même phénotype, et l'hétérozygote a le phénotype de l'un d'eux. Il y a donc dominance d'un allèle sur l'autre (pas de codominance) ; l'homme malade est homozygote.
+**1. a)** Les trois hommes ont trois génotypes différents. Avec deux allèles, un gène porté par X n'en donnerait que deux chez l'homme ($X^{A_1}Y$ et $X^{A_2}Y$). Un des hommes possède donc à la fois A1 et A2 : le gène est **autosomal**.
 
-**2.** Les génotypes sont : A et C : A1A2 ; B : A2A2 ; D et E : A1A1. Il y a 4 allèles A2 (A, C et deux chez B) et 6 allèles A1 : l'allèle muté est A2. L'homme malade est B (A2A2) et l'hétérozygote est sain : l'allèle muté A2 est récessif, l'allèle normal A1 est dominant.
+**b)** Les trois hommes sont A1/A1, A1/A2 et A2/A2, et deux d'entre eux sont sains. L'hétérozygote est donc sain, avec l'un des deux homozygotes : l'allèle normal est **dominant**, l'allèle muté est **récessif**.
 
-**3.** A (A1A2) = 1 Kb et B (A2A2) = 0,8 Kb, donc A2 = 0,4 Kb et A1 = 0,6 Kb. D, qui présente 23 paires de chromosomes homologues, est une femme A1A1 : quantité d'ADN = 2 × 0,6 = 1,2 Kb.
+**2.** On compte les allèles des cinq individus.
 
-**4.** Pédigrée : les parents sont les deux hétérozygotes A et C (A1//A2), l'un le père, l'autre la mère ; leurs trois enfants : B, garçon malade (A2//A2) ; D, fille saine (A1//A1) ; E, garçon sain (A1//A1).
+| Individu | A | B | C | D | E | Total |
+|---|---|---|---|---|---|---|
+| Allèles A1 | 1 | 0 | 1 | 2 | 2 | 6 |
+| Allèles A2 | 1 | 2 | 1 | 0 | 0 | 4 |
+
+Il y a 4 allèles mutés : **A2 est l'allèle muté**, A1 l'allèle normal. Seul l'individu B est malade.
+
+**3.** B est A2/A2 : deux allèles A2 font 0,8 Kb, donc A2 fait 0,4 Kb. A est A1/A2 : A1 fait $1 - 0{,}4 = 0{,}6\ \text{Kb}$.
+
+D est A1/A1 : $2 \times 0{,}6 = 1{,}2\ \text{Kb}$.
+
+**4.** D a 23 paires de chromosomes homologues, donc deux X : c'est une femme. L'autre femme a un génotype différent : c'est A ou C. Les hommes sont B, E et le dernier des deux individus A et C.
+
+Un enfant A1/A1 et un enfant A2/A2 ne peuvent venir que de deux parents hétérozygotes : les parents sont **A et C**.
+
+| Génération | Individu | Sexe | Génotype | Phénotype |
+|---|---|---|---|---|
+| I | A (ou C) | homme | $\dfrac{A_1}{A_2}$ | sain |
+| I | C (ou A) | femme | $\dfrac{A_1}{A_2}$ | saine |
+| II | B | homme | $\dfrac{A_2}{A_2}$ | **malade** |
+| II | D | femme | $\dfrac{A_1}{A_1}$ | saine |
+| II | E | homme | $\dfrac{A_1}{A_1}$ | sain |
+
+Sur l'arbre : un carré blanc et un cercle blanc reliés, puis leurs trois enfants, un carré noir (B), un cercle blanc (D) et un carré blanc (E).

@@ -6,21 +6,45 @@ sans_reponse: exercice 1, fibre B (durées coupées sur le scan, valeurs suppos�
 ---
 
 ## Exercice 1
-**A. 1.** Courbes d'excitabilité : en abscisse la durée de passage du courant (ms), en ordonnée l'intensité liminaire (mV). Pour chaque fibre, l'intensité nécessaire diminue quand la durée augmente, puis devient constante (asymptote horizontale) : courbe en forme d'hyperbole. Fibre A : de 7 mV pour 1 ms jusqu'à 1,5 mV pour 10 ms et plus. Fibre B : de 6 mV jusqu'à 1 mV (en supposant les mêmes durées que pour la fibre A, la colonne étant coupée sur le scan).
+**A. 1.** On porte la durée (ms) en abscisse et l'intensité en ordonnée, puis on place les points des deux tableaux. On obtient deux courbes décroissantes qui deviennent horizontales : à 1,5 mV pour A et à 1 mV pour B. La courbe de B est au-dessous de celle de A.
 
-**A. 2.** Rhéobase : l'intensité minimale qui provoque une réponse quand le courant passe pendant un temps suffisamment long. Temps utile : la durée minimale de passage d'un courant d'intensité égale à la rhéobase pour obtenir une réponse. Chronaxie : la durée minimale de passage d'un courant d'intensité égale au double de la rhéobase pour obtenir une réponse.
+**2.**
+- **Rhéobase** : plus petite intensité qui peut donner une réponse, quand le courant passe assez longtemps.
+- **Chronaxie** : durée minimale de passage pour qu'une intensité égale au double de la rhéobase soit efficace.
+- **Temps utile** : durée minimale de passage pour qu'une intensité égale à la rhéobase soit efficace.
 
-**A. 3.** Fibre A : rhéobase = 1,5 mV ; temps utile = 10 ms ; chronaxie : durée correspondant à 2 × 1,5 = 3 mV, soit environ 6 ms (entre 5 ms pour 3,5 mV et 7 ms pour 2,5 mV). Fibre B (avec les durées supposées 15, 10, 7, 5, 3, 2, 1 ms) : rhéobase = 1 mV ; temps utile = 10 ms ; chronaxie : durée correspondant à 2 mV, soit 5 ms.
+**3.**
 
-**A. 4.** La fibre B a une rhéobase et une chronaxie plus faibles que la fibre A : elle est plus excitable (l'excitabilité est d'autant plus grande que la rhéobase et la chronaxie sont petites).
+| | Fibre A | Fibre B |
+|---|---|---|
+| Rhéobase | 1,5 mV | 1 mV |
+| Temps utile | 10 ms | 10 ms |
+| Chronaxie | environ 6 ms (pour 3 mV) | 5 ms (pour 2 mV) |
 
-**B. 1.** Enregistrement (a) : au temps t0, les deux électrodes R1 et R2 sont à la surface de l'axone, au même potentiel : la ddp est nulle (0 mV). Au temps t1, R1 est introduite dans l'axone : le spot descend brusquement à −70 mV : c'est le potentiel de repos ; l'intérieur de l'axone est négatif par rapport à l'extérieur (membrane polarisée), grâce à l'inégale répartition des ions Na⁺ et K⁺ entretenue par la pompe Na⁺/K⁺ et à la perméabilité de la membrane au K⁺.
+**4.** La fibre **B est plus excitable** que A : sa rhéobase et sa chronaxie sont plus petites.
 
-**B. 2.** Enregistrement (b), d'après le document 2 : après la stimulation, le potentiel passe de −70 mV à +30 mV (dépolarisation, inversion de la polarité), revient à sa valeur de repos (repolarisation) en passant par une brève hyperpolarisation : c'est un potentiel d'action (de 100 mV d'amplitude). (Si la première stimulation est infraliminaire, elle ne donne qu'une faible dépolarisation locale qui revient au repos.)
+**B. 1.**
+- **En (a)** : R1 et R2 sont toutes les deux à la surface de l'axone. Les points de la surface ont le même potentiel : la ddp est nulle, **0 mV**.
+- **Au temps t1** : R1 entre dans l'axone et la ddp passe à **−70 mV**. L'intérieur est négatif par rapport à l'extérieur : c'est le **potentiel de repos**. Il vient de l'inégale répartition des ions (Na⁺ surtout dehors, K⁺ surtout dedans), entretenue par la pompe Na⁺/K⁺.
 
-**B. 3.** Les stimulations d'intensité croissante donnent des potentiels d'action de même amplitude (de −70 à +30 mV) : le potentiel d'action obéit à la loi du tout ou rien ; une stimulation trop faible (infraliminaire) ne provoque pas de potentiel d'action : la fibre a un seuil d'excitabilité. (Deuxième propriété : l'excitabilité, aptitude de la fibre à répondre à une stimulation par un potentiel d'action.)
+**2.** L'enregistrement (b) est un **potentiel d'action monophasique** :
+- la membrane se dépolarise d'abord jusqu'au seuil ;
+- **dépolarisation** rapide, de −70 mV à +30 mV : entrée de Na⁺ ;
+- **repolarisation**, retour à −70 mV : sortie de K⁺.
 
-**B. 4.** D'après le document 4, les potentiels d'action enregistrés en A, B et C ont la même amplitude et apparaissent avec des retards proportionnels aux distances (lecture approximative : environ 0,5 ms en A, 1 ms en B, 1,5 ms en C). Vitesse : vA = 18 mm / 0,5 ms = 36 m/s ; vB = 36 mm / 1 ms = 36 m/s ; vC = 54 mm / 1,5 ms = 36 m/s : le rapport distance/temps est constant : le message nerveux se propage le long de la fibre à vitesse constante (et sans perte d'amplitude).
+**3.**
+- La première stimulation, S1, ne donne qu'une petite dépolarisation locale, sans potentiel d'action : elle est au-dessous du seuil. La fibre est **excitable**, mais seulement à partir d'un **seuil**.
+- Les stimulations suivantes, d'intensités croissantes, donnent les potentiels b, c, d et e, tous de **même amplitude** (100 mV). La fibre obéit à la **loi du tout ou rien**.
+
+**4.** On mesure sur le document 4 le temps entre la stimulation et le début de chaque potentiel d'action.
+
+| Point | Distance | Temps lu | Vitesse |
+|---|---|---|---|
+| A | 18 mm | 0,3 ms | 60 m/s |
+| B | 36 mm | 0,6 ms | 60 m/s |
+| C | 54 mm | 0,9 ms | 60 m/s |
+
+La distance double puis triple, et le temps aussi. La vitesse est la même partout, environ **60 m/s** : le message se propage à **vitesse constante**, et l'amplitude ne change pas.
 
 ## Exercice 2
 **1.** D'après le schéma (en partie coupé sur le scan) : H1 = GnRH (gonadolibérine) ; H2 = FSH ; H3 = LH ; H4 = inhibine (sécrétée par les cellules de Sertoli X) ; H5 = œstrogènes (œstradiol) ; H6 = progestérone ; H7 = testostérone.
@@ -42,6 +66,6 @@ sans_reponse: exercice 1, fibre B (durées coupées sur le scan, valeurs suppos�
 
 **2. c-** D'après les colonnes lisibles et le pédigrée (les colonnes D et E sont coupées sur le scan) : A et C : II1 (homme sain, XN Y) et III3 (fœtus, garçon sain, XN Y), un seul allèle a1 ; B : III2 (fille saine, XN XN), deux allèles a1 ; II2 (mère saine conductrice, XN Xm) : un allèle a1 et un allèle a2 (colonne D ou E) ; III1 (garçon malade, Xm Y) : un seul allèle a2 (colonne D ou E).
 
-**3.** Avant l'électrophorèse : la mère II2 est conductrice (XN Xm), puisque son fils III1 est malade, et le père II1 est sain (XN Y). Le fœtus est malade s'il est un garçon (1/2) et s'il reçoit Xm de sa mère (1/2) : risque = 1/2 × 1/2 = 1/4. (L'électrophorèse montre que le fœtus III3 n'a que l'allèle normal : il sera sain.)
+**3.** Le fœtus III5 est l'enfant de II4, fille saine de I1 (XN Y) et de I2 (XN Xm). II4 est conductrice avec une probabilité de 1/2 ; son mari, coupé sur le scan, est supposé sain. Une mère conductrice et un père sain ont un enfant malade dans 1 cas sur 4 : risque = 1/2 × 1/4 = 1/8.
 
-**4.** a- Si III3 est un garçon, il reçoit son unique X de sa mère conductrice : risque = 1/2. b- Si c'est une fille, elle reçoit XN de son père : elle ne peut pas être malade : risque nul (elle a une chance sur deux d'être conductrice).
+**4.** a- Si III5 est un garçon : risque = 1/2 (mère conductrice) × 1/2 (elle transmet Xm) = 1/4. b- Si c'est une fille, elle reçoit XN de son père sain : risque nul.

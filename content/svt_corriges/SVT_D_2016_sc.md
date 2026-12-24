@@ -24,13 +24,18 @@ fichier:
 **B. 3.** Noyau b (pronucléus, Q/2) : n chromosomes, une chromatide par chromosome. Noyau c (pronucléus après réplication, Q) : n chromosomes, deux chromatides par chromosome. Noyau d (cellule-œuf avant la mitose, 2Q) : 2n chromosomes, deux chromatides par chromosome. Noyau e (cellule de l'embryon à deux cellules, Q) : 2n chromosomes, une chromatide par chromosome.
 
 ## Exercice 2
-**1.** Avant l'ablation, la calcémie est stable (12 UA). Après l'ablation des parathyroïdes (jour 2), elle diminue régulièrement jusqu'à environ 4 UA au 8e jour (hypocalcémie, responsable de l'hyperexcitabilité neuromusculaire et de la tétanie). Après l'injection d'extraits parathyroïdiens, elle remonte. Les parathyroïdes sécrètent une hormone hypercalcémiante, la parathormone (PTH), qui maintient la calcémie à sa valeur normale.
+**1.** La calcémie est stable, vers 11 UA, jusqu'au 3e jour. Après l'ablation des parathyroïdes, elle **chute** jusqu'à environ 3 UA au 8e jour. Après l'injection d'extraits parathyroïdiens, elle **remonte** (environ 7 UA au 12e jour). Les parathyroïdes sécrètent donc une hormone **hypercalcémiante**, la **parathormone**, qui agit par voie sanguine.
 
-**2.** Dans l'hyperparathyroïdie, la parathormone est sécrétée en excès : elle stimule la libération du calcium (et du phosphore) des os dans le sang, par l'activité des cellules qui détruisent la matière osseuse (ostéoclastes) : le squelette se déminéralise et les os deviennent fragiles.
+**2.** L'hypertrophie des parathyroïdes entraîne un **excès de parathormone**. Cette hormone stimule la destruction de l'os (**ostéoclastes**), qui libère du calcium dans le sang. Le squelette se **déminéralise** et les os deviennent fragiles.
 
-**3.** La thyroïde sécrète la calcitonine, une hormone hypocalcémiante, antagoniste de la parathormone : elle favorise le dépôt du calcium dans les os et diminue sa libération ; elle compense l'excès de parathormone, ce qui rétablit la minéralisation des os et la calcémie normale.
+**3.** La thyroïde sécrète la **calcitonine**, contenue dans les extraits thyroïdiens. Elle est **hypocalcémiante** : elle freine la destruction de l'os et favorise la fixation du calcium sur le squelette. Elle s'oppose donc à l'excès de parathormone.
 
-**4.** Schéma : hypocalcémie → parathyroïdes → parathormone (sang) → os (libération de calcium), rein (réabsorption du calcium), intestin (absorption, par l'intermédiaire de la vitamine D) → augmentation de la calcémie. Hypercalcémie → thyroïde → calcitonine (sang) → os (fixation du calcium), rein (excrétion) → diminution de la calcémie. Chaque glande est stimulée par l'écart de calcémie qu'elle corrige : régulation par rétrocontrôle négatif, qui maintient la calcémie à sa valeur de référence.
+**4.** Schéma de la régulation de la calcémie :
+
+| Variation de la calcémie | Glande stimulée | Hormone | Effet principal | Résultat |
+|---|---|---|---|---|
+| Baisse (hypocalcémie) | Parathyroïdes | Parathormone | Libération du calcium des os, réabsorption rénale accrue | La calcémie remonte |
+| Hausse (hypercalcémie) | Thyroïde | Calcitonine | Fixation du calcium sur les os | La calcémie baisse |
 
 ## Exercice 3
 **1.** Le cobaye A, qui reçoit directement le bacille de Koch (BK), meurt de tuberculose : il n'a pas eu le temps de développer une réponse immunitaire efficace contre ce bacille pathogène. Le cobaye B, qui a reçu auparavant le BCG (BK atténué, non pathogène), survit à l'injection du BK : le BCG a déclenché une réponse immunitaire et la formation de cellules mémoire ; lors de l'injection du BK, porteur des mêmes antigènes, la réponse secondaire est rapide et efficace.

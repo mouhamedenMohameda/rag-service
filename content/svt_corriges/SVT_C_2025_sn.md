@@ -18,19 +18,32 @@ fichier:
 **I. 6.** c (de roches métamorphiques et de granites) : c'est la dorsale Rgueibat, formée de roches précambriennes métamorphiques et granitiques.
 
 ## Exercice 2
-**II. 1.** D'après le schéma : E1 : 1 = trophoblaste (qui pénètre dans la muqueuse utérine) ; 2 = blastocyste (embryon au stade blastocyste, avec sa cavité). E2 : 3 = zone pellucide ; 4 = pronucléus femelle ; 5 = globules polaires ; 6 = pronucléus mâle (légendes de E2 données sous réserve, le schéma étant petit).
+**II. 1.** 1 = trophoblaste ; 2 = blastocyste ; 3 = premier globule polaire ; 4 = pronucléus mâle ; 5 = second globule polaire ; 6 = pronucléus femelle.
 
-**II. 2.** E1 : la nidation (implantation du blastocyste dans l'endomètre, vers le 7e jour après la fécondation). E2 : la fécondation (stade des deux pronucléi).
+**II. 2.** E1 est la **nidation** (implantation du blastocyste dans l'endomètre). E2 est la **fécondation**, au stade des deux pronucléus.
 
-**II. 3.** Au cours de la nidation, le blastocyste se fixe à la muqueuse utérine par son trophoblaste ; les cellules du trophoblaste prolifèrent ; certaines fusionnent en un syncytiotrophoblaste qui digère les cellules de l'endomètre et s'enfonce dans la muqueuse ; l'endomètre, riche en glycogène et en vaisseaux, réagit (réaction déciduale) et entoure l'embryon ; le trophoblaste formera ensuite le placenta avec la muqueuse utérine.
+**II. 3.** Pendant la nidation :
+- les cellules du trophoblaste se multiplient, fusionnent et forment un tissu à plusieurs noyaux, le syncytiotrophoblaste ;
+- ses enzymes digèrent l'endomètre, et l'embryon s'y enfonce ;
+- le bouton embryonnaire commence à se différencier ;
+- l'endomètre se referme autour de l'embryon.
 
-**II. 4.** La fécondation rétablit la diploïdie (2n = 46), réunit les chromosomes paternels et maternels (brassage génétique : chaque cellule-œuf est unique), détermine le sexe de l'embryon (X ou Y apporté par le spermatozoïde) et active l'ovocyte, qui commence son développement (segmentation) ; elle empêche aussi la pénétration d'autres spermatozoïdes.
+**II. 4.** La fécondation :
+- rétablit la **diploïdie** (2n = 46) en réunissant les chromosomes du père et de la mère ;
+- fixe le **sexe** de l'enfant ;
+- active l'œuf, qui commence à se diviser.
 
-**II. 5.** L'élément 1 (trophoblaste) sécrète l'hormone HCG, qui agit sur l'ovaire comme la LH : elle maintient le corps jaune (corps jaune gestatif) et stimule sa sécrétion d'œstrogènes et de progestérone. Ces hormones maintiennent la muqueuse utérine développée (pas de règles), permettant la poursuite de la nidation, et exercent un rétrocontrôle négatif sur l'hypothalamus et l'hypophyse : la sécrétion de FSH et de LH reste faible : pas de nouveau cycle ni d'ovulation. Vers le 3e mois, le placenta prend le relais du corps jaune pour la sécrétion des hormones ovariennes.
+**II. 5.**
+- Le trophoblaste (élément 1) sécrète **HCG**, qui maintient le corps jaune dans l'**ovaire**.
+- Le corps jaune continue à sécréter **progestérone et œstrogènes**.
+- Ces hormones maintiennent l'endomètre et empêchent les contractions de l'**utérus** : la grossesse se poursuit, sans règles.
+- Elles freinent aussi l'**hypophyse** (rétrocontrôle négatif) : FSH et LH restent basses, il n'y a pas de nouvelle ovulation.
 
-**II. 6.** D'après le document 2 (femme A) : la température est basse (environ 36,7 °C) jusqu'au 4 avril, où elle passe par un minimum, puis s'élève brusquement au-dessus de 37 °C : l'ovulation a eu lieu vers le 4 avril. La température reste haute (plateau thermique, corps jaune) jusque vers le 17 avril, puis chute : la menstruation commence vers le 18 avril (environ 14 jours après l'ovulation).
+**II. 6.** Chez la femme A, le dernier point bas avant la montée de température est le **4 avril** : c'est l'ovulation. La température chute vers le **18 avril** : c'est le début de la menstruation.
 
-**II. 7.** Femme B : sa courbe est identique à celle de A : elle ovule et forme un corps jaune normal ; sa stérilité peut venir d'une obstruction des trompes (les gamètes ne se rencontrent pas) ou d'une anomalie de l'utérus ou de la glaire cervicale (nidation impossible ou spermatozoïdes bloqués). Femme C : sa température reste basse, sans plateau thermique : elle n'ovule pas et ne forme pas de corps jaune ; sa stérilité peut venir d'une absence de pic de LH (insuffisance de l'hypothalamus ou de l'hypophyse) ou d'ovaires qui ne répondent pas aux gonadostimulines (follicules non fonctionnels).
+**II. 7.**
+- **Femme B** : sa courbe est normale, donc elle ovule. Hypothèses : **trompes bouchées**, qui empêchent la rencontre des gamètes ; **anomalie de l'endomètre**, qui empêche la nidation (ou glaire cervicale imperméable).
+- **Femme C** : sa température ne monte pas, donc elle n'ovule pas. Hypothèses : **insuffisance de l'hypophyse ou de l'hypothalamus**, sans pic de LH ; **anomalie des ovaires**, sans follicules capables de mûrir.
 
 ## Exercice 3
 **1.** La F1 est homogène : les parents sont de races pures (homozygotes) pour les deux caractères (1re loi de Mendel) ; les deux caractères sont gouvernés par des gènes autosomaux (si un gène était lié à X, les mâles de F1 auraient le phénotype de leur mère et la F1 ne serait pas homogène).
