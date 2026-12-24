@@ -56,8 +56,8 @@ Tableau : Réponses en : ; Stimulation E ; Injection de X ; Injection de Y ; Sti
 Exercice 4 (4pts)
 Le tableau 1 illustre les résultats du dosage de la concentration du sodium chez un sujet normal dans des conditions différentes.
 Tableau : ; Quantité de sodium dans le plasma ; Quantité de sodium dans l'urine / Après un repas normal ; 7g/l ; 10g/l / Après un repas très riche en sel ; 10g/l ; 13g/l / Après un régime sans sel ; 4g/l ; 0g/l
-[?]-Analysez ces résultats (0.5pt)
-[?]-Deduisez le rôle des reins vis-à-vis du chlorure de sodium. (1pt)
+1-Analysez ces résultats (0.5pt)
+2-Deduisez le rôle des reins vis-à-vis du chlorure de sodium. (1pt)
 Les corticosurrénales sont deux glandes qui sont logées dans la cavité abdominale au contact du rein.
 On analyse le sang et l'urine d'un animal avant et après l'ablation de ces glandes. On obtient les résultats du tableau 2.
 Tableau : ; Quantité de sodium dans le plasma ; Quantité de sodium dans l'urine / Avant l'ablation ; 3.3g/l ; 3.7g/l / Après l'ablation ; 2.5g/l ; 6g/l
@@ -69,19 +69,19 @@ Tableau : ; Quantité de sodium dans le plasma ; Quantité de sodium dans l'urin
 Deuxième Sujet
 Exercice 1: Mots croisés (3pts)
 Remplissez la grille ci-dessous à partir des définitions proposées.
-[?]- Relie le centre nerveux à la périphérie de l'organisme
-[?]- gonadostimuline libérée par l'hypophyse.
-[?]- Substance libérée dans le sang par une glande endocrine.
-[?]- Cellules productrices d'anticorps circulants.
-[?]- Organe producteur d'insuline.
-[?]- Elément déclenchant une réaction immunitaire.
-[?]- Substance secrétée par certaines cellules des ilots de Langerhans
-[?]- Partie du système nerveux central des vertébrés
-[?]- Gonadostimuline libérée par l'hypophyse.
-[?]0-Les hormones y sont déversées.
-[?]1- Lieu de maturation d'un type de lymphocyte T.
-[?]2-Caractère du reflexe m[?]otatique.
-[?]B : L'élève peut répondre directement en écrivant la définition qui correspond au numéro.
+1- Relie le centre nerveux à la périphérie de l'organisme
+2- gonadostimuline libérée par l'hypophyse.
+3- Substance libérée dans le sang par une glande endocrine.
+4- Cellules productrices d'anticorps circulants.
+5- Organe producteur d'insuline.
+6- Elément déclenchant une réaction immunitaire.
+7- Substance secrétée par certaines cellules des ilots de Langerhans
+8- Partie du système nerveux central des vertébrés
+9- Gonadostimuline libérée par l'hypophyse.
+10-Les hormones y sont déversées.
+11- Lieu de maturation d'un type de lymphocyte T.
+12-Caractère du reflexe myotatique.
+NB : L'élève peut répondre directement en écrivant la définition qui correspond au numéro.
 
 ## Exercice 6 [Deuxième sujet, exercice 2] — Génétique classique et humaine
 Exercice 2 (6pts)
@@ -99,10 +99,10 @@ Tableau : Individu ; 5 ; 6 ; 7 / Etat de santé ; Atteint de la forme mineure ; 
 
 ## Exercice 7 [Deuxième sujet, exercice 3] — Reproduction humaine et endocrinologie
 Exercice 3 (8pts)
-[?]-Afin de comprendre les interactions hormonales impliquées dans la fonction reproductrice féminine, on propose les données du document 1
-[?] Complétez le tableau suivant. (2pts)
+A-Afin de comprendre les interactions hormonales impliquées dans la fonction reproductrice féminine, on propose les données du document 1
+1- Complétez le tableau suivant. (2pts)
 Tableau : ; Hormone H1 ; Hormone H2 ; Structure S1 ; Structure S2 ; Phase A ; Phase B / Identification ; ; ; ; ; ; / Justification ; ; ; ; ; ;
-[?] Précisez les interactions entre les structures S1, S2 et les hormones H1, [?]. (0.75pt)
+2- Précisez les interactions entre les structures S1, S2 et les hormones H1, H2. (0.75pt)
 B- Les évènements A, B et C du document 2 représentent des étapes de la procréation chez l'espèce humaine.
 1- Identifiez les évènements A, B et C. (0.75 pt)
 2- Précisez le déterminisme hormonal des évènements B et C. (0.5pt)

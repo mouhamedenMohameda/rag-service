@@ -60,8 +60,13 @@ def test_ids_uniques_et_format():
     assert len(ids) == len(set(ids))
     for r in rows:
         assert qb._ID_RX.match(r["id"]), r["id"]
-        assert r["matiere_id"] == "svt" and r["verifie_pdf"] and r["correction"] == ""
-        assert r["correction_officielle"] is False
+        assert r["matiere_id"] == "svt" and r["verifie_pdf"]
+        # Corrigé (content/svt_corriges) ou rien ; « officielle » seulement s'il est transcrit de l'officiel
+        if r["correction"]:
+            assert r["correction_source"] in svt_sujets.SOURCES
+        else:
+            assert r["correction_source"] is None
+        assert r["correction_officielle"] is (r["correction_source"] == "officiel")
 
 
 def test_sans_fiche_pas_charge(tmp_path):
@@ -116,7 +121,7 @@ def test_numeros_a_plusieurs_niveaux_colles():
         assert not [q for q in qs if q.key], t
 
 
-# ─── Banque de questions : badge sans réponse ──────────────────────────────
+# ─── Banque de questions : badge, réponse du corrigé quand il y en a une ──
 
 @pytest.fixture(scope="module")
 def bank():
@@ -142,9 +147,13 @@ def test_reconnue_sans_reponse(bank, noise):
         text = ocr_noise(r["ennonce_complet"]) if noise else r["ennonce_complet"]
         res = qb.match_questions(text, r["filiere_id"], "svt", bank=bank)
         qs = [q for q in res["questions"] if q["key"] and not q["key"].isalpha()]
-        assert res["definitions"] == [] and res["methode"] == []
+        assert res["definitions"] == [] and res["principes"] and isinstance(res["methode"], list)
+        answered = {it.key for be in bank.exercises if be.exo["id"] == r["id"]
+                    for it in be.questions if not it.no_answer}
         for q in res["questions"]:
-            assert q["match"] is None, "jamais de réponse servie en SVT"
+            if q["match"] is not None:
+                # une réponse seulement si le corrigé de cet exercice en a une
+                assert q["match"]["id"] == r["id"] and q["match"]["key"] in answered, (r["id"], q)
             if q["tombee"]:
                 assert q["tombee"]["id"] == r["id"], (r["id"], q)
         found = sum(1 for q in qs if q["tombee"])
@@ -183,7 +192,10 @@ def test_recherche_svt():
     )
     ids = [x["id"] for x in out["results"]]
     assert r["id"] in ids
-    assert all(x["enonce"] == "" and x["correction"] is None for x in out["results"])
+    by_id = {x["id"]: x for x in rows}
+    for x in out["results"]:
+        assert x["enonce"] == ""
+        assert (x["correction"] is None) == (not by_id[x["id"]]["correction"])
 
 
 def test_numero_illisible_sur_le_scan():

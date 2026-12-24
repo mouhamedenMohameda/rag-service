@@ -23,7 +23,7 @@ A- Le document ci-contre représente les structures histologiques des testicules
 4-Indiquez pour chaque individu l'état hormonal qui justifie la structure du testicule. (1pt)
 5-Proposez un ou (des) traitement(s) qui permettrait (ent) de corriger les anomalies physiologiques que pourraient présenter certains d'entre eux. (1pt)
 B-Chez la femme, les œstrogènes jouent un rôle important dans le contrôle du cycle sexuel.
-1- Représentez dans un système d'axes, le profil de sécrétion de cette hormone au cours d'un cycle sexuel non fécon[?] jours. (1pt)
+1- Représentez dans un système d'axes, le profil de sécrétion de cette hormone au cours d'un cycle sexuel non fécondé de 28 jours. (1pt)
 2- Précisez les structures sécrétrices de ces hormones au cours de ce cycle. (1pt)
 3- Précisez l'effet des œstrogènes au cours du cycle sexuel sur :
 a. l'endomètre. (1pt)
@@ -31,7 +31,7 @@ b. le complexe hypothalamo-hypophysaire. (1pt).
 
 ## Exercice 3 [Exercice 3] — Génétique classique et humaine
 Exercice 3 (8pts)
-On croise deux drosophiles l'une à corps gris et ailes vestigiales, l'autre à corps ébène et ailes enroulées. Tous les [?] de la F1 sont à corps gris et ailes vestigiales.
+On croise deux drosophiles l'une à corps gris et ailes vestigiales, l'autre à corps ébène et ailes enroulées. Tous les individus de la F1 sont à corps gris et ailes vestigiales.
 1-Que déduisez-vous ? (0.5pt)
 -Le croisement des individus de la F1 entre eux a donné une descendance composée de :
 - 300 drosophiles à corps gris et ailes vestigiales.
@@ -42,4 +42,4 @@ On croise deux drosophiles l'une à corps gris et ailes vestigiales, l'autre à 
 3- Ecrivez les génotypes des parents et ceux de la F1. (1pt)
 4- Etablissez le tableau de rencontre des gamètes des individus de la F1 (2pts)
 5- Représentez, la carte factorielle. (1pt)
-6- Prévoyez la répartition phénotypique théorique de 1000 drosophiles issues d'un croisement d'une femelle de F[?] mâle à corps ébène et ailes enroulées. (2pts)
+6- Prévoyez la répartition phénotypique théorique de 1000 drosophiles issues d'un croisement d'une femelle de F1 et d'un mâle à corps ébène et ailes enroulées. (2pts)

@@ -24,14 +24,14 @@ Par ailleurs une analyse de sang faite chez ces femmes à la suite de l'absorpti
 5- légendez le schéma a du document 3. (0.5pt)
 6- Quelle est la conséquence de l'absorption de RU486 ? (0.5pt)
 7- Quelle hypothèse pouvez-vous avancer pour expliquer ce deuxième mode d'action de ce produit chimique ? (1pt)
-[?]- On pense utiliser RU486 pour limiter les naissances. Pourquoi ? (1pt)
+8- On pense utiliser RU486 pour limiter les naissances. Pourquoi ? (1pt)
 
 ## Exercice 2 [Premier sujet, Immunologie] — Immunologie
 [?]mmunologie : (4pts)
 Le document 4 est le schéma d'une molécule intervenant dans la neutralisation d'un [?]ntigène.
 1- Nommez cette structure et lui mettre une légende. (1pt)
 2- Présentez les particularités fonctionnelles de cette molécule en relation [?]vec sa structure. (1pt)
-[?]- Le document 5 est le schéma de trois types d'antigènes A, B et C. Précisez en justifiant votre réponse l'antigène qui peut être neutralisé par la molécule du document 4. (1pt)
+3- Le document 5 est le schéma de trois types d'antigènes A, B et C. Précisez en justifiant votre réponse l'antigène qui peut être neutralisé par la molécule du document 4. (1pt)
 4- Expliquez comment l'organisme devient immunisé contre ce même antigène. (1pt)
 
 ## Exercice 3 [Premier sujet, Pression artérielle] — Régulation du milieu intérieur ; Neurophysiologie

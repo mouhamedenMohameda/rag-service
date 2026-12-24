@@ -8,7 +8,8 @@ pages: 1
 
 ## Exercice 1 [Maitrise des connaissances] — Géologie
 I- Maitrise des connaissances (4pts)
-A- 1- Définir les notions suivantes : aquifère, nappe et nappe phréatique.
+A-
+1- Définir les notions suivantes : aquifère, nappe et nappe phréatique.
 2- Citez les quatre unités hydrogéologiques de la Mauritanie.
 B- Le document ci-contre montre les caractéristiques d'un gisement de pétrole.
 Annotez-le en faisant correspondre chaque chiffre au mot ou expression convenable de la liste suivante : Roche couverture, Gisement, Anticlinal, Gaz, Roche réservoir, Eau, Pétrole, Roche mère.

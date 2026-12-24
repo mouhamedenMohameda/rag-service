@@ -16,7 +16,8 @@
   "incertitudes": [
    "incertitudes",
    "bord gauche coupé : numéros des questions 1, 2 et 5 du premier exercice et premières lettres de plusieurs lignes marqués [?] ",
-   " l'en-tête indique la série CB"
+   " l'en-tête indique la série CB",
+   "bord gauche du scan coupé : débuts de lignes, numéros de questions (1-, 2-, 5-) et mots rétablis d'après le sens (« Divisions », « Pour », « information génétique », « Le croisement », « génération F1 composée »)"
   ],
   "relecteur": null
  },
@@ -37,7 +38,8 @@
   "incertitudes": [
    "incertitudes",
    "photocopie très usée : lettres effacées au milieu de plusieurs mots et bord gauche coupé, marqués [?] plutôt que reconstitués ",
-   " le texte renvoie au document 1 pour le montage que la figure appelle document 2"
+   " le texte renvoie au document 1 pour le montage que la figure appelle document 2",
+   "scan très abîmé au bord gauche et au milieu des lignes : numéros de questions, titres et mots rétablis d'après le scan et le sens (« Titrez », « directe », « en insérant successivement la microélectrode R1 », « ne connaît pas », « maintenant », « les gamètes », « prévoir de façon théorique », « résultats expérimentaux ») ; « 1.M » écrit « 1. M »"
   ],
   "relecteur": null
  },
@@ -57,7 +59,8 @@
   "incertitudes": [
    "incertitudes",
    "scan flou et bord droit coupé : quelques fins de lignes et le numéro du cousin à la question 4 de génétique marqués [?] ",
-   " figures des documents 1 à 4 non décrites"
+   " figures des documents 1 à 4 non décrites",
+   "fins de lignes coupées au bord droit rétablies d'après le sens (« (1pt) », « des étapes », « qui est », « celle », « toute », « le cas ») ; « III7 » lu sur le scan dans la question 4 de génétique"
   ],
   "relecteur": null
  },
@@ -79,7 +82,8 @@
    "incertitudes",
    "bord droit coupé : un mot de la question 5c marqué [?] ",
    " dates 13 et 23 janvier du tableau 2 en partie effacées sur le scan ",
-   " annotations manuscrites dans le tableau 1 ignorées"
+   " annotations manuscrites dans le tableau 1 ignorées",
+   "physiologie 5-c : mot coupé au bord droit rétabli (« et le temps »)"
   ],
   "relecteur": null
  },
@@ -100,7 +104,8 @@
   "incertitudes": [
    "incertitudes",
    "fin de la question 1 de physiologie coupée au bord droit, marquée [?] ",
-   " les tracés du document 4 sont décrits, pas transcrits"
+   " les tracés du document 4 sont décrits, pas transcrits",
+   "physiologie, question 1 : la fin de ligne est coupée au bord droit ; on lit « en ( » et on rétablit « en ① » (expérience 1)"
   ],
   "relecteur": null
  },
@@ -142,7 +147,8 @@
   "incertitudes": [
    "incertitudes",
    "scan très tacheté dans l'exercice de physiologie : la lettre de partie en tête des deux paragraphes et le début du nom du nerf sont marqués [?] ",
-   " la seconde partie est nommée B- alors que la première n'a pas de lettre lisible"
+   " la seconde partie est nommée B- alors que la première n'a pas de lettre lisible",
+   "physiologie : début de lignes effacé sur le scan, rétabli d'après le sens (« A- », « sciatique », « On remplace ») ; « précisez » mis avec une majuscule pour que la question soit reconnue ; le document 4 montre aussi un oscilloscope O3"
   ],
   "relecteur": null
  },
@@ -163,7 +169,8 @@
    "incertitudes",
    "barème de la question 4 de génétique illisible, marqué [?] ",
    " l'exercice titré Reproduction porte sur un caryotype, classé en génétique ",
-   " annotations manuscrites ignorées"
+   " annotations manuscrites ignorées",
+   "« 7-3.- » écrit « 7-3- » et « faites » mis avec une majuscule pour que les questions soient reconnues ; barème de la question 4 de génétique lu « (1pt) » (chiffre surchargé)"
   ],
   "relecteur": null
  },
@@ -183,7 +190,8 @@
   "incertitudes": [
    "incertitudes",
    "bord droit coupé : barème de la question 2 de physiologie et dernière colonne du tableau marqués [?] ",
-   " numéros des individus II3 et II4 lus sur un scan peu net"
+   " numéros des individus II3 et II4 lus sur un scan peu net",
+   "bord droit coupé : barème « (1.5pt) » (seul « (1. » est lisible) et en-tête « Effecteur » rétablis d'après le sens"
   ],
   "relecteur": null
  },
@@ -205,7 +213,8 @@
    "incertitudes",
    "bord droit coupé : deux fins de lignes de la partie B de l'exercice 1 marquées [?] ",
    " la question B-2 n'a pas de barème lisible ",
-   " deux questions numérotées 3 dans l'exercice de génétique, gardées telles qu'imprimées"
+   " deux questions numérotées 3 dans l'exercice de génétique, gardées telles qu'imprimées",
+   "fins de lignes coupées au bord droit rétablies (« se dérouler sans apports », « extraits placentaires ») ; la question B-2 n'a pas de barème lisible ; l'exercice de génétique numérote deux questions « 3- », comme sur le scan"
   ],
   "relecteur": null
  },
@@ -245,7 +254,8 @@
   "incertitudes": [
    "incertitudes",
    "les bords gauche et droit du scan sont coupés : numéros des questions, colonne des durées de la fibre B, colonnes D et E du tableau d'électrophorèse et quelques débuts ou fins de lignes marqués [?] ",
-   " numéro du fœtus incertain (III3 puis III[?])"
+   " numéro du fœtus incertain (III3 puis III[?])",
+   "scan coupé aux deux bords : numéros de questions et débuts de lignes rétablis d'après l'ordre et le sens ; les durées de la fibre B (tableau de l'exercice 1) et les colonnes D et E de l'électrophorèse (exercice 3) sont hors du scan et restent manquantes ; le schéma de l'exercice 2 et le pédigrée sont coupés à droite"
   ],
   "relecteur": null
  },
@@ -264,7 +274,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "incertitudes",
-   "dernière ligne de l'exercice 3 : signe entre B/b et Jaune et second symbole de Longue illisibles, marqués [?]"
+   "dernière ligne de l'exercice 3 : signe entre B/b et Jaune et second symbole de Longue illisibles, marqués [?]",
+   "exercice 3, symboles : le signe après « B/b » (lu « = ») et la lettre après « L/ » (lue « l ») sont raturés sur le scan"
   ],
   "relecteur": null
  },
@@ -285,7 +296,8 @@
    "incertitudes",
    "le bord gauche du scan est coupé : la plupart des numéros de questions des exercices 2 et 3, et deux de l'exercice 1, sont marqués [?] ",
    " les deux dernières lignes de l'exercice 3 sont floues, fins marquées [?] ",
-   " le texte nomme un neurone M absent du document 3, gardé tel quel"
+   " le texte nomme un neurone M absent du document 3, gardé tel quel",
+   "numéros de questions et débuts de lignes coupés au bord gauche du scan rétablis d'après l'ordre et le sens (« A- », « B- », 1- à 4-, « Représentez », « On stimule isolément », « Indiquez, avec justification », « en O1 »)"
   ],
   "relecteur": null
  },
@@ -324,7 +336,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "incertitudes",
-   "le bord droit du scan est coupé : trois fins de ligne notées [?] (exercice 2 B-1, exercice 3 phrase d'ouverture et question 6)"
+   "le bord droit du scan est coupé : trois fins de ligne notées [?] (exercice 2 B-1, exercice 3 phrase d'ouverture et question 6)",
+   "fins de lignes coupées au bord droit du scan rétablies d'après le sens (« non fécondé de 28 jours », « Tous les individus », « femelle de F1 et d'un mâle »)"
   ],
   "relecteur": null
  },
@@ -402,7 +415,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "incertitudes",
-   "question 3.1 : l'indice de la première stimulation est illisible sur le scan, noté I[?]"
+   "question 3.1 : l'indice de la première stimulation est illisible sur le scan, noté I[?]",
+   "exercice 3, question 1 : l'indice de la première stimulation, à peine lisible sur le scan, est lu « I2 »"
   ],
   "relecteur": null
  },
@@ -441,7 +455,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "traits et coches au stylo sur la photo ignorés",
-   "schéma du gisement, courbe de H1 et document 1 de l'exercice 2 non transcrits"
+   "schéma du gisement, courbe de H1 et document 1 de l'exercice 2 non transcrits",
+   "exercice 1 : « A- 1- Définir » mis sur deux lignes (« A- » puis « 1- Définir ») pour que la question 1 soit reconnue ; texte inchangé (23/12/2026)"
   ],
   "relecteur": null
  },
@@ -600,7 +615,7 @@
   ],
   "tableaux_relus": true,
   "incertitudes": [
-   "débuts de lignes coupés au bord gauche du scan pour la question 2.1 du Fucus et les numéros 2.2 et 2.3, marqués [?]",
+   "débuts de lignes coupés au bord gauche du scan pour la question 2.1 du Fucus, marqués [?] ; numéros 2.2 et 2.3 (seuls « .2. » et « 3. » visibles) rétablis d'après la suite 2.1, 2.2, 2.3",
    "courbes du document 5 et figures des documents 1 à 3 et 6 à 11 non transcrites"
   ],
   "relecteur": null
@@ -705,7 +720,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "« 1. 35 » écrit avec une espace dans le tableau 4, gardé tel quel",
-   "figures des documents 1 à 8 non transcrites"
+   "figures des documents 1 à 8 non transcrites",
+   "exercice 7 : « 1- Que peut-on en conclure ? » mis à la ligne pour que la question 1 soit reconnue ; texte inchangé (23/12/2026)"
   ],
   "relecteur": null
  },
@@ -806,7 +822,8 @@
   "incertitudes": [
    "numéro de la question 1 des Réflexes coupé au bord gauche, marqué [?]",
    "tableau 7 écrit CDR5 dans le sujet (CCR5 dans le texte), gardé tel quel",
-   "figures des documents 1 à 10 non transcrites"
+   "figures des documents 1 à 10 non transcrites",
+   "exercice 4 : numéro 1- coupé au bord du scan, déduit de l'ordre des questions (2- suit) (23/12/2026)"
   ],
   "relecteur": null
  },
@@ -825,7 +842,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "numéros des questions 8 (Reproduction) et 3 (Immunologie) et premières lettres coupées au bord gauche de la page 1, marqués [?]",
-   "figures des documents 1 à 10 non transcrites"
+   "figures des documents 1 à 10 non transcrites",
+   "exercice 1 : numéro 8- et exercice 2 : numéro 3- coupés au bord du scan, déduits de l'ordre des questions (23/12/2026)"
   ],
   "relecteur": null
  },
@@ -843,7 +861,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "bord gauche du scan coupé aux pages 2 et 3 : débuts de lignes et numéros de questions marqués [?]",
-   "caryotype du document 2 et figures non transcrits"
+   "caryotype du document 2 et figures non transcrits",
+   "exercices 3 à 6 : numéros des questions coupés au bord gauche du scan, déduits de l'ordre des questions et du barème, et repris du recueil non officiel (SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf, 23/12/2026) ; exercices 7 et 8 laissés tels quels (lettres coupées en plus des numéros)"
   ],
   "relecteur": null
  },
@@ -878,7 +897,8 @@
    "fins de ligne coupées au bord droit, notées [?]",
    "exercice 3 : titre et début de la première phrase effacés (« Aujour[?] [?]énie génétique »)",
    "exercice 4 : signe après [B] illisible, noté [B[?]]",
-   "exercice 7 : « La pério[?] [?]llant » effacé en partie"
+   "exercice 7 : « La pério[?] [?]llant » effacé en partie",
+   "numéros de questions et mots coupés au bord gauche ou droit du scan rétablis d'après le sens et la suite (exercice 2 : « 2- » et « 3- » ; exercice du muscle : « 2- » et « 5- » ; titre « Génie génétique » ; « [B-] », le signe moins étant à peine visible) ; « 2- légendez » mis avec une majuscule pour que la question soit reconnue ; dans « Représentez dans le[?] graphique », le mot coupé n'est pas lisible"
   ],
   "relecteur": null
  },
@@ -927,7 +947,8 @@
   "incertitudes": [
    "fins de ligne coupées au bord droit du scan, notées [?] (barèmes de 1-3, B-1, 6, 2 de l'exercice 7, mots en fin de ligne)",
    "exercice 3 : mots effacés par le scan (« justifiant votre [?] », numéros des expériences dans la question 3-2)",
-   "exercice 1 : la question 2 de la partie B commence par « 2 -Ces » (découpée avec le 1)"
+   "exercice 1 : la question 2 de la partie B commence par « 2 -Ces » (découpée avec le 1)",
+   "fins et débuts de mots coupés aux bords du scan rétablis d'après le sens et la suite (barèmes, « absence », « œstrogènes », « environs », « autour », « apparenté », « réponse », « 1 et 2 », « sont », « O2 », « reçoivent », « elles », « les », « du », « de », « le ») ; la question 3 de l'exercice de génétique du premier sujet est barrée sur le scan"
   ],
   "relecteur": null
  },
@@ -954,7 +975,8 @@
   "tableaux_relus": true,
   "incertitudes": [
    "page 3 (exercices 6, 7 et 8) : bord gauche coupé par le scan ",
-   " numéros des questions et premières lettres notés [?]"
+   " numéros des questions et premières lettres notés [?]",
+   "numéros et premières lettres coupés au bord gauche de la page 3 rétablis d'après les fragments visibles, la suite des questions et le sens (1 à 5 pour la calcémie et la génétique, 1 à 4 pour l'immunologie)"
   ],
   "relecteur": null
  },
@@ -985,7 +1007,8 @@
    "fins de ligne coupées à droite (pages 1 et 3), notées [?]",
    "exercice 6 : indice du premier nerf du document 8 masqué par une marque ",
    " exercice 8 : indice de « la femme III » illisible",
-   "exercice 3 : numéro du document dans la question 4 surchargé à la main"
+   "exercice 3 : numéro du document dans la question 4 surchargé à la main",
+   "numéros et lettres coupés au bord gauche du scan rétablis d'après la suite et le sens (6- du muscle, 1- à 3- de la glycémie, 1- à 5- et a-/b-/c- de la génétique ; mots coupés au bord droit) ; « Etablissez » et « Vérifiez » n'ont pas de numéro visible sur le scan (suite de la question 2) ; le document 12 est légendé III5 sur le scan alors que l'énoncé parle de la femme III2"
   ],
   "relecteur": null
  },
@@ -1011,7 +1034,8 @@
    "page 2 : bord gauche coupé par le scan ",
    " numéros des questions 3 à 5 de l'exercice 2, des questions 1, 2 de l'exercice 3, et 3, 4 de l'exercice 4, ainsi que les premières lettres de plusieurs lignes, notés [?]",
    "exercice 2 : barème de la question « Décrivez l'expérience » coupé à droite",
-   "exercice 4 : case « ADN normal » de II5 très pâle, notée [?]"
+   "exercice 4 : case « ADN normal » de II5 très pâle, notée [?]",
+   "exercices 2, 3 et 4 : numéros 3- à 5-, 1- et 2-, 3-, 4-, a- et b- coupés au bord du scan, déduits de l'ordre des questions et repris du corrigé non officiel (SVT_D_2013_sn_corrige_nonofficiel.pdf, 23/12/2026)"
   ],
   "relecteur": null
  },
@@ -1036,7 +1060,8 @@
    " fins de ligne coupées à droite ([?])",
    "exercice 5 : numéros des questions 4 à 6 coupés au bord gauche, notés [?] (la question qui suit 5 commence par une lettre coupée)",
    "exercices 6 et 7 : fins de ligne coupées (« pend[?] », « j[?] alimentation »)",
-   "exercice 2 : la dernière phrase avant la question 3 est barrée à la main sur le scan, transcrite telle qu'imprimée"
+   "exercice 2 : la dernière phrase avant la question 3 est barrée à la main sur le scan, transcrite telle qu'imprimée",
+   "numéros coupés au bord du scan rétablis d'après la suite (4-, 5-, a-, b- de la physiologie nerveuse) ; mots et numéros d'individus coupés au bord droit de la page 3 relus sur l'arbre et l'énoncé agrandis (pendant, jeûne, responsable, H ou h, ou, II2, III3, II3, ascendance, III6, IV6 ; « jeûne » et « H ou h » rétablis d'après le sens)"
   ],
   "relecteur": null
  },
@@ -1063,7 +1088,8 @@
    "exercice 4 : bord gauche coupé à la page 2, numéros des questions 1 à 4 et premières lettres notés [?] ",
    " fins de ligne coupées à droite ([?])",
    "exercice 1 : dernière colonne du tableau 1 coupée (« 25 Av[?] »)",
-   "exercice 7 : colonne III1 du tableau 5 coupée au bord du scan"
+   "exercice 7 : colonne III1 du tableau 5 coupée au bord du scan",
+   "exercice 4 : numéros 1- à 4-, B- et a-, b- coupés au bord du scan, déduits de l'ordre des questions et repris du corrigé non officiel (SVT_D_2014_sn_corrige_nonofficiel.pdf, 23/12/2026)"
   ],
   "relecteur": null
  },
@@ -1089,7 +1115,8 @@
   "incertitudes": [
    "exercice 1 : fins de ligne coupées par le scan (« se propose d[?] », « sur tr[?] types »)",
    "exercices 3 et 5 : bord gauche coupé, numéros de questions et premières lettres notés [?]",
-   "exercice 5 : le sujet dit « Complétez le tableau 2 » alors que le tableau des réflexes est numéroté 3 (tel quel dans le PDF)"
+   "exercice 5 : le sujet dit « Complétez le tableau 2 » alors que le tableau des réflexes est numéroté 3 (tel quel dans le PDF)",
+   "numéros et premières lettres coupés au bord gauche du scan rétablis d'après la suite des questions et le sens (1- à 3- de la glycémie ; A-, 3. à 5. et B- de la physiologie ; « on », « dans », « électriques », « N1 », « réflexe », « (cardiomodérateur », « de », « trois »)"
   ],
   "relecteur": null
  },
@@ -1114,7 +1141,8 @@
    "exercice 5 : barème de la question 3 et fin de la question 5 illisibles (« 0.[?]pt », « l'enreg[?] »)",
    "exercice 6 : fin de ligne coupée « par un gar[?] » (probablement garrot)",
    "exercice 7 : barème de la question 1 taché ([?]pt)",
-   "exercice 1 : première lettre de « Le candidat » coupée"
+   "exercice 1 : première lettre de « Le candidat » coupée",
+   "exercice 2 : numéros c-, d- et 3- coupés au bord du scan, repris du corrigé officiel (SVT_D_2015_sn_corrige.pdf, 23/12/2026)"
   ],
   "relecteur": null
  },
@@ -1140,7 +1168,8 @@
   "incertitudes": [
    "bord gauche coupé ou noirci par le scan en bas de la page 2 et sur la page 3 : numéros de questions et premières lettres notés [?] (exercices 4 à 7)",
    "exercice 6 : fin de ligne coupée « recrutées en fonc[?] besoins »",
-   "exercice 6 : « sprint », « obtenues », « avant et » très pâles mais lisibles"
+   "exercice 6 : « sprint », « obtenues », « avant et » très pâles mais lisibles",
+   "numéros et premières lettres coupés au bord gauche des pages 2 et 3 rétablis d'après la suite des questions et le sens (A-/B-, 1- à 6-, « Les », « réponse », « mêmes », « famille », « fonction des ») ; seul le début de la dernière ligne de l'exercice 5 (« de la [?] stimulation ») reste marqué"
   ],
   "relecteur": null
  },
@@ -1245,7 +1274,8 @@
    " dans l'exercice 5 les définitions sont les mêmes que l'exercice 1",
    "exercice 6 : mot coupé avant « majeure » ([?])",
    "exercice 7 : hormone coupée en fin de ligne « H1, [?] »",
-   "exercice 5 : « m[?]otatique » taché"
+   "exercice 5 : « m[?]otatique » taché",
+   "numéros coupés au bord gauche de la page 2 rétablis d'après la suite : 1- et 2- (exercice 4 du premier sujet), 1 à 12 et « NB » (mots croisés du deuxième sujet, définitions identiques à celles du premier), A-, 1- et 2- (exercice 3 du deuxième sujet, suivi de B- et C-), « H2 » ; numéros de l'exercice 2 du deuxième sujet laissés [?] (découpage en questions incertain)"
   ],
   "relecteur": null
  },

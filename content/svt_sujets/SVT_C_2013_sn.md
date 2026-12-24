@@ -33,7 +33,7 @@ R1 et R2 =électrodes réceptrices.
 (Document 3 : fibres N1 et N2, stimulation S, électrodes R1 et R2)
 Le document 4 présente une série d'expériences réalisées au niveau de ce contact synaptique.
 Tableau : Liquide du montage ; Expériences ; Résultats / Eau de mer ; 1 Stimulation en S ; (potentiels en R1 puis R2) / Eau de mer ; 2 Microgoutte d'acétylcholine entre N1 et N2 ; (potentiel en R2 seulement) / Eau de mer ; 3 Microgoutte d'acétylcholine dans N2 ; (aucun potentiel) / Eau de mer privée du Ca++ ; 4 Stimulation en S ; (potentiel en R1 seulement)
-1-Analysez l'enregistrement obtenu en [?] (1.5pt)
+1-Analysez l'enregistrement obtenu en ① (1.5pt)
 2-Quel enregistrement obtient-on si la stimulation est portée en N2? Justifiez votre réponse. (1.5pt)
 3-Interprétez le résultat de chacune des expériences 2, 3 et 4. (1.5pt)
 4- A partir des informations tirées de ces expériences et vos connaissances, citez les principales étapes du fonctionnement synaptique. (1.5pt)

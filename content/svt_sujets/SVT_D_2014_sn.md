@@ -65,20 +65,20 @@ Deuxième sujet
 Physiologie nerveuse (7 pts)
 On se propose d'étudier quelques propriétés du message nerveux. Pour cela on réalise les expériences suivantes :
 A- On isole d'un nerf deux fibres nerveuses F1 et F2 de mê[?] diamètre. On enregistre successivement les courbes C1 et C2, [?] appliquant sur chacune des fibres une stimulation identique en [?] Les conditions de l'expérience sont précisées par les schémas [?] document 4.
-[?]-Annalysez la courbe C1 (0.5 pt)
-[?]-Comparez les deux courbes C1 et C2 (0.5pt)
-[?]-Calculez la vitesse de l'influx nerveux. Donnez une conclusion [?]pt)
-[?]- On porte des stimulations S1, S2 et S3 sur des [?]eurones A, B et C (document 5).
+1-Annalysez la courbe C1 (0.5 pt)
+2-Comparez les deux courbes C1 et C2 (0.5pt)
+3-Calculez la vitesse de l'influx nerveux. Donnez une conclusion [?]pt)
+B- On porte des stimulations S1, S2 et S3 sur des [?]eurones A, B et C (document 5).
 [?]es résultats obtenus en O3 suite aux stimulations [?] et S2 et en O5 suite à la stimulation S3 sont [?]nsignés dans le tableau 3
 Tableau : ; O1 ; O2 ; O3 ; O4 ; O5 / S1 ; ; ; ; ; / S2 ; ; ; ; ; / S3 ; ; ; ; ;
 (Tableau du sujet : des tracés sont dessinés en O3 pour S1 et S2, et en O5 pour S3.)
 Tableau 3
-[?] Identifiez les tracés obtenus en O3 et O5 (0.5 pt)
-[?] Déduisez la nature des neurones A et B. (0.5pt)
-[?] Représentez pour chaque stimulation S1, S2 et S3 [?] réponse obtenue sur les oscilloscopes en [?]mplétant le tableau 3. (1.5 pt)
-[?] Représentez l'enregistrement qu'on peut obtenir [?] O5 Suite à :
-[?]eux stimulations simultanées l'une S1 et l'autre S2. (0.5 pt)
-[?]eux stimulations S1 très rapprochées. (0.5pt)
+1- Identifiez les tracés obtenus en O3 et O5 (0.5 pt)
+2- Déduisez la nature des neurones A et B. (0.5pt)
+3- Représentez pour chaque stimulation S1, S2 et S3 [?] réponse obtenue sur les oscilloscopes en [?]mplétant le tableau 3. (1.5 pt)
+4- Représentez l'enregistrement qu'on peut obtenir en O4 Suite à :
+a- [?]eux stimulations simultanées l'une S1 et l'autre S2. (0.5 pt)
+b- [?]eux stimulations S1 très rapprochées. (0.5pt)
 5-Expliquez ces résultats et déduisez la propriété du neurone C. (1 pt)
 6- Citez deux différences entre le fonctionnement d'une synapse neuro-neuronique et d'une plaque motrice (0.5pt)
 

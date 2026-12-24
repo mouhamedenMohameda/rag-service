@@ -60,11 +60,11 @@ import exercise_match
 _ROOT = Path(__file__).resolve().parent
 try:  # content/ est un dossier de modules (sans __init__) : import direct si possible
     from content.definitions_bac import find_definitions  # type: ignore
-    from content.methode_correcteur import methode_lines  # type: ignore
+    from content.methode_correcteur import methode_lines, principes, question_type_matiere  # type: ignore
 except ImportError:  # pragma: no cover - lancé depuis un autre dossier
     sys.path.insert(0, str(_ROOT / "content"))
     from definitions_bac import find_definitions  # type: ignore  # noqa: E402
-    from methode_correcteur import methode_lines  # type: ignore  # noqa: E402
+    from methode_correcteur import methode_lines, principes, question_type_matiere  # type: ignore  # noqa: E402
 
 # ─── Types de questions (catalogue docs/types-de-questions-bac.md) ───────────
 
@@ -174,7 +174,7 @@ _VERBS = (
 _DEG_RX = re.compile(r"\$?\s*(\d{1,2})\s*\^\s*\{?\s*\\(?:circ|degree)\s*\}?\s*\$?")
 _PART_LINE = re.compile(
     rf"^[ \t>#*_\-•]*(?:(?:Partie|PARTIE|partie)\s+(?P<pp>[A-D]|{_ROMAN})\b\s*[.)\-:]?|(?P<pr>{_ROMAN})\s*[.)\-–]"
-    r"|(?P<pl>[A-D])\s*[.)](?=[ \t*_]*(?:\d{1,2}\s*[.)°º]|$|(?:On|Soit|Dans|Le|La|Les|L'|Un|Une|Pour|[ÉE]tude|[ÉE]tant|Sur)\b))"
+    r"|(?P<pl>[A-D])\s*[.)](?=[ \t*_]*(?:\d{1,2}\s*[.)°º]|$|(?:On|Soit|Dans|Le|La|Les|L'|Un|Une|Pour|Chez|[ÉE]tude|[ÉE]tant|Sur)\b))"
     # « A- Les figures… », « B-Afin de… » (sujets de SVT) : lettre, tiret, majuscule.
     r"|(?P<ph>[A-D])[ \t]*[-–][ \t]*(?=[A-ZÀ-ÖØ-Þ]))"
     r"[ \t*_]*", re.M)
@@ -550,7 +550,7 @@ class BankQuestion:
     q_sig: frozenset             # nombres « données » de la question
     a_sig: frozenset             # … de la réponse
     vec: dict = field(default_factory=dict)
-    no_answer: bool = False      # SVT vérifiée : énoncé seul, pas de corrigé
+    no_answer: bool = False      # SVT vérifiée sans réponse au corrigé : badge seulement
 
 
 @dataclass
@@ -597,7 +597,22 @@ class QuestionBank:
                 continue
             _, sqs = split_student(enonce)
             if no_answer:
-                pairs = [(q.key, q.text, "") for q in sqs if q.kind == "q" and q.key and q.text.strip()]
+                # SVT vérifiée : toutes ses questions entrent (badge) ; la réponse
+                # vient du corrigé (content/svt_corriges) quand il en a une.
+                ad: dict[str, str] = {}
+                for k, t in (split_marked(corr)[1] if corr.strip() else []):
+                    ad.setdefault(k, t)
+                def _answer(k: str) -> str:
+                    # Question à sous-questions que le sujet ne découpe pas
+                    # (« 2-À quelle date : a- … b- … ») : réponses des sous-questions.
+                    if ad.get(k):
+                        return ad[k]
+                    subs = [(c, t) for c, t in ad.items() if c.startswith(k + ".") and t]
+                    if not subs or any(q2.key in dict(subs) for q2 in sqs):
+                        return ""
+                    return "\n\n".join(f"**{c[len(k) + 1:]})** {t}" for c, t in subs)
+                pairs = [(q.key, q.text, _answer(q.key)) for q in sqs
+                         if q.kind == "q" and q.key and q.text.strip()]
             else:
                 _pre, pairs = annale_pairs(enonce, corr)
             if not pairs:
@@ -625,7 +640,7 @@ class QuestionBank:
                 item = BankQuestion(
                     exo=e, key=key, question=q, answer=a, qtype=question_type(q), toks=tokens(q), words=words,
                     seg=seg_by_key.get(key, -2), order=order, q_sig=frozenset(significant(numbers(q))),
-                    a_sig=frozenset(significant(numbers(a))), no_answer=no_answer,
+                    a_sig=frozenset(significant(numbers(a))), no_answer=no_answer and not a.strip(),
                 )
                 be.questions.append(item)
                 be.seg_question[item.seg] = item
@@ -1148,7 +1163,7 @@ def match_questions(
     bank: Optional[QuestionBank] = None,
     visible: Optional[Callable[[dict], bool]] = None,
 ) -> dict:
-    """Texte de l'élève → {questions: [{label, key, type, match, tombee}], definitions, chapitre, methode}.
+    """Texte de l'élève → {questions: [{label, key, type, match, tombee}], definitions, chapitre, methode, principes}.
 
     ``tombee`` : où la question est déjà tombée (annale, année, session, série,
     exercice, question, donnees_identiques), sans réponse ; présent aussi quand
@@ -1184,7 +1199,7 @@ def match_questions(
     for si, sq, tk in st.segs:
         if sq is None or sq.kind == "free":
             continue
-        qtype = question_type(sq.text)
+        qtype = question_type_matiere(sq.text, m) if m == "svt" else question_type(sq.text)
         match = None
         tombee = None
         if b is not None and pool_ids and sq.kind == "q":
@@ -1243,18 +1258,19 @@ def match_questions(
                 }
         out.append({"label": sq.label, "key": sq.key, "type": qtype, "match": match, "tombee": tombee})
     chapitre = chapters.most_common(1)[0][0] if chapters else detect_chapter(text, m)
+    types = [q["type"] for q in out]
     if m == "svt":
-        # Définitions et méthode du correcteur : tirées des corrigés de maths et
-        # de PC, elles ne valent pas pour la SVT.
-        return {"questions": out, "definitions": [], "chapitre": chapitre or None, "methode": []}
+        # Définitions tirées des corrigés de maths et de PC : pas pour la SVT. La
+        # méthode est celle des corrigés de SVT (docs/habitudes-correcteurs.md).
+        return {"questions": out, "definitions": [], "chapitre": chapitre or None,
+                "methode": methode_lines(types, chapitre, m), "principes": principes(m)}
     defs = [
         {"concept": d["concept"], "definition": d["definition"], "source": d["source"],
          "officielle": bool(d["officielle"])}
         for d in find_definitions(text, exclude=excl)
     ]
-    types = [q["type"] for q in out]
     return {"questions": out, "definitions": defs, "chapitre": chapitre or None,
-            "methode": methode_lines(types, chapitre, m)}
+            "methode": methode_lines(types, chapitre, m, texte=text), "principes": principes(m)}
 
 
 # ─── Index partagé (serveur) ────────────────────────────────────────────────

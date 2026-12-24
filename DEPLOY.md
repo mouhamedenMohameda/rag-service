@@ -180,6 +180,24 @@ corrigés D 2012, 2013 et 2020 sn (pages blanches), le cahier commercial C
 (figure de l'exercice 3 fausse). Pour publier plus tard un de ces fichiers, le
 renommer à la main dans `annales_svt/` en suivant ce modèle.
 
+### Exercices de SVT corrigés (brouillons)
+
+Un fichier par épreuve dans `content/svt_exercices/`, lu par `content/svt_annales.py`.
+L'énoncé n'est pas retapé : il vient de `content/svt_sujets/` (déjà vérifié). On
+n'écrit que la correction, la note (`@note`), les calculs à revérifier (`@calc`)
+et les zones de figures (`@fig`). Pour ajouter une épreuve :
+
+```bash
+# découper les nouvelles figures dans app/public/static/figures/svt (dépôt de l'appli)
+python3 scripts/decouper_figures_svt.py
+python scripts/check_content.py svt_annales
+python -m pytest -q tests/test_svt_annales.py
+```
+
+`deploy_content.sh` les charge en brouillon. La SVT n'est pas dans
+`AUTO_PUBLISH` : un professeur relit, puis l'admin valide. Les figures doivent
+être en ligne (dépôt de l'appli) avant la validation.
+
 ## 7 ter. Annales de maths en PDF (sujets et corrigés)
 
 Même circuit : l'archive « Sujets corrigés math » du Mac (celle qui a servi à

@@ -22,19 +22,19 @@ b-Comment peut-on remédier expérimentalement aux symptômes observés chez cet
 
 ## Exercice 2 [Physiologie nerveuse] — Neurophysiologie
 Physiologie nerveuse (6pts)
-[?] On applique des excitations espacées d'intensités croissantes à une fibre du nerf [?]iatique. On enregistre les variations du potentiel d'action au niveau d'une électrode R1 placée à la surface, l'autre étant neutre. On obtient les enregistrements du document 2.
+A- On applique des excitations espacées d'intensités croissantes à une fibre du nerf sciatique. On enregistre les variations du potentiel d'action au niveau d'une électrode R1 placée à la surface, l'autre étant neutre. On obtient les enregistrements du document 2.
 (Document 2 : tracés I1, I2 et I3)
 1-Analysez le tracé I2 (1pt)
 2-Représentez ce tracé si l'électrode R1 est placée à l'intérieur de la fibre ? (1 pt)
 3-Déduisez à partir de l'analyse des tracés du document 2 une propriété de la fibre nerveuse. (1pt)
-[?] On remplace la fibre par un nerf et on applique des stimulations d'intensité croissante I1, I2, I3, I4, I5 et I6 on obtient les enregistrements du document 3.
+On remplace la fibre par un nerf et on applique des stimulations d'intensité croissante I1, I2, I3, I4, I5 et I6 on obtient les enregistrements du document 3.
 (Document 3 : enregistrements pour I1 à I6)
 4-Interprétez ces résultats (1.5pts)
 B- On réalise, sur un animal, la section S sur la racine antérieure, et on procède aux excitations E1, E2 et E3 du document 4.
 (Document 4 : moelle épinière et racines, section S, excitations E1, E2, E3 et oscilloscopes O1, O2)
 En vous appuyant sur vos connaissances :
 1-Citez le rôle des racines. (0.5pt)
-2- précisez pour chaque excitation quel(s) oscilloscope(s) enregistre(ront) un potentiel d'action. (1pt)
+2- Précisez pour chaque excitation quel(s) oscilloscope(s) enregistre(ront) un potentiel d'action. (1pt)
 
 ## Exercice 3 [Génétique] — Génétique classique et humaine
 Génétique (6pts)
