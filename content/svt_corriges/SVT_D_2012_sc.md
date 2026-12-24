@@ -5,7 +5,7 @@ fichier:
 ---
 
 ## Exercice 1
-**A. 1.** Coupe A (portion de tube séminifère et de tissu interstitiel), d'après le schéma : 1 = membrane basale (paroi du tube séminifère) ; 2 = spermatogonie ; 3 = cellule de Sertoli ; 4 = spermatocyte I ; 5 = spermatocyte II ; 6 = spermatide ; 7 = spermatozoïde ; 8 = lumière du tube (flagelles des spermatozoïdes). Entre les tubes : tissu interstitiel avec les cellules de Leydig et des capillaires.
+**A. 1.** Coupe A (portion de tube séminifère et de tissu interstitiel), d'après le schéma : 1 = tissu interstitiel ; 2 = cellule de Leydig ; 3 = spermatogonie ; 4 = spermatocyte I ; 5 = spermatocyte II ; 6 = cellule de Sertoli ; 7 = spermatide ; 8 = spermatozoïdes (côté lumière du tube).
 
 **A. 2.** Cellule 4 (spermatocyte I) en anaphase I, avec 2n = 4 (une paire d'autosomes et la paire XY) : les chromosomes homologues, chacun à deux chromatides, se séparent : un autosome et le chromosome X migrent vers un pôle, l'autre autosome et le chromosome Y vers l'autre pôle (ou l'inverse). Cellule 5 (spermatocyte II, n = 2) en anaphase II : les deux chromatides de chacun des deux chromosomes (un autosome et X, ou un autosome et Y) se séparent et migrent vers les pôles opposés.
 

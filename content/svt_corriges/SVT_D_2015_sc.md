@@ -27,18 +27,18 @@ fichier:
 **4.** Le muscle squelettique peut recevoir une nouvelle stimulation pendant qu'il se contracte encore : les secousses se fusionnent et il peut être tétanisé (contraction soutenue). Le muscle cardiaque ne peut pas être stimulé de nouveau avant d'avoir commencé à se relâcher : il est non tétanisable ; il alterne obligatoirement contraction et relâchement, ce qui permet au cœur de se remplir entre deux contractions et d'assurer sa fonction de pompe.
 
 ## Exercice 3
-**1.** Légende (d'après le schéma) : 1 = acinus (cellules acineuses du pancréas exocrine, qui déversent le suc pancréatique dans un canal) ; 2 = îlot de Langerhans (pancréas endocrine), traversé par des capillaires sanguins ; 3 = duodénum ; 4 = canal pancréatique (canal excréteur, qui débouche dans le duodénum) ; « sang » : vaisseau sanguin.
+**1.** Légende (d'après le schéma) : 1 = acinus (cellules acineuses du pancréas exocrine, qui déversent le suc pancréatique dans un canal) ; 2 = îlot de Langerhans (pancréas endocrine), traversé par des capillaires sanguins ; 3 = canal pancréatique (canal excréteur, qui débouche dans le duodénum) ; 4 = duodénum ; « sang » : vaisseau sanguin.
 
 **2.** Structure 1 (acinus) : fonction exocrine : sécrétion du suc pancréatique (enzymes digestives), déversé par le canal pancréatique dans le duodénum. Structure 2 (îlot de Langerhans) : fonction endocrine : sécrétion directe dans le sang des hormones de la glycémie, l'insuline (cellules β) et le glucagon (cellules α). Le pancréas est donc une glande mixte.
 
-**3.1.** Avant l'injection, la glycémie est stable (environ 0,95 g/L) et les cellules musculaires ne sont pas radioactives. Après l'injection de la substance X (à 30 min), la radioactivité des cellules musculaires augmente rapidement (jusqu'à environ 90 UA), alors que la glycémie diminue (jusqu'à environ 0,6 g/L). La substance X se fixe sur les cellules musculaires (qui possèdent des récepteurs pour elle) et fait baisser la glycémie : c'est une hormone hypoglycémiante, l'insuline, qui provoque l'entrée et le stockage du glucose dans les cellules musculaires.
+**3.1.** Avant l'injection, la glycémie est stable (environ 0,95 g/L) et les cellules musculaires ne sont pas radioactives. Après l'injection de la substance X (à 30 min), la radioactivité des cellules musculaires augmente rapidement (jusqu'à environ 90 UA), alors que la glycémie diminue (jusqu'à environ 0,7 g/L). La substance X se fixe sur les cellules musculaires (qui possèdent des récepteurs pour elle) et fait baisser la glycémie : c'est une hormone hypoglycémiante, l'insuline, qui provoque l'entrée et le stockage du glucose dans les cellules musculaires.
 
 **3.2.** La consommation de glucose des cellules musculaires augmente avec la teneur en substance X, alors que celle des cellules nerveuses reste élevée et constante, quelle que soit cette teneur : l'insuline agit sur les cellules musculaires (cellules cibles, à récepteurs), mais pas sur les cellules nerveuses, qui consomment le glucose indépendamment de l'insuline.
 
 ## Exercice 4
 **1.** Arbre généalogique : génération I : le père (normal) et la mère (malade) de Marième ; les deux frères jumeaux de la mère (malades). Génération II : Marième (malade) et son mari (normal) ; Sidi (malade) et sa femme Fatou (normale) ; Ali (malade) et sa femme ; Khadija (saine) et sa jumelle Aicha (malade). Génération III : le fils et la fille de Marième (malades) ; Lalla, fille de Sidi (malade), et le fœtus ; les deux filles d'Ali (saines).
 
-**2.** a- Dominant autosomal : possible (chaque malade a un parent malade ; la maladie se transmet à chaque génération). b- Dominant lié à X : exclu : Ali, malade, aurait transmis son chromosome X porteur de l'allèle dominant à toutes ses filles ; or ses deux filles sont saines. c- Récessif lié à X : exclu : Marième, malade (Xm//Xm), aurait un père malade ; or son père est normal. d- Récessif autosomal : possible en théorie, à condition que le père de Marième, son mari, Fatou et la femme d'Ali soient tous hétérozygotes, ce qui est très peu probable pour une maladie rare ; l'hypothèse dominante autosomale est la plus probable.
+**2.** a- Dominant autosomal : possible (chaque malade a un parent malade ; la maladie se transmet à chaque génération). b- Dominant lié à X : exclu : Ali, malade, aurait transmis son chromosome X porteur de l'allèle dominant à toutes ses filles ; or ses deux filles sont saines. c- Récessif lié à X : exclu : Marième, malade (Xm//Xm), aurait un père malade ; or son père est normal. d- Récessif autosomal : possible en théorie, à condition que le père de Marième, son mari et Fatou soient tous hétérozygotes, ce qui est très peu probable pour une maladie rare ; l'hypothèse dominante autosomale est la plus probable.
 
 **3.1.** Le diagnostic prénatal est l'ensemble des examens qui permettent de rechercher, avant la naissance, une anomalie génétique ou une malformation chez l'embryon ou le fœtus.
 
@@ -51,7 +51,7 @@ fichier:
 **4.3.** Khadija et Aicha sont de fausses jumelles (jumelles dizygotes), issues de deux ovules différents fécondés par deux spermatozoïdes différents ; elles n'ont pas le même génotype : leur mère, hétérozygote M//n, a transmis l'allèle M à Aicha (malade, M//n) et l'allèle n à Khadija (saine, n//n).
 
 ## Exercice 5
-**A. 1.** En N2 : une dépolarisation (potentiel postsynaptique excitateur, PPSE) qui déclenche un potentiel d'action. En N3 : une hyperpolarisation (potentiel postsynaptique inhibiteur, PPSI), qui apparaît après un délai L.
+**A. 1.** En N2 : une dépolarisation (potentiel postsynaptique excitateur, PPSE). En N3 : une hyperpolarisation (potentiel postsynaptique inhibiteur, PPSI), qui apparaît après un délai L.
 
 **A. 2.** La synapse N1-N2 est excitatrice : la stimulation du neurone sensitif provoque la dépolarisation du motoneurone N2. N2 innerve le muscle extenseur de la cuisse, c'est-à-dire le muscle où se trouve le fuseau neuromusculaire étiré (réflexe myotatique).
 

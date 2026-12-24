@@ -87,11 +87,13 @@ Section S2 (racine postérieure) : stimulation en E3 : O4 (+), car l'influx circ
 
 **II. 2.** La greffe en n'importe quel point du corps, les extraits injectés dans le sang et la thyroxine corrigent les effets de l'ablation : la thyroïde est une glande endocrine ; elle agit à distance sur ses organes cibles par voie sanguine (hormonale), grâce à une hormone, la thyroxine (acide aminé iodé).
 
-**II. 3.** Document 9 : dans le sang, le taux d'iode minéral radioactif diminue progressivement ; l'iode organique, nul au début, apparaît puis augmente (vers t12) jusqu'à égaler le taux d'iode minéral. Document 10 : la radioactivité de la thyroïde augmente et atteint son maximum vers 12 h. On en déduit que l'iode minéral du sang est capté par la thyroïde, qui le transforme en iode organique (hormonal), puis le libère dans le sang.
+**II. 3.** Document 9 : dans le sang, le taux d'iode minéral radioactif diminue progressivement ; l'iode organique, nul au début, apparaît puis augmente (vers t12) jusqu'à égaler le taux d'iode minéral. Document 10 : la radioactivité de la thyroïde augmente rapidement pendant les 12 premières heures, atteint son maximum (environ 30 % de la dose) vers 20 h, puis diminue lentement. On en déduit que l'iode minéral du sang est capté par la thyroïde, qui le transforme en iode organique (hormonal), puis le libère dans le sang.
 
 **II. 4. a)** Mécanisme : iode minéral alimentaire → sang → captation par la thyroïde → incorporation de l'iode dans une molécule organique : fabrication de la thyroxine → libération de la thyroxine dans le sang → action sur les organes cibles. L'iode minéral n'agit pas directement : chez l'animal sans thyroïde, il n'est pas transformé en hormone.
 
 **b)** La substance du sel marin qui évite le goitre est l'iode : il est indispensable à la synthèse de la thyroxine ; en son absence, la thyroïde grossit (goitre).
+
+_Correction : maximum du document 10 relu sur le sujet._
 
 ## Exercice 8
 **1.** L'allèle responsable de la maladie est récessif : des couples sains ont des enfants atteints (I1 × I2 de la famille A ont un fils malade II1 ; II4 × II5 ont un fils malade III2). On note N l'allèle normal et m l'allèle de la maladie.

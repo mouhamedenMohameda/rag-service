@@ -7,7 +7,7 @@ fichier:
 ## Exercice 1
 **A. 1.** Le document est une coupe de testicule (tube séminifère et tissu interstitiel). D'après le schéma : a = cellules de Leydig (cellules interstitielles), qui sécrètent la testostérone ; b = cellule de Sertoli, qui soutient et nourrit les cellules de la lignée germinale, participe à la différenciation des spermatozoïdes et sécrète l'ABP et l'inhibine ; c = spermatozoïde, gamète mâle chargé de féconder l'ovocyte.
 
-**A. 2.** d : spermatocyte I en prophase I (chromosomes condensés, appariés) ; e : spermatocyte en métaphase (chromosomes sur la plaque équatoriale, métaphase I) ; f : spermatocyte I en interphase (phase d'accroissement, noyau volumineux). Schémas : d : noyau avec des chromosomes homologues appariés (bivalents) ; e : bivalents alignés de part et d'autre de la plaque équatoriale du fuseau.
+**A. 2.** d : spermatocyte I en prophase I (chromosomes condensés, appariés) ; e : spermatocyte I en anaphase I (deux lots de chromosomes migrent vers les deux pôles) ; f : spermatocyte I en début de prophase I (chromatine dense, en cours de condensation). Schémas : d : noyau avec des chromosomes homologues appariés (bivalents) ; e : fuseau avec deux lots de chromosomes à deux chromatides, un homologue de chaque paire se dirigeant vers chaque pôle.
 
 **A. 3.** Le document illustre les phases de la spermatogenèse : la multiplication (spermatogonies), l'accroissement (spermatocytes I), la maturation (méiose : spermatocytes I et II) et la différenciation (spermiogenèse : spermatides puis spermatozoïdes).
 
@@ -43,7 +43,7 @@ fichier:
 
 **2. c-** III1 (venu de la population, sain) : B//B, ou B//A avec la probabilité 1/40 ; III2 : B//A (fille saine d'un père malade II3, A//A) ; III4 : A//A (malade) ; III7 : B//B ou B//A (sain, enfant de deux hétérozygotes : 2 chances sur 3 d'être hétérozygote).
 
-**3.** Non : les jumelles III5 et III6 sont de même sexe et de même phénotype, ce qui est compatible avec de vraies jumelles comme avec de fausses jumelles ; il faudrait d'autres caractères (groupes sanguins, électrophorèse de leur ADN) pour préciser.
+**3.** Sur le pédigrée, les deux traits partant du même point, sans barre entre eux, sont le symbole habituel de fausses jumelles. Les autres données ne permettent pas de le prouver : les jumelles III5 et III6 sont de même sexe et de même phénotype, ce qui est compatible avec de vraies jumelles comme avec de fausses jumelles ; il faudrait d'autres caractères (groupes sanguins, électrophorèse de leur ADN) pour préciser.
 
 **4.** a- IV2 est l'enfant de III1 (hétérozygote avec la probabilité 1/40) et de III2 (hétérozygote certain). Risque que IV2 soit une fille malade : 1/40 × 1/4 (enfant A//A) × 1/2 (fille) = 1/320.
 

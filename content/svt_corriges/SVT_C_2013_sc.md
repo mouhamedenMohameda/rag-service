@@ -30,7 +30,7 @@ fichier:
 
 **4.** Pour 0,3 mA, la durée minimale est de 0,4 ms ; 0,6 ms est suffisante : l'excitation est efficace : un potentiel d'action apparaît sur O1 puis sur O2.
 
-**5.** a- D'après le document 2 : O1 et O2 (sur l'axone du neurone excité, en aval de E) : un potentiel d'action (monophasique en O1, diphasique en O2 si ses deux électrodes sont à la surface) ; O3 (après une synapse) : un potentiel d'action, avec un retard plus grand ; O4 (en amont, au-delà de la synapse qui précède E) : rien (potentiel de repos), car la synapse ne transmet pas le message dans le sens rétrograde.
+**5.** a- D'après le document 2 : O1 et O2 (sur l'axone du neurone excité, en aval de E) : un potentiel d'action (diphasique en O1, dont les deux électrodes sont sur la fibre ; monophasique en O2, dont une seule électrode est sur la fibre) ; O3 (après une synapse) : un potentiel d'action, avec un retard plus grand ; O4 (en amont, au-delà de la synapse qui précède E) : rien (potentiel de repos), car la synapse ne transmet pas le message dans le sens rétrograde.
 
 **5. b-** En O3, le potentiel d'action montre que le message nerveux a franchi la synapse : la synapse est excitatrice ; il apparaît avec un retard dû au temps de conduction et au délai synaptique.
 

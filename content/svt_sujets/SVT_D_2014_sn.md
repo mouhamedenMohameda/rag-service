@@ -76,7 +76,7 @@ Tableau 3
 1- Identifiez les tracés obtenus en O3 et O5 (0.5 pt)
 2- Déduisez la nature des neurones A et B. (0.5pt)
 3- Représentez pour chaque stimulation S1, S2 et S3 [?] réponse obtenue sur les oscilloscopes en [?]mplétant le tableau 3. (1.5 pt)
-4- Représentez l'enregistrement qu'on peut obtenir [?] O5 Suite à :
+4- Représentez l'enregistrement qu'on peut obtenir en O4 Suite à :
 a- [?]eux stimulations simultanées l'une S1 et l'autre S2. (0.5 pt)
 b- [?]eux stimulations S1 très rapprochées. (0.5pt)
 5-Expliquez ces résultats et déduisez la propriété du neurone C. (1 pt)

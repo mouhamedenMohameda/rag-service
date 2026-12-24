@@ -5,7 +5,7 @@ fichier: SVT_D_2014_sn_corrige_nonofficiel.pdf
 ---
 
 ## Exercice 1
-**1.** Représentation graphique, sur le même repère, des taux de H1 et de H2 (en UA) en fonction des dates, du 10 mars au 25 avril.
+**1.** Représentation graphique, sur le même repère, des taux de H1 et de H2 (en UA) en fonction des dates, du 10 mars au 25 avril. Courbe de H1 : presque nulle jusqu'au 15 mars, 4 le 20 mars, pic de 105 le 25 mars, 6 le 30 mars, presque nulle les 5 et 10 avril, 5 le 15 avril, puis 107 le 20 avril et 142 le 25 avril. Courbe de H2 : nulle jusqu'au 15 avril, puis 3 le 20 avril et 56 le 25 avril.
 
 **2.** H1 : progestérone ; H2 : HCG (hormone chorionique gonadotrope).
 
@@ -34,6 +34,8 @@ fichier: SVT_D_2014_sn_corrige_nonofficiel.pdf
 **7. a)** H2 (HCG) maintient le corps jaune, qui continue donc à sécréter la progestérone (H1) ; elle n'agit pas directement sur l'endomètre (sans effet chez la guenon castrée).
 
 **b)** Schéma de synthèse : complexe hypothalamo-hypophysaire → FSH, LH → ovaire (corps jaune) → progestérone → utérus (endomètre) ; embryon (trophoblaste puis placenta) → HCG → maintien du corps jaune ; rétrocontrôle négatif de la progestérone sur le complexe hypothalamo-hypophysaire.
+
+_Correction : valeurs à reporter reprises du tableau 1 ; le corrigé non officiel ne donnait pas le tracé._
 
 ## Exercice 2
 **1.** Analyse du document 3A : dans un premier temps, la consommation d'oxygène augmente proportionnellement à l'effort développé. Dans un deuxième temps, lorsque la dépense énergétique devient importante, cette consommation devient maximale et se stabilise ; on assiste alors à la production d'acide lactique, qui augmente en fonction de l'effort.

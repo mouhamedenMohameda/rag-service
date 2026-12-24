@@ -5,19 +5,19 @@ fichier:
 ---
 
 ## Exercice 1
-**1.** D'après le document 1, le premier cycle va du jour 0 à la chute des deux hormones vers le 15e jour, et un nouveau pic d'œstrogènes apparaît vers le 21e jour : le cycle sexuel de cette femelle dure environ 15 à 16 jours.
+**1.** D'après le document 1, le premier cycle va du jour 0 à la chute des deux hormones vers le 14e jour, et un nouveau pic d'œstrogènes apparaît vers le 21e jour : le cycle sexuel de cette femelle dure environ 14 jours.
 
-**2.** La courbe en trait plein présente des pics avant (et après) la sécrétion de l'autre hormone et existe pendant tout le cycle : ce sont les œstrogènes (œstradiol), sécrétés par les follicules en croissance (thèque interne), puis aussi par le corps jaune. La courbe en tirets n'apparaît qu'après un pic de la première, pendant la deuxième partie du cycle : c'est la progestérone, sécrétée par le corps jaune. (Les annotations manuscrites portées sur le scan ne font pas partie du sujet.)
+**2.** La courbe en trait plein présente des pics avant (et après) la sécrétion de l'autre hormone et existe pendant tout le cycle : ce sont les œstrogènes (œstradiol), sécrétés par les follicules en croissance (thèque interne), puis aussi par le corps jaune : c'est H2. La courbe en tirets n'apparaît qu'après un pic de la première, pendant la deuxième partie du cycle : c'est la progestérone (H1), sécrétée par le corps jaune. (Les annotations manuscrites portées sur le scan ne font pas partie du sujet.)
 
-**3.** Le document présente un cycle complet (de 0 à 15 jours environ), suivi du début d'un deuxième cycle (pic d'œstrogènes vers le 21e jour) qui ne s'achève pas : les deux hormones restent ensuite élevées, de façon prolongée.
+**3.** Le document présente un cycle complet (de 0 à 14 jours environ), suivi du début d'un deuxième cycle (pic d'œstrogènes vers le 21e jour) qui ne s'achève pas : les deux hormones restent ensuite élevées, de façon prolongée.
 
-**4.** Premier cycle : les œstrogènes augmentent pendant la phase folliculaire (croissance des follicules) et atteignent un pic juste avant l'ovulation ; après l'ovulation, le corps jaune sécrète la progestérone (petit pic vers le 10e jour) et des œstrogènes ; en l'absence de fécondation, le corps jaune régresse et les deux hormones chutent vers le 15e jour. Deuxième cycle : après un nouveau pic d'œstrogènes et l'ovulation (vers le 21e jour), la progestérone augmente puis reste élevée, ainsi que les œstrogènes, pendant toute la suite : il y a eu fécondation et gestation ; le corps jaune est maintenu (corps jaune gestatif) puis relayé par le placenta. La chute brutale des deux hormones vers le 84e jour correspond à la fin de la gestation (parturition).
+**4.** Premier cycle : les œstrogènes augmentent pendant la phase folliculaire (croissance des follicules) et atteignent un pic juste avant l'ovulation ; après l'ovulation, le corps jaune sécrète la progestérone (petit pic vers le 10e jour) et des œstrogènes ; en l'absence de fécondation, le corps jaune régresse et les deux hormones chutent vers le 14e jour. Deuxième cycle : après un nouveau pic d'œstrogènes et l'ovulation (vers le 21e jour), la progestérone augmente puis reste élevée, ainsi que les œstrogènes, pendant toute la suite : il y a eu fécondation et gestation ; le corps jaune est maintenu (corps jaune gestatif) puis relayé par le placenta. La chute brutale des deux hormones vers le 80e jour correspond à la fin de la gestation (parturition).
 
 **5.** Coupe a : muqueuse utérine (endomètre) mince, peu de glandes, lumière réduite : phase folliculaire (début du cycle, reconstitution de l'endomètre). Coupe b : endomètre épais, glandes nombreuses et ramifiées (dentelle utérine), très vascularisé : phase lutéale.
 
 **6.** Pendant la phase folliculaire, seuls les œstrogènes agissent : ils provoquent la régénération et la prolifération de l'endomètre, qui reste peu épais (coupe a). Pendant la phase lutéale, l'action conjuguée de la progestérone et des œstrogènes sécrétés par le corps jaune poursuit l'épaississement de l'endomètre, développe et ramifie les glandes et les vaisseaux : la muqueuse devient apte à la nidation (coupe b).
 
-**7.1.** Titre : la fécondation. Figure A : pénétration du spermatozoïde dans l'ovocyte II ; 1 = noyau de l'ovocyte (chromosomes bloqués en métaphase II) ; 2 = zone pellucide ; 3 = cellules folliculaires de la corona radiata. Figure B : stade des deux pronucléi ; 4 = pronucléus (femelle) ; 5 = pronucléus (mâle) ; 6 = cellules de la corona radiata (ou globules polaires), d'après le schéma.
+**7.1.** Titre : la fécondation. Figure A : pénétration du spermatozoïde dans l'ovocyte II ; 1 = noyau de l'ovocyte (chromosomes bloqués en métaphase II) ; 2 = cytoplasme de l'ovocyte ; 3 = zone pellucide. Figure B : stade des deux pronucléi ; 4 = pronucléus (femelle) ; 5 = pronucléus (mâle) ; 6 = cellules folliculaires de la corona radiata.
 
 **7.2.** Le stade B (deux pronucléi) s'observe quelques heures après l'ovulation, juste après la pénétration du spermatozoïde, dans le tiers supérieur de la trompe : dans le document 1, au début du deuxième cycle, peu après le pic d'œstrogènes du 21e jour, puisque la progestérone se maintient ensuite (gestation).
 
@@ -56,17 +56,17 @@ Proportions génotypiques : B//B L//L 1/8 ; B//B L//C 1/4 ; B//B C//C 1/8 ; B//b
 Proportions phénotypiques : chez les mâles (tous avec barbiche) : 1/4 oreilles longues, 1/2 intermédiaires, 1/4 courtes. Chez les femelles : avec barbiche (B//B) : 1/8 longues, 1/4 intermédiaires, 1/8 courtes ; sans barbiche (B//b) : 1/8 longues, 1/4 intermédiaires, 1/8 courtes.
 
 ## Exercice 5
-**1.** E1 : après la stimulation efficace de la peau et un temps de latence, on enregistre au niveau du neurone de la corne postérieure (R) un train de nombreux potentiels d'action, qui dure plusieurs centaines de millisecondes. Conclusion : une seule stimulation de la peau provoque une décharge prolongée de potentiels d'action dans le neurone médullaire : le message transmis par la synapse est excitateur.
+**1.** E1 : après la stimulation efficace, on enregistre en R deux réponses successives : une première salve brève et très dense, presque immédiate (terminée avant 100 ms), puis, après un silence, une seconde salve prolongée, d'environ 200 ms à plus de 900 ms. Conclusion : une seule stimulation provoque deux trains de potentiels d'action, l'un précoce et bref, l'autre tardif et prolongé, dans le neurone médullaire : le message transmis par la synapse est excitateur.
 
-**2.** Hypothèse 1 : le nerf cutané contient des fibres de vitesses de conduction différentes (rapides et lentes) : les messages issus d'une même stimulation arrivent à la moelle de façon échelonnée, d'où la décharge prolongée. Hypothèse 2 : au niveau de la synapse, le neurotransmetteur est libéré de façon prolongée (ou détruit lentement) et excite le neurone postsynaptique pendant longtemps.
+**2.** Hypothèse 1 : le nerf cutané contient des fibres de vitesses de conduction différentes (rapides et lentes) : les messages issus d'une même stimulation arrivent à la moelle de façon échelonnée, d'où une réponse précoce et une réponse tardive. Hypothèse 2 : au niveau de la synapse, le neurotransmetteur est libéré de façon prolongée (ou détruit lentement) et excite le neurone postsynaptique pendant longtemps.
 
-**3.** En E2, après la même stimulation accompagnée de l'injection de X, on n'enregistre presque plus de potentiels d'action (un seul) : la substance X, sans effet seule, inhibe la transmission synaptique du message issu de la peau : c'est une substance inhibitrice (par exemple un analgésique, comme la morphine ou les enképhalines, sur les voies de la douleur).
+**3.** En E2, après la même stimulation accompagnée de l'injection de X, la première salve est conservée, mais la seconde disparaît presque entièrement (il ne reste qu'un potentiel d'action) : la substance X, sans effet seule, inhibe la transmission synaptique du message tardif : c'est une substance inhibitrice (par exemple un analgésique, comme la morphine ou les enképhalines, sur les voies de la douleur).
 
 **4.** Hypothèse 1 : X agit sur la terminaison présynaptique et diminue la libération du neurotransmetteur (inhibition présynaptique). Hypothèse 2 : X agit sur la membrane postsynaptique, en se fixant sur les récepteurs du neurotransmetteur, qu'il empêche d'agir.
 
 **5.a.** La fibre a est fine et sans gaine de myéline (amyélinisée) ; la fibre b est plus grosse et entourée d'une gaine de myéline interrompue par des nœuds de Ranvier. Relation : la vitesse de l'influx nerveux augmente avec le diamètre de la fibre et avec la présence de la gaine de myéline (conduction saltatoire) : la fibre b conduit beaucoup plus vite que la fibre a.
 
-**5.b.** Le nerf cutané contient des fibres myélinisées rapides et des fibres amyélinisées lentes : les messages issus d'une même stimulation de la peau arrivent à la moelle à des moments différents. Ceci confirme l'hypothèse 1 : la décharge prolongée enregistrée en R est due aux différences de vitesse de conduction des fibres du nerf.
+**5.b.** Le nerf cutané contient des fibres myélinisées rapides et des fibres amyélinisées lentes : les messages issus d'une même stimulation de la peau arrivent à la moelle à des moments différents. Ceci confirme l'hypothèse 1 : la salve précoce est due aux fibres b, rapides, et la salve tardive aux fibres a, lentes.
 
 ## Exercice 6
 **1.** Titre : le tissu nodal du cœur (structure responsable de l'automatisme cardiaque). Légende : 1 = nœud sinusal (sino-auriculaire), dans la paroi de l'oreillette droite ; 2 = nœud auriculo-ventriculaire (septal) ; 3 = faisceau de His ; 4 = réseau de Purkinje.
@@ -86,7 +86,7 @@ Proportions phénotypiques : chez les mâles (tous avec barbiche) : 1/4 oreilles
 
 **B. 1.** Glycosurie (glucose dans l'urine), polyurie (urines abondantes), polydipsie (soif intense), polyphagie, amaigrissement, troubles digestifs (absence de suc pancréatique) ; sans traitement, la mort.
 
-**B. 2.** Chez le chien dépancréaté, la glycémie est très élevée (environ 4 g/L). Après la greffe du pancréas sur la circulation carotido-jugulaire, la glycémie diminue progressivement jusqu'à environ 1 g/L (vers 5 à 6 h) et s'y maintient. Après la suppression du pancréas greffé (vers 11 h), la glycémie remonte rapidement (environ 3,5 g/L vers 15 h).
+**B. 2.** Chez le chien dépancréaté, la glycémie est très élevée (environ 4 g/L). Après la greffe du pancréas sur la circulation carotido-jugulaire, la glycémie diminue progressivement jusqu'à environ 1 g/L (vers 5 à 6 h) et s'y maintient. Après la suppression du pancréas greffé (à 10 h), la glycémie remonte à partir de 11 h, jusqu'à environ 2,9 g/L vers 14 h.
 
 **B. 3.** Le pancréas greffé, relié au chien seulement par des vaisseaux sanguins (sans connexion nerveuse ni canal excréteur), corrige l'hyperglycémie : le pancréas agit sur la glycémie par voie sanguine, grâce à une substance hypoglycémiante qu'il déverse dans le sang : c'est une hormone, l'insuline, sécrétée par les îlots de Langerhans (fonction endocrine). Son action est réversible : elle disparaît quand le pancréas est supprimé.
 

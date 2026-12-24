@@ -5,9 +5,9 @@ fichier:
 ---
 
 ## Exercice 1
-**1.** D'après le document 1 (dans l'ordre de l'évolution) : a = follicule primordial ; b = follicule primaire (ou secondaire, plein) ; c = follicule cavitaire (tertiaire) ; d = follicule mûr (de De Graaf). (Attribution des lettres sous réserve, le schéma étant coupé sur le scan.)
+**1.** D'après le document 1 (dans l'ordre de l'évolution) : c = follicule primordial ; b = follicule secondaire (plein) ; a = follicule mûr (cavitaire, de De Graaf) ; d = corps jaune.
 
-**2.** Au cours de l'évolution : l'ovocyte I grossit et s'entoure de la zone pellucide ; les cellules folliculaires se multiplient et forment la granulosa ; les thèques interne et externe se différencient autour du follicule ; une cavité remplie de liquide folliculaire apparaît puis s'agrandit (antrum) ; l'ovocyte reste dans le cumulus oophorus ; le follicule mûr fait saillie à la surface de l'ovaire, et l'ovocyte I achève la première division de la méiose juste avant l'ovulation.
+**2.** Au cours de l'évolution : l'ovocyte I grossit et s'entoure de la zone pellucide ; les cellules folliculaires se multiplient et forment la granulosa ; les thèques interne et externe se différencient autour du follicule ; une cavité remplie de liquide folliculaire apparaît puis s'agrandit (antrum) ; l'ovocyte reste dans le cumulus oophorus ; le follicule mûr fait saillie à la surface de l'ovaire, et l'ovocyte I achève la première division de la méiose juste avant l'ovulation ; après l'ovulation, le follicule rompu se transforme en corps jaune.
 
 **3.** a- Durée de la vie génitale : 46 − 14 = 32 ans, soit 32 × 12 = 384 mois. Chaque grossesse interrompt les cycles pendant 9 mois + 2 mois = 11 mois, soit 4 × 11 = 44 mois. Avec des cycles de 30 jours (environ un par mois), le nombre de cycles, donc d'ovocytes ovulés, est de 384 − 44 = 340 (environ, le calcul en jours donnant une valeur voisine).
 
@@ -15,14 +15,14 @@ fichier:
 
 **3. c-** Les ovocytes I se forment pendant la vie fœtale et restent bloqués en prophase I jusqu'à l'ovulation. Le premier ovocyte ovulé (à 14 ans) a donc au minimum 14 ans (plus quelques mois de vie fœtale) ; le dernier (à 46 ans) a au maximum 46 ans (plus quelques mois de vie fœtale).
 
-**4.** a- Femme A : taux faible avec un pic très élevé et bref vers le 14e jour ; femme B : taux élevé (environ 15 ng/mL) et presque constant, sans pic ; femme C : taux faible et constant, sans pic. Une hormone qui présente un pic au milieu du cycle chez une femme normale est la LH : l'hormone X est la LH.
+**4.** a- Femme A : taux faible avec un pic très élevé et bref vers le 14e jour ; femme B : taux élevé (environ 22 ng/mL) et presque constant, sans pic ; femme C : taux faible et constant, sans pic. Une hormone qui présente un pic au milieu du cycle chez une femme normale est la LH : l'hormone X est la LH.
 
 **4. b-** Femme A : femme normale à cycle régulier (pic de LH et ovulation vers le 14e jour). Femme B : femme ménopausée (ou dont les ovaires ne fonctionnent pas). Femme C : femme enceinte (ou dont l'hypophyse ne fonctionne pas, ou qui prend une contraception hormonale).
 
 **4. c-** Femme B : ses ovaires ne sécrètent plus d'œstrogènes ni de progestérone ; il n'y a plus de rétrocontrôle négatif sur l'hypothalamus et l'hypophyse, qui sécrètent beaucoup de LH en permanence ; sans pic d'œstrogènes, il n'y a pas de rétrocontrôle positif ni de pic de LH. Femme C : les taux élevés d'œstrogènes et de progestérone (corps jaune gestatif puis placenta, ou pilule) exercent un rétrocontrôle négatif permanent : la LH reste basse, sans pic : pas d'ovulation.
 
 ## Exercice 2
-**1.** Expérience 1 : la stimulation en S fait apparaître en R1 (sur la fibre N1) un potentiel d'action (de −70 à environ +30 mV), puis, avec un retard, un potentiel d'action en R2 (sur la fibre N2). Le message nerveux est passé de N1 à N2 à travers la synapse ; le retard correspond au temps de conduction et au délai synaptique : la synapse est excitatrice et chimique.
+**1.** Expérience 1 : la stimulation en S fait apparaître en R1 (sur la fibre N1) un potentiel d'action (de −70 à environ 0 mV), puis, avec un retard, un potentiel d'action en R2 (sur la fibre N2). Le message nerveux est passé de N1 à N2 à travers la synapse ; le retard correspond au temps de conduction et au délai synaptique : la synapse est excitatrice et chimique.
 
 **2.** Si la stimulation est portée sur N2, on obtient un potentiel d'action en R2 seulement : la synapse ne transmet le message que de l'élément présynaptique (N1) vers l'élément postsynaptique (N2) : transmission unidirectionnelle (les vésicules de neurotransmetteur ne sont que dans la terminaison de N1).
 

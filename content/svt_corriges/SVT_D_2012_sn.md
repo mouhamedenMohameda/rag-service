@@ -17,7 +17,7 @@ fichier:
 
 **B. 1.** X : hormone chorionique gonadotrope (HCG), qui n'apparaît qu'en cas de gestation et dont la sécrétion est temporaire ; Y : progestérone ; Z : œstrogènes (Y et Z augmentent régulièrement pendant la gestation).
 
-**B. 2.** a- La nidation a lieu vers le 8e jour : c'est à partir de cette date que l'HCG (X), sécrétée par le trophoblaste de l'embryon implanté, apparaît dans le sang. b- La régression du corps jaune commence vers le 17e jour, quand la sécrétion d'HCG diminue (pic puis chute) : le corps jaune n'est plus maintenu, et la sécrétion de progestérone et d'œstrogènes, qui continue à augmenter, est assurée par le placenta.
+**B. 2.** a- La nidation a lieu vers le 6e ou 7e jour : c'est à partir de cette date que l'HCG (X), sécrétée par le trophoblaste de l'embryon implanté, apparaît dans le sang. b- La régression du corps jaune commence vers le 17e jour, quand la sécrétion d'HCG diminue (pic puis chute) : le corps jaune n'est plus maintenu, et la sécrétion de progestérone et d'œstrogènes, qui continue à augmenter, est assurée par le placenta.
 
 **B. 3.** L'HCG est sécrétée par le trophoblaste (futur placenta) de l'embryon dès la nidation ; elle maintient le corps jaune (corps jaune gestatif) et stimule sa sécrétion de progestérone et d'œstrogènes, ce qui maintient l'endomètre et la gestation au début de celle-ci.
 
@@ -41,7 +41,7 @@ fichier:
 **6.** Sur le même graphique : une chaleur initiale, dégagée dès le début de la contraction (chaleur de contraction, puis de relâchement), brève et importante, pendant la secousse (20 à 200 ms) ; puis une chaleur retardée, plus faible mais beaucoup plus longue (plusieurs minutes), qui accompagne la régénération des composés énergétiques (respiration).
 
 ## Exercice 3
-**1.** Juste après l'injection de la substance X : les battements cardiaques s'accélèrent et la pression artérielle augmente ; peu après, la fréquence des potentiels d'action dans le nerf B augmente, puis celle du nerf A augmente à son tour ; le rythme cardiaque ralentit alors et revient à la normale, puis la pression artérielle diminue et revient à sa valeur initiale ; enfin, la fréquence des potentiels d'action des nerfs B et A revient à sa valeur de départ.
+**1.** Juste après l'injection de la substance X : les battements cardiaques s'accélèrent et la pression artérielle augmente ; peu après, la fréquence des potentiels d'action dans le nerf B augmente, puis celle du nerf A augmente à son tour ; le rythme cardiaque ralentit alors ; la fréquence du nerf B revient à sa valeur de départ, puis la pression artérielle diminue ; pendant cette baisse, la fréquence du nerf A et le rythme cardiaque reviennent à la normale ; la pression artérielle retrouve enfin sa valeur initiale.
 
 **2.** La substance X est l'adrénaline (hormone de la médullosurrénale) : elle accélère le cœur et augmente la force de ses contractions, et provoque une vasoconstriction : elle est hypertensive (hyperglycémiante aussi).
 
@@ -65,7 +65,7 @@ fichier:
 **5.2.** III3 : son père II2 est sain et fils de I1 (a//a) : il est obligatoirement N//a ; sa mère II1, prise dans la population, a 15 % de risque d'être hétérozygote : risque = 1 × 0,15 × 1/4 = 0,0375, soit 3,75 %. III7 : sa mère II5 est a//a et son père II6 est N//a (il a des enfants malades) : risque = 1 × 1/2 = 1/2, soit 50 %.
 
 ## Exercice 5
-**A. 1.** Le seuil d'excitation de la fibre varie de façon périodique le long de la fibre : il passe par des minima d'environ 5 µA, régulièrement espacés d'environ 1 mm, et par des maxima d'environ 40 µA entre ces points : l'excitabilité de la fibre n'est pas la même en tout point ; elle est maximale en des points espacés régulièrement.
+**A. 1.** Le seuil d'excitation de la fibre varie de façon périodique le long de la fibre : il passe par des minima d'environ 4 µA, régulièrement espacés d'environ 1 mm, et par des maxima d'environ 25 à 30 µA entre ces points : l'excitabilité de la fibre n'est pas la même en tout point ; elle est maximale en des points espacés régulièrement.
 
 **A. 2.** C'est une fibre nerveuse myélinisée (à gaine de myéline).
 
@@ -73,7 +73,7 @@ fichier:
 
 **A. 4.** Oui : la fibre amyélinisée (sans gaine de myéline). Sa membrane est partout en contact avec le milieu extérieur : son seuil d'excitation est le même en tout point : la courbe est une droite horizontale.
 
-**B. 1.** Légende : S1 et S2 : électrodes excitatrices (stimulatrices) ; R1 et R2 : électrodes réceptrices (microélectrodes) ; O1 et O2 : oscilloscopes ; électrodes de référence reliées à la masse ; fibre nerveuse myélinisée : gaine de myéline et nœuds de Ranvier (1, 2, 3).
+**B. 1.** Légende : S1 et S2 : électrodes excitatrices (stimulatrices) ; R1 et R2 : électrodes réceptrices (microélectrodes) ; O1 et O2 : oscilloscopes ; électrodes de référence reliées à la masse ; fibre nerveuse myélinisée : 1 = nœud de Ranvier ; 2 = axone (axoplasme) ; 3 = gaine de myéline.
 
 **B. 2.** En O1 et en O2 : un potentiel d'action monophasique. Analyse du tracé O1 : avant la stimulation, une ddp d'environ −70 mV (potentiel de repos) ; après un temps de latence, une dépolarisation rapide jusqu'à environ +30 mV, puis une repolarisation, une légère hyperpolarisation, et un retour au potentiel de repos, en 2 à 3 ms environ.
 
