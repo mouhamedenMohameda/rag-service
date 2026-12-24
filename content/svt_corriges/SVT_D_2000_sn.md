@@ -27,18 +27,20 @@ _Correction : le corrigé non officiel range le spermatocyte I (e) avec les cell
 **2.5.2.** L'élément x est l'acrosome : il contient des enzymes qui permettent au spermatozoïde de traverser les enveloppes de l'ovocyte lors de la fécondation.
 
 ## Exercice 3
-**3.1.** Le document 4 est un potentiel d'action diphasique : 1 : artefact de stimulation ; 1-2 : temps de latence ; 2-3 : dépolarisation sous la première électrode réceptrice ; 3-4 : repolarisation sous cette électrode ; 4-5 : dépolarisation sous la deuxième électrode ; 5-6 : repolarisation sous la deuxième électrode et retour à la ligne de base.
+**3.1.** Le document 4 est un potentiel d'action diphasique : un artefact de stimulation ; un temps de latence d'environ 0,4 ms (une division) ; une première phase, positive, d'environ +12 mV (dépolarisation puis repolarisation sous la première électrode réceptrice) ; une deuxième phase, négative, d'environ −5 mV (dépolarisation puis repolarisation sous la deuxième électrode) ; puis le retour à la ligne de base.
 
 **3.2.1.** Les deux tracés sont deux potentiels d'action diphasiques de même forme et d'amplitude voisine ; le temps de latence qui sépare l'artefact du début du potentiel d'action est plus long sur le document 5 que sur le document 4 : la distance entre les électrodes de stimulation et les électrodes réceptrices est plus grande. On en tire que l'influx se propage le long du nerf sans perdre d'amplitude, et on peut calculer sa vitesse : Δt = t2 − t1 = 1 ms − 0,4 ms = 0,6 ms ; Δd = 27 mm − 9 mm = 18 mm ; V = Δd/Δt = 18 × 10⁻³ m / 0,6 × 10⁻³ s = 30 m/s.
 _Correction : le corrigé non officiel écrit t2 = 10 ms et Δt = 6 ms, puis trouve bien 30 m/s ; la valeur cohérente est t2 = 1 ms, soit Δt = 0,6 ms._
 
 **3.2.2.** Avec 5 et 6 au stimulateur et 3 et 4 à l'oscilloscope : l'influx se propage dans le sens inverse ; il atteint d'abord l'électrode 4 : on obtient un potentiel d'action diphasique inversé (la première déviation est négative), avec le même temps de latence que sur le document 4.
-Avec 3 et 4 au stimulateur et 9 et 10 à l'oscilloscope : la distance entre l'électrode 4 et l'électrode 9 est de 5 × 9 = 45 mm ; le temps de latence est t = d/V = 45 × 10⁻³ / 30 = 1,5 × 10⁻³ s = 1,5 ms : on obtient un potentiel d'action diphasique de même forme, qui commence environ 1,5 ms après l'artefact.
+Avec 3 et 4 au stimulateur et 9 et 10 à l'oscilloscope : la distance entre l'électrode 4 et l'électrode 9 est de 5 × 9 = 45 mm ; elle dépasse de 18 mm celle du document 5 (27 mm, latence 1 ms) : la latence est t = 1 + 18/30 = 1,6 ms, soit 4 divisions. On obtient un potentiel d'action diphasique de même forme, qui commence environ 1,6 ms après l'artefact.
 
 **3.3.** Les ions Na⁺ sont responsables de la dépolarisation : lors du potentiel d'action, les canaux à sodium voltage-dépendants s'ouvrent et les ions Na⁺ entrent dans la fibre ; si le milieu est appauvri en sodium, l'entrée de Na⁺ est plus faible et la dépolarisation, donc l'amplitude de la réponse, diminue.
 
 **3.4.** Le document 6 montre que l'intensité minimale (seuil) est la plus faible au niveau des nœuds de Ranvier ; elle augmente quand on s'éloigne du nœud et est maximale à mi-chemin entre deux nœuds consécutifs. L'excitabilité de la fibre myélinisée est donc maximale au niveau des nœuds de Ranvier et minimale entre deux nœuds, là où la gaine de myéline isole la membrane : l'influx s'y propage de nœud en nœud (conduction saltatoire).
 _Correction : le corrigé non officiel écrit que l'excitabilité « devient maximale à mi-chemin entre deux nœuds » ; elle y est minimale, puisque l'intensité seuil y est maximale._
+
+_Correction : à la question 3.2.2, d/V = 45/30 = 1,5 ms néglige le court délai de naissance de l'influx, visible sur les documents 4 et 5 ; la latence attendue est 1,6 ms._
 
 ## Exercice 4
 **1.** Veaux F1 : G//g B//b, noirs. P : bovin marron (G//G, b//b) × bovin blanc (g//g, B//B) ; gamètes G b et g B ; F1 : G//g, B//b. Les veaux ont l'allèle G (expression de la couleur) et l'allèle B (couleur noire), dominants : ils sont noirs.
@@ -78,7 +80,7 @@ _Correction : le corrigé non officiel écrit que le rein « absorbe » de l'eau
 
 ## Exercice 6
 **1.** Le gène S à l'état homozygote provoque la maladie, alors que l'hétérozygote N//S a un aspect général normal (anémie légère) : au niveau du phénotype global, l'allèle N est dominant et l'allèle S récessif ; au niveau moléculaire, l'hétérozygote fabrique les deux hémoglobines (A et S) : les allèles sont codominants.
-Les individus indiscutablement hétérozygotes sont les membres des couples phénotypiquement sains qui ont eu des enfants atteints, ainsi que les enfants sains d'un parent atteint.
+Les individus indiscutablement hétérozygotes sont les parents sains qui ont eu des enfants morts en très bas âge (S//S) : 1 et 2 (enfant 5), 6 et 7 (enfant 10), 8 et 9 (enfant 15), 13 et 14 (enfants 21 et 22).
 
 **2.** Le gène S n'est pas porté par Y, car il y a des filles atteintes ; il n'est pas porté par X, car il y a des filles atteintes dont le père est sain (une fille S//S aurait reçu un X porteur de S de son père, qui serait atteint). Le gène est autosomique.
 

@@ -61,16 +61,18 @@ _Correction : le corrigé non officiel définit le sérum comme « sang moins gl
 
 **b)** Le gène ne peut pas être porté par Y, car le père I1 est sain alors que son fils II1 est atteint. Il peut être porté par X si les mères I2 et III4 sont hétérozygotes. Il peut être porté par un autosome si les parents sains qui ont des enfants malades sont hétérozygotes.
 
-**2. a)** Les hommes (III3 et IV1) n'ont qu'un seul allèle pour le gène étudié, alors que la femme III4 en a deux : le gène est porté par le chromosome X.
+**2. a)** L'homme III3 n'a qu'un seul allèle pour le gène étudié, alors que les femmes III4 et IV1 en ont deux : le gène est porté par le chromosome X.
 
 **b)** Le fœtus a un allèle normal et un allèle muté : c'est une fille hétérozygote (XN//Xm) : elle ne sera pas malade, elle sera conductrice.
 
-**c)** Génotypes sûrs : I1 : XN//Y ; I2 : XN//Xm ; II1 et IV3 : Xm//Y ; II3, III3 et III6 : XN//Y ; IV2 : XN//Y ; II6 : XN//Y ; II5 et III4 : XN//Xm.
+**c)** Génotypes sûrs : I1 : XN//Y ; I2 : XN//Xm ; II1 et IV3 : Xm//Y ; II3, III2, III3 et III6 : XN//Y ; IV2 : XN//Y ; II6 : XN//Y ; II5 et III4 : XN//Xm ; IV1 : XN//XN ; IV4 (fœtus) : XN//Xm.
+
+_Correction : IV1 est une femme et possède deux allèles normaux._
 
 ## Exercice 5
 **1.** Les deux enregistrements en R1 et R2 sont semblables : chacun montre le potentiel de repos (−70 mV) puis un potentiel d'action, né de la stimulation appliquée au temps t0 (marquée par l'artefact de stimulation). Le potentiel d'action en R2 est décalé par rapport à celui de R1 : ce décalage traduit le temps de propagation du message entre R1 et R2, à travers la synapse.
 
-**2.** D'après le graphe, la durée de propagation entre R1 et R2 est de 1,6 ms, ce qui correspond à une vitesse de 1 × 10⁻² m / 1,6 × 10⁻³ s = 6,25 m/s. Cette vitesse est inférieure à celle mesurée sur une fibre (10 m/s), qui ferait parcourir 1 cm en 1 ms : le temps supplémentaire (1,6 − 1 = 0,6 ms) est le délai synaptique, preuve d'une transmission chimique du message à travers la synapse.
+**2.** D'après le graphe, les deux pics sont séparés d'environ 1,1 ms, ce qui correspond à une vitesse de 1 × 10⁻² m / 1,1 × 10⁻³ s ≈ 9 m/s. Cette vitesse est un peu inférieure à celle mesurée sur une fibre (10 m/s), qui ferait parcourir 1 cm en 1 ms : le temps mesuré n'est pas compatible avec une simple conduction le long d'une fibre. Le temps supplémentaire (environ 0,1 ms sur ce graphe) correspond au franchissement de la synapse (délai synaptique), qui est habituellement plus long, de l'ordre de 0,5 ms.
 
 **3.** Non : la transmission synaptique est chimique ; le neurotransmetteur n'est stocké que dans la terminaison présynaptique, ce qui impose un sens unique de transmission, du neurone présynaptique vers le neurone postsynaptique. Une stimulation de la fibre postsynaptique fait naître un potentiel d'action dans cette fibre, mais il n'atteint pas la fibre présynaptique : seul l'enregistreur placé sur la fibre postsynaptique enregistre une réponse.
 
@@ -78,7 +80,9 @@ _Correction : le corrigé non officiel définit le sérum comme « sang moins gl
 
 **b)** L'injection de Ca²⁺ dans la terminaison présynaptique déclenche, même sans stimulation, la libération du neurotransmetteur dans la fente synaptique (exocytose), et la naissance d'un potentiel d'action postsynaptique (enregistrement 2). Dans les conditions normales, l'arrivée du potentiel d'action présynaptique provoque l'entrée du Ca²⁺ dans la terminaison, la libération du neurotransmetteur et la naissance du potentiel postsynaptique.
 
-**5.** La stimulation de l'axone provoque l'exocytose des vésicules synaptiques, mais le neurotransmetteur (l'acétylcholine) est détruit par l'acétylcholinestérase avant d'agir : il n'y a pas de potentiel postsynaptique. Dans les conditions normales, l'acétylcholinestérase, présente dans la fente synaptique, dégrade l'acétylcholine après son action sur la membrane postsynaptique : elle limite la durée de son action et rend la synapse disponible pour un nouveau message.
+**5.** L'enzyme injectée dans l'axone présynaptique y détruit (hydrolyse) l'acétylcholine avant sa libération : le potentiel d'action présynaptique est normal, mais aucun médiateur actif n'atteint la membrane postsynaptique, qui ne répond pas. L'acétylcholinestérase a donc pour rôle d'inactiver l'acétylcholine. Dans les conditions normales, l'acétylcholinestérase, présente dans la fente synaptique, dégrade l'acétylcholine après son action sur la membrane postsynaptique : elle limite la durée de son action et rend la synapse disponible pour un nouveau message.
+
+_Correction : le corrigé non officiel lit 1,6 ms ; sur le document 5, les pics sont à environ 1 ms et 2,1 ms._
 
 ## Exercice 6
 **1.** La glycémie est le taux de glucose dans le sang ; sa valeur habituelle est voisine de 1 g/L (environ 5,5 mmol/L). La glucosurie est la présence de glucose dans l'urine ; normalement nulle, elle apparaît quand la glycémie dépasse le seuil rénal, environ 1,8 g/L.
@@ -99,11 +103,11 @@ Document 6c : les variations cycliques des œstrogènes et de la progestérone s
 **2.** Document 6b : cycle normal ; document 6a : femme enceinte ; document 6c : femme sous contraceptif (pilule).
 
 ## Exercice 8
-**1.** Le gène est porté par le chromosome X (gonosomal) : Ali et son père ne présentent qu'une seule bande, donc un seul allèle, alors que les femmes en présentent deux ; un homme ne peut avoir un seul allèle que pour un gène lié à X.
+**1.** Le gène est porté par le chromosome X (gonosomal) : si le gène était autosomique, le père [B] serait B//B et tous ses enfants auraient la bande B ; or Ali ne présente que la bande A : il n'a pas reçu d'allèle de son père, qui lui a transmis le chromosome Y.
 
 **2.** Génotypes : le père : XB//Y ; la mère : XA//XA ; Sophie : XA//XB ; Ali : XA//Y.
 
-**3.** Mamadou présente les deux bandes A et B : étant un garçon, il possède deux chromosomes X : XA//XB//Y. Il est atteint du syndrome de Klinefelter (47, XXY) : il a reçu XB et Y de son père (non-disjonction en méiose I chez le père), ou un X anormalement doublé.
+**3.** Mamadou présente les deux bandes A et B : étant un garçon, il possède deux chromosomes X : XA//XB//Y. Il est atteint du syndrome de Klinefelter (47, XXY) : il a reçu XB et Y de son père (non-disjonction en méiose I chez le père). La mère, XA//XA, ne peut pas lui avoir donné XB.
 
 **4.1.** Fatou : XA//XB (fille normale). Nafi présente une seule bande, A : d'un père XB//Y et d'une mère XA//XA, elle devrait être XA//XB ; elle n'a pas reçu le XB de son père : elle est XA//O, atteinte du syndrome de Turner (45, X), à la suite d'un spermatozoïde sans chromosome sexuel (non-disjonction chez le père).
 
