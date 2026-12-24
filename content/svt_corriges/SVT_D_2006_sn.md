@@ -6,12 +6,12 @@ fichier: SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf
 
 ## Exercice 1
 1re série : le rapprochement sexuel ayant lieu à 6 h, l'ovulation (ponte ovulaire) a lieu à 16 h (10 heures après). La fécondité atteint 80 % pour les inséminations artificielles réalisées entre 6 h et 18 h ; elle diminue ensuite brutalement et devient nulle pour les inséminations effectuées à 22 h et après. Les ovocytes émis à 16 h ne sont donc plus fécondables à partir de 22 h : la durée de vie de l'ovocyte est d'environ 6 heures (de 16 h à 22 h).
-2e série : l'efficacité des inséminations apparaît dès la 18e heure précédant le rapprochement sexuel, soit 28 heures avant l'ovulation, et se maintient à 80 % jusqu'à l'ovulation. Les spermatozoïdes introduits plus tôt (à 10 h le premier jour, soit 30 heures avant l'ovulation) sont morts lorsque l'ovocyte est émis : la durée de vie des spermatozoïdes dans les voies génitales de la lapine est d'environ 28 heures.
+2e série : la fécondité est nulle jusqu'à 10 h le premier jour (30 heures avant l'ovulation) ; elle atteint environ 65 % à 12 h (28 heures avant), puis 80 % à partir de 14 h (26 heures avant) et reste à ce niveau jusqu'à l'ovulation. Les spermatozoïdes introduits plus tôt (à 10 h le premier jour, soit 30 heures avant l'ovulation) sont morts lorsque l'ovocyte est émis : la durée de vie des spermatozoïdes dans les voies génitales de la lapine est d'environ 28 heures.
 
 ## Exercice 2
 **1.** À l'instant t1, l'artefact correspond à l'instant précis de l'étirement (excitation) du muscle. L1 est le temps mis par l'influx pour aller du muscle (récepteur R) jusqu'à l'électrode 1, placée sur la racine ventrale ; L2 est le temps mis par l'influx pour aller du muscle jusqu'à l'électrode 2, placée sur la racine dorsale ; L3 = L1 − L2 est le temps mis par l'influx pour aller de 2 à 1, c'est-à-dire pour traverser la moelle épinière.
 
-**2.** Le temps L3 est légèrement supérieur à une milliseconde (environ 1,3 ms). Or le franchissement d'une synapse se fait en 1 à 1,5 ms : sur le trajet 2-1, dans la moelle épinière, il n'y a qu'une seule synapse : le réflexe est monosynaptique.
+**2.** Le temps L3 est légèrement supérieur à une milliseconde (environ 1,4 ms). Or le franchissement d'une synapse se fait en 1 à 1,5 ms : sur le trajet 2-1, dans la moelle épinière, il n'y a qu'une seule synapse : le réflexe est monosynaptique.
 
 **3.** L1 est supérieur à L2 et les trajets muscle-électrode 1 et muscle-électrode 2 sont sensiblement égaux : l'influx passe d'abord en 2 puis en 1. Il y a un sens de circulation obligatoire : l'influx entre dans la moelle par la racine dorsale (neurone sensitif, dont le corps cellulaire est dans le ganglion spinal) et en sort par la racine ventrale (motoneurone).
 Schéma : récepteur R (fuseau neuromusculaire) → fibre sensitive → ganglion spinal → racine dorsale → synapse avec le motoneurone dans la substance grise (corne ventrale) → racine ventrale → fibre motrice → muscle m.
@@ -50,8 +50,8 @@ _Correction : le corrigé non officiel donne 30/100 × 25/100, en comptant ce pa
 Hypothèse : la source de l'énergie de la contraction musculaire serait l'oxydation du glucose (C6H12O6 + 6 O2 → 6 CO2 + 6 H2O + énergie). Mais tout le glucose utilisé n'est pas oxydé : l'oxydation complète des 8,432 g de glucose demanderait environ 6,3 L d'O2, plus que les 5,207 L utilisés, et le volume de CO2 rejeté n'est pas égal au volume d'O2 utilisé.
 _Correction : le corrigé non officiel donne un volume de sang 4,3 fois plus important ; 56,325/12,220 ≈ 4,6._
 
-**II. 1.** Un premier dégagement de chaleur, important, a lieu pendant la phase de contraction : c'est la « chaleur initiale » (elle se poursuit pendant le relâchement). Un second dégagement, moins intense mais plus durable, a lieu après le relâchement du muscle : c'est la « chaleur retardée ».
-_Correction : le corrigé non officiel situe la chaleur retardée « pendant que le muscle se relâche » ; elle se dégage après la secousse._
+**II. 1.** Pendant la contraction tétanique, le dégagement de chaleur présente un premier pic au début de la contraction, puis un palier pendant son maintien, puis un second pic, plus petit, pendant le relâchement : l'ensemble forme la « chaleur initiale ». Après le relâchement, un dégagement faible mais durable persiste : c'est la « chaleur retardée ».
+_Correction : le corrigé non officiel situe la chaleur retardée « pendant que le muscle se relâche » ; elle se dégage après le relâchement complet._
 
 **II. 2.** Conclusion : la contraction et la chaleur initiale ne dépendent pas de l'oxygène : elles sont dues à des réactions anaérobies ; la chaleur retardée, qui disparaît en l'absence d'oxygène, est due à des réactions d'oxydation (respiration) qui ont lieu après la contraction.
 Ces résultats ne confirment que partiellement l'hypothèse de la question I : l'oxydation du glucose a bien lieu, mais après la contraction ; elle n'est pas la source immédiate de l'énergie de contraction.

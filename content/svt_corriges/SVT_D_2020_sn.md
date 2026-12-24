@@ -71,9 +71,9 @@ Croisement C × D :
 
 **A. 2.** À J10, l'endomètre est mince (3 mm) et en reconstitution : c'est la phase folliculaire ; les œstrogènes sécrétés par les follicules en croissance provoquent la prolifération de la muqueuse. À J26, l'endomètre est épais (environ 7,8 mm), très vascularisé, avec des glandes ramifiées (dentelle utérine) : c'est la phase lutéale ; la progestérone et les œstrogènes sécrétés par le corps jaune ont poursuivi son développement et l'ont rendu apte à la nidation.
 
-**A. 3.** La femme Y a un endomètre très mince et constant (environ 1 mm) : pas de cycle, pas de menstruations ; ses ovaires ne sécrètent plus d'hormones : elle est très probablement ménopausée. La femme Z présente des menstruations (l'endomètre diminue de 5 à 2 mm en début de cycle) ; mais son endomètre reste moins épais que celui de X en deuxième partie de cycle (6,5 mm au lieu de 8) : il manque probablement l'action de la progestérone, donc le corps jaune : elle a un cycle sans ovulation (cycle anovulatoire).
+**A. 3.** La femme Y a un endomètre très mince et constant (environ 1 mm) : pas de cycle, pas de menstruations ; ses ovaires ne sécrètent plus d'hormones : elle est très probablement ménopausée. La femme Z présente des menstruations (l'endomètre diminue de 5 à 2 mm en début de cycle) ; mais son endomètre reste moins épais que celui de X en deuxième partie de cycle (6,5 mm au lieu de 8) : ses règles sont régulières, mais l'endomètre se développe moins ; elle prend très probablement une pilule combinée (œstroprogestative). Un cycle sans ovulation d'une autre origine est aussi possible.
 
-**A. 4.** Au 13e jour : chez X, rétrocontrôle positif : le taux élevé d'œstrogènes sécrétés par le follicule mûr stimule le complexe hypothalamo-hypophysaire (CHH), qui libère le pic de LH déclenchant l'ovulation. Chez Y, aucun rétrocontrôle : les ovaires ne sécrètent plus d'hormones ; le CHH sécrète beaucoup de FSH et de LH (levée du rétrocontrôle négatif). Chez Z, rétrocontrôle négatif : le taux d'œstrogènes n'atteint pas le seuil nécessaire au rétrocontrôle positif ; il n'y a pas de pic de LH, donc pas d'ovulation.
+**A. 4.** Au 13e jour : chez X, rétrocontrôle positif : le taux élevé d'œstrogènes sécrétés par le follicule mûr stimule le complexe hypothalamo-hypophysaire (CHH), qui libère le pic de LH déclenchant l'ovulation. Chez Y, aucun rétrocontrôle : les ovaires ne sécrètent plus d'hormones ; le CHH sécrète beaucoup de FSH et de LH (levée du rétrocontrôle négatif). Chez Z, rétrocontrôle négatif : les hormones de la pilule freinent le CHH ; les follicules ne mûrissent pas, il n'y a pas de pic de LH, donc pas d'ovulation.
 
 **B. 1.** E1 : ovulation ; E2 : menstruation (règles).
 
@@ -83,7 +83,7 @@ Croisement C × D :
 
 **B. 3.b.** Le corps jaune sécrète la progestérone et les œstrogènes, qui maintiennent l'endomètre. En l'absence de fécondation, il régresse vers le 26e-28e jour ; la chute des taux d'hormones ovariennes provoque la desquamation de la couche fonctionnelle de l'endomètre : c'est la menstruation (E2).
 
-**B. 4.** L'événement E1 (ovulation) ne se produit pas chez madame Z : son endomètre reste peu développé en deuxième partie de cycle, ce qui traduit l'absence de corps jaune et donc d'ovulation (rétrocontrôle négatif au 13e jour, pas de pic de LH).
+**B. 4.** L'événement E1 (ovulation) ne se produit pas chez madame Z : la pilule combinée exerce un rétrocontrôle négatif permanent sur le CHH : pas de pic de LH, donc pas d'ovulation ni de corps jaune. Son endomètre moins épais le confirme.
 
 **C. 1.** Couple infertile qui désire un enfant : après examens médicaux (spermogramme, bilan hormonal, perméabilité des trompes), une procréation médicalement assistée adaptée à la cause : stimulation ovarienne par des hormones, insémination artificielle, ou fécondation in vitro suivie d'un transfert d'embryon (FIVETE).
 

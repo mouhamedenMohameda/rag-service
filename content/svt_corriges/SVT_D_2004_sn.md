@@ -19,13 +19,15 @@ fichier: SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf
 - Étape 8 : la stimulation simultanée de A, B et D donne une dépolarisation globale égale à la somme algébrique des PPSE et du PPSI, qui n'atteint pas le seuil : pas de potentiel d'action.
 Conclusion : le motoneurone M intègre les messages qu'il reçoit : il fait la somme algébrique (spatiale et temporelle) des PPSE et des PPSI ; un potentiel d'action propagé ne naît dans M que si la dépolarisation résultante atteint le seuil (environ −50 mV).
 
-**2.2.** Après injection de GABA dans la fente synaptique de la terminaison D, la stimulation de A et D donne une hyperpolarisation du motoneurone, comme la stimulation de D seule à l'étape 4 (PPSI). Le GABA reproduit l'effet de la stimulation de D : c'est le neurotransmetteur inhibiteur libéré par la terminaison D.
+**2.2.** L'injection de GABA dans la fente synaptique de la terminaison D provoque, sans aucune stimulation, une hyperpolarisation du motoneurone, comme la stimulation de D seule à l'étape 4 (PPSI). Le GABA reproduit l'effet de la stimulation de D : c'est le neurotransmetteur inhibiteur libéré par la terminaison D.
 
 **3.1.** Légende du document 5 : 1 = fibre sensitive (voie afférente, dendrite du neurone sensitif) venant du récepteur cutané ; 2 = motoneurone excité, relié au muscle fléchisseur ; 3 = interneurone excitateur ; 4 = interneurone inhibiteur ; 5 = motoneurone inhibé, relié au muscle extenseur ; on distingue aussi le ganglion rachidien (corps cellulaire du neurone sensitif), la moelle épinière (substance grise et blanche), le muscle fléchisseur et le muscle extenseur.
 
 **3.2.** Sens de l'influx nerveux : récepteurs cutanés → 1 (fibre sensitive) → moelle épinière → 3 (interneurone excitateur) → 2 (motoneurone du fléchisseur) → muscle fléchisseur, qui se contracte ; et 1 → 4 (interneurone inhibiteur) → 5 (motoneurone de l'extenseur), qui est inhibé : le muscle extenseur se relâche.
 
-**3.3.** Après stimulation de la peau : en A (fibre sensitive) : un train de potentiels d'action ; en B : un PPSE (dépolarisation du motoneurone excité) ; en C : un PPSI (hyperpolarisation du motoneurone de l'extenseur) ; en D (fibre motrice de l'extenseur) : pas de potentiel d'action, seulement le potentiel de repos ; au niveau du motoneurone du fléchisseur : des potentiels d'action propagés.
+**3.3.** Après stimulation de la peau : en A (fibre motrice du muscle fléchisseur) : un train de potentiels d'action ; en B : un PPSE (dépolarisation du motoneurone excité) ; en C : un PPSI (hyperpolarisation du motoneurone de l'extenseur) ; en D (fibre motrice de l'extenseur) : pas de potentiel d'action, seulement le potentiel de repos.
+
+_Correction : sur le document 4, l'hyperpolarisation suit l'injection de GABA et précède la stimulation de A et D ; sur le document 5, l'électrode A est placée sur la fibre motrice du fléchisseur._
 
 ## Exercice 2
 **1.** L'étape représentée est l'induction de la réponse immunitaire spécifique : un macrophage (cellule présentatrice) a phagocyté l'antigène et présente ses fragments aux lymphocytes ; on observe la reconnaissance de l'antigène par les lymphocytes, la présentation, et l'activation des lymphocytes T et B par des messagers (interleukines).

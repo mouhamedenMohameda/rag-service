@@ -32,6 +32,8 @@ b + d : spermatogenèse ; étranglement équatorial.
 **3.** Hormone Y : œstradiol sécrété par le follicule (fig. a) pendant la phase folliculaire ; il développe l'utérus (fig. c), et il est sécrété par le corps jaune (fig. b) pendant la phase lutéale.
 Hormone X : progestérone sécrétée par le corps jaune (fig. b) pendant la phase lutéale, origine de la dentelle utérine (fig. d).
 
+_Correction : partie A, question 2 : la figure a montre l'ovocyte II qui termine sa méiose juste après l'entrée du spermatozoïde (X + X/2 = 3X/2) ; c'est le début de la fécondation, le zygote n'étant pas encore complètement formé._
+
 ## Exercice 2
 **1.** Il s'agit de la sécrétine, qui stimule la sécrétion de l'insuline.
 
@@ -45,6 +47,8 @@ Hormone X : progestérone sécrétée par le corps jaune (fig. b) pendant la pha
 
 **3.** La perfusion intraveineuse déclenche le mécanisme hormonal, tandis que l'administration par voie orale déclenche deux mécanismes, l'un nerveux et l'autre hormonal, c'est-à-dire tous les mécanismes.
 
+_Correction : question 3 : par voie intraveineuse, le glucose ne passe pas par le duodénum ; seule l'hyperglycémie stimule directement les cellules β. Par voie orale s'ajoutent l'hormone duodénale et le réflexe nerveux. Dans le schéma de la question 2.d, le réflexe passe par le bulbe rachidien : récepteurs du duodénum → fibres afférentes du nerf X → bulbe → fibres efférentes du nerf X → cellules β._
+
 ## Exercice 3
 **1. a)** La fréquence cardiaque chez le lot 1 (témoin) est de 90 bat/mn et chez le lot 2 (dénervé) est de 130 bat/mn. Le lot 1 est sous l'action du système parasympathique alors que le cœur dénervé est sous l'effet de l'automatisme.
 
@@ -53,6 +57,8 @@ Hormone X : progestérone sécrétée par le corps jaune (fig. b) pendant la pha
 **2.** Les nerfs cardiaques modulent la fréquence cardiaque en fonction des besoins de l'organisme : c'est la réponse adaptative du cœur (adaptation fonctionnelle).
 
 **3.** Il existe une autre voie responsable de l'augmentation de la fréquence cardiaque observée chez le lot 2 : la voie hormonale (adrénaline).
+
+_Correction : sur le document 5, la fréquence du lot 2 atteint environ 200 bat/mn à la fin de la course (et non 170), puis continue d'augmenter un peu après l'arrêt._
 
 ## Exercice 4
 **A. 1.** Dihybridisme ; les parents sont de races pures ; double dominance : b+ > b et vg+ > vg.

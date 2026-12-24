@@ -5,9 +5,9 @@ fichier: SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf
 ---
 
 ## Exercice 1
-**1.1.** Expérience 1 : après le choc sur la fibre nerveuse, l'oscillographe O1 (près de la plaque motrice) enregistre, à partir du potentiel de repos (environ −90 mV), une dépolarisation lente (potentiel de plaque motrice) qui, en atteignant le seuil (environ −50 mV), déclenche un potentiel d'action musculaire (pic d'environ +40 mV, soit une amplitude totale d'environ 130 mV) ; le retour au potentiel de repos est progressif. En O2, situé à 1 cm, on n'enregistre que le potentiel d'action, avec la même amplitude : seul le potentiel d'action se propage le long de la fibre musculaire, qui se contracte.
+**1.1.** Expérience 1 : après le choc sur la fibre nerveuse, l'oscillographe O1 (près de la plaque motrice) enregistre, à partir du potentiel de repos (environ −90 mV), une dépolarisation lente (potentiel de plaque motrice) qui, en atteignant le seuil (environ −50 mV), déclenche un potentiel d'action musculaire (pic d'environ +50 mV, soit une amplitude totale d'environ 140 mV) ; le retour au potentiel de repos est progressif. En O2, situé à 1 cm, on n'enregistre que le potentiel d'action, avec la même amplitude : seul le potentiel d'action se propage le long de la fibre musculaire, qui se contracte.
 Expérience 2 (muscle curarisé) : en O1, on n'enregistre qu'une faible dépolarisation lente (potentiel de plaque réduit, environ −60 mV) qui n'atteint pas le seuil : pas de potentiel d'action ; en O2, rien n'est enregistré, et la fibre ne se contracte pas.
-_Correction : le corrigé non officiel écrit que le potentiel passe « de −90 mV à 150 mV » ; la dépolarisation lente fait passer le potentiel de −90 mV au seuil d'environ −50 mV, puis le potentiel d'action culmine vers +40 mV._
+_Correction : le corrigé non officiel écrit que le potentiel passe « de −90 mV à 150 mV » ; la dépolarisation lente fait passer le potentiel de −90 mV au seuil d'environ −50 mV, puis le potentiel d'action culmine vers +50 mV._
 
 **1.2.** Le potentiel de plaque est une dépolarisation locale de la membrane musculaire au niveau de la plaque motrice, d'amplitude variable, qui ne se propage pas (décrément spatial) ; s'il atteint le seuil, il déclenche un potentiel d'action musculaire, qui se propage sans décrément le long de la fibre et entraîne sa contraction. Avec le curare, le potentiel de plaque reste inférieur au seuil : pas de potentiel d'action, pas de contraction.
 
@@ -17,8 +17,7 @@ _Correction : le corrigé non officiel écrit que le potentiel passe « de −90
 
 **1.5.** Fonctionnement d'une synapse : l'arrivée d'un potentiel d'action dans la terminaison présynaptique provoque l'entrée d'ions Ca²⁺ ; les vésicules synaptiques libèrent le neurotransmetteur (acétylcholine) dans la fente synaptique par exocytose ; le neurotransmetteur se fixe sur des récepteurs spécifiques de la membrane postsynaptique, ce qui ouvre des canaux chimio-dépendants (entrée d'ions Na⁺) : il naît une dépolarisation locale (potentiel de plaque, ou PPSE) ; si elle atteint le seuil, un potentiel d'action postsynaptique se propage. Le neurotransmetteur est ensuite détruit (acétylcholinestérase) ou recapté.
 
-**2.1.** Mécanismes de recharge en ATP :
-- hydrolyse de l'ATP, source immédiate d'énergie : ATP → ADP + Pi + énergie ;
+**2.1.** La contraction consomme l'ATP (ATP → ADP + Pi + énergie). Mécanismes de recharge en ATP :
 - régénération rapide de l'ATP : par la phosphocréatine (PC + ADP → C + ATP) et par la réaction ADP + ADP → AMP + ATP ;
 - régénération plus lente par la dégradation du glucose : glycolyse suivie de la respiration (aérobie, environ 36 ATP par molécule de glucose), ou glycolyse suivie de la fermentation lactique (anaérobie, 2 ATP par molécule de glucose) ;
 - la phosphocréatine est elle-même reconstituée à partir de l'ATP produit par ces voies lentes.

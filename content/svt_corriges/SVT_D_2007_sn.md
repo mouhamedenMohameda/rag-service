@@ -7,15 +7,17 @@ fichier: SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf
 ## Exercice 1
 **1.** Molécule X : gène (séquence d'ADN) ; molécule Y : ARN messager (ARNm) ; molécule Z : ARN de transfert (ARNt). Étape 1 : transcription, dans le noyau ; étape 2 : traduction, dans le cytoplasme (au niveau des ribosomes).
 
-**2.** Brin d'ADN transcrit : TAC CCA GCC TTA ATG TAT GCA ACT ; ARNm (molécule Y) complémentaire : AUG GGU CGG AAU UAC AUA CGU UGA.
+**2.** Brin d'ADN transcrit : TAC CGA GCC TTA ATG TAT GCA ACT ; ARNm (molécule Y) complémentaire : AUG GCU CGG AAU UAC AUA CGU UGA.
 
 **3.** 1 : acide aminé ; 2 : anticodon ; 3 : chaîne peptidique ; 4 : ribosome ; 5 : liaison peptidique.
 
 **4.** Au moment b, c'est un ARNt portant la tyrosine (codon UAC) qui vient se positionner ; son anticodon est AUG.
 
+_Correction : sur le document 1, le deuxième triplet du brin transcrit est CGA, d'où le codon GCU._
+
 ## Exercice 2
 **1.** Au niveau de la plaque motrice :
-- avec l'intensité i1, faible, la dépolarisation de la membrane postsynaptique reste inférieure à la valeur seuil (50 mV) : aucun potentiel d'action n'est enregistré dans la fibre musculaire ;
+- avec l'intensité i1, faible, la dépolarisation de la membrane postsynaptique reste inférieure à la valeur seuil (environ −50 mV) : aucun potentiel d'action n'est enregistré dans la fibre musculaire ;
 - avec l'intensité i2, plus importante, la dépolarisation de la membrane postsynaptique dépasse le seuil : un potentiel d'action musculaire naît, se propage et est enregistré en O2.
 La microgoutte G1 d'acétylcholine donne le même résultat que la stimulation d'intensité i1, et la microgoutte G2 le même résultat que la stimulation d'intensité i2 : dans les conditions physiologiques, le message nerveux franchit la synapse neuromusculaire grâce à un neurotransmetteur, l'acétylcholine.
 Au niveau de la moelle épinière : chacune des stimulations i1 et i2 provoque une hyperpolarisation de la membrane postsynaptique, plus importante avec i2 ; aucun potentiel d'action n'est enregistré dans l'élément postsynaptique. La microgoutte G1 de GABA a les mêmes effets que i1 et la microgoutte G2 les mêmes effets que i2 : le franchissement de cette synapse est assuré par le GABA, neurotransmetteur inhibiteur.
@@ -58,7 +60,7 @@ Soit, sur l'ensemble de la descendance : 3/16 de chaque phénotype [G R] et [G b
 - X4 : réplication de l'ADN de la cellule-œuf : 2n chromosomes à 2 chromatides (13 pg) ;
 - X5 : fin de la première mitose de l'œuf : chaque cellule a 2n chromosomes à 1 chromatide (6,5 pg).
 
-**I. 2.** Schémas, avec les garnitures chromosomiques simplifiées du tableau 2 : X2 : l'ovocyte II, avec le premier globule polaire, contient ses n chromosomes à deux chromatides en métaphase II et le noyau du spermatozoïde (n chromosomes à une chromatide). X3 : séparation des chromatides de l'ovocyte II et expulsion du deuxième globule polaire : la cellule-œuf contient deux lots haploïdes (pronucléus femelle et pronucléus mâle) de chromosomes à une chromatide, avec les deux globules polaires.
+**I. 2.** Schémas, avec les garnitures chromosomiques simplifiées du tableau 2 (2n = 6, donc n = 3 par gamète : 2 autosomes et X dans l'ovocyte ; 2 autosomes et X ou Y dans le spermatozoïde) : X2 : l'ovocyte II, avec le premier globule polaire, contient ses n chromosomes à deux chromatides en métaphase II et le noyau du spermatozoïde (n chromosomes à une chromatide). X3 : séparation des chromatides de l'ovocyte II et expulsion du deuxième globule polaire : la cellule-œuf contient deux lots haploïdes (pronucléus femelle et pronucléus mâle) de chromosomes à une chromatide, avec les deux globules polaires.
 
 **II. 1.** Document 6 : après l'ablation des ovaires, le taux de LH augmente, à cause de la levée du rétrocontrôle négatif que les ovaires exerçaient sur le complexe hypothalamo-hypophysaire. Après l'injection d'œstradiol, le taux de LH diminue : l'œstradiol, à faible dose, exerce un rétrocontrôle négatif sur la sécrétion de LH.
 

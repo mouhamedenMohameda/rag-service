@@ -11,7 +11,7 @@ Les œstrogènes assurent le développement et le maintien des caractères sexue
 **2.** Tableau :
 - jours après le début des règles : 0 ; 4 ; 10 ; 12 ; 14 ; 18 ; 21 ; 28 ;
 - œstrogènes (pg/mL) : 60 ; 75 ; 150 ; 240 ; 75 ; 150 ; 200 ; 60 ;
-- LH (mUI/mL) : 5 ; 10 ; 13 ; 13 ; 65 ; 10 ; 10 ; 5.
+- LH (mUI/mL) : 5 ; 10 ; 13 ; 13 ; 60 ; 10 ; 10 ; 5.
 
 **3.** Les deux courbes caractérisent un cycle normal : les œstrogènes présentent deux pics, l'un à la fin de la phase folliculaire (240 pg/mL au 12e jour), l'autre au milieu de la phase lutéale (200 pg/mL au 21e jour), et la LH présente un pic préovulatoire normal au 14e jour : l'hypothalamus, l'hypophyse et les ovaires fonctionnent normalement, et l'ovulation a lieu. La stérilité ne vient donc pas de ces organes ; avec des gamètes normaux, elle vient de l'obstruction des trompes, qui empêche la rencontre des gamètes.
 
@@ -75,7 +75,9 @@ _Correction : le corrigé non officiel conclut que le test « peut être fiable 
 
 **6.** Le tableau 7 montre que, quel que soit le génotype, les cellules immunitaires ont toutes le récepteur CD4. Les personnes SS n'ont que des récepteurs CCR5 normaux, les hybrides SR ont 50 % de CCR5 normaux et 50 % de CCR5 mutés, et les personnes RR n'ont que des CCR5 mutés : le couple d'allèles S/R code la protéine CCR5 (et non CD4) ; l'allèle S code le CCR5 normal et l'allèle R le CCR5 muté. Les personnes RR, sans CCR5 normal, résistent à l'infection.
 
-**7.** La résistance de certains sujets exposés s'explique par la présence, dans leur génome, d'au moins un allèle R qui code une protéine CCR5 mutée, qui ne permet pas la fixation du virus. Cette résistance est d'autant plus grande que la personne possède deux allèles R : les homozygotes RR ne deviennent pas séropositifs, car ils n'ont pas de CCR5 normal ; les hybrides SR, avec 50 % de CCR5 normaux, peuvent être infectés mais développent le SIDA plus lentement que les séropositifs SS.
+**7.** La résistance à l'infection de certains sujets exposés s'explique par leur génotype RR : ils n'ont que des protéines CCR5 mutées, sur lesquelles le virus ne peut pas se fixer ; il n'entre pas dans leurs cellules et ils restent séronégatifs (100 %). Un seul allèle R ne protège pas contre l'infection (les SR ont 30 % de séronégatifs, comme les SS), car la moitié des CCR5 est normale ; il ralentit seulement l'évolution vers le SIDA.
+
+_Correction : d'après le tableau 5, un seul allèle R ne donne aucune résistance à l'infection elle-même._
 
 ## Exercice 6 [redige]
 **1.** La F1 est homogène (ailes normales, tarses normaux) quel que soit le sens du croisement : les parents sont de race pure, les allèles « aile normale » (t+) et « tarse normal » (c+) sont dominants, les allèles « aile tronquée » (t) et « tarse court » (c) récessifs, et les gènes sont autosomiques (les croisements réciproques donnent le même résultat). Le croisement des femelles F1 avec des mâles doubles récessifs (test-cross) donne quatre phénotypes en proportions inégales : deux phénotypes parentaux majoritaires (410 + 410) et deux phénotypes recombinés minoritaires (90 + 90). Hypothèse : deux gènes liés, portés par le même autosome, avec crossing-over chez la femelle F1 (linkage partiel).
