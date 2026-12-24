@@ -8,11 +8,11 @@ fichier:
 **1.** Il s'agit de la fécondation (suivie de la première division de la cellule-œuf), qui se fait dans le tiers supérieur de la trompe (oviducte).
 
 **2.** D'après le schéma (scan peu lisible ; les légendes sont données sous réserve) :
-- figure V : pénétration du spermatozoïde dans l'ovocyte II : 8 = zone pellucide ; 9 = spermatozoïdes entourant l'ovocyte (cellules de la corona radiata) ; 10 = spermatozoïde qui traverse la zone pellucide ; 11 = ovocyte II bloqué en métaphase II ;
+- figure V : pénétration du spermatozoïde dans l'ovocyte II : 8 = zone pellucide ; 9 = spermatozoïde ; 10 = premier globule polaire ; 11 = ovocyte II bloqué en métaphase II ;
 - figure IV : activation de l'ovocyte et achèvement de la méiose II : 5 = noyau du spermatozoïde (futur pronucléus mâle) ; 6 = noyau de l'ovocyte (futur pronucléus femelle) ; A = premier globule polaire ; F = deuxième globule polaire ;
 - figure II : formation et rapprochement des deux pronucléi : 2 = zone pellucide ; 3 et 4 = pronucléi ; E = pronucléus mâle ; D = pronucléus femelle ;
 - figure III : caryogamie (amphimixie) : 7 = chromosomes paternels et maternels réunis sur la plaque équatoriale de la première mitose ;
-- figure I : cellule-œuf divisée en deux blastomères : 1 = noyau d'un blastomère ; B = blastomère ; C = globule polaire.
+- figure I : cellule-œuf divisée en deux blastomères : 1 = cytoplasme d'un blastomère ; B = blastomère ; C = globule polaire.
 
 **3.** Chez l'espèce humaine (2n = 46) : A (premier globule polaire) : n = 23 chromosomes à deux chromatides ; F et C (globules polaires) : n = 23 chromosomes (à une chromatide pour le deuxième globule polaire) ; D (pronucléus femelle) et E (pronucléus mâle) : n = 23 chromosomes chacun ; B (blastomère) : 2n = 46 chromosomes.
 
@@ -27,7 +27,7 @@ fichier:
 **8.** L'embryon sécrète l'HCG, qui maintient le corps jaune (corps jaune gestatif) ; les œstrogènes et la progestérone restent élevés (sécrétés ensuite par le placenta) et exercent un rétrocontrôle négatif sur l'hypothalamus et l'hypophyse : les cycles ovarien et utérin s'arrêtent : pas de nouvelle ovulation ni de règles pendant toute la grossesse.
 
 ## Exercice 2
-**1.** Sujet A : glycémie à jeun d'environ 1 g/L, qui monte à environ 1,6 g/L vers 60 min puis revient à sa valeur initiale vers 180 min ; l'insulinémie augmente avec la glycémie, puis diminue. Sujet B : glycémie à jeun d'environ 1,9 g/L, qui monte à plus de 3 g/L puis revient vers 1,9 g/L ; l'insulinémie reste presque nulle. Sujet C : glycémie à jeun d'environ 1,9 g/L, qui monte à environ 3 g/L puis redescend lentement ; l'insulinémie est élevée et augmente fortement après l'ingestion. A est un sujet sain ; B et C sont diabétiques (hyperglycémie à jeun et après l'ingestion de glucose).
+**1.** Sujet A : glycémie à jeun d'environ 1 g/L, qui monte à environ 1,8 g/L vers 60 à 70 min puis revient à sa valeur initiale vers 180 min ; l'insulinémie augmente avec la glycémie, puis diminue. Sujet B : glycémie à jeun d'environ 1,9 g/L, qui monte à plus de 3 g/L puis revient vers 1,9 g/L ; l'insulinémie reste presque nulle. Sujet C : glycémie à jeun d'environ 1,9 g/L, qui monte à environ 3 g/L puis redescend lentement ; l'insulinémie est élevée et augmente fortement après l'ingestion. A est un sujet sain ; B et C sont diabétiques (hyperglycémie à jeun et après l'ingestion de glucose).
 
 **2.** Chez B, le pancréas (cellules β des îlots de Langerhans) ne sécrète pas d'insuline (cellules β détruites ou non fonctionnelles) : diabète par défaut de sécrétion. Chez C, l'insuline est sécrétée en grande quantité, mais elle n'agit pas sur ses cellules cibles (récepteurs à l'insuline absents, peu nombreux ou défectueux) : diabète par insensibilité des cellules cibles à l'insuline.
 
@@ -54,7 +54,7 @@ fichier:
 ## Exercice 5
 **1.** C'est un réflexe myotatique (réflexe achilléen) : une réponse involontaire, rapide et stéréotypée (contraction du muscle extenseur du pied), déclenchée par l'étirement de ce même muscle par le choc sur son tendon.
 
-**2.** D'après le schéma (légendes données sous réserve, scan peu lisible) : 1 = fuseau neuromusculaire (récepteur sensible à l'étirement) ; a = muscle extenseur du pied ; 2 = fibre nerveuse sensitive ; 3 = nerf rachidien ; b = racine dorsale (postérieure) ; c = ganglion rachidien (spinal) ; 4 = corps cellulaire du neurone sensitif ; 5 = substance grise de la moelle épinière (synapses, interneurone) ; 7 = fibres motrices ; 8 = motoneurones (corne antérieure) ; e = racine ventrale (antérieure).
+**2.** D'après le schéma (légendes données sous réserve, scan peu lisible) : 1 = fuseau neuromusculaire (récepteur sensible à l'étirement) ; a = muscle extenseur du pied ; 2 = fibre nerveuse sensitive ; 3 = nerf rachidien ; b = racine dorsale (postérieure) ; c = ganglion rachidien (spinal), qui contient le corps cellulaire du neurone sensitif ; 4 = prolongement central (axone) du neurone sensitif, qui entre dans la moelle ; 5 = substance grise de la moelle épinière (synapses, interneurone) ; 7 = fibres motrices ; 8 = motoneurones (corne antérieure) ; e = racine ventrale (antérieure).
 
 **3.** La racine dorsale est sensitive : sa section abolit la sensibilité du territoire innervé sans paralysie ; l'excitation de son bout central provoque une réponse, celle de son bout périphérique n'en provoque pas : elle conduit les messages des récepteurs vers la moelle (centripète). La racine ventrale est motrice : sa section paralyse les muscles sans abolir la sensibilité ; l'excitation de son bout périphérique provoque la contraction du muscle, celle de son bout central n'a pas d'effet : elle conduit les messages de la moelle vers les muscles (centrifuge).
 
@@ -69,7 +69,7 @@ fichier:
 
 **2.** Les fibres musculaires de B reçoivent des potentiels d'action irréguliers : leurs contractions élémentaires ne fusionnent pas en une contraction soutenue (pas de tétanos parfait) : la contraction est faible et ne peut pas être maintenue ; le muscle se fatigue vite : faiblesse musculaire.
 
-**3.** D'après le schéma (légendes données sous réserve) : 1 = terminaison de l'axone du neurone moteur (bouton synaptique) ; 2 = vésicules synaptiques contenant l'acétylcholine ; 3 = membrane présynaptique ; 4 = fente synaptique ; 5 = myofibrilles de la fibre musculaire ; 6 = noyau de la fibre musculaire ; (les petits éléments ovales du cytoplasme sont des mitochondries).
+**3.** D'après le schéma (légendes données sous réserve) : 1 = terminaison de l'axone du neurone moteur (bouton synaptique) ; 2 = vésicules synaptiques contenant l'acétylcholine ; 3 = fente synaptique ; 4 = membrane postsynaptique plissée (sarcolemme) ; 5 = myofibrilles de la fibre musculaire ; 6 = noyau de la fibre musculaire ; (les petits éléments ovales du cytoplasme sont des mitochondries).
 
 **4.** Naissance de potentiels d'action dans le neurone moteur et propagation le long de l'axone → arrivée à la terminaison, entrée d'ions Ca²⁺ → libération de l'acétylcholine par exocytose dans la fente synaptique → fixation de l'acétylcholine sur ses récepteurs de la membrane postsynaptique, ouverture de canaux ioniques (entrée de Na⁺) → potentiel de plaque motrice (dépolarisation) → potentiel d'action musculaire propagé → libération de Ca²⁺ par le réticulum sarcoplasmique → glissement des filaments d'actine entre les filaments de myosine (consommation d'ATP) → contraction ; l'acétylcholine est ensuite détruite par l'acétylcholinestérase.
 

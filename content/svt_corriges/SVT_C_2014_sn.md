@@ -27,7 +27,7 @@ sans_reponse: exercice 3 (lecture incertaine de certaines bandes de l'électroph
 - Ocytocine : cellules sécrétrices : les neurones de l'hypothalamus (libérée par la posthypophyse) ; cellules cibles : les cellules musculaires du myomètre et les cellules myoépithéliales des glandes mammaires ; effets : contractions de l'utérus lors de l'accouchement et éjection du lait.
 
 ## Exercice 2
-**1.** Fibre A : l'intensité minimale varie périodiquement le long de la fibre : faible (environ 5 unités) à des points régulièrement espacés d'environ 1 mm, très élevée (environ 40 unités) entre ces points. Fibre B : l'intensité minimale est faible (environ 5 unités) et constante en tout point.
+**1.** Fibre A : l'intensité minimale varie périodiquement le long de la fibre : faible (environ 5 unités) à des points régulièrement espacés d'environ 1 mm, beaucoup plus élevée (environ 25 unités) entre ces points. Fibre B : l'intensité minimale est faible (environ 5 unités) et constante en tout point.
 
 **2.** La fibre A n'est excitable facilement qu'en des points précis, régulièrement espacés : c'est une fibre myélinisée (la gaine de myéline isolante rend la fibre peu excitable entre les nœuds de Ranvier). La fibre B, également excitable en tout point, est une fibre amyélinique (sans myéline).
 

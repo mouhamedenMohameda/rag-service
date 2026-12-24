@@ -23,13 +23,15 @@ _Correction : le corrigé non officiel donne le 26 avril pour la seconde ovulati
 - [30 mars, 10 avril] : phase lutéale ; l'endomètre est développé et forme la dentelle utérine (glandes tortueuses, vaisseaux spiralés) ;
 - [11 mai, 18 mai [ : début de grossesse ; l'endomètre, très développé et très vascularisé, est maintenu (pas de règles).
 
-**6.** L'augmentation de la sécrétion des hormones à partir du 4 mai correspond à un début de grossesse : elle s'explique par le maintien du corps jaune (corps jaune gestatif, sous l'effet de la HCG sécrétée par l'embryon), puis par les sécrétions placentaires.
+**6.** L'augmentation de la sécrétion des hormones à partir du 4 mai correspond à un début de grossesse : elle s'explique par le maintien du corps jaune (corps jaune gestatif, sous l'effet de la HCG sécrétée par l'embryon) ; le placenta ne prend le relais que plus tard, vers le 3e mois.
 
 **7.** Tableau 1 complété :
 - 27 mars : rétrocontrôle positif ; justification : pic des œstrogènes (taux maximal) ; conséquence : pic de LH (et de FSH) ;
 - 6 avril : rétrocontrôle négatif ; justification : œstrogènes et progestérone en grande quantité ; conséquence : chute (faible sécrétion) de FSH et de LH ;
 - 20 avril : rétrocontrôle négatif ; justification : augmentation progressive des œstrogènes, à des taux modérés ; conséquence : chute de FSH ;
 - 15 mai : rétrocontrôle négatif ; justification : œstrogènes et progestérone en grande quantité ; conséquence : chute de FSH et de LH.
+
+_Correction : le relais du placenta est postérieur à la période du document._
 
 ## Exercice 2
 **1.** T1 : phénomène mécanique (secousse musculaire) ; T3 : phénomène thermique (dégagement de chaleur) ; T4 : phénomène électrique (potentiel d'action musculaire).

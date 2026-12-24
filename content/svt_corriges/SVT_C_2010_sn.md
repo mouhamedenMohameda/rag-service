@@ -5,13 +5,13 @@ fichier:
 ---
 
 ## Exercice 1
-**1.** D'après le document 1 (2n = 4) : figure 1 : prophase I (chromosomes homologues appariés en bivalents, avec des chiasmas) ; figure 2 : métaphase I (bivalents disposés de part et d'autre de la plaque équatoriale) ; figure 3 : anaphase I (les chromosomes homologues, chacun à deux chromatides, se séparent et migrent vers les pôles) ; figure 4 : métaphase de mitose (chromosomes alignés un à un sur la plaque équatoriale) ; figure 5 : anaphase de mitose (les chromatides de chaque chromosome se séparent : 4 chromosomes migrent vers chaque pôle). Phénomènes : figures 1, 2 et 3 : la méiose (première division) ; figures 4 et 5 : la mitose.
+**1.** D'après le document 1 (2n = 4) : figure 1 : prophase I (chromosomes homologues appariés en bivalents, avec des chiasmas) ; figure 2 : anaphase I (les chromosomes homologues, chacun à deux chromatides, se séparent et migrent vers les pôles) ; figure 3 : anaphase II (les chromatides de chaque chromosome se séparent : 2 chromosomes à une chromatide migrent vers chaque pôle) ; figure 4 : métaphase de mitose (chromosomes alignés un à un sur la plaque équatoriale) ; figure 5 : anaphase de mitose (les chromatides de chaque chromosome se séparent : 4 chromosomes migrent vers chaque pôle). Phénomènes : figures 1, 2 et 3 : la méiose (1 et 2 : première division ; 3 : deuxième division) ; figures 4 et 5 : la mitose.
 
-**2.** La phase qui suit la métaphase I (figure 2) est l'anaphase I : schéma : dans chaque bivalent, les deux chromosomes homologues (à deux chromatides) se séparent et migrent vers des pôles opposés ; chaque pôle reçoit un chromosome de chaque paire (2 chromosomes à deux chromatides). Les deux cellules filles reçoivent des informations génétiques différentes : chacune ne reçoit qu'un chromosome de chaque paire (n = 2), choisi au hasard (brassage interchromosomique : répartition indépendante des paires) ; de plus, les crossing-over de la prophase I ont échangé des segments entre chromatides homologues (brassage intrachromosomique), ce qui crée de nouvelles combinaisons d'allèles.
+**2.** La phase qui suit l'anaphase I (figure 2) est la télophase I : schéma : deux cellules filles en cours de séparation, contenant chacune un chromosome de chaque paire (2 chromosomes à deux chromatides). Les deux cellules filles reçoivent des informations génétiques différentes : chacune ne reçoit qu'un chromosome de chaque paire (n = 2), choisi au hasard (brassage interchromosomique : répartition indépendante des paires) ; de plus, les crossing-over de la prophase I ont échangé des segments entre chromatides homologues (brassage intrachromosomique), ce qui crée de nouvelles combinaisons d'allèles.
 
 **3.** A : phase G1 de l'interphase (quantité d'ADN Q) ; S : réplication de l'ADN (Q → 2Q) ; B : division de mitose (2Q → Q), phase de multiplication ; C : première division de méiose, réductionnelle (2Q → Q), après une nouvelle réplication ; D : deuxième division de méiose, équationnelle (Q → Q/2).
 
-**4.** Figures 4 et 5 (mitose) : étape B. Figures 1, 2 et 3 (première division de méiose) : étape C.
+**4.** Figures 4 et 5 (mitose) : étape B. Figures 1 et 2 (première division de méiose) : étape C. Figure 3 (deuxième division de méiose) : étape D.
 
 **5.** Tableau complété :
 - Fin A : quantité d'ADN Q ; formule chromosomique 2n (chromosomes à une chromatide) ;

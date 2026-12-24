@@ -2,7 +2,6 @@
 sujet: SVT_D_2010_sn
 source: non_officiel
 fichier: SVT_D_recueil_2000-2010_corrige_nonofficiel.pdf
-sans_reponse: exercice 5, question 2.c (valeurs numériques non calculées : le document 5 n'est pas lisible dans le recueil)
 ---
 
 ## Exercice 1
@@ -64,11 +63,13 @@ _Correction : le graphe du corrigé non officiel passe directement de 6,5 à 13 
 
 **c)** Structure A : une fibre nerveuse ; elle obéit à la loi du tout ou rien. Structure B : un nerf ; sa réponse augmente avec l'intensité de la stimulation par recrutement progressif des fibres qui le composent (loi du recrutement).
 
-**2. a)** Le tracé 5a est un potentiel d'action monophasique : artefact de stimulation (1) ; temps de latence (1-2) ; dépolarisation (2-3) ; repolarisation (3-4) ; hyperpolarisation (4-5) ; retour au potentiel de repos (5).
+**2. a)** Le tracé 5a est un potentiel d'action monophasique : artefact de stimulation (S) ; temps de latence ; dépolarisation (montée rapide) ; repolarisation ; retour au potentiel de repos. À 25 mm, les potentiels des différentes fibres arrivent presque ensemble : un seul sommet.
 
 **b)** Les tracés b et c présentent plusieurs sommets, d'amplitudes différentes, qui se séparent quand la distance augmente : ce sont des potentiels d'action composés (potentiels globaux du nerf). Le nerf contient plusieurs catégories de fibres (de diamètres différents, myélinisées ou non) qui conduisent l'influx à des vitesses différentes ; plus la distance est grande, plus les groupes de potentiels d'action se séparent ; l'amplitude de chaque sommet dépend du nombre de fibres de chaque catégorie.
 
-**c)** Pour chaque catégorie de fibres, la vitesse se calcule à partir de deux enregistrements : V = Δd/Δt, avec Δd = d2 − d1 (différence des distances entre les électrodes de stimulation et l'électrode réceptrice) et Δt = t2 − t1 (différence des temps de latence du même sommet).
+**c)** Pour chaque catégorie de fibres, la vitesse se calcule à partir de deux enregistrements : V = Δd/Δt, avec Δd = d2 − d1 (différence des distances entre les électrodes de stimulation et l'électrode réceptrice) et Δt = t2 − t1 (différence des temps de latence du même sommet). Entre les tracés 5b (d = 85 mm) et 5c (d = 150 mm), Δd = 65 mm. Lecture avec l'échelle de 1 ms : premier sommet à environ 2,0 ms puis 3,1 ms, donc V1 ≈ 65/1,1 ≈ 60 m/s (fibres rapides) ; second sommet à environ 3,4 ms puis 5,1 ms, donc V2 ≈ 65/1,7 ≈ 38 m/s (fibres plus lentes).
+
+_Correction : valeurs de la question 2.c lues sur le document 5 du sujet (lecture approchée) ; elles manquaient dans le corrigé non officiel._
 
 ## Exercice 6
 **1. a)** Les souris A et C présentent, après le repas, une glycémie très supérieure à la valeur normale (1 g/L), qui ne revient pas à la normale : elles sont en hyperglycémie ; ce sont les deux souris malades.

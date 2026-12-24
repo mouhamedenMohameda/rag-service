@@ -25,7 +25,7 @@ fichier:
 
 **2.** Fibres de type 1 (riches en capillaires et en myoglobine, qui stocke l'O2) : l'énergie provient de la respiration (oxydation complète du glucose et des acides gras dans les mitochondries, avec un fort rendement en ATP). Fibres de type 2 (peu vascularisées, peu de myoglobine, riches en glycogène) : l'énergie provient surtout de la fermentation lactique (glycolyse anaérobie du glucose issu du glycogène, avec un faible rendement en ATP).
 
-**3.** Enregistrement a : secousse rapide (maximum atteint en environ 25 ms) et brève (fin vers 100 ms), de grande amplitude (environ 40 g). Enregistrement b : secousse lente (maximum vers 70 à 100 ms) et longue (plus de 300 ms), de faible amplitude (environ 2 g).
+**3.** Enregistrement a : secousse rapide (maximum atteint en environ 25 ms) et brève (fin vers 80 ms), de grande amplitude (environ 40 g). Enregistrement b : secousse lente (maximum vers 75 ms) et longue (environ 300 ms), de faible amplitude (environ 2 g).
 
 **4.** Le type a développe une tension forte et rapide, mais brève ; le type b développe une tension faible, lente et prolongée.
 
@@ -36,7 +36,7 @@ fichier:
 ## Exercice 3
 **1.** La glycémie est la concentration (le taux) de glucose dans le plasma sanguin ; sa valeur normale est d'environ 1 g/L.
 
-**2.** Avant la prise de glucose, la glycémie est de 1 g/L ; elle augmente jusqu'à environ 1,15 g/L une heure après l'ingestion, puis diminue et revient vers 1 g/L (après une légère baisse à environ 0,95 g/L vers 2,5 h) au bout de 3 heures. Conclusion : l'ingestion de glucose provoque une hyperglycémie passagère, corrigée en quelques heures : l'organisme régule sa glycémie et la ramène à sa valeur normale.
+**2.** Avant la prise de glucose, la glycémie est de 1 g/L ; elle augmente jusqu'à environ 1,15 g/L une heure après l'ingestion, puis diminue et revient vers 1 g/L au bout de 2,5 à 3 heures. Conclusion : l'ingestion de glucose provoque une hyperglycémie passagère, corrigée en quelques heures : l'organisme régule sa glycémie et la ramène à sa valeur normale.
 
 **3.** Après l'ingestion de glucose, l'insulinémie augmente fortement (jusqu'à un maximum vers 1 heure), puis diminue ; la glucagonémie diminue (de la 0,5e heure à la 2e heure), puis remonte vers la 3e heure. Les deux hormones varient en sens inverse : l'hyperglycémie stimule la sécrétion d'insuline par les cellules β et freine la sécrétion de glucagon par les cellules α des îlots de Langerhans ; quand la glycémie revient à la normale, la sécrétion d'insuline diminue et celle de glucagon reprend.
 
@@ -78,7 +78,7 @@ Les grains violets représentent 6/16 + 2/16 = 8/16 = 1/2 : ce résultat pouvait
 ## Exercice 6
 **1.** A : cœur (nœud sinusal, sur lequel aboutissent les nerfs cardiaques) ; B : crosse aortique (zone sensible à la pression) ; C : sinus carotidien (barorécepteurs), d'après le schéma.
 
-**2.** 1 : bulbe rachidien ; 2 : centre cardiomodérateur bulbaire (noyau du nerf X) ; 3 : centre cardioaccélérateur bulbaire ; 4 : moelle épinière (centre cardioaccélérateur médullaire).
+**2.** 1 : centre sensitif du bulbe rachidien (il reçoit le nerf N3) ; 2 : centre cardioaccélérateur bulbaire (relié à la moelle épinière) ; 3 : centre cardiomodérateur bulbaire (origine du nerf X) ; 4 : moelle épinière (centre cardioaccélérateur médullaire).
 
 **3.** N1 : nerf orthosympathique (cardioaccélérateur), qui part de la moelle épinière ; N2 : nerf pneumogastrique ou nerf X (parasympathique, cardiomodérateur), qui part du bulbe ; N3 : nerf de Hering (nerf sensitif), qui relie le sinus carotidien au bulbe.
 
@@ -91,7 +91,7 @@ Les grains violets représentent 6/16 + 2/16 = 8/16 = 1/2 : ce résultat pouvait
 ## Exercice 7
 **1.** Document 9 : phase d'induction (reconnaissance de l'antigène et activation des lymphocytes) : le macrophage présente l'antigène au lymphocyte T, qui active le lymphocyte B. Document 10 : phase effectrice : un macrophage phagocyte l'antigène neutralisé par des anticorps (complexe immun).
 
-**2.** Document 9 : macrophage (cellule présentatrice de l'antigène), avec l'antigène A phagocyté ; 5 = complexe CMH II-peptide antigénique présenté au récepteur du lymphocyte T (LT4) ; 6 = interleukine 1, sécrétée par le macrophage, qui active le LT4 ; 7 = interleukine 2, sécrétée par le LT4 activé, qui active le lymphocyte B (LB), lequel a fixé l'antigène A sur ses anticorps membranaires. Document 10 : macrophage qui phagocyte un complexe immun : 1 et 2 = chaînes de l'anticorps (lourde et légère) ; 3 = antigène fixé ; 4 = pseudopode du macrophage (récepteur des anticorps), d'après le schéma.
+**2.** Document 9 : macrophage (cellule présentatrice de l'antigène), avec l'antigène A phagocyté ; 5 = complexe CMH II-peptide antigénique présenté au récepteur du lymphocyte T (LT4) ; 6 = interleukine 1, sécrétée par le macrophage, qui active le LT4 ; 7 = interleukine 2, sécrétée par le LT4 activé, qui active le lymphocyte B (LB), lequel a fixé l'antigène A sur ses anticorps membranaires. Document 10 : macrophage qui phagocyte un complexe immun : 1 = antigène A ; 2 = anticorps ; 3 = complexe immun (antigène et anticorps) ; 4 = pseudopode du macrophage.
 
 **3.** C'est une réponse immunitaire à médiation humorale (RIMH). Arguments : le lymphocyte B reconnaît l'antigène et est activé par le LT4 (document 9) ; l'antigène est neutralisé par des anticorps, puis le complexe immun est éliminé par phagocytose (document 10).
 

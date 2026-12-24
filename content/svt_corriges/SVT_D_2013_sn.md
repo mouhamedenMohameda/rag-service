@@ -24,7 +24,7 @@ fichier: SVT_D_2013_sn_corrige_nonofficiel.pdf
 **9.** La RU486 empêche la nidation ou provoque le décollement de l'embryon déjà implanté (contragestif) : elle est utilisée pour limiter les naissances.
 
 ## Exercice 2
-**1.** L'enregistrement 3A est un cardiogramme ; chaque révolution cardiaque comprend : ab : systole auriculaire ; bc : diastole auriculaire ; cd : systole ventriculaire ; de : diastole générale. Le cœur isolé continue à battre régulièrement : il possède la propriété d'automatisme.
+**1.** L'enregistrement 3A est un cardiogramme ; chaque révolution cardiaque comprend : une petite onde (systole auriculaire), une grande onde (systole ventriculaire), puis le relâchement (diastole générale). Le cœur isolé continue à battre régulièrement : il possède la propriété d'automatisme.
 
 **2.** Une révolution cardiaque dure 0,5 s, donc FC = 60/0,5 = 120 battements par minute.
 
@@ -35,6 +35,8 @@ Enregistrement 3C : on excite de façon répétée (prolongée) le nerf pneumoga
 Enregistrement 3C : l'excitation du nerf pneumogastrique provoque une bradycardie, puis l'arrêt du cœur en diastole ; malgré la poursuite de l'excitation, le cœur reprend ses battements : c'est l'échappement. Le pneumogastrique est un nerf cardiomodérateur.
 
 **5.** C'est un réflexe cardiaque régulateur (adaptatif), d'origine barosensible. Explication : en position debout (ou lors d'une hémorragie), la pression artérielle baisse au niveau du sinus carotidien et de la crosse aortique ; les barorécepteurs sont faiblement stimulés et envoient une faible fréquence de potentiels d'action par les nerfs de Hering (et de Cyon) ; le centre bulbaire cardiomodérateur est moins stimulé : levée du frein exercé par le pneumogastrique, et le centre cardioaccélérateur stimule le cœur par les nerfs orthosympathiques : le rythme cardiaque augmente (94 bat/min), ce qui rétablit la pression artérielle. Une hémorragie importante donne le même résultat.
+
+_Correction : les lettres du corrigé non officiel ne figurent pas sur le document 3A du sujet._
 
 ## Exercice 3
 **1.** Le nerf pneumogastrique stimule le pancréas et provoque la sécrétion d'insuline : la sécrétion d'insuline est sous contrôle nerveux.
@@ -68,7 +70,7 @@ Génotypes : I1 : N//m ; II2 : m//m ; III4 : N//m ; IV3 : m//m.
 
 **A. 2.** La fibre nerveuse est excitable et conductrice (excitabilité et conductibilité).
 
-**A. 3.** Intensités minimales (lues sur la courbe) : environ 85 pour 2 ms, 40 pour 6 ms et 30 pour 8 ms (même intensité que le premier choc). On en déduit que l'intensité minimale nécessaire diminue quand le délai augmente : après un premier potentiel d'action, la fibre retrouve progressivement son excitabilité.
+**A. 3.** Intensités minimales (lues sur la courbe) : environ 85 pour 2 ms, 33 pour 6 ms et 30 pour 8 ms (même intensité que le premier choc). On en déduit que l'intensité minimale nécessaire diminue quand le délai augmente : après un premier potentiel d'action, la fibre retrouve progressivement son excitabilité.
 
 **A. 4.** Pour un délai de 0,5 ms, on n'obtient pas de réponse au deuxième choc, quelle que soit son intensité : la fibre est en période réfractaire absolue.
 
@@ -79,6 +81,8 @@ Génotypes : I1 : N//m ; II2 : m//m ; III4 : N//m ; IV3 : m//m.
 **B. 2.** Hypothèses : les fibres ont des diamètres différents ; les fibres sont de nature différente (myélinisées ou amyélinisées).
 
 **B. 3.** Par projection : ta = 2 × 10⁻⁴ s et tb = 6 × 10⁻⁴ s ; Va = 2 × 10⁻² / 2 × 10⁻⁴ = 100 m/s ; Vb = 2 × 10⁻² / 6 × 10⁻⁴ ≈ 33,3 m/s.
+
+_Correction : valeur à 6 ms relue sur la courbe du sujet._
 
 ## Exercice 6
 **1.** Le myogramme du document 11 est une secousse musculaire isolée : ab : temps de latence (1/100 s) ; bc : phase de contraction (4/100 s) ; cd : phase de relâchement (5/100 s).

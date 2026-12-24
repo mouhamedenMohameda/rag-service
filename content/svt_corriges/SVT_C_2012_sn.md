@@ -16,7 +16,7 @@ fichier:
 **5.** Le placenta assure les échanges entre le sang de la mère et celui du fœtus, sans mélange des deux sangs : apport de nutriments, d'eau, de sels minéraux et d'O2 ; élimination du CO2 et des déchets (urée) ; passage d'anticorps maternels qui protègent le fœtus. Il joue le rôle de barrière contre de nombreux micro-organismes. Il a un rôle endocrine : il sécrète l'HCG, puis les œstrogènes et la progestérone qui maintiennent la grossesse (endomètre maintenu, myomètre au repos, rétrocontrôle négatif sur l'hypophyse).
 
 ## Exercice 2
-**1.** Le tracé 1 (en R1, sur l'axone présynaptique) et le tracé 2 (en R2, sur l'axone postsynaptique) sont deux potentiels d'action de même forme et de même amplitude (de −70 à environ +30 mV) ; le tracé 2 apparaît après le tracé 1 (sommet vers 1 ms pour le tracé 1, vers 2,3 ms pour le tracé 2) : le message nerveux est passé de la fibre présynaptique à la fibre postsynaptique ; la synapse est excitatrice.
+**1.** Le tracé 1 (en R1, sur l'axone présynaptique) et le tracé 2 (en R2, sur l'axone postsynaptique) sont deux potentiels d'action de même forme et de même amplitude (de −70 à environ +5 mV) ; le tracé 2 apparaît après le tracé 1 (sommet vers 1 ms pour le tracé 1, vers 2,3 ms pour le tracé 2) : le message nerveux est passé de la fibre présynaptique à la fibre postsynaptique ; la synapse est excitatrice.
 
 **2.** D'après le document 3, l'intervalle entre les sommets des deux potentiels d'action est d'environ 2,3 − 1 = 1,3 ms : c'est la durée de la propagation de l'influx de R1 à R2.
 

@@ -5,7 +5,7 @@ fichier:
 ---
 
 ## Exercice 1
-**1.** D'après le document 1 (légendes données sous réserve, le scan étant abîmé). Figure A : ovocyte II expulsé lors de l'ovulation, recueilli dans la trompe : 1 = cellules folliculaires de la corona radiata ; 2 = zone pellucide ; 3 = premier globule polaire ; 4 = cytoplasme de l'ovocyte ; 5 = chromosomes de l'ovocyte II bloqués en métaphase II ; 6 = ovocyte II. Figure B : ovocyte en cours de fécondation : 2 = spermatozoïde qui a pénétré (et globules polaires) ; 3 = corona radiata ; 1 = zone pellucide ; 4 = noyau du spermatozoïde et noyau de l'ovocyte (futurs pronucléi) ; 5 = cytoplasme.
+**1.** D'après le document 1 (légendes données sous réserve, le scan étant abîmé). Figure A : ovocyte II expulsé lors de l'ovulation, recueilli dans la trompe : 1 = cellules folliculaires de la corona radiata ; 2 = zone pellucide ; 3 = premier globule polaire ; 4 = cytoplasme de l'ovocyte ; 5 = chromosomes de l'ovocyte II bloqués en métaphase II ; 6 = ovocyte II. Figure B : ovocyte en cours de fécondation : 2 = les deux globules polaires ; 3 = corona radiata ; 1 = zone pellucide ; 4 = noyau du spermatozoïde et noyau de l'ovocyte (futurs pronucléi) ; 5 = cytoplasme.
 
 **2.** L'ovulation est la rupture du follicule mûr (de De Graaf) à la surface de l'ovaire et l'expulsion de l'ovocyte II, entouré de la corona radiata, vers le pavillon de la trompe, vers le 14e jour d'un cycle de 28 jours, sous l'effet du pic de LH.
 
@@ -13,7 +13,7 @@ fichier:
 
 **4.** Après l'expulsion de l'ovocyte, le follicule rompu se transforme, sous l'action de la LH, en corps jaune, qui sécrète de la progestérone et des œstrogènes. S'il n'y a pas de fécondation, le corps jaune régresse au bout de 14 jours environ et devient un corps blanc (cicatrice) ; s'il y a fécondation et nidation, il est maintenu par l'HCG (corps jaune gestatif) pendant les premiers mois de la grossesse.
 
-**5.** Chez l'espèce humaine (2n = 46), d'après la figure B : 1 (cellules folliculaires) : 2n = 46 ; 2 (spermatozoïde, globule polaire) : n = 23 ; 3 (cellules de la corona radiata) : 2n = 46 ; 4 (pronucléus mâle ou femelle) : n = 23.
+**5.** Chez l'espèce humaine (2n = 46), d'après la figure B : 1 (zone pellucide) : enveloppe acellulaire, sans chromosomes ; 2 (globules polaires) : n = 23 ; 3 (cellules de la corona radiata) : 2n = 46 ; 4 (pronucléus mâle ou femelle) : n = 23.
 
 ## Exercice 2
 **1.** D'après le document 3 (lecture approximative sur le scan, l'origine des réponses étant prise au début de la montée rapide) : A (2 mm) ≈ 0,19 ms ; B (5 mm) ≈ 0,35 ms ; C (10 mm) ≈ 0,59 ms ; D (15 mm) ≈ 0,84 ms. Graphique : en abscisse la distance (mm), en ordonnée le délai (ms) : les points sont presque alignés sur une droite qui ne passe pas par l'origine (ordonnée à l'origine d'environ 0,09 ms, temps de latence de l'excitation).
