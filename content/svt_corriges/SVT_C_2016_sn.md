@@ -5,29 +5,40 @@ fichier:
 ---
 
 ## Exercice 1
-**A. 1.** D'après le document 1 (en partie coupé sur le scan) : a = métaphase (chromosomes alignés sur la plaque équatoriale du fuseau) ; b = prophase (chromosomes condensés, enveloppe nucléaire en disparition) ; c = anaphase (les lots de chromosomes migrent vers les pôles) ; d = télophase (chromosomes regroupés aux pôles, division du cytoplasme).
+**A. 1.**
+- **a** : trois chromosomes à deux chromatides, isolés sur le plan équatorial : **métaphase II**.
+- **b** : les chromosomes homologues sont groupés par paires de part et d'autre du plan équatorial : **métaphase I**.
+- **c** : des chromosomes entiers, à deux chromatides, se séparent vers les pôles : **anaphase I**.
+- **d** : des chromosomes à une seule chromatide migrent vers les pôles : **anaphase II**.
 
-**A. 2.** Ordre chronologique : b (prophase) → a (métaphase) → c (anaphase) → d (télophase).
+**2.** Ordre chronologique : **b, c, a, d**.
 
-**A. 3.** En notant Q la quantité d'ADN d'une cellule à n chromosomes à une chromatide (et 2n la garniture de la cellule qui entre en division) : prophase et métaphase : 2n chromosomes à deux chromatides, 4Q d'ADN ; anaphase : 2n chromosomes à deux chromatides (ou deux lots, selon la division), 4Q ; télophase : chaque cellule fille reçoit n chromosomes à deux chromatides et 2Q d'ADN s'il s'agit de la première division de la méiose, ou 2n chromosomes à une chromatide et 2Q s'il s'agit d'une mitose de multiplication. (Le nombre exact de chromosomes n'est pas lisible sur le scan.)
+**3.** Avec Q la quantité d'ADN d'une cellule à n chromosomes dupliqués :
 
-**B. 1.** Ce sont les follicules ovariens.
+| Cellule | Chromosomes | Quantité d'ADN |
+|---|---|---|
+| b (métaphase I) | 2n = 6, à deux chromatides | 2Q |
+| c (anaphase I) | deux lots de n = 3, à deux chromatides | 2Q (Q vers chaque pôle) |
+| a (métaphase II) | n = 3, à deux chromatides | Q |
+| d (anaphase II) | deux lots de n = 3, à une chromatide | Q (Q/2 vers chaque pôle) |
 
-**B. 2.** La folliculogenèse (croissance et maturation des follicules : follicule primordial → primaire → secondaire → cavitaire → mûr).
+**B. 1.** Ce sont les **follicules ovariens**.
 
-**B. 3.** C'est l'ovulation : la rupture du follicule mûr et l'expulsion de l'ovocyte II. Elle est déclenchée par le pic de LH (et de FSH), lui-même provoqué par le pic d'œstradiol sécrété par le follicule mûr (rétrocontrôle positif sur l'hypothalamus et l'hypophyse).
+**2.** C'est la **folliculogenèse** : le follicule primordial devient primaire, secondaire, tertiaire puis mûr.
 
-**B. 4.** Le gamète expulsé est un ovocyte II, bloqué en métaphase de la deuxième division de la méiose : il n'a pas achevé sa maturation (il n'est pas encore un ovule).
+**3.** C'est l'**ovulation**. Le follicule mûr sécrète beaucoup d'œstradiol. Ce taux élevé exerce un rétrocontrôle positif sur le complexe hypothalamo-hypophysaire, ce qui provoque le **pic de LH** qui déclenche l'ovulation.
 
-**B. 5.** Il faut qu'un spermatozoïde pénètre dans l'ovocyte II (fécondation) : cette pénétration déclenche l'achèvement de la méiose II et l'expulsion du deuxième globule polaire.
+**4.** Le gamète expulsé est un **ovocyte II bloqué en métaphase II**. Ses chromosomes ont encore deux chromatides : la méiose n'est pas terminée.
 
-**C. 1.** L'hormone X, sécrétée en phase lutéale et dont la chute précède les règles, est la progestérone.
+**5.** Il faut la **fécondation**, c'est-à-dire la pénétration d'un spermatozoïde. Elle fait reprendre la méiose, qui se termine par l'expulsion du 2ème globule polaire.
 
-**C. 2.** En mai, la progestérone augmente après l'ovulation, passe par un maximum (vers le 24 mai) puis chute jusqu'à une valeur nulle : les règles apparaissent (30 mai) : cycle normal sans fécondation. En juin, la progestérone augmente à partir du 10-12 juin puis, au lieu de chuter en fin de cycle (vers le 26-28 juin), reste élevée (plateau) et augmente encore en juillet : le corps jaune est maintenu (par l'HCG de l'embryon) et les règles attendues n'apparaissent pas : Madame H est enceinte.
+**C. 1.** X est la **progestérone** : son taux est presque nul pendant la première moitié du cycle et ne monte qu'après l'ovulation.
 
-**C. 3.** La fécondation a lieu peu après l'ovulation, qui marque le début de l'augmentation de la progestérone : le cycle a commencé le 30 mai ; l'ovulation a eu lieu vers le 12-13 juin (14e jour du cycle, début de la montée de la progestérone) : la fécondation a eu lieu vers le 13 juin.
+**2.** En mai, le taux monte après l'ovulation, puis chute à la fin du mois : le corps jaune régresse et les règles arrivent. En juin, le taux monte de la même façon, mais il **ne chute pas** à la fin du cycle. Il reste élevé, puis augmente encore en juillet, et les règles n'apparaissent pas. Le corps jaune est donc maintenu : Madame H est **enceinte**.
 
-**C. 4.** Sans grossesse, le corps jaune aurait régressé : la progestérone aurait diminué à partir du 20-22 juin jusqu'à une valeur presque nulle vers le 27 juin, et les règles seraient apparues vers le 27-28 juin.
+**3.** Vers le **14 juin**. Le cycle commence avec les règles, vers le 1er juin. La progestérone commence à monter vers le milieu du mois, juste après l'ovulation. L'ovule ne vit qu'environ 24 heures : la fécondation a eu lieu le jour de l'ovulation ou le lendemain.
+
+**4.** Sans grossesse, le corps jaune aurait régressé : le taux aurait **chuté fin juin**, comme fin mai, et de nouvelles règles seraient apparues vers la fin du mois.
 
 ## Exercice 2
 **1.** C'est un réflexe myotatique (réflexe achilléen) : une réponse involontaire, rapide, stéréotypée et innée, dont le stimulus est l'étirement du muscle et la réponse la contraction de ce même muscle.

@@ -14,23 +14,38 @@ Tableau complété (d'après les schémas, 2n = 6 : deux paires d'autosomes et l
 - Produit de la division : cellule 1 : deux ovogonies (2n = 6) ; cellule 2 : un ovocyte II et le premier globule polaire (n = 3 chromosomes à deux chromatides chacun).
 
 ## Exercice 2
-**A. 1.** Coupe A (tube séminifère et tissu interstitiel), d'après le schéma (légendes données sous réserve, le scan est peu lisible) : 1 = cellules de Leydig (tissu interstitiel) ; 2 = membrane basale (paroi du tube séminifère) ; 3 = spermatogonie ; 4 = spermatocyte I ; 5 = spermatocyte II ; 6 = spermatide ; 7 = spermatozoïde.
+**A. 1.** 1 = capillaire sanguin ; 2 = cellule interstitielle (de Leydig) ; 3 = spermatogonie ; 4 = spermatocyte I ; 5 = spermatocyte II ; 6 = cellule de Sertoli ; 7 = spermatide ; 8 = spermatozoïde.
 
-**A. 2.** Cellule 4 (spermatocyte I) en anaphase I, avec 2n = 4 (une paire d'autosomes et la paire XY) : les chromosomes homologues, chacun à deux chromatides, se séparent : un autosome et le chromosome X migrent vers un pôle, l'autre autosome et le chromosome Y vers l'autre pôle. Cellule 5 (spermatocyte II, n = 2) en anaphase II : les deux chromatides de chacun des deux chromosomes (un autosome et X, ou un autosome et Y) se séparent et migrent vers les pôles opposés.
+**2.** Avec 2n = 4, une paire d'autosomes et la paire X et Y :
+- **cellule 4, spermatocyte I en anaphase I** : les homologues se séparent. Un autosome et X vont vers un pôle, l'autre autosome et Y vers l'autre. Chaque chromosome garde ses deux chromatides.
+- **cellule 5, spermatocyte II en anaphase II** : les chromatides se séparent. Chaque pôle reçoit un autosome et un chromosome sexuel (X ou Y), à une chromatide.
 
-**A. 3.** Individu A : tubes séminifères avec tous les stades de la spermatogenèse jusqu'aux spermatozoïdes, et tissu interstitiel avec cellules de Leydig : il est fertile et ses caractères sexuels secondaires sont normaux. Individu B, d'après le schéma : tissu interstitiel très développé, riche en cellules de Leydig, mais tubes sans spermatogenèse : il est stérile, mais ses caractères sexuels secondaires sont normaux (la testostérone est sécrétée). Individu C, d'après le schéma (coupé au bord du scan) : tubes sans spermatogenèse et tissu interstitiel pauvre en cellules de Leydig : il est stérile et ses caractères sexuels secondaires sont peu développés.
+**3.** Seul A est fertile. Les caractères sexuels secondaires dépendent de la testostérone : ils sont normaux chez A et B, régressés chez C.
 
-**A. 4.** Individu A : sécrétions normales de GnRH, de FSH, de LH et de testostérone. Individu B : la LH et la testostérone sont sécrétées, mais la spermatogenèse ne se fait pas : déficit de FSH (les cellules de Sertoli ne sont pas stimulées) ou atteinte des tubes. Individu C : absence de LH (et de FSH), par insuffisance de l'hypophyse ou de l'hypothalamus : les cellules de Leydig ne sécrètent pas de testostérone et la spermatogenèse n'est pas stimulée.
+| Individu | Structure du testicule | Fertilité | Caractères sexuels secondaires | État hormonal |
+|---|---|---|---|---|
+| A | tubes avec toutes les cellules germinales, cellules interstitielles normales | fertile | normaux | FSH, LH et testostérone **normales** |
+| B | tubes vides, cellules interstitielles nombreuses | **stérile** | normaux | testostérone et LH présentes, **FSH insuffisante** |
+| C | tubes sans cellules germinales, tissu interstitiel atrophié | **stérile** | **régressés** | **FSH et LH insuffisantes**, donc peu de testostérone |
 
-**A. 5.** Individu B : injections de FSH (si le déficit est hypophysaire). Individu C : injections de gonadostimulines (LH et FSH), ou de GnRH si l'atteinte est hypothalamique, pour rétablir la sécrétion de testostérone et la spermatogenèse ; des injections de testostérone seules corrigent les caractères sexuels secondaires, mais pas la stérilité.
+**4.** L'état hormonal de chaque individu est donné dans la dernière colonne du tableau.
 
-**B. 1.** Graphique : en abscisse les jours du cycle (1 à 28), en ordonnée le taux d'œstrogènes (pg/mL) : taux faible au début du cycle (règles), augmentation progressive puis rapide jusqu'à un pic vers le 12e-13e jour, chute brutale au moment de l'ovulation (14e jour), nouvelle augmentation jusqu'à un second maximum plus faible vers le 21e-22e jour, puis diminution jusqu'au 28e jour.
+**5.**
+- **Individu B** : injections de **FSH** pour relancer la spermatogenèse.
+- **Individu C** : injections de **FSH et de LH** (ou de GnRH si l'hypophyse fonctionne). La testostérone seule rétablit les caractères sexuels secondaires, mais pas la fertilité.
 
-**B. 2.** En phase folliculaire, les œstrogènes sont sécrétés par les follicules en croissance (cellules de la thèque interne et de la granulosa), surtout par le follicule mûr ; en phase lutéale, par le corps jaune (avec la progestérone).
+**B. 1.** Courbe : temps en jours en abscisse, taux d'œstrogènes en ordonnée. Le taux est faible au début du cycle. Il monte jusqu'à un **premier maximum** vers le 12ème ou le 13ème jour, baisse, remonte à un **second maximum** plus petit vers le 21ème jour, puis chute jusqu'au 28ème jour.
 
-**B. 3.** a- Sur l'endomètre : en phase folliculaire, les œstrogènes provoquent sa reconstitution et son épaississement (multiplication des cellules, développement des glandes en tubes et des vaisseaux) ; en phase lutéale, associés à la progestérone, ils participent à la formation de la dentelle utérine ; ils font aussi apparaître les récepteurs à la progestérone ; leur chute en fin de cycle, avec celle de la progestérone, provoque les règles.
+**2.**
+- **Phase folliculaire** : cellules de la granulosa et de la thèque interne des follicules.
+- **Phase lutéale** : cellules du **corps jaune**.
 
-**B. 3. b-** Sur le complexe hypothalamo-hypophysaire : à taux faible ou modéré (début de phase folliculaire), les œstrogènes exercent un rétrocontrôle négatif : ils freinent la sécrétion de GnRH, de FSH et de LH ; à forte concentration (pic des 12e-13e jours), ils exercent un rétrocontrôle positif : ils déclenchent le pic de GnRH, de LH et de FSH qui provoque l'ovulation ; en phase lutéale, associés à la progestérone, ils exercent de nouveau un rétrocontrôle négatif.
+**3. a)** **Endomètre** : les œstrogènes le font proliférer après les règles, avec allongement des glandes et des vaisseaux. Ils le préparent aussi à l'action de la progestérone.
+
+**b)** **Complexe hypothalamo-hypophysaire** :
+- à taux faible ou modéré, rétrocontrôle **négatif** : FSH et LH restent basses ;
+- à taux élevé, vers le 12ème ou le 13ème jour, rétrocontrôle **positif** : pic de LH, puis ovulation ;
+- pendant la phase lutéale, avec la progestérone, rétrocontrôle **négatif**.
 
 ## Exercice 3
 **1.** Toute la F1 a le même phénotype [gris, vestigial] : les parents sont de lignées pures (homozygotes) (1re loi de Mendel) ; l'allèle gris (G) est dominant sur ébène (e) et l'allèle vestigial (V) est dominant sur enroulé (r).

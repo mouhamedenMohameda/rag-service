@@ -5,44 +5,67 @@ fichier:
 ---
 
 ## Exercice 1
-**1.** Nerf.
+**1.** **NERF** (horizontal, 4 lettres)
 
-**2.** LH (hormone lutéinisante).
+**2.** **LH** (horizontal, 2 lettres)
 
-**3.** Hormone.
+**3.** **HORMONE** (horizontal, 7 lettres)
 
-**4.** Plasmocytes.
+**4.** **PLASMOCYTES** (horizontal, 11 lettres)
 
-**5.** Pancréas.
+**5.** **PANCRÉAS** (horizontal, 8 lettres)
 
-**6.** Antigène.
+**6.** **ANTIGÈNE** (horizontal, 8 lettres)
 
-**7.** Glucagon (sécrété par les cellules α ; l'insuline, produite par les cellules β, convient aussi à la définition).
+**7.** **GLUCAGON** (horizontal, 8 lettres)
 
-**8.** Moelle épinière (ou encéphale).
+**8.** **ENCÉPHALE** (vertical, 9 lettres)
 
-**9.** FSH (hormone folliculostimulante) ; les définitions 2 et 9 désignent les deux gonadostimulines, LH et FSH, que la grille départage par le nombre de cases.
+**9.** **FSH** (vertical, 3 lettres)
 
-**10.** Sang.
+**10.** **SANG** (vertical, 4 lettres)
 
-**11.** Thymus.
+**11.** **THYMUS** (vertical, 6 lettres)
 
-**12.** Inné (le réflexe myotatique est aussi involontaire et monosynaptique).
+**12.** **INNÉ** (vertical, 4 lettres)
+
+Pour la définition **7**, l'insuline est aussi sécrétée par les îlots de Langerhans et compte 8 lettres, mais elle ne convient pas : la 6e lettre du mot doit être le **G** de SANG. La réponse est donc le **glucagon**.
 
 ## Exercice 2
-**1.a.** Les parents P2 et P4 (et P6) présentent le phénotype [n2 b2]. Croisement 2 : P3 [n1 b1] × P4 [n2 b2] donne 100 % [b1] : l'allèle b1 domine b2 (P3 est b1//b1). Croisements 1 et 2 : on obtient la moitié [n1] et la moitié [n2] : les parents [n1] sont hétérozygotes n1//n2 et expriment n1 : l'allèle n1 domine n2. La dominance est complète ; les parents [n2 b2] sont doubles récessifs (n2//n2 b2//b2) et les croisements 1 et 2 sont des croisements-tests.
+**1. a)** La dominance est **complète** pour les deux couples.
+- Croisement 1, [n1] × [n2] : tous les descendants sont [n1], donc **n1 domine n2**.
+- Croisement 2, [b1] × [b2] : tous les descendants sont [b1], donc **b1 domine b2**.
 
-**1.b.** P1 donne deux phénotypes seulement, [n2 b1] et [n1 b2], à 50 % chacun : il est hétérozygote pour les deux gènes, mais ne produit que deux types de gamètes, n1 b2 et n2 b1 : les deux gènes sont liés, en position trans, sans recombinaison chez ce parent : P1 = (n1 b2)//(n2 b1). P3 est hétérozygote pour n et homozygote pour b : P3 = (n1 b1)//(n2 b1), ou n1//n2 b1//b1 si l'on ne précise pas la liaison.
+**b)** Les parents P2 et P4, de phénotype [n2 b2], sont doubles récessifs : ils ne donnent que des gamètes n2 b2.
+- **P1** : 100 % [n1], donc homozygote pour n1 ; 1/2 [b1] et 1/2 [b2], donc hétérozygote pour b. Génotype : **n1//n1, b1//b2**.
+- **P3** : 1/2 [n1] et 1/2 [n2], donc hétérozygote pour n ; 100 % [b1], donc homozygote pour b1. Génotype : **n1//n2, b1//b1**.
 
-**2.a.** Croisement 3 : femelle P5 [n1 b1] × mâle P6 [n2 b2] (double récessif, croisement-test). On obtient 1 500 descendants : 654 [n1 b1] et 652 [n2 b2] (phénotypes parentaux, majoritaires) ; 98 [n1 b2] et 96 [n2 b1] (phénotypes recombinés). P5 est doublement hétérozygote en position cis : P5 = (n1 b1)//(n2 b2) ; P6 = (n2 b2)//(n2 b2).
+**2. a)** Le croisement 3 donne quatre phénotypes : P5 est double hétérozygote et P6 double récessif. Les types les plus nombreux, [n1 b1] et [n2 b2], sont les types parentaux.
+- **P5** : $\dfrac{n1\,b1}{n2\,b2}$
+- **P6** : $\dfrac{n2\,b2}{n2\,b2}$
 
-**2.b.** Les deux gènes sont liés, portés par la même paire de chromosomes. Pourcentage de recombinaison : (98 + 96) / 1 500 × 100 ≈ 13 % : la distance entre les deux gènes est d'environ 13 cM. Chez P1, l'absence de recombinés s'explique s'il s'agit d'un mâle de drosophile, chez qui il ne se produit pas de crossing-over.
+**b)** Les quatre phénotypes ne sont pas en proportions égales : les gènes sont **liés**, avec crossing-over. Le taux de recombinés est $\dfrac{98 + 96}{1500} \times 100 = 12,93\ \%$. Les deux gènes sont à environ **13 cM** l'un de l'autre.
 
-**3.** Chez la femelle P5 (n1 b1)//(n2 b2) : en prophase I, les chromosomes homologues appariés forment un chiasma entre les loci n et b : deux chromatides échangent un segment (crossing-over). En anaphase I, les chromosomes homologues, chacun à deux chromatides (dont une recombinée), se séparent. En anaphase II, les chromatides se séparent : on obtient quatre gamètes : deux parentaux (n1 b1) et (n2 b2), et deux recombinés (n1 b2) et (n2 b1). La fécondation des gamètes recombinés par les gamètes (n2 b2) de P6 donne les phénotypes [n1 b2] et [n2 b1].
+**3.** [n1 b2] et [n2 b1] viennent d'un **crossing-over** chez la femelle P5. Schéma à dessiner :
 
-**4.** Le gène (e1, e2) est à 8 cM du gène n. Deux positions sont possibles sur le chromosome : soit e est entre n et b (n — 8 cM — e — 5 cM — b), soit e est de l'autre côté de n (e — 8 cM — n — 13 cM — b, avec 21 cM entre e et b). Il faut aussi vérifier, par un croisement, que e est bien sur le même chromosome.
+| Étape | Ce qu'il faut représenter |
+|---|---|
+| Prophase I | les homologues n1 b1 et n2 b2 appariés ; une chromatide de chacun s'échange entre les deux gènes |
+| Anaphase I | les homologues se séparent : l'un porte n1 b1 et **n1 b2**, l'autre n2 b2 et **n2 b1** |
+| Anaphase II | les chromatides se séparent : quatre gamètes, n1 b1, **n1 b2**, n2 b2 et **n2 b1** |
 
-**5.** On réalise un croisement-test : une femelle double hétérozygote (b1 e1)//(b2 e2) croisée avec un mâle double récessif (b2 e2)//(b2 e2), et l'on mesure le pourcentage de recombinés. Si e est entre n et b (distance b-e de 5 cM) : [b1 e1] 47,5 %, [b2 e2] 47,5 %, [b1 e2] 2,5 %, [b2 e1] 2,5 %. Si e est à l'extérieur (distance b-e de 21 cM) : [b1 e1] 39,5 %, [b2 e2] 39,5 %, [b1 e2] 10,5 %, [b2 e1] 10,5 %.
+Les ovules recombinés n1 b2 et n2 b1, fécondés par n2 b2, donnent ces deux phénotypes.
+
+**4.** Le gène e est à 8 cM du gène n, et n est à 13 cM de b. Il y a deux possibilités :
+- **e entre n et b** : ordre n, e, b ; la distance de e à b est 13 − 8 = **5 cM** ;
+- **e de l'autre côté de n** : ordre e, n, b ; la distance de e à b est 13 + 8 = **21 cM**.
+
+**5.** On fait un **test-cross** pour les gènes b et e : une femelle $\dfrac{b1\,e1}{b2\,e2}$ avec un mâle $\dfrac{b2\,e2}{b2\,e2}$. Le pourcentage de recombinés donne la distance entre b et e.
+
+| Phénotype | [b1 e1] | [b2 e2] | [b1 e2] | [b2 e1] |
+|---|---|---|---|---|
+| e entre n et b (5 cM) | 47,5 % | 47,5 % | 2,5 % | 2,5 % |
+| n entre e et b (21 cM) | 39,5 % | 39,5 % | 10,5 % | 10,5 % |
 
 ## Exercice 3
 **1.** En O1 (motoneurone A) : dépolarisation de 10 mV : potentiel postsynaptique excitateur (PPSE). En O2 (motoneurone B) : hyperpolarisation de 5 mV : potentiel postsynaptique inhibiteur (PPSI).
@@ -69,29 +92,31 @@ fichier:
 **5.** On pratique l'ablation des corticosurrénales chez un animal, puis on lui injecte des extraits de corticosurrénales (ou de l'aldostérone), ou on lui greffe une corticosurrénale en un autre endroit du corps, sans connexion nerveuse. Le sodium urinaire diminue et le sodium plasmatique revient à sa valeur normale : l'action des corticosurrénales est hormonale (transport par le sang).
 
 ## Exercice 5
-**1.** Nerf.
+**1.** **NERF** (horizontal, 4 lettres)
 
-**2.** LH (hormone lutéinisante).
+**2.** **LH** (horizontal, 2 lettres)
 
-**3.** Hormone.
+**3.** **HORMONE** (horizontal, 7 lettres)
 
-**4.** Plasmocytes.
+**4.** **PLASMOCYTES** (horizontal, 11 lettres)
 
-**5.** Pancréas.
+**5.** **PANCRÉAS** (horizontal, 8 lettres)
 
-**6.** Antigène.
+**6.** **ANTIGÈNE** (horizontal, 8 lettres)
 
-**7.** Glucagon (sécrété par les cellules α ; l'insuline, produite par les cellules β, convient aussi à la définition).
+**7.** **GLUCAGON** (horizontal, 8 lettres)
 
-**8.** Moelle épinière (ou encéphale).
+**8.** **ENCÉPHALE** (vertical, 9 lettres)
 
-**9.** FSH (hormone folliculostimulante) ; les définitions 2 et 9 désignent les deux gonadostimulines, LH et FSH, que la grille départage par le nombre de cases.
+**9.** **FSH** (vertical, 3 lettres)
 
-**10.** Sang.
+**10.** **SANG** (vertical, 4 lettres)
 
-**11.** Thymus.
+**11.** **THYMUS** (vertical, 6 lettres)
 
-**12.** Inné (le réflexe myotatique est aussi involontaire et monosynaptique).
+**12.** **INNÉ** (vertical, 4 lettres)
+
+Pour la définition **7**, l'insuline est aussi sécrétée par les îlots de Langerhans et compte 8 lettres, mais elle ne convient pas : la 6e lettre du mot doit être le **G** de SANG. La réponse est donc le **glucagon**.
 
 ## Exercice 6
 Discussion du mode de transmission : les parents 1 et 2 sont sains et ont un fils atteint (7) : l'allèle de la maladie est récessif. Il peut être autosomal (parents 1 et 2 hétérozygotes) ou porté par le chromosome X (mère 2 conductrice) ; il ne peut pas être porté par Y, car le père 1 est sain alors que son fils 7 est atteint.
@@ -107,29 +132,50 @@ Risque pour un couple pris au hasard : la probabilité qu'un individu soit hét�
 Si le père (ou la mère) a un frère atteint de la forme majeure : les parents de ce père sont tous deux hétérozygotes ; le père, qui a atteint l'âge adulte, n'est pas M//M : il a 2 chances sur 3 d'être hétérozygote. Risque = 2/3 × 1/5 × 1/4 = 1/30 (environ 3,3 %). Si l'on connaît l'état de santé de ce parent, le calcul se précise : atteint de la forme mineure (N//M), risque = 1 × 1/5 × 1/4 = 1/20 ; sain (N//N), risque nul.
 
 ## Exercice 7
-**A. 1.** Tableau :
-- hormone H1 : progestérone ; elle n'est sécrétée qu'en présence de la structure S1 (corps jaune) et s'exprime en ng/mL ;
-- hormone H2 : œstradiol (œstrogènes) ; sécrétée par S1 et par S2, elle présente un pic vers le 27e jour, en fin de phase folliculaire ; elle s'exprime en pg/mL ;
-- structure S1 : corps jaune ; structure dense, présente pendant la phase A, qui sécrète progestérone et œstrogènes ;
-- structure S2 : follicule mûr (follicule cavitaire, de De Graaf) ; on y voit l'antrum et l'ovocyte entouré du cumulus ;
-- phase A : phase lutéale (du 1er au 15e jour du document) : présence du corps jaune et sécrétion de progestérone ;
-- phase B : phase folliculaire (du 15e au 31e jour) : croissance du follicule et sécrétion croissante d'œstrogènes, sans progestérone.
+**A. 1.**
 
-**A. 2.** Le corps jaune (S1) sécrète la progestérone (H1) et des œstrogènes (H2) pendant la phase A ; sa régression (vers le 15e jour) entraîne la chute des deux hormones. Le follicule (S2) en croissance sécrète des quantités croissantes d'œstrogènes (H2) pendant la phase B ; le pic d'œstrogènes en fin de phase folliculaire précède l'ovulation, après laquelle le follicule rompu se transformera en corps jaune.
+| | Hormone H1 | Hormone H2 | Structure S1 | Structure S2 | Phase A | Phase B |
+|---|---|---|---|---|---|---|
+| Identification | progestérone | œstradiol | corps jaune | follicule mûr | phase lutéale | phase folliculaire |
+| Justification | présente seulement dans la phase A | présent dans les deux phases, avec un pic à la fin de la phase B | structure pleine, présente quand la progestérone est sécrétée | grande cavité et ovocyte, présent au moment du pic d'œstradiol | taux élevé de progestérone | progestérone nulle, l'œstradiol augmente |
 
-**B. 1.** Événement A : fécondation ; événement B : ovulation ; événement C : nidation.
+Le document commence donc après une ovulation. La phase A se termine le 15 juillet, avec les règles, et un nouveau cycle commence.
 
-**B. 2.** Ovulation (B) : en fin de phase folliculaire, le taux élevé d'œstradiol sécrété par le follicule mûr exerce un rétrocontrôle positif sur le complexe hypothalamo-hypophysaire : décharge de GnRH et pic de LH (et de FSH), qui déclenche la rupture du follicule mûr. Nidation (C) : l'endomètre est préparé (dentelle utérine) par l'action conjuguée des œstrogènes et de la progestérone sécrétés par le corps jaune, maintenu grâce à l'HCG sécrétée par le trophoblaste de l'embryon.
+**2.**
+- **S1 (corps jaune)** sécrète H1 (progestérone) et H2 (œstradiol). Quand il régresse, les deux taux chutent.
+- **S2 (follicule)** sécrète seulement H2 (œstradiol). Plus il grandit, plus le taux de H2 augmente.
 
-**B. 3.** Conséquences de la fécondation : activation de l'ovocyte II, qui achève sa méiose (expulsion du deuxième globule polaire) ; réaction corticale, qui empêche la polyspermie ; rétablissement de la diploïdie (2n) par la réunion des deux pronucléi ; association de chromosomes d'origines paternelle et maternelle (brassage, nouvelle combinaison génétique) ; détermination du sexe ; début du développement embryonnaire (segmentation).
+**B. 1.** **A : fécondation** (stade des deux pronucléus) ; **B : ovulation** ; **C : nidation**.
 
-**B. 4.** Élément 1 (zone pellucide) : elle apparaît autour de l'ovocyte I pendant la croissance du follicule (follicule primaire), dans l'ovaire. Élément 2 (globules polaires) : le premier apparaît à la fin de la première division de la méiose, juste avant l'ovulation, dans le follicule mûr (ovaire) ; le second apparaît après l'entrée du spermatozoïde, au moment de la fécondation, dans la trompe (tiers supérieur de l'oviducte).
+**2.**
+- **B (ovulation)** : le taux élevé d'œstradiol exerce un rétrocontrôle positif, qui provoque le **pic de LH**. Ce pic déclenche l'ovulation.
+- **C (nidation)** : la **progestérone**, avec les œstrogènes, prépare l'endomètre (dentelle utérine) et empêche les contractions de l'utérus.
 
-**B. 5.** 3 = pronucléus femelle ; 4 = pronucléus mâle (n = 2 chromosomes chacun) ; 5 = membrane plasmique de l'ovule (limitant l'espace périvitellin) ; 6 = cellules folliculaires de la corona radiata.
+**3.** La fécondation :
+- fait **achever la méiose** de l'ovocyte II, avec expulsion du 2ème globule polaire ;
+- **rétablit la diploïdie** (2n) et réunit les chromosomes des deux parents ;
+- fixe le **sexe** de l'enfant ;
+- déclenche le **développement de l'embryon**.
 
-**C. 1.** Cycle normal : l'œstradiol présente un pic important (environ 330 pg/mL) vers le 14e jour, suivi d'une sécrétion de progestérone (maximum d'environ 25 ng/mL vers le 21e jour) : il y a eu ovulation puis formation d'un corps jaune. Sous pilule combinée (du 1er au 21e jour du second cycle) : l'œstradiol naturel reste faible et à peu près constant (environ 80 pg/mL), sans pic, et la progestérone naturelle est nulle. Les hormones de synthèse de la pilule exercent un rétrocontrôle négatif permanent sur le complexe hypothalamo-hypophysaire : pas de pic de LH, donc pas d'ovulation (B), donc pas de fécondation (A) ; pas de corps jaune (progestérone naturelle nulle) et un endomètre maintenu peu développé par les hormones de la pilule (et une glaire cervicale épaisse) : la nidation (C) est impossible.
+**4.**
 
-**C. 2.** Cycle normal : ovulation vers le 14e-15e jour (juste après le pic d'œstradiol et avant la montée de la progestérone) ; menstruations au 1er jour de chaque cycle, quand la progestérone et l'œstradiol chutent (fin du premier cycle, vers le 28e jour). Sous pilule : pas d'ovulation ; des règles (hémorragie de privation) apparaissent quelques jours après l'arrêt de la prise, vers le 22e-28e jour du second cycle.
+| Élément | Moment | Lieu |
+|---|---|---|
+| **2 : premier globule polaire** | à la fin de la première division de méiose, quelques heures avant l'ovulation | dans l'**ovaire**, dans le follicule mûr |
+| **1 : deuxième globule polaire** | à la fin de la deuxième division de méiose, juste après l'entrée du spermatozoïde | dans la **trompe**, au tiers supérieur |
+
+**5.** **3 : pronucléus femelle ; 4 : pronucléus mâle** (près de l'aster du spermatozoïde) ; **5 : zone pellucide ; 6 : cellule folliculaire** (corona radiata).
+
+**C. 1.** Sous pilule, l'œstradiol naturel reste bas et sans pic, et la progestérone naturelle est nulle. Les hormones de la pilule exercent un rétrocontrôle négatif sur l'hypophyse.
+- **Pas d'ovulation (B)** : sans pic d'œstradiol, il n'y a pas de pic de LH. Aucun follicule ne mûrit et aucun corps jaune ne se forme.
+- **Pas de fécondation (A)** : il n'y a pas d'ovocyte à féconder.
+- **Pas de nidation (C)** : il n'y a pas d'embryon, et l'endomètre n'est pas préparé normalement.
+
+**2.** Au cours du cycle normal :
+- **Ovulation : vers le 14ème ou le 15ème jour**, juste après le pic d'œstradiol et quand la progestérone commence à monter.
+- **Menstruation : elle commence au 1er jour du cycle** et dure environ 4 à 5 jours. Elle suit la chute des deux hormones, vers le 28ème jour du cycle précédent.
+
+Sous pilule, il n'y a pas d'ovulation. Les règles viennent quelques jours après l'arrêt de la prise, donc après le 21ème jour.
 
 ## Exercice 8
 **1.** La souris N°1 meurt : la bactérie pathogène (bp) est mortelle pour une souris qui n'a jamais été en contact avec elle. La souris N°2 survit : le premier contact avec une forme non pathogène de la bactérie l'a protégée : l'immunité contre (bp) est acquise (elle s'installe après un premier contact avec l'antigène, grâce aux cellules mémoire) : c'est le principe de la vaccination.

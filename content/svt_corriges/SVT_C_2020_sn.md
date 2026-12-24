@@ -33,12 +33,26 @@ fichier:
 **5. b-** III2 est l'enfant de II3 et II4. II3 est hétérozygote avec la probabilité 2/3 ; II4 avec la probabilité 1/50 ; deux hétérozygotes ont un enfant malade avec la probabilité 1/4. Probabilité que III2 soit atteint : 2/3 × 1/50 × 1/4 = 1/300.
 
 ## Exercice 3
-**1.** Femme A : toutes les structures ovariennes (follicules, follicule mûr, corps jaune), endomètre développé en dentelle et règles régulières : c'est une femme normale, pubère, en période d'activité génitale, avec des cycles ovarien et utérin normaux. Femme B : aucune structure ovarienne, endomètre atrophié, pas de règles : c'est une femme ménopausée (stock de follicules épuisé). Femme C : tous les follicules sauf le follicule mûr, endomètre à développement anarchique, règles présentes : ses cycles sont anovulatoires (pas d'ovulation, pas de corps jaune). Femme D : seulement des follicules primordiaux, endomètre très fin, pas de règles : c'est une fille impubère (avant la puberté), dont les ovaires ne sont pas encore stimulés.
+**1.**
 
-**2.** Chez la femme C, les follicules se développent mais n'atteignent pas le stade de follicule mûr et il n'y a pas d'ovulation : le pic de LH ne se produit pas (défaut de rétrocontrôle positif ou insuffisance de LH). Sans ovulation, il n'y a pas de corps jaune ni de progestérone : l'endomètre est soumis aux seuls œstrogènes, qui le font proliférer de façon désordonnée (hyperplasie) ; il ne devient pas une dentelle utérine ; les chutes du taux d'œstrogènes entraînent des saignements périodiques.
+| Femme | État | Justification |
+|---|---|---|
+| A | **normale**, cycles réguliers | toutes les structures ovariennes, endomètre développé, règles présentes |
+| B | **ménopausée** (ou ovaires retirés) | aucune structure ovarienne, endomètre atrophié, pas de règles |
+| C | sous **pilule contraceptive** combinée | pas de follicule mûr ni de corps jaune, mais des règles régulières |
+| D | **impubère** | follicules primordiaux seulement : les cycles n'ont pas commencé |
 
-**3.** Courbes de LH sur deux mois (allure arbitraire) : femme A : taux faible et presque constant, avec un pic très élevé vers le 14e jour de chaque cycle (deux pics en deux mois) ; femme B : taux très élevé et constant, sans pic (les ovaires ne sécrètent plus d'hormones : pas de rétrocontrôle négatif) ; femme C : taux faible et plus ou moins constant, sans aucun pic.
+**2.** Les hormones de la pilule exercent un rétrocontrôle négatif sur l'hypothalamus et l'hypophyse. FSH et LH restent basses : aucun follicule ne devient mûr et il n'y a pas d'ovulation. L'endomètre se développe mal, sous l'action des hormones de la pilule. À l'arrêt de la prise, ces hormones chutent et les règles apparaissent.
 
-**4.** a- Titre : follicule mûr (follicule de De Graaf), qui marque la fin de la phase folliculaire, juste avant l'ovulation. Légendes, d'après le schéma (données sous réserve) : 1 = thèque externe ; 2 = thèque interne ; 3 = granulosa (couche granuleuse) ; 4 = cumulus oophorus ; 5 = ovocyte ; 6 = zone pellucide et corona radiata ; 7 = cavité folliculaire (antrum) remplie de liquide folliculaire.
+**3.** Sur deux mois, avec le temps en abscisse et LH en ordonnée :
+- **femme A** : taux de base faible, avec un **pic** vers le milieu de chaque cycle ;
+- **femme B** : taux **élevé en permanence**, car les ovaires n'exercent plus de rétrocontrôle négatif ;
+- **femme C** : taux **faible et constant**, sans pic.
 
-**4. b-** Sur les hormones hypophysaires : le follicule mûr sécrète une forte quantité d'œstrogènes ; ce pic d'œstrogènes exerce un rétrocontrôle positif sur l'hypothalamus (GnRH) et l'hypophyse : il déclenche le pic de LH (et de FSH) qui provoque l'ovulation. Sur l'utérus : les œstrogènes provoquent l'épaississement et la vascularisation de l'endomètre (phase de prolifération), rendent la glaire cervicale abondante et filante (perméable aux spermatozoïdes) et augmentent la contractilité du myomètre.
+**4. a)** C'est un **follicule mûr** (follicule de De Graaf). Il marque la fin de la phase folliculaire.
+
+1 = thèque externe ; 2 = granulosa ; 3 = cumulus oophorus ; 4 = thèque interne ; 5 = ovocyte I ; 6 = corona radiata ; 7 = antrum (cavité folliculaire).
+
+**b)**
+- **Hormones hypophysaires** : le follicule mûr sécrète beaucoup d'œstradiol. Ce taux élevé exerce un **rétrocontrôle positif** et déclenche le pic de LH, avec un petit pic de FSH.
+- **Utérus** : l'œstradiol fait **proliférer l'endomètre**, qui s'épaissit, et rend la glaire cervicale perméable aux spermatozoïdes.

@@ -19,21 +19,39 @@ fichier:
 Total : [A B] 50 %, [A b] 25 %, [a B] 25 %, conforme aux 200, 98 et 102 individus obtenus.
 
 ## Exercice 2
-**A. 1.** D'après le schéma (coupe d'une portion de tube séminifère) : 1 = tissu interstitiel (avec cellules de Leydig et capillaires) ; 2 = spermatogonie ; 3 = spermatocyte I ; 4 = spermatocyte II (ou spermatide) ; 5 = cellule de Sertoli ; 6 = spermatozoïdes dans la lumière du tube.
+**A. 1.** 1 = cellule de Leydig (tissu interstitiel) ; 2 = spermatogonie ; 3 = spermatocyte I ; 4 = spermatocyte II ; 5 = cellule de Sertoli ; 6 = spermatozoïde.
 
-**A. 2.** La cellule de Sertoli soutient et nourrit les cellules de la lignée germinale ; elle permet leur différenciation (spermiogenèse) et la libération des spermatozoïdes dans la lumière ; sous l'action de la FSH et de la testostérone, elle contrôle la spermatogenèse (elle sécrète l'ABP, qui concentre la testostérone dans le tube, et l'inhibine).
+**2.** La cellule de Sertoli soutient et nourrit les cellules germinales. Elle sécrète l'ABP, qui fixe la testostérone dans le tube : elle est indispensable à la spermatogenèse. Elle produit aussi l'inhibine, qui freine la FSH.
 
-**A. 3.** L'hormone X se fixe sur les cellules du tube séminifère (cellules 2 et 5) et non sur le tissu interstitiel : c'est la FSH. Elle stimule les cellules de Sertoli, qui activent la spermatogenèse (multiplication des spermatogonies et leur évolution en spermatozoïdes) ; elle stimule aussi la sécrétion d'ABP et d'inhibine.
+**3.** L'hormone X est la **FSH**. Elle se fixe sur les cellules de Sertoli et les spermatogonies. Elle **stimule la spermatogenèse**, surtout en activant les cellules de Sertoli, qui produisent alors l'ABP.
 
-**B. 1.** D'après le document 2 : H1 est faible au début du mois, augmente jusqu'à un maximum vers le 10 janvier, puis diminue : elle est sécrétée par les follicules en croissance : ce sont les œstrogènes (œstradiol). H2 est élevée le 1er janvier et chute rapidement, reste modérée en première moitié du mois, puis augmente à partir du 16 janvier jusqu'au 28 : elle est sécrétée après l'ovulation par le corps jaune : c'est la progestérone.
+**B. 1.**
+- **H1** est nulle jusqu'au 3 janvier, augmente jusqu'au 10 janvier, puis s'annule vers le 16. Elle n'a qu'un pic et n'est sécrétée que pendant une partie du cycle : c'est la **progestérone**.
+- **H2** est toujours présente. Elle a un pic au début de janvier, une seconde hausse plus faible vers le 10, un minimum vers le 16, puis elle remonte jusqu'au 28 : c'est l'**œstradiol**.
 
-**B. 2.** T1 : corps jaune en régression (fin du cycle précédent) ; T2 : follicule mûr (de De Graaf) ; T3 : follicule rompu qui se transforme en corps jaune ; T4 : corps jaune développé (actif).
+**2.**
 
-**B. 3.** a- L'ovulation a lieu vers le 16 janvier : elle suit le pic d'œstrogènes et marque le début de l'augmentation de la progestérone (formation du corps jaune). b- La menstruation commence vers le 2 janvier : elle suit la chute rapide de la progestérone (et des œstrogènes) due à la régression du corps jaune du cycle précédent.
+| Temps | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|
+| Structure ovarienne | follicule mûr (follicule de De Graaf) | corps jaune en pleine activité | corps jaune en régression, jeunes follicules en croissance | follicule cavitaire (tertiaire) en croissance |
 
-**B. 4.** Schémas de l'endomètre : du 1er au 4 janvier environ, phase menstruelle : desquamation de la couche superficielle, muqueuse mince ; du 5 au 16 janvier, phase de prolifération (sous l'action des œstrogènes) : épaississement, glandes en tubes droits, vascularisation ; du 16 au 18 janvier, début de la phase sécrétoire (progestérone) : glandes qui se ramifient et sécrètent, artérioles spiralées, muqueuse épaisse (début de la dentelle utérine).
+**3. a)** L'ovulation a lieu vers le **2 janvier** : elle suit de peu le pic d'œstradiol (1er janvier), et la progestérone apparaît juste après.
 
-**B. 5.** 1er janvier : rétrocontrôle négatif qui se lève (la chute des hormones ovariennes laisse augmenter la FSH) ; 10 janvier : rétrocontrôle positif (le pic d'œstrogènes déclenche le pic de LH) ; 16 janvier : rétrocontrôle négatif (les hormones du corps jaune freinent l'hypothalamus et l'hypophyse) ; 22 janvier : rétrocontrôle négatif (progestérone et œstrogènes élevés).
+**b)** La menstruation commence vers le **16 janvier** : c'est le moment où les deux hormones sont au plus bas, après la régression du corps jaune.
+
+**4.** Schéma de l'endomètre du 1er au 18 janvier :
+- 1er et 2 janvier : endomètre épais, glandes en tubes droits (fin de la phase proliférative) ;
+- du 3 au 15 : il s'épaissit encore, les glandes deviennent sinueuses et les artères spiralées : c'est la dentelle utérine (phase sécrétoire) ;
+- du 16 au 18 : il se détruit et son épaisseur chute : ce sont les règles.
+
+**5.**
+
+| Jour | Rétrocontrôle | Raison |
+|---|---|---|
+| 1 | **positif** | le taux élevé d'œstradiol déclenche le pic de LH |
+| 10 | **négatif** | progestérone et œstradiol freinent FSH et LH |
+| 16 | **levée du rétrocontrôle négatif** | les deux hormones sont très basses ; FSH et LH remontent |
+| 22 | **négatif** | l'œstradiol est à un taux faible ou moyen |
 
 ## Exercice 3
 **1.** En O2 pour I2 : une dépolarisation locale de 10 mV, sans potentiel d'action, qui revient au potentiel de repos (−70 mV). Pour I7 : un train de potentiels d'action, tous de même amplitude (100 mV, de −70 à +30 mV), à la fréquence de 40 potentiels d'action par unité de temps.

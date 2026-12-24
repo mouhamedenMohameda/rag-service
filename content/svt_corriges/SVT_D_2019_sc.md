@@ -29,38 +29,50 @@ fichier:
 **4.b.** F1 (B//n L//c) × X (n//n c//c). Gamètes de F1 : BL, Bc, nL, nc (1/4 chacun) ; gamètes de X : nc (100 %). Échiquier : B//n L//c [blanc, longues] 1/4 ; B//n c//c [blanc, courtes] 1/4 ; n//n L//c [noir, longues] 1/4 ; n//n c//c [noir, courtes] 1/4.
 
 ## Exercice 3
-**A. 1.** Phase A : phase d'accroissement (croissance : spermatogonie → spermatocyte I) ; phase B : phase de différenciation (spermiogenèse : spermatides → spermatozoïdes) ; phase C : phase de multiplication (mitoses des spermatogonies) ; phase D : phase de maturation (méiose : spermatocyte I → spermatocytes II → spermatides).
+**A. 1.** A = **accroissement** ; B = **différenciation** (spermiogenèse) ; C = **multiplication** ; D = **maturation** (méiose).
 
-**A. 2.** Ordre chronologique : C (multiplication) → A (accroissement) → D (maturation, méiose) → B (différenciation).
+**2.** Ordre normal : **C, A, D, B**.
 
-**A. 3.** 1 = spermatogonie ; 2 = spermatide ; 3 = spermatozoïde ; 4 = spermatocyte I ; 5 = spermatocyte II.
+**3.** 1 = spermatogonie ; 2 = spermatide ; 3 = spermatozoïde ; 4 = spermatocyte I ; 5 = spermatocyte II.
 
-**A. 4.** La FSH agit sur les cellules de Sertoli, qui assurent le déroulement de la spermatogenèse (nourriture des cellules germinales, sécrétion de l'ABP qui concentre la testostérone dans le tube séminifère). La testostérone, sécrétée par les cellules de Leydig sous l'action de la LH, est nécessaire à toutes les phases de la spermatogenèse, notamment à la méiose et à la différenciation des spermatozoïdes.
+**4.**
+- **FSH** : elle agit sur les cellules de Sertoli, stimule le début de la spermatogenèse (multiplication, accroissement) et fait produire l'ABP, qui retient la testostérone dans les tubes.
+- **Testostérone** : elle est nécessaire à la méiose et à la différenciation des spermatides en spermatozoïdes.
 
-**B. 1.** Figure a : 1 = ovocyte II entouré de la corona radiata ; 2 = follicule mûr rompu (paroi du follicule). Figure b : 3 = embryon au stade blastocyste (bouton embryonnaire et trophoblaste) ; 4 = endomètre (muqueuse utérine).
+**B. 1.** 1 = ovocyte II entouré de la corona radiata ; 2 = follicule rompu ; 3 = bouton embryonnaire ; 4 = trophoblaste, qui s'enfonce dans la muqueuse utérine et formera le placenta.
 
-**B. 2.** Figure a : ovulation ; figure b : nidation (implantation de l'embryon).
+**2.** Figure a : **ovulation**. Figure b : **nidation**.
 
-**B. 3.** L'ovulation se déroule à la surface de l'ovaire (l'ovocyte est recueilli par le pavillon de la trompe) ; la nidation se déroule dans l'utérus, au niveau de l'endomètre.
+**3.** L'ovulation a lieu à la **surface de l'ovaire**, la nidation dans la **muqueuse de l'utérus** (endomètre).
 
-**B. 4.** La fécondation, qui a lieu dans le tiers supérieur de la trompe (suivie de la segmentation de la cellule-œuf pendant sa migration vers l'utérus).
+**4.** L'évènement manquant est la **fécondation**, dans le tiers supérieur de la trompe. Elle est suivie des divisions de l'œuf pendant son trajet vers l'utérus.
 
 ## Exercice 4
-**1.a.** E1 : en O1, hyperpolarisation (−82 mV) : potentiel postsynaptique inhibiteur (PPSI) : la synapse N1-M est inhibitrice. E2 : en O2, dépolarisation (−54 mV) : potentiel postsynaptique excitateur (PPSE) : la synapse N2-M est excitatrice. E3 : en O3, dépolarisation (−58 mV) : PPSE : la synapse N3-M est excitatrice.
+**1. a)**
 
-**1.b.** Les variations enregistrées en O4 sont plus faibles que près des synapses (−82 → −78 mV ; −54 → −58 mV ; −58 → −61 mV) : les potentiels postsynaptiques diminuent d'amplitude en s'éloignant de la synapse : ce sont des potentiels locaux, qui se propagent avec décrément.
+| Stimulation | Phénomène enregistré | Synapse |
+|---|---|---|
+| E1 | −82 et −78 mV : hyperpolarisation, **PPSI** | N1-M **inhibitrice** |
+| E2 | −54 et −58 mV : dépolarisation, **PPSE** | N2-M **excitatrice** |
+| E3 | −58 et −61 mV : dépolarisation, **PPSE** | N3-M **excitatrice** |
 
-**1.c.** Aucun des PPSE n'atteint le seuil (environ −50 mV) en O4 : aucun potentiel d'action ne naît ; en O5, sur l'axone, on enregistre le potentiel de repos : −70 mV.
+**b)** L'amplitude est plus faible en O4 qu'au niveau de la synapse. Elle passe de 12 à 8 mV pour E1, de 16 à 12 mV pour E2 et de 12 à 9 mV pour E3. Le potentiel postsynaptique se propage **en s'affaiblissant** : c'est un phénomène local.
 
-**2.** En O4, les potentiels postsynaptiques s'additionnent (sommation spatiale) : (−8) + 12 + 9 = +13 mV, soit un potentiel d'environ −57 mV, inférieur au seuil : on enregistre une dépolarisation de 13 mV (PPSE global), sans potentiel d'action. En O5 : potentiel de repos, −70 mV (tracé horizontal).
+**c)** En O5, on enregistre le potentiel de repos, **−70 mV**.
 
-**3.a.** Le document 4 montre en O4 une dépolarisation qui atteint le seuil (environ −50 mV) et déclenche un potentiel d'action (jusqu'à +30 mV). On a pu stimuler simultanément N2 et N3 (sommation spatiale de deux PPSE) : 12 + 9 = 21 mV, soit −49 mV, ce qui atteint le seuil. On aurait pu aussi stimuler N2 (ou N3) plusieurs fois à intervalles rapprochés (sommation temporelle).
+**2.** En O4, les trois potentiels s'additionnent : $-70 - 8 + 12 + 9 = -57\ \text{mV}$.
+- **O4** : une petite dépolarisation de −70 à −57 mV (PPSE de 13 mV), puis retour au repos.
+- **O5** : le seuil de −50 mV n'est pas atteint, donc une ligne horizontale à −70 mV.
 
-**3.b.** Le neurone M intègre les messages reçus : il fait la somme algébrique des PPSE et des PPSI (sommation spatiale et temporelle) et n'émet un potentiel d'action que si le potentiel résultant atteint le seuil.
+**3. a)** Le tracé montre une première dépolarisation jusqu'à −58 mV, comme avec E2 seule. Une seconde s'ajoute, atteint le seuil et déclenche un potentiel d'action. On a donc porté **deux stimulations E2 rapprochées** sur N2 (sommation temporelle) : $-70 + 12 + 12 = -46\ \text{mV}$, au-dessus du seuil.
 
-**4.a.** La stimulation simultanée de N1 et N4 ne modifie pas le potentiel en O1 : le PPSI dû à N1 a disparu. N4 forme une synapse axo-axonique avec la terminaison de N1 : il empêche N1 de libérer son neurotransmetteur. N4 est un neurone inhibiteur présynaptique (inhibition présynaptique de N1).
+On peut aussi proposer E2 suivie de près par E3 (sommation spatiale) : $-70 + 12 + 9 = -49\ \text{mV}$.
 
-**4.b.** N4 supprime l'effet inhibiteur de N1 : seuls restent les PPSE dus à N2 et N3, qui s'additionnent (sommation spatiale) en O4 : 12 + 9 = 21 mV, soit −49 mV : le seuil est atteint et un potentiel d'action naît dans M.
+**b)** Le neurone M est **intégrateur** : il additionne les messages reçus et répond par un potentiel d'action si le seuil est atteint.
+
+**4. a)** N4 fait synapse sur la terminaison de N1, pas sur M. Quand N1 et N4 sont stimulés ensemble, le PPSI disparaît en O1. N4 **empêche N1 de libérer son neurotransmetteur** : c'est une inhibition présynaptique.
+
+**b)** N4 supprime l'effet inhibiteur de N1. Il ne reste que les PPSE de N2 et de N3 : $-70 + 12 + 9 = -49\ \text{mV}$. Le seuil de −50 mV est dépassé : un potentiel d'action apparaît en O4.
 
 ## Exercice 5
 **A. 1.** Le taux d'anticorps A1 est maximal à la naissance (12 g/L), puis diminue régulièrement jusqu'à s'annuler à 9 mois. Le taux d'anticorps A2 est nul à la naissance, puis augmente lentement (2,5 g/L à 6 mois), puis plus vite, jusqu'à 12 g/L à 12 mois.

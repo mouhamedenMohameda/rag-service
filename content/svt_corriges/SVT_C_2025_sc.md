@@ -18,39 +18,67 @@ fichier:
 **3.** I2 : XN Y ; II2 : Xm Y ; III1 : XN Xm (fille d'un père malade, porteuse saine) ; fœtus : XN Y.
 
 ## Exercice 2
-**A. 1.** Document 1 (coupe d'un tube séminifère et du tissu interstitiel), d'après le schéma : 1 = cellule de Leydig (cellule interstitielle) ; 2 = capillaire sanguin ; 3 = cellule de Sertoli ; 4 = spermatozoïdes ; 5 = spermatides ; 6 = spermatocytes I (en division) ; 7 = spermatocytes II ; 8 = spermatogonies.
+**A. 1.** 1 = cellule de Leydig ; 2 = capillaire sanguin ; 3 = cellule de Sertoli ; 4 = spermatozoïde ; 5 = spermatogonie ; 6 = spermatocyte I ; 7 = spermatocyte II ; 8 = spermatide.
 
-**A. 2.** Tableau du nombre de chromosomes :
-- spermatogonie (8) : 2n = 46 ;
-- spermatocyte I (6) : 2n = 46 (chromosomes à deux chromatides) ;
-- spermatocyte II (7) : n = 23 (chromosomes à deux chromatides) ;
-- spermatide (5) : n = 23 ;
-- spermatozoïde (4) : n = 23 ;
-- cellule de Sertoli (3) et cellule de Leydig (1) : 2n = 46.
+**2.**
 
-**A. 3.** Les cellules de Leydig (1) sécrètent la testostérone, sous l'action de la LH. Les cellules de Sertoli (3) soutiennent et nourrissent les cellules de la lignée germinale, participent à la différenciation des spermatozoïdes et sécrètent l'inhibine (rétrocontrôle sur la FSH) et une protéine qui fixe la testostérone (ABP).
+| Cellule | Leydig (1) | Sertoli (3) | Spermatozoïde (4) | Spermatogonie (5) | Spermatocyte I (6) | Spermatocyte II (7) | Spermatide (8) |
+|---|---|---|---|---|---|---|---|
+| Nombre de chromosomes | 46 | 46 | 23 | 46 | 46 | 23 | 23 |
 
-**A. 4.** Document 2 (coupe d'ovaire), d'après le schéma : 1 = follicule cavitaire (en évolution ou atrésique) ; 2 = follicule rompu au moment de l'ovulation ; 3 = corps jaune ; 4 = épithélium ovarien (cortex) ; 5 = follicules primordiaux ; 6 = follicule primaire ; 7 = follicule secondaire ; 8 = follicule cavitaire (tertiaire) ; 9 = follicule mûr (de De Graaf) ; 10 = ovocyte II expulsé, entouré de la corona radiata.
+**3.**
+- **1, cellule de Leydig** : sécrète la testostérone.
+- **3, cellule de Sertoli** : soutient et nourrit les cellules germinales, sécrète l'ABP et l'inhibine.
 
-**A. 5.** Le spermatozoïde (4) : cellule haploïde (n = 23 chromosomes à une chromatide), avec un chromosome X ou un chromosome Y ; petite cellule mobile (flagelle), au noyau condensé surmonté d'un acrosome, presque sans cytoplasme ni réserves. L'ovocyte II (10) : cellule haploïde (n = 23 chromosomes à deux chromatides, bloquée en métaphase II), avec toujours un chromosome X ; grosse cellule immobile, au cytoplasme abondant riche en réserves, entourée de la zone pellucide et de la corona radiata.
+**4.** 1 = follicule en dégénérescence (atrésique) ; 2 = follicule rompu ; 3 = corps jaune ; 4 = corps jaune en régression ; 5 = follicule primordial ; 6 = follicule primaire ; 7 = follicule secondaire ; 8 = follicule tertiaire (cavitaire) ; 9 = follicule mûr ; 10 = ovocyte II entouré de la corona radiata.
 
-**B.** Après ovariectomie, l'utérus s'atrophie et le cycle utérin disparaît : les ovaires sont nécessaires au développement de l'utérus et à son cycle. La greffe d'un ovaire sous la peau, sans connexion nerveuse avec l'utérus, corrige ces troubles : l'ovaire agit sur l'utérus par voie sanguine, en sécrétant des hormones (œstrogènes et progestérone) : c'est une relation hormonale.
+**5.**
 
-**C. 1.** D'après le document 3, chez les deux femmes, les taux d'œstrogènes et de progestérone restent très faibles et constants pendant 30 jours. Sans œstrogènes, l'endomètre ne se développe pas ; sans progestérone (pas de corps jaune), il n'y a ni phase lutéale ni chute des hormones en fin de cycle : la muqueuse n'est ni construite ni détruite : il n'y a pas de menstruation (ni cycle ovarien ni cycle utérin).
+| | Spermatozoïde (4) | Ovocyte II (10) |
+|---|---|---|
+| Noyau | haploïde, n = 23 chromosomes à **une** chromatide ; X ou Y ; noyau très condensé | haploïde, n = 23 chromosomes à **deux** chromatides ; toujours X ; bloqué en métaphase II |
+| Taille | très petite cellule | très grande cellule |
+| Cytoplasme | très réduit, sans réserves | abondant, riche en réserves |
+| Mobilité | mobile grâce au flagelle | immobile |
+| Structures propres | acrosome, mitochondries regroupées | granules corticaux, zone pellucide, corona radiata |
 
-**C. 2.** Hypothèses : les ovaires ne fonctionnent pas (ils ne répondent pas aux gonadostimulines) ; l'hypophyse ne sécrète pas de FSH et de LH ; l'hypothalamus ne sécrète pas de GnRH.
+**B.** Sans ovaires, l'utérus s'atrophie et le cycle utérin disparaît : les ovaires commandent l'utérus. Un ovaire greffé sous la peau n'a aucun lien nerveux avec l'utérus et le corrige pourtant : il agit par le **sang**, grâce à des **hormones** (œstrogènes et progestérone).
 
-**C. 3.** Femme A : LH très élevée (environ 20 ng/mL), constante, sans pic : l'hypophyse fonctionne ; les ovaires ne sécrètent pas d'hormones et ne freinent plus l'hypophyse (pas de rétrocontrôle négatif) : l'hypothèse ovarienne reste valable pour A. Femme B : LH très faible (environ 3 ng/mL), sans pic : les ovaires ne sont pas stimulés : les hypothèses hypophysaire et hypothalamique restent valables pour B.
+**C. 1.** Chez les deux femmes, œstrogènes et progestérone restent très faibles, sans variation cyclique. L'endomètre ne se développe pas. Comme il n'y a ni épaississement ni chute hormonale, il ne peut pas y avoir de règles.
 
-**C. 4.** La GnRH n'a pas d'effet chez la femme A : ses ovaires ne répondent pas, même stimulés (déjà, sa LH est élevée) : la cause de son absence de règles est ovarienne. La GnRH fait apparaître les règles chez la femme B : son hypophyse répond à la GnRH, sécrète FSH et LH, qui stimulent ses ovaires : la cause est hypothalamique (défaut de sécrétion de GnRH).
+**2.** Trois hypothèses :
+- les **ovaires** ne répondent pas ou n'ont plus de follicules ;
+- l'**hypophyse** ne sécrète pas assez de FSH et de LH ;
+- l'**hypothalamus** ne sécrète pas assez de GnRH.
+
+**3.**
+- **Femme A** : LH est élevée et constante (environ 20 ng/ml), sans pic. L'hypophyse fonctionne et n'est plus freinée par les ovaires. Il reste l'hypothèse d'une **anomalie des ovaires**.
+- **Femme B** : LH est presque nulle. Il reste deux hypothèses : **anomalie de l'hypophyse** ou **de l'hypothalamus**.
+
+**4.**
+- **Femme B** : la GnRH fait apparaître les règles. Son hypophyse et ses ovaires répondent donc bien : la cause est un **manque de GnRH**, donc une anomalie de l'hypothalamus.
+- **Femme A** : la GnRH est sans effet, car LH est déjà élevée. Cela confirme que la cause est dans les **ovaires**.
 
 ## Exercice 3
-**1.** A : corps cellulaire (péricaryon) et dendrites : on les observe dans la substance grise des centres nerveux (encéphale, moelle épinière) et dans les ganglions. B : axone à gaine de myéline sans gaine de Schwann (fibre à myéline du système nerveux central) : on l'observe dans la substance blanche des centres nerveux. C : fibre à myéline entourée de cellules de Schwann : on l'observe dans les nerfs. (La partie terminale se ramifie dans un organe effecteur ou au contact d'autres neurones.)
+**1.**
 
-**2.** D'après le schéma : 1 = noyau du corps cellulaire ; 2 = dendrite ; 3 = gaine de myéline ; 4 = nœud de Ranvier ; 5 = début de la gaine de Schwann (cellule de Schwann) ; 6 = noyau d'une cellule de Schwann ; 7 = arborisation terminale de l'axone ; 8 = terminaisons (boutons synaptiques).
+| Partie | Nom | Où l'observer |
+|---|---|---|
+| A | corps cellulaire et ses dendrites | **substance grise** des centres nerveux |
+| B | axone avec myéline, sans gaine de Schwann | **substance blanche** des centres nerveux |
+| C | axone avec myéline et gaine de Schwann | **nerfs** |
 
-**3.** Expérience de section (dégénérescence wallérienne) : quand on sectionne un nerf, la partie de la fibre séparée du corps cellulaire dégénère, tandis que la partie restée en relation avec le corps cellulaire survit et peut régénérer : l'axone (B, C) dépend du corps cellulaire (A) dont il est le prolongement. L'observation microscopique montre aussi que l'axone naît du corps cellulaire au niveau du cône d'émergence.
+**2.** 1 = noyau ; 2 = dendrite ; 3 = gaine de myéline ; 4 = axone ; 5 = gaine de Schwann ; 6 = nœud de Ranvier ; 7 = bouton synaptique ; 8 = arborisation terminale.
 
-**4.** a : synapse axo-dendritique ; b : synapse axo-somatique (sur le corps cellulaire).
+**3.** On utilise l'expérience de **dégénérescence** (Waller). Si on coupe la fibre, la partie séparée du corps cellulaire dégénère, alors que la partie restée liée à lui survit et peut repousser. La fibre dépend donc du corps cellulaire : B est un **prolongement de A**. L'observation au microscope montre aussi que le cytoplasme passe sans interruption de A à B.
 
-**5.** Tracé C → situation 1 (eau de mer normale) : potentiel d'action normal : dépolarisation de −70 mV à +30 mV (entrée de Na⁺), repolarisation (sortie de K⁺) et brève hyperpolarisation. Tracé D → situation 2 (canaux à K⁺ bloqués) : la dépolarisation est normale, mais la repolarisation est très lente car le K⁺ ne sort plus par ses canaux voltage-dépendants. Tracé B → situation 3 (canaux à Na⁺ bloqués) : aucun potentiel d'action : sans entrée de Na⁺, il n'y a pas de dépolarisation. Tracé A → situation 4 (1/3 d'eau de mer) : potentiel d'action d'amplitude réduite (sommet vers 0 mV) et plus lent : le milieu, pauvre en Na⁺, réduit l'entrée de Na⁺ ; l'amplitude du potentiel d'action dépend de la concentration externe en Na⁺.
+**4.** a = synapse **axo-dendritique** ; b = synapse **axo-somatique**.
+
+**5.**
+
+| Tracé | Situation | Justification |
+|---|---|---|
+| A | **4** | l'amplitude est réduite : le milieu contient trois fois moins de $Na^+$, il en entre moins |
+| B | **3** | aucune réponse : les canaux $Na^+$ sont bloqués, la dépolarisation est impossible |
+| C | **1** | potentiel d'action normal, de −70 à +30 mV |
+| D | **2** | la dépolarisation est normale mais la repolarisation est très lente : les canaux $K^+$ sont bloqués, $K^+$ sort difficilement |

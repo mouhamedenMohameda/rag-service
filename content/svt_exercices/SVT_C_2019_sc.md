@@ -96,14 +96,14 @@ La fille 5 est saine et n'a qu'un type d'ADN : elle est homozygote.
 - synapses **excitatrices** : A1, A3, A4 et A7. L'entrée de Na⁺ dépolarise la membrane (PPSE).
 - synapses **inhibitrices** : A2, A5 et A6. L'entrée de Cl⁻ hyperpolarise la membrane (PPSI).
 
-**2.** Le tableau confirme ce classement : les amplitudes sont positives pour A1, A3, A4 et A7, négatives pour A2, A5 et A6.
+Le tableau confirme ce classement : les amplitudes sont positives pour A1, A3, A4 et A7, négatives pour A2, A5 et A6.
 
-**3.** La somme des sept réponses est :
+**2.** La somme des sept réponses est :
 $$8 - 3 + 7 + 10 - 4 - 3 + 5 = +20\ \text{mV}$$
 La membrane atteindrait $-68 + 20 = -48\ \text{mV}$, au-dessus du seuil de −56 mV. On obtient un **potentiel d'action de 90 mV** en O1, puis en O2 : montée de −68 à +22 mV, repolarisation, hyperpolarisation et retour au repos. En O2, il a la même amplitude mais arrive un peu plus tard.
 
 Le neurone joue un rôle d'**intégrateur** : il additionne les PPSE et les PPSI (sommation spatiale) et répond si le seuil est atteint.
 
-**4.** Pour atteindre le seuil, il faut une somme d'au moins $-56 + 68 = 12\ \text{mV}$. En O2, on a le repos : la somme des six réponses est donc inférieure à 12 mV. Il manque une réponse de plus de $20 - 12 = 8\ \text{mV}$. Seule **A4** (+10 mV) convient : **A4 est la synapse inactive**.
+**3.** Pour atteindre le seuil, il faut une somme d'au moins $-56 + 68 = 12\ \text{mV}$. En O2, on a le repos : la somme des six réponses est donc inférieure à 12 mV. Il manque une réponse de plus de $20 - 12 = 8\ \text{mV}$. Seule **A4** (+10 mV) convient : **A4 est la synapse inactive**.
 
 En O1, on enregistre un **PPSE de 10 mV** : une petite dépolarisation de −68 à $-68 + 10 = -58\ \text{mV}$, sous le seuil, puis un retour au repos.

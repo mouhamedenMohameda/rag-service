@@ -5,20 +5,42 @@ fichier:
 ---
 
 ## Exercice 1
-**1.a.** Dans la famille A, les deux parents n'ont aucun allèle en commun (P1 : A2 seul ; P2 : A1 seul) ; quel que soit l'allèle de la maladie, l'un des parents, qui ne possède que cet allèle, l'exprime : cette famille compte un parent malade, c'est la famille de Sidi. La famille de Moussa, dont les deux parents sont sains, est la famille B (P1 : A2 ; P2 : A2 et A1 ; E1 : A2 ; E2 : A2 et A1).
+**1. a)** Les deux parents de Moussa sont sains. Dans la famille A, P1 n'a que A1 et P2 n'a que A2 : l'un des deux n'a que l'allèle muté, il est donc malade. La famille A est celle de Sidi et **la famille B est celle de Moussa**.
 
-**1.b.** Dans la famille de Moussa, le parent P1, sain, ne possède que l'allèle A2 : A2 est l'allèle normal. L'allèle A1 est l'allèle muté (responsable de la maladie).
+**b)** Dans la famille B, P1 est sain et n'a que A1 : **A1 est l'allèle normal**, **A2 l'allèle muté**.
 
-**2.** Dominance : le parent P2 de la famille de Moussa possède les deux allèles (A2 et A1) et il est sain : l'allèle muté A1 est récessif.
-Localisation : deux éventualités sont possibles pour la famille de Moussa : gène autosomal (P1 A2//A2 ; P2 A2//A1) ou gène porté par le chromosome X (P1 père XA2//Y ; P2 mère XA2//XA1). Dans la famille de Sidi, si le gène était autosomal, l'enfant E2 (A1 seul, donc A1//A1) devrait recevoir un allèle A1 de chacun de ses parents ; or P1 ne possède que A2 : c'est impossible. Le gène est donc porté par le chromosome X (partie propre, non homologue de Y) : P1 est le père (XA2//Y), P2 la mère (XA1//XA1), E2 un garçon (XA1//Y). Le gène ne peut pas être porté par Y, car la mère P2 est atteinte.
+**2.**
+- **Dominance** : dans la famille B, P2 est sain alors qu'il possède A1 et A2. L'allèle normal A1 domine : l'allèle de la maladie est **récessif**.
+- **Gène autosomal ?** Dans la famille A, les parents seraient A1//A1 et A2//A2. Tous leurs enfants auraient les deux allèles. Or E2 n'a que A2 : hypothèse rejetée.
+- **Gène porté par Y ?** Des individus ont deux allèles différents, et un homme n'a qu'un seul Y : hypothèse rejetée.
+- **Gène porté par X ?** Si P1 est le père et P2 la mère, le fils ne reçoit que A2 de sa mère et la fille reçoit A1 et A2. C'est ce qu'on observe : le gène est **porté par X**.
 
-**3.** Famille de Moussa : père P1 : XA2//Y ; mère P2 : XA2//XA1 (conductrice) ; E1 : XA2//Y (garçon sain) ou XA2//XA2 (fille saine) ; E2 : XA2//XA1 (fille conductrice, saine).
+**3.** P2 a deux allèles différents, donc deux X : c'est la mère. P1 est le père.
 
-**4.** Famille de Sidi : génération I : le père P1, sain (XA2//Y), et la mère P2, atteinte (XA1//XA1) ; génération II : E1, fille saine conductrice (XA2//XA1), et E2, garçon atteint (XA1//Y). Justification : un individu à deux bandes est une fille hétérozygote ; E2, qui n'a qu'une bande A1, est un garçon qui a reçu XA1 de sa mère ; la mère, qui ne possède que A1, est atteinte.
+| Individu de la famille Moussa | Génotype possible |
+|---|---|
+| P1, père | $X^{A_1}Y$ |
+| P2, mère | $X^{A_1}X^{A_2}$ (conductrice) |
+| E1 | $X^{A_1}Y$ (garçon) ou $X^{A_1}X^{A_1}$ (fille) |
+| E2 | $X^{A_1}X^{A_2}$ (fille conductrice) |
 
-**5.a.** Le caryotype du fœtus compte 46 chromosomes (22 paires d'autosomes et deux chromosomes X) : le fœtus est de sexe féminin et ne présente pas d'anomalie du nombre de chromosomes.
+**4.** Famille de Sidi :
 
-**5.b.** La fille reçoit de sa mère un chromosome XA1 et de son père un chromosome XA2 : elle sera XA2//XA1 ; l'électrophorèse montrera deux bandes, A2 et A1 : elle sera saine, conductrice, comme sa sœur E1.
+| Génération | Individu | Sexe | Génotype | Phénotype |
+|---|---|---|---|---|
+| I | P1 | homme | $X^{A_1}Y$ | sain |
+| I | P2 | femme | $X^{A_2}X^{A_2}$ | **malade** |
+| II | E1 | femme | $X^{A_1}X^{A_2}$ | saine, conductrice |
+| II | E2 | homme | $X^{A_2}Y$ | **malade** |
+| II | fœtus | inconnu | | |
+
+Sur l'arbre : un carré blanc (P1) et un cercle noir (P2) reliés, puis un cercle blanc (E1), un carré noir (E2) et un losange (fœtus).
+
+**5. a)**
+- Il y a deux chromosomes X : le fœtus est une **fille**.
+- Il y a trois chromosomes 21 : elle est atteinte de **trisomie 21** (47 chromosomes).
+
+**b)** La fille reçoit A1 de son père et A2 de sa mère. L'électrophorèse montrera **deux bandes, A1 et A2**. Elle n'aura pas l'anomalie étudiée, mais elle sera conductrice.
 
 ## Exercice 2
 **1.** Tableau :

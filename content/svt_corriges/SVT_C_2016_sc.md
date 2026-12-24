@@ -5,23 +5,42 @@ fichier:
 ---
 
 ## Exercice 1
-**1.** Les chromosomes ne sont visibles et individualisés (condensés) que pendant la division cellulaire : le milieu doit favoriser les mitoses pour obtenir beaucoup de cellules en division.
+**1.** Les chromosomes ne sont bien visibles que pendant la **mitose**. En favorisant la division, on obtient beaucoup de cellules en métaphase, le stade où les chromosomes sont les plus condensés.
 
-**2.** La colchicine empêche la formation du fuseau de division : elle bloque les cellules en métaphase, stade où les chromosomes sont les plus condensés et les plus visibles. Le milieu hypotonique fait gonfler les cellules par entrée d'eau (osmose) : les chromosomes s'écartent les uns des autres, ce qui facilite leur observation et leur classement.
+**2.**
+- La **colchicine** empêche la formation du fuseau : les cellules restent bloquées en **métaphase**.
+- Le **milieu hypotonique** fait entrer l'eau dans les cellules. Elles gonflent et éclatent, ce qui disperse les chromosomes et permet de les photographier.
 
-**3.** On classe les chromosomes par paires selon leur taille (de la plus grande à la plus petite), la position du centromère (indice centromérique) et la répartition des bandes claires et sombres après coloration.
+**3.** On classe les chromosomes selon :
+- leur **taille**, de la plus grande à la plus petite ;
+- la **position du centromère** (longueur des bras) ;
+- la disposition des **bandes** colorées.
 
-**4.** Ce sont des chromosomes homologues : l'un vient du père (par le spermatozoïde), l'autre de la mère (par l'ovule).
+**4.** Ce sont deux **chromosomes homologues**. L'un vient de la **mère** (ovule), l'autre du **père** (spermatozoïde).
 
-**5.** D'après le caryotype (peu lisible sur le scan), l'un des chromosomes 14 porte un segment supplémentaire : un chromosome 21 (ou une partie de celui-ci) s'est fixé sur un chromosome 14 : c'est une translocation (anomalie de structure). Le caryotype est celui d'un garçon (XY).
+**5.** Le nombre de chromosomes est normal (46, dont X et Y), mais l'un des chromosomes 13 est plus court et l'un des chromosomes 14 est plus long. Un fragment du chromosome 13 s'est fixé sur le chromosome 14 : c'est une **translocation**, une anomalie de structure.
 
-**6.** La translocation est équilibrée : l'enfant possède la totalité de l'information génétique en double exemplaire (rien ne manque, rien n'est en trop), elle est seulement réarrangée : son phénotype est normal.
+**6.** Le fragment a changé de place, mais il n'est ni perdu ni en double : la quantité de matériel génétique est normale. La translocation est **équilibrée**, donc le phénotype est normal.
 
-**7.1.** En notant 14 et 21 les chromosomes normaux et t(14;21) le chromosome transloqué, la méiose de l'enfant (porteur de 14, 21 et t(14;21)) peut donner six types de gamètes : (14 ; 21) normal ; (t(14;21)) équilibré ; (t(14;21) ; 21) avec un chromosome 21 en trop ; (14) sans chromosome 21 ; (t(14;21) ; 14) avec un chromosome 14 en trop ; (21) sans chromosome 14.
+**7.1.** On note 13⁻ le chromosome 13 raccourci et 14⁺ le chromosome 14 allongé. À l'anaphase I, les deux paires se séparent au hasard. L'enfant produira quatre types de gamètes :
 
-**7.2.** Avec un conjoint au caryotype normal (gamètes 14 ; 21), la descendance peut être : normale (46 chromosomes) ; porteuse équilibrée de la translocation, de phénotype normal (comme son parent) ; atteinte d'une trisomie 21 de translocation (trois exemplaires du 21) ; monosomique 21 ; trisomique 14 ; monosomique 14.
+| Gamète | Contenu |
+|---|---|
+| 13 ; 14 | normal |
+| 13⁻ ; 14⁺ | translocation équilibrée |
+| 13 ; 14⁺ | un fragment de 13 en trop |
+| 13⁻ ; 14 | un fragment de 13 en moins |
 
-**7.3.** Les monosomies 21 et 14 et la trisomie 14 ne sont pas viables : ces embryons sont avortés spontanément. Si les six types de gamètes sont produits avec la même fréquence, la proportion des descendants avortés est de 3/6, soit la moitié (1/6 pour chacun des trois cas) ; parmi les naissances, 1/3 sont normales, 1/3 porteuses équilibrées et 1/3 trisomiques 21.
+**7.2.** Le conjoint ne produit que des gamètes 13 ; 14.
+
+| Gamète de l'enfant de Mme X | Descendant | État |
+|---|---|---|
+| 13 ; 14 (1/4) | 13, 13 ; 14, 14 | caryotype et phénotype normaux |
+| 13⁻ ; 14⁺ (1/4) | 13, 13⁻ ; 14, 14⁺ | phénotype normal, porteur de la translocation équilibrée |
+| 13 ; 14⁺ (1/4) | 13, 13 ; 14, 14⁺ | trisomie partielle 13 |
+| 13⁻ ; 14 (1/4) | 13, 13⁻ ; 14, 14 | monosomie partielle 13 |
+
+**7.3.** Les descendants au caryotype **déséquilibré** risquent d'être avortés : ceux qui ont une trisomie partielle (1/4) et ceux qui ont une monosomie partielle (1/4). Cela fait en théorie $\dfrac{1}{4} + \dfrac{1}{4} = \dfrac{1}{2}$, soit **50 %**.
 
 ## Exercice 2
 **1.** A : greffe d'un cobaye sur une souris (espèces différentes) : xénogreffe (hétérogreffe). B : greffe d'une partie de la souris sur elle-même : autogreffe. C : greffe entre deux souris (même espèce) : allogreffe (homogreffe), ou isogreffe si les deux souris sont de la même lignée pure.

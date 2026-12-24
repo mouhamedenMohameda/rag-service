@@ -5,25 +5,45 @@ fichier:
 ---
 
 ## Exercice 1
-**A. 1.** M1 : la vie embryonnaire et fœtale (avant la naissance) ; M2 : la vie après la puberté (de la puberté à la ménopause), au cours de chaque cycle.
+**A. 1.** M1 = **vie embryonnaire et fœtale** (avant la naissance) ; M2 = **de la puberté à la ménopause**.
 
-**A. 2.** a- E1 : la multiplication (mitoses des ovogonies) ; E2 : l'accroissement (l'ovogonie devient ovocyte I) ; E3 : la maturation (méiose). b- D'après le schéma : 1 = ovogonies ; 2 = ovocyte I ; 3 = ovocyte II ; 4 = premier globule polaire ; 5 = deuxième globule polaire ; 6 = ovule (cellule issue de la méiose II, qui n'est achevée qu'après la pénétration du spermatozoïde).
+**2. a)** E1 = **multiplication** ; E2 = **accroissement** ; E3 = **maturation**.
 
-**A. 3.** Au cours du moment M2 se produit la maturation : la méiose. La première division de la méiose (ovocyte I → ovocyte II + premier globule polaire) s'achève dans l'ovaire, dans le follicule mûr, juste avant l'ovulation ; la deuxième division (ovocyte II → ovule + deuxième globule polaire) ne s'achève que si un spermatozoïde pénètre dans l'ovocyte II, au moment de la fécondation, dans le tiers supérieur de la trompe (oviducte).
+**b)** 1 = ovogonie ; 2 = ovocyte I ; 3 = ovocyte II ; 4 = premier globule polaire ; 5 = ovotide (ovule) ; 6 = deuxième globule polaire.
 
-**B. 1.** A (en pg/mL) augmente jusqu'à un pic vers le 16-17 mars, diminue, puis augmente de nouveau : c'est l'œstradiol (œstrogènes). B (en ng/mL) est nulle jusqu'au 17 mars, puis augmente : c'est la progestérone, sécrétée par le corps jaune. L'ovulation a lieu vers le 17 mars (après le pic d'œstradiol, au début de la sécrétion de progestérone).
+**3.**
+- Fin de l'**accroissement** de l'ovocyte I et **première division de méiose** : dans l'ovaire, dans le follicule.
+- **Ovulation** : à la surface de l'ovaire.
+- **Deuxième division de méiose**, achevée seulement s'il y a **fécondation** : dans la trompe.
 
-**B. 2.** En février 2021, le cycle était normal (sans grossesse), commencé le 1er février : œstradiol faible au début, pic vers le 16-17 février, chute, second maximum plus faible pendant la phase lutéale, puis chute en fin de mois ; progestérone presque nulle jusqu'à l'ovulation (vers le 17 février), augmentation jusqu'à un maximum quelques jours plus tard, puis chute jusqu'au 28 février, ce qui provoque les règles du 1er mars.
+**B. 1.**
+- **A = œstrogènes** : leur taux monte pendant la phase folliculaire, avec un maximum avant l'ovulation, puis remonte ensuite.
+- **B = progestérone** : elle est absente au début du cycle et n'apparaît qu'après l'ovulation.
 
-**B. 3.** En février, les hormones ovariennes chutent en fin de cycle : le corps jaune a régressé : il n'y a pas eu de fécondation (règles le 1er mars). En mars, après l'ovulation, l'œstradiol et la progestérone ne cessent d'augmenter au-delà du 28e jour : le corps jaune est maintenu (par l'HCG de l'embryon) : il y a eu fécondation et nidation : la femme est enceinte.
+Le maximum des œstrogènes et l'apparition de la progestérone situent l'ovulation vers le **17 mars**.
 
-**B. 4.** a- Le placenta.
+**2.** Février 2021 a 28 jours : c'est un cycle complet, sans grossesse, puisque les règles arrivent le 1er mars.
+- **Œstrogènes** : faibles au début, premier maximum juste avant l'ovulation, baisse, second maximum plus petit vers le 21 février, puis chute jusqu'au 28.
+- **Progestérone** : nulle jusqu'à l'ovulation, maximum vers le 21 ou le 22 février, puis chute jusqu'au 28.
 
-**B. 4. b-** Rôles en faveur du fœtus : il assure les échanges entre le sang maternel et le sang fœtal : apport de nutriments et d'O2, élimination du CO2 et des déchets (urée) ; il laisse passer des anticorps maternels qui protègent le fœtus ; il forme une barrière contre de nombreux micro-organismes.
+**3.**
+- **Février** : sans fécondation, le corps jaune régresse. Les deux hormones chutent, ce qui provoque la menstruation du 1er mars.
+- **Mars** : les deux hormones continuent d'augmenter après le 25 mars. Le corps jaune est maintenu par HCG : il y a eu **fécondation et nidation**, la femme est enceinte.
 
-**B. 4. c-** Sur l'hypophyse : les œstrogènes et la progestérone placentaires, en quantité élevée, exercent un rétrocontrôle négatif sur le complexe hypothalamo-hypophysaire : la sécrétion de FSH et de LH est bloquée : pas de cycle ni d'ovulation pendant la grossesse. Sur l'utérus : la progestérone (avec les œstrogènes) maintient l'endomètre développé (pas de règles) et inhibe les contractions du myomètre (repos utérin), ce qui permet la poursuite de la grossesse.
+**4. a)** Cet organe est le **placenta**.
 
-**B. 5.** Des jumeaux qui ont un même placenta sont de vrais jumeaux (monozygotes), issus d'une même cellule-œuf : ils ont la même formule chromosomique et le même sexe : soit 46, XX pour chacun (deux filles), soit 46, XY pour chacun (deux garçons).
+**b)** Deux rôles au choix :
+- **nutrition** : passage du glucose, des acides aminés, de l'eau et des sels minéraux ;
+- **respiration** : passage du dioxygène vers le fœtus et du dioxyde de carbone vers la mère ;
+- **excrétion** des déchets et **protection** (passage d'anticorps, barrière contre certains microbes).
+
+**c)**
+- **Hypophyse** : la progestérone et les œstrogènes du placenta exercent un rétrocontrôle négatif. FSH et LH restent basses, il n'y a pas de nouveau cycle.
+- **Utérus** : ces hormones maintiennent l'endomètre développé, et la progestérone empêche les contractions du myomètre.
+
+**5.** Les jumeaux ont le même placenta : ce sont de **vrais jumeaux**, issus d'une seule cellule-œuf. Ils ont la même formule chromosomique et le même sexe :
+- deux garçons : 2n = 46 = 44 A + XY chacun ;
+- ou deux filles : 2n = 46 = 44 A + XX chacune.
 
 ## Exercice 2
 **1.** Tracé a : l'amplitude du potentiel de récepteur augmente avec l'intensité de l'étirement (de 10 à 40 mV de E1 à E4) : le potentiel de récepteur est gradué (son amplitude dépend de l'intensité du stimulus).

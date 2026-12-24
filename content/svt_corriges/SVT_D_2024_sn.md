@@ -2,7 +2,7 @@
 sujet: SVT_D_2024_sn
 source: non_officiel
 fichier: SVT_D_2024_sn_corrige_nonofficiel.pdf
-sans_reponse: exercice 5, question A-3 (tableau du corrigé en partie masqué sur le scan, figure du sujet trop petite pour trancher)
+
 ---
 
 ## Exercice 1
@@ -70,18 +70,31 @@ _Correction : pour l'élément 7, le corrigé non officiel note « 2 » allèles
 
 **5.** Le génotype de l'enfant de Habi (Souley m/m × Habi N/N ou N/m) est N/m ou m/m.
 
-## Exercice 5
-**A. 1.** Nature des neurones : A : excitateur ; B : inhibiteur ; C : excitateur ou inhibiteur.
+## Exercice 5 [redige]
+**A. 1.**
+- SA provoque une dépolarisation en O1 (PPSE de 10 mV) : le neurone **A est excitateur**.
+- SB provoque une hyperpolarisation en O3 (PPSI de 7 mV) : le neurone **B est inhibiteur**.
+- On n'enregistre rien après C : il peut être **excitateur ou inhibiteur**, les données ne permettent pas de trancher.
 
-**2.** Schéma explicatif : au niveau de X (fibre), le potentiel d'action crée des courants locaux longitudinaux entre la zone dépolarisée et les zones voisines au repos : la dépolarisation se propage de proche en proche dans le sens de propagation. Au niveau de Y (synapse), l'arrivée du PA dans la terminaison présynaptique ouvre les canaux voltage-dépendants à Ca2+ ; l'entrée de Ca2+ provoque l'exocytose du neurotransmetteur dans la fente synaptique ; celui-ci se fixe sur ses récepteurs spécifiques de la membrane postsynaptique et y fait naître un potentiel postsynaptique.
+**2.**
+- **Zone X (axone, propagation)** : au point actif, l'entrée de $Na^+$ inverse la polarité de la membrane. Des courants locaux dépolarisent la zone voisine jusqu'à son seuil, et un nouveau potentiel d'action y naît. Le message avance ainsi sans s'affaiblir. Schéma : axone avec une zone inversée et des boucles de courant dirigées vers l'avant.
+- **Zone Y (synapse, transmission)** : le potentiel d'action ouvre les canaux $Ca^{2+}$ voltage-dépendants du bouton synaptique ; $Ca^{2+}$ entre ; les vésicules libèrent le neurotransmetteur dans la fente ; il se fixe sur les récepteurs de la membrane postsynaptique et ouvre des canaux ioniques. Ici la synapse est inhibitrice : l'entrée de $Cl^-$ (ou la sortie de $K^+$) crée un PPSI. Le neurotransmetteur est ensuite détruit ou recapturé. Schéma : bouton avec vésicules, fente synaptique, membrane postsynaptique avec récepteurs.
 
-**B. 1. a)** L'expérience A montre que le nombre de potentiels d'action obtenus en O1 suite aux 4 stimulations successives S1 diminue en O3 (2 PA) : cela indique l'existence d'une synapse dans le ganglion, où une sommation temporelle est nécessaire.
+**3.** Deux stimulations SA rapprochées s'additionnent : $2 \times 10 = 20\ \text{mV}$, soit $-70 + 20 = -50\ \text{mV}$ ; le seuil est atteint.
 
-**b)** Les deux explications possibles :
-- E1 : absence de synapse : la fibre stimulée en S2 traverse le ganglion sans relais (la fibre conduit le message dans les deux sens) ;
-- E2 : présence d'une synapse où un seul potentiel d'action présynaptique suffit à déclencher un potentiel d'action postsynaptique.
-_Correction : le corrigé non officiel formule E2 comme « une sommation temporelle (activation de plus d'un bouton synaptique) » ; une seule stimulation ne peut pas donner de sommation temporelle._
+| Stimulations | Réponse en O1 | Réponse en O2 | Réponse en O3 |
+|---|---|---|---|
+| SB | potentiel d'action | potentiel d'action | PPSI |
+| 2SA successives | PPSE sommés puis potentiel d'action | potentiel d'action | PPSI |
 
-**c)** L'expérience C (3 PA en O3 et en O2 après des stimulations en S3) montre que le message passe de S3 vers O2, dans le sens inverse : une synapse ne transmet que dans un sens. Elle infirme l'explication E2 et confirme l'explication E1.
+**B. 1. a)** Les quatre stimulations S1 donnent 4 PA en O1 mais seulement 2 PA en O3. Le nombre de PA change au passage du ganglion : il y a donc une **synapse** dans le ganglion entre la fibre stimulée par S1 et celle de O3. Un seul PA présynaptique ne suffit pas ; il en faut deux pour atteindre le seuil : c'est une **sommation temporelle**. O2 n'enregistre rien, car le message ne passe pas vers cette autre fibre.
 
-**2.** Représentation des structures : la fibre stimulée en S1 fait synapse avec un neurone dans le ganglion ; la fibre stimulée en S2 traverse le ganglion sans synapse jusqu'à S3 (O3).
+**b)** Une stimulation S2 donne 1 PA en O2 et 1 PA en O3. Deux explications sont possibles :
+- la fibre traverse le ganglion **sans synapse** : O2 et O3 sont sur la même fibre ;
+- il y a une **synapse** dans le ganglion, mais un seul PA suffit à atteindre le seuil, par exemple grâce à plusieurs boutons synaptiques activés ensemble (sommation spatiale).
+
+**c)** S3 donne 3 PA en O3 et aussi 3 PA en O2 : le message a remonté jusqu'à O2. Or une synapse ne laisse passer le message que dans un sens. Il n'y a donc **pas de synapse entre O2 et O3** : la première explication est confirmée, la seconde rejetée. O1 n'enregistre rien, ce qui confirme la présence d'une synapse sur le trajet de S1.
+
+**2.** Dans le document 2, on représente :
+- une fibre continue qui va de S2 et O2 jusqu'à O3 et S3, avec son corps cellulaire placé dans le ganglion ;
+- la fibre de S1 et O1, qui se termine dans le ganglion par un bouton synaptique au contact de ce corps cellulaire.
