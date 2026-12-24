@@ -1,0 +1,1705 @@
+{
+ "PC_C_2002_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2002_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2002_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.875,
+  "mots_retrouves_ocr": 0.944,
+  "mots_exacts_ocr": 0.934,
+  "mots_compares": 592,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau de l'exercice 1 relu cellule par cellule sur gros plan",
+   "nombres absents (13C, 20000ans, graduations de la fig 2) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 5 INCOMPLET dans le fichier : après la question 1, la phrase commence par « carbone 14 est 5600 années. » sans son début (probablement « 2. La période du »), marqué [?]",
+   "les questions 2 et 3 ne sont pas numérotées et la question 4 suit, rien n'a été ajouté",
+   "exercice 1 : « 1 On réalise » écrit « 1. On réalise » pour que la partie 1 ne soit pas lue comme une question",
+   "les grands crochets du sujet sont écrits \\left[ \\right]",
+   "exercice 3 : les questions sont imprimées comme une liste à tirets, gardée avec •",
+   "exercice 4 fig 2 : la courbe porte « Fig 2 », graduations 1 et 2 en ordonnée, 40, 60, 100, 120 en abscisse",
+   "coquilles du sujet gardées : « Carboxylate », « cordonnées », « B0 », « graphe",
+   "de la figure2 », « sur lequel faites apparaître », « Exercices 5 », « nombre d'intégrations », « 5.590 années »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2002_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2002_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2002_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.898,
+  "mots_retrouves_ocr": 0.965,
+  "mots_exacts_ocr": 0.953,
+  "mots_compares": 747,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableaux des exercices 1 et 5 relus cellule par cellule sur gros plan",
+   "nombres absents de l'OCR (11,4",
+   "3,2",
+   "0,2s/Cm",
+   "exposants -19 et -27) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 1 : les volumes de O2 du tableau sont imprimés sur deux lignes (1,5/6",
+   "2,7/4",
+   "3,6/5",
+   "4,4/2",
+   "5,5/6), lus 1,56",
+   "2,74",
+   "3,65",
+   "4,42",
+   "5,56",
+   "la valeur initiale [H2O2]=6.10^-2 aussi coupée sur trois lignes",
+   "exercice 3 : la valeur de B est imprimée « B = 0,T » sans chiffre après la virgule, gardée telle quelle",
+   "exercice 3 question 3-1 : le barème est caché par l'oscillogramme, lu « (1, » puis [?]",
+   "exercice 3 : l'oscillogramme n'a pas de graduations chiffrées, seul le quadrillage",
+   "exercice 1 : la question 1 parle de « réaction naturelle » et la question 2 de « une telle décomposition » sans que le mot décomposition soit écrit avant, gardé",
+   "coquilles du sujet gardées : « ordonnés », « démi-réaction », « est-ce que la réaction », « Ecrie », « ou règne », « horizontal » (vitesse), « carré », « ci-dessus » pour un tableau placé à côté",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2003_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2003_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2003_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.908,
+  "mots_retrouves_ocr": 0.97,
+  "mots_exacts_ocr": 0.956,
+  "mots_compares": 707,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau de l'exercice 1 et nombres absents (K=50N/m, x=15cm, 79 et 81 du brome, exposants -19 et -27) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 4 : la masse du nucléon est imprimée m_p=m_n=1,6.10^-27kg (et non 1,67), gardée telle quelle",
+   "exercice 3 : « fig1 » et « Fig.2 » sont deux petits schémas côte à côte, décrits sans détail supplémentaire",
+   "coquilles du sujet gardées : « refroidit-ton », « dévient », « fixée » (plateau), « devant celui des Autres forces », « touts les ions », « R1etR2 », « v/m », « 99hz », « distantes »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2003_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2003_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2003_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.857,
+  "mots_retrouves_ocr": 0.968,
+  "mots_exacts_ocr": 0.936,
+  "mots_compares": 770,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau des indicateurs et nombres absents de l'OCR (zones de virage, E=4.10^4, numéros 2.3 et 3.4) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (4 pages, la 4e ne porte que la fin de l'exercice 5)",
+   "exercice 4 : la courbe B(t) est petite, graduations du temps lues 10, 30, 50, 70, 90 et unité ms sans certitude [?]",
+   "exercice 2 : les questions 3.1 et 3.2 suivent 2.3 sans titre « 3 », gardé",
+   "« pKa5 » imprimé sans indice, gardé",
+   "exercice 5 : la valeur « 20V » de U_b est imprimée en bout de ligne, séparée du signe égal, gardée à sa place logique",
+   "coquilles du sujet gardées : « L'acide3-chloro-propanoïquede », « 2 ,2 », « semi-devéloppées », « Phénolphtalèine », « autour d'un axe A passant par son extrémité supérieure O », « pour les quelles », « ?calculer »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2004_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2004_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2004_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.866,
+  "mots_retrouves_ocr": 0.94,
+  "mots_exacts_ocr": 0.927,
+  "mots_compares": 662,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau de l'exercice 2 relu cellule par cellule sur gros plan (l'OCR lit mal les tableaux)",
+   "autres nombres absents (0,15m, 0,4μm, graduations de la fig 4) relus sur gros plan",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "page 3 : deux barèmes sont coupés au bord droit de la page (exercice 4 question 2.1 et exercice 5 question 4), lus « (1 » puis [?]",
+   "exercice 1 : les masses molaires sont imprimées « O=12g/mol",
+   "0=16g/mol » (C remplacé par O, puis un zéro), gardé tel quel",
+   "exercice 5 fig 4 : les valeurs ±0,3 A et 20, 40, 60, 80 ms sont lues sur la figure, le bas de l'axe est peu net",
+   "coquilles du sujet gardées : « Anhydride propanoïque : (C) », « On fait ajouter », « d'un, volume », « pour les quelles », « numéroté », « parait », « y'a-t-il », « tel que »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2004_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2004_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2004_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.833,
+  "mots_retrouves_ocr": 0.957,
+  "mots_exacts_ocr": 0.923,
+  "mots_compares": 789,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "tableau de l'exercice 1 et nombres absents de l'OCR (0,4mol/L, 0,55V, 2,01V, valeurs du tableau, C_a=5.10^-2, M=6.10^24, M'=2.10^30) relus sur gros plan (l'OCR lit mal les tableaux et les exposants)",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 1 : la première valeur de V1 est imprimée « 1.1 » avec un point, les autres avec une virgule, gardé",
+   "exercice 1 : « thiosulfate de sodium NaS2O3 » imprimé sans le 2 de Na, gardé",
+   "fig 4 de l'exercice 4 : légende « sens du mouvement » en français et en arabe sur les figures 2 et 3",
+   "coquilles du sujet gardées : « Kl », « Le diode formé », « S'de », « V=10mLde », « aminé B », « ou R est le rayon », « crée », « relié », « précèdent »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2005_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2005_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2005_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.853,
+  "mots_retrouves_ocr": 0.941,
+  "mots_exacts_ocr": 0.927,
+  "mots_compares": 606,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "nombres absents de l'OCR relus sur gros plan : AB=1,6m, C1=3.10^-2, C2=2.10^-2, x=2,6mm, x1=1,3mm, x2=2,08mm, 0,8μm, π/6",
+   "graduations des figures",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 3 fig 2 : enregistrement petit, échelle lue « 2mm » sans certitude [?], positions A0 à A5",
+   "exercice 2 : [H30+] imprimé avec un zéro à la place du O, gardé",
+   "exercice 1 : « propan-l-ol » imprimé avec un l en 1, gardé",
+   "exercice 5 question 3 : le point P n'est défini nulle part dans le sujet, gardé tel quel",
+   "coquilles du sujet gardées : « prêcisant », « Instantanée », « précèdent », « en considère », « dire est ce que », « longueur fonde », « situe », « frangeas »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2005_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2005_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2005_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.868,
+  "mots_retrouves_ocr": 0.958,
+  "mots_exacts_ocr": 0.934,
+  "mots_compares": 692,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR, relu sur l'image",
+   "nombres absents relus sur gros plan : O'A1=23.04cm, 68 (nombre de masse du zinc), 50mL",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 3 question 2 : le barème est coupé au bord droit de la page, lu « (0. » puis [?]",
+   "exercice 3 : la courbe de la fig 2 est lue comme une droite d'ordonnée à l'origine 1",
+   "graduations visibles 1 et 5 en ordonnée, 0,5 en abscisse, la pente doit être lue sur la grille",
+   "exercice 4 question 2.2 : « OO'≠O'A1 » imprimé tel quel",
+   "question 3.1 « en fonction de m, et m2 » imprimé avec une virgule à la place de l'indice 1",
+   "coquilles du sujet gardées : « ct », « ces formules », « donner les noms. et », « est donné », « l'Expression », « g=10m/s^-2 », « chambre d'ionisation 2 », « qui s'ionisent », « y'aurait », « de50mL »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2006_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2006_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2006_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.885,
+  "mots_retrouves_ocr": 0.961,
+  "mots_exacts_ocr": 0.94,
+  "mots_compares": 646,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR, relu sur l'image",
+   "nombres absents de l'OCR relus sur gros plan : pKa du tableau, 50cm³, V=15mL, numéros 1.1 et 1.3 (police différente), indices 94 et 238 du plutonium, 10^-27 et 10^-19"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 5 : le nucléide est imprimé avec les indices inversés (94 en haut, 238 en bas), gardé tel quel",
+   "exercice 4 question 3.2 : le barème est coupé au bord droit de la page, lu « (0,5 » puis [?]",
+   "exercice 3 : unité imprimée « m/s^-2 », gardée",
+   "coquilles du sujet gardées : « Couple acid/base », « carbones », « obtenue », « S.I e », « correspondante », « coté », « (0,5pt » sans parenthèse fermante",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2006_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2006_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2006_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.84,
+  "mots_retrouves_ocr": 0.971,
+  "mots_exacts_ocr": 0.955,
+  "mots_compares": 687,
+  "ecarts_relus": [
+   "nombres absents de l'OCR relus sur gros plan : 2,1V, t2=55mn, graduations des figures (0 à 60 mn",
+   "15 mV, 30, 40, 70, 80 ms",
+   "2V et 2,5ms)",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages)",
+   "exercice 1 : C2 imprimé « 2.10^{2-} mol/L » (exposant mal placé, probablement 10^-2), gardé tel quel",
+   "exercice 4 question 2.2 : un caractère non affiché (carré vide) entre t et [0",
+   "20ms], probablement ∈, marqué [?]",
+   "exercice 4 : « 5.10-2A » imprimé sans exposant, gardé tel quel",
+   "le texte renvoie à « fig 1 » en 2.1 comme dans le sujet",
+   "fig 2 de l'exercice 5 : sensibilités lues en bas à gauche de l'oscillogramme, petites mais lisibles (2V",
+   "2,5ms)",
+   "coquilles du sujet gardées : « dévient », « crée », « coté », « force électromagnétique induite », « fréquences N variables », « (φ de l'intensité », « R, r, l »",
+   "barème partiel imprimé dans le sujet, gardé"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2007_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2007_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2007_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.915,
+  "mots_retrouves_ocr": 0.978,
+  "mots_exacts_ocr": 0.968,
+  "mots_compares": 588,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : zones de virage (6.2–7.6",
+   "3.1–4,4",
+   "8–10), 2,5.10^-2, 2.4 présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 2 : la formule de la 3-méthylbutan-2-one est dessinée en développé (C=O et CH3 en dessous), écrite en ligne CH3-CO-CH(CH3)-CH3",
+   "un barème est coupé au bord droit (« (0, »), il n'appartient pas au texte",
+   "exercice 1 : « H30+ » imprimé avec le chiffre 0, lu H3O+",
+   "tableau des zones de virage imprimé sans tiret, tiret ajouté",
+   "exercice 3 : « Epe = a V² + b » et « Epe= - 0,1 V² + 2,5.10-2 » écrits en formule",
+   "coquilles du sujet gardées : « pH=13.6 », « pH=f(t) », « Ven fonction », « hydrocarbure.pt) », « (pt) », « est située au dessus ... se trouve »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2007_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2007_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2007_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.873,
+  "mots_retrouves_ocr": 0.976,
+  "mots_exacts_ocr": 0.968,
+  "mots_compares": 694,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,25pt, B=1,5.10^-4 T, e=1,6.10^-19, m=9,1.10 kg, 1.4, application numérique de la fig1 (m=0,2kg",
+   "ℓ=1,5m) présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 4 : masse de l'électron imprimée « m = 9,1.10 kg » sans exposant, marquée [?] (l'exposant n'est pas dans le PDF)",
+   "exercice 1 : un barème « (0,75pt) » imprimé sous le graphe, rattaché à la question 2.2",
+   "exercice 4 : charge imprimée « 1,6.10- » en fin de ligne puis « 19C », lue 1,6.10^-19",
+   "coquilles du sujet gardées : « 0, 75 mol », « ci- contre », « 1.1Dire », « obtenu », « crée », « coté », « 2.2 2 » écrit 2.2.2, « correspondantes »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2008_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2008_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2008_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.903,
+  "mots_retrouves_ocr": 0.97,
+  "mots_exacts_ocr": 0.959,
+  "mots_compares": 627,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : valeurs des tableaux (11,1",
+   "13",
+   "10,6",
+   "8,2",
+   "9,22",
+   "10,7) et cotes de l'enregistrement (21,6",
+   "37,8",
+   "57,6) relues une à une, 1,77V, t=0,03s, 2.3, exposants -19/-27 présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 1 : « H202 » et « l,25.10-1 » imprimés avec le chiffre 0 et la lettre l, lus H2O2 et 1,25",
+   "un barème est coupé au bord droit après la question 1 (« ( »), il n'appartient pas au texte",
+   "exercice 2 : numéros collés au texte dans le sujet (« 1.1Classer », « 1.2En », « 2.2Calculer », « 2.3Identifier ») : espace ajoutée",
+   "coquilles du sujet gardées : « coté », « deB' »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2008_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2008_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2008_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.914,
+  "mots_retrouves_ocr": 0.966,
+  "mots_exacts_ocr": 0.964,
+  "mots_compares": 582,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,6 de l'axe du graphe, 0.5pt, G=6,67.10^-11, 5,98.10^24 présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 2 : « 1L'acide nitrique » imprimé sans espace (numéro 1 collé), espace ajoutée",
+   "pH imprimé « pH=l,5 » (lettre l), lu 1,5",
+   "exercice 5 : la fréquence de résonance (vers 90 Hz) et les axes de la fig3 sont lus approximativement sur un scan peu net, seulement dans la description de figure",
+   "coquilles du sujet gardées : « obtient-t-on », « dinitrophénilhydrazine », « cela?' », « crée », « dévient », « 4.3Déterminer », « ou k »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2009_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2009_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2009_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.877,
+  "mots_retrouves_ocr": 0.956,
+  "mots_exacts_ocr": 0.944,
+  "mots_compares": 519,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,25 T du graphe 2, 2.2, 2.3, en-tête",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 3 : puissance de 10 de l'axe Ec du graphe (fig2) illisible, marquée [?]",
+   "exercice 3 : « 1. 2 Une fois arrivée en C » numéroté ainsi dans le sujet (sans doute 2), gardé",
+   "exercice 1 : « D.N.P.II » imprimé pour D.N.P.H, lu D.N.P.H",
+   "parenthèse orpheline en fin de question 2 gardée",
+   "coquilles du sujet gardées : « fonction.Préciser », « M(0) », « 1g/moL », « S1S2 » sans indice",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2009_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2009_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2009_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.903,
+  "mots_retrouves_ocr": 0.973,
+  "mots_exacts_ocr": 0.963,
+  "mots_compares": 677,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : ℓ=1,5cm (imprimé « l= l,5cm »), 13,9mL, 3.10^-2 T, 3.3, 50√3, exposants -19/-27 présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 5 : facteurs d'échelle des axes de la Fig2 trop petits, marqués [?]",
+   "exercice 1 : deux questions numérotées « 1.3 » dans le sujet, gardées",
+   "exercice 4 : la ligne « 3.2 (sinα = tanα = α(rad)) » est la fin de la phrase de 3.1 coupée par la mise en page, rattachée à 3.1",
+   "numéro « 3 En fait » écrit « 3. En fait » pour que la partie 3 soit reconnue",
+   "numéros collés au texte dans le sujet (« 2.1Quelle », « 3.2Calculer », « 3.1Calculer », « 3.3Calculer ») : espace ajoutée après le numéro",
+   "un barème est coupé au bord droit des pages 2 et 3 (« (0, »), il n'appartient pas au texte",
+   "coquilles du sujet gardées : « cosigné », « Exercice 2 ) », « Quelle sont », « (1pt » sans parenthèse fermante, « sont produit », « leurs permet », « te trou B », « mp=l,67 » lu 1,67",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2010_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2010_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2010_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.829,
+  "mots_retrouves_ocr": 0.977,
+  "mots_exacts_ocr": 0.95,
+  "mots_compares": 644,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 1,77V (imprimé « l,77V »), 2.8, 2.9, numéros atomiques 81 et 83 du tableau, 6 de l'axe du graphe présents",
+   "accord OCR plus bas à cause des formules en image et des titres en police décorative",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (4 pages, texte saisi)",
+   "exercice 1 : formules imprimées avec la lettre O remplacée par le chiffre 0 (« H20 », « H30+ ») et « l2 » pour I2, lues H2O, H3O+, I2",
+   "exercice 3 : rayon imprimé « r=l cm » (lettre l), gardé",
+   "exercice 4 : numérotation du sujet gardée (2.1 à 2.3, puis « 2 Soit », 2.7 à 2.10)",
+   "exercice 5 : « 2 A l'équilibre » puis 1.1 à 1.4, gardé",
+   "coquilles du sujet gardées : « pectrophotomètre », « crée », « postions », « ci desous », « (0,i) »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2010_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2010_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2010_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.971,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.983,
+  "mots_compares": 649,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : numéros de questions imprimés en petits caractères (1.5, 1.6, 2.1 à 2.6), 0,1mol, 4,2 présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 1 : questions numérotées 1.4, 1.5, 1.6 dans le sujet (pas de 1.1 à 1.3), numérotation gardée",
+   "exercice 2 : « 1/5 » et un second « 1 » dans le sujet (suite de 1.4), numérotation gardée",
+   "coquilles du sujet gardées : « C6H5COO » sans charge dans le rapport, « 25ml. », « quelque minutes », « butan-l-ol », « milliampèremetre », « éclaires »",
+   "barèmes partiels du sujet gardés"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2011_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2011_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2011_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.934,
+  "mots_retrouves_ocr": 0.985,
+  "mots_exacts_ocr": 0.974,
+  "mots_compares": 815,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,008rad, 0, 64 μm, valeurs de zones de virage (3,1",
+   "3,8",
+   "5,4",
+   "8,2), G = 1.10^-10, HCl présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (4 pages, texte saisi)",
+   "l'en-tête de la page 1 est coupé en haut (série non imprimée, coefficient 8/4 comme la série C)",
+   "numéros de questions collés au texte dans le sujet (« 2.1Déterminer », « 1.3On », « 1.Donner ») : espace ajoutée après le numéro",
+   "exercice 3 : sur le graphe la pente est imprimée « 310^-16 », lue 3.10^-16 comme dans le texte de la question 6.2",
+   "exercice 4 : « T1 = T2 » est imprimé en exposant au-dessus de la ligne",
+   "coquilles du sujet gardées : « Exercice 2) », « maintenu », « Hind/Ind- », « obtenue », « 0, 64 μm »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2011_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2011_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2011_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.919,
+  "mots_retrouves_ocr": 0.98,
+  "mots_exacts_ocr": 0.971,
+  "mots_compares": 615,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 4.3, exposants -19/-27, 23 de Mg présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (3 pages, texte saisi)",
+   "exercice 3 : deux symboles imprimés comme carrés vides (police absente), lus « α » (l'angle α figure sur la fig1 et à la question 1) et « Δt » (durée mesurée)",
+   "exercice 4 : la charge e est donnée sans unité dans le sujet",
+   "coquilles du sujet gardées : « B,. », « chauffe -ballon », « 10m L », « photoélectriqueA », « Oet B », « l_inductance »",
+   "barèmes partiels du sujet gardés (0,5pt, 1pt)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2012_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2012_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2012_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.916,
+  "mots_retrouves_ocr": 0.98,
+  "mots_exacts_ocr": 0.973,
+  "mots_compares": 665,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 7,4g, 9,8m/s², 1,8Ω, 0,5pt, exposants -19/-27, température présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (4 pages, texte saisi)",
+   "exercice 4 : la chambre d'ionisation est notée « Chamre » sur la figure",
+   "coquilles du sujet gardées : « d''éthyle », « 2., Les ions », « positon », « magnétique,la »",
+   "barèmes partiels du sujet gardés (0,5pt, 1pt)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2012_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2012_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2012_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.917,
+  "mots_retrouves_ocr": 0.996,
+  "mots_exacts_ocr": 0.988,
+  "mots_compares": 671,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,4H, 1.1, 2.5, 4.2 présents",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier intitulé « Corrigé des Bacc PC 7e C1 » mais il ne contient que le sujet (4 pages, texte saisi)",
+   "exercice 1 : la flèche de l'équation n'est pas imprimée, marquée [?]",
+   "exercice 3 : puissances de 10 des axes du graphe Ec = f(x²) illisibles, marquées [?]",
+   "questions de l'exercice 1, 2 et 3.1 en puces non numérotées comme dans le sujet",
+   "exercice 4 : « 3. Dans le cas où t>0,2s » suivi de 2.1, numérotation du sujet gardée",
+   "coquilles du sujet gardées : « dévient », « 20Vet », « S'un », « l_axe », « S_ »",
+   "barèmes partiels du sujet gardés (0,5pt, 4pt, 1pt)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2013_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2013_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2013_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.925,
+  "mots_retrouves_ocr": 0.989,
+  "mots_exacts_ocr": 0.98,
+  "mots_compares": 656,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,29W, 3,6, 9,1.10^-31, exposants 7/19/27/31 présents",
+   "mots absents = en-tête décoratif et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 : repère « (O, i, j) » et « Quelle est sa nature » à demi effacés sur le scan, lus d'après les traces",
+   "exercice 3 question 2.3 : fin de ligne « vitesse e[n] » coupée au bord droit, lue « en »",
+   "« On branche » surchargé à la main sur le scan, lu tel quel",
+   "valeur absolue |q| écrite \\lvert q \\rvert (la barre verticale est réservée aux tableaux)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2014_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2014_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2014_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.826,
+  "mots_retrouves_ocr": 0.963,
+  "mots_exacts_ocr": 0.919,
+  "mots_compares": 161,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (scan très granuleux) : néglige, 1.1, 1.2, 4,5pts présents",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercices 1 à 3 déjà corrigés dans content (pc_corriges_bacup) : renvois",
+   "exercice 4 incomplet dans le fichier : l'énoncé annonce une question 3 (induction) qui n'est pas dans les 2 pages du PDF, la fin du sujet manque",
+   "coefficient lu 8/4 (premier chiffre peu net)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2014_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2014_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2014_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.843,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.962,
+  "mots_compares": 808,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : ampèremètre, dérivation, Etablir, modifiant, rad/s, 1.1–1.3, 2.3, 4.1, 4.2 et valeurs des graphiques présents",
+   "Baccalauréat/Mathématiques = pied de page"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 : fin de ligne « tel que DA = L » en partie coupée au haut de la page 2, lue DA = L",
+   "exercice 5 : sur le scan, les lignes 2-3 de l'énoncé et la question 1 sont décalées (« Son » en fin de ligne, « de A » masqué)",
+   "texte remis dans l'ordre de lecture, identique à l'exercice 4 de D 2014 SN",
+   "exercice 3 question 2.2 : liste des variables coupée au bord droit, lue m, L, r, α et g"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2015_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2015_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2015_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.811,
+  "mots_retrouves_ocr": 0.98,
+  "mots_exacts_ocr": 0.944,
+  "mots_compares": 587,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : physiques (en-tête), 1,2g/cm³, R=100Ω, R=18Ω, 6,29g/L, 5.10^-3 présents",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "page 2 tachée (lettres effacées) : mots relus d'après les lettres visibles (Etablir, Quel, Justifier, Donner, induite, intervalles, Soient A, Déterminer, tension, sachant, résistance, Représenter, intervalle, questions, indépendantes, Aux, condensateur, figure2, la valeur)",
+   "exercice 1 : la question finale « Définir la vitesse… » est sans numéro sur le sujet, gardée ainsi",
+   "« H2CO2 » imprimé « H2C02 »",
+   "« Quelle est le nom » et « quelle est de la courbe I » sont des coquilles du sujet, gardées"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2016_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2016_sc_corrige.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2016_sc_corrige.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.896,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.977,
+  "mots_compares": 776,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : oxyder, poids, 0,2, exposants 11/19/27/30, 78uU, 3.3 présents",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "pas de fichier sujet sur le serveur : l'énoncé est lu aux pages 1 et 2 du fichier PC_C_2016_sc_corrige.pdf, qui reproduit le sujet officiel scanné (en-tête, pieds de page Session Complémentaire 2016) avant le corrigé",
+   "coefficient de l'en-tête coupé au bord [?]",
+   "le nombre de masse A de l'isotope est imprimé comme un exposant peu net, lu A",
+   "puces (flèches) de la question 1.2 de l'exercice 5 rendues par •",
+   "« Quelle est le lieu » et « le nombre ces points » sont des coquilles du sujet, gardées"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2016_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2016_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2016_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.898,
+  "mots_retrouves_ocr": 0.986,
+  "mots_exacts_ocr": 0.968,
+  "mots_compares": 784,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : noms, obtient, 65%, 1.2, 40rad/s présents",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 4 question 5.1 : un mot effacé après « l'équation de la » marqué [?]",
+   "exercice 5 question 2.4.2 : indice de Z illisible marqué [?]",
+   "« déphase », « Quelle est des deux tensions » et « Lorsque que » sont des coquilles du sujet, gardées",
+   "exercice 3 identique à l'exercice 3 de D 2016 SN (même énoncé, plus la question 2.3.3)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2017_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2017_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2017_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.925,
+  "mots_retrouves_ocr": 0.986,
+  "mots_exacts_ocr": 0.979,
+  "mots_compares": 629,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,2, valeurs du tableau 3,9/2,5/3,0, exposant -7 et indice M6 présents",
+   "mots absents = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 : questions 1.1 à 1.4 sans titre de partie 1 sur le sujet, gardé tel quel",
+   "« la monté » et « l'autre est faut » sont des coquilles du sujet, gardées",
+   "valeurs de l'enregistrement de l'exercice 3 non relevées (document graphique)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2017_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2017_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2017_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.74,
+  "mots_retrouves_ocr": 0.965,
+  "mots_exacts_ocr": 0.905,
+  "mots_compares": 792,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : nombres 0,01/0,05/0,1/0,25/0,5/2,5/26/30/40/60 présents",
+   "mots absents = descriptions de figures ou mots à lettres effacées relus"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "scan abîmé (lettres effacées, pli vertical) : mots reconstitués à la relecture d'après les lettres visibles : Young, observation, aide, convenable, abscisse, tracer, théoriquement, amplitude du, associe et, un condensateur, D2, alors, courant, Afin, bicourbe, quel dipôle, l'oscilloscope, visualiser, schéma du montage, simultanément les, document, obtenu, déduire, Laquelle des, la réponse, valeurs, expressions",
+   "numéros 2.2 et 2.3 de l'exercice 3 coupés au bord, rétablis d'après la suite",
+   "« à la date t=20min » : chiffres en partie effacés, lus 20 (même texte que D 2017 SN)",
+   "puces (flèches et coches) de l'exercice 5 rendues par •",
+   "« N2S2O3 » (pour Na2S2O3) et « solution du soude » sont des coquilles du sujet, gardées"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2018_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2018_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2018_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.917,
+  "mots_retrouves_ocr": 0.979,
+  "mots_exacts_ocr": 0.972,
+  "mots_compares": 567,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : Mathématiques, 0,55, 2,1, 0,7, 11,1, 30°, indices 01/02 présents",
+   "Baccalauréat = logo",
+   "autres mots absents = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "puces (flèches) de la question 1 de l'exercice 5 rendues par •",
+   "valeurs des graduations de la Fig1 non transcrites (graphique)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2018_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2018_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2018_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.943,
+  "mots_retrouves_ocr": 0.991,
+  "mots_exacts_ocr": 0.981,
+  "mots_compares": 634,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 1,8, 5,28, 16, exposant -11, 4.3 présents",
+   "mots absents = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "aucune"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2019_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_C_2019_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2019_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.96,
+  "mots_retrouves_ocr": 0.995,
+  "mots_exacts_ocr": 0.983,
+  "mots_compares": 644,
+  "ecarts_relus": [
+   "police étroite : 0 lu D et 1 lu I par l'OCR",
+   "nombres du tableau des durées et des données relus un à un sur les captures ×2,5",
+   "tableau relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "légende de la figure 3 (sensibilités) recopiée, imprimée sous l'oscillogramme"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2019_sn": {
+  "date": "2026-12-22",
+  "pdf": "PC_C_2019_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2019_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.946,
+  "mots_retrouves_ocr": 0.997,
+  "mots_exacts_ocr": 0.976,
+  "mots_compares": 672,
+  "ecarts_relus": [
+   "mots absents de l'OCR (final, lui) et nombres 1.1, 1.3, 6,1 et exposants -19, -27 relus sur les captures agrandies (×3 et ×4)",
+   "tableau d'avancement (vide) de l'exercice 1 relu à part",
+   "formules relues"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "titre « EXERCICE 1 » : chiffre surchargé à l'impression (1 et 4 superposés), lu 1",
+   "exposant de e lu -19 (imprimé peu net, ressemble à -15)",
+   "exposant de E lu 4 (×4, peu net)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2020_sc": {
+  "date": "2026-12-22",
+  "pdf": "PC_C_2020_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2020_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.744,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.892,
+  "mots_compares": 601,
+  "ecarts_relus": [
+   "mots absents de l'OCR (diiode, distillée, ressort, série, son) et nombres 2.4, 90 relus sur les captures agrandies",
+   "tableau de l'exercice 1 relu à part",
+   "exposants -11, -2, 24 et formules relus"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "aucune"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2020_sn": {
+  "date": "2026-12-22",
+  "pdf": "PC_C_2020_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2020_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.745,
+  "mots_retrouves_ocr": 0.98,
+  "mots_exacts_ocr": 0.876,
+  "mots_compares": 685,
+  "ecarts_relus": [
+   "mots absents de l'OCR (police cursive mal lue : arrive, carré, intermédiaire, molaire, obtenir, repos, sur, travaux, vecteur) relus sur les captures agrandies",
+   "exposants -19, -31, -4 relus",
+   "tableau de l'exercice 5 relu à part",
+   "formules relues"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 : « masse m » suivi d'une marque peu nette après m (lu m)"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2021_sc": {
+  "date": "2026-12-22",
+  "pdf": "PC_C_2021_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2021_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.964,
+  "mots_retrouves_ocr": 0.994,
+  "mots_exacts_ocr": 0.986,
+  "mots_compares": 505,
+  "ecarts_relus": [
+   "mots de l'en-tête absents de l'OCR relus sur la capture",
+   "nombres du tableau de l'exercice 1 et exposants de l'exercice 3 relus sur capture agrandie",
+   "tableau des ions relu à part",
+   "formules relues"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "aucune"
+  ],
+  "relecteur": null
+ },
+ "PC_C_2021_sn": {
+  "date": "2026-12-22",
+  "pdf": "PC_C_2021_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_C_2021_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.949,
+  "mots_retrouves_ocr": 0.997,
+  "mots_exacts_ocr": 0.986,
+  "mots_compares": 642,
+  "ecarts_relus": [
+   "mots absents de l'OCR (comportant, température) relus sur les captures",
+   "nombres du tableau de l'exercice 2 et du tableau de l'exercice 1 relus à part sur capture agrandie",
+   "formules relues"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "en-tête : série coupée au bord du scan (Mathématiques/T.M[?])",
+   "exercice 3 question 4 : mot « variat[?]s » masqué par une tache",
+   "exposant -2 des concentrations du tableau de l'exercice 1 peu net"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2005_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2005_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2005_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.797,
+  "mots_retrouves_ocr": 0.936,
+  "mots_exacts_ocr": 0.904,
+  "mots_compares": 543,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR",
+   "mots et nombres sous le filigrane relus à fort agrandissement (alcool, absorbe, prises, 0,1s, 0,56mol, M=115g/mol, numéros 1.4, 5.1, 5.2, 10^-19 et 10^-31)",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 8-9), texte saisi avec un filigrane de site en diagonale",
+   "exercice 1 : la courbe est petite",
+   "graduations lues 0,2",
+   "0,4",
+   "0,6 et 0 à 80, la première graduation de l'abscisse ressemble à « 28 » (probablement 20) et l'unité du temps est illisible : [?]",
+   "exercice 1 : « propan-l-ol » imprimé avec un l en 1, puis « propan-1-ol », gardés tels quels",
+   "exercice 3 : B imprimé « 1,5.10-4T » sans exposant, gardé",
+   "coquilles du sujet gardées : « 25C° », « chaine », « p_Ka couple », « de de la réaction », « ladurée », « O' et. O », « crée », « coté », « décrit un demi cercle », « tout l'eau »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2005_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2005_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2005_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.822,
+  "mots_retrouves_ocr": 0.951,
+  "mots_exacts_ocr": 0.914,
+  "mots_compares": 613,
+  "ecarts_relus": [
+   "en-tête hors des bandes OCR, relu sur l'image",
+   "mots couverts par le filigrane relus à fort agrandissement",
+   "descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 2-4), texte saisi avec un filigrane de site en diagonale",
+   "exercice 4 question 3 : « t2 = ls » imprimé, lu comme t2 = 1s (le l et le 1 se confondent dans cette police)",
+   "exercice 2 : la température est imprimée T1 = 373°C, gardée telle quelle (373 K est probable)",
+   "exercice 1 : V_a est imprimé avec un indice qui ressemble à un point, lu « a » d'après le texte",
+   "V_e de même",
+   "coquilles du sujet gardées : « cœfficient », « methyléthyle », « electromagnétique », « Coefficient : 6- »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2006_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2006_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2006_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.896,
+  "mots_retrouves_ocr": 0.964,
+  "mots_exacts_ocr": 0.938,
+  "mots_compares": 450,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane en diagonale) : 50cm³, contient encore, pKa du tableau (3,75",
+   "4,75), 2,4 D.N.P.H, numéro atomique 94, A.N de l'exercice 4 (1,67.10^-27",
+   "1,6.10^-19",
+   "B=0,1T, couverts par le filigrane) présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 20-21), texte saisi avec un filigrane de site en diagonale",
+   "les données de l'exercice 4 sont couvertes par le filigrane et ont été relues à fort agrandissement",
+   "page 2 relue sur une capture enregistrée et agrandie (le navigateur ne gardait plus les gros plans), seconde lecture OCR faite sur l'image agrandie",
+   "coquilles du sujet gardées : « complementaire », « cors B », « 2méthyl butanoïque », « methylamine », « N-méthylethane amide », « aux quels », « coté », « 4, 86 »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2006_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2006_sn_corrige.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2006_sn_corrige.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.829,
+  "mots_retrouves_ocr": 0.958,
+  "mots_exacts_ocr": 0.944,
+  "mots_compares": 568,
+  "ecarts_relus": [
+   "nombres absents de l'OCR relus sur gros plan : 75mL, 2,1V, r=1,3m, N=1000, μ0=4π.10^-7, 0,5T présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "le fichier du sujet de cette épreuve manque sur le serveur : l'énoncé est lu sur les pages 1-2 du fichier corrigé (recueil Annales 2005-2014, pages 15-16), le corrigé commence page 3",
+   "texte saisi avec un filigrane de site en diagonale, mots couverts relus à fort agrandissement",
+   "exercice 2, couple de l'éthylamine : l'indice de H est imprimé flou (5 ou 6)",
+   "5 retenu car le texte nomme l'éthylamine et la question 6 écrit CH3CH2NH3+",
+   "C1 et C2 désignent d'autres grandeurs dans l'exercice 1 et dans l'exercice 2, comme dans le sujet",
+   "coquilles du sujet gardées : « dévient », « en suite », « au tour », « nombre totale », « différence de potentielle », « l'axe Δ soit »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2007_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2007_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2007_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.881,
+  "mots_retrouves_ocr": 0.959,
+  "mots_exacts_ocr": 0.942,
+  "mots_compares": 462,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (gros filigrane en diagonale) : zones de virage (6,2–7,6",
+   "3,1–4,4",
+   "8–10), phénophtaléine, prévoir, émise présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 30-31), texte saisi avec un filigrane de site en diagonale",
+   "chaque mot couvert relu à fort agrandissement",
+   "exercice 1 : tableau des zones de virage imprimé sans tiret (« 6,2 7,6 »), tiret ajouté entre les bornes",
+   "exercice 2 : formule imprimée « CH3-COO CH(CH3)-CH3 », tiret ajouté après COO",
+   "exercice 3 : graphe lu avec la montée jusqu'à 40 ms (graduations 10 et 50 visibles, intervalles [0",
+   "40ms] et [40ms",
+   "50ms] du texte)",
+   "coquilles du sujet gardées : « pH=f(t) » (pour pH=f(V)), « pH=13.6 », « à10A », « a circuler », « 0,54μm m », « 0, 8μm », « parait »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2007_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2007_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2007_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.882,
+  "mots_retrouves_ocr": 0.97,
+  "mots_exacts_ocr": 0.95,
+  "mots_compares": 635,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (gros filigrane en diagonale sur les deux pages) : valeurs du tableau (4,2",
+   "4,8",
+   "4,9), B=0,8T, 3,14s, 4,5g, t=15min, 3.2, 4.3, faible, sauf présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 24-25), texte saisi avec un filigrane de site en diagonale qui recouvre une partie de l'exercice 1, de l'exercice 2 et de l'exercice 3",
+   "chaque mot couvert a été relu à fort agrandissement",
+   "exercice 1 : graduations du graphe lues 0,1 mol et 10 mn seulement",
+   "coquilles du sujet gardées : « 0, 75 mol », « N :16g/mol » (valeur imprimée ainsi), « préciser » en minuscule",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2008_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2008_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2008_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.911,
+  "mots_retrouves_ocr": 0.98,
+  "mots_exacts_ocr": 0.964,
+  "mots_compares": 548,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane, texte en gras, grille de tableau) : valeurs des deux tableaux relues une à une, 0,55V, 1,77V, Ke=10^-14, t=0,03s présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 41-42), texte saisi en gras avec filigrane de site",
+   "en-tête mal mis en page : coefficient « 6 » imprimé au début de la ligne « 6Service des Examens », lu coefficient 6",
+   "titre « Sciences physiques session complémentaire 2008 » en police décorative serrée",
+   "coquilles du sujet gardées : « 3mLd'acide », « 9mLd'une », « 3ml », « Becher », « ajouté »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2008_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2008_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2008_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.921,
+  "mots_retrouves_ocr": 0.986,
+  "mots_exacts_ocr": 0.972,
+  "mots_compares": 567,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : G=6,67.10^-11, 11,5cm³, e=1,6.10^-19 (masqué par le filigrane, valeur habituelle confirmée par la forme des chiffres), exposants 24/27, Cr2O7 2- présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 35-36), texte saisi avec filigrane de site",
+   "exercice 4 : la valeur de e est en partie masquée par le filigrane (« e=1,6.10-19C »)",
+   "lue sur les chiffres visibles",
+   "exercice 1 : formule de l'ion dichromate imprimée « Cr2O7 2- / Cr3+ » avec le 3+ coupé, lue Cr3+",
+   "coquilles du sujet gardées : « obtient-t-on », « dinitrophénilhydrazine », « pH1 », « crée », « distante »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2009_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2009_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2009_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.892,
+  "mots_retrouves_ocr": 0.975,
+  "mots_exacts_ocr": 0.953,
+  "mots_compares": 472,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : 0,15mol, 0,4μm, 0,42μm, x1 = 4,5mm, M(O)=16g/mol, exposant -4 présents",
+   "en-tête décoratif et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 52-53), texte saisi avec filigrane de site",
+   "en-tête « Sciences physiques session complémentaire 2009 » imprimé en police décorative serrée",
+   "coquilles du sujet gardées : « 2-4 D.N.P.H », « ci-contre).On », « observe t-on »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2009_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2009_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2009_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.908,
+  "mots_retrouves_ocr": 0.969,
+  "mots_exacts_ocr": 0.965,
+  "mots_compares": 578,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane, texte en gras) : t=150min, Ka=3,2.10^-4, C9H7O4H, HCl présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 47-48), texte saisi en gras avec filigrane de site",
+   "exercice 2 : formules imprimées en italique « PCl5 », « POCl3 », « HCl » avec l minuscule, lues PCl5, POCl3, HCl",
+   "coquilles du sujet gardées : « choisi.L'équivalence », « d' «Aspirine 500 »»",
+   "barème partiel du sujet gardé (2pt)"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2010_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2010_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2010_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.909,
+  "mots_retrouves_ocr": 0.986,
+  "mots_exacts_ocr": 0.972,
+  "mots_compares": 635,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane et grille du tableau) : valeurs pH du tableau de l'exercice 2 relues une à une, t=0,25s, 1,5.10^-2, 10^-7, note présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 63-64), texte saisi avec filigrane de site",
+   "exercice 4 : les exposants « 10^-2 T » de Bb et Ba sont en partie masqués par le filigrane, lus -2 (signe moins visible sur la vue d'ensemble)",
+   "coquilles du sujet gardées : « complementaire2010 », « abscisse », « crée », « postions », « On fait ajouter »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2010_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2010_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2010_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.923,
+  "mots_retrouves_ocr": 0.984,
+  "mots_exacts_ocr": 0.967,
+  "mots_compares": 568,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane et grille du tableau) : valeurs du tableau de l'exercice 2 relues une à une, a=0,5cm, 2.5, exposants -19/-26, décrit présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 57-58), texte saisi avec filigrane de site",
+   "exercice 3 : le symbole de l'ion est imprimé « A X2- » (nombre de masse A non chiffré, c'est l'inconnue)",
+   "coquilles du sujet gardées : « Donner, l'expression », « en suite », « entre les quelles », « Quelles doivent être les signes », « éclaires », « Quelle est l'état », « M1en », « M2en »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2011_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2011_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2011_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.882,
+  "mots_retrouves_ocr": 0.975,
+  "mots_exacts_ocr": 0.939,
+  "mots_compares": 561,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : 1,4m/s, 8,2, 2.4, 4.2, mais présents",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 73-74), texte saisi avec filigrane de site",
+   "coquilles du sujet gardées : « dansl'eau », « Quel est l'abscisse », « 0, 64 μm »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2011_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2011_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2011_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.898,
+  "mots_retrouves_ocr": 0.965,
+  "mots_exacts_ocr": 0.952,
+  "mots_compares": 608,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane et grille du tableau) : valeurs du tableau de l'exercice 3 (8,5",
+   "33,5",
+   "75",
+   "133",
+   "207,5",
+   "0,06 à 0,30), 1.3, 4.3, exposants -19/-27, 23/24 de Mg, matériel, vide relus sur l'image",
+   "en-tête et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 68-69), texte saisi avec filigrane de site",
+   "exercice 3 question 2.1 : la lettre τ après « intervalles de temps » est masquée par le filigrane, lue par le contexte (τ = 60ms)",
+   "coquilles du sujet gardées : « accélérées », « crée », « coté », « Exercice4 »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2012_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2012_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2012_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.894,
+  "mots_retrouves_ocr": 0.972,
+  "mots_exacts_ocr": 0.944,
+  "mots_compares": 432,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : 1.2, 3.1, 4.1, 4.2, exposants -11/-19, tourne présents",
+   "en-tête décoratif et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 84-85), texte saisi avec filigrane de site",
+   "exercice 1 : formules développées du tableau écrites en ligne",
+   "alcool a lu CH3-C(CH3)2-CH(OH)-CH3 (« CH3 » et « OH » imprimés côte à côte au-dessus de la chaîne)",
+   "coquilles du sujet gardées : « KMnO4 » imprimé « KMnO4 » avec n en indice, « 0,lmol/L » et « H:lg/mol » (lettre l pour 1), « la quelle », « l'accélérations », « demasse »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2012_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2012_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2012_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.895,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.968,
+  "mots_compares": 564,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : B=0,4T, 1.3, 2.2, 2.3, 15 présents",
+   "en-tête décoratif et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 79-80), texte saisi avec filigrane de site",
+   "exercice 3 question 1.3 : le « C » de « Calculer » est imprimé seul en bout de ligne au-dessus, remis en place",
+   "coquilles du sujet gardées : « Mg^2 », « dévient », « 2O°C »/« 3O°C » (lettre O), « moLL-1 », « sponctuel », « ssur », « dessur », « SConclure », « soù », « celte », « 10Cm »",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2013_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2013_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2013_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.919,
+  "mots_retrouves_ocr": 0.99,
+  "mots_exacts_ocr": 0.972,
+  "mots_compares": 496,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : transmutent, 8.10^-2, 4.2, 4.3, valeurs du tableau (53 à 57) et masses 136,90709u / 136,87511u / 0,00055u présents",
+   "en-tête décoratif et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 95-96), texte saisi avec filigrane de site",
+   "exercice 3 question 4 : nom de l'arc rendu par un symbole illisible dans le PDF, marqué [?] (probablement CE)",
+   "exercice 4 : le numéro 3 de la partie demi-vie est imprimé en fin de ligne de la question 2.3, remis en début de ligne",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2013_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2013_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2013_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.917,
+  "mots_retrouves_ocr": 0.99,
+  "mots_exacts_ocr": 0.982,
+  "mots_compares": 606,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane) : en-tête décoratif (session normale 2013) et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 89-90), texte saisi avec filigrane de site",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2014_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2014_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2014_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.883,
+  "mots_retrouves_ocr": 0.979,
+  "mots_exacts_ocr": 0.951,
+  "mots_compares": 574,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane)",
+   "mots absents = en-tête décoratif et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 106-107) avec un filigrane de site, texte saisi",
+   "exercice 3 : symbole après « cos » non rendu dans le PDF (carré vide), marqué [?] (probablement α)",
+   "exercice 4 : deux questions numérotées 1.2 sur le sujet, gardé tel quel",
+   "unités µm du spectre visible rendues par des carrés dans le PDF, lues µm",
+   "barèmes absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2014_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2014_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2014_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.923,
+  "mots_retrouves_ocr": 0.99,
+  "mots_exacts_ocr": 0.985,
+  "mots_compares": 726,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image (filigrane « www…mr » sur le texte) : 31,11%, 1.2, 2.10^-2, [3,8",
+   "5,4], 4.1, 0,04, 110 min, 200π présents",
+   "mots absents = en-tête en police décorative et descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "fichier tiré du recueil Annales 2005-2014 (pages 99-101) avec un filigrane de site, texte saisi (non scanné)",
+   "exercice 3 : la deuxième partie est numérotée « 2 » sur le sujet (au lieu de 3) alors que ses questions sont 3.1 à 3.3, gardé tel quel",
+   "barèmes des exercices 1, 3 et 4 absents du sujet"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2015_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2015_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2015_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.92,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.964,
+  "mots_compares": 336,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : transversale, 3.3, C3H8O (indice 8), coefficient 7 présents",
+   "graduations et figure = descriptions"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "exercice 2 : numéro de la dernière question effacé au scan, marqué [?]",
+   "exercice 4 : lettres effacées (corde, Indiquer, Expliquer, transversale, Déterminer, longueur) relues d'après les lettres visibles",
+   "« 36, 36% » recopié tel quel (36,36 %)"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2015_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2015_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2015_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.874,
+  "mots_retrouves_ocr": 0.994,
+  "mots_exacts_ocr": 0.974,
+  "mots_compares": 626,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 1.4, C5H12O (indice 12), 10.10^-3 et 50 min présents",
+   "mots absents = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 2 : bord gauche du scan coupé sur dix lignes",
+   "début de mots (à l'instant, déduire, de l'ester, l'instant, Masse, courbe, matière, et, entre) et numéros 2, 2.1, 2.2 rétablis d'après les lettres visibles et la suite du sujet",
+   "« H2CO2 » imprimé « H2C02 »",
+   "« sorte entre B et C » et « la formules semi- développée » sont des coquilles du sujet, gardées",
+   "valeurs des courbes non relevées (graphiques)"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2016_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2016_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2016_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.784,
+  "mots_retrouves_ocr": 0.974,
+  "mots_exacts_ocr": 0.922,
+  "mots_compares": 463,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : ajoutait, permettant, portant, produisent, restant, 31,25, 40Hz, 2.10^-4 lus à l'image (lettres effacées)",
+   "en-tête imprimé illisible (session complémentaire 2016 lue au pied de page)",
+   "mots absents restants = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "bord gauche de la page 1 coupé au scan : débuts de mots (sulfurique, oxygénée, différents, restant, la courbe, solution, On mesure, fonction, ion ammonium, acide, précédente, permettant) et numéros des questions rétablis",
+   "numéros 2.1–2.4 de l'exercice 1 et 1.1–1.6, 2.1, 2.2 de l'exercice 2 confirmés par le corrigé officiel (PC_D_2016_sc_corrige.pdf)",
+   "bord droit de l'exercice 4 coupé : fins de mots marquées [?] et barème de l'exercice 4 illisible [?]",
+   "coefficient de l'en-tête illisible [?]",
+   "le deuxième exercice est titré « Exercice 1 (5pt) » sur le sujet, gardé tel quel",
+   "puces (coches) des données de l'exercice 2 rendues par •"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2016_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2016_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2016_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.923,
+  "mots_retrouves_ocr": 0.995,
+  "mots_exacts_ocr": 0.974,
+  "mots_compares": 431,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : établir et 3.1 présents",
+   "zone = description de figure"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 4 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "numéro imprimé « 1.1.1Sur » séparé en « 1.1.1 Sur »",
+   "« Après avoir couper » et « Lorsque que » sont des coquilles du sujet, gardées"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2017_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2017_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2017_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.93,
+  "mots_retrouves_ocr": 0.986,
+  "mots_exacts_ocr": 0.979,
+  "mots_compares": 427,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : arc, 0,04, valeurs des tableaux 3,4/2,0/3,9/2,5/3,0 présentes",
+   "mots absents = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "formules semi-développées du tableau de l'exercice 1 écrites en ligne (C=O noté CO)",
+   "« 2.2 Déduire que A3H est l'acide le plus fort » recopié tel quel",
+   "graphe i(t) de l'exercice 4 décrit sans relever les points",
+   "exercice 3 : numéro imprimé « 1.1 .Etablir » normalisé en « 1.1. Etablir »"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2017_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2017_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2017_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.922,
+  "mots_retrouves_ocr": 0.99,
+  "mots_exacts_ocr": 0.984,
+  "mots_compares": 490,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : 0,05, 0,1, potentiels 2,01/0,54/0,08, indices 6/8 et 60 présents",
+   "mots absents = descriptions de figures"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "« N2S2O3 » (pour Na2S2O3) est une coquille du sujet, gardée"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2018_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2018_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2018_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.84,
+  "mots_retrouves_ocr": 0.991,
+  "mots_exacts_ocr": 0.957,
+  "mots_compares": 463,
+  "ecarts_relus": [
+   "écarts OCR relus sur l'image : aqueuses, couple, quelconque, 0,55, 2,1, indices 01/02 et numéros 2.2/2.3 présents sur le scan"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "valeur 0,55V de E(I2/I-) partiellement couverte par une rature, lue 0,55",
+   "exposant de C3=4.10^-1 lu sur le scan froissé",
+   "valeurs numériques de la Fig1 non transcrites (graphique)"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2018_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2018_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2018_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.976,
+  "mots_retrouves_ocr": 1.0,
+  "mots_exacts_ocr": 0.998,
+  "mots_compares": 467,
+  "ecarts_relus": [
+   "nombres absents de l'OCR (8,8 g",
+   "indice 8 de C4H8O2) relus sur la capture"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "« d'ur _ lame » et « fréquer.ce » du scan lus « d'une lame » et « fréquence » (lettres effacées)",
+   "puces de la question 2 de l'exercice 2 mises sur une ligne séparées par «",
+   "»"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2019_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2019_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2019_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.88,
+  "mots_retrouves_ocr": 0.988,
+  "mots_exacts_ocr": 0.936,
+  "mots_compares": 515,
+  "ecarts_relus": [
+   "police étroite : l'OCR lit souvent 1 comme I, nombres absents relus un à un sur les captures agrandies",
+   "mots absents relus"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 : bord gauche coupé, débuts de lignes marqués [?]",
+   "numéros des questions de l'exercice 3 imprimés « 1. 2. .3. 2.. 3.. » (probablement 1.1 à 1.3 puis 2 et 3 au bord coupé), gardés tels quels",
+   "exposants des masses molaires imprimés peu nets, lus -1",
+   "coefficient absent de l'en-tête"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2019_sn": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2019_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2019_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.969,
+  "mots_retrouves_ocr": 1.0,
+  "mots_exacts_ocr": 0.991,
+  "mots_compares": 450,
+  "ecarts_relus": [
+   "nombres absents de l'OCR (11,1",
+   "exposants -19 et -27",
+   "3.3) relus sur les captures",
+   "tableau descriptif relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 : bord gauche coupé au scan, débuts de lignes et numéros de questions marqués [?]",
+   "exercice 4 déjà corrigé dans content (pc_cinematique) : renvoi"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2020_sc": {
+  "date": "2026-12-23",
+  "pdf": "PC_D_2020_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2020_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.613,
+  "mots_retrouves_ocr": 0.971,
+  "mots_exacts_ocr": 0.799,
+  "mots_compares": 279,
+  "ecarts_relus": [
+   "photo avec ombre et police manuscrite : OCR sur image normalisée (fond divisé)",
+   "mots absents relus sur les captures",
+   "tableau des volumes relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercices 3 et 4 déjà corrigés dans content (pc_cinematique) : renvois",
+   "série et coefficient coupés au bord de la photo"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2020_sn": {
+  "date": "2026-12-22",
+  "pdf": "PC_D_2020_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2020_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.659,
+  "mots_retrouves_ocr": 0.962,
+  "mots_exacts_ocr": 0.8,
+  "mots_compares": 370,
+  "ecarts_relus": [
+   "police manuscrite mal lue par l'OCR (mots exacts 80 %) : tout le texte relu sur les captures agrandies",
+   "tableau des indicateurs relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "exposant de B = 2,25.10^-4 T lu sur une capture ×4, peu net"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2021_sc": {
+  "date": "2026-12-22",
+  "pdf": "PC_D_2021_sc_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2021_sc_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.974,
+  "mots_retrouves_ocr": 0.989,
+  "mots_compares": 456,
+  "ecarts_relus": [
+   "mots absents de l'OCR (en-tête) relus sur les captures",
+   "tableau des conditions initiales relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "figure (courbes n(alcool) = f(t)) non reproduite"
+  ],
+  "relecteur": null
+ },
+ "PC_D_2021_sn": {
+  "date": "2026-12-22",
+  "pdf": "PC_D_2021_sn_sujet.pdf",
+  "source": "https://bac.radar-mr.com/api/bac/annales-pc/pdf/PC_D_2021_sn_sujet.pdf",
+  "methode": "transcription lue sur l'image du PDF (captures agrandies) ; seconde lecture par OCR tesseract (fra) ; comparaison mot à mot (mot retrouvé : identique ou très proche, ratio ≥ 0,75, l'OCR lisant mal certaines polices) ; mots et nombres absents de l'OCR relus sur une capture agrandie ; tableaux et formules relus à part (l'OCR les lit mal)",
+  "accord_ocr": 0.857,
+  "mots_retrouves_ocr": 0.96,
+  "mots_exacts_ocr": 0.929,
+  "mots_compares": 453,
+  "ecarts_relus": [
+   "mots absents de l'OCR relus sur les captures (en-tête et formules surtout)",
+   "m = 40g lu 402 par l'OCR, relu 40g",
+   "tableau des conditions initiales relu à part"
+  ],
+  "tableaux_relus": true,
+  "incertitudes": [
+   "exercice 3 déjà corrigé dans content (pc_cinematique) : renvoi",
+   "photo de la page déformée",
+   "« diode » et « On constante » sont des coquilles du sujet, gardées"
+  ],
+  "relecteur": null
+ }
+}
