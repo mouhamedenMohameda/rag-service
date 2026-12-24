@@ -40,3 +40,15 @@ def appliquer(corrections: dict[str, dict]) -> dict[str, dict]:
             item["anciens"] = [*item.get("anciens", []), ancien]
         item["correction"] = nouveau
     return corrections
+
+
+def anciennes_figures(enonces: dict[str, dict]) -> None:
+    """Déclare en version antérieure (« anciens », voir load_enonces.py) l'énoncé
+    d'avant le passage des figures de JPG à WebP : sans cela, un énoncé déjà en
+    base avec les .jpg est pris pour une retouche et sa correction est refusée."""
+    for item in enonces.values():
+        versions = [item["enonce"], *item.get("anciens", [])]
+        for v in versions:
+            jpg = v.replace(".webp)", ".jpg)")
+            if jpg != v and jpg not in versions:
+                item.setdefault("anciens", []).append(jpg)
