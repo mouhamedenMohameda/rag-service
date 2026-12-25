@@ -1,5 +1,5 @@
 {
- "note": "Verdicts relus à la main (25/12/2026) sur les signaux de scripts/manques_cours.py. Un verdict remplace le statut calculé par les motifs. Cours = dossiers des sources LaTeX des cours BacUp ; n = numéro de la notion dans le cours. « notions_fines » : notions plus fines qu'un savoir-faire, trouvées en cherchant les mots des énoncés absents des cours, puis relues.",
+ "note": "Verdicts relus à la main (25/12/2026) sur les signaux de scripts/manques_cours.py. Un verdict remplace le statut calculé par les motifs. Cours = dossiers des sources LaTeX des cours BacUp ; n = numéro de la notion dans le cours. « notions_fines » : notions plus fines qu'un savoir-faire, trouvées en cherchant les mots des énoncés absents des cours, puis relues. « fiches » : notions du cours à donner au correcteur pour un savoir-faire, fixées à la main quand les motifs choisissent mal (elles passent devant le calcul).",
  "verdicts": {
   "math.fn.algebre": {
    "statut": "dans un autre cours",
@@ -173,6 +173,77 @@
     ],
     "note": "Absentes du cours de neurophysiologie ; repérées par les mots des énoncés absents du cours, pas par un savoir-faire."
    }
+  ]
+ },
+ "fiches": {
+  "math.cx.equation-2": [
+   "complexes#10",
+   "complexes#9"
+  ],
+  "math.cx.lieux": [
+   "complexes#13",
+   "complexes#4"
+  ],
+  "math.fn.position-courbes": [
+   "etude#4"
+  ],
+  "math.fn.lecture": [
+   "etude#1",
+   "etude#7"
+  ],
+  "math.fn.variations": [
+   "etude#1"
+  ],
+  "math.su.variations": [
+   "suites#1"
+  ],
+  "math.su.terme": [
+   "suites#2",
+   "suites#3",
+   "suites#5"
+  ],
+  "math.le.derivee": [
+   "logexp#4",
+   "logexp#10"
+  ],
+  "math.in.aire": [
+   "integration#4",
+   "integration#5"
+  ],
+  "math.pr.variable": [
+   "probabilites#5"
+  ],
+  "math.si.iterees": [
+   "similitudes#6"
+  ],
+  "math.co.lieu": [
+   "coniques#7",
+   "coniques#1"
+  ],
+  "svt.gen.monohybridisme": [
+   "svt-genetique#4",
+   "svt-genetique#5"
+  ],
+  "svt.rep.hormones-femme": [
+   "svt-reproduction#5",
+   "svt-reproduction#4"
+  ],
+  "pc.newton.mouvement-circulaire": [
+   "pc-newton#6"
+  ],
+  "pc.oscillateurs.energie": [
+   "pc-oscillations#4"
+  ],
+  "pc.photo.energie-cinetique": [
+   "pc-lumiere#4",
+   "pc-lumiere#3"
+  ],
+  "math.le.proprietes": [
+   "logexp#1",
+   "logexp#7"
+  ],
+  "math.ar.numeration": [
+   "arithmetique#9"
   ]
  }
 }
