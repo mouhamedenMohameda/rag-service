@@ -90,7 +90,7 @@ _SRC_MATHS = re.compile(r"\(corrigé officiel (bac-c-20(?:0\d|10)-s[nc]-math-ex\
 
 
 def _exemples_maths():
-    out = [(k, v[1]) for k, v in mc.PAIRES.items() if "corrigé officiel bac-" in v[1]]
+    out = [(k, v[1]) for k, v in mc.PAIRES.items() if "corrigé officiel bac-" in v[1] and "-math-ex" in v[1]]
     out += [(rx, ex) for rx, _l, ex in mc.MOTIFS["math"] if ex]
     return out
 
@@ -114,12 +114,40 @@ def test_exemples_maths_officiels_existent(k, ex):
     assert re.search(rf"\*\*{re.escape(head)}\.", corr[eid]["correction"]), (eid, label)
 
 
+_SRC_PC = re.compile(r"\(corrigé officiel (bac-[cd]-20\d\d-s[nc]-pc-ex\d+), ([^)]+)\)$")
+
+
+def _exemples_pc():
+    out = [(k, v[1]) for k, v in mc.PAIRES.items() if "corrigé officiel bac-" in v[1] and "-pc-ex" in v[1]]
+    out += [(rx, ex) for rx, _l, ex in mc.MOTIFS["pc"] if ex]
+    return out
+
+
+@pytest.mark.parametrize("k, ex", _exemples_pc(), ids=lambda x: str(x)[:30])
+def test_exemples_pc_officiels_existent(k, ex):
+    """Un exemple de PC « corrigé officiel » vient d'un corrigé transcrit des
+    annales de l'IPN (content/pc_corriges_AAAA.py), et la question y est corrigée."""
+    import importlib
+
+    import habitudes_correcteurs as hc
+
+    m = _SRC_PC.search(ex)
+    assert m, ex
+    eid, q = m.groups()
+    assert hc._pc_origines().get(eid) is True, eid
+    mod = importlib.import_module(f"pc_corriges_{eid.split('-')[2]}")
+    corr = mod.CORRECTIONS[eid]
+    assert not corr["note"].startswith("Corrigé BacUp"), eid
+    head = q.split(",")[0].strip().split(".")[0]
+    assert re.search(rf"\*\*{re.escape(head)}[.)]", corr["correction"]), (eid, q)
+
+
 # ─── Méthode servie par la matière ──────────────────────────────────────────
 
 def test_principes_par_matiere():
-    assert len(mc.principes("math")) == 5 and len(mc.principes("svt")) == 5
-    assert mc.principes("pc") == [] and mc.principes(None) == []
-    assert all(len(l) < 260 for m in ("math", "svt") for l in mc.principes(m))
+    assert all(len(mc.principes(m)) == 5 for m in ("math", "svt", "pc"))
+    assert mc.principes(None) == [] and mc.principes("autre") == []
+    assert all(len(l) < 260 for m in ("math", "svt", "pc") for l in mc.principes(m))
     # la SVT ne reçoit aucun vocabulaire de maths ou de PC, et inversement
     svt = " ".join(mc.principes("svt"))
     assert "⟹" not in svt and "bijection" not in svt
@@ -149,9 +177,12 @@ def test_motifs_maths_en_premier(texte, debut):
     assert lines and lines[0].startswith(debut), lines
 
 
-def test_motifs_seulement_en_maths():
+def test_motifs_par_matiere():
     assert mc.motif_lines("Calculer la limite de la vitesse", "pc") == []
     assert mc.motif_lines("Calculer la limite", None) == []
+    assert mc.motif_lines("Déterminer le réactif limitant", "math") == []
+    pc = mc.motif_lines("Déterminer le réactif limitant puis lire l'amplitude sur l'oscillogramme.", "pc")
+    assert pc[0].startswith("Réactif limitant") and pc[1].startswith("Lecture d'un oscillogramme")
 
 
 # ─── /catalog/questions : la SVT reçoit sa méthode ──────────────────────────
@@ -181,6 +212,19 @@ def test_catalog_maths_principes_et_motifs(bank):
     assert res["methode"][0].startswith("Bijection") and res["methode"][1].startswith("Limite")
 
 
-def test_catalog_pc_sans_principes_propres(bank):
-    res = qb.match_questions("1) Écrire l'équation de la réaction.\n2) Calculer la vitesse.", "C", "pc", bank=bank)
-    assert res["principes"] == []
+def test_catalog_pc_principes_et_motifs(bank):
+    res = qb.match_questions("1) Écrire les demi-équations des couples redox.\n2) Déterminer le réactif limitant.", "C", "pc", bank=bank)
+    assert res["principes"] == mc.principes("pc")
+    assert res["methode"][0].startswith("Réactif limitant") and res["methode"][1].startswith("Oxydoréduction")
+
+
+@pytest.mark.parametrize("chapitre, debut", [
+    ("Radioactivité et réactions nucléaires", "Radioactivité"),
+    ("Ondes mécaniques", "Ondes"),
+    ("Induction et auto-induction électromagnétique", "Induction"),
+    ("Circuits RLC (Régime transitoire et sinusoïdal)", "Circuit RLC"),
+    ("Mouvements dans des champs uniformes", "Force dans un champ"),
+])
+def test_lignes_chapitre_pc(chapitre, debut):
+    lines = mc.methode_lines(["calculer"], chapitre, "pc")
+    assert lines[-1].startswith(debut), lines
