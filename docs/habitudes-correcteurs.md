@@ -213,7 +213,7 @@ N montre que … », « On constate que … », « …, donc … », « Il s'agi
   nommée : « ΣF⃗ext = ma⃗ » (« = ma⃗ » dans 96 réponses), « ΔEc = ΣW », « C_A·V_A = C_B·V_B » ;
   puis l'expression littérale, puis la valeur avec son unité (76 % des calculs
   de l'IPN ont une unité ; « ≈ » dans 36 %). « Application numérique : » est rare
-  (2 %).
+  (2 %). Le résultat est arrondi au nombre de chiffres significatifs des données.
   > En appliquant le théorème de l'énergie cinétique au solide S : ½MV² = Mgh ⟹ V = √(2gh) = √(2 × 10 × 0,1) ≈ 1,4 m/s. (C 2003 SC, ex. 3, 3.1)
 - **Enchaînement par ⟹** (41 % des réponses) et « d'où » ; presque jamais
   « référentiel galiléen » ni « bilan des forces » écrits en toutes lettres.

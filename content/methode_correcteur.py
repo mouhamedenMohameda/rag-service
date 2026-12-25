@@ -50,7 +50,7 @@ PRINCIPES_MATIERE: dict[str, list[str]] = {
     ],
     "pc": [
         "Comme le corrigé officiel : une réponse par question, en 1 à 3 lignes, sans introduction ni rappel de cours.",
-        "Calcul : la relation écrite (ΣF⃗ext = ma⃗, ΔEc = ΣW, C_A·V_A = C_B·V_B…), l'expression littérale, puis la valeur avec son unité ; « ≈ » pour une valeur arrondie.",
+        "Calcul : la relation écrite (ΣF⃗ext = ma⃗, ΔEc = ΣW, C_A·V_A = C_B·V_B…), l'expression littérale, puis la valeur avec son unité, arrondie (« ≈ ») au nombre de chiffres significatifs des données.",
         "Les étapes s'enchaînent par ⟹ et « d'où » ; « car » seulement pour une justification demandée.",
         "Équation : l'équation équilibrée seule, ⇌ pour un équilibre (acide ou base faible, estérification), → pour une réaction totale ; demi-équations seulement en oxydoréduction.",
         "Lecture graphique : la valeur lue avec l'échelle (divisions × sensibilité) ou la pente de la tangente, comparée à la valeur calculée si l'énoncé le demande.",
@@ -253,6 +253,11 @@ LIGNES_CHAPITRE: dict[str, str] = {
     "complexes": "Lieu géométrique : « M ∈ Γ ⟺ … » jusqu'à la forme reconnue, puis « Donc Γ est le cercle de centre … et de rayon … » (ou la droite …).",
     "similitudes": "Similitudes : conditions d'existence (points distincts, rapport des distances), puis centre, rapport et angle, notés S(Ω ; k ; θ).",
     "logarithme": "Étude de fonction : ensemble de définition, limites aux bornes et asymptotes, dérivée et son signe, tableau de variations, dans cet ordre.",
+    "nucleaire": "Radioactivité : équation de désintégration avec conservation du nombre de masse A et du nombre de charge Z ; N(t) = N₀e^(−λt), λ = ln 2 / T ; après n périodes, m = m₀/2ⁿ.",
+    "ondes": "Ondes : y_M(t) = y_O(t − θ) avec θ = x/c, puis le terme 2πx/λ ; λ = c/N ; points en phase si d = kλ, en opposition de phase si d = (2k + 1)λ/2.",
+    "induction": "Induction : B = μ₀(N/ℓ)I pour un solénoïde, Φ = NBS cos θ, e = −dΦ/dt, L = μ₀N²S/ℓ ; valeur avec son unité (T, Wb, V, H).",
+    "rlc": "Circuit RLC : Z = √(R² + (Lω − 1/(Cω))²), tan φ = (Lω − 1/(Cω))/R, résonance LCω₀² = 1 ; lecture des oscillogrammes avec les sensibilités.",
+    "champs": "Force dans un champ : ses caractéristiques en tirets (point d'application, direction, sens, intensité), F⃗ = qE⃗ ou F⃗ = qV⃗ ∧ B⃗ ; théorème de l'énergie cinétique pour la vitesse.",
     "integration": "Intégrales : « on pose u, v' ⟹ u', v » pour une intégration par parties ; une aire se donne en u.a. ou en cm².",
 }
 
@@ -272,6 +277,8 @@ _CHAP_KEYS = [
     ("complexes", "complexes"), ("similitudes", "similitudes"),
     ("logarithme", "logarithme"), ("exponentielle", "logarithme"), ("fonctions numeriques", "logarithme"),
     ("integration", "integration"), ("primitive", "integration"),
+    ("radioactivit", "nucleaire"), ("nucleaire", "nucleaire"), ("ondes mecaniques", "ondes"),
+    ("induction", "induction"),
 ]
 
 

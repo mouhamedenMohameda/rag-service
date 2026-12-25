@@ -216,3 +216,15 @@ def test_catalog_pc_principes_et_motifs(bank):
     res = qb.match_questions("1) Écrire les demi-équations des couples redox.\n2) Déterminer le réactif limitant.", "C", "pc", bank=bank)
     assert res["principes"] == mc.principes("pc")
     assert res["methode"][0].startswith("Réactif limitant") and res["methode"][1].startswith("Oxydoréduction")
+
+
+@pytest.mark.parametrize("chapitre, debut", [
+    ("Radioactivité et réactions nucléaires", "Radioactivité"),
+    ("Ondes mécaniques", "Ondes"),
+    ("Induction et auto-induction électromagnétique", "Induction"),
+    ("Circuits RLC (Régime transitoire et sinusoïdal)", "Circuit RLC"),
+    ("Mouvements dans des champs uniformes", "Force dans un champ"),
+])
+def test_lignes_chapitre_pc(chapitre, debut):
+    lines = mc.methode_lines(["calculer"], chapitre, "pc")
+    assert lines[-1].startswith(debut), lines
