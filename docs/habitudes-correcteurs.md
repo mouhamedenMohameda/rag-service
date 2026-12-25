@@ -1,4 +1,4 @@
-# Habitudes des correcteurs du bac mauritanien (maths et SVT)
+# Habitudes des correcteurs du bac mauritanien (maths, SVT, physique-chimie)
 
 Relevé fait le 23/12/2026 pour que le correcteur IA de BacUp rédige comme un
 correcteur du bac : ce qu'il écrit, ce qu'il exige comme justification, ce que
@@ -10,12 +10,14 @@ rapporte chaque point du barème. Les chiffres sont refaits par
 | Matière | Corrigés retenus | Réponses mesurées |
 |---|---|---|
 | Maths | corrigés **officiels de l'IPN**, série C, sessions 2001 à 2010 (recueil « Annales du Baccalauréat National, Mathématiques séries C & TMGM », IPN 2012-2013), transcrits dans `content/corrections_c_2001_2009.py` et `corrections_c_2010_s*.py` | 662 réponses, 62 exercices |
+| Physique-chimie | corrigés **de l'IPN** (recueil « Corrigé des sujets du baccalauréat 7e C 2002-2012 » et « Solution » des Annales D 2005-2014) et **d'enseignants** (fichiers des corrigés 2015-2021 sans restriction d'usage), transcrits dans `content/pc_corriges_AAAA.py` | 1644 réponses (1017 de l'IPN, 627 d'enseignants), 293 exercices |
 | SVT | `content/svt_corriges/` : exercices **officiels** (ministère : D 2015 SN, 2017 SN, 2019 SN, 2022 SN, 2023 SN, 2025 SC) et **non officiels** (corrigés d'enseignants : D 2011, 2013, 2014, 2016, 2018, 2024 et 2025 SN, C 2023 SN, et le recueil D 2000-2010) | 996 réponses (216 officielles, 780 d'enseignants), 189 exercices |
 
 Écartés : tout ce que BacUp a rédigé (corrigés « redige » de SVT,
 `content/corriges_copie/`, corrections de maths C 2011+ et D, rédigées puis
 comparées au corrigé), et les lignes « _Correction : …_ » que BacUp a ajoutées
-aux corrigés d'enseignants. Dans les corrigés de maths, quelques compléments
+aux corrigés d'enseignants. En PC : les corrigés rédigés par BacUp (fichier
+interdisant la modification, ou absent) et les parties « Complément BacUp ». Dans les corrigés de maths, quelques compléments
 rédigés au style du corrigé (signalés dans la note de l'exercice) restent dans
 les comptes ; aucun exemple cité ici n'en vient.
 
@@ -29,7 +31,6 @@ Limites :
 - Aucun des corrigés d'enseignants retenus n'interdit la copie ou la
   modification (vérifié sur leur première page) ; on n'en tire que des
   habitudes générales, aucun texte n'est recopié dans le correcteur.
-- Physique-chimie : à faire quand ses corrigés seront complets.
 
 ## Ce que font tous les correcteurs
 
@@ -201,15 +202,75 @@ N montre que … », « On constate que … », « …, donc … », « Il s'agi
 « Gamètes : … », « Bilan phénotypique : … », « Causes probables : … »,
 « Remède : … ».
 
+## Physique-chimie (IPN et enseignants)
+
+### Rédaction attendue
+
+- **Très court.** 17 mots au milieu pour un calcul (IPN), 8 pour une équation,
+  22 pour un « Montrer » ou « Établir » : une ligne de relation, une ligne de
+  valeur.
+- **La relation d'abord, puis la valeur.** La loi est écrite plutôt que
+  nommée : « ΣF⃗ext = ma⃗ » (« = ma⃗ » dans 96 réponses), « ΔEc = ΣW », « C_A·V_A = C_B·V_B » ;
+  puis l'expression littérale, puis la valeur avec son unité (76 % des calculs
+  de l'IPN ont une unité ; « ≈ » dans 36 %). « Application numérique : » est rare
+  (2 %).
+  > En appliquant le théorème de l'énergie cinétique au solide S : ½MV² = Mgh ⟹ V = √(2gh) = √(2 × 10 × 0,1) ≈ 1,4 m/s. (C 2003 SC, ex. 3, 3.1)
+- **Enchaînement par ⟹** (41 % des réponses) et « d'où » ; presque jamais
+  « référentiel galiléen » ni « bilan des forces » écrits en toutes lettres.
+- **Établir une trajectoire** : projections numérotées (1), (2), t tiré de (1)
+  et remplacé dans (2), l'équation, puis sa nature.
+  > a_x = 0 ⟹ x = V₀t (1) ; a_y = eE/m ⟹ y = ½(eE/m)t² (2) … La trajectoire est un arc de parabole. (D 2005 SC, ex. 3, 2.1.1)
+- **Équations chimiques** seules, équilibrées : ⇌ pour un équilibre (86
+  réponses), → pour une réaction totale ; en oxydoréduction, les couples et
+  leurs demi-équations, puis l'équation-bilan.
+  > Couple H₂O₂/H₂O : H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O ; couple I₂/I⁻ : 2I⁻ → I₂ + 2e⁻. (D 2013 SN, ex. 1, 1)
+- **Définir** : la phrase, la formule et sa lecture graphique.
+  > La vitesse de formation de I₂ est la dérivée de la concentration de I₂ par rapport au temps, V = d[I₂]/dt ; elle correspond au coefficient directeur de la tangente à la courbe. (C 2004 SN, ex. 1, 3.2.1)
+- **Lecture d'un oscillogramme ou d'une courbe** : divisions × sensibilité,
+  puis la comparaison avec la valeur calculée.
+  > e_m = 62,5 mV ; graphiquement e_m = 3 × 21 = 63 mV. (C 2002 SN, ex. 3, 3.2)
+
+### Justifications exigées
+
+- « Justifier » appelle « car » (31 % de ces réponses) et un argument chiffré :
+  « L'acide A₁H est fort, car pH = −log C₁ = 3 : il est totalement dissocié. »
+  (D 2006 SC, ex. 1, 1.2).
+- Réactif limitant : la comparaison des quantités divisées par les
+  coefficients, puis la conclusion (C 2006 SN, ex. 1, 2).
+- Une hypothèse (poids négligeable…) se vérifie par un rapport chiffré.
+
+### Barème
+
+Les sujets de PC impriment souvent les points par question. Au corrigé de
+l'IPN : 0,5 pt ≈ 17 mots, 0,75 pt ≈ 26, 1 pt ≈ 28. Les enseignants écrivent à
+peu près autant (15 mots au milieu pour un calcul).
+
+### Ce qui coûte des points (d'après ce que chaque réponse contient)
+
+- une valeur sans unité, ou une expression littérale absente avant la valeur ;
+- une équation non équilibrée, ou → à la place de ⇌ pour un équilibre ;
+- une trajectoire sans sa nature, des équations horaires sans conditions initiales ;
+- une lecture graphique sans l'échelle utilisée ;
+- un réactif limitant affirmé sans la comparaison.
+
+### Formulations types
+
+« En appliquant le théorème de l'énergie cinétique à … », « ΣF⃗ext = ma⃗ ⟹ … »,
+« En projetant sur l'axe Ox », « d'où », « Application numérique : » (rare),
+« … ≈ … unité », « La trajectoire est un arc de parabole », « graphiquement … »,
+« c'est … qui est le réactif limitant », « L'équation bilan est : … ».
+
 ## Branché dans BacUp
 
 - `content/methode_correcteur.py` : principes par matière (`PRINCIPES_MATIERE`,
   repris dans le prompt du site), forme par type de question de SVT
-  (`SVT_TYPES`) et par chapitre de SVT, couples type × chapitre de maths tirés
-  des corrigés officiels.
+  (`SVT_TYPES`) et par chapitre de SVT, couples type × chapitre de maths et de
+  PC tirés des corrigés officiels, motifs (bijection, limite, récurrence… ;
+  réactif limitant, oscillogramme, oxydoréduction).
 - `question_bank.catalog_questions` : la SVT reçoit maintenant sa méthode
   (types de SVT reconnus par `svt_question_type`).
-- Site (`src/lib/prompts.ts`) : bloc STYLE propre à la matière (maths, SVT) ;
+- Site (`src/lib/prompts.ts`) : bloc STYLE propre à la matière (maths, SVT,
+  physique et chimie) ;
   théorèmes cités par leur nom et leurs hypothèses, comme le corrigé.
 
 ## Chiffres complets
@@ -269,36 +330,36 @@ en SVT).
 | intégration par parties | 0 % |
 | inégalité des accroissements finis | 0 % |
 
-### SVT (officiel ministère + enseignants) : 996 réponses, 189 exercices (non_officiel 780, officiel 216)
+### SVT (officiel ministère + enseignants) : 990 réponses, 188 exercices (non_officiel 774, officiel 216)
 
 | Type | Réponses | Mots (médiane / 90 %) | Lignes (médiane) | « car »/« puisque » | Tableau | Fin la plus fréquente |
 |---|---|---|---|---|---|---|
-| nommer | 305 | 28 / 80 | 1 | 4 % | 0 % | autre 100 %, Donc / D'où … 0 % |
-| genetique | 172 | 44 / 100 | 1 | 9 % | 0 % | autre 99 %, Donc / D'où … 1 % |
-| expliquer | 128 | 48 / 100 | 1 | 6 % | 0 % | autre 100 % |
-| analyser | 98 | 56 / 130 | 1 | 2 % | 0 % | autre 97 %, Donc / D'où … 3 % |
-| autre | 74 | 33 / 75 | 1 | 1 % | 0 % | autre 100 % |
+| nommer | 303 | 28 / 80 | 1 | 4 % | 0 % | autre 99 %, Donc / D'où … 1 % |
+| genetique | 172 | 45 / 100 | 1 | 9 % | 0 % | autre 99 %, Donc / D'où … 1 % |
+| expliquer | 125 | 51 / 100 | 1 | 6 % | 0 % | autre 100 % |
+| analyser | 98 | 58 / 130 | 1 | 3 % | 0 % | autre 97 %, Donc / D'où … 3 % |
+| autre | 74 | 33 / 78 | 1 | 1 % | 0 % | autre 100 % |
 | deduire | 48 | 31 / 94 | 1 | 0 % | 0 % | autre 98 %, Donc / D'où … 2 % |
-| schematiser | 45 | 43 / 82 | 1 | 2 % | 0 % | autre 100 % |
-| legender | 35 | 36 / 70 | 1 | 3 % | 0 % | autre 100 % |
+| schematiser | 44 | 45 / 87 | 1 | 2 % | 0 % | autre 100 % |
+| legender | 35 | 36 / 70 | 1 | 0 % | 0 % | autre 100 % |
 | qcm | 29 | 6 / 12 | 1 | 3 % | 0 % | autre 100 % |
 | hypothese | 24 | 33 / 57 | 1 | 0 % | 0 % | autre 100 % |
 | completer | 16 | 47 / 74 | 1 | 0 % | 0 % | autre 100 % |
-| calculer | 14 | 47 / 63 | 1 | 0 % | 0 % | autre 100 % |
+| calculer | 14 | 51 / 80 | 1 | 0 % | 0 % | autre 100 % |
 | definir | 8 | 32 / 50 | 1 | 0 % | 0 % | autre 100 % |
 
 | Mot de liaison | Pour 1000 mots | % des réponses |
 |---|---|---|
-| « X : Y » (deux-points) | 44.7 | 78 % |
+| « X : Y » (deux-points) | 44.3 | 78 % |
 | flèche → | 5.2 | 5 % |
 | donc | 2.2 | 9 % |
-| soit / c'est-à-dire | 1.6 | 5 % |
+| soit / c'est-à-dire | 1.7 | 5 % |
 | car / puisque | 1.3 | 4 % |
 | alors | 1.1 | 5 % |
 | d'où | 0.4 | 2 % |
-| ainsi | 0.3 | 1 % |
 | on constate / on observe | 0.3 | 1 % |
 | or | 0.2 | 1 % |
+| ainsi | 0.2 | 1 % |
 | conclusion | 0.2 | 1 % |
 | comme | 0.1 | 0 % |
 | d'après | 0.1 | 1 % |
@@ -310,14 +371,62 @@ en SVT).
 | Barème de la question (SVT) | Réponses | Mots (médiane) |
 |---|---|---|
 | non_officiel 0.25 pt | 19 | 16 |
-| non_officiel 0.5 pt | 177 | 27 |
-| non_officiel 0.75 pt | 38 | 39 |
-| non_officiel 1 pt | 326 | 46 |
+| non_officiel 0.5 pt | 174 | 27 |
+| non_officiel 0.75 pt | 37 | 39 |
+| non_officiel 1 pt | 324 | 47 |
 | non_officiel 1.5 pt | 59 | 62 |
-| non_officiel 2 pt | 80 | 87 |
+| non_officiel 2 pt | 80 | 88 |
 | officiel 0.25 pt | 18 | 13 |
 | officiel 0.5 pt | 81 | 18 |
 | officiel 0.75 pt | 19 | 26 |
 | officiel 1 pt | 56 | 24 |
 | officiel 1.5 pt | 16 | 57 |
 | officiel 2 pt | 1 | 65 |
+
+### Physique-chimie (officiel IPN + enseignants) : 1644 réponses, 293 exercices (officiel 1017, non_officiel 627)
+
+| Type | Réponses | Mots (médiane / 90 %) | Lignes (médiane) | « car »/« puisque » | Tableau | Fin la plus fréquente |
+|---|---|---|---|---|---|---|
+| calculer | 624 | 16 / 41 | 2 | 2 % | 2 % | autre 68 %, chaîne ⟹ jusqu'au résultat 28 %, Donc / D'où … 2 % |
+| autre | 211 | 21 / 49 | 1 | 2 % | 3 % | autre 86 %, chaîne ⟹ jusqu'au résultat 9 %, tableau 3 % |
+| montrer | 162 | 24 / 52 | 3 | 8 % | 1 % | autre 65 %, chaîne ⟹ jusqu'au résultat 29 %, Donc / D'où … 4 % |
+| deduire | 152 | 17 / 45 | 2 | 2 % | 2 % | autre 62 %, chaîne ⟹ jusqu'au résultat 36 %, Donc / D'où … 2 % |
+| equation | 141 | 8 / 25 | 1 | 0 % | 0 % | autre 97 %, chaîne ⟹ jusqu'au résultat 1 %, Donc / D'où … 1 % |
+| justifier | 87 | 33 / 65 | 1 | 31 % | 0 % | autre 94 %, chaîne ⟹ jusqu'au résultat 3 %, Donc / D'où … 1 % |
+| nommer | 66 | 18 / 46 | 1 | 2 % | 2 % | autre 88 %, chaîne ⟹ jusqu'au résultat 6 %, Donc / D'où … 5 % |
+| definir | 62 | 35 / 48 | 2 | 3 % | 0 % | autre 90 %, chaîne ⟹ jusqu'au résultat 10 % |
+| preciser_nature | 59 | 26 / 49 | 1 | 3 % | 0 % | autre 92 %, chaîne ⟹ jusqu'au résultat 8 % |
+| tracer | 37 | 38 / 67 | 1 | 0 % | 22 % | autre 95 %, tableau 5 % |
+| qcm | 23 | 27 / 40 | 3 | 4 % | 17 % | autre 74 %, chaîne ⟹ jusqu'au résultat 13 %, tableau 13 % |
+| identifier_courbe | 9 | 33 / 64 | 1 | 33 % | 0 % | autre 67 %, chaîne ⟹ jusqu'au résultat 22 %, Donc / D'où … 11 % |
+| variations | 6 | 33 / 50 | 1 | 0 % | 0 % | autre 100 % |
+| comparer | 5 | 36 / 40 | 3 | 0 % | 20 % | autre 40 %, chaîne ⟹ jusqu'au résultat 40 %, tableau 20 % |
+
+| Mot de liaison | Pour 1000 mots | % des réponses |
+|---|---|---|
+| « X : Y » (deux-points) | 57.7 | 69 % |
+| ⟹ (implique) | 27.7 | 41 % |
+| donc | 7.0 | 14 % |
+| d'où | 6.5 | 14 % |
+| soit / c'est-à-dire | 5.0 | 10 % |
+| flèche → | 4.1 | 6 % |
+| ⟺ (équivaut) | 3.7 | 7 % |
+| d'après | 2.9 | 6 % |
+| car / puisque | 1.9 | 4 % |
+| or | 1.1 | 2 % |
+| comme | 0.9 | 2 % |
+| on constate / on observe | 0.7 | 2 % |
+| on a | 0.6 | 1 % |
+| alors | 0.6 | 1 % |
+| conclusion | 0.2 | 0 % |
+| on pose | 0.1 | 0 % |
+| ainsi | 0.1 | 0 % |
+
+| Barème de la question (PC) | Réponses | Mots (médiane) |
+|---|---|---|
+| officiel 0.25 pt | 4 | 14 |
+| officiel 0.5 pt | 99 | 17 |
+| officiel 0.75 pt | 50 | 26 |
+| officiel 1 pt | 65 | 28 |
+| officiel 1.5 pt | 1 | 93 |
+| officiel 2 pt | 1 | 42 |

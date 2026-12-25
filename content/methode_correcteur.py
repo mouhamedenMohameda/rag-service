@@ -48,6 +48,13 @@ PRINCIPES_MATIERE: dict[str, list[str]] = {
         "Le terme exact du programme (potentiel d'action, phase lutéale, LT4, CMH, rétrocontrôle positif), jamais une périphrase.",
         "Génétique : génotypes avec barre (b+/b vg+/vg ; gènes liés : b+ vg+ // b vg), phénotypes entre crochets [b+ vg+], gamètes avec leurs proportions, bilan comparé aux résultats de l'énoncé.",
     ],
+    "pc": [
+        "Comme le corrigé officiel : une réponse par question, en 1 à 3 lignes, sans introduction ni rappel de cours.",
+        "Calcul : la relation écrite (ΣF⃗ext = ma⃗, ΔEc = ΣW, C_A·V_A = C_B·V_B…), l'expression littérale, puis la valeur avec son unité ; « ≈ » pour une valeur arrondie.",
+        "Les étapes s'enchaînent par ⟹ et « d'où » ; « car » seulement pour une justification demandée.",
+        "Équation : l'équation équilibrée seule, ⇌ pour un équilibre (acide ou base faible, estérification), → pour une réaction totale ; demi-équations seulement en oxydoréduction.",
+        "Lecture graphique : la valeur lue avec l'échelle (divisions × sensibilité) ou la pente de la tangente, comparée à la valeur calculée si l'énoncé le demande.",
+    ],
 }
 
 
@@ -89,8 +96,8 @@ PAIRES: dict[tuple[str, str], tuple[str, str]] = {
         "« n(I⁻) = n₀(I⁻) − 2x, donc v_I⁻ = 2v ≈ 2,73 × 10⁻⁶ mol/min. » (bac-d-2022-sc-pc-ex1, 3.2)",
     ),
     ("definir", "cinetique"): (
-        "Définir en cinétique (vitesse, temps de demi-réaction, facteur cinétique) : la phrase du cours, puis la formule (v = dx/dt).",
-        "",
+        "Définir en cinétique (vitesse, temps de demi-réaction, facteur cinétique) : la phrase du cours, puis la formule (v = dx/dt) et sa lecture graphique (coefficient directeur de la tangente).",
+        "« La vitesse de formation de I₂ est la dérivée de la concentration de I₂ par rapport au temps, V = d[I₂]/dt ; elle correspond au coefficient directeur de la tangente à la courbe. » (corrigé officiel bac-c-2004-sn-pc-ex1, 3.2.1)",
     ),
     ("montrer", "suites"): (
         "Montrer que en suites : partir de u_{n+1} (ou de la récurrence), écrire la relation demandée (u_{n+1} = q·u_n), conclure avec la raison et le premier terme.",
@@ -125,8 +132,8 @@ PAIRES: dict[tuple[str, str], tuple[str, str]] = {
         "« U_m = Z·I_m > U_Rm = R·I_m : la courbe I, de plus grande amplitude, est u_A(t). » (bac-c-2023-sc-pc-ex6, 2.1)",
     ),
     ("justifier", "ph"): (
-        "Justifier en acide-base : une phrase avec l'argument décisif (acide faible car pH > −log C ; à l'équivalence, l'espèce conjuguée présente donne pH < 7 si c'est un acide faible, pH > 7 si c'est une base faible, pH = 7 pour acide fort et base forte). Pas de formule de pH ni de Ka/Kb non demandés.",
-        "« À l'équivalence du dosage d'un acide faible par une base forte, la solution contient la base conjuguée C₂H₅COO⁻ : elle est basique. » (bac-c-2023-sc-pc-ex3, 3.1)",
+        "Justifier en acide-base : une phrase avec l'argument décisif (acide fort car pH = −log C, faible car pH > −log C ; à l'équivalence, l'espèce conjuguée présente donne pH < 7 si c'est un acide faible, pH > 7 si c'est une base faible, pH = 7 pour acide fort et base forte). Pas de formule de pH ni de Ka/Kb non demandés.",
+        "« L'acide A₁H est fort, car pH = −log C₁ = 3 : il est totalement dissocié. » (corrigé officiel bac-d-2006-sc-pc-ex1, 1.2)",
     ),
     ("preciser_nature", "ph"): (
         "Nature de la solution à l'équivalence : l'espèce présente à l'équivalence, puis acide, basique ou neutre, en une phrase.",
@@ -137,12 +144,12 @@ PAIRES: dict[tuple[str, str], tuple[str, str]] = {
         "« [H₃O⁺] = 5 × 10⁻⁴ mol/L, d'où pH = −log(5 × 10⁻⁴) ≈ 3,3. » (bac-d-2024-sc-pc-ex2, 4)",
     ),
     ("calculer", "newton"): (
-        "Calculer en mécanique : système, référentiel galiléen, forces, deuxième loi de Newton projetée sur l'axe, puis la valeur.",
-        "« E = ½·K·X_m² = ½ × 20 × 0,02² = 4 × 10⁻³ J. » (bac-d-2017-sn-pc-ex3, 3)",
+        "Calculer en mécanique : la loi écrite (ΣF⃗ext = ma⃗ projetée sur l'axe, ou théorème de l'énergie cinétique ΔEc = ΣW), l'expression littérale, puis la valeur avec son unité.",
+        "« En appliquant le théorème de l'énergie cinétique au solide S : ½MV² = Mgh ⟹ V = √(2gh) ≈ 1,4 m/s. » (corrigé officiel bac-c-2003-sc-pc-ex3, 3.1)",
     ),
     ("montrer", "newton"): (
-        "Établir (trajectoire, expression) : deuxième loi de Newton, projection, conditions initiales, équations horaires, puis l'expression demandée.",
-        "« x = V_B cos α · t, y = −½gt² + V_B sin α · t, donc y = −g/(2V_B² cos²α)·x² + x tan α. » (bac-d-2020-sn-pc-ex3, 2.1)",
+        "Établir (trajectoire, expression) : la force, ΣF⃗ = ma⃗ projetée, conditions initiales, équations horaires numérotées (1), (2), t éliminé, l'expression, puis la nature de la trajectoire.",
+        "« a_x = 0 ⟹ x = V₀t (1) ; a_y = eE/m ⟹ y = ½(eE/m)t² (2) … y = eU/(2mdV₀²)·x². La trajectoire est un arc de parabole. » (corrigé officiel bac-d-2005-sc-pc-ex3, 2.1.1)",
     ),
     ("montrer", "champs"): (
         "Établir en champ uniforme : force (qE ou qv∧B), deuxième loi de Newton projetée, puis l'expression (r = mV₀/(eB)).",
@@ -210,6 +217,17 @@ MOTIFS: dict[str, list[tuple[str, str, str]]] = {
          "Lieu géométrique : « M ∈ Γ ⟺ … » jusqu'à la forme reconnue, puis « Donc Γ est le cercle de centre … et de rayon … » (ou la droite, la médiatrice …).",
          "« M ∈ Γ₁ ⟺ −MG² + 10 = −10 ⟺ MG = 2√5. Donc Γ₁ est le cercle de centre G passant par C. » (corrigé officiel bac-c-2008-sn-math-ex3, 2.b)"),
     ],
+    "pc": [
+        (r"reactif limitant|melange (initial )?stoechiometrique",
+         "Réactif limitant : comparer n₀/coefficient (ou C₀/coefficient) pour chaque réactif, puis « c'est … qui est le réactif limitant ».",
+         "« Comme [S₂O₈²⁻]₀/1 > [I⁻]₀/2, c'est I⁻ qui est le réactif limitant. » (corrigé officiel bac-c-2006-sn-pc-ex1, 2)"),
+        (r"oscillogramme|oscillographe|oscilloscope|sensibilite|balayage",
+         "Lecture d'un oscillogramme : nombre de divisions × sensibilité (ou × balayage), puis la valeur avec son unité, comparée à la valeur calculée si demandé.",
+         "« e_m = 62,5 mV ; graphiquement e_m = 3 × 21 = 63 mV. » (corrigé officiel bac-c-2002-sn-pc-ex3, 3.2)"),
+        (r"demi.equation|couples? (redox|oxydant)|oxydoreduction",
+         "Oxydoréduction : chaque couple avec sa demi-équation, puis l'équation-bilan sans électrons.",
+         "« Couple H₂O₂/H₂O : H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O ; couple I₂/I⁻ : 2I⁻ → I₂ + 2e⁻. L'équation bilan est : H₂O₂ + 2H⁺ + 2I⁻ → 2H₂O + I₂ » (corrigé officiel bac-d-2013-sn-pc-ex1, 1)"),
+    ],
 }
 _MOTIFS_RX = {m: [(re.compile(rx), line, ex) for rx, line, ex in v] for m, v in MOTIFS.items()}
 
@@ -230,7 +248,7 @@ LIGNES_CHAPITRE: dict[str, str] = {
     "cinetique": "Cinétique : lectures graphiques nommées (palier, tangente), tableau d'avancement, unités mol et mol·L⁻¹·min⁻¹.",
     "probabilit": "Probabilités : nommer chaque événement et donner la valeur exacte (fraction) avant l'arrondi.",
     "ph": "Acide-base : espèces présentes, électroneutralité et conservation de la matière ; pH à 0,1 près.",
-    "newton": "Mécanique : système, référentiel galiléen, bilan des forces, puis la loi utilisée nommée.",
+    "newton": "Mécanique : forces nommées, ΣF⃗ext = ma⃗ (ou ΔEc = ΣW) écrite puis projetée sur les axes ; conditions initiales avant les équations horaires.",
     "organique": "Chimie organique : formules semi-développées et noms systématiques.",
     "complexes": "Lieu géométrique : « M ∈ Γ ⟺ … » jusqu'à la forme reconnue, puis « Donc Γ est le cercle de centre … et de rayon … » (ou la droite …).",
     "similitudes": "Similitudes : conditions d'existence (points distincts, rapport des distances), puis centre, rapport et angle, notés S(Ω ; k ; θ).",

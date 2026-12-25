@@ -37,6 +37,50 @@ from methode_correcteur import question_type_matiere  # noqa: E402
 _MATHS_ID = re.compile(r"^bac-c-20(0[1-9]|10)-s[nc]-math-ex\d+$")
 
 
+_IPN_PC: dict[str, bool] = {}
+
+
+def _pc_origines() -> dict[str, bool]:
+    """eid → vrai si le corrigé de PC vient des annales de l'IPN (d'après le
+    commentaire qui précède son ``_add`` dans content/pc_corriges_AAAA.py)."""
+    if not _IPN_PC:
+        for f in sorted((ROOT / "content").glob("pc_corriges_20*.py")):
+            comment: list[str] = []
+            for line in f.read_text(encoding="utf-8").splitlines():
+                if line.startswith("# ═"):
+                    comment = []
+                elif line.startswith("#"):
+                    comment.append(line)
+                m = re.match(r'_add\(\s*"([^"]+)"', line)
+                if m:
+                    _IPN_PC[m.group(1)] = "IPN" in " ".join(comment)
+    return _IPN_PC
+
+
+def pc_pairs() -> list[dict]:
+    """Corrigés de PC transcrits (content/pc_corriges_AAAA.py) : IPN = officiel,
+    fichiers d'enseignants = non_officiel ; corrigés BacUp et compléments exclus."""
+    import importlib
+
+    out = []
+    ipn = _pc_origines()
+    for f in sorted((ROOT / "content").glob("pc_corriges_20*.py")):
+        mod = importlib.import_module(f.stem)
+        enon = getattr(mod, "ENONCES", {})
+        for eid, v in mod.CORRECTIONS.items():
+            if (v.get("note") or "").startswith("Corrigé BacUp") or eid not in ipn:
+                continue
+            src = "officiel" if ipn[eid] else "non_officiel"
+            _, ps = qb.annale_pairs(v["enonce"], v["correction"])
+            for key, q, a in ps:
+                if "Complément BacUp" in a or not a.strip():
+                    continue
+                out.append({"id": eid, "key": key, "q": q, "a": a, "source": src,
+                            "type": qb.question_type(q),
+                            "chapitre": (enon.get(eid) or {}).get("chapitre") or ""})
+    return out
+
+
 def maths_pairs() -> list[dict]:
     out = []
     for e in qb.load_content_exercises():
@@ -205,18 +249,21 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--exemples", metavar="TYPE")
-    ap.add_argument("--matiere", default="math", choices=["math", "svt"])
+    ap.add_argument("--matiere", default="math", choices=["math", "svt", "pc"])
     a = ap.parse_args()
     m, s_ = maths_pairs(), svt_pairs()
     if a.exemples:
-        for p in (m if a.matiere == "math" else s_):
+        for p in {"math": m, "svt": s_, "pc": pc_pairs()}[a.matiere]:
             if p["type"] == a.exemples:
                 print(f"--- {p['id']} {p['key']} ({p['source']})\nQ: {p['q'][:300]}\nR: {p['a'][:600]}\n")
         return
     sm, ss = stats(m), stats(s_)
     ss["longueur_par_bareme"] = longueur_par_bareme(s_)
+    p_ = pc_pairs()
+    sp = stats(p_)
+    sp["longueur_par_bareme"] = longueur_par_bareme(p_)
     if a.json:
-        print(json.dumps({"maths": sm, "svt": ss}, ensure_ascii=False, indent=1))
+        print(json.dumps({"maths": sm, "svt": ss, "pc": sp}, ensure_ascii=False, indent=1))
         return
     print(markdown("Maths (officiel IPN, C 2001-2010)", sm))
     print("| Justification nommée (maths) | % des réponses |\n|---|---|")
@@ -226,6 +273,11 @@ def main() -> None:
     print(markdown("SVT (officiel ministère + enseignants)", ss))
     print("| Barème de la question (SVT) | Réponses | Mots (médiane) |\n|---|---|---|")
     for k, v in ss["longueur_par_bareme"].items():
+        print(f"| {k} | {v['n']} | {v['mots_median']} |")
+    print()
+    print(markdown("Physique-chimie (officiel IPN + enseignants)", sp))
+    print("| Barème de la question (PC) | Réponses | Mots (médiane) |\n|---|---|---|")
+    for k, v in sp["longueur_par_bareme"].items():
         print(f"| {k} | {v['n']} | {v['mots_median']} |")
 
 
