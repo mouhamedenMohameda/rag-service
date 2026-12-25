@@ -831,7 +831,7 @@ def build_chapters_routers(
             except Exception:  # noqa: BLE001 - la correction se fait alors sans fiches
                 log.exception("fiches de cours indisponibles")
                 fiches = None
-            if fiches and fiches["refs"]:
+            if fiches and (fiches["refs"] or fiches["sans_fiche"]):
                 res["fiches"] = fiches
         return res
 
