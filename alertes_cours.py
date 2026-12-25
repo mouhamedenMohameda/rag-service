@@ -61,6 +61,13 @@ def _cours_du_chapitre(matiere: str) -> dict:
         return {}
 
 
+def cours_de(matiere: str, chapitre: str) -> list[dict]:
+    """Cours BacUp (dossier et PDF de la section « Cours ») du chapitre d'une alerte."""
+    import fiches_cours
+    dossiers = _cours_du_chapitre(matiere).get(chapitre) or []
+    return [{"dossier": d, "pdf": fiches_cours.COURS_PDF[d]} for d in dossiers if d in fiches_cours.COURS_PDF]
+
+
 def _lies(matiere: str) -> set:
     """Savoir-faire qui ont au moins une fiche de cours."""
     try:
@@ -174,7 +181,8 @@ class AlertesStore:
         rows = [a for a in self.load().values()
                 if (not statut or a["statut"] == statut) and (not matiere or a["matiere"] == matiere)]
         rows.sort(key=lambda a: (a["statut"] != "nouvelle", -a["nb_exercices"], a["matiere"], a["chapitre"]))
-        return [{k: v for k, v in a.items() if k != "exercices"} for a in rows]
+        return [{**{k: v for k, v in a.items() if k != "exercices"}, "cours": cours_de(a["matiere"], a["chapitre"])}
+                for a in rows]
 
     def changer_statut(self, aid: str, statut: str) -> Optional[dict]:
         if statut not in STATUTS:

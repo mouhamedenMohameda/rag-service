@@ -36,6 +36,39 @@ from typing import Iterable, Optional
 _ROOT = Path(__file__).resolve().parent
 FICHES = _ROOT / "content" / "fiches_cours.json"
 BUDGET = 800  # tokens
+# Dossier des sources LaTeX → PDF servi par la section « Cours » du site (public/static/cours/).
+COURS_PDF = {
+    "arithmetique": "arithmetique-bacup.pdf",
+    "complexes": "nombres-complexes-bacup.pdf",
+    "coniques": "coniques-bacup.pdf",
+    "equadiff": "equations-differentielles-bacup.pdf",
+    "espace": "geometrie-espace-bacup.pdf",
+    "etude": "etude-de-fonctions-bacup.pdf",
+    "integration": "calcul-integral-bacup.pdf",
+    "limites": "limites-continuite-bacup.pdf",
+    "logexp": "fonctions-ln-exp-bacup.pdf",
+    "pc-acides-bases": "acides-bases-ph-bacup.pdf",
+    "pc-champs": "champs-uniformes-particules-bacup.pdf",
+    "pc-cinetique": "cinetique-chimique-bacup.pdf",
+    "pc-gravitation": "gravitation-satellites-bacup.pdf",
+    "pc-induction": "force-laplace-induction-bacup.pdf",
+    "pc-lumiere": "lumiere-onde-particule-bacup.pdf",
+    "pc-newton": "lois-de-newton-bacup.pdf",
+    "pc-nucleaire": "radioactivite-nucleaire-bacup.pdf",
+    "pc-ondes": "ondes-mecaniques-bacup.pdf",
+    "pc-organique": "chimie-organique-bacup.pdf",
+    "pc-oscillations": "oscillations-mecaniques-bacup.pdf",
+    "pc-rlc": "circuits-rc-rl-rlc-bacup.pdf",
+    "probabilites": "probabilites-bacup.pdf",
+    "similitudes": "similitudes-isometries-bacup.pdf",
+    "stats": "statistique-deux-variables-bacup.pdf",
+    "suites": "suites-numeriques-bacup.pdf",
+    "svt-genetique": "genetique-svt-bacup.pdf",
+    "svt-immunologie": "immunologie-svt-bacup.pdf",
+    "svt-neurophysiologie": "neurophysiologie-svt-bacup.pdf",
+    "svt-regulation": "regulation-milieu-interieur-svt-bacup.pdf",
+    "svt-reproduction": "reproduction-humaine-svt-bacup.pdf",
+}
 ANALYSE = {"limites", "etude", "logexp", "suites", "integration", "equadiff"}
 
 

@@ -24,6 +24,7 @@ def test_ia_et_code_regroupes_par_notion(tmp_path):
     # La rhéobase est plus fine que son savoir-faire (qui a des fiches) : ses mots sont gardés.
     assert notions["rhéobase, chronaxie et temps utile"]["chapitre"] == "Neurophysiologie"
     assert all(a["statut"] == "nouvelle" for a in rows)
+    assert expr["cours"] == [{"dossier": "svt-genetique", "pdf": "genetique-svt-bacup.pdf"}]
 
 
 def test_compteur_par_exercice_et_statuts(tmp_path):
