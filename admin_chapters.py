@@ -437,6 +437,7 @@ def build_chapters_routers(
     api_key: str,
     search_log: Optional["catalog_search.SearchLog"] = None,
     match_store: Optional["exercise_match.ExerciseIndexStore"] = None,
+    reglages_store=None,  # reglages_correcteur.ReglagesStore
 ) -> tuple[APIRouter, APIRouter]:
     admin = APIRouter(prefix="/admin/chapters", tags=["admin-chapters"])
     catalog = APIRouter(prefix="/catalog", tags=["catalog"])
@@ -821,7 +822,18 @@ def build_chapters_routers(
             return False
 
         bank = question_bank.get_bank(json_bac_store)
-        return question_bank.match_questions(body.text, f, m, (), bank=bank, visible=visible)
+        res = question_bank.match_questions(body.text, f, m, (), bank=bank, visible=visible)
+        if reglages_store is not None and reglages_store.load().get("fiches_cours"):
+            # Fiches des cours BacUp utiles à l'exercice (sans IA), pour la consigne du correcteur.
+            import reglages_correcteur
+            try:
+                fiches = reglages_correcteur.fiches_pour(body.text, m, res.get("chapitre"))
+            except Exception:  # noqa: BLE001 - la correction se fait alors sans fiches
+                log.exception("fiches de cours indisponibles")
+                fiches = None
+            if fiches and fiches["refs"]:
+                res["fiches"] = fiches
+        return res
 
     @catalog.get("/annales", dependencies=[Depends(require_key)])
     def browse_annales(
