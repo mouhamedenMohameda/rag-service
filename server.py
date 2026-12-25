@@ -23,6 +23,8 @@ from pydantic import BaseModel, Field
 
 from admin_api import AdminStore, build_admin_router
 from admin_courses import CoursesStore, build_courses_router
+from reglages_correcteur import ReglagesStore, build_reglages_router
+from alertes_cours import AlertesStore, build_alertes_router
 from annales_pc import build_annales_pc_router, default_root as annales_pc_root
 from annales_maths import build_annales_maths_router, default_root as annales_maths_root
 from annales_svt import build_annales_svt_router, default_root as annales_svt_root
@@ -148,6 +150,10 @@ async def lifespan(_app: FastAPI):
     )
     # Empreintes d'exercices (réutilisation des corrections, vérification des annales)
     exercise_index = ExerciseIndexStore(json_path.parent / "exercise_index")
+    # Réglages du correcteur (interrupteur des fiches de cours, éteint par défaut)
+    reglages_store = ReglagesStore(json_path.parent / "correcteur_reglages.json")
+    _app.include_router(build_reglages_router(reglages_store, state.api_key))
+    _app.include_router(build_alertes_router(AlertesStore(json_path.parent / "alertes_cours.json"), state.api_key))
     chapters_admin, catalog_router = build_chapters_routers(
         json_bac_store=store,
         courses_store=courses_store,
@@ -156,6 +162,7 @@ async def lifespan(_app: FastAPI):
         api_key=state.api_key,
         search_log=SearchLog(json_path.parent / "search_log.jsonl"),
         match_store=exercise_index,
+        reglages_store=reglages_store,
     )
     _app.include_router(chapters_admin)
     _app.include_router(catalog_router)

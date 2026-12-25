@@ -1,0 +1,249 @@
+{
+ "note": "Verdicts relus à la main (25/12/2026) sur les signaux de scripts/manques_cours.py. Un verdict remplace le statut calculé par les motifs. Cours = dossiers des sources LaTeX des cours BacUp ; n = numéro de la notion dans le cours. « notions_fines » : notions plus fines qu'un savoir-faire, trouvées en cherchant les mots des énoncés absents des cours, puis relues. « fiches » : notions du cours à donner au correcteur pour un savoir-faire, fixées à la main quand les motifs choisissent mal (elles passent devant le calcul).",
+ "verdicts": {
+  "math.fn.algebre": {
+   "statut": "dans un autre cours",
+   "ou": [
+    "integration n1",
+    "integration n2",
+    "complexes n11"
+   ],
+   "note": "Identifier des coefficients a, b, c : méthode de integration n1 (primitive de forme donnée) et n2 (fractions rationnelles) ; factoriser un polynôme de degré 3 : complexes n11. Rien dans les cours de fonctions."
+  },
+  "math.su.solutions": {
+   "statut": "trop peu traitée",
+   "ou": [
+    "suites n8"
+   ],
+   "note": "Une seule question « Au bac » corrigée (f_n(x) = 0 a une solution U_n, monotonie, limite), sans méthode écrite."
+  },
+  "math.su.seuil": {
+   "statut": "trop peu traitée",
+   "ou": [
+    "logexp n13"
+   ],
+   "note": "Absent du cours de suites ; un seul exemple « à partir de quel entier n a-t-on 2^n > 1000 » dans logexp n13 (notion marquée rare)."
+  },
+  "math.in.elements-simples": {
+   "statut": "couverte",
+   "ou": [
+    "integration n2"
+   ],
+   "note": "Notion « Fractions rationnelles »."
+  },
+  "math.in.changement-variable": {
+   "statut": "hors programme",
+   "ou": [],
+   "note": "Anciens programmes (1 question, C 2012)."
+  },
+  "math.si.configurations": {
+   "statut": "couverte",
+   "ou": [
+    "similitudes n9"
+   ],
+   "note": "Notion « Images, alignements et point fixe »."
+  },
+  "math.ge.figure": {
+   "statut": "couverte",
+   "ou": [
+    "complexes n2"
+   ],
+   "note": "Placer des points : « Le plan complexe : affixes et vecteurs ». Geste de construction plus que notion."
+  },
+  "math.si.par-points": {
+   "statut": "couverte",
+   "ou": [
+    "similitudes n1",
+    "similitudes n7"
+   ],
+   "note": "« La rotation qui envoie deux points sur deux autres » et « La similitude qui envoie A sur A' et B sur B' »."
+  },
+  "math.in.encadrement": {
+   "statut": "couverte",
+   "ou": [
+    "integration n6"
+   ],
+   "note": "Notion « Inégalités et encadrements »."
+  },
+  "math.in.suite-integrales": {
+   "statut": "couverte",
+   "ou": [
+    "integration n8",
+    "suites n10"
+   ],
+   "note": "« Suites d'intégrales » et « Suites définies par une intégrale »."
+  },
+  "math.fn.inegalite": {
+   "statut": "trop peu traitée",
+   "ou": [
+    "limites n3"
+   ],
+   "note": "Une seule ligne de méthode (« pour prouver φ(t) ≥ 0, on étudie φ ») ; aucune notion « comparer f et g en étudiant f − g » alors que 42 questions le demandent."
+  },
+  "math.fn.famille": {
+   "statut": "trop peu traitée",
+   "ou": [
+    "etude n8"
+   ],
+   "note": "Aucune notion sur les familles f_n ou C_m (point commun, positions relatives) ; seule la discussion suivant m (etude n8) s'en approche. Les motifs l'avaient comptée couverte à tort (mots « paramètre », f_n)."
+  },
+  "svt.gen.adn": {
+   "statut": "trop peu traitée",
+   "ou": [
+    "svt-genetique n1"
+   ],
+   "note": "Une figure (quantité d'ADN pendant mitose et méiose) et un « Attention » ; pas de texte sur la réplication, la phase S ni le passage de Q à 2Q."
+  },
+  "svt.gen.cycles": {
+   "statut": "trop peu traitée",
+   "ou": [
+    "svt-reproduction n9"
+   ],
+   "note": "Plantes à fleurs couvertes (QCM 2022-2026) ; cycles haplophasique et diplophasique (champignons, asques, algues : questions 2003-2008) absents."
+  },
+  "pc.rlc.equation-differentielle": {
+   "statut": "couverte",
+   "ou": [
+    "pc-rlc n1",
+    "pc-rlc n2",
+    "pc-rlc n3"
+   ],
+   "note": "Les « À retenir » donnent les équations différentielles RC, RL et LC et leurs solutions."
+  },
+  "pc.nucleaire.datation": {
+   "statut": "absente",
+   "ou": [],
+   "note": "Ni carbone 14 ni datation dans le cours (2 questions, C 2002)."
+  },
+  "svt.gen.expression": {
+   "statut": "absente",
+   "ou": [],
+   "note": "Ni transcription, ni traduction, ni code génétique, ni génie génétique (enzymes de restriction) dans le cours de génétique ; les motifs comptaient à tort des mots isolés (« mutation », « séquence ») de la notion sur l'électrophorèse."
+  },
+  "svt.neu.integration": {
+   "statut": "couverte",
+   "ou": [
+    "svt-neurophysiologie n5",
+    "svt-neurophysiologie n7"
+   ],
+   "note": "« PPSE, PPSI et sommation » et « Le réflexe myotatique »."
+  },
+  "math.su.somme": {
+   "statut": "couverte",
+   "ou": [
+    "suites n4"
+   ],
+   "note": "Notion « Sommes de termes »."
+  },
+  "math.si.image": {
+   "statut": "couverte",
+   "ou": [
+    "similitudes n9",
+    "similitudes n5"
+   ],
+   "note": "« Images, alignements et point fixe » et les méthodes d'écriture complexe."
+  },
+  "pc.gravitation.periode-kepler": {
+   "statut": "couverte",
+   "ou": [
+    "pc-gravitation n2"
+   ],
+   "note": "Troisième loi de Kepler dans le « À retenir » de « Mouvement circulaire uniforme, vitesse, période »."
+  },
+  "math.ge.barycentre": {
+   "statut": "couverte",
+   "ou": [
+    "espace n6",
+    "complexes"
+   ],
+   "note": "Formule αMA² + βMB² = (α+β)MG² + … dans « Sphères et plans définis par des distances » (version espace ; le cours dit que la question est plus fréquente dans le plan) ; barycentre en complexes."
+  }
+ },
+ "notions_fines": {
+  "svt": [
+   {
+    "notion": "Rhéobase, chronaxie et temps utile (excitabilité)",
+    "chapitre": "Neurophysiologie",
+    "questions": 4,
+    "sujets": 3,
+    "exemples": [
+     "bac-c-2017-sc-svt-ex2 q. 3",
+     "bac-c-2018-sc-svt-ex1 q. A.2",
+     "bac-d-2016-sc-svt-ex5 q. B.2"
+    ],
+    "note": "Absentes du cours de neurophysiologie ; repérées par les mots des énoncés absents du cours, pas par un savoir-faire."
+   }
+  ]
+ },
+ "fiches": {
+  "math.cx.equation-2": [
+   "complexes#10",
+   "complexes#9"
+  ],
+  "math.cx.lieux": [
+   "complexes#13",
+   "complexes#4"
+  ],
+  "math.fn.position-courbes": [
+   "etude#4"
+  ],
+  "math.fn.lecture": [
+   "etude#1",
+   "etude#7"
+  ],
+  "math.fn.variations": [
+   "etude#1"
+  ],
+  "math.su.variations": [
+   "suites#1"
+  ],
+  "math.su.terme": [
+   "suites#2",
+   "suites#3",
+   "suites#5"
+  ],
+  "math.le.derivee": [
+   "logexp#4",
+   "logexp#10"
+  ],
+  "math.in.aire": [
+   "integration#4",
+   "integration#5"
+  ],
+  "math.pr.variable": [
+   "probabilites#5"
+  ],
+  "math.si.iterees": [
+   "similitudes#6"
+  ],
+  "math.co.lieu": [
+   "coniques#7",
+   "coniques#1"
+  ],
+  "svt.gen.monohybridisme": [
+   "svt-genetique#4",
+   "svt-genetique#5"
+  ],
+  "svt.rep.hormones-femme": [
+   "svt-reproduction#5",
+   "svt-reproduction#4"
+  ],
+  "pc.newton.mouvement-circulaire": [
+   "pc-newton#6"
+  ],
+  "pc.oscillateurs.energie": [
+   "pc-oscillations#4"
+  ],
+  "pc.photo.energie-cinetique": [
+   "pc-lumiere#4",
+   "pc-lumiere#3"
+  ],
+  "math.le.proprietes": [
+   "logexp#1",
+   "logexp#7"
+  ],
+  "math.ar.numeration": [
+   "arithmetique#9"
+  ]
+ }
+}
