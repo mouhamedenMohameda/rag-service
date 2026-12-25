@@ -293,10 +293,36 @@ def taxonomie(matiere: str):
     return _tax[matiere]
 
 
+def notions_du_chapitre(matiere: str, chapitre: Optional[str]) -> list[dict]:
+    """Liste fermée des savoir-faire d'un chapitre (id, libellé), pour l'étiquette
+    donnée par l'IA à chaque question. Vide sans chapitre."""
+    if not chapitre:
+        return []
+    m = "math" if matiere in ("math", "maths") else matiere
+    tax = taxonomie(m)
+    return [{"id": s.id, "label": s.label} for s in tax.active()
+            if s.chapitre == chapitre and not s.generique]
+
+
+def notions_valides(matiere: str, chapitre: Optional[str], ids: Iterable[str]) -> list[str]:
+    """Garde seulement les identifiants de la liste fermée du chapitre (au plus 2)."""
+    permis = {n["id"] for n in notions_du_chapitre(matiere, chapitre)}
+    out: list[str] = []
+    for i in ids or []:
+        if isinstance(i, str) and i in permis and i not in out:
+            out.append(i)
+    return out[:2]
+
+
 def choisir(matiere: str, questions: Iterable[str], chapitre: Optional[str] = None,
-            budget: int = BUDGET, data: Optional[dict] = None) -> Choix:
+            budget: int = BUDGET, data: Optional[dict] = None,
+            notions: Optional[list] = None) -> Choix:
     """Fiches pour les questions d'un exercice : couvrir le plus de questions possible
-    dans le budget, en préférant les cours du chapitre de l'exercice."""
+    dans le budget, en préférant les cours du chapitre de l'exercice.
+
+    ``notions`` : pour chaque question (même ordre), les savoir-faire choisis par l'IA
+    dans la liste fermée du chapitre. Une question sans étiquette valide garde les
+    mots-clés."""
     data = data or charger()
     m = "math" if matiere in ("math", "maths") else matiere
     tax = taxonomie(m)
@@ -307,7 +333,8 @@ def choisir(matiere: str, questions: Iterable[str], chapitre: Optional[str] = No
     rang: dict[str, int] = {}  # place de la notion dans la liste du savoir-faire (0 : la meilleure)
     sans: list[str] = []
     for i, q in enumerate(questions):
-        for sid in tax.classify(q, chapitre):
+        etiquette = notions_valides(m, chapitre, notions[i]) if notions and i < len(notions) else []
+        for sid in etiquette or tax.classify(q, chapitre):
             s = tax.skills.get(sid)
             if not s or s.generique:
                 continue

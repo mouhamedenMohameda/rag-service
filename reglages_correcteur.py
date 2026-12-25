@@ -71,8 +71,16 @@ def build_reglages_router(store: ReglagesStore, api_key: str):
     return router
 
 
-def fiches_pour(text: str, matiere: Optional[str], chapitre: Optional[str]) -> Optional[dict]:
-    """Fiches de cours pour le texte d'un exercice (sans IA). None sans matière."""
+QUESTION_MAX = 300  # caractères envoyés par question à l'IA qui étiquette
+QUESTIONS_MAX = 25
+
+
+def fiches_pour(text: str, matiere: Optional[str], chapitre: Optional[str],
+                notions: Optional[list] = None) -> Optional[dict]:
+    """Fiches de cours pour le texte d'un exercice (sans IA). None sans matière.
+
+    ``notions`` : savoir-faire choisis par l'IA pour chaque question (même ordre que
+    ``questions`` de la réponse), dans la liste fermée ``liste`` du chapitre."""
     if matiere not in ("math", "pc", "svt"):
         return None
     import fiches_cours
@@ -80,10 +88,16 @@ def fiches_pour(text: str, matiere: Optional[str], chapitre: Optional[str]) -> O
 
     _, sqs = question_bank.split_student(text)
     questions = [q.text for q in sqs if q.kind == "q" and q.text.strip()] or [text]
-    c = fiches_cours.choisir(matiere, questions, chapitre)
+    c = fiches_cours.choisir(matiere, questions, chapitre, notions=notions)
+    etiquetees = sum(1 for i in range(len(questions))
+                     if notions and i < len(notions) and fiches_cours.notions_valides(matiere, chapitre, notions[i]))
     return {
         "texte": c.texte,
         "tokens": c.tokens,
         "refs": [{"ref": f["ref"], "cours": f["cours"], "titre": f["titre"], "tokens": f["tokens"]} for f in c.fiches],
         "sans_fiche": c.sans_fiche,
+        # Pour l'étiquette de l'IA : questions découpées (début) et liste fermée du chapitre.
+        "questions": [q.strip()[:QUESTION_MAX] for q in questions][:QUESTIONS_MAX],
+        "liste": fiches_cours.notions_du_chapitre(matiere, chapitre),
+        "etiquetees": etiquetees,
     }

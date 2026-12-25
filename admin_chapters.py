@@ -303,6 +303,15 @@ class QuestionsBody(BaseModel):
     matiere: Optional[str] = None  # math | pc (physique, chimie acceptés) | svt
 
 
+class FichesBody(BaseModel):
+    text: str = Field(min_length=3, max_length=20000)
+    matiere: str
+    chapitre: Optional[str] = Field(default=None, max_length=200)
+    # Pour chaque question (ordre de « questions » renvoyé avec les fiches), les
+    # savoir-faire choisis par l'IA dans la liste fermée du chapitre.
+    notions: list[list[str]] = Field(default_factory=list, max_length=25)
+
+
 class SearchBody(BaseModel):
     query: str = Field(..., min_length=2, max_length=500)
     filiere: Optional[str] = None  # série du profil, si connue
@@ -831,9 +840,26 @@ def build_chapters_routers(
             except Exception:  # noqa: BLE001 - la correction se fait alors sans fiches
                 log.exception("fiches de cours indisponibles")
                 fiches = None
-            if fiches and (fiches["refs"] or fiches["sans_fiche"]):
+            if fiches and (fiches["refs"] or fiches["sans_fiche"] or fiches["liste"]):
                 res["fiches"] = fiches
         return res
+
+    @catalog.post("/fiches", dependencies=[Depends(require_key)])
+    def fiches_etiquetees(body: FichesBody) -> dict[str, Any]:
+        """Fiches de cours choisies d'après les notions que l'IA a données à chaque
+        question (liste fermée du chapitre) ; une question sans notion valide garde
+        les mots-clés. Vide quand l'interrupteur des fiches est éteint."""
+        if reglages_store is None or not reglages_store.load().get("fiches_cours"):
+            return {}
+        import reglages_correcteur
+        m = _canon_matiere(body.matiere.strip().lower())
+        notions = [[i[:80] for i in q[:5]] for q in body.notions]
+        try:
+            fiches = reglages_correcteur.fiches_pour(body.text, m, body.chapitre, notions)
+        except Exception:  # noqa: BLE001 - la correction garde alors les fiches des mots-clés
+            log.exception("fiches de cours indisponibles")
+            return {}
+        return {"fiches": fiches} if fiches else {}
 
     @catalog.get("/annales", dependencies=[Depends(require_key)])
     def browse_annales(
