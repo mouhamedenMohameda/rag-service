@@ -28,3 +28,23 @@ def test_fiches_sans_exemples():
         for f in notions:
             assert "\\begin{aubac}" not in fc.rendre(f, cours)
             assert fc.tokens(fc.rendre(f, cours)) <= fc.BUDGET
+
+
+def test_notions_de_l_ia_remplacent_les_mots_cles():
+    ch = "Cinématique et lois de Newton"
+    liste = [n["id"] for n in fc.notions_du_chapitre("pc", ch)]
+    assert "pc.newton.deuxieme-loi" in liste and all(i.startswith("pc.newton.") for i in liste)
+    q = ["Calculer la vitesse au point B."]
+    assert [f["ref"] for f in fc.choisir("pc", q, ch).fiches] == ["pc-newton#1"]
+    assert [f["ref"] for f in fc.choisir("pc", q, ch, notions=[["pc.newton.deuxieme-loi"]]).fiches] == ["pc-newton#2"]
+
+
+def test_notion_hors_liste_ou_vide_garde_les_mots_cles():
+    ch = "Cinématique et lois de Newton"
+    q = ["Calculer la vitesse au point B."]
+    attendu = [f["ref"] for f in fc.choisir("pc", q, ch).fiches]
+    for notions in ([["math.cx.calcul"]], [[]], [["inventee"]], []):
+        assert [f["ref"] for f in fc.choisir("pc", q, ch, notions=notions).fiches] == attendu
+    assert fc.notions_valides("pc", ch, ["pc.newton.ressort", "x", "pc.newton.ressort", "pc.newton.mruv",
+                                         "pc.newton.projectile"]) == ["pc.newton.ressort", "pc.newton.mruv"]
+    assert fc.notions_du_chapitre("pc", None) == []

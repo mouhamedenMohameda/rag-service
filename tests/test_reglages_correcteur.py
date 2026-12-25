@@ -22,3 +22,13 @@ def test_fiches_pour_un_exercice():
     assert [r["ref"] for r in f["refs"]][:2] == ["complexes#10", "complexes#13"]
     assert f["tokens"] <= 800 and "Équation du second degré" in f["texte"]
     assert rc.fiches_pour(texte, None, None) is None
+
+
+def test_fiches_pour_donne_questions_et_liste_fermee():
+    texte = "1) Résoudre dans C l'équation z^2 - 2z + 5 = 0.\n2) Déterminer la nature du triangle ABC."
+    f = rc.fiches_pour(texte, "math", "Nombres complexes")
+    assert len(f["questions"]) == 2 and all(len(q) <= rc.QUESTION_MAX for q in f["questions"])
+    assert f["liste"] and all(n["id"].startswith("math.cx.") for n in f["liste"])
+    assert f["etiquetees"] == 0
+    f2 = rc.fiches_pour(texte, "math", "Nombres complexes", [["math.cx.equation-2"], ["hors-liste"]])
+    assert f2["etiquetees"] == 1
