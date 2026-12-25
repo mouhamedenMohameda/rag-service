@@ -282,15 +282,24 @@ def rendre(fiche: dict, cours: str, max_tokens: Optional[int] = None) -> str:
     return "\n".join(lignes)
 
 
+_tax: dict = {}
+
+
+def taxonomie(matiere: str):
+    """Taxonomie des savoir-faire du dépôt (motifs compilés une fois par matière)."""
+    if matiere not in _tax:
+        import savoir_faire as sf
+        _tax[matiere] = sf.Taxonomy(sf.load_base(matiere))
+    return _tax[matiere]
+
+
 def choisir(matiere: str, questions: Iterable[str], chapitre: Optional[str] = None,
             budget: int = BUDGET, data: Optional[dict] = None) -> Choix:
     """Fiches pour les questions d'un exercice : couvrir le plus de questions possible
     dans le budget, en préférant les cours du chapitre de l'exercice."""
-    import savoir_faire as sf
-
     data = data or charger()
     m = "math" if matiere in ("math", "maths") else matiere
-    tax = sf.Taxonomy(sf.load_base(m))
+    tax = taxonomie(m)
     liens = data["savoir_faire"].get(m, {})
     chez = set(data.get("cours_du_chapitre", {}).get(m, {}).get(chapitre or "", []))
     couvre: dict[str, set] = {}  # ref -> questions qu'elle couvre

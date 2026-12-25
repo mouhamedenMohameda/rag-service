@@ -35,6 +35,7 @@ from typing import Optional
 
 STATUTS = ("nouvelle", "corrigee", "faux_signal")
 EXEMPLES_MAX = 10
+EXERCICES_MAX = 5000  # clés d'exercices gardées par alerte pour le compte sans doublon
 _lock = threading.Lock()
 
 
@@ -78,8 +79,8 @@ def _lies(matiere: str) -> set:
 
 
 def _taxonomie(matiere: str):
-    import savoir_faire as sf
-    return sf.Taxonomy(sf.load_base(matiere))
+    import fiches_cours
+    return fiches_cours.taxonomie(matiere)
 
 
 def regrouper(matiere: str, chapitre: Optional[str], manques: list, sans_fiche: list) -> list[dict]:
@@ -161,8 +162,9 @@ class AlertesStore:
                                      "statut": "nouvelle", "exercices": [], "nb_exercices": 0,
                                      "sources": [], "questions": [], "premiere": _now()}
                 if ex not in a["exercices"]:
-                    a["exercices"].append(ex)
-                    a["nb_exercices"] = len(a["exercices"])
+                    if len(a["exercices"]) < EXERCICES_MAX:
+                        a["exercices"].append(ex)
+                    a["nb_exercices"] = a.get("nb_exercices", 0) + 1
                     a.setdefault("exemples", [])
                     if len(a["exemples"]) < EXEMPLES_MAX:
                         a["exemples"].append(exemple)
