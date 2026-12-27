@@ -93,9 +93,12 @@ def _table(m: re.Match) -> str:
     return "\n" + "\n".join("- " + " : ".join(c.strip() for c in r.split("&")) for r in rows) + "\n"
 
 
+_ARG = r"(?:[^{}]|\{[^{}]*\})*"  # argument avec au plus un niveau d'accolades
+
+
 def _clean(t: str) -> str:
     t = re.sub(r"(?<!\\)%.*", "", t)
-    t = re.sub(r"\\(label|badge|badgeo|includegraphics|vspace|hspace|imgsvt)(\[[^\]]*\])?(\{[^{}]*\})+", " ", t)
+    t = re.sub(r"\\(label|badge|badgeo|includegraphics|vspace|hspace|imgsvth?)(\[[^\]]*\])?(\{(?:[^{}]|\{[^{}]*\})*\})+", " ", t)
     t = re.sub(r"\\begin\{(tikzpicture|axis|scope)\}.*?\\end\{\1\}", " ", t, flags=re.S)
     t = re.sub(r"\\begin\{(tabularx?)\}(\{[^{}]*\})?(\{(?:[^{}]|\{[^{}]*\})*\})(.*?)\\end\{\1\}", _table, t, flags=re.S)
     t = re.sub(r"\\(begin|end)\{(center|minipage|multicols)\}(\[[^\]]*\])?(\{[^{}]*\})?", " ", t)
@@ -103,8 +106,15 @@ def _clean(t: str) -> str:
     t = re.sub(r"\\(begin|end)\{(itemize|enumerate)\}(\[[^\]]*\])?", "", t)
     t = re.sub(r"\\item\s*", "\n- ", t)
     t = re.sub(r"\\(textbf|emph|textit|underline|text)\{([^{}]*)\}", r"\2", t)
-    t = re.sub(r"\\gl\{([^{}]*)\}\{([^{}]*)\}", r"$\1//\2$", t)
-    t = re.sub(r"\\ph\{([^{}]*)\}", r"$[\1]$", t)
+    # Notations de génétique et mise en forme des tableaux des cours de sciences naturelles.
+    t = re.sub(r"\\gd\{(%s)\}\{(%s)\}\{(%s)\}\{(%s)\}" % ((_ARG,) * 4), r"$\1//\2\ \3//\4$", t)
+    t = re.sub(r"\\gl\{(%s)\}\{(%s)\}" % (_ARG, _ARG), r"$\1//\2$", t)
+    t = re.sub(r"\\ph\{(%s)\}" % _ARG, r"$[\1]$", t)
+    t = re.sub(r"~?\\ref\{n(\d+)\}", r" \1", t)
+    t = re.sub(r"\\(rowcolor|cellcolor)\{[^{}]*\}|\\labelfont\b", " ", t)
+    t = re.sub(r"\\textcolor\{[^{}]*\}\{\\rule\{[^{}]*\}\{[^{}]*\}\}", "▬", t)
+    t = re.sub(r"\\(gam|textsuperscript)\{(%s)\}" % _ARG, r"\2", t)
+    t = t.replace("\\textbackslash", "\\").replace("\\dots", "…")
     t = re.sub(r"\\ce\{([^{}]*)\}", r"\1", t)
     for a, b in _MACROS:
         t = re.sub(a, b, t)
@@ -146,14 +156,29 @@ def lire_notions(dossier: Path) -> list[dict]:
                 methode.append(f"{nom} :\n{txt}" if nom else txt)
         # Texte du cours hors encadrés, sans les exemples : on garde les paragraphes qui
         # posent une formule, une notation ou une liste (pas le récit).
-        prose = re.sub(r"\\begin\{(aubac|correction|piege|asavoir|methode|tikzpicture)\}.*?\\end\{\1\}", "\n\n", corps, flags=re.S)
-        prose = re.sub(r"\\(exemple|crayon|imgsvt)(\[[^\]]*\])?(\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})+", "\n\n", prose)
+        prose = re.sub(r"\\begin\{(aubac|correction|piege|asavoir|methode|exocours|tikzpicture)\}.*?\\end\{\1\}", "\n\n", corps, flags=re.S)
+        prose = re.sub(r"\\(exemple|crayon|imgsvth?)(\[[^\]]*\])?(\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})+", "\n\n", prose)
         paras = [p for p in re.split(r"\n\s*\n", prose) if re.search(r"\$|\\\[|\\item|tabular", p)]
         cours_txt = _clean("\n\n".join(paras))
         if not cours_txt and not retenir and not methode:
             cours_txt = _clean(prose)
-        out.append({"n": n, "titre": titre, "cours": cours_txt, "retenir": retenir, "methode": methode})
+        out.append(_ajuster({"n": n, "titre": titre, "cours": cours_txt, "retenir": retenir, "methode": methode},
+                            dossier.name))
     return out
+
+
+def _ajuster(f: dict, cours: str) -> dict:
+    """Une fiche doit tenir seule dans le budget : on retire d'abord le texte du cours
+    (tableaux d'expériences), puis les derniers points du plus long « À retenir ».
+    La méthode reste entière."""
+    if tokens(rendre(f, cours)) > BUDGET:
+        f["cours"] = ""
+    while tokens(rendre(f, cours)) > BUDGET:
+        i = max(range(len(f["retenir"])), key=lambda k: len(f["retenir"][k]), default=None)
+        if i is None or "\n" not in f["retenir"][i]:
+            break
+        f["retenir"][i] = f["retenir"][i].rsplit("\n", 1)[0]
+    return f
 
 
 # ─── Savoir-faire → notions ─────────────────────────────────────────────────

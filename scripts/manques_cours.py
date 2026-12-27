@@ -145,7 +145,7 @@ MATIERE_NOM = {"math": "Maths", "pc": "Physique-chimie", "svt": "SVT"}
 ENSEIGNEMENT = {"titre", "texte", "asavoir", "methode"}
 ZONES_NOM = {"titre": "titre de notion", "texte": "texte du cours", "asavoir": "À retenir",
              "methode": "Méthode", "aubac": "Au bac", "correction": "Correction",
-             "piege": "Attention", "intro": "introduction", "fin": "fin du cours", "exemple": "exemple"}
+             "piege": "Attention", "exocours": "exercice de cours", "intro": "introduction", "fin": "fin du cours", "exemple": "exemple"}
 
 
 # ─── Cours LaTeX → blocs (zone, notion, texte normalisé) ─────────────────────
@@ -158,7 +158,7 @@ class Bloc:
     texte: str
 
 
-_ENV = {"asavoir", "methode", "aubac", "correction", "piege"}
+_ENV = {"asavoir", "methode", "aubac", "correction", "piege", "exocours"}
 _BEGIN = re.compile(r"\\begin\{(\w+)\}")
 _END = re.compile(r"\\end\{(\w+)\}")
 _NOTION = re.compile(r"\\notion\{[^}]*\}\{((?:[^{}]|\{[^{}]*\})*)\}")
