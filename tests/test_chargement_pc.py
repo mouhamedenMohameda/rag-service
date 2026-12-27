@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "content"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import pc_chapitres as pc  # noqa: E402
-from seed_content_skeletons import plan  # noqa: E402
+from seed_content_skeletons import anciens_ids, plan  # noqa: E402
 
 # Chapitres PC présents dans la base du serveur (exercices non vérifiés compris).
 SERVEUR_CHAPITRES_PC = [
@@ -156,5 +156,69 @@ def test_pas_de_doublon_sous_un_autre_id():
     data = [{**_exo("bac-c-2015-sc-pc-ex3"), "id": "physique-2015-sc-ex3"}]
     to_add, errors = plan(data, ["bac-c-2015-sc-pc-ex3", "bac-c-2015-sc-pc-ex4"])
     assert [s["id"] for s in to_add] == ["bac-c-2015-sc-pc-ex4"]
-    assert errors and "physique-2015-sc-ex3" in errors[0]
+    assert errors == []
+    assert anciens_ids(data, ["bac-c-2015-sc-pc-ex3", "bac-c-2015-sc-pc-ex4"]) == {
+        "bac-c-2015-sc-pc-ex3": "physique-2015-sc-ex3"}
     assert to_add[0]["is_skeleton"] is True and to_add[0]["session"] == "Complémentaire"
+
+
+# Serveur au 27/12/2026 (simulation de seed_content_skeletons.py) : 25 exercices
+# C SN de 2002 à 2013 sont en base sous des ids hérités. Deux cas pour 2002.
+ANCIEN_OCR = "chimie-2002-sn-ex2"       # texte de l'ancienne extraction, sans correction
+ANCIEN_VALIDE = "physique-2002-sn-ex3"  # validé à la main par l'admin
+
+
+def test_ids_herites_charges_sans_doublon_ni_annee_bloquee(tmp_path):
+    data = base_serveur()
+    data.append({**_exo("bac-c-2002-sn-pc-ex2", chapitre="Chimie Organique",
+                        ennonce_complet="Texte de l'ancienne extraction, jamais relu par personne."),
+                 "id": ANCIEN_OCR})
+    data.append({**_exo("bac-c-2002-sn-pc-ex3", chapitre="Mécanique", validated_by_admin=True,
+                        ennonce_complet="Énoncé validé à la main par l'admin, à garder.",
+                        correction="Correction validée à la main."),
+                 "id": ANCIEN_VALIDE})
+    base = tmp_path / "json_bac.json"
+    base.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+    sortie = []
+    for script, *args in [("seed_content_skeletons.py", "--apply"),
+                          ("load_enonces.py", "pc_corriges_2002", "--apply"),
+                          ("load_corrections.py", "pc_corriges_2002", "--apply")]:
+        r = _run(script, *args, base=base)
+        texte = r.stdout + r.stderr
+        assert r.returncode == 0 and "✗" not in texte, f"{script} {' '.join(args)} :\n{texte}"
+        sortie.append(texte)
+    assert "déjà en base sous « chimie-2002-sn-ex2 »" in sortie[0]
+
+    by_id = {e["id"]: e for e in json.loads(base.read_text(encoding="utf-8"))}
+    # Pas de doublon sous l'id du module.
+    assert "bac-c-2002-sn-pc-ex2" not in by_id and "bac-c-2002-sn-pc-ex3" not in by_id
+    mod = importlib.import_module("pc_corriges_2002")
+    # L'ancien texte est remplacé par l'énoncé vérifié, et gardé à côté.
+    e = by_id[ANCIEN_OCR]
+    assert e["ennonce_complet"].strip() == mod.ENONCES["bac-c-2002-sn-pc-ex2"]["enonce"].strip()
+    assert e["ennonce_ocr"].startswith("Texte de l'ancienne extraction")
+    assert e["correction"].strip() == mod.CORRECTIONS["bac-c-2002-sn-pc-ex2"]["correction"].strip()
+    # L'exercice validé par l'admin n'est pas touché.
+    v = by_id[ANCIEN_VALIDE]
+    assert v["ennonce_complet"] == "Énoncé validé à la main par l'admin, à garder."
+    assert v["correction"] == "Correction validée à la main." and v["validated_by_admin"] is True
+    # Le reste de l'année se charge (avant : « rien n'a été écrit » pour tout le module).
+    for eid in mod.ENONCES:
+        if eid in ("bac-c-2002-sn-pc-ex2", "bac-c-2002-sn-pc-ex3"):
+            continue
+        assert by_id[eid]["ennonce_complet"].strip() == mod.ENONCES[eid]["enonce"].strip(), eid
+
+    # Publication : l'exercice chargé sous l'id hérité est reconnu comme vérifié.
+    r = _run("validate_and_publish.py", "--filiere", "C", "--matiere", "pc", "--apply", base=base)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert {e["id"]: e for e in json.loads(base.read_text(encoding="utf-8"))}[ANCIEN_OCR]["validated_by_admin"] is True
+
+    # Second passage : rien ne change.
+    avant = base.read_text(encoding="utf-8")
+    for script, *args in [("seed_content_skeletons.py", "--apply"),
+                          ("load_enonces.py", "pc_corriges_2002", "--apply"),
+                          ("load_corrections.py", "pc_corriges_2002", "--apply")]:
+        r = _run(script, *args, base=base)
+        assert r.returncode == 0 and "\n  + " not in r.stdout, r.stdout
+    assert json.loads(base.read_text(encoding="utf-8")) == json.loads(avant)
