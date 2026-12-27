@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "content"))
 
 from admin_api import AdminStore  # noqa: E402
+from seed_content_skeletons import anciens_ids  # noqa: E402
 from admin_chapters import PublicationsStore, _canon_matiere, _chapters_of, chapter_key  # noqa: E402
 from admin_courses import CoursesStore  # noqa: E402
 
@@ -82,12 +83,16 @@ def main() -> int:
                 chap_notions.setdefault(c.strip(), []).extend(i for i in ids if i not in chap_notions.get(c.strip(), []))
 
     data = bac.load()
+    # Contenu vérifié chargé sous un id hérité (« chimie-2002-sn-ex2 ») : on le
+    # compare au contenu de son id de module (voir seed_content_skeletons.anciens_ids).
+    module_de = {old: new for new, old in anciens_ids(data, v_en).items()}
     stamp = datetime.now().isoformat(timespec="seconds")
     newly, already = [], 0
     for e in data:
         if e.get("filiere_id") != a.filiere or _canon_matiere(e.get("matiere_id") or "") != a.matiere:
             continue
         eid = e.get("id")
+        eid = eid if eid in v_en else module_de.get(eid, eid)
         sure = (eid in v_en and v_en[eid] == norm(e.get("ennonce_complet"))
                 and eid in v_co and v_co[eid] == norm(e.get("correction")))
         if not sure:

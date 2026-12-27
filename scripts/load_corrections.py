@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT / "content"))
 
 from admin_api import AdminStore  # noqa: E402
 from content_check import check_module  # noqa: E402
+from seed_content_skeletons import anciens_ids  # noqa: E402
 
 
 def main() -> int:
@@ -69,15 +70,20 @@ def main() -> int:
     store = AdminStore(json_path=json_path, backup_dir=json_path.parent / "json_backups")
     data = store.load()
     by_id = {e["id"]: e for e in data}
+    # Exercice déjà en base sous un id hérité (« chimie-2002-sn-ex2 ») : on écrit
+    # sous cet id (voir load_enonces.py).
+    anciens = anciens_ids(data, corrections)
 
     print(f"\n== {args.content} — {len(corrections)} correction(s) — "
           f"{'ÉCRITURE' if args.apply else 'SIMULATION (ajoute --apply pour écrire)'}\n")
     changes = problems = 0
     now = time.strftime("%Y-%m-%dT%H:%M:%S")
     for eid, item in corrections.items():
-        e = by_id.get(eid)
+        e = by_id.get(eid) or by_id.get(anciens.get(eid, ""))
         if e is None:
             print(f"  ✗ {eid} : exercice introuvable"); problems += 1; continue
+        if eid in anciens:
+            eid = f"{eid} (en base : {anciens[eid]})"
         cur = (e.get("correction") or "").strip()
         ancienne = bool(cur) and (
             cur in {a.strip() for a in item.get("anciens", [])}

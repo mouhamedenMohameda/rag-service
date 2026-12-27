@@ -36,6 +36,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "content"))
 
 from admin_api import AdminStore  # noqa: E402
+from seed_content_skeletons import anciens_ids  # noqa: E402
 
 
 def catalogue_chapitres() -> dict[str, set]:
@@ -79,6 +80,9 @@ def main() -> int:
     store = AdminStore(json_path=json_path, backup_dir=json_path.parent / "json_backups")
     data = store.load()
     by_id = {e["id"]: e for e in data}
+    # Exercice déjà en base sous un id hérité (« chimie-2002-sn-ex2 ») : on écrit
+    # sous cet id, au lieu de s'arrêter sur « exercice introuvable ».
+    anciens = anciens_ids(data, enonces)
     known: dict[str, set] = {}
     for e in data:
         if e.get("chapitre"):
@@ -95,9 +99,12 @@ def main() -> int:
     changes = errors = 0
     now = time.strftime("%Y-%m-%dT%H:%M:%S")
     for eid, item in enonces.items():
-        e = by_id.get(eid)
+        e = by_id.get(eid) or by_id.get(anciens.get(eid, ""))
         if e is None:
             print(f"  ✗ {eid} : exercice introuvable"); errors += 1; continue
+        herite = eid in anciens
+        if herite:
+            eid = f"{eid} (en base : {anciens[eid]})"
         mat = e.get("matiere_id")
         bad = [c for c in [item["chapitre"], *item.get("chapitres", [])] if c not in known.get(mat, set())]
         if bad:
@@ -116,7 +123,9 @@ def main() -> int:
         # un texte différent est alors une retouche de l'admin, à garder.
         deja_charge = bool(e.get("enonce_source")) or (
             bool(item.get("note")) and (e.get("note_admin") or "").startswith(item["note"]))
-        ocr_once = item.get("replace_ocr") and not e.get("ennonce_ocr") and not deja_charge
+        # Id hérité : son texte vient de l'ancienne extraction (OCR), jamais d'un
+        # énoncé vérifié ; il est remplacé une fois et gardé dans ennonce_ocr.
+        ocr_once = (item.get("replace_ocr") or herite) and not e.get("ennonce_ocr") and not deja_charge
         # Version antérieure de ce même énoncé vérifié, encore telle quelle en base.
         ancien = bool(cur) and cur in {a.strip() for a in item.get("anciens", [])}
         if has_text and not e.get("is_skeleton") and not (args.force or ocr_once or ancien):

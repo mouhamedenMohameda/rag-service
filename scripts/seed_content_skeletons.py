@@ -9,8 +9,10 @@ Règles :
   - id attendu : bac-<c|d>-<année>-<sn|sc>-<math|pc|svt>-ex<n> ;
   - une entrée existante n'est jamais modifiée ;
   - si la base a déjà cet exercice (même série, matière, année, session et
-    numéro) sous un AUTRE id, rien n'est créé et c'est signalé comme erreur :
-    un doublon montrerait deux fois l'exercice aux élèves ;
+    numéro) sous un AUTRE id (ids hérités comme « chimie-2002-sn-ex2 »), rien
+    n'est créé : un doublon montrerait deux fois l'exercice aux élèves.
+    load_enonces.py et load_corrections.py chargent alors le contenu sous
+    l'ancien id (anciens_ids) ;
   - squelette identique à celui de seed_skeletons.py ; sauvegarde avant écriture.
 
     python scripts/seed_content_skeletons.py            # simulation
@@ -49,6 +51,38 @@ def content_ids(modules: list[str] | None = None) -> list[str]:
     return out
 
 
+def _squelette(eid: str) -> dict | None:
+    """Squelette qu'aurait l'exercice ``eid`` (None si l'id est hors format)."""
+    mt = ID_RE.match(eid)
+    if not mt:
+        return None
+    f, annee, sess, mat, num = mt.group(1).upper(), int(mt.group(2)), mt.group(3), mt.group(4), int(mt.group(5))
+    sessions = {code: name for name, code in SESSIONS}
+    return build_skeleton(f, annee, sessions[sess], sess, mat, dict(MATIERES)[mat], num)
+
+
+def anciens_ids(data: list[dict], ids) -> dict[str, str]:
+    """Id du module → id déjà en base pour le MÊME exercice (série, matière,
+    année, session, numéro), quand l'id du module n'y est pas.
+
+    Exemple : la base du serveur a la physique-chimie C 2002-2013 sous des ids
+    hérités (« chimie-2002-sn-ex2 »). Le contenu vérifié de content/ se charge
+    alors sous cet ancien id : ni doublon, ni année entière bloquée."""
+    present = {e.get("id") for e in data}
+    by_key: dict[tuple, str] = {}
+    for e in data:
+        by_key.setdefault(composite_key(e), e.get("id"))
+    out: dict[str, str] = {}
+    for eid in ids:
+        if eid in present:
+            continue
+        sk = _squelette(eid)
+        other = by_key.get(composite_key(sk)) if sk else None
+        if other:
+            out[eid] = other
+    return out
+
+
 def plan(data: list[dict], ids: list[str]) -> tuple[list[dict], list[str]]:
     """(squelettes à créer, erreurs). Ne modifie pas ``data``."""
     by_id = {e.get("id") for e in data}
@@ -67,9 +101,9 @@ def plan(data: list[dict], ids: list[str]) -> tuple[list[dict], list[str]]:
             continue
         f, annee, sess, mat, num = mt.group(1).upper(), int(mt.group(2)), mt.group(3), mt.group(4), int(mt.group(5))
         sk = build_skeleton(f, annee, sessions[sess], sess, mat, labels[mat], num)
-        other = by_key.get(composite_key(sk))
-        if other:
-            errors.append(f"{eid} : la base a déjà cet exercice sous l'id « {other} » (pas de doublon créé)")
+        if by_key.get(composite_key(sk)):
+            # Déjà en base sous un autre id : load_enonces / load_corrections
+            # écrivent sous cet id-là (anciens_ids), sans créer de doublon.
             continue
         to_add.append(sk)
         by_key[composite_key(sk)] = eid
@@ -88,6 +122,8 @@ def main() -> int:
     to_add, errors = plan(data, content_ids(a.modules or None))
     for s in to_add:
         print(f"  + {s['id']}")
+    for eid, other in anciens_ids(data, content_ids(a.modules or None)).items():
+        print(f"  = {eid} : déjà en base sous « {other} », chargé sous cet id (pas de doublon)")
     for err in errors:
         print(f"  ✗ {err}")
     if not a.apply:
