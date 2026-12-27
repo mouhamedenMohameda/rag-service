@@ -416,7 +416,7 @@
      "- Pour $\\vec u(x\\,;\\, y\\,;\\, z)$ et $\\vec v(x'\\,;\\, y'\\,;\\, z')$ :\n\\[ \\vec u \\wedge \\vec v \\,\\big(yz' - zy'\\,;\\;\\; zx' - xz'\\,;\\;\\; xy' - yx'\\big). \\]\n- $\\vec u \\wedge \\vec v$ est orthogonal à $\\vec u$ et à $\\vec v$ : c'est un vecteur normal au plan $(ABC)$ quand $\\vec u = \\vec{AB}$ et $\\vec v = \\vec{AC}$.\n- $\\vec u \\wedge \\vec v = \\vec 0$ si et seulement si $\\vec u$ et $\\vec v$ sont colinéaires.\n- Aire du triangle $ABC$ : $\\frac12 \\big\\|\\vec{AB} \\wedge \\vec{AC}\\big\\|$.\n- Volume du tétraèdre : $V = \\frac13 \\times aire de la base \\times hauteur$, ou $V = \\frac16 \\Big|\\big(\\vec{AB} \\wedge \\vec{AC}\\big) \\cdot \\vec{AD}\\Big|$."
     ],
     "methode": [
-     "Méthode : calculer le volume d'un tétraèdre :\n- Chercher une arête perpendiculaire à une face : elle sert de hauteur, et le calcul devient très court.\n- Sinon, prendre la face $ABC$ comme base : aire $= \\frac12\\|\\vec{AB} \\wedge \\vec{AC}\\|$, hauteur $=$ distance de $D$ au plan $(ABC)$ (notion~\\ref{n5}).\n- Contrôler avec la formule $\\frac16\\big|(\\vec{AB} \\wedge \\vec{AC}) \\cdot \\vec{AD}\\big|$."
+     "Méthode : calculer le volume d'un tétraèdre :\n- Chercher une arête perpendiculaire à une face : elle sert de hauteur, et le calcul devient très court.\n- Sinon, prendre la face $ABC$ comme base : aire $= \\frac12\\|\\vec{AB} \\wedge \\vec{AC}\\|$, hauteur $=$ distance de $D$ au plan $(ABC)$ (notion 5).\n- Contrôler avec la formule $\\frac16\\big|(\\vec{AB} \\wedge \\vec{AC}) \\cdot \\vec{AD}\\big|$."
     ]
    },
    {
@@ -449,7 +449,7 @@
      "- Le projeté orthogonal $F$ de $D$ sur le plan $\\mathcal P$ est l'intersection de $\\mathcal P$ avec la droite passant par $D$ et dirigée par un vecteur normal de $\\mathcal P$.\n- Distance du point $D(x_0\\,;\\, y_0\\,;\\, z_0)$ au plan $\\mathcal P : ax + by + cz + d = 0$ :\n\\[ d(D, \\mathcal P) = DF = \\frac{|ax_0 + by_0 + cz_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}. \\]\n- Projeté de $C$ sur une droite $(AB)$ : c'est le point $H$ de $(AB)$ tel que $\\vec{CH} \\cdot \\vec{AB} = 0$, ou l'intersection de $(AB)$ avec le plan passant par $C$ et de vecteur normal $\\vec{AB}$."
     ],
     "methode": [
-     "Méthode : projeté sur un plan :\n- Écrire la droite passant par $D$ dirigée par le vecteur normal $\\vec n$.\n- La couper avec le plan (notion~\\ref{n4}) : la valeur de $t$ donne $F$.\n- Contrôler avec la formule de la distance : elle doit donner la longueur $DF$."
+     "Méthode : projeté sur un plan :\n- Écrire la droite passant par $D$ dirigée par le vecteur normal $\\vec n$.\n- La couper avec le plan (notion 4) : la valeur de $t$ donne $F$.\n- Contrôler avec la formule de la distance : elle doit donner la longueur $DF$."
     ]
    },
    {
@@ -484,7 +484,7 @@
      "- Sur un intervalle, si $f' > 0$ (sauf en des points isolés où $f' = 0$), $f$ est strictement croissante ; si $f' < 0$, elle est strictement décroissante.\n- Si $f'$ s'annule en changeant de signe en $x_0$, $f(x_0)$ est un extremum local.\n- $e^x > 0$, $x^2 > 0$ pour $x \\neq 0$, et $\\ln x$ a le signe de $x - 1$ : ce sont les facteurs qu'on écarte en premier.\n- Un tableau complet contient : le signe de $f'$, les flèches, les limites aux bornes et la valeur des extremums."
     ],
     "methode": [
-     "Méthode : du calcul de $f'$ au tableau :\n- Dériver, puis factoriser jusqu'à obtenir un produit ou un quotient dont chaque facteur a un signe connu.\n- Si un facteur résiste, l'étudier à part comme une fonction auxiliaire $g$ : variations, valeur remarquable ($g(1) = 0$, $g(0) = 0$\\dots), puis signe.\n- Remplir le tableau ligne par ligne : $x$, signe de $f'(x)$, variations de $f$ avec les limites et les extremums."
+     "Méthode : du calcul de $f'$ au tableau :\n- Dériver, puis factoriser jusqu'à obtenir un produit ou un quotient dont chaque facteur a un signe connu.\n- Si un facteur résiste, l'étudier à part comme une fonction auxiliaire $g$ : variations, valeur remarquable ($g(1) = 0$, $g(0) = 0$…), puis signe.\n- Remplir le tableau ligne par ligne : $x$, signe de $f'(x)$, variations de $f$ avec les limites et les extremums."
     ]
    },
    {
@@ -1549,7 +1549,7 @@
      "On tire $p$ éléments parmi $n$.\n- Successivement avec remise : l'ordre compte, les répétitions sont permises. Il y a $n^p$ tirages.\n- Successivement sans remise : l'ordre compte, pas de répétition. Il y a $A_n^p = \\frac{n!}{(n - p)!} = n(n - 1)\\cdots(n - p + 1)$ tirages.\n- Simultanément : l'ordre ne compte pas. Il y a $C_n^p = \\dbinom np = \\frac{n!}{p!\\,(n - p)!}$ tirages.\n- En cas d'équiprobabilité : $P(A) = \\frac{nombre de cas favorables}{nombre de cas possibles}$."
     ],
     "methode": [
-     "Méthode : compter les cas favorables :\n- Repérer le mot qui décide : « simultanément », « successivement », « avec remise ».\n- Découper l'événement en cas qui ne se recouvrent pas (deux blancs, ou deux gris\\dots), compter chaque cas, puis additionner.\n- Dans un cas, quand on choisit dans plusieurs groupes à la fois, on multiplie : $C_4^1 \\times C_2^1$ pour une boule blanche et une noire."
+     "Méthode : compter les cas favorables :\n- Repérer le mot qui décide : « simultanément », « successivement », « avec remise ».\n- Découper l'événement en cas qui ne se recouvrent pas (deux blancs, ou deux gris…), compter chaque cas, puis additionner.\n- Dans un cas, quand on choisit dans plusieurs groupes à la fois, on multiplie : $C_4^1 \\times C_2^1$ pour une boule blanche et une noire."
     ]
    },
    {
@@ -1571,7 +1571,7 @@
      "- Si $p(A) \\neq 0$, la probabilité de $B$ sachant $A$ est $p_A(B) = \\frac{p(A \\cap B)}{p(A)}$.\n- Donc $p(A \\cap B) = p(A) \\times p_A(B)$ : on multiplie le long d'un chemin de l'arbre.\n- Les branches qui partent d'un même nœud ont une somme égale à 1 : $p_A(B) + p_A\\left(\\overline B\\right) = 1$.\n- $A$ et $B$ sont indépendants si $p(A \\cap B) = p(A) \\times p(B)$, c'est-à-dire si $p_A(B) = p(B)$ : savoir que $A$ est réalisé ne change rien pour $B$."
     ],
     "methode": [
-     "Méthode : construire l'arbre à partir du texte :\n- Le premier niveau porte l'événement dont on connaît la probabilité « tout court » (10\\,\\% des étudiants ont un ordinateur).\n- Le deuxième niveau porte les « parmi ceux qui\\dots » : ce sont des probabilités sachant.\n- Compléter chaque nœud à 1, puis multiplier le long des chemins."
+     "Méthode : construire l'arbre à partir du texte :\n- Le premier niveau porte l'événement dont on connaît la probabilité « tout court » (10\\,\\% des étudiants ont un ordinateur).\n- Le deuxième niveau porte les « parmi ceux qui… » : ce sont des probabilités sachant.\n- Compléter chaque nœud à 1, puis multiplier le long des chemins."
     ]
    },
    {
@@ -1637,7 +1637,7 @@
      "- Si $AB = A'B'$ et $A \\neq B$, il existe un unique déplacement $f$ tel que $f(A) = A'$ et $f(B) = B'$.\n- Son angle est $\\theta = \\left(\\overrightarrow{AB}, \\overrightarrow{A'B'}\\right)$. Si $\\theta \\neq 0 [2\\pi]$, c'est une rotation ; si $\\theta = 0$, c'est une translation.\n- Le centre $\\Omega$ vérifie $\\Omega A = \\Omega A'$ et $\\Omega B = \\Omega B'$ : il est sur les médiatrices de $[AA']$ et de $[BB']$."
     ],
     "methode": [
-     "Méthode : rédiger « il existe une unique rotation » :\n- Vérifier l'égalité des longueurs $AB = A'B'$ (un côté du carré, du triangle\\dots).\n- Calculer l'angle $\\left(\\overrightarrow{AB}, \\overrightarrow{A'B'}\\right)$ avec la relation de Chasles, en passant par un angle connu de la figure.\n- Chercher le centre sur la figure : un point à égale distance de $A$ et $A'$, et de $B$ et $B'$. Quand $A' = B$, comme dans « $A \\mapsto B$ et $C \\mapsto A$ », le centre est à égale distance de trois points : c'est le centre du cercle qui passe par eux."
+     "Méthode : rédiger « il existe une unique rotation » :\n- Vérifier l'égalité des longueurs $AB = A'B'$ (un côté du carré, du triangle…).\n- Calculer l'angle $\\left(\\overrightarrow{AB}, \\overrightarrow{A'B'}\\right)$ avec la relation de Chasles, en passant par un angle connu de la figure.\n- Chercher le centre sur la figure : un point à égale distance de $A$ et $A'$, et de $B$ et $B'$. Quand $A' = B$, comme dans « $A \\mapsto B$ et $C \\mapsto A$ », le centre est à égale distance de trois points : c'est le centre du cercle qui passe par eux."
     ]
    },
    {
@@ -1767,7 +1767,7 @@
      "- Droite de régression de $y$ en $x$ : $D_{y/x} : y = ax + b$ avec $a = \\frac{\\mathrm{cov}(x,y)}{V(x)}$ et $b = \\bar y - a\\bar x$.\n- Droite de régression de $x$ en $y$ : $D_{x/y} : x = a'y + b'$ avec $a' = \\frac{\\mathrm{cov}(x,y)}{V(y)}$ et $b' = \\bar x - a'\\bar y$.\n- Les deux droites passent par $G$. Elles sont confondues seulement si les points sont parfaitement alignés."
     ],
     "methode": [
-     "Méthode : droite de régression :\n- Reprendre $\\bar x$, $\\bar y$, $V(x)$, $V(y)$ et $\\mathrm{cov}(x,y)$ de la notion~\\ref{n2}.\n- Calculer $a$, puis $b = \\bar y - a\\bar x$. Donner les valeurs exactes, puis arrondies.\n- Écrire l'équation complète et vérifier que $G$ la vérifie."
+     "Méthode : droite de régression :\n- Reprendre $\\bar x$, $\\bar y$, $V(x)$, $V(y)$ et $\\mathrm{cov}(x,y)$ de la notion 2.\n- Calculer $a$, puis $b = \\bar y - a\\bar x$. Donner les valeurs exactes, puis arrondies.\n- Écrire l'équation complète et vérifier que $G$ la vérifie."
     ]
    },
    {
@@ -1800,7 +1800,7 @@
      "- Si $y$ croît à peu près en multipliant par un même nombre à chaque étape, on pose $z = \\ln y$ et on étudie la série $(x_i\\,;\\, z_i)$.\n- Si l'ajustement de $z$ en $x$ est $z = ax + b$, alors $y = e^{ax + b} = e^b \\times \\left(e^a\\right)^x$.\n- $e^a$ est le coefficient multiplicateur d'une étape à la suivante : $e^a = 1{,}35$ signifie une hausse d'environ 35\\,\\% par étape."
     ],
     "methode": [
-     "Méthode : ajustement exponentiel :\n- Compléter le tableau avec $z_i = \\ln y_i$, arrondis à $10^{-3}$.\n- Faire l'ajustement affine de $z$ en $x$ comme dans la notion~\\ref{n4}.\n- Revenir à $y$ avec l'exponentielle, puis faire la prévision."
+     "Méthode : ajustement exponentiel :\n- Compléter le tableau avec $z_i = \\ln y_i$, arrondis à $10^{-3}$.\n- Faire l'ajustement affine de $z$ en $x$ comme dans la notion 4.\n- Revenir à $y$ avec l'exponentielle, puis faire la prévision."
     ]
    }
   ],
@@ -1915,18 +1915,152 @@
    {
     "n": 2,
     "titre": "Les deux brassages de la méiose",
-    "cours": "\\imgsvth[.47\\textheight]{meiose-etapes.png}{Les étapes de la méiose (légendes en anglais). En haut, la méiose I sépare les chromosomes homologues (rouge et bleu) : prophase I avec appariement et crossing-over, métaphase I, anaphase I, télophase I. En bas, la méiose II sépare les deux chromatides de chaque chromosome dans les deux cellules filles. Au bout : quatre cellules à $n$ chromosomes.}{Ali Zifan, CC BY-SA 4.0}",
+    "cours": "",
     "retenir": [
      "- Brassage interchromosomique (anaphase I) : chaque paire de chromosomes se sépare au hasard, indépendamment des autres paires. Avec deux paires, un individu $A//a$ $B//b$ fait quatre types de gamètes en proportions égales : AB, Ab, aB, ab, chacun $\\frac14$.\n- Brassage intrachromosomique (prophase I) : les chromatides de deux homologues appariés échangent des segments, c'est le crossing-over. Pour un individu $AB//ab$, il donne des gamètes recombinés Ab et aB, moins nombreux que les gamètes parentaux AB et ab.\n- Le pourcentage de gamètes recombinés est toujours inférieur à 50\\,\\%. Il augmente avec la distance entre les deux gènes.\n- Chez la drosophile mâle, il n'y a pas de crossing-over : un mâle $AB//ab$ ne fait que des gamètes AB et ab."
     ],
     "methode": [
-     "Méthode : dessiner les gamètes d'un individu :\n- Écrire le génotype avec ses barres : gènes sur deux paires ($A//a$ $B//b$) ou sur une seule ($AB//ab$).\n- Deux paires : quatre gamètes à $\\frac14$, par le brassage interchromosomique.\n- Une seule paire : deux gamètes parentaux (ceux qu'on lit sur chaque chromosome), et deux recombinés seulement s'il y a crossing-over, donc jamais chez la drosophile mâle."
+     "Méthode : dessiner les gamètes d'un individu :\n- Écrire le génotype entre parenthèses : gènes sur deux paires ($A//a$ $B//b$) ou sur une seule ($AB//ab$).\n- Deux paires : quatre gamètes à $\\frac14$, par le brassage interchromosomique.\n- Une seule paire : deux gamètes parentaux (ceux qu'on lit sur chaque chromosome), et deux recombinés seulement s'il y a crossing-over, donc jamais chez la drosophile mâle."
     ]
    },
    {
     "n": 3,
-    "titre": "Les anomalies chromosomiques",
+    "titre": "Vocabulaire, écritures et lois de Mendel",
+    "cours": "- \n Génotype : $A//A$ : $a//a$ : $A//a$ : $R//B$\n- \n Phénotype : $[A]$ : $[a]$ : $[A]$ : $[RB]$\n- \n Nom : homozygote : homozygote : hétérozygote : hétérozygote, codominance\n-",
+    "retenir": [
+     "- Un caractère est une particularité qui se transmet (forme, taille, couleur). Il est gouverné par un gène, fragment d'ADN qui existe sous plusieurs formes, les allèles. Un individu porte deux allèles de chaque gène, un sur chaque chromosome de la paire.\n- Un gène porté par un autosome est autosomal ; porté par un chromosome sexuel (X ou Y), il est gonosomal.\n- Les deux allèles sont identiques : l'individu est homozygote (pur, de race pure). Ils sont différents : il est hétérozygote (hybride).\n- Le génotype s'écrit entre parenthèses, sous forme de rapport : $L//L$, $L//r$ pour un gène autosomal ; $X^{L}//Y$ ou $X^{L}//X^{l}$ pour un gène porté par X.\n- Le phénotype, caractère visible, s'écrit entre crochets : $L//L$ donne $[L]$ ; $L//r$ donne $[L]$, l'allèle dominant ; en cas de codominance, $R//B$ donne $[RB]$.\n- Un caractère, un gène, deux allèles : monohybridisme. Deux caractères, deux gènes, quatre allèles : dihybridisme (partie~3).",
+     "Les trois lois de Mendel :\n- Uniformité de la F1 : si les parents sont de race pure, tous les individus de la F1 sont identiques.\n- Pureté des gamètes : chaque gamète ne reçoit qu'un seul allèle de chaque gène.\n- Ségrégation indépendante des caractères (SIC) : les allèles de deux gènes différents se répartissent indépendamment dans les gamètes (gènes indépendants, notion 7)."
+    ],
+    "methode": [
+     "Méthode : test-cross ou back-cross ? :\n- Test-cross (croisement-test) : on croise l'individu testé, de phénotype dominant $[A]$, avec un individu récessif $a//a$. Descendance homogène, 100\\,\\% $[A]$ : l'individu testé est pur, $A//A$. Descendance hétérogène, $\\frac12$ $[A]$ et $\\frac12$ $[a]$ : il est hybride, $A//a$.\n- Back-cross (croisement retour) : on croise un individu de F1 avec l'un des parents. Résultat $\\frac12$--$\\frac12$ : le parent croisé est de phénotype récessif. Résultat 100\\,\\% : il est de phénotype dominant.\n- Tout test-cross fait avec le parent récessif est aussi un back-cross."
+    ]
+   },
+   {
+    "n": 4,
+    "titre": "Gène autosomal : dominance et codominance",
+    "cours": "On croise deux lignées pures. La F1 dit tout de suite qui domine : elle ressemble à l'un des parents (dominance), ou elle est intermédiaire (codominance). La F2, obtenue en croisant la F1 avec elle-même, donne les proportions à reconnaître : $\\frac34$--$\\frac14$ ou $\\frac14$--$\\frac24$--$\\frac14$.\n- \n♀ ♂ : $\\frac12$ R : $\\frac12$ B\n- \n$\\frac12$ R : $\\frac14$ $R//R$ $[R]$ : $\\frac14$ $R//B$ $[RB]$\n- \n$\\frac12$ B : $\\frac14$ $R//B$ $[RB]$ : $\\frac14$ $B//B$ $[B]$\n- \n{ Fleurs rouges × fleurs blanches : F1 $R//B$ roses ; F2 $\\frac14$ $[R]$, $\\frac24$ $[RB]$, $\\frac14$ $[B]$.}",
+    "retenir": [
+     "- Gène autosomal : le sexe n'est pas précisé en F1 ni en F2, et le croisement et le croisement inverse donnent le même résultat.\n- Dominance : F1 100\\,\\% semblable à un parent. F1 × F1 donne $\\frac34$ $[dominant]$ et $\\frac14$ $[récessif]$. On écrit le dominant en majuscule (gris G, noir n, G $>$ n).\n- Codominance : F1 de couleur intermédiaire, ou qui montre les deux caractères à la fois (fleurs roses, fleurs bicolores). On écrit les deux allèles en majuscules (rouge R, blanc B, R $=$ B). F1 × F1 donne $\\frac14$, $\\frac24$, $\\frac14$ : trois phénotypes."
+    ],
+    "methode": [
+     "Méthode : rédiger l'interprétation d'un croisement :\n- Nommer le cas : un seul caractère, la couleur du corps : cas du monohybridisme {}.\n- Dire où est le gène : le sexe n'est pas précisé en F1 ni en F2 : transmission autosomique {}.\n- Dire qui domine, d'après la F1, et choisir les symboles : F1 100\\,\\% gris, donc gris domine noir ; on note gris G, noir n (G $>$ n) {}.\n- Écrire les croisements : phénotypes, génotypes, gamètes, puis l'échiquier et le bilan en F2."
+    ]
+   },
+   {
+    "n": 5,
+    "titre": "Gène lié au sexe",
     "cours": "",
+    "retenir": [
+     "- Partie propre à X (gène complètement lié au sexe) : les croisements réciproques ont des résultats différents ; les mâles de F1 se distinguent des femelles et ressemblent à leur mère. La dominance se lit sur les femelles de F1 (si la mère est hybride, les mâles sont divers : on lit la dominance sur le phénotype de la mère).\n- Partie commune à X et Y (gène partiellement lié au sexe) : croisement et croisement inverse donnent le même résultat en F1, mais des résultats différents en F2.\n- Partie propre à Y (gène holandrique) : le caractère est absent chez les femelles ; les mâles sont identiques à leur père.\n- Oiseaux et certains papillons : le mâle est ZZ et la femelle ZW. Les femelles de F1 ressemblent à leur père ; la dominance se lit sur les mâles de F1 (hybrides)."
+    ],
+    "methode": [
+     "Méthode : traiter un gène porté par X :\n- Comparer les deux croisements réciproques : résultats différents et mâles identiques à leur mère, transmission gonosomique, gène porté par X.\n- Lire la dominance sur les femelles de F1, puis choisir les symboles (rouge R, blanc b, R $>$ b).\n- Écrire les génotypes $X^{R}//Y$ et $X^{b}//X^{b}$, séparer gamètes mâles ($X$ et $Y$) et femelles, et donner le bilan par sexe."
+    ]
+   },
+   {
+    "n": 6,
+    "titre": "Cas particuliers : létal, polyallélie, influence du sexe",
+    "cours": "Quand les proportions ne sont ni $\\frac34$--$\\frac14$ ni $\\frac14$--$\\frac24$--$\\frac14$, ou qu'un même génotype donne deux phénotypes, on est dans l'un de ces cas. Chacun a sa signature.",
+    "retenir": [
+     "- Gène létal : gène qui tue l'individu qui le porte à l'état homozygote. Hybride × hybride donne $\\frac23$ $[dominant]$ et $\\frac13$ $[récessif]$ si l'allèle létal est le dominant (la case $J//J$ meurt) ; 100\\,\\% $[dominant]$ s'il est récessif.\n- Polyallélie : un gène a plus de deux allèles dans l'espèce (chaque individu n'en porte que deux). Exemple : jaune J et vert V dominent blanc b, mais J et V sont codominants (fruits rayés $[JV]$). Le groupe sanguin ABO en est un autre exemple (notion 14).\n- Gène influencé par le sexe : gène autosomal dont la dominance est instable ; le même génotype hybride donne deux phénotypes selon le sexe. On déduit alors le sexe d'un hybride de son phénotype.\n- Abeilles : le mâle (faux-bourdon) vient d'un ovule non fécondé (parthénogenèse), $n = 16$, un seul allèle ; la femelle vient d'un ovule fécondé, $2n = 32$, deux allèles.\n- Criquets : la femelle est $2n = 20A + XX = 22$ ; le mâle est $2n - 1 = 20A + X = 21$ (pas de Y) et donne des gamètes $10A + X$ ou $10A$."
+    ],
+    "methode": [
+     "Méthode : reconnaître un gène létal :\n- Un phénotype apparaît dans la descendance de deux individus qui ne le montrent pas : les deux parents sont hybrides, et ce phénotype est récessif.\n- Hybride × hybride donne $\\frac23$ et $\\frac13$ (par exemple 12 et 6) au lieu de $\\frac34$ et $\\frac14$ : une classe a disparu.\n- Faire l'échiquier, barrer la case homozygote dominante ( meurt {}) et recalculer sur trois cases."
+    ]
+   },
+   {
+    "n": 7,
+    "titre": "Deux gènes autosomaux indépendants",
+    "cours": "- \n Cas (F1 × F1) : Calcul : Proportions obtenues\n- \ndouble dominance : $(\\frac34,\\frac14)(\\frac34,\\frac14)$ : $\\frac9{16}$, $\\frac3{16}$, $\\frac3{16}$, $\\frac1{16}$\n- \ndominance + codominance : $(\\frac34,\\frac14)(\\frac14,\\frac24,\\frac14)$ : $\\frac3{16}$, $\\frac6{16}$, $\\frac3{16}$, $\\frac1{16}$, $\\frac2{16}$, $\\frac1{16}$\n- \ndouble codominance : $(\\frac14,\\frac24,\\frac14)(\\frac14,\\frac24,\\frac14)$ : neuf classes, de $\\frac1{16}$ à $\\frac4{16}$\n- \ndominance + létal dominant : $(\\frac34,\\frac14)(\\frac23,\\frac13)$ : $\\frac6{12}$, $\\frac3{12}$, $\\frac2{12}$, $\\frac1{12}$\n- \ncodominance + létal dominant : $(\\frac14,\\frac24,\\frac14)(\\frac23,\\frac13)$ : $\\frac2{12}$, $\\frac1{12}$, $\\frac4{12}$, $\\frac2{12}$, $\\frac2{12}$, $\\frac1{12}$\n- \ndeux létaux dominants : $(\\frac23,\\frac13)(\\frac23,\\frac13)$ : $\\frac49$, $\\frac29$, $\\frac29$, $\\frac19$\n- \ntest-cross : $(\\frac12,\\frac12)(\\frac12,\\frac12)$ : $\\frac14$, $\\frac14$, $\\frac14$, $\\frac14$\n-",
+    "retenir": [
+     "- Gènes indépendants : chacun est sur une paire de chromosomes différente. Le génotype s'écrit $L//r J//v$. Un double hybride donne quatre gamètes équiprobables : LJ, Lv, rJ, rv, chacun $\\frac14$ (brassage interchromosomique).\n- F1 × F1 : $\\frac9{16}$, $\\frac3{16}$, $\\frac3{16}$, $\\frac1{16}$. Test-cross (F1 × testeur birécessif) : $\\frac14$, $\\frac14$, $\\frac14$, $\\frac14$. Ces deux résultats prouvent l'indépendance.\n- On peut traiter deux gènes indépendants comme la combinaison de deux monohybridismes, en multipliant les proportions de chaque caractère."
+    ],
+    "methode": [
+     "Méthode : décider « liés ou indépendants » :\n- Étudier chaque caractère seul : sa répartition ($\\frac34$--$\\frac14$ ou $\\frac12$--$\\frac12$) donne les génotypes des parents pour ce gène.\n- Calculer ce qu'on obtiendrait si les gènes étaient indépendants, en multipliant.\n- Si les résultats observés sont égaux à ces produits, les gènes sont indépendants. S'ils s'en écartent (classes parentales trop nombreuses, classes manquantes), les gènes sont liés."
+    ]
+   },
+   {
+    "n": 8,
+    "titre": "Gènes liés : la liaison absolue",
+    "cours": "",
+    "retenir": [
+     "- Liaison absolue (linkage absolu) : un double hybride $b^{+} c^{+}//b\\,c$ ne donne que deux gamètes, b$^+$c$^+$ et bc, chacun $\\frac12$.\n- F1 × F1 donne alors le résultat d'un monohybridisme : $\\frac34$ $[b^{+} c^{+}]$ et $\\frac14$ $[b\\,c]$.\n- Test-cross : $\\frac12$, $\\frac12$ (deux phénotypes, les phénotypes parentaux). Ce résultat caractérise la liaison absolue.\n- Chez la drosophile mâle, il n'y a pas de crossing-over : un mâle double hybride se comporte toujours comme en liaison absolue."
+    ],
+    "methode": [
+     "Méthode : exploiter un test-cross :\n- Nommer le croisement (test-cross) et donner son intérêt.\n- Compter les phénotypes et calculer les pourcentages.\n- Conclure : indépendants (4 × 25\\,\\%), liaison totale (2 × 50\\,\\%), liaison partielle (4 classes inégales).\n- Lire le génotype de l'individu testé sur les phénotypes parentaux (les plus nombreux) : ils donnent les allèles portés ensemble sur chaque chromosome."
+    ]
+   },
+   {
+    "n": 9,
+    "titre": "Gènes liés : la liaison partielle",
+    "cours": "Chez la femelle, un crossing-over entre les deux gènes, en prophase I, échange des segments de chromatides : il fabrique des gamètes recombinés, moins nombreux que les parentaux. Le test-cross montre alors quatre phénotypes égaux deux à deux : deux parentaux majoritaires, deux recombinés minoritaires. Le pourcentage de recombinaison $p$ mesure la fréquence de ces crossing-over.\n- \n F1 × F1 (drosophile) : $[AB]$ : $[ab]$ : $[Ab]$ : $[aB]$\n- \ncis × cis : $\\frac{3-p}4$ : $\\frac{1-p}4$ : $\\frac p4$ : $\\frac p4$\n- \ntrans × trans : $\\frac24$ : 0 : $\\frac14$ : $\\frac14$\n- \n♂ cis × ♀ trans : $\\frac{2+p}4$ : $\\frac p4$ : $\\frac{1-p}4$ : $\\frac{1-p}4$\n- \n♂ trans × ♀ cis : $\\frac24$ : 0 : $\\frac14$ : $\\frac14$\n- \n{ Cis : $AB//ab$ ; trans : $Ab//aB$. Le mâle ne fait pas de crossing-over.}",
+    "retenir": [
+     "- Femelle $c^{+} n^{+}//c\\,n$ : gamètes $\\frac{1-p}2$ c$^+$n$^+$, $\\frac{1-p}2$ cn (parentaux), $\\frac p2$ c$^+$n, $\\frac p2$ cn$^+$ (recombinés).\n- Test-cross : $\\frac{1-p}2$, $\\frac{1-p}2$, $\\frac p2$, $\\frac p2$. C'est la signature du linkage partiel.\n- Calcul de $p$ : $p = \\frac{[recombinés] \\times 100}{total}$. Si l'on donne le \\% d'un seul phénotype recombiné, il vaut $\\frac p2$ au test-cross, $\\frac p4$ en F1 × F1 chez la drosophile.\n- F1 × F1 chez la drosophile (mâle sans crossing-over), F1 cis {} $AB//ab$ : $\\frac{3-p}4$ $[AB]$, $\\frac p4$ $[Ab]$, $\\frac p4$ $[aB]$, $\\frac{1-p}4$ $[ab]$."
+    ],
+    "methode": [
+     "Méthode : interpréter un test-cross à quatre classes inégales :\n- Repérer les deux classes nombreuses (parentales) et les deux rares (recombinées).\n- Écrire le génotype de l'individu testé à partir des classes parentales.\n- Calculer le pourcentage de recombinés et l'expliquer par un crossing-over en prophase I chez la femelle.\n- Faire l'échiquier : gamètes de l'individu testé avec leurs pourcentages, en face du seul gamète du double récessif."
+    ]
+   },
+   {
+    "n": 10,
+    "titre": "Distance entre gènes et carte factorielle",
+    "cours": "",
+    "retenir": [
+     "- Distance entre deux gènes liés : 1\\,\\% de recombinés = 1 centimorgan (cM).\n- Trois gènes A, B, C liés : la plus grande distance est la somme des deux autres quand le gène du milieu est entre les deux. Si $d(A,B) = 6$ et $d(B,C) = 4$, alors $d(A,C) = 10$ ou $2$ selon la place de C.\n- Un test-cross qui donne quatre phénotypes à 25\\,\\% montre deux gènes indépendants : ils sont sur deux chromosomes différents, et la carte les dessine sur deux lignes.\n- Si l'on ne connaît que le pourcentage d'un phénotype recombiné, le pourcentage de recombinés est le double.\n- Exemple du cours : le gène des soies (c) est à 12 cM du gène du corps (n), et à 23,5 cM du gène œil sépia (s) ; s et n sont à 35,5 cM $= 23{,}5 + 12$. L'ordre est donc s, c, n."
+    ],
+    "methode": [
+     "Méthode : dresser une carte factorielle :\n- Pour chaque paire de gènes, dire s'ils sont liés et calculer leur distance.\n- Placer les deux gènes les plus éloignés aux extrémités, puis le troisième entre eux.\n- Si une distance manque, envisager les deux positions possibles et dessiner les deux cartes."
+    ]
+   },
+   {
+    "n": 11,
+    "titre": "Deux gènes et le chromosome X",
+    "cours": "",
+    "retenir": [
+     "- Deux gènes portés par X : on écrit les deux allèles du même X l'un au-dessus de l'autre, $X^{R}_{N}$. Femelle F1 $X^{R}_{N}//X^{b}_{a}$ : sans crossing-over, gamètes $X^{R}_{N}$ et $X^{b}_{a}$ ; avec crossing-over, s'y ajoutent $X^{R}_{a}$ et $X^{b}_{N}$ à $\\frac p2$ chacun.\n- Calcul de $p$ : si le mâle de F1 est $[dominant]$, on ne compte que les mâles recombinés (sur le total des mâles) ; s'il est $[récessif]$, on compte les recombinés des deux sexes sur le total.\n- Un gène autosomal et un gène porté par X : le croisement et le croisement inverse donnent le même résultat pour le caractère autosomal, des résultats différents pour l'autre. Les gènes sont indépendants : $n^{+}//n X^{b^{+}}//X^{b}$."
+    ],
+    "methode": [
+     "Méthode : reconnaître et vérifier un gène lié à X :\n- Comparer les F1 des croisements réciproques. Si elles diffèrent selon le sexe, le gène est porté par X (et pas par Y, puisque les femelles sont concernées).\n- Le croisement où la F1 est homogène donne la dominance.\n- Écrire les génotypes avec $X$ et $Y$, puis faire l'échiquier en séparant gamètes mâles ($X$ et $Y$) et gamètes femelles."
+    ]
+   },
+   {
+    "n": 12,
+    "titre": "Lire un pedigree",
+    "cours": "",
+    "retenir": [
+     "Dominant ou récessif ? :\n- Deux parents sains ont un enfant malade : maladie récessive (N $>$ m).\n- Deux parents malades ont un enfant sain : maladie dominante (M $>$ n).\n- Des parents à forme mineure ont un enfant à forme majeure : codominance (M $=$ N) ; forme majeure $M//M$, forme mineure $M//N$, sain $N//N$.\n- Si tous les couples sont du type sain × malade, on ne peut pas trancher : l'énoncé donne alors une analyse d'ADN ou une remarque. Un individu hybride sain : maladie récessive ; un individu hybride malade : maladie dominante.",
+     "Autosomal ou porté par X ? :\n- Maladie récessive : une fille malade née d'un père sain, ou un fils sain né d'une mère malade, montre que la tare est autosomale.\n- Maladie dominante : un fils malade né d'une mère saine, ou une fille saine née d'un père malade, montre qu'elle est autosomale.\n- Codominance : un homme à forme mineure (hybride) montre que le gène est autosomal ; si la forme mineure ne s'observe que chez les femmes, le gène est porté par X.\n- Aucun pedigree ne permet de rejeter une maladie autosomale."
+    ],
+    "methode": [
+     "Méthode : les cinq hypothèses :\nQuand on ne sait pas si la maladie est dominante ou récessive, on teste cinq hypothèses et l'on rejette celles qu'un couple contredit.\n- [H1] Liée à Y : rejetée si une femme est malade, ou si un homme malade a un fils sain.\n- [H2] Dominante liée à X : rejetée si un père malade a une fille saine, ou si une mère saine a un fils malade.\n- [H3] Récessive liée à X : rejetée si une mère malade a un fils sain, ou si une fille malade a un père sain.\n- [H4] Dominante autosomale et [H5] récessive autosomale : jamais rejetées par un pedigree seul.\nSi aucune règle de rejet n'est vérifiée, l'hypothèse est retenue. Chaque phrase de la discussion nomme les individus qui servent d'argument."
+    ]
+   },
+   {
+    "n": 13,
+    "titre": "Analyses d'ADN, d'enzymes et zymogrammes",
+    "cours": "- : père : mère : fille : fils\n- \nallèle A : ▬ : ▬ : ▬ : \n- allèle B : : ▬ : ▬ : ▬\nLecture d'un gel : une seule bande, un seul type d'allèle ; deux bandes, hétérozygote.",
+    "retenir": [
+     "- Nombre d'allèles : un gène autosomal est présent en deux exemplaires chez les deux sexes ; un gène porté par X en deux exemplaires chez la femme et un seul chez l'homme. Un tableau qui donne 2 allèles chez la femme et 1 chez l'homme montre un gène porté par X.\n- Une seule bande chez une femme : homozygote ; deux bandes : hétérozygote. Deux bandes chez un homme : gène autosomal, ou homme XXY.\n- Un individu sain qui porte l'allèle muté montre que cet allèle est récessif.\n- Déficit enzymatique : un hybride a environ 50\\,\\% de l'activité normale, un homozygote malade 0\\,\\%, un homozygote sain 100\\,\\%. Un homme à 50\\,\\% est hybride : le gène est autosomal.\n- Zymogrammes : une enzyme peut exister sous deux formes, A et B (exemple : la G6PD). L'électrophorèse montre les formes présentes chez chacun. Si le gène était autosomal, un parent homozygote transmettrait sa forme à tous ses enfants."
+    ],
+    "methode": [
+     "Méthode : exploiter un tableau d'électrophorèse :\n- Identifier l'allèle normal : c'est le seul présent chez un individu sain qui n'a qu'une bande.\n- Chercher un hétérozygote sain : l'allèle muté est récessif.\n- Chercher un homme avec deux bandes (autosomique) ou un parent qui n'a pas pu transmettre l'allèle trouvé chez l'enfant (gène sur X).\n- Écrire chaque génotype ; pour un résultat impossible (garçon à deux bandes pour un gène de X), proposer une anomalie chromosomique."
+    ]
+   },
+   {
+    "n": 14,
+    "titre": "Les groupes sanguins ABO et rhésus",
+    "cours": "",
+    "retenir": [
+     "- Système ABO : gène autosomal du chromosome 9, trois allèles A, B et O. A et B dominent O ; A et B sont codominants (A $=$ B).\n- Groupe $[A]$ : $A//A$ ou $A//O$ ; $[B]$ : $B//B$ ou $B//O$ ; $[AB]$ : $A//B$ ; $[O]$ : $O//O$.\n- Système rhésus : gène autosomal du chromosome 1, RH$^+$ domine RH$^-$. $[RH^{+}]$ : $RH^{+}//RH^{+}$ ou $RH^{+}//RH^{-}$ ; $[RH^{-}]$ : $RH^{-}//RH^{-}$.\n- Les deux systèmes ensemble : $[AB^{-}]$ a un seul génotype, $A//B RH^{-}//RH^{-}$ ; $[O^{+}]$ en a deux ; $[A^{+}]$ en a quatre."
+    ],
+    "methode": [
+     "Méthode : trouver les génotypes dans une famille :\n- Écrire d'abord les génotypes sûrs : $[O]$, $[AB]$ et $[RH^{-}]$ n'ont qu'un génotype.\n- Un enfant $[O]$ a reçu O de chacun de ses parents : un parent $[A]$ ou $[B]$ d'un enfant $[O]$ est hybride, $A//O$ ou $B//O$.\n- Même raisonnement pour le rhésus avec un enfant $[RH^{-}]$."
+    ]
+   },
+   {
+    "n": 15,
+    "titre": "Les anomalies chromosomiques",
+    "cours": "- \n Anomalie : Formule : Origine possible\n- \nsyndrome de Turner (femme) : $2n - 1 = 44A + X = 45$ : ovule $n-1$ (22A) fécondé par un spermatozoïde 22A + X\n- \nsyndrome de Klinefelter (homme) : $2n + 1 = 44A + XXY = 47$ : spermatozoïde $n+1$ (22A + XY), non-disjonction en anaphase I chez le père, ou ovule 22A + XX\n- \ntrisomie 21 : $2n + 1 = 45A + XY$ ou $45A + XX = 47$ : non-disjonction de la paire 21, en anaphase I ou II\n-",
     "retenir": [
      "- La non-disjonction : une paire de chromosomes (en division I) ou deux chromatides (en division II) ne se séparent pas. Un gamète reçoit un chromosome en trop ($n + 1$), un autre en manque ($n - 1$).\n- Formules à connaître : trisomie 21, $2n + 1 = 47$, XX ou XY + 21 ; syndrome de Klinefelter, $47$, XXY (homme) ; syndrome de Turner, $45$, X0 (femme).\n- Le chromosome Y décide du sexe : un individu XXY est de sexe masculin, un individu X0 est de sexe féminin.\n- Une translocation réciproque échange des segments entre deux chromosomes non homologues. Si rien n'est perdu (translocation équilibrée), le porteur est normal, mais une partie de ses gamètes est déséquilibrée."
     ],
@@ -1935,95 +2069,7 @@
     ]
    },
    {
-    "n": 4,
-    "titre": "Un gène : dominance, codominance, létalité",
-    "cours": "",
-    "retenir": [
-     "- Première loi de Mendel (uniformité) : le croisement de deux lignées pures donne une F1 homogène. Le phénotype de la F1 indique l'allèle dominant.\n- Si la F1 a un phénotype intermédiaire ou montre les deux caractères à la fois (fleurs bicolores, groupe AB), les allèles sont codominants.\n- F1 × F1 pour un gène : $\\frac34$ dominant et $\\frac14$ récessif ; avec codominance, $\\frac14$, $\\frac12$, $\\frac14$ (trois phénotypes).\n- Un allèle létal à l'état homozygote fait disparaître une classe : F1 × F1 donne $\\frac23$ et $\\frac13$ au lieu de $\\frac34$ et $\\frac14$.\n- Si la F1 est homogène dans un sens du croisement mais pas dans l'autre (croisements réciproques différents), le gène est porté par un chromosome sexuel (notion~\\ref{n9})."
-    ],
-    "methode": [
-     "Méthode : répondre à « que déduisez-vous de la F1 ? » :\n- Les parents sont de race pure, la F1 est homogène : la première loi de Mendel est vérifiée, les individus de F1 sont hétérozygotes.\n- Pour chaque caractère, l'allèle qui s'exprime en F1 est dominant, l'autre récessif. Choisir les symboles : majuscule pour le dominant, ou $+$ pour l'allèle sauvage.\n- Si la F1 est intermédiaire, conclure à la codominance et écrire les deux allèles avec des majuscules ou des indices ($R$, $B$)."
-    ]
-   },
-   {
-    "n": 5,
-    "titre": "Le test-cross",
-    "cours": "",
-    "retenir": [
-     "- Le test-cross croise l'individu étudié avec un individu homozygote récessif pour les gènes étudiés ($ab//ab$ ou $a//a$ $b//b$).\n- Ce partenaire ne donne qu'un seul type de gamète, ab, qui ne masque rien. Les phénotypes des descendants traduisent directement les gamètes de l'individu testé.\n- Intérêt : connaître le génotype de l'individu testé et la proportion de ses gamètes.\n- Résultats types pour un individu double hétérozygote :\n- 4 phénotypes à 25\\,\\% : gènes indépendants ;\n- 2 phénotypes à 50\\,\\%, les phénotypes parentaux : gènes liés, liaison totale (pas de crossing-over, cas du mâle de drosophile) ;\n- 4 phénotypes, deux nombreux (parentaux) et deux rares (recombinés) : gènes liés, liaison partielle."
-    ],
-    "methode": [
-     "Méthode : exploiter un test-cross :\n- Nommer le croisement (test-cross) et donner son intérêt.\n- Compter les phénotypes et calculer les pourcentages.\n- Conclure : indépendants (4 × 25\\,\\%), liaison totale (2 × 50\\,\\%), liaison partielle (4 classes inégales).\n- Lire le génotype de l'individu testé sur les phénotypes parentaux (les plus nombreux) : ils donnent les allèles portés ensemble sur chaque chromosome."
-    ]
-   },
-   {
-    "n": 6,
-    "titre": "Deux gènes indépendants",
-    "cours": "",
-    "retenir": [
-     "- Un double hétérozygote $A//a$ $B//b$ produit quatre gamètes équiprobables : AB, Ab, aB, ab, chacun $\\frac14$ (brassage interchromosomique).\n- F1 × F1 : $\\frac9{16}$ $[AB]$, $\\frac3{16}$ $[Ab]$, $\\frac3{16}$ $[aB]$, $\\frac1{16}$ $[ab]$.\n- Test-cross : $\\frac14$ pour chacun des quatre phénotypes.\n- Règle du produit : la proportion d'un phénotype double est le produit des proportions de chaque caractère. Par exemple $\\frac34 \\times \\frac12 = \\frac38$."
-    ],
-    "methode": [
-     "Méthode : décider « liés ou indépendants » :\n- Étudier chaque caractère seul : sa répartition ($\\frac34$--$\\frac14$ ou $\\frac12$--$\\frac12$) donne les génotypes des parents pour ce gène.\n- Calculer ce qu'on obtiendrait si les gènes étaient indépendants, en multipliant.\n- Si les résultats observés sont égaux à ces produits, les gènes sont indépendants. S'ils s'en écartent (classes parentales trop nombreuses, classes manquantes), les gènes sont liés."
-    ]
-   },
-   {
-    "n": 7,
-    "titre": "Deux gènes liés : liaison partielle",
-    "cours": "",
-    "retenir": [
-     "- Gènes liés, individu $AB//ab$ (allèles dominants sur le même chromosome, en cis {}) : gamètes parentaux AB et ab, recombinés Ab et aB.\n- Individu $Ab//aB$ ( en trans {}) : les parentaux sont Ab et aB, les recombinés AB et ab.\n- Les deux parentaux ont la même fréquence, les deux recombinés aussi :\n\\[ \\% recombinés = \\frac{nombre de recombinés}{effectif total} \\times 100 < 50\\,\\%. \\]\n- Les phénotypes parentaux d'un test-cross sont ceux des parents de race pure qui ont donné l'individu testé : ils permettent de retrouver les génotypes de ces parents."
-    ],
-    "methode": [
-     "Méthode : interpréter un test-cross à quatre classes inégales :\n- Repérer les deux classes nombreuses (parentales) et les deux rares (recombinées).\n- Écrire le génotype de l'individu testé à partir des classes parentales.\n- Calculer le pourcentage de recombinés et l'expliquer par un crossing-over en prophase I chez la femelle.\n- Faire l'échiquier : gamètes de l'individu testé avec leurs pourcentages, en face du seul gamète du double récessif."
-    ]
-   },
-   {
-    "n": 8,
-    "titre": "Distance entre gènes et carte factorielle",
-    "cours": "",
-    "retenir": [
-     "- Distance entre deux gènes liés : 1\\,\\% de recombinés = 1 centimorgan (cM).\n- Trois gènes A, B, C liés : la plus grande distance est la somme des deux autres quand le gène du milieu est entre les deux. Si $d(A,B) = 6$ et $d(B,C) = 4$, alors $d(A,C) = 10$ ou $2$ selon la place de C.\n- Un test-cross qui donne quatre phénotypes à 25\\,\\% montre deux gènes indépendants : ils sont sur deux chromosomes différents, et la carte les dessine sur deux lignes.\n- Si l'on ne connaît que le pourcentage d'un phénotype recombiné, le pourcentage de recombinés est le double."
-    ],
-    "methode": [
-     "Méthode : dresser une carte factorielle :\n- Pour chaque paire de gènes, dire s'ils sont liés et calculer leur distance.\n- Placer les deux gènes les plus éloignés aux extrémités, puis le troisième entre eux.\n- Si une distance manque, envisager les deux positions possibles et dessiner les deux cartes."
-    ]
-   },
-   {
-    "n": 9,
-    "titre": "Un gène porté par le chromosome X",
-    "cours": "",
-    "retenir": [
-     "- Gène lié au sexe (porté par X) : les croisements réciproques donnent des résultats différents, et la répartition des phénotypes dépend du sexe.\n- Le fils reçoit son X de sa mère, la fille reçoit un X de chaque parent. Un père ne transmet jamais son X à son fils.\n- Femelle hétérozygote $X^{R}X^{r}$ × mâle $X^{r}Y$ : la moitié des fils et la moitié des filles ont le phénotype récessif.\n- Un gène autosomique et un gène porté par X se transmettent indépendamment : on calcule chaque caractère à part, puis on multiplie."
-    ],
-    "methode": [
-     "Méthode : reconnaître et vérifier un gène lié à X :\n- Comparer les F1 des croisements réciproques. Si elles diffèrent selon le sexe, le gène est porté par X (et pas par Y, puisque les femelles sont concernées).\n- Le croisement où la F1 est homogène donne la dominance.\n- Écrire les génotypes avec $X$ et $Y$, puis faire l'échiquier en séparant gamètes mâles ($X$ et $Y$) et gamètes femelles."
-    ]
-   },
-   {
-    "n": 10,
-    "titre": "Lire un pedigree",
-    "cours": "",
-    "retenir": [
-     "Les quatre arguments décisifs :\n- Récessif : deux parents sains ont un enfant atteint. L'allèle était caché chez les parents.\n- Dominant : un enfant atteint a toujours au moins un parent atteint ; deux parents atteints peuvent avoir un enfant sain.\n- Récessif porté par X rejeté si une femme atteinte a un fils sain, ou un père sain.\n- Dominant porté par X rejeté si un homme atteint a une fille saine, ou une mère saine.\nUne maladie qui touche surtout les garçons, transmise par des mères saines, fait penser à un allèle récessif porté par X. Mais « penser à » ne suffit pas : il faut une preuve, souvent apportée par l'électrophorèse (notion~\\ref{n11})."
-    ],
-    "methode": [
-     "Méthode : discuter le mode de transmission :\n- Dominant ou récessif : chercher deux parents sains ayant un enfant atteint.\n- Pour chaque hypothèse sur la localisation (autosome, X), chercher le couple qui la contredit. Nommer les individus : la femme II3 est atteinte mais son fils III2 est sain {}.\n- Conclure en disant quelles hypothèses restent possibles. S'il en reste deux, le dire : c'est souvent la question suivante qui tranche."
-    ]
-   },
-   {
-    "n": 11,
-    "titre": "Électrophorèse de l'ADN et génotypes",
-    "cours": "- : père : mère : fille : fils\n- \nallèle A : \\textcolor{brand}{\\rule{9mm}{1.8mm}} : \\textcolor{brand}{\\rule{9mm}{1.8mm}} : \\textcolor{brand}{\\rule{9mm}{1.8mm}} : \n- allèle B : : \\textcolor{brand}{\\rule{9mm}{1.8mm}} : \\textcolor{brand}{\\rule{9mm}{1.8mm}} : \\textcolor{brand}{\\rule{9mm}{1.8mm}}\nLecture d'un gel : une seule bande, un seul type d'allèle ; deux bandes, hétérozygote.",
-    "retenir": [
-     "- Une seule bande chez une femme : homozygote. Deux bandes : hétérozygote.\n- Chez un homme, un gène porté par X donne toujours une seule bande. Deux bandes chez un homme : le gène est autosomique, ou l'homme a deux chromosomes X (XXY).\n- Un parent sain qui porte l'allèle muté montre que cet allèle est récessif.\n- Un père sain qui n'a que l'allèle normal et un fils atteint : si le gène était autosomique et récessif, le fils aurait reçu un allèle normal de son père. Le gène est alors porté par X."
-    ],
-    "methode": [
-     "Méthode : exploiter un tableau d'électrophorèse :\n- Identifier l'allèle normal : c'est le seul présent chez un individu sain qui n'a qu'une bande.\n- Chercher un hétérozygote sain : l'allèle muté est récessif.\n- Chercher un homme avec deux bandes (autosomique) ou un parent qui n'a pas pu transmettre l'allèle trouvé chez l'enfant (gène sur X).\n- Écrire chaque génotype ; pour un résultat impossible (garçon à deux bandes pour un gène de X), proposer une anomalie chromosomique."
-    ]
-   },
-   {
-    "n": 12,
+    "n": 16,
     "titre": "Calculer un risque",
     "cours": "",
     "retenir": [
@@ -2104,80 +2150,137 @@
   "svt-neurophysiologie": [
    {
     "n": 1,
-    "titre": "Potentiel de repos et potentiel d'action",
+    "titre": "Organisation du système nerveux",
     "cours": "",
     "retenir": [
-     "- Potentiel de repos : environ $-70$ mV. Il est dû à l'inégale répartition des ions : beaucoup de K$^+$ à l'intérieur, beaucoup de Na$^+$ à l'extérieur. La pompe Na$^+$/K$^+$, qui consomme de l'ATP, maintient ces différences.\n- Potentiel d'action (PA) : dépolarisation rapide par ouverture des canaux Na$^+$ (entrée de Na$^+$), puis repolarisation par ouverture des canaux K$^+$ (sortie de K$^+$), parfois suivie d'une hyperpolarisation.\n- Une stimulation infraliminaire (sous le seuil) donne seulement une petite dépolarisation locale, dont l'amplitude augmente avec l'intensité, et qui ne se propage pas : c'est un potentiel local.\n- Dès que le seuil est atteint, la fibre répond par un PA d'amplitude constante, quelle que soit l'intensité : c'est la loi du tout ou rien.\n- Juste après un PA, la fibre ne peut pas répondre à une nouvelle stimulation : c'est la période réfractaire."
+     "- Le système nerveux central (SNC) comprend l'encéphale (cerveau, cervelet, bulbe rachidien) et la moelle épinière. Le système nerveux périphérique est l'ensemble des nerfs : 12 paires de nerfs crâniens et 31 paires de nerfs rachidiens.\n- La substance grise contient les corps cellulaires des neurones et les cellules gliales (névroglie). Elle est interne dans la moelle et le bulbe, externe dans le cerveau et le cervelet. La substance blanche est faite de fibres nerveuses ; elle est externe dans la moelle et le bulbe, interne dans le cerveau et le cervelet.\n- Le neurone (cellule nerveuse) comprend des dendrites, un corps cellulaire (soma) avec son noyau, et un axone qui se termine par une arborisation terminale et des boutons synaptiques. Le message circule des dendrites vers l'arborisation terminale.\n- Une fibre nerveuse est un axone. Elle est myélinisée si une gaine de myéline, formée par les cellules de Schwann, l'entoure, interrompue au niveau des nœuds de Ranvier ; elle est amyélinisée sinon.\n- Un nerf est un ensemble de faisceaux de fibres nerveuses, entourés d'une gaine conjonctive et parcourus de vaisseaux sanguins."
+    ],
+    "methode": []
+   },
+   {
+    "n": 2,
+    "titre": "Excitabilité : rhéobase, temps utile, chronaxie",
+    "cours": "",
+    "retenir": [
+     "- Rhéobase (Rh) : seuil d'intensité, la plus petite intensité qui donne une réponse ; au-dessous, la fibre ne répond pas, quelle que soit la durée de la stimulation.\n- Temps utile (TU) : le plus petit temps de stimulation efficace pour une intensité égale à la rhéobase.\n- Chronaxie (Chr) : le temps utile pour une intensité double de la rhéobase ($I = 2\\,\\mathrm{Rh}$).\n- La courbe $I = f(t)$ sépare deux zones : sous la courbe, les stimulations infraliminaires (inefficaces) ; au-dessus, les stimulations supraliminaires (efficaces). Plus l'intensité est forte, plus la durée nécessaire est courte.\n- Plus la rhéobase est faible, plus la fibre est excitable. Sur une fibre myélinisée, la rhéobase est minimale aux nœuds de Ranvier ; sur une fibre amyélinisée, elle est constante."
+    ],
+    "methode": [
+     "Méthode : lire les paramètres sur la courbe $I = f(t)$ :\n- Tracer la courbe point par point (temps en abscisse, intensité en ordonnée).\n- La rhéobase est l'ordonnée du palier horizontal ; le temps utile est l'abscisse du début de ce palier.\n- Calculer $2\\,\\mathrm{Rh}$, puis lire l'abscisse du point de la courbe d'ordonnée $2\\,\\mathrm{Rh}$ : c'est la chronaxie.\n- Pour juger une stimulation ($I$, $t$) : placer le point. Au-dessus de la courbe, elle est efficace ; en dessous, elle est inefficace."
+    ]
+   },
+   {
+    "n": 3,
+    "titre": "Le potentiel de repos",
+    "cours": "On place une fibre dans de l'eau de mer et l'on relie deux électrodes réceptrices R$_1$ et R$_2$ à un oscilloscope. Tant que les deux électrodes sont à la surface, le spot reste à 0 mV. Dès que R$_2$ traverse la membrane, le spot descend à $-70$ mV et y reste : c'est le potentiel de repos.",
+    "retenir": [
+     "- O\\,A : R$_1$ et R$_2$ sont dans le milieu extracellulaire, la ddp est nulle : le milieu extracellulaire est isopotentiel. A\\,B : R$_2$ entre dans la fibre, la ddp passe à $-70$ mV : l'intérieur est électronégatif par rapport à l'extérieur. B\\,C : la ddp reste stable à $-70$ mV, c'est le potentiel de repos (PR). La membrane est polarisée : chargée positivement à l'extérieur, négativement à l'intérieur.\n- Origine ionique : l'intérieur est riche en K$^+$ et pauvre en Na$^+$ ; l'extérieur est riche en Na$^+$ et pauvre en K$^+$.\n- Les canaux de fuite, toujours ouverts, laissent passer les ions de façon passive : entrée de Na$^+$, sortie de K$^+$. Seuls, ils finiraient par annuler la ddp.\n- La pompe Na$^+$/K$^+$ rétablit sans cesse les différences : elle hydrolyse l'ATP (transport actif), fait sortir 3 Na$^+$ et entrer 2 K$^+$. Canaux de fuite et pompes se trouvent sur toute la membrane de l'axone."
+    ],
+    "methode": []
+   },
+   {
+    "n": 4,
+    "titre": "Potentiel local et potentiel d'action",
+    "cours": "Des stimulations faibles et croissantes ne donnent que de petites dépolarisations qui s'éteignent sur place : ce sont des potentiels locaux. Dès que la dépolarisation atteint le seuil, environ $-50$ mV, la fibre répond par un potentiel d'action, toujours le même, qui se propage.",
+    "retenir": [
+     "- Potentiel local (PL, ou potentiel de récepteur) : il n'exige pas de seuil ; il est graduable (son amplitude augmente avec l'intensité) ; il est non propageable (son amplitude diminue avec la distance puis s'annule).\n- Potentiel d'action (PA) : il naît quand le PL atteint le seuil ($-50$ mV). Il exige un seuil, il est non graduable (amplitude constante, environ 100 mV, de $-70$ à $+30$ mV) et il est propageable.\n- PA monophasique (une électrode à la surface, l'autre à l'intérieur ou sur une zone lésée) : a, artefact de stimulation ; a\\,b, temps de latence ; b\\,c, dépolarisation ; c\\,d, repolarisation ; d\\,e, hyperpolarisation. PA diphasique (deux électrodes à la surface) : deux phases opposées, l'une quand le PA passe sous R$_1$, l'autre sous R$_2$ ; sa forme change avec la distance entre R$_1$ et R$_2$.\n- Origine ionique du PA : au seuil, les canaux voltage-dépendants à Na$^+$ (CVD Na$^+$) s'ouvrent, Na$^+$ entre massivement : dépolarisation. À $+30$ mV, ils se ferment et les CVD K$^+$ s'ouvrent, K$^+$ sort massivement : repolarisation. Cette sortie se prolonge : hyperpolarisation. Puis les canaux se referment, retour au repos."
     ],
     "methode": [
      "Méthode : analyser un tableau intensité -- amplitude d'une fibre :\n- Tracer la courbe (axes, unités, titre).\n- Repérer la zone où l'amplitude augmente avec l'intensité : potentiels locaux, réponses graduées.\n- Repérer le saut brutal puis le palier : le seuil se situe entre les deux intensités du saut ; au-delà, c'est un PA d'amplitude constante, loi du tout ou rien.\n- Conclure sur les propriétés de la fibre : elle est excitable, et sa réponse obéit au tout ou rien au-delà du seuil."
     ]
    },
    {
-    "n": 2,
-    "titre": "Une fibre ou un nerf : le recrutement",
+    "n": 5,
+    "titre": "Une fibre ou un nerf : tout ou rien et recrutement",
     "cours": "",
     "retenir": [
-     "- La réponse d'un nerf est un potentiel global : la somme des PA de toutes les fibres excitées.\n- Quand l'intensité augmente, de plus en plus de fibres atteignent leur seuil : c'est le recrutement. L'amplitude augmente jusqu'à ce que toutes les fibres répondent (intensité maximale).\n- Le premier seuil du nerf est celui de la fibre la plus excitable.\n- Si les fibres ont des vitesses différentes, le potentiel global enregistré loin de la stimulation se décompose en plusieurs pics."
+     "- La fibre obéit à la loi du tout ou rien : en dessous du seuil, pas de PA ; au-dessus, un PA d'amplitude constante, quelle que soit l'intensité.\n- Le nerf obéit à la loi du recrutement : plus l'intensité augmente, plus le nombre de fibres excitées augmente, et plus l'amplitude de la réponse globale augmente, jusqu'à un maximum quand toutes les fibres répondent.\n- PA monophasique complexe : un nerf stimulé par une intensité efficace peut donner plusieurs pics, a puis b. Ce sont les PA de groupes de fibres qui diffèrent par leur vitesse ($V_a > V_b$, le pic a arrive le premier) et par leur nombre (amplitude du pic).\n- Deux hypothèses expliquent la différence de vitesse : les fibres a sont myélinisées et les fibres b amyélinisées ; ou les fibres a ont un plus grand diamètre que les fibres b.\n- À intensité croissante et distance fixe, les pics apparaissent l'un après l'autre (Rh$_a$ < Rh$_b$ < Rh$_c$) ; à intensité maximale et distance croissante, les pics se séparent de plus en plus."
     ],
     "methode": []
    },
    {
-    "n": 3,
+    "n": 6,
     "titre": "Propagation et vitesse du message",
-    "cours": "Un PA né en un point de la fibre se propage de proche en proche sans perdre d'amplitude. Le temps qui sépare la stimulation de l'enregistrement permet de calculer la vitesse : $v = \\frac dt$. Les sujets demandent souvent l'inverse, un temps ou un tracé à une distance donnée.",
+    "cours": "Un PA né en un point de la fibre se propage sans perdre d'amplitude. Le temps qui sépare la stimulation de l'enregistrement permet de calculer la vitesse : $V = \\frac dt$. Les sujets demandent souvent l'inverse, un temps ou un tracé à une distance donnée.",
     "retenir": [
-     "- Le PA se propage sans décrément : son amplitude reste la même tout le long de la fibre. Les potentiels locaux, eux, s'atténuent et ne se propagent pas.\n- Sur une fibre myélinisée, le PA saute d'un nœud de Ranvier au suivant : c'est la conduction saltatoire, beaucoup plus rapide.\n- La vitesse augmente avec le diamètre de la fibre et avec la présence de myéline (de 1 m/s à plus de 100 m/s).\n- Calcul : $v = \\frac{d}{t}$, avec $d$ en mètres et $t$ en secondes. Pour un trajet avec des synapses, on ajoute le délai synaptique de chaque synapse traversée."
+     "- Sur une fibre isolée, le message excité en un point se propage dans les deux sens. Dans une chaîne de neurones, il passe dans un seul sens, de l'arborisation terminale d'un neurone vers les dendrites, le corps cellulaire et l'axone du suivant.\n- Fibre amyélinisée : conduction de proche en proche, lente. Fibre myélinisée : conduction saltatoire, d'un nœud de Ranvier au suivant, rapide.\n- La vitesse augmente avec la température, avec le diamètre de la fibre et avec la présence de myéline.\n- $V = \\frac dt$ ; avec deux oscilloscopes, $V = \\frac{\\Delta d}{\\Delta t} = \\frac{d_2 - d_1}{t_2 - t_1}$, ce qui élimine le temps perdu au point de stimulation."
     ],
     "methode": [
-     "Méthode : calculer une vitesse ou un temps :\n- Convertir : cm en m, ms en s ($1 ms = 10^{-3}$ s).\n- Avec deux électrodes réceptrices, utiliser la différence des distances et la différence des temps de latence : on élimine le temps d'excitation au point de stimulation.\n- Pour dessiner le tracé à une distance $d$ : même PA (même amplitude), décalé du temps $t = \\frac dv$."
+     "Méthode : calculer une vitesse ou un temps :\n- Convertir : cm et mm en m, ms en s ($1$ ms $= 10^{-3}$ s).\n- Avec deux électrodes réceptrices, utiliser la différence des distances et la différence des temps.\n- Si le temps se lit sur l'écran : $t = \\frac{distance parcourue par le spot \\times durée du balayage}{longueur du balayage}$.\n- Pour dessiner le tracé à une distance $d$ : même PA, même amplitude, décalé du temps $t = \\frac dV$."
     ]
    },
    {
-    "n": 4,
-    "titre": "La synapse chimique",
-    "cours": "",
+    "n": 7,
+    "titre": "Les périodes réfractaires",
+    "cours": "Juste après un PA, la fibre a besoin d'un peu de temps avant de pouvoir répondre de nouveau. On le montre avec deux stimulations S$_1$ et S$_2$ de plus en plus espacées : on cherche le seuil de S$_2$ pour chaque intervalle $\\Delta t$.",
     "retenir": [
-     "- Le neurotransmetteur (acétylcholine, noradrénaline, dopamine, GABA\\dots) est stocké dans les vésicules de l'élément présynaptique. L'acétylcholine est détruite par l'acétylcholinestérase.\n- La transmission est unidirectionnelle (seul l'élément présynaptique a des vésicules) et prend un délai synaptique d'environ 0,5 ms.\n- Le message est codé en fréquence de PA avant la synapse, en concentration de neurotransmetteur dans la fente.\n- Synapse excitatrice : le neurotransmetteur ouvre des canaux Na$^+$, il naît un PPSE (dépolarisation). Synapse inhibitrice : il ouvre des canaux Cl$^-$ (ou K$^+$), il naît un PPSI (hyperpolarisation).\n- Les drogues et poisons agissent à ce niveau : le curare bloque les récepteurs de l'acétylcholine (paralysie) ; la cocaïne empêche la recapture de la dopamine, qui reste plus longtemps dans la fente."
+     "- Période réfractaire absolue (PRA) : la fibre ne répond pas à S$_2$, quelle que soit son intensité ; l'excitabilité est nulle ($\\Delta t$ très faible).\n- Période réfractaire relative (PRR) : la fibre répond à S$_2$ s'il est plus intense que la normale, et par une réponse d'amplitude plus faible ; l'excitabilité est diminuée.\n- Au-delà, la fibre répond à S$_2$ comme à S$_1$ : la période réfractaire est dépassée.\n- La période réfractaire limite la fréquence des PA et empêche le message de revenir en arrière."
     ],
     "methode": []
    },
    {
-    "n": 5,
-    "titre": "PPSE, PPSI et sommation",
+    "n": 8,
+    "titre": "Le codage du message nerveux",
     "cours": "",
     "retenir": [
-     "- Les PPSE et PPSI sont des potentiels locaux : leur amplitude est graduée et ils s'atténuent avec la distance (ils ne se propagent pas).\n- Sommation spatiale : des PPS arrivés en même temps par des synapses différentes s'additionnent.\n- Sommation temporelle : des PPS arrivés à intervalles très rapprochés par une même synapse s'additionnent.\n- Si la somme algébrique atteint le seuil au segment initial de l'axone, le neurone émet un PA ; sinon il reste silencieux."
+     "- Le fuseau neuromusculaire (FNM) est un récepteur sensible à l'étirement du muscle. Son arborisation dendritique est le site transducteur : elle produit un potentiel de récepteur gradué, sans canaux voltage-dépendants.\n- Le premier nœud de Ranvier est le site générateur : grâce à ses canaux voltage-dépendants, c'est là que naissent les PA.\n- Plus l'étirement est fort, plus la fréquence des PA augmente, leur amplitude restant constante. Le message nerveux est un train de PA de même amplitude, codé en modulation de fréquence."
+    ],
+    "methode": []
+   },
+   {
+    "n": 9,
+    "titre": "La synapse et la transmission synaptique",
+    "cours": "",
+    "retenir": [
+     "Les étapes de la transmission :\n- Le PA présynaptique arrive dans les boutons synaptiques.\n- Les canaux voltage-dépendants à Ca$^{2+}$ s'ouvrent : Ca$^{2+}$ entre dans les boutons.\n- Les vésicules synaptiques libèrent par exocytose le médiateur chimique (neurotransmetteur) dans la fente.\n- Le médiateur se fixe sur les récepteurs de la membrane postsynaptique.\n- Les canaux chimio-dépendants (CCD) s'ouvrent. Synapse excitatrice : CCD Na$^+$, entrée de Na$^+$, dépolarisation, PPSE (potentiel postsynaptique excitateur). Synapse inhibitrice : CCD K$^+$ ou Cl$^-$, sortie de K$^+$ ou entrée de Cl$^-$, hyperpolarisation, PPSI.\n- Le médiateur est détruit (l'acétylcholine par l'acétylcholinestérase).\n- Ses constituants sont recapturés par l'élément présynaptique.",
+     "- L'acétylcholine (ACh) est un neurotransmetteur excitateur ; le GABA est un neurotransmetteur inhibiteur. Une arborisation terminale ne fabrique qu'un seul type de médiateur et ne joue qu'un seul rôle.\n- Types de synapses neuro-neuroniques : axo-dendritique, axo-somatique, axo-axonique.\n- La transmission est unidirectionnelle et prend un délai synaptique de 0,5 à 1 ms.\n- Une substance qui bloque la transmission peut occuper les récepteurs (curare), détruire le médiateur (comme l'acétylcholinestérase) ou empêcher sa libération (morphine). On le vérifie avec un médiateur radioactif."
+    ],
+    "methode": []
+   },
+   {
+    "n": 10,
+    "titre": "PPSE, PPSI et intégration",
+    "cours": "",
+    "retenir": [
+     "- Les PPSE et PPSI sont des potentiels locaux : leur amplitude est graduée, et elle diminue de la membrane postsynaptique au cône axonique (décrémentation spatiale) : ils ne se propagent pas.\n- Sommation temporelle : des PPS arrivés à intervalles très rapprochés par une même synapse s'additionnent.\n- Sommation spatiale : des PPS arrivés en même temps par des synapses différentes s'additionnent.\n- Le résultat global peut être un PPSI, un retour au potentiel de repos, un PPSE ou un PA ; seul le PA se propage dans l'axone."
     ],
     "methode": [
      "Méthode : prévoir la réponse d'un neurone postsynaptique :\n- Classer les synapses : excitatrices (canaux Na$^+$, PPSE positifs), inhibitrices (canaux Cl$^-$, PPSI négatifs).\n- Additionner les amplitudes avec leur signe, puis ajouter le résultat au potentiel de repos.\n- Comparer au seuil : au-dessus, un PA (dessiné avec son amplitude) ; en dessous, un simple PPS global."
     ]
    },
    {
-    "n": 6,
-    "titre": "Le codage du message nerveux",
+    "n": 11,
+    "titre": "Les drogues et le système nerveux",
     "cours": "",
     "retenir": [
-     "- Un récepteur sensoriel (par exemple le fuseau neuromusculaire, sensible à l'étirement du muscle) produit un potentiel de récepteur dont l'amplitude augmente avec l'intensité du stimulus.\n- Au-dessus d'un seuil, il fait naître des PA dans la fibre sensitive. Leur amplitude est constante ; leur fréquence augmente avec l'amplitude du potentiel de récepteur.\n- Le message nerveux est donc codé en fréquence de potentiels d'action.\n- Un récepteur est spécifique : il ne répond qu'à un type de stimulus (le fuseau à l'étirement, pas à un produit chimique)."
+     "- Toxicomanie : état d'intoxication par une drogue, après une consommation répétée, qui conduit à la tolérance et à la dépendance.\n- Tolérance (accoutumance) : avec la même dose, le plaisir recherché diminue ; le toxicomane augmente la dose pour retrouver le même plaisir et éviter la souffrance du manque, avec un risque de surdose.\n- Dépendance : on ne peut plus se passer de la drogue sans souffrir ; elle est physique et psychologique (psychique).\n- La cocaïne dans une synapse à dopamine : normalement, la dopamine libérée se fixe sur les récepteurs postsynaptiques, puis elle est recapturée par des transporteurs. La cocaïne, dont la forme ressemble à celle de la dopamine, se fixe sur ces transporteurs et bloque la recapture : la dopamine reste dans la fente et maintient artificiellement une sensation de plaisir.\n- Exemples de drogues : cocaïne, cannabis (marijuana, haschich), khat, morphine, opium."
     ],
     "methode": []
    },
    {
-    "n": 7,
+    "n": 12,
     "titre": "Le réflexe myotatique",
-    "cours": "",
+    "cours": "- \n Expérience : Résultat : Conclusion\n- \nsection de la racine dorsale : perte de sensibilité, motricité intacte ; excitation du bout central : contraction ; du bout périphérique : rien : la racine dorsale est sensitive, son message est centripète (afférent)\n- \nsection de la racine ventrale : perte de motricité, sensibilité intacte ; excitation du bout périphérique : réponse ; du bout central : rien : la racine ventrale est motrice, son message est centrifuge (efférent)\n- \nsection de la racine dorsale, de part et d'autre du ganglion : dégénérescence de la partie séparée du ganglion : le corps cellulaire du neurone sensitif est dans le ganglion spinal\n- \nsection de la racine ventrale : dégénérescence du bout périphérique : le corps cellulaire du motoneurone est dans la corne antérieure de la substance grise\n- \n{ Les expériences de section des racines, d'après le cours.}",
     "retenir": [
-     "- Réflexe : réponse involontaire, rapide et stéréotypée à une stimulation, dont le centre nerveux est la moelle épinière.\n- Le circuit : fuseau neuromusculaire (récepteur de l'étirement) → fibre sensitive Ia (corps cellulaire dans le ganglion rachidien) → synapse excitatrice dans la moelle → motoneurone $\\alpha$ du même muscle → contraction.\n- Une seule synapse entre neurone sensitif et motoneurone : le réflexe est monosynaptique, d'où sa rapidité.\n- Innervation réciproque : la fibre Ia excite aussi un interneurone inhibiteur qui inhibe le motoneurone du muscle antagoniste, qui se relâche (circuit polysynaptique).\n- Le médecin teste ce réflexe pour vérifier l'intégrité des voies nerveuses et de la moelle épinière."
+     "Les cinq éléments de tout réflexe :\n- Récepteur : le fuseau neuromusculaire (FNM), mécanorécepteur sensible à l'étirement. Par transduction, il convertit l'étirement en PA.\n- Conducteur sensitif : la fibre sensitive Ia, issue du FNM, qui est la dendrite du neurone sensitif ; le message est centripète (afférent).\n- Centre nerveux : la moelle épinière.\n- Conducteur moteur : la fibre motrice $\\alpha$, axone du motoneurone ; le message est centrifuge (efférent).\n- Effecteur : le muscle étiré, qui se contracte, pendant que son antagoniste se relâche.\nDans la moelle, le message de la fibre Ia devient deux messages moteurs : excitateur vers le muscle qui se contracte, inhibiteur (par un interneurone) vers le muscle qui se relâche. C'est la coordination (innervation) réciproque.",
+     "Le fuseau neuromusculaire, un récepteur d'étirement :\nSi l'on étire un FNM avec des masses croissantes ($m_1 < m_2 < m_3$), le muscle s'allonge de plus en plus et la fréquence des PA dans la fibre Ia augmente : les FNM sont des mécanorécepteurs très sensibles à l'étirement, qui le convertissent en PA (notion 8)."
     ],
-    "methode": [
-     "Méthode : décrire un circuit réflexe :\n- Partir du stimulus : quel muscle est étiré, quel récepteur est excité.\n- Suivre le message : fibre sensitive, synapses dans la moelle (combien ?), motoneurones.\n- Conclure pour chaque muscle : le muscle étiré se contracte (motoneurone activé), l'antagoniste se relâche (motoneurone inhibé par l'interneurone)."
-    ]
+    "methode": []
    },
    {
-    "n": 8,
-    "titre": "Le muscle : contraction et énergie",
+    "n": 13,
+    "titre": "Le réflexe cutané",
+    "cours": "- \n : Réflexe myotatique : Réflexe cutané\n- \nstimulus : étirement du muscle : stimulation de la peau\n- \nrécepteur : fuseau neuromusculaire : récepteur cutané\n- \nsynapses dans la moelle : une (monosynaptique) : plusieurs (polysynaptique)\n- \nréponse : contraction du muscle étiré : flexion, qui croît avec l'intensité\n-",
+    "retenir": [
+     "- Circuit : récepteur de la peau (corpuscule) $\\to$ neurone sensitif (corps cellulaire dans le ganglion spinal) $\\to$ un ou plusieurs interneurones dans la moelle $\\to$ motoneurone excitateur vers le muscle fléchisseur, qui se contracte ; et, par un interneurone inhibiteur, inhibition du motoneurone de l'extenseur, qui se relâche.\n- La réponse croît avec l'intensité de la stimulation : réflexe local unilatéral (un seul membre, un seul segment), puis unilatéral (tout le membre), irradié (le membre opposé aussi), et enfin généralisé (les quatre membres).\n- Deux muscles dont l'activité électrique alterne (l'un est actif quand l'autre se repose) sont antagonistes.\n- Nombre de synapses d'un circuit $= \\frac{retard non expliqué par la conduction}{délai synaptique}$. Un réflexe myotatique en compte une ; un réflexe cutané, plusieurs."
+    ],
+    "methode": []
+   },
+   {
+    "n": 14,
+    "titre": "La plaque motrice et la contraction du muscle",
     "cours": "",
     "retenir": [
+     "La synapse neuromusculaire :\n- Caractères structuraux : la membrane postsynaptique (sarcolemme) forme des replis (appareil sous-neural) ; l'élément présynaptique est enfoncé dans l'élément postsynaptique ; la fibre musculaire possède des canaux voltage-dépendants.\n- Caractères fonctionnels : elle est toujours excitatrice ; son médiateur est toujours l'acétylcholine ; un PA nerveux déclenche toujours la naissance d'un PA musculaire.\n- Légendes à connaître : mitochondrie, membrane présynaptique, vésicules synaptiques, fente synaptique, sarcolemme, replis membranaires, sarcoplasme, myofibrille.",
      "- Fibre musculaire → myofibrilles → sarcomères, limités par deux stries Z. Filaments fins d'actine, filaments épais de myosine.\n- Contraction : le PA musculaire libère des ions Ca$^{2+}$ ; les têtes de myosine se fixent sur l'actine et la tirent en hydrolysant l'ATP. Les filaments glissent, le sarcomère raccourcit ; la longueur des filaments ne change pas.\n- Régénération de l'ATP : par la phosphocréatine (immédiat, quelques secondes) ; par la respiration (aérobie, glucose + O$_2$, 36 à 38 ATP par glucose) ; par la fermentation lactique (anaérobie, 2 ATP par glucose, produit de l'acide lactique), quand l'oxygène manque.\n- L'entraînement augmente l'apport d'oxygène aux muscles (cœur plus efficace) : moins de fermentation, moins d'acide lactique."
     ],
     "methode": []
@@ -2186,6 +2289,66 @@
   "svt-regulation": [
    {
     "n": 1,
+    "titre": "Le cœur, son automatisme et le tissu nodal",
+    "cours": "",
+    "retenir": [
+     "Les parties du cœur à légender :\n- Deux oreillettes en haut, deux ventricules en bas ; le ventricule gauche a la paroi la plus épaisse.\n- Côté droit : la veine cave supérieure et la veine cave inférieure arrivent dans l'oreillette droite ; la valve tricuspide la sépare du ventricule droit, d'où part l'artère pulmonaire (valve sigmoïde pulmonaire).\n- Côté gauche : les veines pulmonaires arrivent dans l'oreillette gauche ; la valve mitrale la sépare du ventricule gauche, d'où part l'aorte (valve sigmoïde aortique).",
+     "- Le tissu nodal comprend le nœud sinusal, le nœud septal (auriculo-ventriculaire), le faisceau de His et le réseau de Purkinje. Ses cellules produisent spontanément des potentiels d'action.\n- Les enregistrements montrent des PA de même amplitude, mais avec des temps de latence différents : le nœud sinusal est le premier à se dépolariser, c'est lui l'initiateur du rythme cardiaque.\n- L'excitation part du nœud sinusal, gagne les oreillettes (qui se contractent), puis le nœud septal, le faisceau de His et le réseau de Purkinje (contraction des ventricules)."
+    ],
+    "methode": []
+   },
+   {
+    "n": 2,
+    "titre": "Cardiogramme et électrocardiogramme",
+    "cours": "",
+    "retenir": [
+     "- Une révolution cardiaque (a\\,b\\,c\\,d\\,e) comprend l'activité des oreillettes, a\\,b\\,c (a\\,b : systole auriculaire ; b\\,c : diastole auriculaire), puis celle des ventricules, c\\,d\\,e (c\\,d : systole ventriculaire ; d\\,e : diastole ventriculaire). On lit les durées sur l'axe du temps et les amplitudes en hauteur.\n- La diastole dure plus longtemps que la systole : le cœur se repose plus qu'il ne travaille, il est infatigable.\n- Sur l'ECG, chaque révolution correspond à une série d'ondes : l'onde P déclenche la systole auriculaire ; le complexe QRS provoque la contraction des ventricules (systole ventriculaire) ; l'onde T, pendant la diastole générale, correspond à la repolarisation des ventricules.\n- Fréquence cardiaque : $F_c = \\frac{60 \\times nombre de révolutions}{durée en secondes}$. Exemple du cours : 4 battements en 3 s, $F_c = \\frac{60 \\times 4}{3} = 80$ battements par minute."
+    ],
+    "methode": []
+   },
+   {
+    "n": 3,
+    "titre": "Le myocarde : extrasystoles et rôle des ions",
+    "cours": "",
+    "retenir": [
+     "- Une excitation pendant l'activité des oreillettes ou pendant la systole ventriculaire ne modifie pas le rythme : le myocarde est en période réfractaire.\n- Une excitation du ventricule pendant sa diastole provoque une contraction anticipée, l'extrasystole, suivie d'un repos compensateur : la révolution suivante est éliminée et le rythme reprend sans décalage (extrasystole non décalante).\n- Une excitation de l'oreillette provoque une extrasystole décalante : le rythme cardiaque est décalé.\n- La période réfractaire est longue : le myocarde est intétanisable. Quelle que soit l'intensité de l'excitation, l'extrasystole a toujours la même amplitude : le myocarde obéit à la loi du tout ou rien.\n- Sur un cœur isolé, les ions Na$^+$ et K$^+$ ralentissent puis arrêtent le cœur en diastole : ils sont diastolisants. Les ions Ca$^{2+}$ l'arrêtent en systole : ils sont systolisants. Le liquide de Ringer rétablit le rythme."
+    ],
+    "methode": []
+   },
+   {
+    "n": 4,
+    "titre": "L'adaptation de l'activité cardiaque",
+    "cours": "",
+    "retenir": [
+     "- $F_c$, fréquence cardiaque : nombre de révolutions cardiaques par minute. $V_s$, volume systolique : volume de sang éjecté par le cœur à chaque révolution. $D_c$, débit cardiaque : volume de sang éjecté par minute.\n- $D_c = F_c \\times V_s$ ; et la pression artérielle $P_a = D_c \\times R_p$, où $R_p$ est la résistance des artères (qui dépend de leur diamètre).\n- Les nerfs parasympathiques (nerfs X, pneumogastriques ou vagues) ralentissent le cœur par l'acétylcholine ; au repos, ils freinent en permanence (tonus parasympathique). Les nerfs orthosympathiques l'accélèrent et renforcent ses contractions (noradrénaline). L'adrénaline de la médullosurrénale a le même effet."
+    ],
+    "methode": [
+     "Méthode : identifier un nerf cardiaque :\n- Section ou blocage d'un nerf : si le cœur accélère, ce nerf le freinait (parasympathique) ; s'il ralentit, ce nerf l'accélérait (sympathique).\n- Stimulation du bout périphérique : ralentissement ou arrêt (parasympathique), accélération (sympathique).\n- Avec tous les nerfs bloqués, il reste le rythme propre du cœur (automatisme) et l'effet des hormones."
+    ]
+   },
+   {
+    "n": 5,
+    "titre": "La régulation nerveuse de la pression artérielle",
+    "cours": "",
+    "retenir": [
+     "Les cinq éléments du réflexe :\n- Récepteurs : les barorécepteurs du sinus carotidien et de la crosse aortique, mécanorécepteurs sensibles aux variations de la pression artérielle.\n- Conducteurs sensitifs : les nerfs de Hering (sinus carotidien) et de Cyon (crosse aortique), afférents.\n- Centres nerveux : le centre bulbaire (centre cardio-modérateur, noyau moteur du X ; centre vasomoteur, cardio-accélérateur) et le centre médullaire.\n- Conducteurs moteurs : le nerf parasympathique X et les nerfs orthosympathiques.\n- Effecteurs : le cœur et les vaisseaux sanguins.",
+     "Le réflexe correcteur de l'hypertension :\nUne hausse de pression (émotion, stress, activité physique, position tête en bas, ligature de la carotide au-dessus du sinus) étire davantage les barorécepteurs : la fréquence des PA augmente dans le nerf de Hering. Le centre cardio-modérateur est stimulé et le centre cardio-accélérateur inhibé : le nerf X libère de l'acétylcholine, le cœur ralentit, les vaisseaux se dilatent. $F_c$ et $P_a$ baissent jusqu'au retour à la pression normale. En cas d'hypotension, c'est l'inverse : moins de PA dans Hering et Cyon, le parasympathique est inhibé, l'orthosympathique activé, le cœur accélère et les vaisseaux se contractent."
+    ],
+    "methode": [
+     "Méthode : expliquer un réflexe barorécepteur :\n- Partir de la variation de pression au niveau du capteur (attention : pincer la carotide sous le sinus fait baisser la pression dans le sinus).\n- Dire comment varie la fréquence des PA dans les nerfs de Hering et de Cyon.\n- Donner la réponse du bulbe sur le parasympathique et le sympathique, puis l'effet sur le cœur et les vaisseaux, puis sur la pression."
+    ]
+   },
+   {
+    "n": 6,
+    "titre": "La régulation hormonale : rénine, aldostérone, ADH",
+    "cours": "",
+    "retenir": [
+     "- Rénine : enzyme sécrétée par le rein quand la pression baisse dans l'artère rénale. Elle transforme l'angiotensinogène en angiotensine, puissant vasoconstricteur, qui stimule aussi la sécrétion d'aldostérone.\n- Aldostérone : hormone de la corticosurrénale ; elle fait réabsorber le sodium (et l'eau qui le suit) par le rein. La volémie et la pression augmentent ; le sodium urinaire diminue.\n- ADH (hormone antidiurétique) : produite par l'hypothalamus, libérée par la posthypophyse quand la volémie baisse ou que le sang est trop concentré ; elle fait réabsorber l'eau par le rein (moins d'urine).\n- Adrénaline : hormone de la médullosurrénale, libérée sur commande des nerfs sympathiques ; elle accélère le cœur et contracte les artérioles."
+    ],
+    "methode": []
+   },
+   {
+    "n": 7,
     "titre": "La glycémie et le rôle du pancréas",
     "cours": "",
     "retenir": [
@@ -2196,7 +2359,7 @@
     ]
    },
    {
-    "n": 2,
+    "n": 8,
     "titre": "Insuline, glucagon et diabètes",
     "cours": "",
     "retenir": [
@@ -2205,38 +2368,7 @@
     "methode": []
    },
    {
-    "n": 3,
-    "titre": "L'activité cardiaque et son innervation",
-    "cours": "",
-    "retenir": [
-     "- Automatisme cardiaque : le nœud sinusal (dans l'oreillette droite) produit spontanément des potentiels d'action qui déclenchent chaque contraction. Un cœur sans nerfs bat à environ 100 battements par minute.\n- Les nerfs parasympathiques (nerfs X, pneumogastriques ou vagues) ralentissent le cœur, par l'acétylcholine. Au repos, ils freinent en permanence : c'est le tonus parasympathique, qui ramène le rythme vers 70.\n- Les nerfs sympathiques accélèrent le cœur et augmentent la force des contractions (noradrénaline). L'adrénaline de la médullosurrénale a le même effet.\n- Débit cardiaque $=$ fréquence $\\times$ volume d'éjection systolique."
-    ],
-    "methode": [
-     "Méthode : identifier un nerf cardiaque :\n- Section ou blocage d'un nerf : si le cœur accélère, ce nerf le freinait (parasympathique) ; s'il ralentit, ce nerf l'accélérait (sympathique).\n- Stimulation du bout périphérique : ralentissement ou arrêt (parasympathique), accélération (sympathique).\n- Avec tous les nerfs bloqués, il reste le rythme propre du cœur (automatisme) et l'effet des hormones."
-    ]
-   },
-   {
-    "n": 4,
-    "titre": "Régulation nerveuse de la pression artérielle",
-    "cours": "",
-    "retenir": [
-     "- Les barorécepteurs du sinus carotidien et de la crosse aortique sont sensibles à l'étirement de la paroi. Plus la pression est élevée, plus la fréquence des potentiels d'action dans les nerfs de Hering (sinus) et de Cyon (aorte) est grande.\n- Le centre est le bulbe rachidien. Il commande le cœur (nerfs X et sympathiques) et les artérioles (nerfs sympathiques vasoconstricteurs).\n- Hypertension : plus de PA dans Hering et Cyon → activation du parasympathique et inhibition du sympathique → cœur ralenti et vasodilatation → la pression baisse.\n- Hypotension : moins de PA dans Hering et Cyon → inhibition du parasympathique et activation du sympathique → cœur accéléré et vasoconstriction → la pression remonte."
-    ],
-    "methode": [
-     "Méthode : expliquer un réflexe barorécepteur :\n- Partir de la variation de pression au niveau du capteur (attention : pincer la carotide sous le sinus fait baisser la pression dans le sinus).\n- Dire comment varie la fréquence des PA dans les nerfs de Hering et de Cyon.\n- Donner la réponse du bulbe sur le parasympathique et le sympathique, puis l'effet sur le cœur et les vaisseaux, puis sur la pression."
-    ]
-   },
-   {
-    "n": 5,
-    "titre": "Régulation hormonale : rein, rénine, aldostérone, ADH",
-    "cours": "",
-    "retenir": [
-     "- Rénine : enzyme sécrétée par le rein quand la pression baisse dans l'artère rénale. Elle transforme l'angiotensinogène en angiotensine, puissant vasoconstricteur, qui stimule aussi la sécrétion d'aldostérone.\n- Aldostérone : hormone de la corticosurrénale ; elle fait réabsorber le sodium (et l'eau qui le suit) par le rein. La volémie et la pression augmentent ; le sodium urinaire diminue.\n- ADH (hormone antidiurétique) : produite par l'hypothalamus, libérée par la posthypophyse quand la volémie baisse ou que le sang est trop concentré ; elle fait réabsorber l'eau par le rein (moins d'urine).\n- Adrénaline : hormone de la médullosurrénale, libérée sur commande des nerfs sympathiques ; elle accélère le cœur et contracte les artérioles."
-    ],
-    "methode": []
-   },
-   {
-    "n": 6,
+    "n": 9,
     "titre": "La calcémie : parathormone et calcitonine",
     "cours": "",
     "retenir": [
@@ -2245,7 +2377,7 @@
     "methode": []
    },
    {
-    "n": 7,
+    "n": 10,
     "titre": "La thyroïde et la thyroxine",
     "cours": "",
     "retenir": [
@@ -2257,10 +2389,10 @@
   "svt-reproduction": [
    {
     "n": 1,
-    "titre": "Le testicule et la spermatogenèse",
+    "titre": "Le testicule et le spermatozoïde",
     "cours": "",
     "retenir": [
-     "- La spermatogenèse progresse de la périphérie du tube vers la lumière : spermatogonies ($2n$) → multiplication par mitoses → spermatocytes I ($2n$) → méiose I → spermatocytes II ($n$, chromosomes à deux chromatides) → méiose II → spermatides ($n$) → spermiogenèse (différenciation sans division) → spermatozoïdes.\n- La cellule de Sertoli entoure et nourrit les cellules germinales ; elle sécrète l'inhibine.\n- Les cellules de Leydig (tissu interstitiel) sécrètent la testostérone.\n- Hormones : la LH stimule les cellules de Leydig (testostérone) ; la FSH agit sur les cellules de Sertoli et, avec la testostérone, permet la spermatogenèse."
+     "- Trajet des spermatozoïdes : tube séminifère → rete testis (réseau de Haller) → canal de l'épididyme → canal déférent (spermiducte). Le testicule est logé dans le scrotum (bourse).\n- Dans la paroi du tube, de la périphérie vers la lumière : (1) spermatogonie ($2n$) ; (2) spermatocyte I ($2n$) ; (3) spermatocyte II ($n$, chromosomes à deux chromatides) ; (4) spermatide ($n$) ; (5) spermatide évoluée ; (6) spermatozoïde ($n$), libéré dans la lumière.\n- La cellule de Sertoli a un rôle de soutien et de sécrétion : elle sécrète l'inhibine et la protéine de liaison ABP, qui fixe la testostérone sur les cellules germinales.\n- Le spermatozoïde : une tête (acrosome et noyau), une pièce intermédiaire (centrioles et mitochondries) et une queue (flagelle). C'est une cellule de petite taille, mobile, de forme hydrodynamique et pauvre en cytoplasme. Elle est haploïde, à chromosomes simples : $n = 22A + X = 23$ ou $n = 22A + Y = 23$.\n- Les spermatozoïdes achèvent leur maturation pendant leur transit dans l'épididyme : ils deviennent mobiles et acquièrent le pouvoir fécondant.\n- Hormone : substance chimique sécrétée par une glande endocrine, transportée par le sang, qui agit à faible dose sur des cellules cibles spécifiques dont elle modifie le fonctionnement."
     ],
     "methode": [
      "Méthode : légender une coupe de testicule :\n- Repérer la lumière du tube : les spermatozoïdes, avec leur flagelle, sont du côté de la lumière.\n- Nommer les couches de l'extérieur vers l'intérieur dans l'ordre de la spermatogenèse.\n- Placer à part la grosse cellule allongée qui traverse la paroi (Sertoli) et les cellules entre les tubes (Leydig)."
@@ -2268,85 +2400,123 @@
    },
    {
     "n": 2,
-    "titre": "L'ovaire, les follicules et l'ovogenèse",
+    "titre": "Le testicule, glande endocrine",
     "cours": "",
     "retenir": [
-     "- Chaque follicule contient un ovocyte I bloqué en prophase de méiose I. Les follicules grandissent : primordial, primaire, secondaire, cavitaire (apparition de l'antrum), de De Graaf (follicule mûr).\n- Les cellules du follicule (granulosa, thèques) sécrètent les œstrogènes (œstradiol), de plus en plus pendant la phase folliculaire.\n- Juste avant l'ovulation, l'ovocyte I achève la méiose I : il devient ovocyte II, bloqué en métaphase II, et émet le premier globule polaire. C'est un ovocyte II qui est expulsé à l'ovulation.\n- La méiose II ne s'achève qu'en cas de fécondation.\n- Après l'ovulation, le follicule rompu devient le corps jaune, qui sécrète progestérone et œstrogènes. Sans fécondation, il régresse en une dizaine de jours.\n- La ménopause survient quand le stock de follicules est épuisé : l'ovaire ne contient plus de follicules et ne sécrète plus d'hormones."
+     "- Castration (ablation bilatérale des testicules) d'un rat adulte → stérilité et régression des caractères sexuels secondaires (c.s.s). Les testicules sont responsables de la fertilité et du maintien des c.s.s chez l'adulte.\n- Animal castré + greffe d'un testicule sous la peau, ou injection d'extraits testiculaires → toujours stérile, mais c.s.s normaux. Le testicule maintient les c.s.s par voie hormonale (sanguine).\n- Irradiation qui détruit les tubes séminifères (tissu interstitiel intact) → stérilité, c.s.s normaux. Les tubes séminifères sont responsables de la fertilité ; le tissu interstitiel, du développement et du maintien des c.s.s.\n- Irradiation qui détruit le tissu interstitiel (tubes intacts) → stérilité et régression des c.s.s. Le tissu interstitiel permet aussi la spermatogenèse, grâce à la testostérone.\n- Rôles de la testostérone : elle stimule la différenciation des voies génitales mâles pendant la vie fœtale (caractères sexuels primaires) ; elle fait apparaître les c.s.s à la puberté et les maintient ; elle permet l'achèvement de la spermatogenèse."
+    ],
+    "methode": [
+     "Méthode : exploiter une expérience d'ablation et de greffe :\n- Ablation : l'organe retiré est nécessaire à … {}.\n- Greffe en un lieu quelconque : la liaison nerveuse n'est pas nécessaire, l'organe agit par voie sanguine.\n- Injection d'un extrait ou d'une hormone purifiée : c'est cette substance qui porte l'effet. Conclure en nommant l'hormone, sa source et sa cible."
+    ]
+   },
+   {
+    "n": 3,
+    "titre": "Le complexe hypothalamo-hypophysaire chez l'homme",
+    "cours": "",
+    "retenir": [
+     "- Hypophysectomie d'un rat adulte → atrophie des testicules, stérilité, régression des c.s.s. Greffe d'hypophyse ou injection d'extraits hypophysaires → les troubles sont corrigés. L'hypophyse stimule le développement et le fonctionnement des testicules par voie hormonale.\n- Les hormones hypophysaires sont les gonadostimulines (gonadotrophines) : la FSH stimule la multiplication des spermatogonies et pousse les cellules de Sertoli à sécréter l'inhibine et l'ABP ; la LH pousse les cellules de Leydig à sécréter la testostérone.\n- Lésion de l'hypothalamus, ou ligature de la tige pituitaire (plus de relation sanguine entre hypothalamus et hypophyse) → mise au repos de l'hypophyse et arrêt de la fonction reproductrice. L'hypothalamus stimule directement l'hypophyse, et indirectement les testicules, par voie hormonale, grâce à une neurohormone, la GnRH.\n- La GnRH est sécrétée de manière pulsatile (discontinue). Les sécrétions de GnRH, de LH et de testostérone ont la même fréquence : le pic de GnRH déclenche le pic de LH, qui déclenche le pic de testostérone.\n- Rétrocontrôle (feed-back) : après castration, l'hypophyse s'hypertrophie et sécrète plus de FSH et de LH. Normalement, le testicule freine donc la sécrétion des gonadostimulines.\n- Testostérone injectée à un animal normal → GnRH et LH diminuent : la testostérone exerce un rétrocontrôle négatif (RC$^-$) sur le C.H.H, sans effet sur la FSH. Inhibine injectée → la FSH diminue : l'inhibine exerce un RC$^-$ sur l'hypophyse, sans effet sur la LH ni sur la GnRH."
+    ],
+    "methode": []
+   },
+   {
+    "n": 4,
+    "titre": "L'ovaire, les follicules et l'ovocyte II",
+    "cours": "",
+    "retenir": [
+     "- Les stades, dans l'ordre : (A) follicule primordial ; (B) primaire ; (C) secondaire ; (D) tertiaire ou cavitaire ; (E) mûr ou de De Graaf ; (F) follicule rompu après l'ovulation ; (G) corps jaune en formation ; (H) corps jaune développé ; (I) corps jaune régressé ou corps blanc.\n- Les éléments à légender : ovocyte I bloqué en prophase I ; cellules folliculaires ; thèque externe ; thèque interne ; granulosa ; zone pellucide ; cavités puis antrum ; cumulus oophorus ; ovocyte II bloqué en métaphase II ; cellules lutéales ; capillaires sanguins.\n- Le gamète femelle libéré à l'ovulation est un ovocyte II bloqué en métaphase II, entouré de la corona radiata (cellules folliculaires), de l'espace périovocytaire et de la zone pellucide, avec le premier globule polaire. Ses granules corticaux sont sous la membrane.\n- C'est une cellule sphérique, volumineuse, immobile, immature et riche en cytoplasme. Elle est haploïde, à chromosomes dupliqués : $n = 22A + X = 23$.\n- La méiose II ne s'achève qu'en cas de fécondation (notion 9)."
     ],
     "methode": [
      "Méthode : déduire l'état d'une femme de son ovaire :\n- Follicules primordiaux seulement : fille avant la puberté.\n- Toutes les structures (follicules à tous les stades, corps jaune) et des règles régulières : femme pubère au cycle normal.\n- Aucun follicule : femme ménopausée (ou ovaires retirés).\n- Follicules en croissance mais pas de follicule mûr ni de corps jaune : pas d'ovulation, chercher une anomalie hormonale (pas de pic de LH) ou une pilule contraceptive."
     ]
    },
    {
-    "n": 3,
-    "titre": "Cycle ovarien et cycle utérin",
+    "n": 5,
+    "titre": "Les cycles sexuels : ovarien, utérin, du col et vaginal",
     "cours": "",
     "retenir": [
-     "- Phase folliculaire (J1 à J14) : un follicule grandit et sécrète de plus en plus d'œstradiol. Sous son effet, l'endomètre se reconstruit et s'épaissit.\n- Ovulation (vers J14) : déclenchée par le pic de LH.\n- Phase lutéale (J14 à J28) : le corps jaune sécrète progestérone et œstradiol. L'endomètre devient très vascularisé, ses glandes se ramifient : c'est la dentelle utérine, prête à recevoir un embryon. La progestérone met aussi le muscle utérin au repos et élève la température du corps d'environ $0{,}3$\\,°C.\n- Règles : sans fécondation, le corps jaune régresse, les taux d'œstradiol et de progestérone chutent, la couche superficielle de l'endomètre se détache.\n- La phase lutéale dure toujours environ 14 jours. Si un cycle dure 32 jours, l'ovulation a lieu vers le 18\\textsuperscript{e} jour."
+     "- Cycle ovarien. Avant chaque cycle, des follicules primordiaux deviennent primaires puis secondaires. Phase folliculaire (pré-ovulatoire), de durée variable : un follicule cavitaire devient mûr. Ovulation vers le 14e jour. Phase lutéale (lutéinique, post-ovulatoire), de durée constante, 14 jours : le corps jaune.\n- Le devenir du corps jaune dépend de la fécondation. Sans fécondation, il régresse à la fin du cycle en corps blanc : c'est le corps jaune cyclique (périodique). En cas de fécondation, il persiste et se développe pour contrôler la grossesse pendant les trois premiers mois : c'est le corps jaune gestatif.\n- Cycle utérin. Phase menstruelle (règles, du 1er au 5e jour environ : l'endomètre est détruit) ; phase post-menstruelle ou proliférative (l'endomètre s'épaissit, glandes en tubes, vaisseaux spiralés) ; phase pré-menstruelle ou sécrétoire, du 14e au 28e jour (glandes sinueuses ou tortueuses : la dentelle utérine). Le myomètre se contracte en première partie de cycle et reste au repos en seconde partie (silence utérin).\n- Coupe en phase post-menstruelle : pas de dentelle, glandes en tubes peu profondes, endomètre peu développé. Coupe en phase pré-menstruelle : dentelle utérine, glandes sinueuses plus profondes, endomètre plus développé.\n- Cycle thermique. La température est inférieure à 37 °C avant l'ovulation (phase hypothermique) et la dépasse après (phase hyperthermique)."
     ],
     "methode": [
      "Méthode : analyser une courbe d'épaisseur de l'endomètre :\n- Tracer avec soin (titre, axes, unités, échelle) avant de commenter.\n- Repérer la chute d'épaisseur : ce sont les règles, donc le début du cycle.\n- Une épaisseur qui reste faible et constante, sans chute : pas d'hormones ovariennes (ménopause, ovaires retirés) ou blocage complet.\n- Relier chaque phase aux hormones : épaississement = œstradiol ; dentelle = progestérone ; chute = baisse des deux."
     ]
    },
    {
-    "n": 4,
-    "titre": "Les hormones ovariennes et leurs cibles",
-    "cours": "",
+    "n": 6,
+    "titre": "Les hormones ovariennes",
+    "cours": "- \nHormone : Cellules sécrétrices : Rôles physiologiques\n- \nŒstrogènes (œstradiol, œstriol, œstrone) : thèque interne et granulosa des follicules (phase folliculaire), cellules thécales du corps jaune (phase lutéale) : (+) apparition des c.s.s à la puberté ; (+) développement modéré de l'endomètre et formation des glandes en tubes ; (+) contractions du myomètre ; température basse ; synthèse des récepteurs à la progestérone ; (+) sécrétion de la glaire cervicale ; RC$^-$ ou RC$^+$ selon leur quantité\n- \nProgestérone : cellules lutéales du corps jaune : (+) développement important de l'endomètre et dentelle utérine ; (−) contractions du myomètre (silence utérin) ; température haute ; RC$^-$ en présence d'œstradiol\n-",
     "retenir": [
-     "- Œstradiol (œstrogène) : sécrété par les follicules puis par le corps jaune. Il fait proliférer l'endomètre, rend la glaire cervicale filante (perméable aux spermatozoïdes), et agit sur l'hypothalamus et l'hypophyse (notion~\\ref{n5}).\n- Progestérone : sécrétée par le corps jaune (puis par le placenta pendant la grossesse). Elle transforme l'endomètre en dentelle, rend la glaire épaisse, met le myomètre au repos ( silence utérin {}) et élève la température.\n- Ovariectomie (ablation des deux ovaires) : atrophie de l'utérus, arrêt des cycles et des règles.\n- Greffe d'ovaire sous la peau, ou injections d'hormones ovariennes : les effets disparus reviennent. Conclusion : l'ovaire agit sur l'utérus par voie sanguine, au moyen d'hormones."
+     "- Les hormones ovariennes sont des stéroïdes, dégradées par le foie. Elles sont éliminées dans l'urine sous forme de phénol-stéroïdes (œstrogènes) et de prégnandiol (progestérone).\n- Expériences sur l'endomètre d'une femelle castrée : l'œstradiol seul fait développer l'endomètre ; la progestérone seule n'a pas d'effet si elle n'est pas précédée d'œstradiol ; l'œstradiol puis la progestérone donnent la dentelle utérine, car l'œstradiol fait synthétiser les récepteurs à la progestérone.\n- Œstradiol + une substance X, puis progestérone : pas de dentelle. X empêche l'action de la progestérone : c'est le RU 486, qui occupe les récepteurs de la progestérone."
     ],
-    "methode": [
-     "Méthode : exploiter une expérience d'ablation et de greffe :\n- Ablation : l'organe retiré est nécessaire à \\dots {}.\n- Greffe en un lieu quelconque : la liaison nerveuse n'est pas nécessaire, l'organe agit par voie sanguine.\n- Injection d'un extrait ou d'une hormone purifiée : c'est cette substance qui porte l'effet. Conclure en nommant l'hormone, sa source et sa cible."
-    ]
+    "methode": []
    },
    {
-    "n": 5,
-    "titre": "Hypothalamus, hypophyse et rétrocontrôles",
+    "n": 7,
+    "titre": "Le C.H.H et les rétrocontrôles chez la femme",
     "cours": "",
     "retenir": [
-     "- L'hypothalamus sécrète la GnRH de façon pulsatile ; elle stimule l'antéhypophyse, qui sécrète FSH et LH. Ensemble, ils forment le complexe hypothalamo-hypophysaire (CHH).\n- La FSH stimule la croissance des follicules ; la LH déclenche l'ovulation (pic) et entretient le corps jaune.\n- Rétrocontrôle négatif : à taux faible ou modéré, l'œstradiol freine la sécrétion de FSH et de LH. En phase lutéale, œstradiol et progestérone ensemble exercent un frein fort.\n- Rétrocontrôle positif : un taux d'œstradiol très élevé, maintenu deux jours environ en fin de phase folliculaire, stimule le CHH : c'est le pic de LH qui déclenche l'ovulation.\n- Sans ovaires (ablation, ménopause), le frein disparaît : FSH et LH augmentent fortement."
+     "- GnRH (hypothalamus) : (+) stimule l'hypophyse à sécréter FSH et LH. FSH (antéhypophyse) : (+) croissance des follicules. LH (antéhypophyse) : responsable de l'ovulation et du maintien du corps jaune.\n- Courbe de LH chez une femelle. Après ovariectomie, la LH monte et reste haute : normalement, les ovaires exercent un RC$^-$ sur le C.H.H. Faible dose d'œstradiol : la LH baisse, RC$^-$. Forte dose d'œstradiol : pic de LH, RC$^+$. Œstradiol + progestérone : la LH baisse, RC$^-$.\n- Au cours du cycle : 1er jour, levée d'inhibition (la FSH monte) ; vers le 7e jour, faible dose d'œstradiol, RC$^-$ (la FSH baisse) ; vers le 13e jour, dose maximale d'œstradiol, RC$^+$ (pic de LH et de FSH) ; vers le 21e jour, mélange œstradiol + progestérone, RC$^-$ (LH et FSH basses) ; 28e jour, levée d'inhibition (la FSH remonte).\n- Les variations des hormones hypophysaires résultent donc des rétrocontrôles exercés par les hormones ovariennes. Des facteurs extérieurs agissent aussi sur l'hypothalamus.\n- Parabiose (deux animaux reliés par le sang) : elle montre que FSH et LH passent d'un animal à l'autre et sont identiques dans les deux sexes. FSH et LH sont des protéines ; les hormones ovariennes sont des stéroïdes."
     ],
     "methode": [
      "Méthode : nommer un rétrocontrôle à une date donnée :\n- Lire le taux d'hormones ovariennes à cette date et la phase du cycle.\n- Début de phase folliculaire ou phase lutéale : rétrocontrôle négatif. Pic d'œstradiol juste avant l'ovulation : rétrocontrôle positif.\n- Donner la conséquence : FSH et LH freinées (pas de nouveau follicule) ou pic de LH (ovulation)."
     ]
    },
    {
-    "n": 6,
-    "titre": "La régulation hormonale chez l'homme",
+    "n": 8,
+    "titre": "Méthode : dater les événements du cycle",
     "cours": "",
     "retenir": [
-     "- GnRH (hypothalamus) → FSH et LH (antéhypophyse).\n- LH → cellules de Leydig → testostérone. FSH → cellules de Sertoli → spermatogenèse et inhibine.\n- La testostérone permet la spermatogenèse, le développement des organes génitaux et des caractères sexuels secondaires (voix, pilosité, musculature).\n- Rétrocontrôles négatifs : la testostérone freine GnRH et LH ; l'inhibine freine la FSH.\n- Castration : plus de testostérone, LH et FSH augmentent ; une injection de testostérone corrige les troubles."
+     "- Ovulation : le jour du pic de LH ; le jour où la progestérone commence à être sécrétée ; 24 à 48 h après le premier pic d'œstradiol ; le dernier jour bas avant la montée de la température ; 14 jours avant les règles suivantes.\n- Début des règles : le jour où la progestérone s'annule, ou le taux minimal d'œstradiol.\n- Fécondation : si l'ovulation a lieu le jour $J$, la fécondation se fait le jour $J$, $J+1$ ou $J+2$.\n- Nidation : environ 7 jours après la fécondation.\n- Développement maximal du corps jaune : le pic de progestérone, ou le deuxième pic d'œstradiol.\n- Durée du cycle : l'écart entre deux événements identiques, par exemple deux ovulations, deux pics de progestérone, deux débuts de règles ou deux montées de température.\n- Pour identifier une hormone : la progestérone n'est présente que pendant une phase du cycle (un seul pic) ; l'œstradiol est présent pendant les deux phases (deux pics)."
     ],
     "methode": []
    },
    {
-    "n": 7,
-    "titre": "Fécondation, nidation et hormones de la grossesse",
+    "n": 9,
+    "titre": "La fécondation",
     "cours": "",
     "retenir": [
-     "- La fécondation a lieu dans le tiers externe de la trompe : un spermatozoïde pénètre l'ovocyte II (réaction acrosomique), qui achève alors sa méiose II et expulse le second globule polaire. Les deux noyaux (pronucléus) fusionnent : la cellule-œuf ($2n$) est formée.\n- L'embryon se divise en descendant la trompe (segmentation), puis s'implante dans l'endomètre en dentelle, une semaine environ après la fécondation : c'est la nidation. Elle n'est possible que si l'utérus est au repos (silence utérin dû à la progestérone).\n- L'embryon sécrète l'HCG, hormone voisine de la LH : elle maintient le corps jaune, qui continue de sécréter progestérone et œstrogènes. Pas de chute hormonale, donc pas de règles. Les tests de grossesse détectent l'HCG.\n- Vers le 3\\textsuperscript{e} mois, le placenta prend le relais et sécrète lui-même progestérone et œstrogènes, dont les taux augmentent jusqu'au terme.\n- Deux embryons issus d'un seul ovocyte (un seul corps jaune) sont de vrais jumeaux : même génotype, même sexe. Deux ovocytes fécondés donnent des faux jumeaux."
+     "- Conditions chez l'homme : un sperme normal (spermogramme) : volume de 3 à 4 ml par éjaculat ; pH 7,2 ; 100 à 180 millions de spermatozoïdes par ml ; plus de 70 \\% de spermatozoïdes mobiles ; moins de 40 \\% de formes atypiques ; viscosité normale. Les spermatozoïdes doivent être capacités (pouvoir fécondant acquis).\n- Conditions chez la femme : une ovulation ; des voies génitales saines et perméables (pas d'obstruction) ; une glaire cervicale qui n'est pas trop acide ; un rapport sexuel pendant la période de fécondité, du 9e au 16e jour du cycle environ. Plus les spermatozoïdes sont nombreux, plus le pourcentage de fécondation est élevé.\n- Étapes. Rencontre des gamètes : les spermatozoïdes traversent la corona radiata. Reconnaissance : grâce à un antigène membranaire, le spermatozoïde se fixe sur des récepteurs spécifiques de la zone pellucide (ZP3). Réaction acrosomique : l'acrosome libère des enzymes qui digèrent localement la zone pellucide ; le spermatozoïde pénètre.\n- Activation de l'ovocyte II. Réaction corticale : les granules corticaux libèrent leur contenu dans l'espace périovocytaire et détruisent les récepteurs ZP3 ; c'est ce qui assure la monospermie. Reprise de la méiose : l'ovocyte II termine la deuxième division et expulse le deuxième globule polaire.\n- Formation des pronucléi : le noyau du spermatozoïde gonfle et devient le pronucléus mâle ; le noyau de l'ovocyte devient le pronucléus femelle. Chacun a $n$ chromosomes, qui se dupliquent. Caryogamie : les deux pronucléi se rapprochent et fusionnent en un noyau diploïde. On obtient la cellule-œuf (zygote), qui entre en première mitose et donne un embryon à deux cellules.\n- Conséquences de la fécondation : elle rétablit la diploïdie ; elle détermine le sexe ; elle mélange les chromosomes paternels et maternels ; elle suspend les règles."
+    ],
+    "methode": [
+     "Méthode : remettre en ordre des schémas de la fécondation :\n- Repérer les globules polaires : un seul globule polaire, l'ovocyte II n'est pas encore activé ; deux globules polaires, la méiose est terminée.\n- L'ordre est toujours : rencontre des gamètes, pénétration, formation des pronucléi, caryogamie, première mitose (anaphase), embryon à deux cellules.\n- Garniture chromosomique : les gamètes, les globules polaires et les pronucléi sont à $n$ ; la cellule-œuf et les blastomères sont à $2n$."
+    ]
+   },
+   {
+    "n": 10,
+    "titre": "Gestation, placenta, accouchement et lactation",
+    "cours": "",
+    "retenir": [
+     "- Rôles du placenta. Trophique (nutrition) : du sang maternel vers le sang fœtal passent les nutriments (glucose, acides aminés, eau, sels) et le dioxygène ; du sang fœtal vers le sang maternel, les déchets (urée, CO$_2$). Protecteur : il arrête la plupart des microbes et laisse passer les anticorps de la mère, qui protègent le fœtus (immunité d'origine maternelle). Endocrine : il sécrète des hormones.\n- Le trophoblaste puis le jeune placenta sécrètent la HCG, analogue à la LH, qui maintient le corps jaune gestatif ; celui-ci sécrète des taux élevés d'œstrogènes et de progestérone. À partir du 3e mois, la HCG chute et le corps jaune gestatif disparaît, mais la grossesse continue : c'est le placenta qui sécrète alors les œstrogènes et la progestérone.\n- Hormones de la grossesse : œstrogènes et progestérone (ovaires puis placenta) maintiennent la gestation, inhibent les cycles sexuels et stimulent le développement des glandes mammaires ; HCG (trophoblaste) maintient le corps jaune gestatif ; HPL (placenta) stimule le développement des glandes mammaires. La grossesse est un équilibre hormonal entre œstrogènes et progestérone.\n- La HCG est détectable dans les urines dès la 3e semaine : c'est le test de grossesse. L'ablation des ovaires d'une femme enceinte provoque l'avortement avant le 3e mois, et n'a plus d'effet après.\n- Diagnostic prénatal : il recherche une anomalie chromosomique ou génétique chez le fœtus, au début de la grossesse. Choriocentèse (prélèvement de chorion, tissu d'origine fœtale) vers la 9e semaine ; amniocentèse (liquide amniotique) vers la 17e semaine ; cordocentèse (sang fœtal) vers la 19e semaine. On peut ensuite établir un caryotype, étudier l'ADN ou analyser des protéines."
     ],
     "methode": [
      "Méthode : comparer un cycle normal et un cycle fécond :\n- Identifier l'hormone : nulle avant J14, maximale en phase lutéale, c'est la progestérone.\n- Repérer le jour où les courbes se séparent : vers J21-J23, c'est l'effet de l'HCG sur le corps jaune.\n- Placer les événements : ovulation (J14), fécondation, nidation, ou règles (quelques jours après la chute de progestérone)."
     ]
    },
    {
-    "n": 8,
-    "titre": "Contraception et aide à la procréation",
+    "n": 11,
+    "titre": "Contraception, stérilité et PMA",
     "cours": "",
     "retenir": [
-     "- Pilule combinée (œstrogène et progestatif de synthèse) : rétrocontrôle négatif sur le CHH, donc pas de pic de LH et pas d'ovulation ; elle rend aussi la glaire cervicale épaisse et l'endomètre peu favorable à la nidation.\n- Micropilule (progestatif seul) : agit surtout sur la glaire cervicale, qui devient imperméable aux spermatozoïdes.\n- Stérilet (dispositif intra-utérin) : empêche la nidation. Préservatif : empêche la rencontre des gamètes et protège des infections sexuellement transmissibles.\n- Pilule du lendemain (contraception d'urgence) : empêche l'ovulation ou la nidation. Mifépristone (RU 486) : contragestif qui bloque l'action de la progestérone.\n- Méthode des températures : l'abstinence autour de l'ovulation, repérée par la hausse de température. Elle est peu fiable : la hausse se voit après l'ovulation, et les spermatozoïdes survivent plusieurs jours.\n- Aide à la procréation : stimulation ovarienne (absence d'ovulation), insémination artificielle (spermatozoïdes peu mobiles, glaire hostile), FIVETE (fécondation in vitro et transfert d'embryon, quand les trompes sont obstruées), apport de progestérone (corps jaune insuffisant)."
+     "- Pilules combinées (œstrogènes et progestérone pendant 21 jours) et pilules séquentielles (œstrogènes puis œstrogènes et progestérone) : elles exercent un RC$^-$ sur le C.H.H et bloquent l'ovulation (pas de pic de LH). À l'arrêt de la plaquette surviennent des règles de privation.\n- Pilules progestatives (micropilules, progestérone seule) : elles rendent l'endomètre impropre à la nidation et la glaire cervicale imperméable aux spermatozoïdes.\n- RU 486 : un contragestif. Il occupe les récepteurs de la progestérone et provoque l'avortement (interruption volontaire de grossesse, IVG).\n- Stérilité masculine : origine hormonale (mauvaise commande du C.H.H) ; obstruction des spermiductes ; azoospermie (absence de spermatozoïdes) ; oligospermie (trop peu) ; tératospermie (plus de 40 \\% de formes atypiques) ; asthénospermie (manque de mobilité) ; hypospermie (volume de sperme trop faible) ; cryptorchidie (testicule non descendu).\n- Stérilité féminine : stérilité hormonale (pas d'ovulation) ; obstruction des deux trompes ; absence des récepteurs ZP3 ; glaire cervicale trop acide ; stérilité immunologique (anticorps contre les spermatozoïdes).\n- PMA (procréation médicalement assistée) : méthodes qui permettent la fusion d'un ovule et d'un spermatozoïde par intervention médicale, sans relation sexuelle. IAC (insémination artificielle avec le sperme du conjoint) : le sperme est déposé dans l'utérus à la date de l'ovulation ; en cas d'oligospermie, de glaire trop acide ou de rapport sexuel impossible."
     ],
     "methode": [
      "Méthode : proposer une méthode adaptée :\n- Identifier le niveau en cause : production de gamètes, rencontre des gamètes, nidation, maintien de la grossesse.\n- Choisir la méthode qui agit à ce niveau, et justifier par son mode d'action.\n- Pour une FIVETE, citer les étapes dans l'ordre : stimulation hormonale, ponction des ovocytes, recueil des spermatozoïdes, fécondation en éprouvette, culture, transfert des embryons dans l'utérus."
     ]
    },
    {
-    "n": 9,
-    "titre": "La reproduction des plantes à fleurs",
+    "n": 12,
+    "titre": "La fleur, le pollen et l'ovule",
     "cours": "",
     "retenir": [
-     "- La fleur : le périanthe (calice formé des sépales, corolle formée des pétales), l'androcée (étamines, dont les anthères contiennent les sacs polliniques) et le gynécée ou pistil (ovaire, style, stigmate).\n- Chez les angiospermes, la méiose produit des spores, pas des gamètes. Dans les sacs polliniques, elle donne des microspores, qui deviennent les grains de pollen (gamétophytes mâles, haploïdes). Dans l'ovule (nucelle), elle donne une mégaspore, qui donne le sac embryonnaire (gamétophyte femelle).\n- Le sac embryonnaire contient 8 noyaux haploïdes répartis en 7 cellules : l'oosphère (gamète femelle), deux synergides, trois antipodes et une cellule centrale à deux noyaux polaires.\n- La pollinisation dépose le pollen sur le stigmate ; le tube pollinique apporte deux spermatozoïdes au sac embryonnaire : c'est la double fécondation."
+     "- Coupe d'une fleur : pédoncule floral, réceptacle, sépales, pétales, étamines (filet et anthère), pistil (ovaire, style, stigmate). Pièces stériles (protectrices) : le calice (ensemble des sépales) et la corolle (ensemble des pétales) ; leur ensemble est le périanthe. Pièces fertiles : l'androcée (ensemble des étamines, organes mâles) et le gynécée (ensemble des carpelles, organes femelles).\n- Une fleur qui porte les deux sortes d'organes est hermaphrodite (bisexuée) ; une fleur qui n'en porte qu'une est unisexuée.\n- Anthère. Jeune, elle contient 4 sacs polliniques remplis de cellules mères des grains de pollen (sous l'épiderme, l'assise mécanique et l'assise nourricière). Mûre, ses sacs fusionnent deux à deux en deux loges, qui s'ouvrent par une fente de déhiscence et libèrent le pollen.\n- Grain de pollen. Chaque cellule mère ($2n$) subit une méiose et donne 4 cellules haploïdes, les microspores, groupées en tétrade. Chaque microspore s'entoure d'une double paroi : l'exine, externe, dure, percée de pores ; l'intine, interne, mince et souple. Puis son noyau se divise par mitose : la grande cellule est la cellule végétative, la petite la cellule reproductrice (générative).\n- Ovule, dans l'ovaire, attaché au placenta par le funicule (hile) : deux téguments, un micropyle, le nucelle et le sac embryonnaire, la chalaze. Selon la position du micropyle et de la chalaze, l'ovule est droit (orthotrope), courbé (campylotrope) ou renversé (anatrope). L'ovaire est formé d'un ou plusieurs carpelles.\n- Sac embryonnaire. Une cellule mère ($2n$) du nucelle subit une méiose ; une seule des 4 cellules, la mégaspore ($n$), survit. Trois mitoses donnent 8 noyaux haploïdes, répartis en 7 cellules : 3 antipodes, 2 synergides, l'oosphère (gamète femelle) et la cellule centrale à 2 noyaux polaires."
+    ],
+    "methode": []
+   },
+   {
+    "n": 13,
+    "titre": "Pollinisation, double fécondation, graine et cycle",
+    "cours": "",
+    "retenir": [
+     "- Pollinisation : transport du pollen des anthères au stigmate. Directe (autopollinisation) dans la même fleur, ou croisée (allopollinisation) entre deux fleurs. Elle se fait par le vent (anémophile), l'eau (hydrophile), les insectes (entomophile, la plus répandue, environ 90 \\%), les chauves-souris (chiroptérophile) ou par l'homme.\n- Germination du pollen : sur le stigmate, le grain absorbe de l'eau ; l'intine sort par un pore et forme le tube pollinique, qui descend dans le style vers le micropyle. Le noyau végétatif dirige sa croissance puis dégénère ; le noyau reproducteur se divise en deux noyaux spermatiques (anthérozoïdes). Si cette division a lieu avant la germination, le grain est dit tricellulaire ; sinon, bicellulaire.\n- Double fécondation : un anthérozoïde féconde l'oosphère et donne l'œuf principal ($2n$), qui deviendra l'embryon. L'autre féconde les deux noyaux polaires et donne l'œuf accessoire ($3n$), qui deviendra l'albumen.\n- Formation de la graine : antipodes et synergides dégénèrent, pétales et étamines se fanent. L'œuf accessoire forme l'albumen, tissu de réserve ; l'œuf principal se divise plus lentement et donne l'embryon (radicule, tigelle, gemmule) avec un ou deux cotylédons. L'ovule devient la graine, la paroi de l'ovaire devient le péricarpe et l'ovaire devient le fruit.\n- Types de graines : albuminées (réserves dans l'albumen : blé, riz) ; sans albumen ou exalbuminées (réserves dans les cotylédons : haricot, pois) ; à périsperme (réserves dans le nucelle : betterave).\n- Germination de la graine : la graine en vie ralentie se réveille et donne une plantule. Imbibition (entrée d'eau, gonflement, déchirement des enveloppes) ; germination au sens strict (sortie de la radicule) ; croissance (radicule, tigelle, puis feuilles). Conditions : de l'eau ; une température favorable ; selon l'espèce, de la lumière ou de l'obscurité ; une graine mûre ; une longévité qui varie selon l'espèce."
     ],
     "methode": []
    }
@@ -3746,26 +3916,26 @@
      "chez_lui": true
     },
     {
-     "ref": "svt-genetique#5",
+     "ref": "svt-genetique#3",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.gen.dihybridisme": [
     {
-     "ref": "svt-genetique#6",
+     "ref": "svt-genetique#7",
      "force": 3,
      "chez_lui": true
     },
     {
-     "ref": "svt-genetique#7",
+     "ref": "svt-genetique#11",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.gen.linkage": [
     {
-     "ref": "svt-genetique#7",
+     "ref": "svt-genetique#9",
      "force": 3,
      "chez_lui": true
     },
@@ -3773,54 +3943,79 @@
      "ref": "svt-genetique#8",
      "force": 3,
      "chez_lui": true
+    },
+    {
+     "ref": "svt-genetique#10",
+     "force": 3,
+     "chez_lui": true
     }
    ],
    "svt.gen.lie-sexe": [
     {
-     "ref": "svt-genetique#9",
+     "ref": "svt-genetique#5",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-genetique#11",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-genetique#4",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-genetique#7",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.gen.genealogie": [
     {
-     "ref": "svt-genetique#10",
+     "ref": "svt-genetique#12",
      "force": 3,
      "chez_lui": true
     },
     {
-     "ref": "svt-genetique#12",
+     "ref": "svt-genetique#16",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.gen.anomalies": [
     {
-     "ref": "svt-genetique#1",
+     "ref": "svt-genetique#15",
      "force": 3,
      "chez_lui": true
     },
     {
-     "ref": "svt-genetique#3",
+     "ref": "svt-genetique#1",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.gen.cycles": [
     {
-     "ref": "svt-reproduction#9",
+     "ref": "svt-reproduction#13",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.rep.appareils": [
     {
-     "ref": "svt-reproduction#2",
+     "ref": "svt-reproduction#4",
      "force": 3,
      "chez_lui": true
     },
     {
      "ref": "svt-reproduction#1",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-reproduction#2",
      "force": 3,
      "chez_lui": true
     }
@@ -3832,12 +4027,41 @@
      "chez_lui": true
     },
     {
-     "ref": "svt-reproduction#2",
+     "ref": "svt-reproduction#4",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.rep.cycles": [
+    {
+     "ref": "svt-reproduction#4",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-reproduction#5",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-reproduction#6",
+     "force": 3,
+     "chez_lui": true
+    }
+   ],
+   "svt.rep.hormones-femme": [
+    {
+     "ref": "svt-reproduction#7",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-reproduction#6",
+     "force": 3,
+     "chez_lui": true
+    }
+   ],
+   "svt.rep.hormones-homme": [
     {
      "ref": "svt-reproduction#2",
      "force": 3,
@@ -3847,80 +4071,64 @@
      "ref": "svt-reproduction#3",
      "force": 3,
      "chez_lui": true
-    },
-    {
-     "ref": "svt-reproduction#4",
-     "force": 3,
-     "chez_lui": true
-    }
-   ],
-   "svt.rep.hormones-femme": [
-    {
-     "ref": "svt-reproduction#5",
-     "force": 3,
-     "chez_lui": true
-    },
-    {
-     "ref": "svt-reproduction#4",
-     "force": 3,
-     "chez_lui": true
-    }
-   ],
-   "svt.rep.hormones-homme": [
-    {
-     "ref": "svt-reproduction#1",
-     "force": 2,
-     "chez_lui": true
-    },
-    {
-     "ref": "svt-reproduction#6",
-     "force": 2,
-     "chez_lui": true
     }
    ],
    "svt.rep.fecondation": [
     {
-     "ref": "svt-reproduction#7",
+     "ref": "svt-reproduction#9",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-reproduction#10",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-reproduction#13",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.rep.contraception": [
     {
-     "ref": "svt-reproduction#8",
+     "ref": "svt-reproduction#11",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.rep.plantes": [
     {
-     "ref": "svt-reproduction#9",
+     "ref": "svt-reproduction#12",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-reproduction#13",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.neu.potentiels": [
     {
-     "ref": "svt-neurophysiologie#1",
+     "ref": "svt-neurophysiologie#4",
      "force": 3,
      "chez_lui": true
-    }
-   ],
-   "svt.neu.propagation": [
+    },
     {
      "ref": "svt-neurophysiologie#3",
      "force": 3,
      "chez_lui": true
     },
     {
-     "ref": "svt-neurophysiologie#6",
+     "ref": "svt-neurophysiologie#2",
      "force": 3,
      "chez_lui": true
     }
    ],
-   "svt.neu.synapse": [
+   "svt.neu.propagation": [
     {
-     "ref": "svt-neurophysiologie#4",
+     "ref": "svt-neurophysiologie#6",
      "force": 3,
      "chez_lui": true
     },
@@ -3928,30 +4136,57 @@
      "ref": "svt-neurophysiologie#5",
      "force": 3,
      "chez_lui": true
-    }
-   ],
-   "svt.neu.reflexe": [
-    {
-     "ref": "svt-neurophysiologie#7",
-     "force": 3,
-     "chez_lui": true
-    }
-   ],
-   "svt.neu.muscle": [
+    },
     {
      "ref": "svt-neurophysiologie#8",
      "force": 3,
      "chez_lui": true
     }
    ],
-   "svt.neu.integration": [
+   "svt.neu.synapse": [
     {
-     "ref": "svt-neurophysiologie#5",
+     "ref": "svt-neurophysiologie#9",
      "force": 3,
      "chez_lui": true
     },
     {
-     "ref": "svt-neurophysiologie#7",
+     "ref": "svt-neurophysiologie#10",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-neurophysiologie#11",
+     "force": 3,
+     "chez_lui": true
+    }
+   ],
+   "svt.neu.reflexe": [
+    {
+     "ref": "svt-neurophysiologie#12",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-neurophysiologie#13",
+     "force": 3,
+     "chez_lui": true
+    }
+   ],
+   "svt.neu.muscle": [
+    {
+     "ref": "svt-neurophysiologie#14",
+     "force": 3,
+     "chez_lui": true
+    }
+   ],
+   "svt.neu.integration": [
+    {
+     "ref": "svt-neurophysiologie#10",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-neurophysiologie#12",
      "force": 3,
      "chez_lui": true
     }
@@ -4010,6 +4245,18 @@
    ],
    "svt.reg.glycemie": [
     {
+     "ref": "svt-regulation#7",
+     "force": 3,
+     "chez_lui": true
+    },
+    {
+     "ref": "svt-regulation#8",
+     "force": 3,
+     "chez_lui": true
+    }
+   ],
+   "svt.reg.coeur": [
+    {
      "ref": "svt-regulation#1",
      "force": 3,
      "chez_lui": true
@@ -4018,11 +4265,9 @@
      "ref": "svt-regulation#2",
      "force": 3,
      "chez_lui": true
-    }
-   ],
-   "svt.reg.coeur": [
+    },
     {
-     "ref": "svt-regulation#3",
+     "ref": "svt-regulation#4",
      "force": 3,
      "chez_lui": true
     }
@@ -4034,19 +4279,19 @@
      "chez_lui": true
     },
     {
-     "ref": "svt-regulation#4",
+     "ref": "svt-regulation#6",
      "force": 3,
      "chez_lui": true
     }
    ],
    "svt.reg.autres": [
     {
-     "ref": "svt-regulation#7",
+     "ref": "svt-regulation#10",
      "force": 3,
      "chez_lui": true
     },
     {
-     "ref": "svt-regulation#6",
+     "ref": "svt-regulation#9",
      "force": 3,
      "chez_lui": true
     }

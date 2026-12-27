@@ -97,7 +97,7 @@
   "svt.gen.cycles": {
    "statut": "trop peu traitée",
    "ou": [
-    "svt-reproduction n9"
+    "svt-reproduction n13"
    ],
    "note": "Plantes à fleurs couvertes (QCM 2022-2026) ; cycles haplophasique et diplophasique (champignons, asques, algues : questions 2003-2008) absents."
   },
@@ -123,10 +123,10 @@
   "svt.neu.integration": {
    "statut": "couverte",
    "ou": [
-    "svt-neurophysiologie n5",
-    "svt-neurophysiologie n7"
+    "svt-neurophysiologie n10",
+    "svt-neurophysiologie n12"
    ],
-   "note": "« PPSE, PPSI et sommation » et « Le réflexe myotatique »."
+   "note": "« PPSE, PPSI et intégration » et « Le réflexe myotatique »."
   },
   "math.su.somme": {
    "statut": "couverte",
@@ -160,20 +160,7 @@
   }
  },
  "notions_fines": {
-  "svt": [
-   {
-    "notion": "Rhéobase, chronaxie et temps utile (excitabilité)",
-    "chapitre": "Neurophysiologie",
-    "questions": 4,
-    "sujets": 3,
-    "exemples": [
-     "bac-c-2017-sc-svt-ex2 q. 3",
-     "bac-c-2018-sc-svt-ex1 q. A.2",
-     "bac-d-2016-sc-svt-ex5 q. B.2"
-    ],
-    "note": "Absentes du cours de neurophysiologie ; repérées par les mots des énoncés absents du cours, pas par un savoir-faire."
-   }
-  ]
+  "svt": []
  },
  "fiches": {
   "math.cx.equation-2": [
@@ -222,10 +209,18 @@
   ],
   "svt.gen.monohybridisme": [
    "svt-genetique#4",
-   "svt-genetique#5"
+   "svt-genetique#3"
   ],
   "svt.rep.hormones-femme": [
-   "svt-reproduction#5",
+   "svt-reproduction#7",
+   "svt-reproduction#6"
+  ],
+  "svt.rep.hormones-homme": [
+   "svt-reproduction#2",
+   "svt-reproduction#3"
+  ],
+  "svt.rep.gametogenese": [
+   "svt-reproduction#1",
    "svt-reproduction#4"
   ],
   "pc.newton.mouvement-circulaire": [
