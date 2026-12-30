@@ -18,6 +18,8 @@ import threading
 from pathlib import Path
 from typing import Optional
 
+from pydantic import BaseModel
+
 DEFAUTS = {"fiches_cours": False}
 _lock = threading.Lock()
 
@@ -47,18 +49,20 @@ class ReglagesStore:
             return data
 
 
+# Au niveau du module : avec « from __future__ import annotations », FastAPI ne
+# retrouve pas un modèle défini dans la fonction et le serveur ne démarre plus.
+class Patch(BaseModel):
+    fiches_cours: Optional[bool] = None
+
+
 def build_reglages_router(store: ReglagesStore, api_key: str):
     from fastapi import APIRouter, Depends, Header, HTTPException
-    from pydantic import BaseModel
 
     router = APIRouter(prefix="/admin/correcteur", tags=["admin-correcteur"])
 
     def require_key(x_api_key: Optional[str] = Header(default=None)) -> None:
         if not x_api_key or x_api_key != api_key:
             raise HTTPException(401, "Auth S2S requise.")
-
-    class Patch(BaseModel):
-        fiches_cours: Optional[bool] = None
 
     @router.get("/reglages", dependencies=[Depends(require_key)])
     def get_reglages() -> dict:

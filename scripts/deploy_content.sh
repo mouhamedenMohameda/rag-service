@@ -168,7 +168,24 @@ for scope in ${AUTO_PUBLISH:-C:math D:math C:pc D:pc}; do
     || { echo "✗ publication $f × $m :"; tail -5 <<<"$out"; fail=1; }
 done
 
-systemctl restart rag-service && echo "  ✓ rag-service redémarré" || { echo "✗ redémarrage rag-service impossible"; fail=1; }
+# « systemctl restart » réussit même si le serveur plante juste après : on attend
+# que /health réponde (l'index se construit au démarrage) avant de dire « ok ».
+HEALTH_URL="${RAG_HEALTH_URL:-http://127.0.0.1:8001/health}"
+if systemctl restart rag-service; then
+  ok=0
+  for _ in $(seq 1 45); do
+    curl -fsS -m 5 -o /dev/null "$HEALTH_URL" 2>/dev/null && { ok=1; break; }
+    sleep 2
+  done
+  if [ $ok -eq 1 ]; then
+    echo "  ✓ rag-service redémarré et il répond"
+  else
+    echo "✗ rag-service ne répond pas après son redémarrage : les annales sont en panne. Dernières lignes :"
+    journalctl -u rag-service -n 15 -o cat --no-pager; fail=1
+  fi
+else
+  echo "✗ redémarrage rag-service impossible"; fail=1
+fi
 
 echo
 "$PY" scripts/progress_report.py --short | tail -14
