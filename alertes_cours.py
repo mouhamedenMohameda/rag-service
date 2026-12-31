@@ -33,6 +33,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
 
+from pydantic import BaseModel
+
 STATUTS = ("nouvelle", "corrigee", "faux_signal")
 EXEMPLES_MAX = 10
 EXERCICES_MAX = 5000  # clés d'exercices gardées par alerte pour le compte sans doublon
@@ -200,31 +202,35 @@ class AlertesStore:
             return {k: v for k, v in a.items() if k != "exercices"}
 
 
+# Au niveau du module : avec « from __future__ import annotations », FastAPI ne
+# retrouve pas un modèle défini dans la fonction et le serveur ne démarre plus.
+class Manque(BaseModel):
+    question: str = ""
+    notion: str
+    statut: str
+
+
+class Envoi(BaseModel):
+    matiere: str
+    chapitre: Optional[str] = None
+    exercice_id: Optional[str] = None
+    texte: str = ""
+    manques: list[Manque] = []
+    sans_fiche: list[str] = []
+
+
+class Statut(BaseModel):
+    statut: str
+
+
 def build_alertes_router(store: AlertesStore, api_key: str):
     from fastapi import APIRouter, Depends, Header, HTTPException, Query
-    from pydantic import BaseModel
 
     router = APIRouter(prefix="/admin/correcteur", tags=["admin-correcteur"])
 
     def require_key(x_api_key: Optional[str] = Header(default=None)) -> None:
         if not x_api_key or x_api_key != api_key:
             raise HTTPException(401, "Auth S2S requise.")
-
-    class Manque(BaseModel):
-        question: str = ""
-        notion: str
-        statut: str
-
-    class Envoi(BaseModel):
-        matiere: str
-        chapitre: Optional[str] = None
-        exercice_id: Optional[str] = None
-        texte: str = ""
-        manques: list[Manque] = []
-        sans_fiche: list[str] = []
-
-    class Statut(BaseModel):
-        statut: str
 
     @router.post("/alertes", dependencies=[Depends(require_key)])
     def post_alertes(body: Envoi) -> dict:
